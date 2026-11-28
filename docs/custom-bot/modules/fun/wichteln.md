@@ -33,12 +33,12 @@ Run a Secret Santa on your server: members sign up, get a giftee drawn at random
 A round starts in one of two ways:
 
 - **Manually:** `/secret-santa start` opens the sign-up right away. If a round is already scheduled, the command starts it now.
-- **Automatically:** set the "Start" date. Until then, the bot posts a "starts at" message in the Secret Santa channel with a live countdown, so the channel always has a dashboard. The message first appears at the next hourly check after you save the date. At the first hourly check after the start time, the same message turns into the signup message and the bot writes a line in the log channel.
+- **Automatically:** set the "Start" date. Until then, the bot posts a "starts at" message in the Secret Santa channel with a live countdown, so the channel always has a dashboard. The message appears right after you save the date. At exactly the start time (within a few seconds), the same message turns into the signup message and the bot writes a line in the log channel.
 
 The automatic start has some rules:
 
-- The Secret Santa Channel needs to be set and usable. Otherwise nothing is posted, the problem is reported once in the log channel and the bot log, and the bot tries again every hour.
-- The bot checks once per hour, so the sign-up opens up to about an hour after the start time. A start date that has already passed starts the round at the next hourly check, but only up to 7 days after the date. Later than that, nothing happens.
+- The Secret Santa Channel needs to be set and usable. Otherwise nothing is posted, the problem is reported once in the log channel and the bot log, and the bot tries again after 1, 5 and 15 minutes, then every hour.
+- The sign-up opens at the start time, within a few seconds. A start date that has already passed starts the round as soon as you save the configuration or the bot starts, but only up to 7 days after the date. Later than that, nothing happens.
 - Every start date starts one round. After it has started, been cancelled or finished, the same date does not start another one. Set a new date for the next round.
 - No round is scheduled or started while another round is running.
 - If you change the date while the round is scheduled, the countdown moves with it. If you clear it, the scheduled round is cancelled.
@@ -54,7 +54,7 @@ The signup message shows the rules, the signup deadline and the number of partic
 
 When a member presses **Join**, they get a private confirmation with the buttons **Write letter** and **Leave**. To leave before the draw, a member presses **Join** again and then **Leave**. The same buttons appear when someone who is already in the round presses **Join**.
 
-The bot posts the signup message again if it is deleted. This happens at the next hourly check or when someone presses a button. Rounds that have already ended keep their message deleted.
+The bot posts the signup message again if it is deleted. This happens after a bot restart or configuration reload, at the next scheduled step of the round, or when someone presses a button. There is no regular polling, so a deleted message can stay gone until one of these events. Rounds that have already ended keep their message deleted.
 
 Joining is possible until the signup deadline, or until the draw if you have not set a deadline. Members need to allow direct messages from server members, otherwise the bot cannot reach them.
 
@@ -102,12 +102,12 @@ If a member presses "Leave" or is removed by an admin after the draw, the bot re
 
 The start, the sign-up deadline, the draw and the reveal are each set with one date and time field. The times are read in the timezone of your server (the bot timezone). Every date is absolute, including the year, so set the real dates for each round. A date you leave empty is not used.
 
-- **Start:** the bot opens the sign-up at this time, see [Start](#start). Leave it empty to start manually with `/secret-santa start`. A start in the past is allowed and starts the round at the next hourly check, up to 7 days after the date.
-- **Sign-up Deadline:** members can no longer join afterwards. Without a deadline, members can sign up until the draw. A deadline that is already in the past stops `/secret-santa start`, because nobody could join.
+- **Start:** the bot opens the sign-up at this time, see [Start](#start). Leave it empty to start manually with `/secret-santa start`. A start in the past is allowed and starts the round as soon as you save the configuration, up to 7 days after the date.
+- **Sign-up Deadline:** members can no longer join afterwards, and the dashboard switches to a closed message at the deadline. Members can still write or edit their letter and leave until the draw. Without a deadline, members can sign up until the draw. A deadline that is already in the past stops `/secret-santa start`, because nobody could join.
 - **Draw:** the bot draws automatically at this time. Leave it empty to draw only manually with `/secret-santa draw`.
 - **Reveal:** the reveal post is published at this time and the round ends.
 
-If the draw or reveal date has already passed when the round is started, the matching step runs at the next hourly check. For example, starting a round after the configured draw date draws it right away. The scheduler runs once per hour, so automatic steps happen up to about an hour after the configured time.
+Every automatic step runs at its set time, within a few seconds. The bot plans one exact job for the next step instead of polling. If the bot was offline at that time, it catches up at once when it starts, and when you save the configuration it runs everything that is already due and plans the next step again. For example, a draw date that has already passed draws as soon as you save. If a step is blocked (for example a missing channel), the bot retries after 1, 5 and 15 minutes, then every hour, until the problem is fixed.
 
 If you type an invalid or out-of-range date by hand into the configuration file, the bot resets that field to empty when it loads the file and writes a warning to the bot log.
 
@@ -141,7 +141,7 @@ In this configuration file, you can set up the channels, dates and rules of the 
 | Require Letter              | If enabled, only members who wrote a letter before the draw take part. Members without a letter get a warning about a day before the draw and are left out, with a direct message, if they still have none at the draw.                                                                                                                                      |
 | Gift messages               | Lets Secret Santas send their giftee an anonymous message after the draw, and a file when SCNX file storage is available. The bot delivers it at the reveal time, and moderators can look submissions up. Turn this off to hide the feature. Messages that were already submitted are not delivered while it is off, so switch it back on before the reveal. |
 | Reminder Days Before Reveal | Days before the reveal on which Secret Santas who have not yet sent their gift receive a reminder. 0 disables the reminder.                                                                                                                                                                                                                                  |
-| Start                       | From the next hourly check on, the bot posts a "starts at" message in the Secret Santa channel and opens the sign-up by itself at the first hourly check after this time, no command needed. Leave empty to start manually with /secret-santa start. The time is read in the bot's timezone.                                                                 |
+| Start                       | Right after you save, the bot posts a "starts at" message in the Secret Santa channel and opens the sign-up by itself at exactly this time, no command needed. Leave empty to start manually with /secret-santa start. The time is read in the bot's timezone.                                                                                               |
 | Sign-up Deadline            | Sign-up closes at this time. Members can no longer join afterwards. Leave empty for no deadline. The time is read in the bot's timezone.                                                                                                                                                                                                                     |
 | Draw                        | The draw runs automatically at this time. Leave empty to draw manually with /secret-santa draw only. The time is read in the bot's timezone.                                                                                                                                                                                                                 |
 | Reveal                      | The reveal post is published at this time and the round ends. The time is read in the bot's timezone.                                                                                                                                                                                                                                                        |
@@ -150,47 +150,47 @@ In this configuration file, you can set up the channels, dates and rules of the 
 
 In this configuration file, you can edit every text of the module. Open it in your [dashboard](https://scnx.app/glink?page=bot/configuration?file=wichteln%7Cconfigs/wichteln-messages). The following placeholders can be used, written with a percent sign in front, for example `%giftee%`. Each message lists the placeholders it supports in the dashboard.
 
-| Message group   | Contents                                                                                                                                                                                                                                             | Placeholders                                                                                                                 |
-| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Dashboards      | The scheduled, signup, drawn, finished and cancelled messages in the Secret Santa channel, plus the rules and the optional budget. The budget is empty by default. Write it in "Budget Text" and add `%budget%` to the messages that should show it. | `%budget%`, `%deadline%`, `%start%`, `%relative%`, `%count%`, `%sent%`, `%received%`, `%server%`                             |
-| Buttons         | Labels of the Join, Letter, Leave, Giftee, Sent and Received buttons and the letter window.                                                                                                                                                          | none                                                                                                                         |
-| Gift messages   | The Send a gift message and View my gift buttons, the form texts, the delivery message to the giftee, the replies of Secret Santas and giftees and the texts of the moderator lookup.                                                                | `%reveal%`, `%max%`, `%message%`, `%file%`, `%fileName%`, `%fileUrl%`, `%user%`, `%santa%`, `%giftee%`, `%status%`, `%time%` |
-| Direct messages | The draw message, sent and received notices, letter warnings, reminders, repair notices and removal notice.                                                                                                                                          | `%giftee%`, `%letter%`, `%budget%`, `%deadline%`, `%server%`                                                                 |
-| Replies         | Short private answers when members or admins press a button or use a command. The join answers come with the Write letter and Leave buttons.                                                                                                         | `%giftee%`, `%letter%`, `%count%`, `%user%`, `%server%`                                                                      |
-| Reveal          | The reveal post and the totals message. Leave the totals empty to skip it.                                                                                                                                                                           | `%pairs%`, `%count%`, `%sent%`, `%received%`                                                                                 |
-| Log             | Lines for joins, leaves, sent and received gifts, removals, cancellations and the draw. By default, sent and received lines do not name anyone, so the pairs stay secret until the reveal.                                                           | `%user%`, `%count%`, and optionally `%santa%` and `%giftee%` in the sent and received lines                                  |
-| Problems        | The texts of the configuration problems: the refusal when a round cannot be started, the warnings, the log line and the description of each problem.                                                                                                 | `%setting%`, `%problem%`, `%warnings%`, `%detail%`, `%channel%`, `%permissions%`                                             |
+| Message group   | Contents                                                                                                                                                                                                                                                            | Placeholders                                                                                                                 |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Dashboards      | The scheduled, signup, closed signup, drawn, finished and cancelled messages in the Secret Santa channel, plus the rules and the optional budget. The budget is empty by default. Write it in "Budget Text" and add `%budget%` to the messages that should show it. | `%budget%`, `%deadline%`, `%draw%`, `%start%`, `%relative%`, `%count%`, `%sent%`, `%received%`, `%server%`                   |
+| Buttons         | Labels of the Join, Letter, Leave, Giftee, Sent and Received buttons and the letter window.                                                                                                                                                                         | none                                                                                                                         |
+| Gift messages   | The Send a gift message and View my gift buttons, the form texts, the delivery message to the giftee, the replies of Secret Santas and giftees and the texts of the moderator lookup.                                                                               | `%reveal%`, `%max%`, `%message%`, `%file%`, `%fileName%`, `%fileUrl%`, `%user%`, `%santa%`, `%giftee%`, `%status%`, `%time%` |
+| Direct messages | The draw message, sent and received notices, letter warnings, reminders, repair notices and removal notice.                                                                                                                                                         | `%giftee%`, `%letter%`, `%budget%`, `%deadline%`, `%server%`                                                                 |
+| Replies         | Short private answers when members or admins press a button or use a command. The join answers come with the Write letter and Leave buttons.                                                                                                                        | `%giftee%`, `%letter%`, `%count%`, `%user%`, `%server%`                                                                      |
+| Reveal          | The reveal post and the totals message. Leave the totals empty to skip it.                                                                                                                                                                                          | `%pairs%`, `%count%`, `%sent%`, `%received%`                                                                                 |
+| Log             | Lines for joins, leaves, sent and received gifts, removals, cancellations and the draw. By default, sent and received lines do not name anyone, so the pairs stay secret until the reveal.                                                                          | `%user%`, `%count%`, and optionally `%santa%` and `%giftee%` in the sent and received lines                                  |
+| Problems        | The texts of the configuration problems: the refusal when a round cannot be started, the warnings, the log line and the description of each problem.                                                                                                                | `%setting%`, `%problem%`, `%warnings%`, `%detail%`, `%channel%`, `%permissions%`                                             |
 
 ## Troubleshooting {#troubleshooting}
 
 ### Configuration problems {#config-problems}
 
-The module checks your configuration when the bot starts, when you use `/secret-santa start` and every hour while a round is active, and tells you when a setting stops it from doing something instead of staying silent.
+The module checks your configuration when the bot starts, when you save the configuration, when you use `/secret-santa start` and at every scheduled step of a round (permission changes made in Discord are noticed then), and tells you when a setting stops it from doing something instead of staying silent.
 
-- The automatic start does not start a round with an error, such as a missing Secret Santa Channel or a sign-up deadline in the past. It reports the error like the other problems and tries again every hour.
+- The automatic start does not start a round with an error, such as a missing Secret Santa Channel or a sign-up deadline in the past. It reports the error like the other problems and tries again after 1, 5 and 15 minutes, then every hour.
 - `/secret-santa start` refuses to start a round when the "Secret Santa Channel" is not set, cannot be found or is missing permissions. The private reply names the setting and what is wrong. Other problems are shown in a second private message after the round was started. `/secret-santa draw` shows problems with the reveal channel, the reveal date and the reminders.
 - In the "Log Channel", each problem is posted once per round and per bot start. It is only posted again if you fix the problem and it comes back.
 - The bot log contains the same lines. Problems with the "Log Channel" itself are only reported there.
 - On SCNX bots, the problems that apply right now are also shown in the dashboard under the issues of your bot. They disappear automatically once you have fixed them.
 - Hints without a consequence for a working setup, such as a missing draw date, are only shown when you start a round.
 
-| Problem                                                               | Consequence                                                     |
-| --------------------------------------------------------------------- | --------------------------------------------------------------- |
-| Secret Santa Channel not set, not found or missing permissions        | The round cannot be started.                                    |
-| Reveal date set, but no Reveal Channel, or the channel cannot be used | No reveal post is sent.                                         |
-| Reveal Channel set, but no reveal date                                | No reveal post is sent.                                         |
-| Reminder Days Before Reveal set, but no reveal date                   | No gift reminders are sent.                                     |
-| Gift messages enabled, but SCNX file storage not available            | Gift messages are text only. Only shown when you start a round. |
-| Require Letter enabled, but no draw date                              | Members get no letter warning before the draw.                  |
-| No draw date                                                          | The draw is not automatic. Use `/secret-santa draw`.            |
-| No signup deadline                                                    | Members can sign up until the draw.                             |
-| Dates in the wrong order                                              | A step can run before the one it should follow.                 |
-| Sign-up Deadline is already in the past when the round starts         | The round cannot be started. Change or clear the deadline.      |
-| Start date set, but the Secret Santa Channel is unusable              | Nothing is posted. The bot retries every hour for 7 days.       |
-| Draw or Reveal date is already in the past when the round starts      | The step runs at the next hourly check.                         |
-| Log Channel not found or missing permissions                          | Log lines are lost. Only the bot log reports this.              |
-| Dashboard message deleted while the round is running                  | The bot posts it again. If the channel is gone, it is reported. |
-| Automatic draw with fewer than 3 participants                         | The round is cancelled.                                         |
+| Problem                                                               | Consequence                                                                                |
+| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Secret Santa Channel not set, not found or missing permissions        | The round cannot be started.                                                               |
+| Reveal date set, but no Reveal Channel, or the channel cannot be used | No reveal post is sent.                                                                    |
+| Reveal Channel set, but no reveal date                                | No reveal post is sent.                                                                    |
+| Reminder Days Before Reveal set, but no reveal date                   | No gift reminders are sent.                                                                |
+| Gift messages enabled, but SCNX file storage not available            | Gift messages are text only. Only shown when you start a round.                            |
+| Require Letter enabled, but no draw date                              | Members get no letter warning before the draw.                                             |
+| No draw date                                                          | The draw is not automatic. Use `/secret-santa draw`.                                       |
+| No signup deadline                                                    | Members can sign up until the draw.                                                        |
+| Dates in the wrong order                                              | A step can run before the one it should follow.                                            |
+| Sign-up Deadline is already in the past when the round starts         | The round cannot be started. Change or clear the deadline.                                 |
+| Start date set, but the Secret Santa Channel is unusable              | Nothing is posted. The bot retries after 1, 5 and 15 minutes, then every hour, for 7 days. |
+| Draw or Reveal date is already in the past when the round starts      | The step runs as soon as you save the configuration.                                       |
+| Log Channel not found or missing permissions                          | Log lines are lost. Only the bot log reports this.                                         |
+| Dashboard message deleted while the round is running                  | The bot posts it again. If the channel is gone, it is reported.                            |
+| Automatic draw with fewer than 3 participants                         | The round is cancelled.                                                                    |
 
 You can edit all of these texts in the "Problems" group of the [messages](#configuration-messages).
 
@@ -199,7 +199,7 @@ You can edit all of these texts in the "Problems" group of the [messages](#confi
     <ul>
         <li>If the bot names a setting when you use <code>/secret-santa start</code>, fix it as described in <a href="#config-problems">Configuration problems</a>.</li>
         <li>Make sure a "Secret Santa Channel" is set in the configuration.</li>
-        <li>With a "Start" date, the message appears at the next hourly check. A date more than 7 days in the past is ignored.</li>
+        <li>With a "Start" date, the message appears right after you save the date. A date more than 7 days in the past is ignored.</li>
         <li>Ensure the bot has the "View Channel", "Send Messages" and "Embed Links" permissions in that channel.</li>
         <li>Only one round can be active. Cancel the current round with <code>/secret-santa cancel</code> first.</li>
     </ul>
