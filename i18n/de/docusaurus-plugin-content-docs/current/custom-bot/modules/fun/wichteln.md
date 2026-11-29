@@ -4,6 +4,10 @@ Veranstalte Wichteln auf deinem Server: Mitglieder melden sich an, bekommen zuf�
 
 <ModuleOverview moduleName="wichteln" />
 
+Wer lieber zuschaut statt liest, hier ist das Video:
+
+<Video url="https://youtu.be/ct7068VGLuM" />
+
 ## Funktionen {#features}
 
 - Mitglieder treten über einen Button an der Anmeldenachricht bei und schreiben einen Wunschzettel mit Wünschen, Hobbys und Dingen, die sie nicht mögen.

@@ -4,6 +4,10 @@ Run a Secret Santa on your server: members sign up, get a giftee drawn at random
 
 <ModuleOverview moduleName="wichteln" />
 
+If you'd rather watch than read, here's the video:
+
+<Video url="https://youtu.be/IhWhnwTBtVY" />
+
 ## Features {#features}
 
 - Members join with a button on a signup message and write a letter with their wishes, hobbies and things to avoid.

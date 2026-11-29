@@ -23,6 +23,10 @@ every Secret Santa finds out who their giftee is in a private message. What's le
 
 <!-- truncate -->
 
+If you'd rather watch than read, here's the video:
+
+<Video url="https://youtu.be/IhWhnwTBtVY" />
+
 ## How a round works
 
 You can start a round yourself with `/secret-santa start`, or set a start date and let the bot open the sign-up when

@@ -24,6 +24,10 @@ beschenkt. Du kümmerst dich im Grunde nur noch um die Termine.
 
 <!-- truncate -->
 
+Wer lieber zuschaut statt liest, hier ist das Video:
+
+<Video url="https://youtu.be/ct7068VGLuM" />
+
 ## So läuft eine Runde ab
 
 Eine Runde startest du entweder selbst mit `/wichteln start`, oder du legst einen Rundenstart fest und der Bot öffnet
