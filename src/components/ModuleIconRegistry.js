@@ -699,6 +699,7 @@ import {faDiceFive} from '@fortawesome/pro-duotone-svg-icons/faDiceFive';
 import {faFileUser} from '@fortawesome/pro-duotone-svg-icons/faFileUser';
 import {faFlag} from '@fortawesome/pro-duotone-svg-icons/faFlag';
 import {faGift} from '@fortawesome/pro-duotone-svg-icons/faGift';
+import {faGifts} from '@fortawesome/pro-duotone-svg-icons/faGifts';
 import {faGun} from '@fortawesome/pro-duotone-svg-icons/faGun';
 import {faHammerCrash} from '@fortawesome/pro-duotone-svg-icons/faHammerCrash';
 import {faIcons} from '@fortawesome/pro-duotone-svg-icons/faIcons';
@@ -808,6 +809,7 @@ export const icons = {
     'fas fa-block-brick': faBlockBrick,
     'fas fa-laugh-squint': faLaughSquint,
     'fas fa-gift': faGift,
+    'fa-duotone fa-gifts': faGifts,
     'fa-solid fa-cards-blank': faCardsBlank,
     'fa-duotone fa-clock-alarm': faAlarmExclamation,
     'fas fa-dice-five': faDiceFive,
