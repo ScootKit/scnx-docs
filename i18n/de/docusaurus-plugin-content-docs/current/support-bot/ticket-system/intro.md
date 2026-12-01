@@ -10,6 +10,10 @@ description: Ein leistungsstarkes kanalbasiertes Discord-Ticket-System mit Claim
 Für einen schnellen und unkomplizierten Einstieg in das Ticket-System für dich und deine Teammitglieder empfehlen wir dir unseren [Starter-Guide (Ticket-System 101)](/de/docs/support-bot/ticket-system/basics).
 :::
 
+:::tip Kundensupport auf Discord aufbauen?
+In unserem Guide [Kundensupport auf Discord mit dem Support-Bot](https://scnx.xyz/de/guides/discord-customer-support-bot) zeigen wir dir den ganzen Ablauf Schritt für Schritt.
+:::
+
 ## Wie funktioniert das Ticket-System?
 
 Das Ticket-System erstellt für jede Support-Anfrage einen privaten Kanal auf deinem Discord-Server. Nutzer öffnen Tickets über Knöpfe, Dropdown-Menüs oder Slash-Befehle - und dein Team antwortet direkt im Ticket-Kanal. Jedes Ticket ist isoliert, organisiert und wird automatisch protokolliert.

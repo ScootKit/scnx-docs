@@ -10,6 +10,10 @@ description: A powerful channel-based Discord ticket system with claiming, auto-
 For a quick and easy introduction to the ticket system for you and your team members, we recommend our [Starter Guide (Ticket System 101)](/docs/support-bot/ticket-system/basics).
 :::
 
+:::tip Running customer support on Discord?
+Our guide [How to run customer support on Discord with the Support Bot](https://scnx.xyz/guides/discord-customer-support-bot) walks you through the whole setup.
+:::
+
 ## How does the ticket system work?
 
 The Ticket System creates a private channel on your Discord server for each support request. Users open tickets via buttons, dropdown menus, or slash commands - and your team responds directly in the ticket channel. Each ticket is isolated, organized, and logged automatically.

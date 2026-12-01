@@ -8,6 +8,10 @@ description: "Lists the giveaway commands, entry requirements such as messages a
 
 Easily create a giveaway in your server.
 
+:::tip Step-by-step guide
+New to giveaways? Our [Discord giveaway guide](https://scnx.xyz/guides/discord-giveaway-bot) walks you through your first one.
+:::
+
 <ModuleOverview moduleName="giveaways" />
 
 ## Features {#features}
