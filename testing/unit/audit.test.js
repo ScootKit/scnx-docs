@@ -372,3 +372,63 @@ test('GUIDE_LINKS_STALE is reported by the CLI even for --locale de', () => {
     assert.equal(run.status, 1);
     assert.ok(JSON.parse(run.stdout).de.findings.some((f) => f.code === 'GUIDE_LINKS_STALE'));
 });
+
+function gitIn(cwd, ...args) {
+    const {execFileSync} = require('node:child_process');
+    return execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.com', '-c', 'commit.gpgsign=false', ...args], {cwd, encoding: 'utf8'});
+}
+
+test('--changed audits only what the branch changed, not what changed on the base branch since', () => {
+    const {spawnSync} = require('node:child_process');
+    const script = path.join(__dirname, '..', '..', 'bin', 'audit-frontmatter.js');
+    // Both pages lack a description, so whichever page is audited shows up as a finding.
+    const root = makeRepo({'a.md': page('A good page title', DESC), 'b.md': page('Another good title', DESC.replace('sensible', 'fine')), 'c.md': page('Third good page title', DESC.replace('sensible', 'clear'))});
+    gitIn(root, 'init', '-q', '-b', 'main');
+    gitIn(root, 'add', '.');
+    gitIn(root, 'commit', '-q', '-m', 'base');
+    gitIn(root, 'checkout', '-q', '-b', 'feature');
+    fs.writeFileSync(path.join(root, 'docs', 'a.md'), page('A good page title', null));
+    gitIn(root, 'commit', '-q', '-am', 'branch change');
+    gitIn(root, 'checkout', '-q', 'main');
+    fs.writeFileSync(path.join(root, 'docs', 'b.md'), page('Another good title', null));
+    gitIn(root, 'commit', '-q', '-am', 'base moved on');
+    gitIn(root, 'checkout', '-q', 'feature');
+    const run = () => spawnSync('node', [script, '--root', root, '--locale', 'en', '--changed', 'main', '--json'], {encoding: 'utf8'});
+    let out = run();
+    assert.equal(out.status, 1);
+    assert.deepEqual(JSON.parse(out.stdout).en.findings.map((f) => f.file), ['docs/a.md']);
+    // An uncommitted change on the branch is still seen by a local run.
+    fs.writeFileSync(path.join(root, 'docs', 'c.md'), page('Third good page title', null));
+    out = run();
+    assert.deepEqual(JSON.parse(out.stdout).en.findings.map((f) => f.file).sort(), ['docs/a.md', 'docs/c.md']);
+});
+
+test('--changed without a value exits 2 with a clear message', () => {
+    const {spawnSync} = require('node:child_process');
+    const script = path.join(__dirname, '..', '..', 'bin', 'audit-frontmatter.js');
+    const root = makeRepo({'a.md': page('A good page title', DESC)});
+    for (const argv of [['--changed'], ['--changed', '--json'], ['--locale', 'en', '--changed']]) {
+        const run = spawnSync('node', [script, '--root', root, ...argv], {encoding: 'utf8'});
+        assert.equal(run.status, 2, argv.join(' '));
+        assert.match(run.stderr, /--changed needs a git ref/);
+    }
+});
+
+test('--locale and --extra-queries without a value also exit 2', () => {
+    const {spawnSync} = require('node:child_process');
+    const script = path.join(__dirname, '..', '..', 'bin', 'audit-frontmatter.js');
+    const root = makeRepo({'a.md': page('A good page title', DESC)});
+    assert.equal(spawnSync('node', [script, '--root', root, '--extra-queries', '--json'], {encoding: 'utf8'}).status, 2);
+    assert.equal(spawnSync('node', [script, '--root', root, '--locale', '--json'], {encoding: 'utf8'}).status, 2);
+});
+
+test('the audit CI step needs no npm install: only Node built-ins and relative requires', () => {
+    const bin = path.join(__dirname, '..', '..', 'bin');
+    const files = [path.join(bin, 'audit-frontmatter.js'), ...fs.readdirSync(path.join(bin, 'lib')).map((f) => path.join(bin, 'lib', f))];
+    for (const file of files) {
+        const specs = [...fs.readFileSync(file, 'utf8').matchAll(/\brequire\(\s*['"]([^'"]+)['"]\s*\)/g)].map((m) => m[1]);
+        for (const spec of specs) {
+            assert.ok(spec.startsWith('node:') || spec.startsWith('./') || spec.startsWith('../'), `${path.basename(file)} requires ${spec}`);
+        }
+    }
+});

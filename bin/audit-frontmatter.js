@@ -4,6 +4,7 @@
 // Audits docs titles and descriptions against docs-seo-rules (constants below).
 // Usage: node bin/audit-frontmatter.js [--locale en|de|all] [--changed <git-ref>] [--json] [--summary] [--root <dir>]
 //        [--extra-queries <json>]
+// --changed <ref> audits only the files this branch changed since it left <ref> (the merge base, plus uncommitted work).
 // --extra-queries adds guide search phrases ({slug: {en, de}} or {queries: {...}}) to the committed
 // bin/data/guide-queries.json, to audit against guides that are not released yet. Never commit that file.
 // Exit code 1 when an error finding exists.
@@ -214,27 +215,32 @@ function summarize(result) {
 
 function changedFiles(root, ref) {
     const git = (args) => execFileSync('git', args, {cwd: root, encoding: 'utf8'}).split('\n').filter(Boolean);
-    const changed = git(['diff', '--name-only', '--diff-filter=ACMR', ref, '--']);
+    // Diff against the merge base, so files that only changed on the base branch since are not audited.
+    // The working tree is included, so a local run sees uncommitted edits too.
+    const base = git(['merge-base', ref, 'HEAD'])[0];
+    const changed = git(['diff', '--name-only', '--diff-filter=ACMR', base, '--']);
     const untracked = git(['ls-files', '--others', '--exclude-standard']);
     return new Set([...changed, ...untracked]);
 }
 
 function parseArgs(argv) {
     const args = {locale: 'all', changed: null, json: false, summary: false, root: path.join(__dirname, '..'), extraQueries: null};
+    const valueOf = (i, flag, what) => {
+        const value = argv[i + 1];
+        if (value === undefined || value.startsWith('--')) throw new Error(`${flag} needs ${what}`);
+        return value;
+    };
     for (let i = 0; i < argv.length; i++) {
         const a = argv[i];
         if (a === '--json') args.json = true;
         else if (a === '--summary') args.summary = true;
-        else if (a === '--locale') args.locale = argv[++i];
-        else if (a === '--changed') args.changed = argv[++i];
-        else if (a === '--root') args.root = path.resolve(argv[++i]);
-        else if (a === '--extra-queries') args.extraQueries = argv[++i];
+        else if (a === '--locale') args.locale = valueOf(i++, a, 'a value');
+        else if (a === '--changed') args.changed = valueOf(i++, a, 'a git ref');
+        else if (a === '--root') args.root = path.resolve(valueOf(i++, a, 'a directory'));
+        else if (a === '--extra-queries') args.extraQueries = valueOf(i++, a, 'a file');
         else throw new Error(`Unknown argument: ${a}`);
     }
-    if (args.locale !== 'all' && args.locale !== undefined && !LOCALES.includes(args.locale)) throw new Error(`Unknown locale: ${args.locale}`);
-    if (args.changed === undefined) throw new Error('--changed needs a git ref');
-    if (args.locale === undefined) throw new Error('--locale needs a value');
-    if (args.extraQueries === undefined) throw new Error('--extra-queries needs a file');
+    if (args.locale !== 'all' && !LOCALES.includes(args.locale)) throw new Error(`Unknown locale: ${args.locale}`);
     return args;
 }
 
