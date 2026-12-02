@@ -153,7 +153,7 @@ function quote(value) {
 // Inserts or replaces scalar keys. Existing keys keep their position; new keys go last.
 function setKeys(text, keys) {
     const eol = text.includes('\r\n') ? '\r\n' : '\n';
-    const bom = text.charCodeAt(0) === 0xFEFF ? '﻿' : '';
+    const bom = text.charCodeAt(0) === 0xFEFF ? '\uFEFF' : '';
     const src = bom ? text.slice(1) : text;
     const entries = Object.entries(keys);
     const split = splitFrontmatter(src);

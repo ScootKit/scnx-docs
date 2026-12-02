@@ -10,11 +10,8 @@ const path = require('node:path');
 const {execFileSync} = require('node:child_process');
 const {parseDoc, effectiveTitle} = require('./lib/frontmatter');
 const {listDocFiles, docsRoot} = require('./lib/routes');
+const {TITLE_MIN_WORDS, TITLE_MAX_CHARS, DESC_MIN_CHARS, DESC_MAX_CHARS} = require('./lib/rules');
 
-const TITLE_MIN_WORDS = 3;
-const TITLE_MAX_CHARS = 48;
-const DESC_MIN_CHARS = 70;
-const DESC_MAX_CHARS = 160;
 
 const LOCALES = ['en', 'de'];
 
