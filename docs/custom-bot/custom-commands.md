@@ -1,3 +1,9 @@
+---
+title: "Custom Commands: triggers, actions, parameters"
+sidebar_label: "Custom Commands"
+description: "Lists every trigger type, action and parameter of Custom Commands, plus role requirements, sharing, importing and troubleshooting."
+---
+
 # Custom Commands
 
 Create your own commands, button interactions, modals, and message-based automations - all from the SCNX Dashboard,

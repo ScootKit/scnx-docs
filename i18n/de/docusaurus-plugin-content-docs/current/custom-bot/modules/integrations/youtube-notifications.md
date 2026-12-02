@@ -1,3 +1,9 @@
+---
+title: "YouTube-Benachrichtigungen: Videos und Streams"
+sidebar_label: "YouTube-Benachrichtigungen"
+description: "Beide Konfigurationsdateien des YouTube-Moduls: Videobenachrichtigungen mit Shorts- und Premieren-Filter, Livebenachrichtigungen mit optionaler Live-Rolle."
+---
+
 # YouTube-Benachrichtigungen
 
 Sende eine Nachricht in einen Kanal, wenn ein YouTube-Kanal ein neues Video veröffentlicht oder einen Livestream startet.

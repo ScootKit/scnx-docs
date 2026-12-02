@@ -1,3 +1,9 @@
+---
+title: "Sticky messages module: setup and settings"
+sidebar_label: "Sticky messages"
+description: "Covers the bot permissions, how a sticky message is reposted at the end of a channel, the Channel, Message and Respond to bots fields and troubleshooting."
+---
+
 # Sticky messages
 
 Let a set message always appear at the end of a channel.

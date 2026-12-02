@@ -1,3 +1,9 @@
+---
+title: "Tic Tac Toe module: usage and commands"
+sidebar_label: "Tic Tac Toe"
+description: "Covers the /tic-tac-toe command and the user context menu, how invitations and turns on the button grid work and when a game ends. No configuration needed."
+---
+
 # Tic Tac Toe
 
 Let your users play Tic-Tac-Toe against each other!

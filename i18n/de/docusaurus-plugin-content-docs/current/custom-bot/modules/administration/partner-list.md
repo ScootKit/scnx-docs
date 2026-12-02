@@ -1,3 +1,9 @@
+---
+title: "Partner-Liste: Befehle, Kategorien und Embed"
+sidebar_label: "Partner-Liste"
+description: "Referenz zum Modul Partner-Liste: die /partner-Befehle, Kategorien und Kategorie-Rollen, Embed der Liste, Benachrichtigungen per PN und gespeicherte Daten."
+---
+
 # Partner-Liste
 
 Erstelle eine Liste mit allen Partnern deines Servers - nach Kategorie sortiert.

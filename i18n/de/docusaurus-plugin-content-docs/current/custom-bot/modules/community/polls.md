@@ -1,3 +1,9 @@
+---
+title: "Umfragen-Modul: Befehle und Konfiguration"
+sidebar_label: "Umfragen"
+description: "Referenz zum Modul Umfragen: Befehle zum Erstellen und Beenden, öffentliche und anonyme Umfragen, Mehrfachauswahl, Emojis und Embed-Konfiguration."
+---
+
 # Umfragen
 
 Einfaches Modul zum Erstellen neuer Umfragen auf deinem Server!

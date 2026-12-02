@@ -1,3 +1,9 @@
+---
+title: "Temporary channels: commands and settings"
+sidebar_label: "Temporary channels"
+description: "Lists the /temp-channel commands, every configuration field, no-mic channels, the settings panel, channel archiving, needed permissions and stored data."
+---
+
 # Temporary channels
 
 Allow users to quickly create voice channels by joining a voice channel.

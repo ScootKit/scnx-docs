@@ -1,3 +1,9 @@
+---
+title: "Massenrolle-Modul: /massrole-Befehle und Rechte"
+sidebar_label: "Massenrolle"
+description: "Referenz für /massrole add, remove und remove-all mit Zielauswahl, die Kontextmenü-Aktionen für einzelne Nutzer, Adminrollen und anpassbare Antwortnachrichten."
+---
+
 # Massenrolle
 
 Einfaches Modul, um die Rollen vieler Mitglieder gleichzeitig zu verwalten.

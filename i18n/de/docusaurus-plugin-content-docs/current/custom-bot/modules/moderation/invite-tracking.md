@@ -1,3 +1,9 @@
+---
+title: "Invite-Tracking-Modul: Befehl, Log-Kanal, Daten"
+sidebar_label: "Invite-Tracking"
+description: "Beschreibt /trace-invites, den Log-Kanal für neue Beitritte, benötigte Berechtigungen und gespeicherte Einladungsdaten. Mit Hinweis zu den Discord-Richtlinien."
+---
+
 # Invite-Tracking
 
 Überprüfe, wer wen eingeladen hat

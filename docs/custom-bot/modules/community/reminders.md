@@ -1,3 +1,9 @@
+---
+title: "Reminders module: /remind-me and settings"
+sidebar_label: "Reminders"
+description: "Lists the /remind-me options, the Create Reminder context menu, snooze buttons, the Reminder-Message field, delivery troubleshooting and stored data."
+---
+
 # Reminders
 
 Let users set reminders for themselves - either via DMs or channels.

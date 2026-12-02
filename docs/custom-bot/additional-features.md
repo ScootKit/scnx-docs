@@ -1,3 +1,9 @@
+---
+title: "Custom-Bot reference: colors, durations, resets"
+sidebar_label: "Additional Custom-Bot features"
+description: "Lists the supported embed color values and duration units, and the steps to reset a module configuration or purge a module database."
+---
+
 # Additional Custom-Bot features
 
 ## Supported color values {#embed-colors}

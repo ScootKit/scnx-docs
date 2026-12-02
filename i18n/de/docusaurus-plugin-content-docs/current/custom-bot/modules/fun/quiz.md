@@ -1,3 +1,9 @@
+---
+title: "Quiz-Modul: Befehle, Fragen und Leaderboard"
+sidebar_label: "Quiz-Modul"
+description: "Alle /quiz-Befehle und Einstellungen des Quiz-Moduls: öffentliche und private Quizze, Quiz-Liste mit Fragen und Bildern, Nachrichten und Leaderboard-Kanal."
+---
+
 # Quiz-Modul
 
 Erstelle Quizze für deine Nutzer und lasse sie gegeneinander antreten.

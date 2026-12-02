@@ -1,3 +1,9 @@
+---
+title: "Globale Parameter: Bot, Server und Zeitstempel"
+sidebar_label: "Globale Parameter"
+description: "Tabellen aller globalen Parameter mit Beispielen: Bot-, Server- und Zeitstempel-Parameter, die in jedem Textfeld einer Nachrichtenkonfiguration ersetzt werden."
+---
+
 # Globale Parameter
 
 :::info

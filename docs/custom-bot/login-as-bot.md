@@ -1,3 +1,9 @@
+---
+title: "Bot Log-In: send, schedule and edit messages"
+sidebar_label: "Bot Log-In"
+description: "Covers sending, scheduling and editing messages as your bot from the dashboard, plus components, forum posts, the sent messages log and required permissions."
+---
+
 # Bot Log-In
 
 Send messages, embeds, and forum posts as your bot - directly from the SCNX Dashboard. You can also use this feature to

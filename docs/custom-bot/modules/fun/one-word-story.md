@@ -1,3 +1,9 @@
+---
+title: "One-Word Story module: commands and settings"
+sidebar_label: "One-Word Story"
+description: "Lists the /word-story commands, every configuration field, milestones, required bot permissions and stored data of the One-Word Story game module."
+---
+
 # One-Word Story
 
 Collaborative storytelling game where each member adds exactly one word at a time.

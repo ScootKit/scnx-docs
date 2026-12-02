@@ -1,3 +1,9 @@
+---
+title: "Als Bot anmelden: Nachrichten, Embeds, Planung"
+sidebar_label: "Versende Nachrichten / Embeds, Self-Rollen und mehr"
+description: "Referenz zu Als Bot anmelden: Nachrichten und Embeds senden, planen und bearbeiten, Knöpfe und Selbst-Rollen anhängen, Forenposts erstellen, Audit-Log einsehen."
+---
+
 # Versende Nachrichten / Embeds, Self-Rollen und mehr
 
 Sende Nachrichten, Embeds und Forenposts über deinen Bot - direkt aus dem SCNX-Dashboard. Du kannst diese Funktion auch nutzen, um Selbst-Rollen-Nachrichten mit Knöpfen zu erstellen.

@@ -1,3 +1,9 @@
+---
+title: "TikTok-Benachrichtigungen: Creators und Filter"
+sidebar_label: "TikTok-Benachrichtigungen"
+description: "Felder für TikTok-Creators: Kanal, Nutzername, erforderlicher Hashtag, minimale Cliplänge und Nachricht. Erklärt auch, warum Creators ihr Konto verbinden."
+---
+
 # TikTok-Benachrichtigungen
 
 Sende eine Nachricht in einen Kanal, wenn ein TikTok-Creator ein neues TikTok veröffentlicht.

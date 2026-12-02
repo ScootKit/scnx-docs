@@ -1,3 +1,9 @@
+---
+title: "Birthday-Calendar module: commands and settings"
+sidebar_label: "Birthday-Calendar"
+description: "Reference for the /birthday and /manage-birthday commands, the birthday embed, birthday role, pre-birthday notifications and every configuration tab."
+---
+
 # Birthday-Calendar
 
 Let users set their birthday and congratulate them when they have a birthday.

@@ -1,3 +1,9 @@
+---
+title: "Winter-Feiertage: Countdown, Kalender und Event"
+sidebar_label: "Winter-Feiertage"
+description: "Einstellungen für Weihnachts-Countdown, Adventskalender und Weihnachts-Event: Türchen-Belohnungen, /candycane, /giftshop, Bosse, Testmodus und Eventdaten."
+---
+
 # Winter-Feiertage
 
 Füge einen Countdown bis Weihnachten hinzu, erstelle einen Adventskalender und veranstalte ein Weihnachts-Süßigkeiten-Event auf deinem Discord, um die Feiertage zu feiern!

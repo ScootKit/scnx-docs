@@ -1,3 +1,9 @@
+---
+title: "Custom-Bot troubleshooting: errors and fixes"
+sidebar_label: "Troubleshooting Custom-Bot Issues"
+description: "Fixes for an offline bot, missing slash commands, permission and configuration problems, common error log entries and links to each module's troubleshooting."
+---
+
 # Troubleshooting Custom-Bot Issues
 
 This guide helps you resolve common issues with your SCNX Custom-Bot. If your issue is related to a specific module,

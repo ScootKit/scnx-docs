@@ -1,3 +1,9 @@
+---
+title: "Errate die Zahl: Befehle und Spielkanalmodus"
+sidebar_label: "Errate die Zahl"
+description: "Referenz zu Errate die Zahl: die /guess-the-number-Befehle, Adminrollen, Start- und Endnachricht, Höher-/Niedriger-Reaktionen und der Spielkanalmodus."
+---
+
 # Errate die Zahl
 
 Wähle eine Nummer und lass deine Nutzer diese erraten.

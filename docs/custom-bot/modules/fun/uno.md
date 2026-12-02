@@ -1,3 +1,9 @@
+---
+title: "Uno module: game rules, cards and commands"
+sidebar_label: "Uno"
+description: "Explains the /uno command and context menu, how players join and take turns, what the special cards do, the inactivity kick and the Uno! button."
+---
+
 # Uno
 
 Let your users play Uno against each other!

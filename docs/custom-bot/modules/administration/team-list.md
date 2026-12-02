@@ -1,3 +1,9 @@
+---
+title: "Staff-List module: setup and configuration"
+sidebar_label: "Staff-List"
+description: "Lists the Staff-List settings: channel, listed roles, role descriptions, name overwrites, embed options and online status. Includes troubleshooting tips."
+---
+
 # Staff-List
 
 List all your staff and explain team-roles in an always-up-to-date embed.

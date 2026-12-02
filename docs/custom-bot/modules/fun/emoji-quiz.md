@@ -1,3 +1,9 @@
+---
+title: "Emoji-Quiz module: setup and settings"
+sidebar_label: "Emoji-Quiz"
+description: "Covers the game channel setup, hints, first-letter reveals and skips with their rate limits, custom questions, the leaderboard option and stored data."
+---
+
 # Emoji-Quiz
 
 Designate a channel as an emoji-quiz channel and let your users guess emoji combinations.

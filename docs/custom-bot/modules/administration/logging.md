@@ -1,3 +1,9 @@
+---
+title: "Advanced Logging module: log types and settings"
+sidebar_label: "Advanced Logging"
+description: "Lists the server changes the bot can log, the permissions it needs and every configuration field, including log channels and ignored channels."
+---
+
 # Advanced Logging
 
 Let the bot log changes to your server in any channel.

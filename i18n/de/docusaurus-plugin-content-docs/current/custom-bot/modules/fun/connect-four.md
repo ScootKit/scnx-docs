@@ -1,3 +1,9 @@
+---
+title: "Vier gewinnt: Spielablauf und Slash-Befehl"
+sidebar_label: "Vier gewinnt"
+description: "Beschreibt den Befehl /connect-four mit der Option field_size, den Ablauf einer Partie Vier gewinnt per Buttons und den zugehörigen Kontextmenü-Befehl."
+---
+
 # Vier gewinnt
 
 Lasse deine Nutzer gegen andere Vier gewinnt spielen!

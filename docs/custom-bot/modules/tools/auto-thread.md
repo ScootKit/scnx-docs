@@ -1,3 +1,9 @@
+---
+title: "Automatic Thread-Creation: channels and settings"
+sidebar_label: "Automatic Thread-Creation"
+description: "Covers the channels, thread name and archive duration settings for automatic threads below messages, the needed permissions and troubleshooting checks."
+---
+
 # Automatic Thread-Creation
 
 Automatically creates a thread under each message that gets posted in a selected channel

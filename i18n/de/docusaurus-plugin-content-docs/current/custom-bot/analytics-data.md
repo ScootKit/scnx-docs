@@ -1,3 +1,9 @@
+---
+title: "Analytics: erfasste Daten, Speicherort, Löschung"
+sidebar_label: "Analytics: Was erfasst wird"
+description: "Listet auf, was Analytics speichert und was nie erfasst wird, wo die Daten liegen, wie lange sie bleiben und wie Abmeldung, JSON-Kopie und Löschen ablaufen."
+---
+
 # Analytics: Was erfasst wird
 
 Analytics zählt, was auf deinem Server passiert: geschriebene Nachrichten, Beitritte und Austritte, welche Kanäle genutzt werden. Diese Seite listet auf, was genau gespeichert wird, wo die Daten liegen und wie du eine Kopie bekommst oder alles löschst. Wenn ein Mitglied wissen möchte, was der Bot über es speichert, kannst du ihm einfach diese Seite schicken.

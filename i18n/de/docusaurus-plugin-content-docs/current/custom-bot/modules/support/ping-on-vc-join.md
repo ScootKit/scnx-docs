@@ -1,3 +1,9 @@
+---
+title: "Sprachkanal-Aktionen: Meldungen und Rollen"
+sidebar_label: "Sprachkanal-Aktionen"
+description: "Konfiguration für Benachrichtigungen beim Beitritt zu Sprachkanälen, Join-PN, Abklingzeit und Rollen für verbundene Nutzer. Mit benötigten Berechtigungen."
+---
+
 # Sprachkanal-Aktionen
 
 Sende Benachrichtigungen, wenn jemand einem Sprachkanal beitritt, und vergib Rollen an Nutzer, die mit Sprachkanälen verbunden sind.

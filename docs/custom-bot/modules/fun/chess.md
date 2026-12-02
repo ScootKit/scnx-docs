@@ -1,3 +1,9 @@
+---
+title: "Chess module: commands, moves and settings"
+sidebar_label: "Chess"
+description: "Reference for the Chess module: /chess commands, games against members or the AI, ways to enter moves, draw and resign, timeout settings and stored data."
+---
+
 # Chess
 
 Play chess against other server members or the AI, right in Discord!

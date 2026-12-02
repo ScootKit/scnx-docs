@@ -1,3 +1,9 @@
+---
+title: "Automatisches Löschen: Text- und Sprachkanäle"
+sidebar_label: "Automatisches Löschen"
+description: "Konfigurationsoptionen des Moduls Automatisches Löschen für Text- und Sprachkanäle: Timeout, Kanal beim Start leeren, zu behaltende Nachrichten und Bot-Rechte."
+---
+
 # Automatisches Löschen
 
 Mit diesem Modul kannst du Nachrichten nach einer bestimmten Zeit löschen lassen, um den Kanal sauber zu halten.

@@ -1,3 +1,9 @@
+---
+title: "Commands page: toggles, labels and limits"
+sidebar_label: "Commands"
+description: "Reference for the Commands page: turning Slash, User and Message commands on or off, renaming context-menu commands, saving rules and troubleshooting."
+---
+
 # Commands
 
 Turn your enabled modules' built-in commands on or off, and rename the context-menu (right-click) commands your members see - all from the SCNX Dashboard.

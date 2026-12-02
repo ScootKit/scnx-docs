@@ -1,3 +1,9 @@
+---
+title: "Automatic reactions: triggers and settings"
+sidebar_label: "Automatic reactions"
+description: "Explains the channel, category, role, author and mention triggers, the emoji format, automatic replies to mentions and what to check if the bot does not react."
+---
+
 # Automatic reactions
 
 Automatically reacts with selected emojis in selected channels or if a user gets pinged.

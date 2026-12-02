@@ -1,3 +1,9 @@
+---
+title: "Duell-Modul: Spielregeln und Befehle"
+sidebar_label: "Duell"
+description: "Erklärt den Befehl /duel und die drei Aktionen Schießen, Blocken und Nachladen. Das Modul hat keine Konfigurationsdatei. Mit Ablauf einer Runde und Einladung."
+---
+
 # Duell
 
 Lasse Benutzer das Spiel "Duell" auf deinem Discord spielen.

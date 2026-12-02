@@ -1,3 +1,9 @@
+---
+title: "Live-Nachrichten: Parameter und Konfiguration"
+sidebar_label: "Live-Nachrichten"
+description: "Liste aller Parameter für Live-Nachrichten: Mitglieder, Server, Kanäle, Boosts und modulabhängige Werte. Dazu Konfiguration und Fehlerbehebung."
+---
+
 # Live-Nachrichten
 
 Sende Nachrichten mit dynamischen Server-Statistiken (Mitglieder, Boosts, Kanäle und mehr), die sich alle 5 Minuten automatisch aktualisieren.

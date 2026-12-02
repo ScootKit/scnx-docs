@@ -1,3 +1,9 @@
+---
+title: "Ping-Schutz-Modul: Regeln, Befehle und Daten"
+sidebar_label: "Ping-Schutz"
+description: "Alle Einstellungen des Ping-Schutzes: geschützte und freigestellte Nutzer, Rollen und Kanäle, AutoMod, Moderationsaktionen, Nutzer-Panel und Datenaufbewahrung."
+---
+
 # Ping-Schutz
 
 Schütze bestimmte Mitglieder und Rollen mit konfigurierbaren Moderationsaktionen vor unerwünschten Erwähnungen.

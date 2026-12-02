@@ -1,3 +1,9 @@
+---
+title: "Sammel die Codes: Befehle und Nachrichten"
+sidebar_label: "Sammel die Codes"
+description: "Referenz zum Modul Sammel die Codes: Codes erstellen und einlösen, Profil, Bestenliste, Berichte, anpassbare Nachrichten und gespeicherte Daten."
+---
+
 # Sammel die Codes
 
 Verstecke Codes und lass deine Nutzer diese sammeln

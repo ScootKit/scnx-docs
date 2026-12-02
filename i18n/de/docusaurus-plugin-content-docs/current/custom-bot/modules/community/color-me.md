@@ -1,3 +1,9 @@
+---
+title: "Color me: Befehle, Konfiguration und Nachrichten"
+sidebar_label: "Color me"
+description: "Referenz zum Modul Color me: persönliche Rollen für Server-Booster, die Befehle manage und remove, Rollenposition, Cooldown und anpassbare Nachrichten."
+---
+
 # Color me
 
 Einfaches Modul, um Nutzer, die deinen Server geboostet haben, mit einer benutzerdefinierten Rolle zu belohnen.

@@ -1,3 +1,9 @@
+---
+title: "Wirtschaftssystem: Befehle, Shop und Felder"
+sidebar_label: "Wirtschaftssystem"
+description: "Alle Befehle und Konfigurationsfelder des Wirtschaftssystems: Geld verdienen, Bank, Shop, Bestenliste, Message-Drops, Admin-Befehle und Modul-Nachrichten."
+---
+
 # Wirtschaftssystem
 
 Ein einfaches Wirtschaftssystem, das ein Shop-System, Message-Drops und Befehle zum Geldverdienen enthält.

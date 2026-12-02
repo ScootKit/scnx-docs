@@ -1,3 +1,9 @@
+---
+title: "Fun-Befehle: Befehlsliste und Nachrichten"
+sidebar_label: "Fun-Befehle"
+description: "Liste der Fun-Befehle wie /hug, /kiss, /slap, /pat und /random samt Kontextmenü-Einträgen. Zeigt, welche Nachrichten und Bilder sich anpassen lassen."
+---
+
 # Fun-Befehle
 
 Einige Spaß-Befehle, wie /hug oder /random.

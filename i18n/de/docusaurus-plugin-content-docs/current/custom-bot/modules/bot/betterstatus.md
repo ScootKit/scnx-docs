@@ -1,3 +1,9 @@
+---
+title: "Betterstatus: Intervall- und Beitritts-Status"
+sidebar_label: "Betterstatus"
+description: "Konfigurationsfelder des Moduls Betterstatus: Intervallstatus, Aktivitätstyp, Botstatus, Status bei Nutzerbeitritt und Streamlink. Dazu typische Fehler."
+---
+
 # Betterstatus
 
 Gibt dir mehr Möglichkeiten, um deinen Status noch besser zu machen - ändere ihn, wenn jemand beitritt, ändere ihn alle

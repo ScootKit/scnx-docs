@@ -1,3 +1,9 @@
+---
+title: "Count-Game module: settings and milestones"
+sidebar_label: "Count-Game"
+description: "Lists the counting channel settings, math expressions, deletion protection, the strike options for wrong messages, milestone rewards and stored data."
+---
+
 # Count-Game
 
 Allow your users to count together.

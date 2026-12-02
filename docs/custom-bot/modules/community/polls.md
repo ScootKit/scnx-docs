@@ -1,3 +1,9 @@
+---
+title: "Polls module: commands, settings and stored data"
+sidebar_label: "Polls"
+description: "Reference for creating and ending polls: command options such as duration, public and max-selections, emoji and embed settings, and what is stored per vote."
+---
+
 # Polls
 
 Simple module to create fresh polls on your server!

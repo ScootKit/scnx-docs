@@ -1,3 +1,9 @@
+---
+title: "Live Messages module: parameters and setup"
+sidebar_label: "Live Messages"
+description: "Full list of parameters for member, server, channel, boost and module statistics in auto-updating messages, with setup steps and the two configuration fields."
+---
+
 # Live Messages
 
 Send messages with dynamic server stats (members, boosts, channels, and more) that automatically update every 5 minutes.

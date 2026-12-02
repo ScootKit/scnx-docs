@@ -1,3 +1,9 @@
+---
+title: "Wichteln-Modul: Ablauf, Befehle und Termine"
+sidebar_label: "Wichteln"
+description: "Alles zum Wichteln-Modul: Anmeldung mit Wunschzettel, Auslosung, Arten der Übergabe, Geschenknachrichten, Termine, /wichteln-Befehle und Konfigurationsprobleme."
+---
+
 # Wichteln
 
 Veranstalte Wichteln auf deinem Server: Mitglieder melden sich an, bekommen zufällig eine Person zum Beschenken zugelost und übergeben ihre Geschenke per anonymer Geschenknachricht oder mit Buttons für verschickt und erhalten.

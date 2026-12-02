@@ -1,3 +1,9 @@
+---
+title: "Minecraft-Serverstatus: Statuskanal und Optionen"
+sidebar_label: "Minecraft-Serverstatus"
+description: "Felder des Moduls Minecraft-Serverstatus: Server-Adresse für Java und Bedrock, Statuskanal, Statusnachricht sowie Hilfe, wenn der Server als offline erscheint."
+---
+
 # Minecraft-Serverstatus
 
 Zeige die Spielerzahl deines Minecraft-Servers in einem Kanal an und zeige deine MOTD und mehr in einer Nachricht.

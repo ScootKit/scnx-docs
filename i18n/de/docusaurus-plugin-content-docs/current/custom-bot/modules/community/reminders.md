@@ -1,3 +1,9 @@
+---
+title: "Erinnerungen-Modul: Befehle und Konfiguration"
+sidebar_label: "Erinnerungen"
+description: "Referenz zum Modul Erinnerungen: der Befehl remind-me, Zustellung im Kanal oder per Direktnachricht, Schlummer-Buttons und die Erinnerungs-Nachricht."
+---
+
 # Erinnerungen
 
 Gibt Nutzern die Möglichkeit, sich selbst Erinnerungen zu setzen – entweder über Direktnachrichten oder Kanäle.

@@ -1,3 +1,9 @@
+---
+title: "Forum-Support-Modul: Kanäle, Tags und Schließen"
+sidebar_label: "Forum-Support"
+description: "Felder für Forum-Kanäle im Eigenen Bot: Nachricht bei Posterstellung, Schließen-Knopf, Team-Rollen, Tags und Prioritätsrollen, plus Kontextbefehl Close Thread."
+---
+
 # Forum-Support
 
 Bearbeite Supportanfragen in öffentlichen Foren - sende eine Nachricht, wenn ein neuer Thread erstellt wird, und füge einen Knopf zum Schließen des Threads hinzu.

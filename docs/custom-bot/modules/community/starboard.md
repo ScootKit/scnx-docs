@@ -1,3 +1,9 @@
+---
+title: "Starboard module: setup, settings and data"
+sidebar_label: "Starboard"
+description: "Reference for the Starboard module: channel, emoji, minimum stars, excluded roles and channels, image archival, the Star Message command and stored data."
+---
+
 # Starboard
 
 Let users highlight messages into a starboard channel by reacting.

@@ -1,3 +1,9 @@
+---
+title: "Word Chain module: commands and settings"
+sidebar_label: "Word Chain"
+description: "Lists the /word-chain commands and context menus, every configuration field, milestones, required bot permissions and stored data of the Word Chain game."
+---
+
 # Word Chain
 
 Word-association game (Szólánc / letzter-Buchstabe-Spiel) where each new word must start with the last letter of the previous word.

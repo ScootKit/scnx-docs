@@ -1,3 +1,9 @@
+---
+title: "Staff Management System: commands and settings"
+sidebar_label: "Staff Management System"
+description: "Reference for infractions, suspensions, promotions, staff reviews, shifts and quotas, LoA and RA requests, staff profiles and activity checks, with commands."
+---
+
 # Staff Management System
 
 A powerful, highly customizable staff management system designed to track activity, moderate personell, and maintain detailed staff records seamlessly.

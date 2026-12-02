@@ -1,3 +1,9 @@
+---
+title: "YouTube-Notifications: video and live settings"
+sidebar_label: "YouTube-Notifications"
+description: "Lists both configuration files for video upload and livestream notifications, the Shorts and premiere filters, the live role and troubleshooting steps."
+---
+
 # YouTube-Notifications
 
 Send a message to a channel when a YouTube channel publishes a new video or starts a livestream.

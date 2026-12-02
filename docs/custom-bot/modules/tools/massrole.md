@@ -1,3 +1,9 @@
+---
+title: "Massrole module: commands and settings"
+sidebar_label: "Massrole"
+description: "Lists the /massrole add, remove and remove-all commands, the single-member context menu actions, the Adminroles field and the editable response messages."
+---
+
 # Massrole
 
 Simple module to manage the roles of many members at once.

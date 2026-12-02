@@ -1,3 +1,9 @@
+---
+title: "Flaggen-Quiz: Einstellungen und Spielablauf"
+sidebar_label: "Errate die Flagge!"
+description: "Felder des Moduls Errate die Flagge: Spiel-Kanal, Schwierigkeit, Limits für erste Buchstaben und Überspringen, Bestenliste. Dazu Ablauf und Fehlerbehebung."
+---
+
 # Errate die Flagge!
 
 Lege einen Kanal als Flaggen-Raten-Kanal fest und lasse deine Benutzer Flaggen von Ländern und US-Bundesstaaten erraten.

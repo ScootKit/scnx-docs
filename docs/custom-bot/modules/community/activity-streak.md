@@ -1,3 +1,9 @@
+---
+title: "Activity Streaks module: commands and settings"
+sidebar_label: "Activity Streaks"
+description: "Reference for daily, weekly or monthly streaks: the /streak commands, staff-managed mode, streak roles, nickname display, streak restore and stored data."
+---
+
 # Activity Streaks
 
 Reward users for being active every day, week, or month with an activity score that resets if they become inactive again.

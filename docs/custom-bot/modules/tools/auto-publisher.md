@@ -1,3 +1,9 @@
+---
+title: "Automatic Publishing: modes and channel lists"
+sidebar_label: "Automatic Publishing"
+description: "Lists the publishing modes all, whitelist and blacklist, the Ignore bots option, required permissions and checks for messages that were not published."
+---
+
 # Automatic Publishing
 
 Publishes messages in announcement channels

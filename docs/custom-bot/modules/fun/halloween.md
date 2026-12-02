@@ -1,3 +1,9 @@
+---
+title: "Halloween Event module: setup and settings"
+sidebar_label: "Halloween Event"
+description: "Reference for the Halloween event: candy, /trickortreat, pumpkin spawns, /spook, boss fights, the candy shop, leaderboard, test mode and all message fields."
+---
+
 # Halloween Event
 
 Run a yearly Halloween event on your server: your members collect candy, spook each other and spend everything in a shop you set up.

@@ -1,3 +1,9 @@
+---
+title: "Voice-Channel Actions: notifications and roles"
+sidebar_label: "Voice-Channel Actions"
+description: "Reference for voice join notifications, join DMs, cooldowns and roles for members connected to voice channels, with every configuration field explained."
+---
+
 # Voice-Channel Actions
 
 Send notifications when someone joins a voice channel and assign roles to users connected to voice channels.

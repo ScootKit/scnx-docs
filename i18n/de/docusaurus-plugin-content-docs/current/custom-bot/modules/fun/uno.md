@@ -1,3 +1,9 @@
+---
+title: "Uno-Modul: Befehle, Karten und Spielablauf"
+sidebar_label: "Uno"
+description: "Referenz zum Uno-Modul: Start mit /uno, Beitritt per Knopf, Umgang mit inaktiven Spielern, Zahlen- und Sonderkarten sowie Hilfe zum Uno!-Knopf."
+---
+
 # Uno
 
 Lasse deine Nutzer gegeneinander Uno spielen!

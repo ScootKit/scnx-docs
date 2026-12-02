@@ -1,3 +1,9 @@
+---
+title: "Secret Santa module: commands and settings"
+sidebar_label: "Secret Santa"
+description: "Reference for the Secret Santa module: signup, draw, handover modes, gift messages, dates, /secret-santa commands, editable messages and configuration problems."
+---
+
 # Secret Santa
 
 Run a Secret Santa on your server: members sign up, get a giftee drawn at random, and hand over their gifts with anonymous gift messages or sent and received buttons.

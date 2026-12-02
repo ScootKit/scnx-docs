@@ -1,3 +1,9 @@
+---
+title: "Emoji-Quiz: Einstellungen und eigene Fragen"
+sidebar_label: "Emoji-Quiz"
+description: "Referenz zum Emoji-Quiz: Spiel-Kanal, Limits für Tipps und Überspringen, Bestenliste, immune Rollen und das Format eigener Fragen. Mit gespeicherten Daten."
+---
+
 # Emoji-Quiz
 
 Bestimme einen Kanal als Emoji-Quiz-Kanal und lass deine Benutzer Emoji-Kombinationen erraten.

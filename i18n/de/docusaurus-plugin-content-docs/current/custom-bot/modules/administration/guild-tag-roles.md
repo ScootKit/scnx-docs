@@ -1,3 +1,9 @@
+---
+title: "Server-Tag-Rollen: Einrichtung und Konfiguration"
+sidebar_label: "Server-Tag-Rollen"
+description: "Referenz zum Modul Server-Tag-Rollen: Rollen für Benutzer mit ausgerüstetem Server-Tag, Voraussetzungen, automatischer Sync und Hilfe bei fehlenden Rollen."
+---
+
 # Server-Tag-Rollen
 
 Belohne Benutzer mit Rollen, die den Tag deines Servers tragen.

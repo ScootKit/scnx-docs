@@ -1,3 +1,9 @@
+---
+title: "Name List Cleaner: character lists and settings"
+sidebar_label: "Name List Cleaner"
+description: "Reference for removing special characters from the start of nicknames: character whitelist or blacklist, exempt users, the username check and fixes."
+---
+
 # Name List Cleaner
 
 Remove special characters from the beginning of usernames to keep the member list clean and sorted.

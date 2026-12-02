@@ -1,3 +1,9 @@
+---
+title: "Winter Holidays module: setup and settings"
+sidebar_label: "Winter Holidays"
+description: "Covers the Christmas countdown, the advent calendar with door rewards and the Christmas event with /candycane, gift spawns, bosses, /giftshop and test mode."
+---
+
 # Winter Holidays
 
 Add a countdown to Christmas, create an advent calendar and run a Christmas candy event on your Discord to celebrate the holidays!

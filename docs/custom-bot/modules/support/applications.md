@@ -1,3 +1,9 @@
+---
+title: "Applications module: categories and settings"
+sidebar_label: "Applications"
+description: "Lists the /apply command, the context commands, application category fields, message and cooldown settings, troubleshooting steps and the data stored."
+---
+
 # Applications
 
 Let users apply for staff positions, partnerships, and more - with customizable questions and approval or denial workflow.

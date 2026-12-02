@@ -1,3 +1,9 @@
+---
+title: "Reaktionsrollen: Einrichtung und Konfiguration"
+sidebar_label: "Reaktionsrollen"
+description: "Referenz zum Modul Reaktionsrollen: Nachrichtenlink, Reaktionen mit Emoji und Rollen, nötige Bot-Berechtigungen und Lösungen für typische Fehler."
+---
+
 # Reaktionsrollen
 
 Lass Nutzer sich Rollen auf die gute alte Art selbst zuweisen – ganz einfach durch das Hinzufügen und Entfernen einer Reaktion.

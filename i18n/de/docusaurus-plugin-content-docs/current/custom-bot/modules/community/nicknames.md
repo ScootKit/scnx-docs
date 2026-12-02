@@ -1,3 +1,9 @@
+---
+title: "Rollen-Nicknamen: Präfixe, Suffixe und Regeln"
+sidebar_label: "Rollen-Nicknamen"
+description: "Konfiguration der Rollen-Nicknamen: Präfix- und Suffixregeln pro Rolle, Anzeigenamen erzwingen und der zentrale Nickname-Manager. Mit Lösungen für Fehler."
+---
+
 # Rollen-Nicknamen
 
 Einfaches Modul zum Bearbeiten von Benutzer-Nicknamen basierend auf Rollen.

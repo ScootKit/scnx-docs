@@ -1,3 +1,9 @@
+---
+title: "Slash-Befehle: Berechtigungen für Rollen, Kanäle"
+sidebar_label: "Berechtigungen & Slash Befehle"
+description: "Wo du in Discords Servereinstellungen festlegst, welche Rollen, Benutzer und Kanäle einen Befehl nutzen dürfen, dazu Standardberechtigungen und Synchronisation."
+---
+
 # Berechtigungen & Slash Befehle
 
 Discord stellt ein zentrales System zur Verwaltung von Slash Befehlen bereit.

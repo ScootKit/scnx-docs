@@ -1,3 +1,9 @@
+---
+title: "Namenslisten Cleaner: Zeichenlisten und Optionen"
+sidebar_label: "Namenslisten Cleaner"
+description: "Optionen zum Bereinigen von Sonderzeichen am Anfang von Nicknames: Zeichen-Whitelist oder -Blacklist, ausgenommene Benutzer und die Prüfung von Benutzernamen."
+---
+
 # Namenslisten Cleaner
 
 Entferne Sonderzeichen vom Anfang von Benutzernamen, um die Mitgliederliste sauber und sortiert zu halten.

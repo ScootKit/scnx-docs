@@ -1,3 +1,9 @@
+---
+title: "Eigener Bot: Farbwerte, Zeitangaben und Resets"
+sidebar_label: "Erweiterte Custom-Bot Funktionen"
+description: "Nachschlageseite für den Eigenen Bot: gültige Farbwerte für Embeds, Einheiten für Zeitangaben, Zurücksetzen von Modul-Konfiguration und Modul-Datenbank."
+---
+
 # Erweiterte Custom-Bot Funktionen
 
 ## Unsterstützte Farbwerte {#embed-colors}

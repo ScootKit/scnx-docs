@@ -1,3 +1,9 @@
+---
+title: "Guess the flag module: setup and settings"
+sidebar_label: "Guess the flag!"
+description: "Reference for the flag quiz: game channel setup, difficulty range, first-letter reveals and skips, leaderboard, immunity roles, troubleshooting and stored data."
+---
+
 # Guess the flag!
 
 Designate a channel as a flag guessing channel and let your users guess flags of countries and US states.

@@ -1,3 +1,9 @@
+---
+title: "Zähl-Spiel: Einstellungen, Ziele und Rechte"
+sidebar_label: "Zähl-Spiel"
+description: "Alle Felder des Zähl-Spiels: Zählkanäle, Neustart bei Fehlern, Mathe-Modus, Sperren bei falschen Nachrichten und Ziele mit Rollen. Mit Fehlerbehebung."
+---
+
 # Zähl-Spiel
 
 Ermögliche es deinen Benutzern, gemeinsam zu zählen.

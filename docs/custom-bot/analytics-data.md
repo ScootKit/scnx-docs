@@ -1,3 +1,9 @@
+---
+title: "Analytics data: what is recorded and stored"
+sidebar_label: "Analytics: what is collected"
+description: "Lists what analytics records and never records, where the data sits, how long it is kept, the member opt-out, and the options to download or delete it."
+---
+
 # Analytics: what is collected
 
 Analytics counts what happens on your server: messages sent, members joining and leaving, which channels get used. This page lists exactly what it records, where the data sits, and how to get a copy or delete it. If a member asks what the bot knows about them, you can send them this page.

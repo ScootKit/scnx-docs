@@ -1,3 +1,9 @@
+---
+title: "Eigene Befehle: Trigger, Aktionen und Parameter"
+sidebar_label: "Eigene Befehle"
+description: "Alle Bausteine der Eigenen Befehle im Überblick: Trigger-Typen, Aktions-Blöcke, Aktionen, Parameter, Befehl-Rechte sowie Teilen, Importieren und Fehlerbehebung."
+---
+
 # Eigene Befehle
 
 Erstelle deine Eigenen Befehle, Knopf-Interaktionen, Dialoge und nachrichtenbasierte Automatisierungen – alles über das SCNX-Dashboard, ganz ohne Programmieren.

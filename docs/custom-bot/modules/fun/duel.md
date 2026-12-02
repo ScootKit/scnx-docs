@@ -1,3 +1,9 @@
+---
+title: "Duel module: rules, commands and setup"
+sidebar_label: "Duel"
+description: "Explains the Shoot, Guard and Reload actions of a duel, how invitations are accepted or expire, the /duel command and its user context menu command."
+---
+
 # Duel
 
 Let users play the game "Duel" on your Discord.
