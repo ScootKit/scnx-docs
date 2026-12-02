@@ -3,17 +3,29 @@
 
 // Audits docs titles and descriptions against docs-seo-rules (constants below).
 // Usage: node bin/audit-frontmatter.js [--locale en|de|all] [--changed <git-ref>] [--json] [--summary] [--root <dir>]
+//        [--extra-queries <json>]
+// --extra-queries adds guide search phrases ({slug: {en, de}} or {queries: {...}}) to the committed
+// bin/data/guide-queries.json, to audit against guides that are not released yet. Never commit that file.
 // Exit code 1 when an error finding exists.
 
 const fs = require('node:fs');
 const path = require('node:path');
 const {execFileSync} = require('node:child_process');
 const {parseDoc, effectiveTitle} = require('./lib/frontmatter');
-const {listDocFiles, docsRoot} = require('./lib/routes');
+const {listDocFiles, docsRoot, docRoute} = require('./lib/routes');
+const {titleMatchesQuery, readQueriesFile, queriesFor, words} = require('./lib/queries');
 const {TITLE_MIN_WORDS, TITLE_MAX_CHARS, DESC_MIN_CHARS, DESC_MAX_CHARS} = require('./lib/rules');
 
 
 const LOCALES = ['en', 'de'];
+const GUIDE_LINKS_FILE = 'src/data/guide-links.json';
+const GUIDE_QUERIES_FILE = 'bin/data/guide-queries.json';
+const GUIDE_URL = /scnx\.xyz\/(?:de\/)?guides\/([a-z0-9][a-z0-9-]*)/g;
+// Per tree: how-to openings and comparison words that belong to guides, not to docs titles.
+const HOW_TO = {
+    en: {start: /^how to\b/i, words: new Set(['best', 'alternative', 'alternatives', 'vs', 'versus'])},
+    de: {start: /^wie\s/i, words: new Set(['beste', 'besten', 'bester', 'bestes', 'alternative', 'alternativen', 'gegen'])}
+};
 
 function norm(value) {
     return String(value).trim().replace(/\s+/g, ' ').toLowerCase();
@@ -36,9 +48,51 @@ function finding(ctx, rel, code, level, message) {
     return {file: ctx.prefix + rel, code, level, message};
 }
 
-function auditPage(rel, doc, ctx) {
-    if (skipReason(rel, doc)) return [];
+function isTruthy(value) {
+    return value !== undefined && value !== false && value !== 'false' && value !== '';
+}
+
+function listOf(value) {
+    if (Array.isArray(value)) return value.filter((v) => typeof v === 'string');
+    return typeof value === 'string' && value !== '' ? [value] : [];
+}
+
+/** A docs page must stay indexable at its own URL, unless it is out of the funnel (funnel: false). */
+function canonicalFindings(rel, doc, ctx) {
+    const robots = typeof doc.data.robots === 'string' ? doc.data.robots : '';
+    if (!('canonical_url' in doc.data) && !isTruthy(doc.data.noindex) && !/noindex/i.test(robots)) return [];
+    return [finding(ctx, rel, 'CANONICAL_OVERRIDE', 'error', 'canonical_url or noindex on a page that is not funnel: false')];
+}
+
+function guideFindings(rel, doc, title, ctx) {
     const out = [];
+    const locale = ctx.locale || 'en';
+    if (title !== '') {
+        for (const {slug, query} of ctx.queries || []) {
+            if (titleMatchesQuery(title, query)) {
+                out.push(finding(ctx, rel, 'CANNIBALISES_GUIDE', 'error', `Title matches the search phrase "${query}" of guide ${slug}: "${title}"`));
+            }
+        }
+        const rule = HOW_TO[locale] || HOW_TO.en;
+        const hit = rule.start.test(title) ? 'how-to opening' : words(title).find((w) => rule.words.has(w));
+        if (hit) out.push(finding(ctx, rel, 'TITLE_HOW_TO', 'error', `Title reads like a guide (${hit}): "${title}"`));
+    }
+    const linked = new Set([...(doc.body || '').matchAll(GUIDE_URL)].map((m) => m[1]));
+    const inline = new Set(listOf(doc.data.inline_guides));
+    for (const slug of linked) {
+        if (!inline.has(slug)) out.push(finding(ctx, rel, 'INLINE_GUIDE_MISMATCH', 'error', `Body links to guide ${slug} but inline_guides does not list it`));
+    }
+    for (const slug of inline) {
+        if (!linked.has(slug)) out.push(finding(ctx, rel, 'INLINE_GUIDE_MISMATCH', 'error', `inline_guides lists ${slug} but the body does not link to it`));
+    }
+    return out;
+}
+
+function auditPage(rel, doc, ctx) {
+    const reason = skipReason(rel, doc);
+    if (reason === 'funnel-false') return [];
+    if (reason) return canonicalFindings(rel, doc, ctx);
+    const out = [...canonicalFindings(rel, doc, ctx)];
     const title = effectiveTitle(doc);
     const description = str(doc.data.description);
 
@@ -67,6 +121,7 @@ function auditPage(rel, doc, ctx) {
             out.push(finding(ctx, rel, 'DESC_DUPLICATE', 'error', 'Description is used on more than one page'));
         }
     }
+    out.push(...guideFindings(rel, doc, title, ctx));
     return out;
 }
 
@@ -74,11 +129,50 @@ function prefixFor(root, locale) {
     return path.relative(root, docsRoot(root, locale)).split(path.sep).join('/') + '/';
 }
 
-function auditTree(root, locale) {
+function readEntries(root, locale) {
     const base = docsRoot(root, locale);
-    const files = listDocFiles(root, locale);
-    const entries = files.map((rel) => ({rel, doc: parseDoc(fs.readFileSync(path.join(base, rel), 'utf8'))}));
-    const ctx = {titleCounts: new Map(), descCounts: new Map(), prefix: prefixFor(root, locale)};
+    return listDocFiles(root, locale).map((rel) => ({rel, doc: parseDoc(fs.readFileSync(path.join(base, rel), 'utf8'))}));
+}
+
+function routesOf(entries) {
+    return new Set(entries.map(({rel, doc}) => docRoute(rel, doc.data, 'en')));
+}
+
+/** Checks the shipped guide-links.json against the English pages. No file, no findings. */
+function auditGuideLinks(root, routes) {
+    const file = path.join(root, GUIDE_LINKS_FILE);
+    if (!fs.existsSync(file)) return [];
+    const stale = (message) => ({file: GUIDE_LINKS_FILE, code: 'GUIDE_LINKS_STALE', level: 'error', message});
+    let links;
+    try {
+        links = JSON.parse(fs.readFileSync(file, 'utf8'));
+    } catch (error) {
+        return [stale(`guide-links.json does not parse: ${error.message}`)];
+    }
+    if (!links || typeof links !== 'object' || typeof links.docs !== 'object' || typeof links.guides !== 'object' || !Array.isArray(links.hubs)) {
+        return [stale('guide-links.json has no guides, docs and hubs')];
+    }
+    const known = routes || routesOf(readEntries(root, 'en'));
+    const out = [];
+    for (const [route, slugs] of Object.entries(links.docs)) {
+        if (!known.has(route)) out.push(stale(`docs path ${route} matches no page`));
+        for (const slug of slugs) {
+            if (!links.guides[slug]) out.push(stale(`docs path ${route} lists unknown guide ${slug}`));
+        }
+    }
+    for (const hub of links.hubs) {
+        if (![...known].some((route) => route.startsWith(hub.prefix))) out.push(stale(`hub prefix ${hub.prefix} matches no page`));
+    }
+    return out;
+}
+
+function auditTree(root, locale, options = {}) {
+    const entries = readEntries(root, locale);
+    const queryMap = {...readQueriesFile(path.join(root, GUIDE_QUERIES_FILE)), ...(options.extraQueries || {})};
+    const ctx = {
+        titleCounts: new Map(), descCounts: new Map(), prefix: prefixFor(root, locale),
+        locale, queries: queriesFor(queryMap, locale)
+    };
     const skipped = [];
     const active = [];
     for (const entry of entries) {
@@ -93,7 +187,9 @@ function auditTree(root, locale) {
         if (description !== '') ctx.descCounts.set(norm(description), (ctx.descCounts.get(norm(description)) || 0) + 1);
     }
     const findings = [];
-    for (const {rel, doc} of active) findings.push(...auditPage(rel, doc, ctx));
+    // auditPage skips most rules for skipped pages itself; canonical_url and noindex are still reported.
+    for (const {rel, doc} of entries) findings.push(...auditPage(rel, doc, ctx));
+    if (locale === 'en') findings.push(...auditGuideLinks(root, routesOf(entries)));
     return {pages: entries.length, skipped, findings};
 }
 
@@ -124,7 +220,7 @@ function changedFiles(root, ref) {
 }
 
 function parseArgs(argv) {
-    const args = {locale: 'all', changed: null, json: false, summary: false, root: path.join(__dirname, '..')};
+    const args = {locale: 'all', changed: null, json: false, summary: false, root: path.join(__dirname, '..'), extraQueries: null};
     for (let i = 0; i < argv.length; i++) {
         const a = argv[i];
         if (a === '--json') args.json = true;
@@ -132,11 +228,13 @@ function parseArgs(argv) {
         else if (a === '--locale') args.locale = argv[++i];
         else if (a === '--changed') args.changed = argv[++i];
         else if (a === '--root') args.root = path.resolve(argv[++i]);
+        else if (a === '--extra-queries') args.extraQueries = argv[++i];
         else throw new Error(`Unknown argument: ${a}`);
     }
     if (args.locale !== 'all' && args.locale !== undefined && !LOCALES.includes(args.locale)) throw new Error(`Unknown locale: ${args.locale}`);
     if (args.changed === undefined) throw new Error('--changed needs a git ref');
     if (args.locale === undefined) throw new Error('--locale needs a value');
+    if (args.extraQueries === undefined) throw new Error('--extra-queries needs a file');
     return args;
 }
 
@@ -156,10 +254,13 @@ function main(argv) {
     const args = parseArgs(argv);
     const locales = args.locale === 'all' ? LOCALES : [args.locale];
     const changed = args.changed ? changedFiles(args.root, args.changed) : null;
+    const extraQueries = args.extraQueries ? readQueriesFile(path.resolve(args.extraQueries), {required: true}) : {};
     const results = {};
     let hasError = false;
     for (const locale of locales) {
-        const result = auditTree(args.root, locale);
+        const result = auditTree(args.root, locale, {extraQueries});
+        // The guide links file is checked with the English tree; a German-only run still reports it.
+        if (locale !== 'en' && !locales.includes('en') && locale === locales[0]) result.findings.push(...auditGuideLinks(args.root));
         if (changed) {
             result.findings = result.findings.filter((f) => changed.has(f.file));
             result.skipped = result.skipped.filter((f) => changed.has(f.file));
@@ -191,6 +292,6 @@ if (require.main === module) {
 }
 
 module.exports = {
-    auditPage, auditTree, summarize, skipReason,
+    auditPage, auditTree, auditGuideLinks, summarize, skipReason,
     TITLE_MIN_WORDS, TITLE_MAX_CHARS, DESC_MIN_CHARS, DESC_MAX_CHARS
 };

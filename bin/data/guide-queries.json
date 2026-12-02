@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "queries": {
+    "create-discord-bot": {
+      "en": "create discord bot",
+      "de": "discord bot erstellen"
+    },
+    "discord-bot-with-ai": {
+      "en": "discord bot with ai",
+      "de": "discord ki bot"
+    },
+    "discord-customer-support-bot": {
+      "en": "discord bot for customer support",
+      "de": "discord bot kundensupport"
+    },
+    "discord-giveaway-bot": {
+      "en": "discord giveaway bot",
+      "de": "discord gewinnspiel bot"
+    },
+    "discord-level-bot": {
+      "en": "discord level bot",
+      "de": "discord level system bot"
+    },
+    "discord-moderation-bot": {
+      "en": "discord moderation bot",
+      "de": "discord moderation bot"
+    },
+    "discord-server-backup": {
+      "en": "discord server backup",
+      "de": "discord server backup erstellen"
+    },
+    "discord-ticket-bot": {
+      "en": "discord ticket bot",
+      "de": "discord ticket bot einrichten"
+    },
+    "discord-welcome-bot": {
+      "en": "discord welcome bot",
+      "de": "discord willkommensnachricht bot"
+    },
+    "host-discord-bot-24-7": {
+      "en": "host discord bot 24/7",
+      "de": "discord bot 24/7 hosten"
+    }
+  }
+}
