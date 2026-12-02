@@ -1,7 +1,7 @@
 ---
 sidebar_position: 8
 title: "Ausführungsverlauf & Debugging"
-description: "Sieh dir jede Ausführung deiner Flows an, finde heraus, warum eine fehlgeschlagen ist oder übersprungen wurde, und probiere einen Flow sicher mit einem Testlauf aus."
+description: "Wo du Ausführungen deiner Flows findest, was Status und Fehlercodes bedeuten und wie Testläufe ablaufen. Zum Nachschlagen, wenn ein Flow fehlschlägt."
 ---
 
 # Ausführungsverlauf & Debugging

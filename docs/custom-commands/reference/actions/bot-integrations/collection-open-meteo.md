@@ -1,6 +1,6 @@
 ---
 sidebar_position: 4
-title: "Open-Meteo weather"
+title: "Open-Meteo weather actions: places and forecast"
 sidebar_label: "Open-Meteo weather"
 description: "Find places and read the current weather and the daily forecast. No account needed."
 ---

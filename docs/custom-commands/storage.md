@@ -1,7 +1,8 @@
 ---
 sidebar_position: 7
-title: Data storage
+title: "Custom Commands data storage: fields and scopes"
 description: Keep data between runs of your flows - storage fields, scopes, and how to view, edit and clean up stored data in the dashboard.
+sidebar_label: "Data storage"
 ---
 
 # Data storage

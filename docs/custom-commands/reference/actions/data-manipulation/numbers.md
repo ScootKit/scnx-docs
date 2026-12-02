@@ -1,6 +1,6 @@
 ---
 sidebar_position: 7
-title: "Numbers"
+title: "Custom Commands: number actions"
 sidebar_label: "Numbers"
 description: "Calculate with numbers, convert text to numbers and format numbers for display."
 ---

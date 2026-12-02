@@ -1,6 +1,6 @@
 ---
 sidebar_position: 4
-title: "Nachrichtenkomponenten"
+title: "Custom Commands: Nachrichtenkomponenten-Aktionen"
 sidebar_label: "Nachrichtenkomponenten"
 description: "Baue die Bestandteile einer Nachricht, zum Beispiel Abschnitte, Galerien, Container, Buttons, Diagramme und Anhänge."
 ---

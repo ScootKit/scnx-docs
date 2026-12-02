@@ -1,6 +1,6 @@
 ---
 sidebar_position: 2
-title: "top.gg"
+title: "Custom Commands triggers: top.gg"
 sidebar_label: "top.gg"
 description: "Check votes and read stats of your bot or server listing on top.gg, and run flows when someone votes."
 ---

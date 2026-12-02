@@ -1,6 +1,6 @@
 ---
 sidebar_position: 7
-title: "Server-Einladungen"
+title: "Custom Commands: Trigger für Einladungen"
 sidebar_label: "Server-Einladungen"
 description: "Führt diesen Flow aus, wenn Einladungen deines Servers aktualisiert werden."
 ---

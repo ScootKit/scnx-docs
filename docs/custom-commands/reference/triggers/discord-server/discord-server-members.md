@@ -1,6 +1,6 @@
 ---
 sidebar_position: 4
-title: "Members"
+title: "Member triggers: joins, updates, boosts"
 sidebar_label: "Members"
 description: "Run this flow when something happens to one of your members or their roles."
 ---

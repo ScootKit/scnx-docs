@@ -1,7 +1,7 @@
 ---
 sidebar_position: 3
 title: Flows & the editor
-description: How the Custom Commands V3 flow editor works - adding a trigger and steps, passing values between steps, branches and loops, saving, turning flows on and fixing issues.
+description: "Reference for the Custom Commands V3 flow editor: trigger, steps and inputs, branches, loops and waits, saving, turning a flow on, issues and cooldowns."
 ---
 
 # Flows & the editor {#flows}

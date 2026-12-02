@@ -1,6 +1,6 @@
 ---
 sidebar_position: 5
-title: "Discord-Werte"
+title: "Custom Commands: Aktionen für Discord-Werte"
 sidebar_label: "Discord-Werte"
 description: "Arbeite mit Erwähnungen, Zeitstempeln, IDs, Nachrichtenlinks und Autocomplete-Auswahlmöglichkeiten."
 ---

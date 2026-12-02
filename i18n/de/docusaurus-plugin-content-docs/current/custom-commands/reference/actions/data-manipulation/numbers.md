@@ -1,6 +1,6 @@
 ---
 sidebar_position: 7
-title: "Zahlen"
+title: "Custom Commands: Aktionen für Zahlen"
 sidebar_label: "Zahlen"
 description: "Rechne mit Zahlen, wandle Text in Zahlen um und formatiere Zahlen für die Anzeige."
 ---

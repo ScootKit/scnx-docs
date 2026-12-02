@@ -1,7 +1,8 @@
 ---
 sidebar_position: 1
-title: "Betrieb"
+title: "Flows im Betrieb: Aktivierung, Prüfung, Daten"
 description: "Was passiert, sobald deine Flows live sind, wie du prüfst, dass sie funktionieren, und wo du dir ihre gespeicherten Daten und ihren Ausführungsverlauf ansiehst."
+sidebar_label: "Betrieb"
 ---
 
 # Betrieb

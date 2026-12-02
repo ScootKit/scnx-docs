@@ -1,6 +1,6 @@
 ---
 sidebar_position: 9
-title: "GitHub"
+title: "GitHub service actions: repos, issues, releases"
 sidebar_label: "GitHub"
 description: "Read GitHub repositories, issues, releases and users, and open issues."
 ---

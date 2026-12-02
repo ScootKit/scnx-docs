@@ -1,7 +1,8 @@
 ---
 sidebar_position: 14
-title: Troubleshooting
+title: "Custom Commands troubleshooting: checks and FAQ"
 description: What to check when a flow does nothing, fails or behaves differently than expected, with answers to common questions.
+sidebar_label: "Troubleshooting"
 ---
 
 # Troubleshooting

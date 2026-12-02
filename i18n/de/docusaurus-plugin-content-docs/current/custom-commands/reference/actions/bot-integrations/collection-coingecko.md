@@ -1,6 +1,6 @@
 ---
 sidebar_position: 5
-title: "CoinGecko"
+title: "Aktionen für CoinGecko: Preise und Top-Münzen"
 sidebar_label: "CoinGecko"
 description: "Lies Kryptowährungspreise, Münzdetails und Marktranglisten von CoinGecko."
 ---

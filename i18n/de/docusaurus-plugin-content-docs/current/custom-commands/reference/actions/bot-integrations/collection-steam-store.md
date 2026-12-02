@@ -1,6 +1,6 @@
 ---
 sidebar_position: 16
-title: "Steam-Shop"
+title: "Custom Commands: Aktionen für den Steam-Shop"
 sidebar_label: "Steam-Shop"
 description: "Lies die Shopseite eines Steam-Spiels: Preis, Beschreibung und Erscheinungsdatum. Kein Schlüssel nötig."
 ---

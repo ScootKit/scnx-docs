@@ -1,7 +1,7 @@
 ---
 sidebar_position: 3
 title: "Flows & der Editor"
-description: "So funktioniert der Flow-Editor von Custom Commands V3 - Trigger und Schritte hinzufügen, Werte zwischen Schritten weitergeben, Verzweigungen und Schleifen, speichern, Flows einschalten und Probleme beheben."
+description: "Referenz zum Flow-Editor von Custom Commands V3: Trigger, Schritte, Eingaben, Verzweigungen und Schleifen, Speichern, Validierungsfehler und Cooldowns."
 ---
 
 # Flows & der Editor {#flows}

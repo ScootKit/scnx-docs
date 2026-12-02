@@ -1,6 +1,6 @@
 ---
 sidebar_position: 9
-title: "GitHub"
+title: "Aktionen für GitHub: Repos, Issues und Releases"
 sidebar_label: "GitHub"
 description: "Lies GitHub-Repositorys, Issues, Releases und Benutzer, und eröffne Issues."
 ---

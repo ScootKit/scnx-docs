@@ -1,6 +1,6 @@
 ---
 sidebar_position: 5
-title: "Discord values"
+title: "Custom Commands: Discord value actions"
 sidebar_label: "Discord values"
 description: "Work with mentions, timestamps, IDs, message links and autocomplete choices."
 ---

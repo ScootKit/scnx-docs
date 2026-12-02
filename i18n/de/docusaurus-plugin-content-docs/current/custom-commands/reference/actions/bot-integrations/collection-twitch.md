@@ -1,6 +1,6 @@
 ---
 sidebar_position: 3
-title: "Twitch"
+title: "Custom Commands: Twitch-Aktionen für Streams"
 sidebar_label: "Twitch"
 description: "Lies Twitch-Benutzer, Streams, Kanäle, Clips und die Abonnentenzahl deines Kanals."
 ---

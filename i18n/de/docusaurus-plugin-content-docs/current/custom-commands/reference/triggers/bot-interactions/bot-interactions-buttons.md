@@ -1,6 +1,6 @@
 ---
 sidebar_position: 4
-title: "Buttons"
+title: "Custom Commands: Trigger für Buttons"
 sidebar_label: "Buttons"
 description: "Wird ausgelöst, wenn auf einen Button in einer Nachricht geklickt wird."
 ---

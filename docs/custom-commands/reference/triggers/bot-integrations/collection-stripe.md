@@ -1,6 +1,6 @@
 ---
 sidebar_position: 3
-title: "Stripe"
+title: "Custom Commands triggers: Stripe"
 sidebar_label: "Stripe"
 description: "Read Stripe customers, charges, payments and your balance, and create Checkout sessions, payment links and refunds."
 ---

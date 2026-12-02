@@ -1,6 +1,6 @@
 ---
 sidebar_position: 3
-title: "Kontextmenüs"
+title: "Custom Commands: Trigger für Kontextmenüs"
 sidebar_label: "Kontextmenüs"
 description: "Wird ausgelöst, wenn jemand einen Benutzer- oder Nachrichtenkontext-Menü-Eintrag verwendet."
 ---

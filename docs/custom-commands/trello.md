@@ -1,7 +1,8 @@
 ---
 sidebar_position: 5.6
-title: "Trello"
+title: "Trello service: operations, API key and token"
 description: "Read boards, lists and cards of your Trello account and create, update and move cards from your flows, with your own Trello API key and token."
+sidebar_label: "Trello"
 ---
 
 # Trello

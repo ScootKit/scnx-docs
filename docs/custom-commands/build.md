@@ -1,7 +1,8 @@
 ---
 sidebar_position: 1
-title: Build
+title: "Building Custom Commands flows: order and tips"
 description: How building a Custom Commands V3 automation works from start to finish, which pages to read in which order, and tips from how the editor really behaves.
+sidebar_label: "Build"
 ---
 
 # Build {#build}

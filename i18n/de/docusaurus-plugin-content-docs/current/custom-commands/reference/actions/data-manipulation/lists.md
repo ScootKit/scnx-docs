@@ -1,6 +1,6 @@
 ---
 sidebar_position: 9
-title: "Listen"
+title: "Custom Commands: Aktionen für Listen"
 sidebar_label: "Listen"
 description: "Erstelle Listen, lies Einträge, füge Einträge hinzu oder entferne sie, sortiere und kombiniere Listen."
 ---

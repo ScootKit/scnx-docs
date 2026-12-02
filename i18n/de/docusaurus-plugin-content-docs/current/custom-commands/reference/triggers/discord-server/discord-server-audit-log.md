@@ -1,6 +1,6 @@
 ---
 sidebar_position: 17
-title: "Audit-Log"
+title: "Custom Commands: Trigger für das Audit-Log"
 sidebar_label: "Audit-Log"
 description: "Führt diesen Flow aus, wenn ein neuer Audit-Log-Eintrag auf deinem Server erstellt wird."
 ---

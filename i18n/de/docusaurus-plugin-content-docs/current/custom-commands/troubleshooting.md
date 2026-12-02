@@ -1,7 +1,8 @@
 ---
 sidebar_position: 14
-title: "Fehlerbehebung"
+title: "Flow-Fehlerbehebung: Checkliste, Symptome, FAQ"
 description: "Was du prüfen solltest, wenn ein Flow nichts tut, fehlschlägt oder sich anders verhält als erwartet, mit Antworten auf häufige Fragen."
+sidebar_label: "Fehlerbehebung"
 ---
 
 # Fehlerbehebung

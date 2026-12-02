@@ -1,6 +1,6 @@
 ---
 sidebar_position: 14
-title: "AutoMod"
+title: "Custom Commands: Trigger für AutoMod"
 sidebar_label: "AutoMod"
 description: "Führt diesen Flow aus, wenn AutoMod-Regeln ausgelöst oder geändert werden."
 ---

@@ -1,7 +1,8 @@
 ---
 sidebar_position: 1
-title: "Bauen"
-description: "Wie das Bauen einer Automation mit Custom Commands V3 von Anfang bis Ende funktioniert, welche Seiten du in welcher Reihenfolge lesen solltest und Tipps dazu, wie sich der Editor wirklich verhält."
+title: "Custom Commands: Vorgehen, Lesefolge und Tipps"
+description: "Einstieg ins Bauen mit Custom Commands V3: die Reihenfolge der Doku-Seiten, das Vorgehen vom Trigger bis zum Einschalten und Tipps zum Flow-Editor."
+sidebar_label: "Bauen"
 ---
 
 # Bauen {#build}

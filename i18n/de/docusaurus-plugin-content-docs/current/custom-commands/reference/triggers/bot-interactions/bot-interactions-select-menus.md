@@ -1,6 +1,6 @@
 ---
 sidebar_position: 5
-title: "Auswahlmenüs"
+title: "Custom Commands: Trigger für Auswahlmenüs"
 sidebar_label: "Auswahlmenüs"
 description: "Wird ausgelöst, wenn jemand eine Option aus einem Auswahlmenü auswählt."
 ---

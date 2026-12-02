@@ -1,6 +1,6 @@
 ---
 sidebar_position: 7
-title: "Minecraft accounts"
+title: "Minecraft account actions: UUID and profile"
 sidebar_label: "Minecraft accounts"
 description: "Turn Minecraft usernames into UUIDs and read the profile and skin of an account. No account needed."
 ---

@@ -1,7 +1,8 @@
 ---
 sidebar_position: 7
-title: "Google-Forms-Antworten"
+title: "Google-Forms-Antworten: Skript, Ausgaben, Limits"
 description: "Starte einen Ablauf für jede neue Antwort deines Google Formulars mit einem kleinen Apps Script, ganz ohne Google-Anmeldung."
+sidebar_label: "Google-Forms-Antworten"
 ---
 
 # Google-Forms-Antworten

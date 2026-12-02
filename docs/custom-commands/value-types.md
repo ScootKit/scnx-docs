@@ -1,6 +1,6 @@
 ---
 sidebar_position: 12
-title: "Value types"
+title: "Value types: basic types, lists and objects"
 sidebar_label: "Value types"
 description: "Every type of value that Custom Commands v3 inputs, outputs and provided values can have, with its allowed values and fields."
 ---

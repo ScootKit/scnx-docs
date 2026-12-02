@@ -1,7 +1,8 @@
 ---
 sidebar_position: 5.6
-title: "Trello"
-description: "Lies Boards, Listen und Karten deines Trello-Kontos und erstelle, ändere und verschiebe Karten aus deinen Flows, mit deinem eigenen Trello-API-Schlüssel und Token."
+title: "Trello-Dienst: Verbindung, API-Schlüssel, Token"
+description: "Trello-Dienst für Flows: verfügbare Operationen für Boards, Listen und Karten, Verbindung mit eigenem API-Schlüssel und Token, Limits und Fehlerbehebung."
+sidebar_label: "Trello"
 ---
 
 # Trello

@@ -1,6 +1,6 @@
 ---
 sidebar_position: 15
-title: "Voice"
+title: "Voice triggers: voice state and soundboard"
 sidebar_label: "Voice"
 description: "Run this flow when members move between voice channels or change voice state."
 ---

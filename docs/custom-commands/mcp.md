@@ -1,7 +1,8 @@
 ---
 sidebar_position: 5
-title: MCP Connector
-description: Connect ChatGPT or Claude to SCNX to build and debug Custom Commands v3 flows, edit your SCNX Site, change the settings of your bot's built-in modules and set up your support bots.
+title: "MCP Connector: setup, areas and safety model"
+description: "Lists what an AI assistant can read and change through the SCNX MCP Connector, the requirements, the connecting steps and the safety model per area."
+sidebar_label: "MCP Connector"
 ---
 
 # MCP Connector

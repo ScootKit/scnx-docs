@@ -1,6 +1,6 @@
 ---
 sidebar_position: 3
-title: "Dropdowns"
+title: "Custom Commands: Aktionen für Dropdowns"
 sidebar_label: "Dropdowns"
 description: "Erstelle Dropdowns und ändere ihre Einstellungen, bevor du sie einer Nachricht hinzufügst."
 ---

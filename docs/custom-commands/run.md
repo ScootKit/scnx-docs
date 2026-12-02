@@ -1,7 +1,8 @@
 ---
 sidebar_position: 1
-title: Run
+title: "Running flows: after activation, checks and tips"
 description: What happens once your flows are live, how to check they work, and where to look at their stored data and run history.
+sidebar_label: "Run"
 ---
 
 # Run

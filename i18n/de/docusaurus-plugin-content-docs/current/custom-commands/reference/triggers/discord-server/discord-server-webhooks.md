@@ -1,6 +1,6 @@
 ---
 sidebar_position: 10
-title: "Discord-Webhooks"
+title: "Webhook-Trigger: Änderungen an Kanal-Webhooks"
 sidebar_label: "Discord-Webhooks"
 description: "Führt diesen Flow aus, wenn jemand einen Webhook auf deinem Server ändert."
 ---

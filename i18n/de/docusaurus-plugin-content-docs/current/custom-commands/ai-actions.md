@@ -1,7 +1,8 @@
 ---
 sidebar_position: 6
-title: "KI-Aktionen"
-description: "Nutze KI in einem Flow: Text in Kategorien einsortieren, Ja-Nein-Fragen beantworten, eine Antwort erzeugen oder typisierte Werte aus der Nachricht eines Mitglieds herausziehen."
+title: "KI-Aktionen in Custom Commands: Kosten, Grenzen"
+description: "Referenz zu den vier KI-Aktionen in Flows: was sie liefern, wenn die KI unsicher ist, was sie an AI Coins kosten, Fehlercodes, Grenzen und drei Beispiele."
+sidebar_label: "KI-Aktionen"
 ---
 
 # KI-Aktionen

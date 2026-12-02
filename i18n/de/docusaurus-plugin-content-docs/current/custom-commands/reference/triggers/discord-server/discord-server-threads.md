@@ -1,6 +1,6 @@
 ---
 sidebar_position: 9
-title: "Threads"
+title: "Thread-Trigger: Threads und Thread-Mitglieder"
 sidebar_label: "Threads"
 description: "Führt diesen Flow aus, wenn Threads auf deinem Server erstellt, gelöscht oder aktualisiert werden."
 ---

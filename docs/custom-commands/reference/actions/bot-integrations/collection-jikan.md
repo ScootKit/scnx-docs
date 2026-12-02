@@ -1,6 +1,6 @@
 ---
 sidebar_position: 6
-title: "MyAnimeList (Jikan)"
+title: "MyAnimeList (Jikan) actions: anime and manga"
 sidebar_label: "MyAnimeList (Jikan)"
 description: "Search anime and manga on MyAnimeList and read their details and the top list, through the free Jikan API. No account needed."
 ---

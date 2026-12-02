@@ -1,6 +1,6 @@
 ---
 sidebar_position: 12
-title: "Werttypen"
+title: "Werttypen: Basistypen, Listen und Objekte"
 sidebar_label: "Werttypen"
 description: "Alle Werttypen, die Eingaben, Ausgaben und bereitgestellte Werte in Custom Commands v3 haben können, mit erlaubten Werten und Feldern."
 ---

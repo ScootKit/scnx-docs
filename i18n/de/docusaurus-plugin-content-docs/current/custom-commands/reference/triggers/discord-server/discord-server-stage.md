@@ -1,6 +1,6 @@
 ---
 sidebar_position: 16
-title: "Stage-Instanzen"
+title: "Stage-Trigger: gestartet, beendet, aktualisiert"
 sidebar_label: "Stage-Instanzen"
 description: "Führt diesen Flow aus, wenn Stage-Instanzen starten, enden oder sich ändern."
 ---

@@ -1,6 +1,6 @@
 ---
 sidebar_position: 15
-title: "Sprach"
+title: "Trigger für Sprachkanäle und Soundboard-Sounds"
 sidebar_label: "Sprach"
 description: "Führt diesen Flow aus, wenn Mitglieder zwischen Sprachkanälen wechseln oder ihren Sprachzustand ändern."
 ---

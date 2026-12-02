@@ -1,7 +1,8 @@
 ---
 sidebar_position: 5.5
-title: "Shopify"
+title: "Shopify service: operations, app and connection"
 description: "Read and update the orders, products, customers and stock of your Shopify shop from your flows, with an app you create in the Shopify Dev Dashboard."
+sidebar_label: "Shopify"
 ---
 
 # Shopify

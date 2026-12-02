@@ -1,6 +1,6 @@
 ---
 sidebar_position: 3
-title: "Roles"
+title: "Role triggers: created, deleted and updated"
 sidebar_label: "Roles"
 description: "Run this flow when roles get edited, deleted or created on your server."
 ---

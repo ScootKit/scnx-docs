@@ -1,6 +1,6 @@
 ---
 sidebar_position: 5
-title: "Application commands"
+title: "Application command actions: inputs and outputs"
 sidebar_label: "Application commands"
 description: "Register, update and remove the bot's own slash and context-menu commands, both server-scoped and global."
 ---

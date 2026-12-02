@@ -1,6 +1,6 @@
 ---
 sidebar_position: 7
-title: "Minecraft-Konten"
+title: "Custom Commands: Aktionen für Minecraft-Konten"
 sidebar_label: "Minecraft-Konten"
 description: "Wandle Minecraft-Benutzernamen in UUIDs um und lies das Profil und den Skin eines Kontos. Kein Konto nötig."
 ---

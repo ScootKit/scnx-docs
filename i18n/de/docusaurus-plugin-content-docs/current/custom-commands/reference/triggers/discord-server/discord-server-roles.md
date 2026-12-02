@@ -1,6 +1,6 @@
 ---
 sidebar_position: 3
-title: "Rollen"
+title: "Rollen-Trigger: erstellt, gelöscht, aktualisiert"
 sidebar_label: "Rollen"
 description: "Führt diesen Flow aus, wenn Rollen auf deinem Server bearbeitet, gelöscht oder erstellt werden."
 ---

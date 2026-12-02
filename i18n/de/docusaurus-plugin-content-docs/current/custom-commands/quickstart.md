@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 title: "Deinen ersten Flow bauen"
-description: "Ein kurzes Tutorial, das dich von einer Vorlage zu einem funktionierenden /remind-Slash-Command in Discord führt und dir zeigt, wo du siehst, dass er gelaufen ist."
+description: "Tutorial für den ersten Flow: aus der Vorlage einen /remind-Slash-Befehl einrichten, per Testlauf prüfen, einschalten und im Ausführungsverlauf nachsehen."
 ---
 
 # Deinen ersten Flow bauen {#quickstart}

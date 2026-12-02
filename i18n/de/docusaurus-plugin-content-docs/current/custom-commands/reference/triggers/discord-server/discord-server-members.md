@@ -1,6 +1,6 @@
 ---
 sidebar_position: 4
-title: "Mitglieder"
+title: "Custom Commands: Trigger für Mitglieder"
 sidebar_label: "Mitglieder"
 description: "Führt diesen Flow aus, wenn sich etwas mit einem deiner Mitglieder oder deren Rollen ereignet."
 ---

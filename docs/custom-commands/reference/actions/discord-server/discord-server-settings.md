@@ -1,6 +1,6 @@
 ---
 sidebar_position: 18
-title: "Server settings"
+title: "Custom Commands actions: server settings"
 sidebar_label: "Server settings"
 description: "Update your server's name, icon, verification level and other settings."
 ---

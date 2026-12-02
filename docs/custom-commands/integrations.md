@@ -1,7 +1,8 @@
 ---
 sidebar_position: 5
-title: "Integrations"
+title: "Custom Commands integrations: requests and hooks"
 description: "Let your flows talk to other services - HTTP requests, webhooks, stored connections and ready-made services such as Twitch or GitHub."
+sidebar_label: "Integrations"
 ---
 
 # Integrations

@@ -1,6 +1,6 @@
 ---
 sidebar_position: 11
-title: "Nachricht-Umfragen"
+title: "Umfrage-Trigger: Stimme hinzugefügt und entfernt"
 sidebar_label: "Nachricht-Umfragen"
 description: "Führt diesen Flow aus, wenn Umfragen auf deinem Server neue Stimmen erhalten."
 ---

@@ -1,6 +1,6 @@
 ---
 sidebar_position: 3
-title: "Stripe"
+title: "Custom Commands: Auslöser für Stripe-Ereignisse"
 sidebar_label: "Stripe"
 description: "Lies Stripe-Kunden, Zahlungen, Zahlungsvorgänge und dein Guthaben und erstelle Checkout-Sitzungen, Zahlungslinks und Erstattungen."
 ---

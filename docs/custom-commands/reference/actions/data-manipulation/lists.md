@@ -1,6 +1,6 @@
 ---
 sidebar_position: 9
-title: "Lists"
+title: "Custom Commands: list actions"
 sidebar_label: "Lists"
 description: "Create lists, read items, add and remove items, sort, and combine lists."
 ---

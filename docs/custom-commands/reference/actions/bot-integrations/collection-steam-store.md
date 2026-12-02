@@ -1,6 +1,6 @@
 ---
 sidebar_position: 16
-title: "Steam store"
+title: "Steam store action: game price and details"
 sidebar_label: "Steam store"
 description: "Read the store page of a Steam game: price, description and release date. No key needed."
 ---

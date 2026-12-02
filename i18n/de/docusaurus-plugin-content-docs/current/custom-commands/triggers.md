@@ -1,7 +1,8 @@
 ---
 sidebar_position: 4
-title: "Trigger"
-description: "Die Arten von Triggern, die einen Flow in Custom Commands V3 starten, wie du den richtigen wählst, welche Einstellungen jede Art hat und welche Werte sie an deine Schritte übergibt."
+title: "Trigger-Arten: Auswahl, Einstellungen und Werte"
+description: "Trigger-Arten in Custom Commands V3: Befehle, Buttons, Auswahlmenüs, Modals, Server-Ereignisse und Zeitpläne, mit ihren Einstellungen und übergebenen Werten."
+sidebar_label: "Trigger"
 ---
 
 # Trigger {#triggers}

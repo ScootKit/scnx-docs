@@ -1,7 +1,8 @@
 ---
 sidebar_position: 4
-title: Triggers
+title: "Flow triggers: kinds, settings and cooldowns"
 description: The kinds of triggers that start a Custom Commands V3 flow, how to pick the right one, the settings each kind has, and the values it hands to your steps.
+sidebar_label: "Triggers"
 ---
 
 # Triggers {#triggers}

@@ -1,6 +1,6 @@
 ---
 sidebar_position: 2
-title: "Kanäle"
+title: "Custom Commands: Trigger für Kanäle"
 sidebar_label: "Kanäle"
 description: "Führt diesen Flow aus, wenn sich etwas mit einem Kanal auf deinem Server ereignet."
 ---

@@ -1,6 +1,6 @@
 ---
 sidebar_position: 2
-title: "top.gg"
+title: "Custom Commands: Auslöser für top.gg-Stimmen"
 sidebar_label: "top.gg"
 description: "Prüfe Stimmen und lies Statistiken deines Bot- oder Servereintrags auf top.gg, und starte Flows, wenn jemand abstimmt."
 ---

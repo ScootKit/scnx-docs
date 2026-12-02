@@ -1,6 +1,6 @@
 ---
 sidebar_position: 6
-title: "Server-Nachrichten"
+title: "Nachrichten-Trigger: Nachrichten und Reaktionen"
 sidebar_label: "Server-Nachrichten"
 description: "Führt diesen Flow aus, wenn eine Nachricht gesendet, gelöscht oder aktualisiert wird."
 ---

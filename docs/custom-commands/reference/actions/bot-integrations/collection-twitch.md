@@ -1,6 +1,6 @@
 ---
 sidebar_position: 3
-title: "Twitch"
+title: "Custom Commands: Twitch actions"
 sidebar_label: "Twitch"
 description: "Read Twitch users, streams, channels, clips and the subscriber count of your channel."
 ---

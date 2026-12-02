@@ -1,6 +1,6 @@
 ---
 sidebar_position: 4
-title: "Open-Meteo-Wetter"
+title: "Custom Commands: Wetter-Aktionen mit Open-Meteo"
 sidebar_label: "Open-Meteo-Wetter"
 description: "Suche Orte und lies das aktuelle Wetter und die Tagesvorhersage. Kein Konto nötig."
 ---

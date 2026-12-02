@@ -1,6 +1,6 @@
 ---
 sidebar_position: 9
-title: "Threads"
+title: "Thread triggers: thread and thread member events"
 sidebar_label: "Threads"
 description: "Run this flow when threads on your server get created, deleted or updated."
 ---

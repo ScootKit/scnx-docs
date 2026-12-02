@@ -1,7 +1,8 @@
 ---
 sidebar_position: 7
-title: "Datenspeicher"
-description: "Behalte Daten zwischen den Ausführungen deiner Flows - Speicherfelder, Geltungsbereiche und wie du gespeicherte Daten im Dashboard ansiehst, bearbeitest und aufräumst."
+title: "Datenspeicher: Speicherfelder, Geltungsbereiche"
+description: "Speicherfelder und Geltungsbereiche im Datenspeicher von Custom Commands, dazu das Ansehen, Bearbeiten und Löschen gespeicherter Daten im Dashboard."
+sidebar_label: "Datenspeicher"
 ---
 
 # Datenspeicher

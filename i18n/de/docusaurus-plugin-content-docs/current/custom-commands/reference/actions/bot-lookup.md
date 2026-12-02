@@ -1,6 +1,6 @@
 ---
 sidebar_position: 7
-title: "Nachschlagen"
+title: "Custom Commands: Aktionen zum Abrufen per ID"
 sidebar_label: "Nachschlagen"
 description: "Rufe Benutzer, Server, Nachrichten und die Serverliste des Bots per ID ab."
 ---

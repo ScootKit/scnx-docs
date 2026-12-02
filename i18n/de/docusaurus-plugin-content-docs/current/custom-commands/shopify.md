@@ -1,7 +1,8 @@
 ---
 sidebar_position: 5.5
-title: "Shopify"
+title: "Shopify-Dienst: Verbindung, Scopes und Token"
 description: "Lies und aktualisiere Bestellungen, Produkte, Kunden und Bestände deines Shopify-Shops aus deinen Flows, mit einer App aus dem Shopify Dev Dashboard."
+sidebar_label: "Shopify"
 ---
 
 # Shopify

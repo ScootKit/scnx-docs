@@ -1,7 +1,7 @@
 ---
 sidebar_position: 6
 title: "Module & Vorlagen"
-description: "Fasse Flows von Custom Commands V3 in Modulen mit eigener Einstellungsseite, eigenem Datenspeicher und eigenen Ordnern zusammen, und starte neue Flows aus Vorlagen."
+description: "Module in Custom Commands V3: erstellen, ein- und ausschalten, Einstellungsseite gestalten, Modul-Graph lesen, duplizieren und die Liste der Vorlagen."
 ---
 
 # Module & Vorlagen {#modules}

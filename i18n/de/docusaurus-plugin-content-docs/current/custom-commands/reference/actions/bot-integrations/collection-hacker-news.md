@@ -1,6 +1,6 @@
 ---
 sidebar_position: 8
-title: "Hacker News"
+title: "Aktionen für Hacker News: Storys und Kommentare"
 sidebar_label: "Hacker News"
 description: "Lies die Top- und neuesten Hacker-News-Storys und einzelne Storys oder Kommentare. Kein Konto nötig."
 ---

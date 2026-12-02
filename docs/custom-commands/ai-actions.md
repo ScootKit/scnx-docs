@@ -1,7 +1,8 @@
 ---
 sidebar_position: 6
-title: "AI actions"
+title: "AI actions in flows: outputs, cost and limits"
 description: "Put AI into a flow: sort text into categories, answer yes or no, ask for an answer or pull typed values out of a member's message."
+sidebar_label: "AI actions"
 ---
 
 # AI actions

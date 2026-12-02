@@ -1,7 +1,8 @@
 ---
 sidebar_position: 5
-title: "Integrationen"
+title: "Integrationen in Flows: HTTP, Webhooks, Dienste"
 description: "Lass deine Flows mit anderen Diensten sprechen - HTTP-Requests, Webhooks, gespeicherte Verbindungen und vorgefertigte Dienste wie Twitch oder GitHub."
+sidebar_label: "Integrationen"
 ---
 
 # Integrationen

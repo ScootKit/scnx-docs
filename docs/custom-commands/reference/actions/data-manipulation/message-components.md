@@ -1,6 +1,6 @@
 ---
 sidebar_position: 4
-title: "Message components"
+title: "Custom Commands: message component actions"
 sidebar_label: "Message components"
 description: "Build the parts of a message, such as sections, galleries, containers, buttons, charts and attachments."
 ---

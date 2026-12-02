@@ -1,6 +1,6 @@
 ---
 sidebar_position: 5
-title: "Emojis"
+title: "Custom Commands: Trigger für Emojis"
 sidebar_label: "Emojis"
 description: "Führt diesen Flow aus, wenn sich etwas mit Emojis auf deinem Server ereignet."
 ---

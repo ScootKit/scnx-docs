@@ -1,6 +1,6 @@
 ---
 sidebar_position: 10
-title: "Nachschlagetabellen"
+title: "Custom Commands: Nachschlagetabellen-Aktionen"
 sidebar_label: "Nachschlagetabellen"
 description: "Erstelle Nachschlagetabellen und lies, setze und entferne Werte über einen Schlüssel."
 ---

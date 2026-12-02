@@ -1,6 +1,6 @@
 ---
 sidebar_position: 12
-title: "Discord-Ereignisse"
+title: "Custom Commands: Trigger für Discord-Ereignisse"
 sidebar_label: "Discord-Ereignisse"
 description: "Führt diesen Flow aus, wenn geplante Ereignisse auf deinem Server sich ändern."
 ---
