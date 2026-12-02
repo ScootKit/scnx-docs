@@ -1,6 +1,6 @@
 ---
 sidebar_position: 13
-title: "Custom Commands: Aktionen für Banns"
+title: "Custom Commands: Aktionen für Bans"
 sidebar_label: "Banns"
 description: "Referenz der Bann-Aktionen mit Eingaben und benötigten Berechtigungen: Mitglieder bannen, Benutzer nach ID bannen oder entbannen und Banne des Servers abrufen."
 ---

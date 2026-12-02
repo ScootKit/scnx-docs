@@ -516,7 +516,7 @@
       "description": "Referenz der AutoMod-Aktionen mit Eingaben und Ausgaben: AutoMod-Regeln erstellen, aktualisieren, löschen und abrufen sowie AutoMod-Aktionen zusammenstellen."
     },
     "custom-commands/reference/actions/discord-server/discord-server-bans.md": {
-      "title": "Custom Commands: Aktionen für Banns",
+      "title": "Custom Commands: Aktionen für Bans",
       "description": "Referenz der Bann-Aktionen mit Eingaben und benötigten Berechtigungen: Mitglieder bannen, Benutzer nach ID bannen oder entbannen und Banne des Servers abrufen."
     },
     "custom-commands/reference/actions/discord-server/discord-server-channels.md": {
@@ -569,7 +569,7 @@
     },
     "custom-commands/reference/actions/discord-server/discord-server-voice.md": {
       "title": "Custom Commands: Aktionen für Sprachkanäle",
-      "description": "Aktionen für Mitglieder in Sprachkanälen: verschieben, trennen, stummschalten, taub schalten und im Stage-Kanal unterdrücken, mit benötigter Berechtigung."
+      "description": "Aktionen für Mitglieder in Sprachkanälen: verschieben, trennen, stummschalten, taubschalten und im Stage-Kanal unterdrücken, mit benötigter Berechtigung."
     },
     "custom-commands/reference/actions/discord-server/discord-server-webhooks.md": {
       "title": "Custom Commands: Aktionen für Discord-Webhooks",
@@ -628,7 +628,7 @@
       "description": "Führt diesen Flow aus, wenn AutoMod-Regeln ausgelöst oder geändert werden."
     },
     "custom-commands/reference/triggers/discord-server/discord-server-bans.md": {
-      "title": "Custom Commands: Trigger für Banns",
+      "title": "Custom Commands: Trigger für Bans",
       "description": "Führt diesen Flow aus, wenn jemand auf deinem Server gebannt oder entbannt wird."
     },
     "custom-commands/reference/triggers/discord-server/discord-server-channels.md": {

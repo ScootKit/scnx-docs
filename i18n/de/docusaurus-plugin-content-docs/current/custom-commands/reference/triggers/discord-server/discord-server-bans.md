@@ -1,6 +1,6 @@
 ---
 sidebar_position: 13
-title: "Custom Commands: Trigger für Banns"
+title: "Custom Commands: Trigger für Bans"
 sidebar_label: "Banns"
 description: "Führt diesen Flow aus, wenn jemand auf deinem Server gebannt oder entbannt wird."
 ---
