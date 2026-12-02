@@ -381,8 +381,9 @@ function gitIn(cwd, ...args) {
 test('--changed audits only what the branch changed, not what changed on the base branch since', () => {
     const {spawnSync} = require('node:child_process');
     const script = path.join(__dirname, '..', '..', 'bin', 'audit-frontmatter.js');
-    // Both pages lack a description, so whichever page is audited shows up as a finding.
-    const root = makeRepo({'a.md': page('A good page title', DESC), 'b.md': page('Another good title', DESC.replace('sensible', 'fine')), 'c.md': page('Third good page title', DESC.replace('sensible', 'clear'))});
+    // b.md is bad from the start and only fixed on main afterwards. The branch never touches it, so it must not be audited.
+    // A plain two-dot diff against main would list it (the branch still has the bad copy) and report an extra finding.
+    const root = makeRepo({'a.md': page('A good page title', DESC), 'b.md': page('Another good title', null), 'c.md': page('Third good page title', DESC.replace('sensible', 'clear'))});
     gitIn(root, 'init', '-q', '-b', 'main');
     gitIn(root, 'add', '.');
     gitIn(root, 'commit', '-q', '-m', 'base');
@@ -390,7 +391,7 @@ test('--changed audits only what the branch changed, not what changed on the bas
     fs.writeFileSync(path.join(root, 'docs', 'a.md'), page('A good page title', null));
     gitIn(root, 'commit', '-q', '-am', 'branch change');
     gitIn(root, 'checkout', '-q', 'main');
-    fs.writeFileSync(path.join(root, 'docs', 'b.md'), page('Another good title', null));
+    fs.writeFileSync(path.join(root, 'docs', 'b.md'), page('Another good title', DESC.replace('sensible', 'fine')));
     gitIn(root, 'commit', '-q', '-am', 'base moved on');
     gitIn(root, 'checkout', '-q', 'feature');
     const run = () => spawnSync('node', [script, '--root', root, '--locale', 'en', '--changed', 'main', '--json'], {encoding: 'utf8'});
