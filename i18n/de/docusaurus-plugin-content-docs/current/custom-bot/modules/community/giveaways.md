@@ -2,6 +2,7 @@
 title: "Gewinnspiele-Modul: Befehle und Konfiguration"
 sidebar_label: "Gewinnspiele"
 description: "Referenz zum Gewinnspiele-Modul: Teilnahmebedingungen, die Befehle /gmanage und /gmessages, Modul-Konfiguration, Nachrichten und gespeicherte Daten."
+inline_guides: [discord-giveaway-bot]
 ---
 
 # Gewinnspiele

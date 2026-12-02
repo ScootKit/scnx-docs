@@ -2,6 +2,7 @@
 sidebar_position: 1
 title: Über das Ticket-System
 description: Ein leistungsstarkes kanalbasiertes Discord-Ticket-System mit Claiming, Auto-Close, Formularen, Feedback, Statistiken und mehr  - powered by SCNX.
+inline_guides: [discord-customer-support-bot]
 ---
 
 # Über das Ticket-System
