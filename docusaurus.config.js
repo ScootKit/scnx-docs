@@ -55,7 +55,7 @@ function slimChangelogs(changelogs, locale) {
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
-    title: 'SCNX Documentation',
+    title: 'SCNX Docs',
     favicon: 'img/favicon.ico',
     url: 'https://docs.scnx.xyz',
     baseUrl: '/',
@@ -183,6 +183,7 @@ const config = {
                         label: 'CCV3 (beta)'
                     },
                     {to: 'blog', label: 'News', position: 'right'},
+                    {label: 'Start free', href: 'https://scnx.app/', position: 'right', className: 'navbar-cta'},
                     {
                         type: 'localeDropdown',
                         position: 'right'

@@ -1,8 +1,9 @@
 import React, {useState, useMemo} from 'react';
 import Link from '@docusaurus/Link';
+import Head from '@docusaurus/Head';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
-import Translate from '@docusaurus/Translate';
+import Translate, {translate} from '@docusaurus/Translate';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import {faRobot, faHeadset, faLink, faRocket, faArrowRight, faGear, faUserShield, faShieldCheck, faChartLine, faBoxArchive, faKey, faTicket, faNewspaper, faComments, faUsers, faWandMagicSparkles, faBolt} from '@fortawesome/pro-solid-svg-icons';
 import {faDiscord} from '@fortawesome/free-brands-svg-icons';
@@ -393,8 +394,14 @@ function HelpBanner() {
 }
 
 export default function Home() {
+    // Set in full here: Layout's own title prop would append " | SCNX Docs" and push the home title over 60 characters.
+    const homeTitle = translate({id: 'home.title', message: 'SCNX Docs - guides and references for Discord bots'});
     return (
         <Layout description="SCNX Documentation  - guides, tutorials, and references for building Discord bots and managing servers.">
+            <Head>
+                <title>{homeTitle}</title>
+                <meta property="og:title" content={homeTitle}/>
+            </Head>
             <SearchHero/>
             <main className={styles.main}>
                 <div className={styles.container}>

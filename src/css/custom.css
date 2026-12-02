@@ -644,3 +644,28 @@ input[type=text] {
         transform: none;
     }
 }
+
+/* "Start free" button in the desktop navbar. In the mobile menu it stays a normal link. */
+.navbar__link.navbar-cta {
+    padding: 0.35rem 0.9rem;
+    margin-left: 0.25rem;
+    border-radius: var(--ifm-button-border-radius);
+    background: var(--ifm-color-primary);
+    color: var(--ifm-navbar-background-color);
+    font-weight: var(--ifm-font-weight-semibold);
+    white-space: nowrap;
+}
+
+.navbar__link.navbar-cta:hover {
+    background: var(--ifm-color-primary-dark);
+    color: var(--ifm-navbar-background-color);
+}
+
+.navbar__link.navbar-cta:focus-visible {
+    outline: 2px solid var(--ifm-color-primary);
+    outline-offset: 2px;
+}
+
+.navbar__link.navbar-cta svg {
+    display: none;
+}

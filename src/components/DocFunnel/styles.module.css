@@ -1,0 +1,69 @@
+.panel {
+  margin-top: 2rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-global-radius);
+  background: var(--ifm-background-surface-color);
+}
+
+.matches {
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--ifm-color-emphasis-300);
+}
+
+.heading {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  font-weight: var(--ifm-font-weight-bold);
+}
+
+.list {
+  margin: 0 0 0.5rem;
+  padding-left: 1.25rem;
+}
+
+.hub {
+  margin: 0;
+}
+
+.link {
+  color: var(--ifm-color-primary);
+  overflow-wrap: anywhere;
+}
+
+.link:focus-visible,
+.button:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.ctaText {
+  flex: 1 1 18rem;
+  margin: 0;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.button {
+  flex: 0 0 auto;
+  padding: 0.5rem 1rem;
+  border-radius: var(--ifm-button-border-radius);
+  background: var(--ifm-color-primary);
+  color: var(--ifm-background-color);
+  font-weight: var(--ifm-font-weight-semibold);
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--ifm-color-primary-dark);
+  color: var(--ifm-background-color);
+  text-decoration: none;
+}

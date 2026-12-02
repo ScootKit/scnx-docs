@@ -102,3 +102,16 @@ test('lookup.js has no Node-only requires (it is bundled for the browser)', () =
     const src = require('node:fs').readFileSync(require.resolve('../../src/funnel/lookup'), 'utf8');
     assert.ok(!/require\(/.test(src));
 });
+
+test('ctaHref works for the Italian locale', () => {
+    assert.equal(ctaHref('it', '/docs/scnx/guilds/plans/'), 'https://scnx.app/it?ref=docs-scnx');
+});
+
+test('DocFunnel takes its rules from the lookup module instead of inlining them', () => {
+    const src = require('node:fs').readFileSync(require.resolve('../../src/components/DocFunnel/index.js'), 'utf8');
+    assert.match(src, /import\s*\{[^}]*\bfunnelFor\b[^}]*\}\s*from\s*'@site\/src\/funnel\/lookup'/);
+    assert.match(src, /import\s*\{[^}]*\bctaHref\b[^}]*\}\s*from\s*'@site\/src\/funnel\/lookup'/);
+    assert.match(src, /import\s*\{[^}]*\bnormalizeDocPath\b[^}]*\}\s*from\s*'@site\/src\/funnel\/lookup'/);
+    assert.match(src, /@site\/src\/data\/guide-links\.json/);
+    assert.ok(!/bin\/data/.test(src));
+});
