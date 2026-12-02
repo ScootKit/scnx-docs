@@ -1,7 +1,8 @@
 ---
 sidebar_position: 3
-title: Eigene Domains
+title: "Eigene Domains in SCNX Sites: DNS und Prüfung"
 description: Verbinde deine eigene Domain mit deiner SCNX-Website - die zwei nötigen DNS-Einträge, wie du sie bei deinem Anbieter anlegst und wie die Prüfung abläuft.
+sidebar_label: "Eigene Domains"
 ---
 
 # Eigene Domains

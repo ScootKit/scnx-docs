@@ -1,5 +1,8 @@
 ---
 sidebar_position: 1
+title: "SCNX Toolbox: timestamp, level XP, GLink tools"
+sidebar_label: "Toolbox"
+description: "Covers the Timestamp-Generator and its formats, the Level-XP-Calculator and the GLink-Generator. Read it before you use one of the tools."
 ---
 
 # Toolbox

@@ -1,7 +1,8 @@
 ---
 sidebar_position: 2
-title: Der Editor-Arbeitsbereich
-description: Eine Tour durch den SCNX-Sites-Editor - Seiten, Navigation, Blöcke, Inline-Textbearbeitung, Designs, Autosave, Rückgängig/Wiederherstellen, Vorschau und Veröffentlichen.
+title: "SCNX Sites Editor: Seiten, Blöcke und Design"
+description: "Referenz zum Editor von SCNX Sites: Aufbau, Seiten, Navigation, Block-Katalog, Design, Autosave, Vorschau und Veröffentlichen. Zum Nachschlagen der Optionen."
+sidebar_label: "Der Editor-Arbeitsbereich"
 ---
 
 # Der Editor-Arbeitsbereich

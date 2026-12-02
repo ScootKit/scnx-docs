@@ -1,7 +1,8 @@
 ---
 displayed_sidebar: null
-title: WhatsApp-Verifizierungs-Betrug
-description: SCNX versendet niemals Verifizierungscodes über WhatsApp. Wenn du einen erhalten hast, der angeblich von SCNX stammt, ist er nicht von uns – hier erfährst du, was du tun solltest.
+title: "Betrug per WhatsApp-Code: Erkennen und Melden"
+description: "SCNX verschickt keine Verifizierungscodes über WhatsApp. Die Seite nennt die richtigen Schritte nach so einer Nachricht, die Hintergründe und Schutzmaßnahmen."
+sidebar_label: "WhatsApp-Verifizierungs-Betrug"
 ---
 
 # WhatsApp-Verifizierungs-Betrug

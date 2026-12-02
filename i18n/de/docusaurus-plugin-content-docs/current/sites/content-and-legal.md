@@ -1,7 +1,7 @@
 ---
 sidebar_position: 10
 title: Inhaltsregeln & Rechtliches
-description: Was du auf einer SCNX-Website veröffentlichen darfst und was nicht, was die automatische Inhaltsprüfung für dich bedeutet, was passiert, wenn eine Seite gemeldet oder offline genommen wird, wie du Einspruch einlegst und wann du ein Impressum und eine Datenschutzerklärung brauchst.
+description: "Regeln für Inhalte auf SCNX-Websites: automatische Prüfung, Meldungen, Offline-Schaltung und Einspruch, dazu Hinweise zu Impressum und Datenschutzerklärung."
 ---
 
 # Inhaltsregeln & Rechtliches

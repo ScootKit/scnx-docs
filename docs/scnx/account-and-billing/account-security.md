@@ -1,6 +1,8 @@
 ---
 sidebar_position: 3
-title: Account Security
+title: "Account security: 2FA, recovery codes, sudo mode"
+sidebar_label: "Account Security"
+description: "Covers two-factor authentication on your SCNX account: authenticator apps, security keys, recovery codes, the email-based reset and sudo mode."
 ---
 
 # Account Security

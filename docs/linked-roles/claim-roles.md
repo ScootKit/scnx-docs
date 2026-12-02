@@ -1,6 +1,8 @@
 ---
 sidebar_position: 3
 description: Follow this guide to claim a Linked Role that has been assigned to you.
+title: "Claiming a Linked Role: steps for members"
+sidebar_label: "How to claim a Linked Role"
 ---
 
 # How to claim a Linked Role

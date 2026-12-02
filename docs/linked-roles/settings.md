@@ -1,6 +1,8 @@
 ---
 sidebar_position: 6
 description: Explore configuration options for your Linked Roles like authorization page themes.
+title: "Linked Roles configuration: page and auth data"
+sidebar_label: "Linked Roles Configuration"
 ---
 
 # Linked Roles Configuration

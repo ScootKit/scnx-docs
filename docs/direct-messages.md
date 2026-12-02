@@ -1,3 +1,9 @@
+---
+title: "Discord direct messages: global and per server"
+sidebar_label: "Enable Direct Messages"
+description: "Lists the Discord user settings that open your direct messages for everyone or for single servers. Read it when messages from your bot do not reach you."
+---
+
 # Enable Direct Messages
 
 In this article, we explain how to enable direct messages so you can receive messages from your bot, for example.

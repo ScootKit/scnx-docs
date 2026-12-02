@@ -1,7 +1,8 @@
 ---
 sidebar_position: 9
-title: Analytics
+title: "Sites analytics: views, sources and CSV export"
 description: Page views, traffic sources, UTM campaigns, top pages, blog views, form conversion and CSV export for your SCNX site, counted without cookies.
+sidebar_label: "Analytics"
 ---
 
 # Analytics {#analytics}

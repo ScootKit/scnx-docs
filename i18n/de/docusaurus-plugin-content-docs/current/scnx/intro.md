@@ -1,5 +1,8 @@
 ---
 sidebar_position: 1
+title: "Über SCNX: Funktionen für Server und Nutzer"
+sidebar_label: "Über SCNX"
+description: "Überblick über SCNX: Funktionen für Server wie eigene Bots, Backups und Trusted-Admins, Funktionen für Nutzer und die Systeme im Hintergrund, jeweils mit Links."
 ---
 
 # Über SCNX

@@ -1,7 +1,8 @@
 ---
 sidebar_position: 1
-title: SCNX Sites
+title: "SCNX Sites: templates, access and branding"
 description: Build your Discord community its own website - a public home page with your own address on scnx.site, no code required.
+sidebar_label: "SCNX Sites"
 ---
 
 # SCNX Sites

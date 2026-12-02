@@ -1,7 +1,8 @@
 ---
 sidebar_position: 12
-title: Websuche
+title: "Websuche in SCNX Sites: Suchfeld und Umfang"
 description: Lass Besucher deine SCNX-Website durchsuchen - das Suchfeld in Navigation und Blog, die Seite /search und was durchsucht wird.
+sidebar_label: "Websuche"
 ---
 
 # Websuche {#search}

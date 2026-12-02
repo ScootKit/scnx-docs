@@ -1,7 +1,8 @@
 ---
 sidebar_position: 4
-title: Forms
-description: Build forms on your SCNX site - question types, bot protection, consent, opening and closing, the answers inbox, retention, CSV export, Discord notifications and visitor privacy.
+title: "Sites forms: questions, answers and privacy"
+description: "Reference for forms on SCNX Sites: question types, bot protection, consent, the answers inbox, retention, CSV export, Discord notifications and privacy."
+sidebar_label: "Forms"
 ---
 
 # Forms

@@ -1,5 +1,7 @@
 ---
 description: Das Einrichten von Verknüpften Rollen kann ein paar Minuten dauern, aber mit dieser Anleitung kannst du ganz einfach loslegen.
+title: "Verknüpfte Rollen: Schritte der Einrichtung"
+sidebar_label: "Verknüpfte Rollen auf deinem Discord einrichten"
 ---
 
 # Verknüpfte Rollen auf deinem Discord einrichten

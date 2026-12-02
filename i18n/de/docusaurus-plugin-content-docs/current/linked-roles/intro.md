@@ -1,6 +1,8 @@
 ---
 sidebar_position: 1
 description: Verknüpfte Rollen ermöglichen es dir, die Rolle eines Nutzers direkt neben seinem Benutzernamen im Chat anzuzeigen.
+title: "Verknüpfte Rollen: Überblick und Funktionsweise"
+sidebar_label: "Über verknüpfte Rollen"
 ---
 
 # Über verknüpfte Rollen

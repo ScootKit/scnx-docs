@@ -1,6 +1,8 @@
 ---
 unlisted: true
-title: SCNX Care
+title: "SCNX Care: vouchers and accommodations"
+sidebar_label: "SCNX Care"
+description: "Explains how a Care Voucher works, which accommodations you can choose from and how to redeem it. Read it when you received a Care email."
 ---
 
 # SCNX Care

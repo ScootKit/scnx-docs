@@ -1,7 +1,8 @@
 ---
 sidebar_position: 9
-title: Statistiken
+title: "SCNX Sites Statistiken: Aufrufe, Quellen und UTM"
 description: Seitenaufrufe, Traffic-Quellen, UTM-Kampagnen, Top-Seiten, Blog-Aufrufe, Formular-Conversion und CSV-Export für deine SCNX-Website, ohne Cookies gezählt.
+sidebar_label: "Statistiken"
 ---
 
 # Statistiken {#analytics}

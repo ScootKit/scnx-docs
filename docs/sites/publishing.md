@@ -1,7 +1,7 @@
 ---
 sidebar_position: 11
 title: Publishing & going live
-description: How publishing works on SCNX Sites - drafts, the publish popover, what needs a publish and what is live, previews, version history and rollback, maintenance mode and deleting a site.
+description: "How a draft goes live on SCNX Sites: the publish popover, what needs a publish, previews, version history and rollback, maintenance mode and deleting a site."
 ---
 
 # Publishing & going live

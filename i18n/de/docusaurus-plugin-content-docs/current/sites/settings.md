@@ -1,7 +1,8 @@
 ---
 sidebar_position: 8
-title: Einstellungen
-description: Die Seite Einstellungen von SCNX Sites mit allgemeinen Angaben, Suche & Teilen, rechtliche Angaben, Bot-Schutz, Wartungsmodus, Branding und das Löschen deiner Website.
+title: "SCNX Sites Einstellungen: Karten und Felder"
+description: "Alle Karten der Einstellungen von SCNX Sites: Allgemein, Suche & Teilen, Rechtliche Angaben, Bot-Schutz, Wartungsmodus, Branding und Gefahrenzone."
+sidebar_label: "Einstellungen"
 ---
 
 # Einstellungen {#settings}

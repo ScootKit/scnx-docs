@@ -1,7 +1,8 @@
 ---
 sidebar_position: 3
-title: Custom domains
+title: "Sites custom domains: DNS records and status"
 description: Connect your own domain to your SCNX site - the two DNS records you need, how to add them at your provider, and how verification works.
+sidebar_label: "Custom domains"
 ---
 
 # Custom domains

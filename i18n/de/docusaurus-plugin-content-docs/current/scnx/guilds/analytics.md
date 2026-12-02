@@ -1,5 +1,8 @@
 ---
 sidebar_position: 2
+title: "Server-Statistiken: Karten, Befehle, Datenschutz"
+sidebar_label: "Server-Statistiken"
+description: "Referenz zu den Server-Statistiken: Aktivierung, Dashboard-Karten, Layout, Server Wrapped, Slash-Befehle, Abmeldung für Mitglieder, Datenexport, Fehlerbehebung."
 ---
 
 # Server-Statistiken

@@ -1,5 +1,8 @@
 ---
 sidebar_position: 1
+title: "About SCNX: features for servers and users"
+sidebar_label: "About SCNX"
+description: "An overview of what SCNX offers for Discord servers and for users, from the Custom Bot and Support Bot to Backups, with links to each area's documentation."
 ---
 
 # About SCNX

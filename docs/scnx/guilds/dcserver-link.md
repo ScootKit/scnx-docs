@@ -1,5 +1,8 @@
 ---
 sidebar_position: 4
+title: "dcserver.link: vanity URL setup and disputes"
+sidebar_label: "dcserver.link"
+description: "Covers setting up and changing the dcserver.link URL of your server, how invites are generated and how URL disputes are handled."
 ---
 
 # dcserver.link

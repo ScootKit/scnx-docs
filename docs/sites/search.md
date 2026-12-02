@@ -1,7 +1,8 @@
 ---
 sidebar_position: 12
-title: Site search
+title: "Site search: switch, /search page and scope"
 description: Let visitors search your SCNX site - the search box in your navbar and blog, the /search page, and what is searched.
+sidebar_label: "Site search"
 ---
 
 # Site search {#search}

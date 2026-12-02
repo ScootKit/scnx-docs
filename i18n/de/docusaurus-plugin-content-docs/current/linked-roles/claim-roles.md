@@ -1,6 +1,8 @@
 ---
 sidebar_position: 3
 description: Folge dieser Anleitung, um eine verknüpfte Rolle zu beanspruchen, die dir zugewiesen wurde.
+title: "Verknüpfte Rolle: Beanspruchen und Entfernen"
+sidebar_label: "So beanspruchst du eine verknüpfte Rolle"
 ---
 
 # So beanspruchst du eine verknüpfte Rolle

@@ -1,6 +1,8 @@
 ---
 description: Using Linked Roles can be complicated and it's easy to run into issues.
 sidebar_position: 5
+title: "Linked Roles troubleshooting: errors and fixes"
+sidebar_label: "Troubleshooting"
 ---
 
 # Troubleshooting

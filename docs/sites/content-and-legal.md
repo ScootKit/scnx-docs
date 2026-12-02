@@ -1,7 +1,7 @@
 ---
 sidebar_position: 10
 title: Content rules & legal
-description: What you can and can't publish on an SCNX site, what the automatic content check means for you, what happens when a page is reported or taken offline, how to appeal, and when you need an imprint and a privacy policy.
+description: "What you may publish on an SCNX site, how the automatic content check, reports, takedowns and appeals work, and when you need an imprint and a privacy policy."
 ---
 
 # Content rules & legal

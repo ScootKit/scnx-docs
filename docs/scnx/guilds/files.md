@@ -1,7 +1,8 @@
 ---
 sidebar_position: 6
-title: File Storage
-description: A shared file library for your Discord server - upload images, audio, video, and documents, generate them with AI, and reuse them across your Custom Bot, Support Bot, and team workflows.
+title: "File Storage: uploads, AI files and limits"
+description: "Lists how files reach your server library, the upload formats, tags, search and filters, and how deleting works. Read it when you manage shared files."
+sidebar_label: "File Storage"
 ---
 
 # Guild File Storage {#guild-file-storage}

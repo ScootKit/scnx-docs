@@ -1,7 +1,7 @@
 ---
 sidebar_position: 11
 title: Veröffentlichen & Live gehen
-description: Wie das Veröffentlichen bei SCNX Sites funktioniert - Entwürfe, das Veröffentlichen-Popover, was eine Veröffentlichung braucht und was live ist, Vorschau, Versionsverlauf und Zurücksetzen, Wartungsmodus und das Löschen einer Website.
+description: "Entwurf und Live-Version in SCNX Sites: das Veröffentlichen-Popover, was sofort live ist, Vorschau-Link, Versionsverlauf, Wartungsmodus und Löschen."
 ---
 
 # Veröffentlichen & Live gehen

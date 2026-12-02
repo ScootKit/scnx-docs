@@ -1,7 +1,8 @@
 ---
 sidebar_position: 7
-title: Ankündigungsleiste, Weiterleitungen & Link-in-Bio
+title: "SCNX Sites: Ankündigungsleiste, Weiterleitungen"
 description: Die Ankündigungsleiste, Weiterleitungen und das kompakte Link-in-Bio-Layout in SCNX Sites.
+sidebar_label: "Ankündigungsleiste, Weiterleitungen & Link-in-Bio"
 ---
 
 # Ankündigungsleiste, Weiterleitungen & Link-in-Bio

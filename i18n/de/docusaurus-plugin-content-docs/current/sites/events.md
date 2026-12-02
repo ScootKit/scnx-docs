@@ -1,7 +1,8 @@
 ---
 sidebar_position: 6
-title: Events
+title: "Events-Block in SCNX Sites: Optionen und Anzeige"
 description: Zeige deine kommenden geplanten Discord-Events auf deiner SCNX-Website mit dem Events-Block.
+sidebar_label: "Events"
 ---
 
 # Events

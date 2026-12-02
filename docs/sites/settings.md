@@ -1,7 +1,8 @@
 ---
 sidebar_position: 8
-title: Settings
+title: "Sites settings page: general, sharing and legal"
 description: The SCNX Sites Settings page, with general details, search and sharing, legal information, bot protection, maintenance mode, branding and deleting your site.
+sidebar_label: "Settings"
 ---
 
 # Settings {#settings}

@@ -1,6 +1,8 @@
 ---
 unlisted: true
-title: SCNX Care
+title: "SCNX Care: Care-Gutscheine und Entschädigungen"
+sidebar_label: "SCNX Care"
+description: "Referenz zum Kulanzprogramm SCNX Care: Ablauf nach einem Serviceproblem, mögliche Entschädigungen, Einlösen des Care-Gutscheins und häufige Fragen dazu."
 ---
 
 # SCNX Care

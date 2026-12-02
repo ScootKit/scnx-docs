@@ -1,6 +1,9 @@
 ---
 sidebar_position: 5
 toc_max_heading_level: 3
+title: "Konto und Abrechnung: FAQ zu Zahlung und 2FA"
+sidebar_label: "Häufig gestellte Fragen"
+description: "Antworten zu Zahlungsmethoden, Abonnement, Rechnungsadresse, abgelehnten Karten, 2FA, Kontolöschung, E-Mails von SCNX und den Discord-Zugriffsrechten."
 ---
 
 # Häufig gestellte Fragen

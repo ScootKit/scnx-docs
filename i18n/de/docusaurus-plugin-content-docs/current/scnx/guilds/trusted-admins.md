@@ -1,5 +1,8 @@
 ---
 sidebar_position: 3
+title: "Trusted Admins: Berechtigungen und Ablaufzeiten"
+sidebar_label: "Trusted Admins"
+description: "Alle Trusted-Admin-Berechtigungen mit Erklärung, dazu Hinzufügen, Verwalten, Ablaufzeiten, Co-Owner-Rechte und von Administratoren verwaltete Server."
 ---
 
 # Trusted Admins

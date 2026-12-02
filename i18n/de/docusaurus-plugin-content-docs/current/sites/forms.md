@@ -1,7 +1,8 @@
 ---
 sidebar_position: 4
-title: Formulare
-description: Baue Formulare auf deiner SCNX-Website - Fragetypen, Bot-Schutz, Einwilligung, Öffnen und Schließen, der Antworten-Eingang, Aufbewahrung, CSV-Export, Discord-Benachrichtigungen und Privatsphäre der Besucher.
+title: "SCNX Sites Formulare: Fragen und Antworten"
+description: "Formulare in SCNX Sites: Fragetypen, Bot-Schutz, Einwilligung, Antworten-Eingang, Aufbewahrung, CSV-Export und Discord-Benachrichtigungen im Überblick."
+sidebar_label: "Formulare"
 ---
 
 # Formulare
