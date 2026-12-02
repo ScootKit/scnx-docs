@@ -12,9 +12,15 @@ const path = require('node:path');
 const DEFAULT_META = path.join(__dirname, '..', 'data', 'ccv3-reference-meta.json');
 const PAGE_PREFIX = 'custom-commands/';
 
-function loadMeta(file) {
+// Without `file` the default meta file is used, and it may be absent (no overrides then). A caller
+// that was handed the path explicitly (the generator's --meta) passes {required: true}: a missing file
+// then throws, so a typo cannot silently regenerate pages without their search copy.
+function loadMeta(file, {required = false} = {}) {
     const f = file || DEFAULT_META;
-    if (!fs.existsSync(f)) return {version: 1};
+    if (!fs.existsSync(f)) {
+        if (required) throw new Error(`Meta file not found: ${f}`);
+        return {version: 1};
+    }
     return JSON.parse(fs.readFileSync(f, 'utf8'));
 }
 

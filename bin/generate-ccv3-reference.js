@@ -35,7 +35,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const {DEFAULT_META, loadMeta, entryFor, applyMeta} = require('./lib/ccv3-meta');
+const {loadMeta, entryFor, applyMeta} = require('./lib/ccv3-meta');
 
 const ROOT = path.join(__dirname, '..');
 const DEFAULT_SOURCE = '/home/simonc/workspace/CustomDCBotPrivate-v3';
@@ -198,7 +198,7 @@ const SPLIT_CATEGORIES = {'actions/data-manipulation': DATA_GROUPS};
 // Args and loading
 // ---------------------------------------------------------------------------
 function parseArgs(argv) {
-    const o = {source: process.env.CCV3_SCHEMA_SOURCE || DEFAULT_SOURCE, locale: 'en', out: null, meta: DEFAULT_META};
+    const o = {source: process.env.CCV3_SCHEMA_SOURCE || DEFAULT_SOURCE, locale: 'en', out: null, meta: null};
     for (let i = 0; i < argv.length; i++) {
         const a = argv[i];
         if (a === '--source') o.source = argv[++i];
@@ -799,6 +799,8 @@ function removeStale(outDir, produced) {
 
 async function main() {
     const opts = parseArgs(process.argv.slice(2));
+    // An explicit --meta must exist; only the default meta file may be absent.
+    const meta = loadMeta(opts.meta, {required: Boolean(opts.meta)});
     const [schema, loc] = await Promise.all([
         loadJSON(opts.source, 'custom-command-data.json'),
         loadJSON(opts.source, `localized-custom-commands/${opts.locale}.json`)
@@ -810,7 +812,6 @@ async function main() {
             : path.join(ROOT, 'i18n', opts.locale, 'docusaurus-plugin-content-docs', 'current', 'custom-commands');
 
     const gen = new Generator(schema, loc, opts.locale);
-    const meta = loadMeta(opts.meta);
     const pages = [...gen.generateReferencePages(), gen.generateValueTypes()]
         .map(p => ({...p, content: applyMeta(p.content, entryFor(meta, opts.locale, p.rel))}));
     const produced = new Set(pages.map(p => p.rel));

@@ -90,3 +90,25 @@ test('every generated reference page has a meta entry', () => {
         assert.deepEqual(Object.keys(meta[locale]).sort(), generated, `${locale}: meta keys and generated pages differ`);
     }
 });
+
+test('loadMeta throws for a missing file when the path was given explicitly', () => {
+    const missing = path.join(ROOT, 'bin', 'data', 'does-not-exist.json');
+    assert.throws(() => loadMeta(missing, {required: true}), /Meta file not found: .*does-not-exist\.json/);
+});
+
+test('loadMeta with required still reads an existing file', () => {
+    assert.equal(loadMeta(DEFAULT_META, {required: true}).version, 1);
+});
+
+test('the generator CLI fails on a missing --meta file but not without --meta', () => {
+    const {spawnSync} = require('node:child_process');
+    const script = path.join(ROOT, 'bin', 'generate-ccv3-reference.js');
+    const missing = path.join(ROOT, 'bin', 'data', 'does-not-exist.json');
+    const r = spawnSync(process.execPath, [script, '--source', path.join(ROOT, 'no-such-source'), '--meta', missing], {encoding: 'utf8'});
+    assert.notEqual(r.status, 0);
+    assert.match(r.stderr, /Meta file not found/);
+    // Without --meta the run gets as far as the (also missing) source, proving the meta default is lenient.
+    const r2 = spawnSync(process.execPath, [script, '--source', path.join(ROOT, 'no-such-source')], {encoding: 'utf8'});
+    assert.notEqual(r2.status, 0);
+    assert.doesNotMatch(r2.stderr, /Meta file not found/);
+});
