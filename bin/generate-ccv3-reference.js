@@ -26,12 +26,16 @@
  * Only generated files (those carrying the banner) are ever deleted, and only when they are stale.
  * Output is deterministic: running it twice yields no diff.
  *
- * Usage: node bin/generate-ccv3-reference.js [--source <dir|url>] [--locale en|de] [--out <dir>]
+ * Search titles and descriptions: pages that have an entry in bin/data/ccv3-reference-meta.json (--meta <file>)
+ * get that title and description instead of the generated ones. Everything else stays as generated.
+ *
+ * Usage: node bin/generate-ccv3-reference.js [--source <dir|url>] [--locale en|de] [--out <dir>] [--meta <file>]
  */
 'use strict';
 
 const fs = require('fs');
 const path = require('path');
+const {DEFAULT_META, loadMeta, entryFor, applyMeta} = require('./lib/ccv3-meta');
 
 const ROOT = path.join(__dirname, '..');
 const DEFAULT_SOURCE = '/home/simonc/workspace/CustomDCBotPrivate-v3';
@@ -194,14 +198,15 @@ const SPLIT_CATEGORIES = {'actions/data-manipulation': DATA_GROUPS};
 // Args and loading
 // ---------------------------------------------------------------------------
 function parseArgs(argv) {
-    const o = {source: process.env.CCV3_SCHEMA_SOURCE || DEFAULT_SOURCE, locale: 'en', out: null};
+    const o = {source: process.env.CCV3_SCHEMA_SOURCE || DEFAULT_SOURCE, locale: 'en', out: null, meta: DEFAULT_META};
     for (let i = 0; i < argv.length; i++) {
         const a = argv[i];
         if (a === '--source') o.source = argv[++i];
         else if (a === '--locale') o.locale = argv[++i];
         else if (a === '--out') o.out = argv[++i];
+        else if (a === '--meta') o.meta = argv[++i];
         else if (a === '--help' || a === '-h') {
-            console.log('Usage: node bin/generate-ccv3-reference.js [--source <dir|url>] [--locale en|de] [--out <dir>]');
+            console.log('Usage: node bin/generate-ccv3-reference.js [--source <dir|url>] [--locale en|de] [--out <dir>] [--meta <file>]');
             process.exit(0);
         } else throw new Error(`Unknown argument: ${a}`);
     }
@@ -805,7 +810,9 @@ async function main() {
             : path.join(ROOT, 'i18n', opts.locale, 'docusaurus-plugin-content-docs', 'current', 'custom-commands');
 
     const gen = new Generator(schema, loc, opts.locale);
-    const pages = [...gen.generateReferencePages(), gen.generateValueTypes()];
+    const meta = loadMeta(opts.meta);
+    const pages = [...gen.generateReferencePages(), gen.generateValueTypes()]
+        .map(p => ({...p, content: applyMeta(p.content, entryFor(meta, opts.locale, p.rel))}));
     const produced = new Set(pages.map(p => p.rel));
     let written = 0;
     for (const p of pages) if (writeIfChanged(path.join(outDir, p.rel), p.content)) written++;

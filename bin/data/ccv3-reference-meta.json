@@ -1,0 +1,695 @@
+{
+  "version": 1,
+  "en": {
+    "custom-commands/reference/actions/bot-application-commands.md": {
+      "title": "Application command actions: inputs and outputs",
+      "description": "Register, update and remove the bot's own slash and context-menu commands, both server-scoped and global."
+    },
+    "custom-commands/reference/actions/bot-integrations/collection-airtable.md": {
+      "title": "Airtable actions: get rows and get row",
+      "description": "Inputs and outputs of the two Airtable actions: read one page of rows of a table, with an optional view or formula, or read one row by its ID."
+    },
+    "custom-commands/reference/actions/bot-integrations/collection-coingecko.md": {
+      "title": "CoinGecko actions: prices, details, top coins",
+      "description": "Read cryptocurrency prices, coin details and market rankings from CoinGecko."
+    },
+    "custom-commands/reference/actions/bot-integrations/collection-github.md": {
+      "title": "GitHub service actions: repos, issues, releases",
+      "description": "Read GitHub repositories, issues, releases and users, and open issues."
+    },
+    "custom-commands/reference/actions/bot-integrations/collection-hacker-news.md": {
+      "title": "Hacker News actions: stories and comments",
+      "description": "Read the top and newest Hacker News stories and single stories or comments. No account needed."
+    },
+    "custom-commands/reference/actions/bot-integrations/collection-hypixel.md": {
+      "title": "Hypixel actions: player stats and online status",
+      "description": "Inputs and outputs of the two Hypixel actions: read the rank, level and login times of a player, and check whether a player is online and what they play."
+    },
+    "custom-commands/reference/actions/bot-integrations/collection-jikan.md": {
+      "title": "MyAnimeList (Jikan) actions: anime and manga",
+      "description": "Search anime and manga on MyAnimeList and read their details and the top list, through the free Jikan API. No account needed."
+    },
+    "custom-commands/reference/actions/bot-integrations/collection-mojang.md": {
+      "title": "Minecraft account actions: UUID and profile",
+      "description": "Turn Minecraft usernames into UUIDs and read the profile and skin of an account. No account needed."
+    },
+    "custom-commands/reference/actions/bot-integrations/collection-open-meteo.md": {
+      "title": "Open-Meteo weather actions: places and forecast",
+      "description": "Find places and read the current weather and the daily forecast. No account needed."
+    },
+    "custom-commands/reference/actions/bot-integrations/collection-roblox-public.md": {
+      "title": "Roblox (public data)",
+      "description": "Read the groups and ranks of a Roblox user, avatar pictures and live player counts of experiences. No key needed."
+    },
+    "custom-commands/reference/actions/bot-integrations/collection-roblox.md": {
+      "title": "Roblox Open Cloud",
+      "description": "Read Roblox users, groups with their roles and members, and experiences with an Open Cloud API key."
+    },
+    "custom-commands/reference/actions/bot-integrations/collection-steam-store.md": {
+      "title": "Steam store action: game price and details",
+      "description": "Read the store page of a Steam game: price, description and release date. No key needed."
+    },
+    "custom-commands/reference/actions/bot-integrations/collection-steam.md": {
+      "title": "Custom Commands: Steam actions",
+      "description": "Inputs and outputs of the Steam actions: get a Steam profile and the game being played, find a Steam ID from a custom profile name and list owned games."
+    },
+    "custom-commands/reference/actions/bot-integrations/collection-stripe.md": {
+      "title": "Custom Commands: Stripe actions",
+      "description": "Reference for the Stripe actions: read customers, charges, payments and your balance, create Checkout sessions and payment links, and refund a payment."
+    },
+    "custom-commands/reference/actions/bot-integrations/collection-todoist.md": {
+      "title": "Custom Commands: Todoist actions",
+      "description": "Inputs and outputs of the Todoist actions: read open tasks of all projects or one, find tasks by a Todoist filter, add a task and mark a task as done."
+    },
+    "custom-commands/reference/actions/bot-integrations/collection-topgg.md": {
+      "title": "Custom Commands: top.gg actions",
+      "description": "Reference for the top.gg actions: check if a Discord user voted for your project, read its votes and reviews, and get the votes since a date."
+    },
+    "custom-commands/reference/actions/bot-integrations/collection-twitch.md": {
+      "title": "Custom Commands: Twitch actions",
+      "description": "Read Twitch users, streams, channels, clips and the subscriber count of your channel."
+    },
+    "custom-commands/reference/actions/bot-integrations/index.md": {
+      "title": "Custom Commands: AI, HTTP and webhook actions",
+      "description": "Lists the integration actions with inputs and outputs: translate, sort, decide, ask and extract with AI, send an HTTP request and answer a webhook."
+    },
+    "custom-commands/reference/actions/bot-interactions/bot-interactions-buttons.md": {
+      "title": "Custom Commands: button actions",
+      "description": "Reference for the two button actions: defer a component update, and update the original message that owns a button or dropdown interaction."
+    },
+    "custom-commands/reference/actions/bot-interactions/bot-interactions-modals.md": {
+      "title": "Custom Commands: modal actions",
+      "description": "Inputs, outputs and branches of the modal actions: show a modal popup form, show one and wait for the submit, and read one answer by the field's custom ID."
+    },
+    "custom-commands/reference/actions/bot-interactions/bot-interactions-slash-commands.md": {
+      "title": "Custom Commands: slash command reply actions",
+      "description": "Lists the actions to reply to, defer, edit, delete, follow up and fetch interaction replies, send autocomplete choices and fetch application commands."
+    },
+    "custom-commands/reference/actions/bot-interactions/index.md": {
+      "title": "Custom Commands: bot interaction actions",
+      "description": "Reference for actions that pause a flow until someone answers: wait for a message or interaction, ask for confirmation, and dropdown, member and role pickers."
+    },
+    "custom-commands/reference/actions/bot-lookup.md": {
+      "title": "Custom Commands: lookup actions by ID",
+      "description": "Inputs and outputs of the lookup actions: fetch a user or server by ID, a message by channel and ID or by its link, and the servers the bot is in."
+    },
+    "custom-commands/reference/actions/bot-monetization.md": {
+      "title": "Custom Commands: monetization actions",
+      "description": "Lists the actions for the bot's SKUs, entitlements and subscriptions: fetch them, create or delete a test entitlement and consume a one-time entitlement."
+    },
+    "custom-commands/reference/actions/bot-user.md": {
+      "title": "Custom Commands: bot user actions",
+      "description": "Reference for actions on the bot itself: set presence, username, avatar and banner, fetch the bot user, and fetch or edit its application and role connections."
+    },
+    "custom-commands/reference/actions/control-flow.md": {
+      "title": "Custom Commands: control flow actions",
+      "description": "Lists the control flow actions with inputs and branches: If, Switch, For each item, Repeat, Try, Random branch, Wait, Stop flow, Break loop and Continue loop."
+    },
+    "custom-commands/reference/actions/custom-commands/custom-commands-flows.md": {
+      "title": "Custom Commands: actions for running flows",
+      "description": "Reference for the flow actions: call another flow, schedule, cancel and list flow runs, emit a custom event, read run count, history and cooldown."
+    },
+    "custom-commands/reference/actions/data-manipulation/builders.md": {
+      "title": "Custom Commands: builder actions",
+      "description": "Reference for the builder actions in Custom Commands: create text, list, lookup table and number builders, add to them inside a loop and read the result."
+    },
+    "custom-commands/reference/actions/data-manipulation/dates-and-durations.md": {
+      "title": "Dates and durations",
+      "description": "Get and change dates, calculate differences, and convert durations and dates to and from text."
+    },
+    "custom-commands/reference/actions/data-manipulation/discord-values.md": {
+      "title": "Custom Commands: Discord value actions",
+      "description": "Work with mentions, timestamps, IDs, message links and autocomplete choices."
+    },
+    "custom-commands/reference/actions/data-manipulation/dropdowns.md": {
+      "title": "Custom Commands: dropdown actions",
+      "description": "Create dropdowns and change their settings before you add them to a message."
+    },
+    "custom-commands/reference/actions/data-manipulation/json-colors-links.md": {
+      "title": "JSON, colors and links",
+      "description": "Reference for the Custom Commands actions that read and write JSON as shape values, convert colors between hex and RGB, and split, encode or decode URLs."
+    },
+    "custom-commands/reference/actions/data-manipulation/lists.md": {
+      "title": "Custom Commands: list actions",
+      "description": "Create lists, read items, add and remove items, sort, and combine lists."
+    },
+    "custom-commands/reference/actions/data-manipulation/logic.md": {
+      "title": "Logic and comparisons",
+      "description": "Compare values, combine conditions and pick a value depending on a condition."
+    },
+    "custom-commands/reference/actions/data-manipulation/lookup-tables.md": {
+      "title": "Custom Commands: lookup table actions",
+      "description": "Reference for the lookup table actions in Custom Commands: create a table, get, set and remove values by key, list its keys and check its size."
+    },
+    "custom-commands/reference/actions/data-manipulation/message-components.md": {
+      "title": "Custom Commands: message component actions",
+      "description": "Build the parts of a message, such as sections, galleries, containers, buttons, charts and attachments."
+    },
+    "custom-commands/reference/actions/data-manipulation/numbers.md": {
+      "title": "Custom Commands: number actions",
+      "description": "Calculate with numbers, convert text to numbers and format numbers for display."
+    },
+    "custom-commands/reference/actions/data-manipulation/text.md": {
+      "title": "Custom Commands: text actions",
+      "description": "Reference for the text actions in Custom Commands: combine, replace, split, trim, pad and truncate text, change case, use regex and measure length."
+    },
+    "custom-commands/reference/actions/data-manipulation/type-casts.md": {
+      "title": "Type conversions for Discord objects",
+      "description": "Treat a user or an interaction as a more specific type so that you can use its extra values."
+    },
+    "custom-commands/reference/actions/data-storage.md": {
+      "title": "Custom Commands: data storage actions",
+      "description": "Reference for the data storage actions in Custom Commands: stored values, numbers, lists and lookup tables, shape values, leaderboards and cooldowns."
+    },
+    "custom-commands/reference/actions/discord-server/discord-server-audit-log.md": {
+      "title": "Custom Commands: audit log actions",
+      "description": "Reference for the audit log actions in Custom Commands: fetch a single audit-log entry by its ID and read the field changes recorded in an entry."
+    },
+    "custom-commands/reference/actions/discord-server/discord-server-automod.md": {
+      "title": "Custom Commands: AutoMod actions",
+      "description": "Reference for the AutoMod actions in Custom Commands: create, update, delete and fetch AutoMod rules and build their actions, with required permissions."
+    },
+    "custom-commands/reference/actions/discord-server/discord-server-bans.md": {
+      "title": "Custom Commands: ban actions",
+      "description": "Reference for the ban actions in Custom Commands: ban members or users by ID, bulk ban, unban and fetch bans, with inputs, outputs and permissions."
+    },
+    "custom-commands/reference/actions/discord-server/discord-server-channels.md": {
+      "title": "Custom Commands: channel actions",
+      "description": "Reference for the channel actions in Custom Commands: create, update, clone and delete channels, manage permission overwrites, forum tags and positions."
+    },
+    "custom-commands/reference/actions/discord-server/discord-server-emojis.md": {
+      "title": "Custom Commands: emoji actions",
+      "description": "Reference for the emoji actions in Custom Commands: create, rename, delete and fetch server and application emojis, and set emoji role restrictions."
+    },
+    "custom-commands/reference/actions/discord-server/discord-server-events.md": {
+      "title": "Custom Commands actions: Discord events",
+      "description": "Custom Commands actions for scheduled events: create, update, start, end, cancel, delete and fetch them, with inputs, outputs and required permissions."
+    },
+    "custom-commands/reference/actions/discord-server/discord-server-invites.md": {
+      "title": "Custom Commands actions: server invites",
+      "description": "Custom Commands actions for server invites: create or delete an invite, look one up by code, list active invites and read the vanity URL data."
+    },
+    "custom-commands/reference/actions/discord-server/discord-server-members.md": {
+      "title": "Custom Commands actions: members",
+      "description": "Custom Commands actions for members: kick, timeout, nicknames, giving and removing roles, permission checks, direct messages, member lookups and pruning."
+    },
+    "custom-commands/reference/actions/discord-server/discord-server-message-polls.md": {
+      "title": "Custom Commands actions: message polls",
+      "description": "Custom Commands actions for polls: create a poll, send a built poll to a channel, end it early and fetch voters, with inputs and required permissions."
+    },
+    "custom-commands/reference/actions/discord-server/discord-server-messages.md": {
+      "title": "Custom Commands actions: server messages",
+      "description": "Custom Commands actions for messages: send, reply, edit, delete, pin and react, plus builders for embeds, buttons, files and Components V2 content."
+    },
+    "custom-commands/reference/actions/discord-server/discord-server-roles.md": {
+      "title": "Custom Commands actions: roles",
+      "description": "Custom Commands actions for roles: create, delete and rename a role, set its color, icon, permissions and position, and look roles up by ID or name."
+    },
+    "custom-commands/reference/actions/discord-server/discord-server-settings.md": {
+      "title": "Custom Commands actions: server settings",
+      "description": "Update your server's name, icon, verification level and other settings."
+    },
+    "custom-commands/reference/actions/discord-server/discord-server-stage.md": {
+      "title": "Custom Commands actions: stage instances",
+      "description": "Custom Commands actions for stage channels: create, edit, fetch and end a stage instance, and manage speakers and requests to speak, with all inputs."
+    },
+    "custom-commands/reference/actions/discord-server/discord-server-stickers.md": {
+      "title": "Custom Commands actions: server stickers",
+      "description": "Custom Commands actions for custom stickers: create, update and delete a server sticker, list all stickers or look one up by ID, with inputs and outputs."
+    },
+    "custom-commands/reference/actions/discord-server/discord-server-threads.md": {
+      "title": "Custom Commands actions: threads",
+      "description": "Custom Commands actions for threads and forum posts: create, archive, lock, rename and delete them, manage thread members and tags, and fetch threads."
+    },
+    "custom-commands/reference/actions/discord-server/discord-server-voice.md": {
+      "title": "Custom Commands actions: voice",
+      "description": "Custom Commands actions for voice channels: move, mute, deafen or disconnect a member, set stage suppress and fetch a soundboard sound by ID."
+    },
+    "custom-commands/reference/actions/discord-server/discord-server-webhooks.md": {
+      "title": "Custom Commands actions: Discord webhooks",
+      "description": "Custom Commands actions for Discord webhooks: create, update, delete and fetch webhooks, and send, edit or delete messages posted through a webhook."
+    },
+    "custom-commands/reference/triggers/bot-integrations/collection-stripe.md": {
+      "title": "Custom Commands triggers: Stripe",
+      "description": "Read Stripe customers, charges, payments and your balance, and create Checkout sessions, payment links and refunds."
+    },
+    "custom-commands/reference/triggers/bot-integrations/collection-topgg.md": {
+      "title": "Custom Commands triggers: top.gg",
+      "description": "Check votes and read stats of your bot or server listing on top.gg, and run flows when someone votes."
+    },
+    "custom-commands/reference/triggers/bot-integrations/index.md": {
+      "title": "Custom Commands triggers: integration webhooks",
+      "description": "Reference for the Webhook received trigger in Custom Commands: its settings and the values it provides, such as body, headers and query parameters."
+    },
+    "custom-commands/reference/triggers/bot-interactions/bot-interactions-buttons.md": {
+      "title": "Button triggers: custom ID pattern and values",
+      "description": "Custom Commands trigger reference for button clicks. Lists the Custom ID Pattern setting and the Button click interaction value the flow receives."
+    },
+    "custom-commands/reference/triggers/bot-interactions/bot-interactions-context-menus.md": {
+      "title": "Context menu triggers: user and message commands",
+      "description": "Reference for the user and message context menu triggers in Custom Commands: command name, required permissions, DM and age-restriction settings, and values."
+    },
+    "custom-commands/reference/triggers/bot-interactions/bot-interactions-modals.md": {
+      "title": "Modal triggers: custom ID pattern and values",
+      "description": "Custom Commands trigger reference for submitted modals. Lists the Custom ID Pattern setting and the Modal submit interaction value passed to the flow."
+    },
+    "custom-commands/reference/triggers/bot-interactions/bot-interactions-select-menus.md": {
+      "title": "Dropdown triggers: types, custom ID and values",
+      "description": "Lists the Custom Commands triggers for submitted dropdowns: text, user, role, channel and user-or-role. Each has a Custom ID Pattern setting and an interaction."
+    },
+    "custom-commands/reference/triggers/bot-interactions/bot-interactions-slash-commands.md": {
+      "title": "Slash command triggers: settings, autocomplete",
+      "description": "Reference for the Slash command, Autocomplete requested and Application command permissions updated triggers, with their settings and provided values."
+    },
+    "custom-commands/reference/triggers/bot-modules.md": {
+      "title": "Schedule and subscriptions",
+      "description": "Run flows on a recurring schedule, or when a subscription to your application is created, changed or deleted."
+    },
+    "custom-commands/reference/triggers/bot-user.md": {
+      "title": "Bot user triggers: servers, entitlements, ready",
+      "description": "Lists the Custom Commands triggers for the bot itself: joining or leaving a server, server updates and availability, integrations, entitlements and Bot ready."
+    },
+    "custom-commands/reference/triggers/custom-commands/custom-commands-flows.md": {
+      "title": "Manual, custom event and scheduled run triggers",
+      "description": "Reference for the Manual trigger, Custom event received and Scheduled run triggers: parameters, return values, event name and the values each flow receives."
+    },
+    "custom-commands/reference/triggers/discord-server/discord-server-audit-log.md": {
+      "title": "Audit log trigger: action filter and values",
+      "description": "Custom Commands reference for the Audit log entry created trigger. Lists the Actions filter, the required intent and the Entry and Server values."
+    },
+    "custom-commands/reference/triggers/discord-server/discord-server-automod.md": {
+      "title": "AutoMod triggers: rule changes and actions",
+      "description": "Lists the AutoMod triggers in Custom Commands: rule created, updated, deleted and action executed, with required intents and values such as matched content."
+    },
+    "custom-commands/reference/triggers/discord-server/discord-server-bans.md": {
+      "title": "Ban triggers: member banned and unbanned",
+      "description": "Custom Commands reference for the Member banned and Member unbanned triggers. Lists the required intent and the Ban, User and Server values provided."
+    },
+    "custom-commands/reference/triggers/discord-server/discord-server-channels.md": {
+      "title": "Channel triggers: created, updated, pins",
+      "description": "Reference for the channel triggers in Custom Commands: created, deleted, updated and pins updated. Lists the Channels filter and the values each one provides."
+    },
+    "custom-commands/reference/triggers/discord-server/discord-server-emojis.md": {
+      "title": "Emoji triggers: server and application emojis",
+      "description": "Lists the Custom Commands triggers for created, updated and deleted emojis, both custom server emojis and application emojis, with intents and values."
+    },
+    "custom-commands/reference/triggers/discord-server/discord-server-events.md": {
+      "title": "Scheduled event triggers: changes and interest",
+      "description": "Reference for the scheduled event triggers in Custom Commands: event created, updated, deleted and users adding or removing interest, with intent and values."
+    },
+    "custom-commands/reference/triggers/discord-server/discord-server-invites.md": {
+      "title": "Invite triggers: invite created and deleted",
+      "description": "Custom Commands reference for the Invite created and Invite deleted triggers. Lists the required intent and the Invite value, partly empty after deletion."
+    },
+    "custom-commands/reference/triggers/discord-server/discord-server-members.md": {
+      "title": "Member triggers: joins, updates, boosts",
+      "description": "Run this flow when something happens to one of your members or their roles."
+    },
+    "custom-commands/reference/triggers/discord-server/discord-server-message-polls.md": {
+      "title": "Message poll triggers: vote added and removed",
+      "description": "Reference for the Custom Commands triggers that fire when a user adds or removes a vote on a message poll, with the channel setting and provided values."
+    },
+    "custom-commands/reference/triggers/discord-server/discord-server-messages.md": {
+      "title": "Server message triggers: messages and reactions",
+      "description": "Lists the Custom Commands triggers for sent, edited and deleted messages, reactions and typing, with their settings, required intents and provided values."
+    },
+    "custom-commands/reference/triggers/discord-server/discord-server-roles.md": {
+      "title": "Role triggers: created, deleted and updated",
+      "description": "Run this flow when roles get edited, deleted or created on your server."
+    },
+    "custom-commands/reference/triggers/discord-server/discord-server-settings.md": {
+      "title": "Server settings triggers: onboarding and welcome",
+      "description": "Reference for the two Custom Commands triggers in the Server settings category: Server onboarding updated and Welcome screen updated, with their outputs."
+    },
+    "custom-commands/reference/triggers/discord-server/discord-server-stage.md": {
+      "title": "Stage instance triggers: start, end and update",
+      "description": "Lists the Custom Commands triggers that fire when a stage instance starts, ends or is updated, and the stage values each one provides to your flow."
+    },
+    "custom-commands/reference/triggers/discord-server/discord-server-stickers.md": {
+      "title": "Server sticker triggers: sticker change events",
+      "description": "Lists the Custom Commands triggers for created, deleted and updated custom stickers, with the required intent and the sticker values each one provides."
+    },
+    "custom-commands/reference/triggers/discord-server/discord-server-threads.md": {
+      "title": "Thread triggers: thread and thread member events",
+      "description": "Run this flow when threads on your server get created, deleted or updated."
+    },
+    "custom-commands/reference/triggers/discord-server/discord-server-voice.md": {
+      "title": "Voice triggers: voice state and soundboard",
+      "description": "Run this flow when members move between voice channels or change voice state."
+    },
+    "custom-commands/reference/triggers/discord-server/discord-server-webhooks.md": {
+      "title": "Discord webhook triggers: webhooks updated",
+      "description": "Reference for the Webhooks updated trigger in Custom Commands. It fires when webhooks of a channel are created, deleted or updated and provides the channel."
+    },
+    "custom-commands/value-types.md": {
+      "title": "Value types: basic types, lists and objects",
+      "description": "Every type of value that Custom Commands v3 inputs, outputs and provided values can have, with its allowed values and fields."
+    }
+  },
+  "de": {
+    "custom-commands/reference/actions/bot-application-commands.md": {
+      "title": "Anwendungsbefehle: Aktionen, Ein- und Ausgaben",
+      "description": "Registriere, aktualisiere und entferne die Slash- und Kontextmenü-Befehle des Bots, sowohl serverbezogen als auch global."
+    },
+    "custom-commands/reference/actions/bot-integrations/collection-airtable.md": {
+      "title": "Aktionen für Airtable: Zeilen aus Tabellen lesen",
+      "description": "Referenz der Airtable-Aktionen: Zeilen einer Tabelle seitenweise oder einzeln per ID abrufen, mit allen Eingaben und Ausgaben."
+    },
+    "custom-commands/reference/actions/bot-integrations/collection-coingecko.md": {
+      "title": "Aktionen für CoinGecko: Preise und Top-Münzen",
+      "description": "Lies Kryptowährungspreise, Münzdetails und Marktranglisten von CoinGecko."
+    },
+    "custom-commands/reference/actions/bot-integrations/collection-github.md": {
+      "title": "Aktionen für GitHub: Repos, Issues und Releases",
+      "description": "Lies GitHub-Repositorys, Issues, Releases und Benutzer, und eröffne Issues."
+    },
+    "custom-commands/reference/actions/bot-integrations/collection-hacker-news.md": {
+      "title": "Aktionen für Hacker News: Storys und Kommentare",
+      "description": "Lies die Top- und neuesten Hacker-News-Storys und einzelne Storys oder Kommentare. Kein Konto nötig."
+    },
+    "custom-commands/reference/actions/bot-integrations/collection-hypixel.md": {
+      "title": "Aktionen für Hypixel: Spieler und Onlinestatus",
+      "description": "Referenz der Hypixel-Aktionen: Rang, Level und Loginzeiten eines Spielers lesen und prüfen, ob er online ist und was er spielt. Mit Ein- und Ausgaben."
+    },
+    "custom-commands/reference/actions/bot-integrations/collection-jikan.md": {
+      "title": "Custom Commands: MyAnimeList-Aktionen (Jikan)",
+      "description": "Suche Animes und Mangas auf MyAnimeList und lies ihre Details und die Topliste, über die kostenlose Jikan-API. Kein Konto nötig."
+    },
+    "custom-commands/reference/actions/bot-integrations/collection-mojang.md": {
+      "title": "Custom Commands: Aktionen für Minecraft-Konten",
+      "description": "Wandle Minecraft-Benutzernamen in UUIDs um und lies das Profil und den Skin eines Kontos. Kein Konto nötig."
+    },
+    "custom-commands/reference/actions/bot-integrations/collection-open-meteo.md": {
+      "title": "Custom Commands: Wetter-Aktionen mit Open-Meteo",
+      "description": "Suche Orte und lies das aktuelle Wetter und die Tagesvorhersage. Kein Konto nötig."
+    },
+    "custom-commands/reference/actions/bot-integrations/collection-roblox-public.md": {
+      "title": "Roblox (öffentliche Daten)",
+      "description": "Lies die Gruppen und Ränge eines Roblox-Benutzers, Avatarbilder und aktuelle Spielerzahlen von Erlebnissen. Kein Schlüssel nötig."
+    },
+    "custom-commands/reference/actions/bot-integrations/collection-roblox.md": {
+      "title": "Roblox Open Cloud",
+      "description": "Lies Roblox-Benutzer, Gruppen mit ihren Rollen und Mitgliedern, und Erlebnisse mit einem Open-Cloud-API-Schlüssel."
+    },
+    "custom-commands/reference/actions/bot-integrations/collection-steam-store.md": {
+      "title": "Custom Commands: Aktionen für den Steam-Shop",
+      "description": "Lies die Shopseite eines Steam-Spiels: Preis, Beschreibung und Erscheinungsdatum. Kein Schlüssel nötig."
+    },
+    "custom-commands/reference/actions/bot-integrations/collection-steam.md": {
+      "title": "Custom Commands: Steam-Profile und Spielelisten",
+      "description": "Referenz der Steam-Aktionen in Custom Commands: Profil mit Onlinestatus und aktuellem Spiel abrufen, Steam-ID finden und die Spiele eines Benutzers auflisten."
+    },
+    "custom-commands/reference/actions/bot-integrations/collection-stripe.md": {
+      "title": "Custom Commands: Stripe-Aktionen für Zahlungen",
+      "description": "Alle Stripe-Aktionen mit Eingaben und Ausgaben: Kunden, Zahlungen und Guthaben abrufen, Checkout-Sitzungen und Zahlungslinks erstellen, Erstattungen anlegen."
+    },
+    "custom-commands/reference/actions/bot-integrations/collection-todoist.md": {
+      "title": "Custom Commands: Todoist-Aktionen für Aufgaben",
+      "description": "Eingaben und Ausgaben der Todoist-Aktionen: offene Aufgaben abrufen, Aufgaben per Filter finden, neue Aufgaben hinzufügen und Aufgaben als erledigt markieren."
+    },
+    "custom-commands/reference/actions/bot-integrations/collection-topgg.md": {
+      "title": "Custom Commands: top.gg-Aktionen für Stimmen",
+      "description": "Die top.gg-Aktionen im Detail: prüfen, ob ein Discord-Benutzer abgestimmt hat, Projektstatistik lesen und Stimmen seit einem Datum abrufen."
+    },
+    "custom-commands/reference/actions/bot-integrations/collection-twitch.md": {
+      "title": "Custom Commands: Twitch-Aktionen für Streams",
+      "description": "Lies Twitch-Benutzer, Streams, Kanäle, Clips und die Abonnentenzahl deines Kanals."
+    },
+    "custom-commands/reference/actions/bot-integrations/index.md": {
+      "title": "Custom Commands: KI-, HTTP- und Webhook-Aktionen",
+      "description": "Referenz der KI-Aktionen zum Übersetzen, Zuordnen, Entscheiden, Fragen und Auslesen sowie für HTTP-Anfragen und Webhook-Antworten in Custom Commands."
+    },
+    "custom-commands/reference/actions/bot-interactions/bot-interactions-buttons.md": {
+      "title": "Custom Commands: Aktionen für Buttons",
+      "description": "Aktionen für Komponenten-Interaktionen: Update aufschieben oder die Nachricht hinter einem Button oder Auswahlmenü aktualisieren, mit Eingaben und Ausgaben."
+    },
+    "custom-commands/reference/actions/bot-interactions/bot-interactions-modals.md": {
+      "title": "Custom Commands: Aktionen für Modals",
+      "description": "Aktionen für Modal-Formulare in Custom Commands: Modal anzeigen, auf das Absenden warten und einzelne Felder der Antwort auslesen, samt Eingaben und Zweigen."
+    },
+    "custom-commands/reference/actions/bot-interactions/bot-interactions-slash-commands.md": {
+      "title": "Custom Commands: Aktionen für Slash-Befehle",
+      "description": "Aktionen rund um Interaktionsantworten: antworten, aufschieben, bearbeiten, löschen, dazu Autocomplete-Vorschläge und Abrufen von Anwendungsbefehlen."
+    },
+    "custom-commands/reference/actions/bot-interactions/index.md": {
+      "title": "Custom Commands: Aktionen für Warten und Auswahl",
+      "description": "Aktionen, die einen Flow pausieren: auf Nachricht oder Interaktion warten, Bestätigung anfordern und Mitglieder, Rollen oder Kanäle per Auswahlmenü abfragen."
+    },
+    "custom-commands/reference/actions/bot-lookup.md": {
+      "title": "Custom Commands: Aktionen zum Abrufen per ID",
+      "description": "Rufe Benutzer, Server, Nachrichten und die Serverliste des Bots per ID ab."
+    },
+    "custom-commands/reference/actions/bot-monetization.md": {
+      "title": "Custom Commands: Aktionen zur Monetarisierung",
+      "description": "Monetarisierungs-Aktionen: SKUs, Lizenzen und Abonnements der Bot-Anwendung abrufen, Test-Lizenzen erstellen und löschen, einmalige Lizenzen einlösen."
+    },
+    "custom-commands/reference/actions/bot-user.md": {
+      "title": "Custom Commands: Aktionen für den Bot-Benutzer",
+      "description": "Referenz der Aktionen für den Bot-Benutzer: Präsenz, Benutzername, Avatar und Banner setzen, Bot und Anwendung abrufen, Rollenverbindungen aktualisieren."
+    },
+    "custom-commands/reference/actions/control-flow.md": {
+      "title": "Custom Commands: Aktionen für den Kontrollfluss",
+      "description": "Referenz aller Kontrollfluss-Aktionen mit Eingaben: Wenn, Switch, Schleifen über Listen und Zuordnungen, Warten, Versuchen, Zufälliger Zweig und Flow stoppen."
+    },
+    "custom-commands/reference/actions/custom-commands/custom-commands-flows.md": {
+      "title": "Custom Commands: Aktionen für Flows",
+      "description": "Referenz der Flow-Aktionen: andere Flows ausführen oder planen, geplante Ausführungen abbrechen, eigene Events auslösen, Verlauf und Cooldown abrufen."
+    },
+    "custom-commands/reference/actions/data-manipulation/builders.md": {
+      "title": "Custom Commands: Aktionen für Builder",
+      "description": "Referenz der Builder-Aktionen: Text, Listen, Zuordnungen und Zahlen über viele Schritte oder in einer Schleife sammeln und am Ende das Ergebnis auslesen."
+    },
+    "custom-commands/reference/actions/data-manipulation/dates-and-durations.md": {
+      "title": "Datum und Dauer",
+      "description": "Hole und ändere Datumswerte, berechne Unterschiede und wandle Dauern und Datumswerte in Text und zurück um."
+    },
+    "custom-commands/reference/actions/data-manipulation/discord-values.md": {
+      "title": "Custom Commands: Aktionen für Discord-Werte",
+      "description": "Arbeite mit Erwähnungen, Zeitstempeln, IDs, Nachrichtenlinks und Autocomplete-Auswahlmöglichkeiten."
+    },
+    "custom-commands/reference/actions/data-manipulation/dropdowns.md": {
+      "title": "Custom Commands: Aktionen für Dropdowns",
+      "description": "Erstelle Dropdowns und ändere ihre Einstellungen, bevor du sie einer Nachricht hinzufügst."
+    },
+    "custom-commands/reference/actions/data-manipulation/json-colors-links.md": {
+      "title": "JSON, Farben und Links",
+      "description": "Lies und schreibe JSON, wandle Farben um und zerlege oder kodiere Links."
+    },
+    "custom-commands/reference/actions/data-manipulation/lists.md": {
+      "title": "Custom Commands: Aktionen für Listen",
+      "description": "Erstelle Listen, lies Einträge, füge Einträge hinzu oder entferne sie, sortiere und kombiniere Listen."
+    },
+    "custom-commands/reference/actions/data-manipulation/logic.md": {
+      "title": "Logik und Vergleiche",
+      "description": "Vergleiche Werte, kombiniere Bedingungen und wähle einen Wert abhängig von einer Bedingung."
+    },
+    "custom-commands/reference/actions/data-manipulation/lookup-tables.md": {
+      "title": "Custom Commands: Nachschlagetabellen-Aktionen",
+      "description": "Erstelle Nachschlagetabellen und lies, setze und entferne Werte über einen Schlüssel."
+    },
+    "custom-commands/reference/actions/data-manipulation/message-components.md": {
+      "title": "Custom Commands: Nachrichtenkomponenten-Aktionen",
+      "description": "Baue die Bestandteile einer Nachricht, zum Beispiel Abschnitte, Galerien, Container, Buttons, Diagramme und Anhänge."
+    },
+    "custom-commands/reference/actions/data-manipulation/numbers.md": {
+      "title": "Custom Commands: Aktionen für Zahlen",
+      "description": "Rechne mit Zahlen, wandle Text in Zahlen um und formatiere Zahlen für die Anzeige."
+    },
+    "custom-commands/reference/actions/data-manipulation/text.md": {
+      "title": "Custom Commands: Aktionen für Text",
+      "description": "Referenz der Text-Aktionen: Texte zusammenfügen, ersetzen, teilen, kürzen und auffüllen, Groß- und Kleinschreibung ändern, mit Regex prüfen und extrahieren."
+    },
+    "custom-commands/reference/actions/data-manipulation/type-casts.md": {
+      "title": "Typumwandlungen für Discord-Objekte",
+      "description": "Behandle einen Nutzer oder eine Interaktion als spezifischeren Typ, damit du dessen zusätzliche Werte nutzen kannst."
+    },
+    "custom-commands/reference/actions/data-storage.md": {
+      "title": "Custom Commands: Aktionen für den Datenspeicher",
+      "description": "Referenz der Datenspeicher-Aktionen: Werte, Zähler, Listen und Zuordnungen dauerhaft speichern, lesen und löschen, Ranglisten formatieren, Cooldowns setzen."
+    },
+    "custom-commands/reference/actions/discord-server/discord-server-audit-log.md": {
+      "title": "Custom Commands: Aktionen für das Audit-Log",
+      "description": "Referenz der Audit-Log-Aktionen mit Eingaben und Ausgaben: einen Audit-Log-Eintrag nach ID abrufen und die darin erfassten Feldänderungen auslesen."
+    },
+    "custom-commands/reference/actions/discord-server/discord-server-automod.md": {
+      "title": "Custom Commands: Aktionen für AutoMod",
+      "description": "Referenz der AutoMod-Aktionen mit Eingaben und Ausgaben: AutoMod-Regeln erstellen, aktualisieren, löschen und abrufen sowie AutoMod-Aktionen zusammenstellen."
+    },
+    "custom-commands/reference/actions/discord-server/discord-server-bans.md": {
+      "title": "Custom Commands: Aktionen für Banns",
+      "description": "Referenz der Bann-Aktionen mit Eingaben und benötigten Berechtigungen: Mitglieder bannen, Benutzer nach ID bannen oder entbannen und Banne des Servers abrufen."
+    },
+    "custom-commands/reference/actions/discord-server/discord-server-channels.md": {
+      "title": "Custom Commands: Aktionen für Kanäle",
+      "description": "Referenz der Kanal-Aktionen: Kanäle erstellen, bearbeiten, klonen, löschen und abrufen, Berechtigungsüberschreibungen verwalten und Forum-Tags pflegen."
+    },
+    "custom-commands/reference/actions/discord-server/discord-server-emojis.md": {
+      "title": "Custom Commands: Aktionen für Emojis",
+      "description": "Referenz der Emoji-Aktionen: Server- und Anwendungs-Emojis erstellen, umbenennen, löschen und abrufen, mit Eingaben, Ausgaben und benötigten Berechtigungen."
+    },
+    "custom-commands/reference/actions/discord-server/discord-server-events.md": {
+      "title": "Custom Commands: Aktionen für geplante Events",
+      "description": "Alle Aktionen für geplante Events: erstellen, aktualisieren, starten, beenden, abbrechen, löschen sowie Events und Abonnenten abrufen."
+    },
+    "custom-commands/reference/actions/discord-server/discord-server-invites.md": {
+      "title": "Custom Commands: Aktionen für Einladungen",
+      "description": "Aktionen für Server-Einladungen im Überblick: Einladung erstellen, löschen und abrufen, dazu die benutzerdefinierte Einladungs-URL, mit Eingaben und Ausgaben."
+    },
+    "custom-commands/reference/actions/discord-server/discord-server-members.md": {
+      "title": "Custom Commands: Aktionen für Mitglieder",
+      "description": "Nachschlageseite der Mitglieder-Aktionen: kicken, Timeout, Nickname, Rollen vergeben und prüfen, DM senden, Mitglieder suchen und Inaktive bereinigen."
+    },
+    "custom-commands/reference/actions/discord-server/discord-server-message-polls.md": {
+      "title": "Custom Commands: Aktionen für Umfragen",
+      "description": "Aktionen für Umfragen in Nachrichten: Umfrage erstellen, an einen Kanal senden, sofort beenden und Wähler abrufen, samt Eingaben und Berechtigungen."
+    },
+    "custom-commands/reference/actions/discord-server/discord-server-messages.md": {
+      "title": "Custom Commands: Aktionen für Nachrichten",
+      "description": "Aktionen zum Senden, Bearbeiten, Löschen und Anheften von Nachrichten, für Reaktionen sowie zum Aufbau von Embeds, Buttons, Auswahlmenüs und Components V2."
+    },
+    "custom-commands/reference/actions/discord-server/discord-server-roles.md": {
+      "title": "Custom Commands: Aktionen für Rollen",
+      "description": "Rollen-Aktionen zum Nachschlagen: Rolle erstellen und löschen, Name, Farbe, Symbol, Berechtigungen und Position ändern, Rollen abrufen."
+    },
+    "custom-commands/reference/actions/discord-server/discord-server-settings.md": {
+      "title": "Custom Commands: Aktionen zu Servereinstellungen",
+      "description": "Aktualisiere deinen Servernamen, Icon, Verifizierungsstufe und weitere Einstellungen."
+    },
+    "custom-commands/reference/actions/discord-server/discord-server-stage.md": {
+      "title": "Custom Commands: Aktionen für Stage-Instanzen",
+      "description": "Aktionen für Stage-Kanäle: Stage-Instanz erstellen, Thema und Datenschutzstufe bearbeiten, beenden und abrufen sowie Sprecher einladen oder zurückstufen."
+    },
+    "custom-commands/reference/actions/discord-server/discord-server-stickers.md": {
+      "title": "Custom Commands: Aktionen für Server-Sticker",
+      "description": "Aktionen für benutzerdefinierte Sticker: erstellen, aktualisieren, löschen, alle Sticker eines Servers abrufen oder einen einzelnen Sticker nach ID abrufen."
+    },
+    "custom-commands/reference/actions/discord-server/discord-server-threads.md": {
+      "title": "Custom Commands: Aktionen für Threads",
+      "description": "Thread-Aktionen als Referenz: Threads und Forum-Beiträge erstellen, archivieren, sperren, umbenennen und löschen, Mitglieder verwalten und Forum-Tags setzen."
+    },
+    "custom-commands/reference/actions/discord-server/discord-server-voice.md": {
+      "title": "Custom Commands: Aktionen für Sprachkanäle",
+      "description": "Aktionen für Mitglieder in Sprachkanälen: verschieben, trennen, stummschalten, taub schalten und im Stage-Kanal unterdrücken, mit benötigter Berechtigung."
+    },
+    "custom-commands/reference/actions/discord-server/discord-server-webhooks.md": {
+      "title": "Custom Commands: Aktionen für Discord-Webhooks",
+      "description": "Webhook-Aktionen im Detail: Webhook erstellen, aktualisieren und löschen, Webhook-Nachrichten senden, bearbeiten und löschen und Server-Webhooks abrufen."
+    },
+    "custom-commands/reference/triggers/bot-integrations/collection-stripe.md": {
+      "title": "Custom Commands: Auslöser für Stripe-Ereignisse",
+      "description": "Lies Stripe-Kunden, Zahlungen, Zahlungsvorgänge und dein Guthaben und erstelle Checkout-Sitzungen, Zahlungslinks und Erstattungen."
+    },
+    "custom-commands/reference/triggers/bot-integrations/collection-topgg.md": {
+      "title": "Custom Commands: Auslöser für top.gg-Stimmen",
+      "description": "Prüfe Stimmen und lies Statistiken deines Bot- oder Servereintrags auf top.gg, und starte Flows, wenn jemand abstimmt."
+    },
+    "custom-commands/reference/triggers/bot-integrations/index.md": {
+      "title": "Custom Commands: Trigger für eingehende Webhooks",
+      "description": "Referenz zum Trigger Webhook empfangen: Einstellungen für Webhook, Header-Filter und Inhaltsstruktur sowie die Werte, die der Flow aus der Anfrage erhält."
+    },
+    "custom-commands/reference/triggers/bot-interactions/bot-interactions-buttons.md": {
+      "title": "Custom Commands: Trigger für Buttons",
+      "description": "Wird ausgelöst, wenn auf einen Button in einer Nachricht geklickt wird."
+    },
+    "custom-commands/reference/triggers/bot-interactions/bot-interactions-context-menus.md": {
+      "title": "Custom Commands: Trigger für Kontextmenüs",
+      "description": "Wird ausgelöst, wenn jemand einen Benutzer- oder Nachrichtenkontext-Menü-Eintrag verwendet."
+    },
+    "custom-commands/reference/triggers/bot-interactions/bot-interactions-modals.md": {
+      "title": "Custom Commands: Trigger für Modals",
+      "description": "Referenz zum Trigger Modal eingereicht: Filter per Custom-ID-Muster und die Interaktion, die der Flow nach dem Absenden eines Modals erhält."
+    },
+    "custom-commands/reference/triggers/bot-interactions/bot-interactions-select-menus.md": {
+      "title": "Custom Commands: Trigger für Auswahlmenüs",
+      "description": "Wird ausgelöst, wenn jemand eine Option aus einem Auswahlmenü auswählt."
+    },
+    "custom-commands/reference/triggers/bot-interactions/bot-interactions-slash-commands.md": {
+      "title": "Custom Commands: Trigger für Slash-Befehle",
+      "description": "Trigger für Slash-Befehle, Autovervollständigung und geänderte Befehlsberechtigungen: Einstellungen wie Befehlsname, Optionen und Berechtigungen samt Werten."
+    },
+    "custom-commands/reference/triggers/bot-modules.md": {
+      "title": "Zeitplan und Abos",
+      "description": "Führe Flows nach einem wiederkehrenden Zeitplan aus oder wenn ein Abo deiner Anwendung erstellt, geändert oder gelöscht wird."
+    },
+    "custom-commands/reference/triggers/bot-user.md": {
+      "title": "Custom Commands: Trigger für Bot-Benutzer",
+      "description": "Trigger rund um den Bot: Server beigetreten oder entfernt, Server aktualisiert oder nicht verfügbar, Integrationen, Lizenzen und Bot bereit, mit ihren Werten."
+    },
+    "custom-commands/reference/triggers/custom-commands/custom-commands-flows.md": {
+      "title": "Custom Commands: Trigger für Flows",
+      "description": "Referenz zu Manueller Auslöser, Benutzerdefiniertes Event empfangen und Geplante Ausführung: Parameter, Rückgabewerte, Event-Name und bereitgestellte Werte."
+    },
+    "custom-commands/reference/triggers/discord-server/discord-server-audit-log.md": {
+      "title": "Custom Commands: Trigger für das Audit-Log",
+      "description": "Führt diesen Flow aus, wenn ein neuer Audit-Log-Eintrag auf deinem Server erstellt wird."
+    },
+    "custom-commands/reference/triggers/discord-server/discord-server-automod.md": {
+      "title": "Custom Commands: Trigger für AutoMod",
+      "description": "Führt diesen Flow aus, wenn AutoMod-Regeln ausgelöst oder geändert werden."
+    },
+    "custom-commands/reference/triggers/discord-server/discord-server-bans.md": {
+      "title": "Custom Commands: Trigger für Banns",
+      "description": "Führt diesen Flow aus, wenn jemand auf deinem Server gebannt oder entbannt wird."
+    },
+    "custom-commands/reference/triggers/discord-server/discord-server-channels.md": {
+      "title": "Custom Commands: Trigger für Kanäle",
+      "description": "Führt diesen Flow aus, wenn sich etwas mit einem Kanal auf deinem Server ereignet."
+    },
+    "custom-commands/reference/triggers/discord-server/discord-server-emojis.md": {
+      "title": "Custom Commands: Trigger für Emojis",
+      "description": "Führt diesen Flow aus, wenn sich etwas mit Emojis auf deinem Server ereignet."
+    },
+    "custom-commands/reference/triggers/discord-server/discord-server-events.md": {
+      "title": "Custom Commands: Trigger für Discord-Ereignisse",
+      "description": "Führt diesen Flow aus, wenn geplante Ereignisse auf deinem Server sich ändern."
+    },
+    "custom-commands/reference/triggers/discord-server/discord-server-invites.md": {
+      "title": "Custom Commands: Trigger für Einladungen",
+      "description": "Führt diesen Flow aus, wenn Einladungen deines Servers aktualisiert werden."
+    },
+    "custom-commands/reference/triggers/discord-server/discord-server-members.md": {
+      "title": "Custom Commands: Trigger für Mitglieder",
+      "description": "Führt diesen Flow aus, wenn sich etwas mit einem deiner Mitglieder oder deren Rollen ereignet."
+    },
+    "custom-commands/reference/triggers/discord-server/discord-server-message-polls.md": {
+      "title": "Umfrage-Trigger: Stimme hinzugefügt und entfernt",
+      "description": "Führt diesen Flow aus, wenn Umfragen auf deinem Server neue Stimmen erhalten."
+    },
+    "custom-commands/reference/triggers/discord-server/discord-server-messages.md": {
+      "title": "Nachrichten-Trigger: Nachrichten und Reaktionen",
+      "description": "Führt diesen Flow aus, wenn eine Nachricht gesendet, gelöscht oder aktualisiert wird."
+    },
+    "custom-commands/reference/triggers/discord-server/discord-server-roles.md": {
+      "title": "Rollen-Trigger: erstellt, gelöscht, aktualisiert",
+      "description": "Führt diesen Flow aus, wenn Rollen auf deinem Server bearbeitet, gelöscht oder erstellt werden."
+    },
+    "custom-commands/reference/triggers/discord-server/discord-server-settings.md": {
+      "title": "Trigger für Onboarding und Willkommensbildschirm",
+      "description": "Referenz der Trigger für Server-Onboarding und Willkommensbildschirm in Custom Commands: wann sie auslösen, benötigte Intents und ihre Ausgaben."
+    },
+    "custom-commands/reference/triggers/discord-server/discord-server-stage.md": {
+      "title": "Stage-Trigger: gestartet, beendet, aktualisiert",
+      "description": "Führt diesen Flow aus, wenn Stage-Instanzen starten, enden oder sich ändern."
+    },
+    "custom-commands/reference/triggers/discord-server/discord-server-stickers.md": {
+      "title": "Sticker-Trigger: erstellt, gelöscht, geändert",
+      "description": "Referenz der Trigger für erstellte, gelöschte und aktualisierte Server-Sticker, mit benötigten Intents und den Werten, die jeder Trigger bereitstellt."
+    },
+    "custom-commands/reference/triggers/discord-server/discord-server-threads.md": {
+      "title": "Thread-Trigger: Threads und Thread-Mitglieder",
+      "description": "Führt diesen Flow aus, wenn Threads auf deinem Server erstellt, gelöscht oder aktualisiert werden."
+    },
+    "custom-commands/reference/triggers/discord-server/discord-server-voice.md": {
+      "title": "Trigger für Sprachkanäle und Soundboard-Sounds",
+      "description": "Führt diesen Flow aus, wenn Mitglieder zwischen Sprachkanälen wechseln oder ihren Sprachzustand ändern."
+    },
+    "custom-commands/reference/triggers/discord-server/discord-server-webhooks.md": {
+      "title": "Webhook-Trigger: Änderungen an Kanal-Webhooks",
+      "description": "Führt diesen Flow aus, wenn jemand einen Webhook auf deinem Server ändert."
+    },
+    "custom-commands/value-types.md": {
+      "title": "Werttypen: Basistypen, Listen und Objekte",
+      "description": "Alle Werttypen, die Eingaben, Ausgaben und bereitgestellte Werte in Custom Commands v3 haben können, mit erlaubten Werten und Feldern."
+    }
+  }
+}
