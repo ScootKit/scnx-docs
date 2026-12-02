@@ -1,7 +1,8 @@
 ---
 sidebar_position: 3
-title: Konfiguration
-description: Konfiguriere dein Discord-Ticket-System  - Kategorien, Schließoptionen, automatisches Schließen, Erinnerungen, Pausierung, zusätzliche Mitglieder und erweiterte Nachrichten.
+title: "Ticket-System-Konfiguration: alle Einstellungen"
+description: "Alle Einstellungen des Ticket-Systems: Öffnungsnachricht, Schließung, automatisches Schließen, Erinnerungen, Pausierung und zusätzliche Mitglieder mit Befehlen."
+sidebar_label: "Konfiguration"
 ---
 
 # Konfiguration

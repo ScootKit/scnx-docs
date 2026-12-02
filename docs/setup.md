@@ -1,3 +1,9 @@
+---
+title: "SCNX setup: log in and add your server"
+sidebar_label: "Get started on SCNX"
+description: "The first steps on SCNX: log in with your Discord account, add your server and accept the Terms of Service. Read this before you create a bot."
+---
+
 # Get started on SCNX
 
 Getting started on SCNX requires a quick setup, but you'll be able to create your own Discord-Bot right after that.

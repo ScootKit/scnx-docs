@@ -1,5 +1,8 @@
 ---
 sidebar_position: 2
+title: "Server Backups: contents, restore and export"
+sidebar_label: "Server Backups"
+description: "What a backup includes and what your bot needs to take one. Also covers automatic backups, password protection, restoring, exporting and who can manage them."
 ---
 
 # Server Backups

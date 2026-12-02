@@ -1,7 +1,8 @@
 ---
 sidebar_position: 4
-title: Troubleshooting
-description: Solutions for common issues with the SCNX Support Bot.
+title: "Support Bot troubleshooting: common issues"
+description: "Fixes for common Support Bot issues with Modmail, the Ticket System, Voice Support, Forum Support and AI FAQ. Read it when the bot or a feature misbehaves."
+sidebar_label: "Troubleshooting"
 ---
 
 # Troubleshooting Support-Bot issues

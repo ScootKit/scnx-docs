@@ -1,7 +1,8 @@
 ---
 sidebar_position: 4
-title: Fehlerbehebung
-description: Lösungen für häufige Probleme mit dem SCNX Support-Bot.
+title: "Support-Bot-Fehlerbehebung: Probleme, Lösungen"
+description: "Häufige Probleme mit dem SCNX Support-Bot und ihre Lösungen, sortiert nach Modmail, Ticket-System, Sprachsupport, Forum-Support und AI FAQ."
+sidebar_label: "Fehlerbehebung"
 ---
 
 # Fehlerbehebung

@@ -1,7 +1,8 @@
 ---
 sidebar_position: 2
-title: Starter Guide
+title: "Modmail for team members: tickets and commands"
 description: Complete starter guide for your Discord Modmail system  - learn how to create, claim, respond to, and close tickets with your team.
+sidebar_label: "Starter Guide"
 ---
 
 # Starter Guide (Modmail 101)

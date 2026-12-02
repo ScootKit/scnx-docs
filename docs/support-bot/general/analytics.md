@@ -1,7 +1,8 @@
 ---
 sidebar_position: 5
-title: Analytics
+title: "Support Bot analytics: metrics and commands"
 description: Track your Discord support performance with detailed analytics, response times, and team activity stats.
+sidebar_label: "Analytics"
 ---
 
 # Analytics

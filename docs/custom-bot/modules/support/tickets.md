@@ -1,3 +1,9 @@
+---
+title: "Ticket-System module: setup and settings"
+sidebar_label: "Ticket-System"
+description: "Explains how tickets are opened and closed, the context commands, every ticket category field, transcripts, troubleshooting and the data the module stores."
+---
+
 # Ticket-System
 
 Let users create tickets to message your staff

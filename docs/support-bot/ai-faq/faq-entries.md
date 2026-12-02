@@ -1,7 +1,8 @@
 ---
 sidebar_position: 3
-title: FAQ Entries
+title: "AI FAQ entries: structure, import and archiving"
 description: Write the FAQ entries the AI uses to answer member questions. Covers entry structure, the indexing cost, and the active-entry quota.
+sidebar_label: "FAQ Entries"
 ---
 
 # FAQ Entries

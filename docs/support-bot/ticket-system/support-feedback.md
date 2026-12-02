@@ -1,7 +1,8 @@
 ---
 sidebar_position: 6
-title: Support Feedback
+title: "Ticket System support feedback: setup and fields"
 description: Collect star ratings and custom feedback from users after support tickets are closed  - with optional anonymization.
+sidebar_label: "Support Feedback"
 ---
 
 # Support Feedback

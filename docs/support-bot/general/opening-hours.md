@@ -1,7 +1,8 @@
 ---
 sidebar_position: 2
-title: Opening hours
+title: "Support Bot opening hours: days and holidays"
 description: Create and manage opening hours the way you like  - holidays can also be fetched automatically.
+sidebar_label: "Opening hours"
 ---
 
 # Opening hours

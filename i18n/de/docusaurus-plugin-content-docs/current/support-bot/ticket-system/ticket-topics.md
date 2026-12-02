@@ -1,7 +1,8 @@
 ---
 sidebar_position: 4
-title: Ticket-Themen
+title: "Ticket-System-Themen: Befehle und Einstellungen"
 description: Kategorisiere Discord-Support-Tickets mit Themen, setze Limits pro Thema, verlange Formulare, passe Knöpfe an und leite Tickets an bestimmte Teams weiter.
+sidebar_label: "Ticket-Themen"
 ---
 
 # Ticket-Themen

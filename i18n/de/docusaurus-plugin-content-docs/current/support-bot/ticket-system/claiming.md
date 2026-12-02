@@ -1,7 +1,8 @@
 ---
 sidebar_position: 5
-title: Ticket-Claiming
+title: "Ticket-System-Claiming: Optionen und Nachrichten"
 description: Weise Discord-Support-Tickets Teammitgliedern zu, sende Claim-Benachrichtigungen, verstecke nicht zugewiesene Tickets und benenne Kanäle beim Claim um.
+sidebar_label: "Ticket-Claiming"
 ---
 
 # Ticket-Claiming

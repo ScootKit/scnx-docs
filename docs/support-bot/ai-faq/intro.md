@@ -1,7 +1,8 @@
 ---
 sidebar_position: 1
-title: AI FAQ
+title: "AI FAQ: overview, access and next steps"
 description: Let an AI answer common questions from a staff-authored FAQ - in channels and before tickets are opened.
+sidebar_label: "AI FAQ"
 ---
 
 # AI FAQ

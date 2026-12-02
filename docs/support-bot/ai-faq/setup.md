@@ -1,7 +1,8 @@
 ---
 sidebar_position: 2
-title: Setup
+title: "AI FAQ setup: prerequisites, steps and disabling"
 description: Enable AI FAQ for your Discord server, write your first FAQ entries, and decide where the AI answers.
+sidebar_label: "Setup"
 ---
 
 # Setting up AI FAQ

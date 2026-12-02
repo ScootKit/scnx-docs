@@ -1,7 +1,8 @@
 ---
 sidebar_position: 4
-title: Formulare
+title: "Support-Bot-Formulare: Fragen und Befehle"
 description: Erstelle eigene Formulare und Modal-Dialoge für deine Discord-Support-Tickets  - sammle strukturierte Informationen von Nutzern vor oder während eines Tickets.
+sidebar_label: "Formulare"
 ---
 
 # Formulare

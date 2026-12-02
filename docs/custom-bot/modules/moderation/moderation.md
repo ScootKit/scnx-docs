@@ -1,3 +1,9 @@
+---
+title: "Moderation & Security: commands and settings"
+sidebar_label: "Moderation & Security"
+description: "All moderation commands and settings in one place: punishments, reports, notes, anti-spam, honeypot, join gate, verification, lockdown and log messages."
+---
+
 # Moderation & Security
 
 Advanced security and moderation system with tons of features for keeping your server safe.

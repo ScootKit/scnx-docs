@@ -1,7 +1,8 @@
 ---
 sidebar_position: 2
-title: Feature Comparison
+title: "Support Bot systems: feature comparison table"
 description: Compare every SCNX Support Bot system - Modmail, Ticket System, Forum Support and Voice Support - side by side to find the best fit for your server.
+sidebar_label: "Feature Comparison"
 ---
 
 # Feature Comparison

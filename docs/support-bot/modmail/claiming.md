@@ -1,7 +1,8 @@
 ---
 sidebar_position: 5
-title: Ticket Claiming
+title: "Modmail ticket claiming: commands and settings"
 description: Assign Modmail tickets to team members, auto-assign on first response, and control visibility of claimed tickets.
+sidebar_label: "Ticket Claiming"
 ---
 
 # Ticket Claiming

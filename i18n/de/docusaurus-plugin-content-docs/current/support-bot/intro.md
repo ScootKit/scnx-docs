@@ -1,7 +1,8 @@
 ---
 sidebar_position: 1
-title: Support-Bot
+title: "SCNX Support-Bot: Systeme und Funktionen"
 description: Der fortschrittlichste Discord-Support-Bot mit Modmail, Ticket-System, Statistiken, KI-Zusammenfassungen und mehr  - powered by SCNX.
+sidebar_label: "Support-Bot"
 ---
 
 # Der fortschrittlichste Discord-Support-Bot der Welt

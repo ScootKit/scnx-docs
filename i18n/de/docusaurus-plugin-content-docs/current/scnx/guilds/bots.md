@@ -1,5 +1,8 @@
 ---
 sidebar_position: 1
+title: "Bots auf SCNX: Updates, Host, Token, Löschung"
+sidebar_label: "Bots auf SCNX"
+description: "Gemeinsame Verwaltung von Eigenem Bot und Modmail-Bot: Updates, Beta, Bot-Host, Sprache, Profil, Einladung, Logs teilen, Token ändern und Bot löschen."
 ---
 
 # Bots auf SCNX

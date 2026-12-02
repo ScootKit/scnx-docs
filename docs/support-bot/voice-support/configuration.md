@@ -1,7 +1,8 @@
 ---
 sidebar_position: 2
-title: Configuration
-description: Configure the Discord voice support feature - state mode, queue and support channels, waiting music, priority roles, thread mode, debrief, feedback, and customizable messages.
+title: "Voice Support configuration: all settings"
+description: "Lists every Voice Support option: state mode, queue and support channels, waiting music, priority roles, thread mode, debrief, feedback and messages."
+sidebar_label: "Configuration"
 ---
 
 # Voice Support Configuration

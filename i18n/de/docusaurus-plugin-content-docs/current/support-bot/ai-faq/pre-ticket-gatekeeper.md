@@ -1,7 +1,8 @@
 ---
 sidebar_position: 5
-title: Pre-Ticket-Gatekeeper
+title: "Pre-Ticket-Gatekeeper: Einrichtung und Optionen"
 description: Lass die KI eine Frage beantworten, bevor ein Modmail- oder Ticket-System-Ticket geöffnet wird, um einfache Fragen abzufangen und das Team zu entlasten.
+sidebar_label: "Pre-Ticket-Gatekeeper"
 ---
 
 # Pre-Ticket-Gatekeeper

@@ -1,7 +1,8 @@
 ---
 sidebar_position: 4
-title: Kanal-Auto-Antwort
+title: "Kanal-Auto-Antwort: Einrichtung, Filter, Kosten"
 description: Lass die KI direkt in ausgewählten Kanälen auf Mitgliederfragen antworten und Antworten aus deiner FAQ ziehen.
+sidebar_label: "Kanal-Auto-Antwort"
 ---
 
 # Kanal-Auto-Antwort

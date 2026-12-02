@@ -1,7 +1,8 @@
 ---
 sidebar_position: 4
-title: Ticket Topics
+title: "Modmail ticket topics: settings and commands"
 description: Categorize Modmail tickets with topics, route them to specific teams, require forms, and customize messages per topic.
+sidebar_label: "Ticket Topics"
 ---
 
 # Ticket Topics

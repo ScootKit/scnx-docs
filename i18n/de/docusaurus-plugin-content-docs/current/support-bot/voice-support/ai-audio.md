@@ -1,7 +1,8 @@
 ---
 sidebar_position: 4
-title: KI-Audio-Generierung
-description: Erzeuge Warteschlangen-Musik und Text-to-Speech-Ansagen für Sprachsupport direkt im SCNX-Dashboard mit KI - bezahle mit AI Coins, höre vor dem Hinzufügen rein und füge das Ergebnis direkt deiner Playlist hinzu.
+title: "KI-Audio im Sprachsupport: TTS, Musik und Preise"
+description: "Text-to-Speech-Ansagen und Musik für den Sprachsupport im Dashboard erzeugen: Ablauf, Preise in AI Coins, Tipps sowie Hinweise zu Moderation und Fehlern."
+sidebar_label: "KI-Audio-Generierung"
 ---
 
 # KI-Audio-Generierung

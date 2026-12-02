@@ -1,3 +1,9 @@
+---
+title: "Ticket-System-Modul: Themen und Konfiguration"
+sidebar_label: "Ticket-System"
+description: "Felder und Befehle des Ticket-System-Moduls im Eigenen Bot: Ticket-Themen, Erstellungs-Nachricht, Ticketrollen, Log-Kanal, Protokolle und Kontextmenü-Befehle."
+---
+
 # Ticket-System
 
 Erlaube deinen Mitgliedern, dass Serverteam deines Servers zu kontaktieren!

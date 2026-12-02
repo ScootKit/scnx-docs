@@ -1,7 +1,8 @@
 ---
 sidebar_position: 3
-title: FAQ-Einträge
-description: Schreibe die FAQ-Einträge, die die KI zur Beantwortung von Mitgliederfragen nutzt. Behandelt den Aufbau von Einträgen, die Indexierungskosten und das Limit aktiver Einträge.
+title: "AI FAQ Einträge: Aufbau, Import und Kosten"
+description: "Aufbau eines FAQ-Eintrags für AI FAQ, Import aus einer Datei, Archivieren und Löschen sowie die Credit-Kosten beim Speichern einer Antwort."
+sidebar_label: "FAQ-Einträge"
 ---
 
 # FAQ-Einträge

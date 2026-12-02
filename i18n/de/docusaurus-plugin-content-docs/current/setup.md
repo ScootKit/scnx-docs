@@ -1,3 +1,9 @@
+---
+title: "Erste Schritte mit SCNX: Anmeldung und Server"
+sidebar_label: "Erste Schritte mit SCNX"
+description: "Die Grundeinrichtung von SCNX im Überblick: was SCNX ist, Anmeldung, Server hinzufügen sowie Nutzungsbedingungen und Datenschutzerklärung akzeptieren."
+---
+
 # Erste Schritte mit SCNX
 
 Bevor du mit SCNX loslegen kannst, musst du ein paar Dinge einrichten. Aber deinen eigenen Discord-Bot kannst du schon direkt danach erstellen.

@@ -1,3 +1,9 @@
+---
+title: "Gewinnspiele-Modul: Befehle und Konfiguration"
+sidebar_label: "Gewinnspiele"
+description: "Referenz zum Gewinnspiele-Modul: Teilnahmebedingungen, die Befehle /gmanage und /gmessages, Modul-Konfiguration, Nachrichten und gespeicherte Daten."
+---
+
 # Gewinnspiele
 
 Erstelle einfach Gewinnspiele auf deinem Server.

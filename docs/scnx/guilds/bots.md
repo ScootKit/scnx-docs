@@ -1,5 +1,8 @@
 ---
 sidebar_position: 1
+title: "Bots on SCNX: updates, host, profile and token"
+sidebar_label: "Bots on SCNX"
+description: "Settings shared by the Custom Bot and the Support-Bot: updates, public beta, host, language, profile, invite link, sharing logs, token change and deletion."
 ---
 
 # Bots on SCNX

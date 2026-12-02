@@ -1,3 +1,9 @@
+---
+title: "Welcome and Boosts module: setup and settings"
+sidebar_label: "Welcome and Boosts"
+description: "Reference for the Welcome and Boosts module: welcome, leave and boost messages, join and boost roles, context commands, configuration fields and stored data."
+---
+
 # Welcome and Boosts
 
 Simple module to say "Hi" to new members, give them roles automatically and say "thanks" to users who boosted.

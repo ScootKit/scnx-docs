@@ -1,7 +1,8 @@
 ---
 sidebar_position: 9
-title: Eskalation
+title: "Ticket-Eskalation: Befehle und Einstellungen"
 description: Eskaliere Tickets an höhere Support-Stufen oder fordere Unterstützung von anderen Teammitgliedern an - verfügbar in Modmail und im Ticket-System.
+sidebar_label: "Eskalation"
 ---
 
 # Eskalation

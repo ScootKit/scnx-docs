@@ -1,3 +1,9 @@
+---
+title: "Custom-Bot setup: token, creation and invite"
+sidebar_label: "Set up your Custom-Bot"
+description: "Steps to create a Discord application, copy its bot token, create your Custom-Bot on SCNX and invite it to your server. Read it before your first bot."
+---
+
 # Set up your Custom-Bot
 
 Easily create your very own Discord-Bot on SCNX. Setup only takes a few minutes.

@@ -1,7 +1,7 @@
 ---
 sidebar_position: 4
 title: AI Audio Generation
-description: Generate voice-support waiting music and text-to-speech announcements directly from the SCNX dashboard using AI  - pay with AI Coins, preview before adding, and drop the result straight into your playlist.
+description: "Reference for generating text-to-speech announcements and waiting music for Voice Support in the dashboard: steps, AI Coins pricing, tips and error messages."
 ---
 
 # AI Audio Generation

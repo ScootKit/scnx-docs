@@ -1,7 +1,8 @@
 ---
 sidebar_position: 4
-title: Ticket-Themen
+title: "Modmail-Themen: Befehle und Einstellungen"
 description: Kategorisiere Modmail-Tickets mit Themen, leite sie an bestimmte Teams weiter, verlange Formulare und passe Nachrichten pro Thema an.
+sidebar_label: "Ticket-Themen"
 ---
 
 # Ticket-Themen

@@ -1,5 +1,8 @@
 ---
 sidebar_position: 5
+title: "Pläne & Abonnements: Funktionen und Upgrade"
+sidebar_label: "Pläne & Abonnements"
+description: "Überblick über die SCNX-Pläne und ihre Funktionen: Upgrade, weitere Server hinzufügen, lebenslängliche Pläne, werbegestützter Starter-Plan und häufige Fragen."
 ---
 
 # Pläne & Abonnements

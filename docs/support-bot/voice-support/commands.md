@@ -1,7 +1,8 @@
 ---
 sidebar_position: 3
-title: Commands
+title: "Voice Support commands: /voice and buttons"
 description: Discord /voice slash command reference - pull the next user, end a call, add notes, view history, force-close, and manage the voice support blocklist.
+sidebar_label: "Commands"
 ---
 
 # Voice Support Commands

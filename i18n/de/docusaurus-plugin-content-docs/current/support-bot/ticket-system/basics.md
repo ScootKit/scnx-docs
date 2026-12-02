@@ -1,7 +1,8 @@
 ---
 sidebar_position: 2
-title: Starter-Guide
+title: "Ticket-System 101: Abläufe und Befehle fürs Team"
 description: Kompletter Starter-Guide für dein Discord-Ticket-System  - lerne, wie du Tickets erstellst, beanspruchst, beantwortest und schließt.
+sidebar_label: "Starter-Guide"
 ---
 
 # Starter-Guide (Ticket-System 101)

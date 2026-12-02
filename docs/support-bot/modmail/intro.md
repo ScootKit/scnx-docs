@@ -1,7 +1,8 @@
 ---
 sidebar_position: 1
-title: About Modmail
+title: "Modmail overview: DM tickets and key features"
 description: Everything you need to know about the SCNX Support-Bot Modmail system.
+sidebar_label: "About Modmail"
 ---
 
 # About Modmail

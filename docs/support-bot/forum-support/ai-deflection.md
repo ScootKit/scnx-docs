@@ -1,7 +1,8 @@
 ---
 sidebar_position: 6
-title: AI Auto-Answer
-description: Let AI answer common Forum Support questions before a human is involved - with "did this help?" buttons that close solved threads and escalate the rest to your team.
+title: "Forum Support AI auto-answer: flow and settings"
+description: "Lists the AI auto-answer settings in Forum Support: the first response on new threads, the Did this help? buttons and the AI summary on claim."
+sidebar_label: "AI Auto-Answer"
 ---
 
 # AI Auto-Answer

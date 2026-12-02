@@ -1,5 +1,8 @@
 ---
 sidebar_position: 2
+title: "Server-Backups: Inhalt, Restore und Export"
+sidebar_label: "Server Backups"
+description: "Was ein Server-Backup auf SCNX enthält und wie es funktioniert: manuelle und automatische Backups, Aufbewahrung, Passwortschutz, Wiederherstellung und Export."
 ---
 
 # Server Backups

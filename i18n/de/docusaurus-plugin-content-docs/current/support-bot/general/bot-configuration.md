@@ -1,7 +1,8 @@
 ---
 sidebar_position: 1
-title: Bot-Konfiguration
+title: "Support-Bot-Konfiguration: Branding und Befehle"
 description: Konfiguriere Blockierungsliste, Status, Branding und Team-Befehle für deinen Discord-Support-Bot.
+sidebar_label: "Bot-Konfiguration"
 ---
 
 # Bot-Konfiguration

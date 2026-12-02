@@ -1,7 +1,8 @@
 ---
 sidebar_position: 7
-title: Support-Bewertungen
-description: Bitte Mitglieder nach dem Schließen eines Threads, ihre Forum-Support-Erfahrung zu bewerten - mit eigenen Fragen, optionaler Anonymität und Ergebnissen in deinen Statistiken.
+title: "Forum-Support Bewertungen: Optionen und Ansicht"
+description: "Einstellungen für Sternebewertungen nach geschlossenen Forum-Support-Threads: eigene Fragen, anonymes Feedback, Feedback-Kanal und die Bewertungsansicht."
+sidebar_label: "Support-Bewertungen"
 ---
 
 # Support-Bewertungen

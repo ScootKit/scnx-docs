@@ -1,7 +1,8 @@
 ---
 sidebar_position: 2
-title: Öffnungszeiten
+title: "Öffnungszeiten im Support-Bot: Einstellungen"
 description: Erstelle und verwalte Öffnungszeiten nach deinen Wünschen, auch Feiertage können automatisch abgerufen werden!
+sidebar_label: "Öffnungszeiten"
 ---
 
 # Öffnungszeiten

@@ -1,7 +1,8 @@
 ---
 sidebar_position: 4
-title: Ticket Topics
+title: "Ticket System topics: settings and commands"
 description: Categorize Discord support tickets with topics, set per-topic limits, require forms, customize buttons, and route tickets to specific teams.
+sidebar_label: "Ticket Topics"
 ---
 
 # Ticket Topics

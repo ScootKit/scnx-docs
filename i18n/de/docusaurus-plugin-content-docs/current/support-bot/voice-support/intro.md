@@ -1,7 +1,8 @@
 ---
 sidebar_position: 1
-title: Sprachsupport
-description: Biete Live-Sprachsupport auf Discord an - Nutzer reihen sich durch Beitreten eines Sprachkanals in die Warteschlange ein, das Team holt sie nacheinander in private Support-Kanäle.
+title: "Sprachsupport im Support-Bot: Ablauf und Aufbau"
+description: "Überblick über den Sprachsupport: Ablauf für Nutzer und Team, Öffnungszustände, Hauptkomponenten und wichtige Funktionen. Der Einstieg vor der Einrichtung."
+sidebar_label: "Sprachsupport"
 ---
 
 # Sprachsupport

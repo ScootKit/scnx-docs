@@ -1,7 +1,8 @@
 ---
 sidebar_position: 1
-title: Forum-Support
-description: Verwandle einen öffentlichen Discord-Forum-Kanal in eine strukturierte Support-Warteschlange - Mitglieder eröffnen Threads, die KI kann automatisch antworten und dein Team beansprucht und löst sie mit SLAs, Transkripten und Statistiken.
+title: "Forum-Support: Ablauf, Status und Komponenten"
+description: "Überblick über Forum-Support: öffentliche Threads im Discord-Forum-Kanal, der Ablauf für Mitglieder und Team, die Thread-Status und die Hauptkomponenten."
+sidebar_label: "Forum-Support"
 ---
 
 # Forum-Support

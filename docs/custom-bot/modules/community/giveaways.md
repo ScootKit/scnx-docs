@@ -1,3 +1,9 @@
+---
+title: "Giveaways module: setup, commands and settings"
+sidebar_label: "Giveaways"
+description: "Lists the giveaway commands, entry requirements such as messages and roles, the module configuration, editable messages, troubleshooting and stored data."
+---
+
 # Giveaways
 
 Easily create a giveaway in your server.

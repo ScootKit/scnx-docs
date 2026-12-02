@@ -1,7 +1,8 @@
 ---
 sidebar_position: 8
-title: Insights
+title: "AI FAQ Insights: escalation metrics and reasons"
 description: Review where the AI escalates instead of answering - the AI FAQ insights page helps you find gaps in your knowledge base.
+sidebar_label: "Insights"
 ---
 
 # Insights
