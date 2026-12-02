@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 title: "Modmail-Grundlagen: Tickets, Befehle, Snippets"
-description: Kompletter Starter-Guide für dein Discord-Modmail-System  - lerne, wie du Tickets erstellst, beanspruchst, beantwortest und schließt.
+description: "Modmail aus Sicht des Teams: Tickets erstellen, claimen, beantworten und schließen, dazu die Befehle, Snippets mit Variablen und Ticket-Logs."
 sidebar_label: "Starter-Guide"
 ---
 

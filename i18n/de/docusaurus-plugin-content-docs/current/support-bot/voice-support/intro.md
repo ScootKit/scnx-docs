@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 title: "Sprachsupport im Support-Bot: Ablauf und Aufbau"
-description: "Überblick über den Sprachsupport: Ablauf für Nutzer und Team, Öffnungszustände, Hauptkomponenten und wichtige Funktionen. Der Einstieg vor der Einrichtung."
+description: "Überblick über den Sprachsupport: Ablauf für Nutzer und Team, wann er geöffnet oder offline ist, Hauptkomponenten und wichtige Funktionen."
 sidebar_label: "Sprachsupport"
 ---
 

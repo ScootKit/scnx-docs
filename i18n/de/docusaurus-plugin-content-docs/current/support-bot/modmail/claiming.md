@@ -1,7 +1,7 @@
 ---
 sidebar_position: 5
 title: "Modmail-Claiming: Befehle und Einstellungen"
-description: Weise Modmail-Tickets Teammitgliedern zu, automatische Zuweisung bei erster Antwort und Sichtbarkeit von beanspruchten Tickets steuern.
+description: "Ticket-Claiming für Modmail: Befehle zum Zuweisen von Tickets, automatische Zuweisung bei der ersten Antwort und Sichtbarkeit geclaimter Tickets."
 sidebar_label: "Ticket-Claiming"
 ---
 
