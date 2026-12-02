@@ -84,6 +84,9 @@
     "/docs/custom-bot/modules/support/tickets/": [
       "discord-ticket-bot"
     ],
+    "/docs/custom-commands/mcp/": [
+      "discord-bot-with-ai"
+    ],
     "/docs/scnx/guilds/backups/": [
       "discord-server-backup"
     ],
