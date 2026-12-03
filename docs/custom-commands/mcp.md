@@ -76,9 +76,9 @@ For **Support bots**:
 ## Connecting {#connecting}
 
 The connector is an OAuth 2.1 server, so connecting always goes through your browser - no API key to copy. The flow
-is the same shape in both ChatGPT and Claude:
+is the same shape in ChatGPT, Claude and Gemini:
 
-1. Add a custom connector and paste the server URL: **`https://mcp.scnx.app/mcp`**.
+1. Add a custom connector (in ChatGPT and Gemini: a custom MCP server) and paste the server URL: **`https://mcp.scnx.app/mcp`**.
 2. Your client opens a browser tab and sends you to log in to SCNX (if you aren't already).
 3. You land on the SCNX consent screen. There you choose:
    - **Which servers** to grant access to, picked individually from the servers you're eligible on.
@@ -100,14 +100,54 @@ revoke the grant from your SCNX account to cut it off immediately.
 
 ### In ChatGPT
 
-Open **Settings → Connectors**, add a custom connector (this may require enabling developer/advanced mode for
-custom connectors first), and paste `https://mcp.scnx.app/mcp` as the server URL. ChatGPT performs the same
-discovery and consent flow.
+ChatGPT calls connectors "plugins". To add SCNX:
+
+1. Open **Plugins** in the left sidebar of ChatGPT.
+2. Click **Add** at the top right, then **Add custom MCP server**.
+
+   ![The ChatGPT Plugins page with the Add menu open and Add custom MCP server at the bottom.](@site/docs/assets/scnx/guilds/mcp/chatgpt-add-plugin.webp)
+
+3. Enter a name and keep **Server URL** selected. Paste `https://mcp.scnx.app/mcp` as the URL.
+4. Leave **Authentication** on **OAuth**, tick **I understand and want to continue**, then click
+   **Create as a plugin**.
+
+   ![The Add custom MCP server dialog filled in with the name SCNX and the SCNX connector URL.](@site/docs/assets/scnx/guilds/mcp/chatgpt-custom-mcp-dialog.webp)
+
+5. ChatGPT sends you to SCNX. Log in and approve access on the consent screen described above.
 
 ### In Claude
 
-Open **Settings → Connectors**, add a custom connector, and paste `https://mcp.scnx.app/mcp` as the server URL.
-Claude performs discovery and registration automatically, then opens the browser consent flow above.
+To add SCNX in Claude:
+
+1. Open [claude.ai/plugins](https://claude.ai/plugins) and stay on the **Connectors** tab.
+2. Click **Add** at the top right, then **Add custom connector**.
+
+   ![The Add menu on the Claude Connectors page with Add custom connector highlighted.](@site/docs/assets/scnx/guilds/mcp/claude-add-connector-menu.webp)
+
+3. Enter a name and paste `https://mcp.scnx.app/mcp` as the URL.
+4. Click **Continue**.
+
+   ![The Add custom connector dialog filled in with the name SCNX and the SCNX connector URL.](@site/docs/assets/scnx/guilds/mcp/claude-custom-connector-dialog.webp)
+
+5. Claude sends you to SCNX. Log in and approve access on the consent screen described above.
+
+### In Gemini
+
+To add SCNX in Gemini:
+
+1. Open [gemini.google.com/customize/connectors](https://gemini.google.com/customize/connectors).
+2. Click **Custom** at the top, next to the search box.
+
+   ![The Gemini Connectors page with the search box and the Custom button at the top.](@site/docs/assets/scnx/guilds/mcp/gemini-connectors-custom.webp)
+
+3. Paste `https://mcp.scnx.app/mcp` as the **MCP server URL**. Leave **Additional settings** closed.
+4. Click **Next**. Google warns that custom apps are not reviewed by Google, which is expected here.
+
+   ![The Connect to an MCP server dialog with the SCNX connector URL entered and Additional settings collapsed.](@site/docs/assets/scnx/guilds/mcp/gemini-mcp-server-url.webp)
+
+5. Log in to SCNX and approve access on the consent screen described above. When Google shows its **Connect this MCP server** screen, tick the box and click **Connect**.
+
+   ![The Google screen Connect this MCP server with the SCNX connector URL, the security checkbox and the Connect button.](@site/docs/assets/scnx/guilds/mcp/gemini-connect-confirm.webp)
 
 ## What it can do {#capabilities}
 
