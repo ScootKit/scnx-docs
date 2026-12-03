@@ -1,5 +1,8 @@
 ---
 sidebar_position: 1
+title: "SCNX Werkzeuge: Zeitstempel, Level-XP und GLinks"
+sidebar_label: "Werkzeuge"
+description: "Die SCNX Werkzeuge im Überblick: Zeitstempel-Ersteller mit allen Formaten, Level-XP-Rechner samt Formel und Tipps sowie der GLink-Ersteller für Dashboard-Links."
 ---
 
 # Werkzeuge

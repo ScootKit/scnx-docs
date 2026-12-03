@@ -1,7 +1,8 @@
 ---
 sidebar_position: 6
-title: Dateispeicher
-description: Eine gemeinsame Dateibibliothek für deinen Discord-Server - lade Bilder, Audio, Videos und Dokumente hoch, generiere sie mit KI und verwende sie wieder in Custom Bot, Support Bot und Team-Workflows.
+title: "Server-Dateispeicher: Uploads, KI, Tags, Löschen"
+description: "Referenz zum Server-Dateispeicher: Wege in die Bibliothek, Formate, KI-Generierung, automatische Bot-Speicherungen, Kontingent, Tags, Filter und Löschen."
+sidebar_label: "Dateispeicher"
 ---
 
 # Server-Dateispeicher {#guild-file-storage}

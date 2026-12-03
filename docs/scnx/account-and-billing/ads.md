@@ -1,5 +1,8 @@
 ---
 sidebar_position: 4
+title: "SCNX Ads: ad types, review, states and pricing"
+sidebar_label: "Ads on SCNX"
+description: "Lists the ad types on SCNX, the review step, ad states, payment methods and video specifications. Read it before you create or manage an ad."
 ---
 
 # Ads on SCNX

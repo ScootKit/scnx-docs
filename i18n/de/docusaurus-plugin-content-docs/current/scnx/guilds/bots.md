@@ -1,12 +1,15 @@
 ---
 sidebar_position: 1
+title: "Bots auf SCNX: Updates, Host, Token, Löschung"
+sidebar_label: "Bots auf SCNX"
+description: "Gemeinsame Verwaltung von Eigenem Bot und Modmail-Bot: Updates, Beta, Bot-Host, Sprache, Profil, Einladung, Logs teilen, Token ändern und Bot löschen."
 ---
 
 # Bots auf SCNX
 
 Diese Dokumente beinhalten anwendbare Hilfen für den [Eigenen Bot](/docs/custom-bot/intro) und den
-[Modmail Bot](/docs/modmail/intro) - wenn du diese Bots einstellen willst, befolge bitte den
-[mit dem eigenen Bot loslegen](/docs/custom-bot) oder den [mit dem Modmail-Bot loslegen](/docs/modmail) Artikel.
+[Modmail Bot](/de/docs/support-bot/modmail/intro) - wenn du diese Bots einstellen willst, befolge bitte den
+[mit dem eigenen Bot loslegen](/docs/custom-bot) oder den [mit dem Modmail-Bot loslegen](/de/docs/support-bot/modmail/intro) Artikel.
 
 ## Fehlerbehebung {#troubleshooting}
 

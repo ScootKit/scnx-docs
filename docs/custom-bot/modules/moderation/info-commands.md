@@ -1,3 +1,9 @@
+---
+title: "Info-Commands module: commands and settings"
+sidebar_label: "Info-Commands"
+description: "Lists the /info server, channel, role and user commands, the User Info context menu action and the fields for renaming labels in the command output."
+---
+
 # Info-Commands
 
 Adds info-commands with information about specific parts of your server

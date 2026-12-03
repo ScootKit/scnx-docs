@@ -1,3 +1,9 @@
+---
+title: "Eigener Bot: Einrichtung, Token und Start"
+sidebar_label: "Eigenen Bot einrichten"
+description: "Referenz zur Einrichtung des Eigenen Bots auf SCNX: Vorbereitungs-Checkliste, neue Discord-Applikation samt Bot und das Erstellen des Bots im Dashboard."
+---
+
 # Eigenen Bot einrichten
 
 Erstellt deinen ganz eigenen Discord-Bot auf SCNX. Die Einrichtung dauert nur wenige Minuten.

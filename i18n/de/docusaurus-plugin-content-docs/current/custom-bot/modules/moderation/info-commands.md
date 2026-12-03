@@ -1,3 +1,9 @@
+---
+title: "Info-Befehle-Modul: /info-Befehle und Feldnamen"
+sidebar_label: "Info-Befehle"
+description: "Listet die /info-Befehle für Server, Kanäle, Rollen und Nutzer, die Kontextmenü-Aktion und die anpassbaren Feldnamen und Fehlermeldungen des Moduls."
+---
+
 # Info-Befehle
 
 Fügt Befehle mit Informationen über bestimmte Bereiche deines Servers hinzu

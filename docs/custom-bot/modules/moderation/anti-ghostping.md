@@ -1,3 +1,9 @@
+---
+title: "Anti-Ghostping module: setup and settings"
+sidebar_label: "Anti-Ghostping"
+description: "Explains what a ghost ping is and lists the module's permissions and fields: Wait for Bot-Messages, Ignored Channels and the detection message."
+---
+
 # Anti-Ghostping
 
 This module detects ghost-pings and sends a message if one occurs. Ghost-Pings are pings in messages that get deleted

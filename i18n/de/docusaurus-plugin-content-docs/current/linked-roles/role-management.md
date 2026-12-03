@@ -1,6 +1,8 @@
 ---
 sidebar_position: 2
 description: Erfahre, wie du verknüpfte Rollen erstellen, löschen und konfigurieren kannst.
+title: "Verknüpfte Rollen: Erstellen, Anzeigen, Löschen"
+sidebar_label: "Verknüpfte Rollen verwalten"
 ---
 
 # Verknüpfte Rollen verwalten

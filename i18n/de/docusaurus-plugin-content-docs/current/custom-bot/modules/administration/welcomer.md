@@ -1,3 +1,9 @@
+---
+title: "Willkommen und Boosts: Nachrichten und Rollen"
+sidebar_label: "Willkommen und Boosts"
+description: "Alle Einstellungen des Moduls Willkommen und Boosts: Nachrichten zu Beitritt, Boost und Verlassen, Beitritts- und Boost-Rollen, Kanäle und Fehlerbehebung."
+---
+
 # Willkommen und Boosts
 
 Einfaches Modul, um neuen Nutzern "Hi" zu sagen, ihnen Rollen zu geben und um sich bei Nutzern, die deinen Server boosten, zu bedanken.

@@ -1,3 +1,9 @@
+---
+title: "Wortkette: Regeln, Befehle und Einstellungen"
+sidebar_label: "Wortkette"
+description: "Referenz zum Wortkette-Modul: Regeln für gültige Wörter, /word-chain-Befehle, Kontextmenüs, Löschschutz, Strike-System, Meilensteine und Kanalthema."
+---
+
 # Wortkette
 
 Wortassoziationsspiel (Szólánc / Letzter-Buchstabe-Spiel), bei dem jedes neue Wort mit dem letzten Buchstaben des vorherigen Wortes beginnen muss.

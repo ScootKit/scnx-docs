@@ -1,3 +1,9 @@
+---
+title: "Discord-Direktnachrichten: global und pro Server"
+sidebar_label: "Direktnachrichten aktivieren"
+description: "Listet die Schritte, um Direktnachrichten in Discord global oder für einzelne Server zu aktivieren, etwa damit Nachrichten deines Bots ankommen."
+---
+
 # Direktnachrichten aktivieren
 
 In diesem Artikel erklären wir dir, wie du Direktnachrichten aktivierst, um beispielsweise Nachrichten von deinem Bot erhalten zu können.

@@ -1,7 +1,8 @@
 ---
 sidebar_position: 3
-title: Configuration
+title: "Modmail configuration: closing, reminders, hold"
 description: Configure your Discord Modmail system  - ticket categories, closing options, close reasons, archiving, reminders, hold, and advanced messaging.
+sidebar_label: "Configuration"
 ---
 
 # Configuration

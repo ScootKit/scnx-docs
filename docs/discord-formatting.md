@@ -1,3 +1,9 @@
+---
+title: "Discord formatting: text styles and timestamps"
+sidebar_label: "Discord Formatting"
+description: "Syntax reference for Discord messages: text styles, headings, small text, lists, quotes, masked links, code blocks and dynamic timestamps."
+---
+
 # Discord Formatting
 
 Discord also offers various formatting options to enhance your messages. These tools allow you to structure text, highlight important information, and improve overall readability. Here's an overview of the most commonly used formatting styles and how you can use them effectively in your messages.

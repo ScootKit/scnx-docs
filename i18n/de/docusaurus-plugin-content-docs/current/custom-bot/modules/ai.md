@@ -1,3 +1,9 @@
+---
+title: "KI auf SCNX: AI Coins, AI-Chat und /imagine"
+sidebar_label: "KI auf SCNX"
+description: "Übersicht der KI-Funktionen auf SCNX: AI Coins und Preise, Konfiguration des AI-Chat-Channels, Bildgenerierung mit /imagine, Einschränkungen und Datenschutz."
+---
+
 # KI auf SCNX
 
 :::info Datenschutzhinweis

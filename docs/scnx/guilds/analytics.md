@@ -1,5 +1,8 @@
 ---
 sidebar_position: 2
+title: "Server Analytics: dashboard, commands, privacy"
+sidebar_label: "Server Analytics"
+description: "Lists the analytics dashboard cards, the member slash commands, the privacy and opt-out settings and who can see the data. Includes troubleshooting."
 ---
 
 # Server Analytics

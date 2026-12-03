@@ -1,3 +1,9 @@
+---
+title: "Status-Roles module: setup and settings"
+sidebar_label: "Status-Roles"
+description: "Setup steps and the Words, Roles and offline-user options for assigning roles based on words in a custom Discord status, with troubleshooting."
+---
+
 # Status-Roles
 
 Simple module to reward users who have specific words in their custom Discord status with roles.

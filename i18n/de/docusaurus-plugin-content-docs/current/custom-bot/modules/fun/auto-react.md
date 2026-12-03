@@ -1,3 +1,9 @@
+---
+title: "Automatisches Reagieren: Trigger und Antworten"
+sidebar_label: "Automatisches Reagieren"
+description: "Listet die Trigger für automatische Reaktionen auf: Kanäle, Kategorien, Rollen, Autoren und Erwähnungen. Dazu die Felder für automatische Antworten."
+---
+
 # Automatisches Reagieren
 
 Reagiert automatisch mit ausgewählten Emojis in ausgewählten Kanälen oder wenn ein Benutzer markiert wird.

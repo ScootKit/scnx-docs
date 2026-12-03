@@ -1,3 +1,9 @@
+---
+title: "Eigener Bot Fehlerbehebung: Fehler und Lösungen"
+sidebar_label: "Fehlerbehebung"
+description: "Sammelt Lösungen für häufige Probleme: Bot offline, fehlende Slash-Befehle, Berechtigungs- und Konfigurationsfehler, Meldungen im Fehler-Log und Links je Modul."
+---
+
 # Fehlerbehebung
 
 Diese Anleitung hilft dir, häufige Probleme mit deinem SCNX-Eigenem-Bot zu lösen. Falls dein Problem ein bestimmtes Modul betrifft, schau bitte im Bereich [Modulspezifische Fehlerbehebung](#module-troubleshooting) weiter unten.

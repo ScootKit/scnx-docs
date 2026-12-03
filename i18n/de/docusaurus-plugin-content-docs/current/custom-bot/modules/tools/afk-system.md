@@ -1,3 +1,9 @@
+---
+title: "AFK-System-Modul: Befehle und Nachrichten"
+sidebar_label: "AFK-System"
+description: "Erklärt /afk start und /afk end, das [AFK]-Präfix im Nickname, die anpassbaren Informationsnachrichten und gespeicherte Daten einer AFK-Sitzung."
+---
+
 # AFK-System
 
 Erlaube Nutzern einen AFK-Status zu setzen, der anderen Nutzern automatisch mitgeteilt wird, wenn sie versuchen ihn/sie zu erreichen.

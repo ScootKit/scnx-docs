@@ -1,3 +1,9 @@
+---
+title: "TikTok-Notifications module: setup and settings"
+sidebar_label: "TikTok-Notifications"
+description: "Lists the TikTok creator fields, hashtag and clip length filters and message parameters. Explains why creators must connect their account with SCNX."
+---
+
 # TikTok-Notifications
 
 Send a message to a channel when a TikTok creator publishes a new TikTok.

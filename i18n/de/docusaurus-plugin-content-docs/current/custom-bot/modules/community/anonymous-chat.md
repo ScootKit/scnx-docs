@@ -1,3 +1,9 @@
+---
+title: "Anonymer Chat: Befehle, Moderation und Felder"
+sidebar_label: "Anonymer Chat"
+description: "Referenz zum Modul Anonymer Chat: Befehle zum Senden und Moderieren, Webhook-Nachrichten, Zurücksetzen der Identität und gespeicherte Daten."
+---
+
 # Anonymer Chat
 
 Lasse deine Nutzer ihre Erfahrungen anonym teilen, während du gleichzeitig die volle Kontrolle über die Moderation deines Chats behältst.

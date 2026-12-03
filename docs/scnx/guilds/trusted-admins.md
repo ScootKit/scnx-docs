@@ -1,5 +1,8 @@
 ---
 sidebar_position: 3
+title: "Trusted Admins: permissions and access expiry"
+sidebar_label: "Trusted Admins"
+description: "Lists every Trusted Admin permission, the access expiration options and what admins can never do. Read it before you grant dashboard access."
 ---
 
 # Trusted Admins

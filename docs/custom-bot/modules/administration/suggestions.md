@@ -1,3 +1,9 @@
+---
+title: "Suggestions module: commands and settings"
+sidebar_label: "Suggestions"
+description: "Lists the suggestion slash and context menu commands, every configuration field for channels, reactions, threads and messages, and the stored data."
+---
+
 # Suggestions
 
 Advanced module to manage suggestions on your guild.

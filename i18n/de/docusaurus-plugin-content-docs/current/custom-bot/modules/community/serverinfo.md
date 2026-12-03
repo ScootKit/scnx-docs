@@ -1,3 +1,9 @@
+---
+title: "Serverinformationen-Modul: Embed und Variablen"
+sidebar_label: "Serverinformationen"
+description: "Referenz zum Serverinformationen-Modul: Kanal, Embed-Felder und alle Variablen für Serverstatistiken, dazu Bot-Berechtigungen und Fehlerbehebung."
+---
+
 # Serverinformationen
 
 Zeige ein automatisch aktualisierendes Embed mit Serverstatistiken und Informationen in einem Kanal an.

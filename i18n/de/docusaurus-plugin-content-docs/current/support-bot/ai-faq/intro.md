@@ -1,7 +1,8 @@
 ---
 sidebar_position: 1
-title: AI FAQ
+title: "AI FAQ im Support-Bot: Funktionen und Zugang"
 description: Lass eine KI häufige Fragen anhand einer von deinem Team verfassten FAQ beantworten - in Kanälen und bevor Tickets geöffnet werden.
+sidebar_label: "AI FAQ"
 ---
 
 # AI FAQ

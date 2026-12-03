@@ -1,3 +1,9 @@
+---
+title: "Teammitglieder-Liste: Embed, Rollen und Felder"
+sidebar_label: "Teammitglieder-Liste"
+description: "Alle Konfigurationsfelder der Teammitglieder-Liste: Kanal, gelistete Rollen, Rollenbeschreibungen, Embed und Online-Status. Mit Fehlerbehebung."
+---
+
 # Teammitglieder-Liste
 
 Zeige alle deine Teammitglieder und erkläre Teamrollen in einem immer aktuellen Embed.

@@ -1,6 +1,8 @@
 ---
 sidebar_position: 6
 description: Entdecke Konfigurationsmöglichkeiten für deine Verknüpften Rollen, wie z.B. Designs für die Autorisierungsseite.
+title: "Verknüpfte Rollen: Design und Anmeldedaten"
+sidebar_label: "Verknüpfte Rollen Konfiguration"
 ---
 
 # Verknüpfte Rollen Konfiguration

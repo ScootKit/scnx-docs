@@ -1,3 +1,9 @@
+---
+title: "Quiz module: commands, settings and strings"
+sidebar_label: "Quiz Module"
+description: "Reference for the Quiz module: the /quiz commands, main configuration, strings, quiz list fields with image and headline, troubleshooting and stored data."
+---
+
 # Quiz Module
 
 Create quiz for your users and let them compete against each other.

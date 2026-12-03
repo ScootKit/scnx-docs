@@ -1,3 +1,9 @@
+---
+title: "Invite-Tracking module: commands and settings"
+sidebar_label: "Invite-Tracking"
+description: "Reference for Invite-Tracking: join logs showing the invite used, the /trace-invites command, revoking invites, the Log-Channel setting and stored data."
+---
+
 # Invite-Tracking
 
 Track who invited who

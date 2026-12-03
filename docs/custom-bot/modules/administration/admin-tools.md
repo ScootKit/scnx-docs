@@ -1,3 +1,9 @@
+---
+title: "Admin-Tools module: commands and role settings"
+sidebar_label: "Admin-Tools"
+description: "Lists the /admin, /roles and /stealemote commands, the bot permissions they need, and the Always-Temporary Roles and Role Bans configuration fields."
+---
+
 # Admin-Tools
 
 Simple tools for admins - move channels and roles via commands or copy an emoji from another server to your server.

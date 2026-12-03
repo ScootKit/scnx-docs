@@ -1,3 +1,9 @@
+---
+title: "Custom-Bot Forum Support module: settings"
+sidebar_label: "Forum Support"
+description: "Settings for support in forum channels: the post creation message, close button, staff roles, thread locking, closed tags, priority roles and Close Thread."
+---
+
 # Forum Support
 
 Process support requests in public forums - send a message when a new thread gets created and add a button to close the thread.

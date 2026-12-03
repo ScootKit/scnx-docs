@@ -1,7 +1,8 @@
 ---
 sidebar_position: 2
-title: Configuration
-description: Set up Forum Support step by step - forum channels, the staff queue, AI auto-answers, SLAs and reminders, wait-time estimates, messages, topics, feedback, and the log channel and close DM.
+title: "Forum Support configuration: all settings"
+description: "Reference for every Forum Support setting: AI auto-answers, queue and SLA, wait time, messages, blocklist, forum channels, team notification and close DM."
+sidebar_label: "Configuration"
 ---
 
 # Forum Support Configuration

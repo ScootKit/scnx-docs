@@ -1,3 +1,9 @@
+---
+title: "Anti-Nuke Protection: thresholds, undo, limits"
+sidebar_label: "Anti-Nuke Protection"
+description: "Lists the tracked action types, thresholds, response actions, temporary whitelists, undo recovery and commands. Read the limitations before relying on it."
+---
+
 # Anti-Nuke Protection
 
 Detect and respond to destructive server actions (nuking) with configurable thresholds, automatic countermeasures, and undo recovery.

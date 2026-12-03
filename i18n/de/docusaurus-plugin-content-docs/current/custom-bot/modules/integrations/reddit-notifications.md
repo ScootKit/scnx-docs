@@ -1,3 +1,9 @@
+---
+title: "Reddit-Benachrichtigungen: Subreddits, Optionen"
+sidebar_label: "Reddit-Benachrichtigungen"
+description: "Felder der Subreddits-Konfiguration: Kanal, Subreddit-Name und Nachricht. Dazu Prüfablauf, nötige Bot-Berechtigungen und Hilfe bei fehlenden Meldungen."
+---
+
 # Reddit-Benachrichtigungen
 
 Erhalte Benachrichtigungen, wenn in deinem Lieblings-Subreddit neue Threads erstellt werden.

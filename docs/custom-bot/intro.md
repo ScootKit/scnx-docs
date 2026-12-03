@@ -1,3 +1,9 @@
+---
+title: "SCNX Custom-Bot: features and modules overview"
+sidebar_label: "The SCNX Custom Discord Bot"
+description: "Overview of what the SCNX Custom-Bot can do, grouped by area and linked to each module page, with the first setup steps and useful links."
+---
+
 # The SCNX Custom Discord Bot
 
 The fully customizable Discord general-purpose bot - hosted for free on SCNX. Dive deep into thousands of configuration

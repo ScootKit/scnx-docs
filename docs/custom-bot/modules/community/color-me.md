@@ -1,3 +1,9 @@
+---
+title: "Color me module: custom role commands, settings"
+sidebar_label: "Color me"
+description: "Lists the /color-me commands, the role position, cooldown and unboost options, the editable messages and fixes for custom roles or icons that do not apply."
+---
+
 # Color me
 
 Simple module to reward users who have boosted your server with a custom role.

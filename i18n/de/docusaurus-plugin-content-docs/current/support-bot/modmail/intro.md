@@ -1,7 +1,8 @@
 ---
 sidebar_position: 1
-title: Über Modmail
+title: "Modmail im Support-Bot: Funktionen im Überblick"
 description: Alles über das DM-basierte Discord-Modmail-System  - anonyme Nachrichten, Snippets, Claiming, Formulare, Feedback und mehr.
+sidebar_label: "Über Modmail"
 ---
 
 # Modmail Überblick

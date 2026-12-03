@@ -1,3 +1,9 @@
+---
+title: "Partner-List module: commands and settings"
+sidebar_label: "Partner-List"
+description: "Lists the /partner commands, the partner-list embed, category and notification settings, troubleshooting and the data stored for each partner."
+---
+
 # Partner-List
 
 Manage your partnerships with other guilds easily.

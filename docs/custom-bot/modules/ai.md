@@ -1,3 +1,9 @@
+---
+title: "AI on SCNX: AI Coins, chat channel and /imagine"
+sidebar_label: "AI on SCNX"
+description: "Covers AI Coins and top-ups, the AI-Chat-Channel options, personas, custom system prompts, /imagine image quality, common errors, privacy and copyright."
+---
+
 # AI on SCNX
 
 :::info Privacy Notice

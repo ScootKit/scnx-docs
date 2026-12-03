@@ -1,3 +1,9 @@
+---
+title: "Bewerbungen-Modul: Kategorien und Konfiguration"
+sidebar_label: "Bewerbungen"
+description: "Zeigt, wie Bewerbungs-Kategorien, Fragen, Rollen, Abklingzeit und Nachrichten konfiguriert werden, dazu /apply, die Kontextbefehle und die gespeicherten Daten."
+---
+
 # Bewerbungen
 
 Lass deine Mitglieder sich für Teampositionen, Partnerschaften und mehr bewerben - mit anpassbaren Fragen und einem Annahme- oder Ablehnungs-Workflow.

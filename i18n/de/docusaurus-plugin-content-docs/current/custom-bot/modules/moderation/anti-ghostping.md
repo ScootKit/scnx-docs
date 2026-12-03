@@ -1,3 +1,9 @@
+---
+title: "Anti-Ghostping: Erkennung und Einstellungen"
+sidebar_label: "Anti-Ghostping"
+description: "Erklärt, was ein Ghost-Ping ist und wann das Modul ihn erkennt. Listet die Optionen Botnachrichten abwarten, Ignorierte Kanäle und Ghostping-Nachricht."
+---
+
 # Anti-Ghostping
 
 Dieses Modul erkennt Ghost-Pings und sendet eine Nachricht, sobald einer auftritt. Ghost-Pings sind Pings in Nachrichten, die gelöscht werden, aber der Ping wird den Nutzern dennoch angezeigt.

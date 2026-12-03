@@ -1,3 +1,9 @@
+---
+title: "Geburtstags-Kalender: Befehle und Einstellungen"
+sidebar_label: "Geburtstags-Kalender"
+description: "Befehle und Konfiguration des Geburtstags-Kalenders: Geburtstags-Embed, Geburtstags-Rolle, Nachrichten, Vor-Geburtstags-Benachrichtigungen, Admin-Verwaltung."
+---
+
 # Geburtstags-Kalender
 
 Ermögliche es Nutzern, ihren Geburtstag festzulegen, und sich gegenseitig zu gratulieren, wenn sie Geburtstag haben.

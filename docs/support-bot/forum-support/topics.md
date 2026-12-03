@@ -1,7 +1,8 @@
 ---
 sidebar_position: 4
-title: Topics
+title: "Forum Support topics: tags, messages, priority"
 description: Map your forum's tags to topics in Forum Support - give each tag its own welcome message and mark it as priority so urgent threads jump the queue.
+sidebar_label: "Topics"
 ---
 
 # Forum Topics

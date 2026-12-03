@@ -1,3 +1,9 @@
+---
+title: "Auto-Delete module: setup and channel settings"
+sidebar_label: "Auto-Delete"
+description: "Setup steps and configuration options for deleting messages in text and voice channels after a timeout, with the permissions the bot needs."
+---
+
 # Auto-Delete
 
 This module allows you to delete messages from a channel after a specified timeout to keep your channel clean.

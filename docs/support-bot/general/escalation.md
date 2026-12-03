@@ -1,7 +1,8 @@
 ---
 sidebar_position: 9
-title: Escalation
+title: "Ticket escalation: commands and settings"
 description: Escalate tickets to higher support levels or request assistance from other team members  - available in both Modmail and the Ticket System.
+sidebar_label: "Escalation"
 ---
 
 # Escalation

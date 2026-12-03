@@ -1,7 +1,8 @@
 ---
 sidebar_position: 8
-title: Global Placeholders
+title: "Support Bot global placeholders: full list"
 description: Use global placeholders to display bot identity, server info, timestamps, opening hours, and live ticket metrics in any customizable message or channel name.
+sidebar_label: "Global Placeholders"
 ---
 
 # Global Placeholders

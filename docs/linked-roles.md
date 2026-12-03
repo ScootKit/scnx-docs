@@ -1,5 +1,7 @@
 ---
 description: Setting up Linked Roles might take a few minutes, but by following this guide, you can get started easily.
+title: "Linked Roles setup: requirements and steps"
+sidebar_label: "Setup Linked Roles on your Discord"
 ---
 
 # Setup Linked Roles on your Discord

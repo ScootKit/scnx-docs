@@ -1,7 +1,8 @@
 ---
 sidebar_position: 2
-title: Starter-Guide
-description: Richte Forum-Support von Grund auf ein - erstelle einen Forum-Kanal, füge ihn dem Bot hinzu, lege deine Team-Warteschlange fest und lerne, wie Mitglieder und Team den Alltag damit bestreiten.
+title: "Forum-Support 101: Kanal, Warteschlange, Ablauf"
+description: "Die Grundschritte für Forum-Support: Forum-Kanal erstellen und hinzufügen, Team-Warteschlange festlegen, einschalten. Dazu der Alltag für Mitglieder und Team."
+sidebar_label: "Starter-Guide"
 ---
 
 # Starter-Guide (Forum-Support 101)

@@ -1,3 +1,9 @@
+---
+title: "Discord IDs and mentions: copy steps and syntax"
+sidebar_label: "Discord IDs & Mentions"
+description: "Covers Developer Mode, copying user, channel, role, message and server IDs, and the syntax to mention users, channels and roles by ID in bot messages."
+---
+
 # Discord IDs & Mentions
 
 To configure advanced features on SCNX, you sometimes need specific Discord IDs. These unique identifiers allow our system to precisely target the correct users, channels, or roles. This guide will show you how to find them and how to mention entities using their ID to customize your bot's behavior.

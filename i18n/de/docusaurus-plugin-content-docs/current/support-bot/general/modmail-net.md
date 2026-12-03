@@ -1,7 +1,8 @@
 ---
 sidebar_position: 3
-title: modmail.net Funktionen
+title: "modmail.net: Transkripte und Anhangsarchivierung"
 description: Betrachte Discord-Support-Ticket-Transkripte in einer modernen Web-Oberfläche mit modmail.net-Integration.
+sidebar_label: "modmail.net Funktionen"
 ---
 
 # modmail.net Funktionen

@@ -1,3 +1,9 @@
+---
+title: "Moderation & Sicherheit: Befehle und Schutz"
+sidebar_label: "Moderation & Sicherheit"
+description: "Befehle und Einstellungen des Moduls Moderation & Sicherheit: Bestrafungen, Meldungen, Notizen, Anti-Spam, Anti-Join-Raid, Join Gate, Verifikation, Lockdown."
+---
+
 # Moderation & Sicherheit
 
 Fortschrittliches Sicherheits- und Moderationssystem mit unzähligen Funktionen, um deinen Server sicher zu halten.

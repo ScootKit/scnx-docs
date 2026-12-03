@@ -1,6 +1,9 @@
 ---
 sidebar_position: 7
 toc_max_heading_level: 3
+title: "Server auf SCNX: FAQ zu Bots, Plänen, Verwaltung"
+sidebar_label: "Häufig gestellte Fragen"
+description: "Antworten zu Servern auf SCNX: Einrichtung und Zugriff, Custom Bot und Support Bot, Funktionen, Pläne, gewerbliche Nutzung, AVV, Datenübertragung und Löschung."
 ---
 
 # Häufig gestellte Fragen

@@ -1,3 +1,9 @@
+---
+title: "Halloween-Event: Befehle, Shop und Boss-Kämpfe"
+sidebar_label: "Halloween Event"
+description: "Nachschlagewerk zum Halloween-Event: Ablauf des Event-Jahres, /trickortreat, /spook und /candyshop, Kürbis-Spawns, Boss-Kämpfe, Testmodus und alle Felder."
+---
+
 # Halloween Event
 
 Veranstalte jedes Jahr ein Halloween-Event auf deinem Server: Deine Mitglieder sammeln Süßigkeiten, erschrecken sich gegenseitig und geben alles in einem Shop aus, den du einrichtest.

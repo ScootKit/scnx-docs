@@ -1,0 +1,483 @@
+{
+  "version": 1,
+  "guides": {
+    "create-discord-bot": {
+      "title": {
+        "en": "Create your own Discord bot",
+        "de": "Eigenen Discord-Bot erstellen"
+      }
+    },
+    "discord-bot-with-ai": {
+      "title": {
+        "en": "Build a Discord bot with AI",
+        "de": "Discord-Bot mit KI erstellen"
+      }
+    },
+    "discord-customer-support-bot": {
+      "title": {
+        "en": "Run customer support on Discord",
+        "de": "Kundensupport mit dem Support Bot"
+      }
+    },
+    "discord-giveaway-bot": {
+      "title": {
+        "en": "Run a giveaway",
+        "de": "Giveaway-Bot einrichten"
+      }
+    },
+    "discord-level-bot": {
+      "title": {
+        "en": "Set up a level bot",
+        "de": "Level-Bot einrichten"
+      }
+    },
+    "discord-moderation-bot": {
+      "title": {
+        "en": "Set up moderation",
+        "de": "Moderation einrichten"
+      }
+    },
+    "discord-server-backup": {
+      "title": {
+        "en": "Back up a Discord server",
+        "de": "Discord-Server sichern"
+      }
+    },
+    "discord-ticket-bot": {
+      "title": {
+        "en": "Set up a ticket bot",
+        "de": "Ticket-Bot einrichten"
+      }
+    },
+    "discord-welcome-bot": {
+      "title": {
+        "en": "Set up a welcome bot",
+        "de": "Willkommens-Bot einrichten"
+      }
+    },
+    "host-discord-bot-24-7": {
+      "title": {
+        "en": "Keep a Discord bot online 24/7",
+        "de": "Discord-Bot 24/7 online halten"
+      }
+    }
+  },
+  "docs": {
+    "/docs/custom-bot/": [
+      "create-discord-bot"
+    ],
+    "/docs/custom-bot/modules/administration/welcomer/": [
+      "discord-welcome-bot"
+    ],
+    "/docs/custom-bot/modules/ai/": [
+      "discord-bot-with-ai"
+    ],
+    "/docs/custom-bot/modules/community/giveaways/": [
+      "discord-giveaway-bot"
+    ],
+    "/docs/custom-bot/modules/community/levels/": [
+      "discord-level-bot"
+    ],
+    "/docs/custom-bot/modules/moderation/": [
+      "discord-moderation-bot"
+    ],
+    "/docs/custom-bot/modules/support/tickets/": [
+      "discord-ticket-bot"
+    ],
+    "/docs/custom-commands/mcp/": [
+      "discord-bot-with-ai"
+    ],
+    "/docs/scnx/guilds/backups/": [
+      "discord-server-backup"
+    ],
+    "/docs/scnx/guilds/bots/": [
+      "host-discord-bot-24-7"
+    ],
+    "/docs/scnx/guilds/message-editor/": [
+      "discord-welcome-bot"
+    ],
+    "/docs/scnx/guilds/plans/": [
+      "host-discord-bot-24-7"
+    ],
+    "/docs/setup/": [
+      "create-discord-bot"
+    ],
+    "/docs/support-bot/ai-faq/intro/": [
+      "discord-customer-support-bot"
+    ],
+    "/docs/support-bot/ticket-system/intro/": [
+      "discord-customer-support-bot",
+      "discord-ticket-bot"
+    ]
+  },
+  "hubs": [
+    {
+      "prefix": "/docs/custom-bot/modules/moderation/staff-management/",
+      "path": "/bot/staff-management",
+      "label": {
+        "en": "Staff Management",
+        "de": "Teamverwaltung"
+      }
+    },
+    {
+      "prefix": "/docs/custom-bot/modules/administration/suggestions/",
+      "path": "/bot/community",
+      "label": {
+        "en": "Suggestions",
+        "de": "Vorschläge"
+      }
+    },
+    {
+      "prefix": "/docs/custom-bot/modules/moderation/invite-tracking/",
+      "path": "/bot/community",
+      "label": {
+        "en": "Invite Tracking",
+        "de": "Invite-Tracking"
+      }
+    },
+    {
+      "prefix": "/docs/custom-bot/modules/administration/team-goals/",
+      "path": "/bot/community",
+      "label": {
+        "en": "Team Goals",
+        "de": "Teamziele"
+      }
+    },
+    {
+      "prefix": "/docs/custom-bot/modules/community/sticky-messages/",
+      "path": "/bot/server-management",
+      "label": {
+        "en": "Sticky Messages",
+        "de": "Sticky-Nachrichten"
+      }
+    },
+    {
+      "prefix": "/docs/custom-bot/modules/community/economy-system/",
+      "path": "/bot/economy",
+      "label": {
+        "en": "Economy System",
+        "de": "Economy-System"
+      }
+    },
+    {
+      "prefix": "/docs/custom-bot/modules/community/message-quotes/",
+      "path": "/bot/utility",
+      "label": {
+        "en": "Message Quotes",
+        "de": "Nachrichtenzitate"
+      }
+    },
+    {
+      "prefix": "/docs/custom-bot/modules/moderation/info-commands/",
+      "path": "/bot/utility",
+      "label": {
+        "en": "Info Commands",
+        "de": "Info-Befehle"
+      }
+    },
+    {
+      "prefix": "/docs/custom-bot/modules/administration/welcomer/",
+      "path": "/bot/welcome",
+      "label": {
+        "en": "Welcome Messages",
+        "de": "Willkommensnachrichten"
+      }
+    },
+    {
+      "prefix": "/docs/custom-bot/modules/community/hunt-the-code/",
+      "path": "/bot/events",
+      "label": {
+        "en": "Hunt the Code",
+        "de": "Hunt the Code"
+      }
+    },
+    {
+      "prefix": "/docs/custom-bot/modules/community/temp-channels/",
+      "path": "/bot/server-management",
+      "label": {
+        "en": "Temporary Channels",
+        "de": "Temporäre Kanäle"
+      }
+    },
+    {
+      "prefix": "/docs/custom-bot/modules/administration/logging/",
+      "path": "/bot/moderation",
+      "label": {
+        "en": "Server Logs",
+        "de": "Server-Logs"
+      }
+    },
+    {
+      "prefix": "/docs/custom-bot/modules/support/forum-support/",
+      "path": "/bot/tickets",
+      "label": {
+        "en": "Forum Support",
+        "de": "Forum-Support"
+      }
+    },
+    {
+      "prefix": "/docs/custom-bot/modules/community/serverinfo/",
+      "path": "/bot/utility",
+      "label": {
+        "en": "Server Info",
+        "de": "Serverinfo"
+      }
+    },
+    {
+      "prefix": "/docs/custom-bot/modules/support/applications/",
+      "path": "/bot/tickets",
+      "label": {
+        "en": "Applications",
+        "de": "Bewerbungen"
+      }
+    },
+    {
+      "prefix": "/docs/custom-bot/modules/community/giveaways/",
+      "path": "/bot/games",
+      "label": {
+        "en": "Giveaways",
+        "de": "Giveaways"
+      }
+    },
+    {
+      "prefix": "/docs/custom-bot/modules/bot/reaction-roles/",
+      "path": "/bot/welcome",
+      "label": {
+        "en": "Reaction Roles",
+        "de": "Reaktionsrollen"
+      }
+    },
+    {
+      "prefix": "/docs/custom-bot/modules/community/birthday/",
+      "path": "/bot/welcome",
+      "label": {
+        "en": "Birthdays",
+        "de": "Geburtstage"
+      }
+    },
+    {
+      "prefix": "/docs/custom-bot/modules/community/color-me/",
+      "path": "/bot/welcome",
+      "label": {
+        "en": "Color Roles",
+        "de": "Farbrollen"
+      }
+    },
+    {
+      "prefix": "/docs/custom-bot/modules/community/levels/",
+      "path": "/bot/leveling",
+      "label": {
+        "en": "Level System",
+        "de": "Level-System"
+      }
+    },
+    {
+      "prefix": "/docs/custom-bot/modules/tools/afk-system/",
+      "path": "/bot/welcome",
+      "label": {
+        "en": "AFK Status",
+        "de": "AFK-Status"
+      }
+    },
+    {
+      "prefix": "/docs/custom-bot/modules/community/polls/",
+      "path": "/bot/games",
+      "label": {
+        "en": "Polls",
+        "de": "Umfragen"
+      }
+    },
+    {
+      "prefix": "/docs/custom-bot/modules/support/tickets/",
+      "path": "/bot/tickets",
+      "label": {
+        "en": "Tickets",
+        "de": "Tickets"
+      }
+    },
+    {
+      "prefix": "/docs/custom-bot/modules/administration/",
+      "path": "/bot/server-management",
+      "label": {
+        "en": "Server Management",
+        "de": "Serververwaltung"
+      }
+    },
+    {
+      "prefix": "/docs/custom-bot/modules/fun/halloween/",
+      "path": "/bot/events",
+      "label": {
+        "en": "Halloween Event",
+        "de": "Halloween-Event"
+      }
+    },
+    {
+      "prefix": "/docs/custom-bot/modules/fun/holidays/",
+      "path": "/bot/events",
+      "label": {
+        "en": "Advent Calendar",
+        "de": "Adventskalender"
+      }
+    },
+    {
+      "prefix": "/docs/custom-bot/modules/integrations/",
+      "path": "/bot/social-media",
+      "label": {
+        "en": "Social Media Alerts",
+        "de": "Social-Media-Alerts"
+      }
+    },
+    {
+      "prefix": "/docs/custom-bot/modules/moderation/",
+      "path": "/bot/moderation",
+      "label": {
+        "en": "Moderation",
+        "de": "Moderation"
+      }
+    },
+    {
+      "prefix": "/docs/custom-bot/modules/community/",
+      "path": "/bot/community",
+      "label": {
+        "en": "Community Tools",
+        "de": "Community-Tools"
+      }
+    },
+    {
+      "prefix": "/docs/custom-bot/custom-commands/",
+      "path": "/bot/custom-commands",
+      "label": {
+        "en": "Custom Commands",
+        "de": "Custom Commands"
+      }
+    },
+    {
+      "prefix": "/docs/custom-bot/analytics-data/",
+      "path": "/bot/statistics",
+      "label": {
+        "en": "Statistics",
+        "de": "Statistiken"
+      }
+    },
+    {
+      "prefix": "/docs/scnx/guilds/dcserver-link/",
+      "path": "/dcserver-link",
+      "label": {
+        "en": "Server Link",
+        "de": "Server-Link"
+      }
+    },
+    {
+      "prefix": "/docs/support-bot/forum-support/",
+      "path": "/support-bot/forum-support",
+      "label": {
+        "en": "Forum Support",
+        "de": "Forum-Support"
+      }
+    },
+    {
+      "prefix": "/docs/support-bot/ticket-system/",
+      "path": "/support-bot/ticket-system",
+      "label": {
+        "en": "Ticket System",
+        "de": "Ticket-System"
+      }
+    },
+    {
+      "prefix": "/docs/support-bot/voice-support/",
+      "path": "/support-bot/voice-support",
+      "label": {
+        "en": "Voice Support",
+        "de": "Voice-Support"
+      }
+    },
+    {
+      "prefix": "/docs/custom-bot/modules/tools/",
+      "path": "/bot/server-management",
+      "label": {
+        "en": "Server Management",
+        "de": "Serververwaltung"
+      }
+    },
+    {
+      "prefix": "/docs/custom-bot/modules/fun/",
+      "path": "/bot/games",
+      "label": {
+        "en": "Games",
+        "de": "Minispiele"
+      }
+    },
+    {
+      "prefix": "/docs/custom-bot/modules/ai/",
+      "path": "/bot/ai",
+      "label": {
+        "en": "AI Chat",
+        "de": "KI-Chat"
+      }
+    },
+    {
+      "prefix": "/docs/scnx/guilds/backups/",
+      "path": "/backups",
+      "label": {
+        "en": "Backups",
+        "de": "Backups"
+      }
+    },
+    {
+      "prefix": "/docs/support-bot/modmail/",
+      "path": "/support-bot/modmail",
+      "label": {
+        "en": "Modmail",
+        "de": "Modmail"
+      }
+    },
+    {
+      "prefix": "/docs/support-bot/ai-faq/",
+      "path": "/support-bot/ai-faq",
+      "label": {
+        "en": "AI FAQ",
+        "de": "KI-FAQ"
+      }
+    },
+    {
+      "prefix": "/docs/scnx/guilds/plans/",
+      "path": "/plans",
+      "label": {
+        "en": "Plans",
+        "de": "Tarife"
+      }
+    },
+    {
+      "prefix": "/docs/custom-commands/",
+      "path": "/custom-commands",
+      "label": {
+        "en": "Custom Commands",
+        "de": "Custom Commands"
+      }
+    },
+    {
+      "prefix": "/docs/linked-roles/",
+      "path": "/linked-roles",
+      "label": {
+        "en": "Linked Roles",
+        "de": "Verknüpfte Rollen"
+      }
+    },
+    {
+      "prefix": "/docs/support-bot/",
+      "path": "/support-bot",
+      "label": {
+        "en": "Support Bot",
+        "de": "Support-Bot"
+      }
+    },
+    {
+      "prefix": "/docs/custom-bot/",
+      "path": "/bot",
+      "label": {
+        "en": "Custom Bot",
+        "de": "Custom-Bot"
+      }
+    }
+  ]
+}

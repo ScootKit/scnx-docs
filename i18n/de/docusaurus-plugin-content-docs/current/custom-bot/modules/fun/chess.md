@@ -1,3 +1,9 @@
+---
+title: "Schach-Modul: Befehle, Züge und Einstellungen"
+sidebar_label: "Schach"
+description: "Referenz zum Schach-Modul: /chess-Befehle, Eingabe von Zügen, Remis und Aufgeben, Partien gegen die KI sowie die Felder für Zeitlimits und gespeicherte Daten."
+---
+
 # Schach
 
 Spiele Schach gegen andere Servermitglieder oder die KI, direkt in Discord!

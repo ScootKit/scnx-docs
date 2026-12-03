@@ -1,3 +1,9 @@
+---
+title: "SCNX setup: log in and add your server"
+sidebar_label: "Get started on SCNX"
+description: "The first steps on SCNX: log in with your Discord account, add your server and accept the Terms of Service. Read this before you create a bot."
+---
+
 # Get started on SCNX
 
 Getting started on SCNX requires a quick setup, but you'll be able to create your own Discord-Bot right after that.
@@ -43,7 +49,7 @@ can use SCNX and how we will process data (tl;dr: We only process data to provid
 ## 4. You are done {#step-4}
 
 Your server has been successfully added to SCNX :tada:
-You can now start by [creating your own bot](/docs/custom-bot) or [modmail-bot](/docs/modmail) or explore all features on your own -
+You can now start by [creating your own bot](/docs/custom-bot) or [modmail-bot](/docs/support-bot/modmail/intro) or explore all features on your own -
 our [documentation](/) & [staff](https://scnx.app/help) on our [Discord](https://scootk.it/dc) is always here to help.
 
 ![](@site/docs/assets/setup/setup-5.png)

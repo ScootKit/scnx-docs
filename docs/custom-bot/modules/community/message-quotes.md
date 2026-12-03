@@ -1,3 +1,9 @@
+---
+title: "Message Quotes module: settings and permissions"
+sidebar_label: "Message Quotes"
+description: "Covers link-based quoting and the Quote Message action, blacklists and toggles, required bot permissions, image archival to the file library and common issues."
+---
+
 # Message Quotes
 
 Automatically repost a Discord message as a rich quote whenever someone pastes its message link.

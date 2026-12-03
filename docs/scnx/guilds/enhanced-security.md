@@ -1,6 +1,8 @@
 ---
 sidebar_position: 6
-title: Enhanced Security
+title: "Enhanced Security: 2FA, sudo mode and setup"
+sidebar_label: "Enhanced Security"
+description: "Explains what Enhanced Security protects against, the prerequisites, which changes require sudo mode and what trusted admins see."
 ---
 
 # Enhanced Security for Servers

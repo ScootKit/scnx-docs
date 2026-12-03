@@ -1,3 +1,9 @@
+---
+title: "Admin-Tools-Modul: Befehle und temporäre Rollen"
+sidebar_label: "Admin-Tools"
+description: "Befehle des Admin-Tools-Moduls zum Verschieben von Kanälen und Rollen, zum Emoji-Import und für temporäre Rollen, dazu nötige Berechtigungen und Fehlerbehebung."
+---
+
 # Admin-Tools
 
 Einfache Werkzeuge für Administratoren - verschiebe Kanäle und Rollen mit Befehlen oder kopiere ein Emoji von einem anderem zu deinem Server.

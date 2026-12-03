@@ -1,7 +1,8 @@
 ---
 sidebar_position: 6
-title: Ticketauslastung
+title: "Ticketauslastung: Warnstufen und Einstellungen"
 description: Überwache die Kapazität deiner Discord-Support-Tickets mit einem zweistufigen Warnsystem und informiere Nutzer bei hoher Auslastung.
+sidebar_label: "Ticketauslastung"
 ---
 
 # Ticketauslastung

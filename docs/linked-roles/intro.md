@@ -1,6 +1,8 @@
 ---
 sidebar_position: 1
 description: Linked Roles allow you to easily display the role of a user next to their username in your chat.
+title: "Linked Roles: concept and SCNX features"
+sidebar_label: "About Linked Roles"
 ---
 
 # About Linked Roles

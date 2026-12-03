@@ -1,7 +1,8 @@
 ---
 sidebar_position: 8
-title: Globale Platzhalter
-description: Nutze globale Platzhalter, um Bot-Identität, Server-Infos, Zeitstempel, Öffnungszeiten und Live-Ticket-Metriken in jeder anpassbaren Nachricht oder jedem Kanalnamen anzuzeigen.
+title: "Globale Platzhalter im Support-Bot: Übersicht"
+description: "Liste der globalen Platzhalter für Bot, Server, Zeitstempel, Öffnungszeiten und Ticket-Metriken. Zeigt auch, wo du sie im Support-Bot verwenden kannst."
+sidebar_label: "Globale Platzhalter"
 ---
 
 # Globale Platzhalter

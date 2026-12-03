@@ -1,3 +1,9 @@
+---
+title: "Ping-Protection module: commands and settings"
+sidebar_label: "Ping-Protection"
+description: "Covers protected and whitelisted users, roles and channels, AutoMod blocking, mute and kick rules with role-based thresholds, the user panel and retention."
+---
+
 # Ping-Protection
 
 Protect specific members and roles from unwanted mentions with configurable moderation actions.

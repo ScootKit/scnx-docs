@@ -1,3 +1,9 @@
+---
+title: "Schere Stein Papier: Befehl und Spielablauf"
+sidebar_label: "Schere Stein Papier"
+description: "Das Modul Schere Stein Papier im Überblick: der Befehl /rock-paper-scissors, Spiele gegen den Bot oder andere Nutzer, Einladung und erneutes Spielen."
+---
+
 # Schere Stein Papier
 
 Lasse deine Nutzer Schere Stein Papier gegen den Bot oder andere spielen!

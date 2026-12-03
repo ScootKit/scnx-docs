@@ -1,3 +1,9 @@
+---
+title: "Eigener Bot von SCNX: Module und Funktionen"
+sidebar_label: "Der Eigene Bot von SCNX"
+description: "Einstieg in den Eigenen Bot von SCNX: Funktionsbereiche mit Links zu den Modul-Seiten, erste Schritte im Dashboard und die wichtigsten weiterführenden Seiten."
+---
+
 # Der Eigene Bot von SCNX
 
 Der voll anpassbare All-in-One-Bot für Discord – kostenlos gehostet auf SCNX. Tauche in tausende

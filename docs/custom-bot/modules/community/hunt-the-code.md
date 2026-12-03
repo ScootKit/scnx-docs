@@ -1,3 +1,9 @@
+---
+title: "Hunt the code module: commands and messages"
+sidebar_label: "Hunt the code"
+description: "Lists the user and admin commands for creating, redeeming and reporting hidden codes, the editable messages and the data stored per code and user."
+---
+
 # Hunt the code
 
 Hide codes and let your users collect them.

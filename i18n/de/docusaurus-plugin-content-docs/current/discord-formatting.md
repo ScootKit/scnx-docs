@@ -1,3 +1,9 @@
+---
+title: "Discord-Formatierung: Text, Listen, Timestamps"
+sidebar_label: "Discord Formatierung"
+description: "Syntax-Übersicht für Discord-Nachrichten: Textstile, Überschriften, Listen, Zitate, maskierte Links, Codeblöcke und dynamische Timestamps mit Beispielen."
+---
+
 # Discord Formatierung
 
 Discord bietet außerdem verschiedene Formatierungsoptionen, um deine Nachrichten übersichtlicher und ansprechender zu gestalten. Mit diesen Funktionen kannst du Texte strukturieren, wichtige Informationen hervorheben und die Lesbarkeit insgesamt verbessern. Hier ist eine Übersicht der am häufigsten verwendeten Formatierungsstile und wie du sie effektiv einsetzen kannst.

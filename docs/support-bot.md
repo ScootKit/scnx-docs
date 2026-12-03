@@ -1,3 +1,9 @@
+---
+title: "Support Bot setup: steps, modes and options"
+sidebar_label: "Set up your Support Bot"
+description: "The setup steps for the SCNX Support Bot: creating the Discord application, inviting the bot, choosing Modmail or the Ticket System, and optional features."
+---
+
 # Set up your Support Bot
 
 Easily set up the SCNX Support Bot to offer a professional support experience on your Discord server. Setup takes just a few minutes.

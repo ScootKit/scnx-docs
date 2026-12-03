@@ -1,7 +1,8 @@
 ---
 sidebar_position: 2
-title: Starter Guide
+title: "Forum Support 101: channel, queue and workflow"
 description: Set up Forum Support from scratch - create a forum channel, add it to the bot, set your staff queue, and learn how members and staff use it day to day.
+sidebar_label: "Starter Guide"
 ---
 
 # Starter Guide (Forum Support 101)

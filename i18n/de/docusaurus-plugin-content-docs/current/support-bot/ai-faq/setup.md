@@ -1,7 +1,8 @@
 ---
 sidebar_position: 2
-title: Einrichtung
+title: "AI FAQ: Voraussetzungen und Einrichtungsschritte"
 description: Aktiviere AI FAQ für deinen Discord-Server, schreibe deine ersten FAQ-Einträge und lege fest, wo die KI antwortet.
+sidebar_label: "Einrichtung"
 ---
 
 # AI FAQ einrichten

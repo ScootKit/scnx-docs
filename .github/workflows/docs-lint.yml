@@ -7,6 +7,8 @@ on:
       - 'i18n/**'
       - 'blog/**'
       - 'src/pages/**'
+      - 'src/data/**'
+      - 'bin/**'
 
 jobs:
   lint:
@@ -14,6 +16,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Check for em dashes
         run: |
@@ -58,3 +62,6 @@ jobs:
             grep -rPn '\x{2026}' docs/ i18n/ blog/ --include='*.md' --include='*.mdx'
             exit 1
           fi
+
+      - name: Check titles and descriptions
+        run: node bin/audit-frontmatter.js --changed origin/${{ github.base_ref }}

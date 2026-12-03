@@ -1,3 +1,9 @@
+---
+title: "Twitch-Notifications module: settings, live role"
+sidebar_label: "Twitch-Notifications"
+description: "Lists the streamer, channel and live message fields and the optional live role, with the needed bot permissions and fixes when nothing is sent."
+---
+
 # Twitch-Notifications
 
 Send a message to a channel when a streamer goes live on Twitch.

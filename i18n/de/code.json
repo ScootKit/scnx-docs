@@ -939,5 +939,20 @@
   "earlyAccess.learnMore": {
     "message": "Mehr über die Mitgliedschaft",
     "description": "Secondary ghost button label on the Early Access banner"
+  },
+  "funnel.guides.title": {
+    "message": "Schritt-für-Schritt-Anleitungen zum Thema"
+  },
+  "funnel.hub.link": {
+    "message": "{label}: alle Funktionen im Überblick"
+  },
+  "funnel.cta.text": {
+    "message": "Nutze das auf deinem eigenen Discord-Server: SCNX betreibt alles für dich, du musst nichts installieren oder hosten und richtest es im Dashboard ein."
+  },
+  "funnel.cta.button": {
+    "message": "Zum Dashboard"
+  },
+  "home.title": {
+    "message": "SCNX Docs - Anleitungen und Hilfe für deinen Discord-Bot"
   }
 }

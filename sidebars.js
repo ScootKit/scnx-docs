@@ -165,6 +165,55 @@ const sidebars = {
         {
             type: 'category',
             collapsed: false,
+            label: 'Custom Commands V3 (Beta)',
+            // Plain links on purpose: a doc listed in two sidebars opens in the first one, which would hide the
+            // Custom Commands sidebar once you click through.
+            items: [
+                {
+                    type: 'link',
+                    label: 'Overview',
+                    href: '/docs/custom-commands/intro'
+                },
+                {
+                    type: 'link',
+                    label: 'Build your first flow',
+                    href: '/docs/custom-commands/quickstart'
+                },
+                {
+                    type: 'link',
+                    label: 'Flows & the editor',
+                    href: '/docs/custom-commands/flows'
+                },
+                {
+                    type: 'link',
+                    label: 'Triggers',
+                    href: '/docs/custom-commands/triggers'
+                },
+                {
+                    type: 'link',
+                    label: 'Integrations',
+                    href: '/docs/custom-commands/integrations'
+                },
+                {
+                    type: 'link',
+                    label: 'Sell with Stripe',
+                    href: '/docs/custom-commands/sell-with-stripe'
+                },
+                {
+                    type: 'link',
+                    label: 'Google Forms responses',
+                    href: '/docs/custom-commands/google-forms'
+                },
+                {
+                    type: 'link',
+                    label: 'Moving from V2',
+                    href: '/docs/custom-commands/migrating-from-v2'
+                }
+            ]
+        },
+        {
+            type: 'category',
+            collapsed: false,
             label: 'Modules',
             link: {
                 type: 'generated-index',
@@ -344,70 +393,77 @@ const sidebars = {
             ]
         }
     ],
-    modmailSidebar: [
+    customCommandsSidebar: [
         {
             type: 'category',
             collapsed: false,
-            label: 'SCNX Modmail',
-            link: {
-                type: 'doc',
-                id: 'modmail/intro'
-            },
+            collapsible: false,
+            label: 'Custom Commands (CCV3)',
+            link: {type: 'doc', id: 'custom-commands/intro'},
             items: [
+                {type: 'doc', id: 'custom-commands/intro', label: 'Overview'},
+                {type: 'doc', id: 'custom-commands/quickstart', label: 'Build your first flow'},
                 {
-                    type: 'link',
-                    label: 'Get started',
-                    href: '/docs/modmail'
+                    type: 'category',
+                    label: 'Build',
+                    link: {type: 'doc', id: 'custom-commands/build'},
+                    collapsed: false,
+                    items: [
+                        {type: 'doc', id: 'custom-commands/flows', label: 'Flows & the editor'},
+                        {type: 'doc', id: 'custom-commands/triggers', label: 'Triggers'},
+                        {type: 'doc', id: 'custom-commands/variables', label: 'Values, variables & messages'},
+                        {type: 'doc', id: 'custom-commands/modules', label: 'Modules & templates'},
+                        {type: 'doc', id: 'custom-commands/integrations', label: 'Integrations'},
+                        {type: 'doc', id: 'custom-commands/google-forms', label: 'Google Forms responses'},
+                        {type: 'doc', id: 'custom-commands/ai-actions', label: 'AI actions'},
+                        {type: 'doc', id: 'custom-commands/shopify', label: 'Shopify'},
+                        {type: 'doc', id: 'custom-commands/trello', label: 'Trello'},
+                        {type: 'doc', id: 'custom-commands/sell-with-stripe', label: 'Sell with Stripe'},
+                        {type: 'doc', id: 'custom-commands/mcp', label: 'Build with AI (MCP)'}
+                    ]
                 },
                 {
-                    type: 'doc',
-                    label: 'Basics about Bots on SCNX',
-                    id: 'scnx/guilds/bots'
+                    type: 'category',
+                    label: 'Run',
+                    link: {type: 'doc', id: 'custom-commands/run'},
+                    collapsed: false,
+                    items: [
+                        {type: 'doc', id: 'custom-commands/storage', label: 'Data storage'},
+                        {type: 'doc', id: 'custom-commands/executions', label: 'Run history & debugging'}
+                    ]
                 },
                 {
-                    type: 'doc',
-                    label: 'Modmail Starter Guide (Modmail 101)',
-                    id: 'modmail/basics'
+                    type: 'category',
+                    label: 'Share & manage',
+                    link: {type: 'doc', id: 'custom-commands/share-and-manage'},
+                    collapsed: false,
+                    items: [
+                        {type: 'doc', id: 'custom-commands/sharing', label: 'Sharing & the marketplace'},
+                        {type: 'doc', id: 'custom-commands/migrating-from-v2', label: 'Moving from V2'},
+                        {type: 'doc', id: 'custom-commands/limits-and-safety', label: 'Plans, limits & safety'}
+                    ]
                 },
                 {
-                    type: 'doc',
-                    label: 'Troubleshooting issues',
-                    id: 'modmail/troubleshooting'
-                }
-            ]
-        },
-        {
-            type: 'category',
-            collapsed: false,
-            label: 'Configure Modmail',
-            link: {
-                type: 'generated-index',
-                title: 'Modmail configuration',
-                description: 'Unlock even more features of your modmail and customize it to your liking. The SCNX Modmail allows teams to build a professional support experience on Discord.',
-                slug: '/modmail/configuration'
-            },
-            items: [
-                {
-                    type: 'autogenerated',
-                    dirName: 'modmail/configuration'
-                }
-            ]
-        },
-        {
-            type: 'category',
-            collapsed: false,
-            label: 'Advanced features',
-            link: {
-                type: 'generated-index',
-                title: 'Advanced features',
-                description: 'The SCNX Modmail offers a wide selection of features built for professional support teams on Discord.',
-                slug: '/modmail/advanced-features'
-            },
-            items: [
-                {
-                    type: 'autogenerated',
-                    dirName: 'modmail/advanced-features'
-                }
+                    type: 'category',
+                    label: 'Reference',
+                    collapsed: true,
+                    items: [
+                        {type: 'doc', id: 'custom-commands/value-types', label: 'Value types'},
+                        {
+                            type: 'category',
+                            label: 'Triggers',
+                            collapsed: true,
+                            items: [{type: 'autogenerated', dirName: 'custom-commands/reference/triggers'}]
+                        },
+                        {
+                            type: 'category',
+                            label: 'Actions',
+                            collapsed: true,
+                            items: [{type: 'autogenerated', dirName: 'custom-commands/reference/actions'}]
+                        }
+                    ]
+                },
+                {type: 'doc', id: 'custom-commands/troubleshooting', label: 'Troubleshooting & FAQ'}
             ]
         }
     ],
@@ -455,6 +511,21 @@ const sidebars = {
                     type: 'doc',
                     label: 'Announcement bar, redirects & link-in-bio',
                     id: 'sites/small-features'
+                },
+                {
+                    type: 'doc',
+                    label: 'Settings',
+                    id: 'sites/settings'
+                },
+                {
+                    type: 'doc',
+                    label: 'Analytics',
+                    id: 'sites/analytics'
+                },
+                {
+                    type: 'doc',
+                    label: 'Content rules & legal',
+                    id: 'sites/content-and-legal'
                 },
                 {
                     type: 'doc',

@@ -1,3 +1,9 @@
+---
+title: "Connect Four module: setup and commands"
+sidebar_label: "Connect Four"
+description: "Describes how a Connect Four game is started and played with buttons, the /connect-four command with its field_size option and the user context menu command."
+---
+
 # Connect Four
 
 Let your users play Connect Four against each other!

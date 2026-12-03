@@ -1,3 +1,9 @@
+---
+title: "Tic Tac Toe: Befehle und Spielablauf"
+sidebar_label: "Tic Tac Toe"
+description: "Das Tic-Tac-Toe-Modul im Überblick: Befehl /tic-tac-toe, Kontextmenü-Befehl, Einladung mit Ablauf, Spielfeld aus Buttons und Spielende."
+---
+
 # Tic Tac Toe
 
 Lasse deine Nutzer gegeneinander Tic Tac Toe spielen!

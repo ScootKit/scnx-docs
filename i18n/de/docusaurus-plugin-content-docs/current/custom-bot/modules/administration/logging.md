@@ -1,3 +1,9 @@
+---
+title: "Fortgeschrittenes Logging: Felder und Log-Kanäle"
+sidebar_label: "Fortgeschrittenes Logging"
+description: "Alle Felder des Moduls Fortgeschrittenes Logging: Protokolle für Kanal-, Rollen-, Mitglieder-, Nachrichten-, Server- und Emoji-Änderungen, Bot-Berechtigungen."
+---
+
 # Fortgeschrittenes Logging
 
 Lass deinen Bot alle Änderungen an deinem Sever und deinen Kanälen protokollieren.

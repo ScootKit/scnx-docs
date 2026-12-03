@@ -38,5 +38,9 @@
   "item.label.Support Bot": {
     "message": "Support Bot",
     "description": "Navbar item with label Support Bot"
+  },
+  "item.label.Start free": {
+    "message": "Kostenlos starten",
+    "description": "Navbar item with label Start free"
   }
 }

@@ -1,7 +1,8 @@
 ---
 sidebar_position: 6
-title: Ticket Utilization
+title: "Ticket utilization: warning levels and limits"
 description: Monitor Discord support ticket capacity with a two-level warning system and inform users when your team is near capacity.
+sidebar_label: "Ticket Utilization"
 ---
 
 # Ticket Utilization

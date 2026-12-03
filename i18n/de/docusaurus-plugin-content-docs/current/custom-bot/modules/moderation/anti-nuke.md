@@ -1,3 +1,9 @@
+---
+title: "Anti-Nuke-Schutz: Schwellenwerte und Befehle"
+sidebar_label: "Anti-Nuke-Schutz"
+description: "Referenz zum Anti-Nuke-Modul: überwachte Aktionstypen, Antwortaktionen, Whitelist- und Rückgängig-Befehle und die Einschränkungen, die du kennen solltest."
+---
+
 # Anti-Nuke-Schutz
 
 Erkenne und bekämpfe destruktive Aktionen auf deinem Server (Nuking) mit konfigurierbaren Schwellenwerten, automatischen Gegenmaßnahmen und Wiederherstellung per Rückgängig-Funktion.

@@ -1,6 +1,9 @@
 ---
 sidebar_position: 7
 toc_max_heading_level: 3
+title: "Server FAQ: setup, bots, plans and deletion"
+sidebar_label: "Frequently asked questions"
+description: "Answers on adding a server to SCNX, bots, features, plans, commercial usage, data transfer, server deletion and enforcement decisions."
 ---
 
 # Frequently asked questions

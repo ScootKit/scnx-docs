@@ -1,7 +1,8 @@
 ---
 sidebar_position: 2
-title: Konfiguration
-description: Konfiguriere die Discord-Sprachsupport-Funktion - Status-Modus, Warteschlangen- und Support-Kanäle, Wartemusik, Prioritätsrollen, Thread-Modus, Nachbesprechung, Feedback und anpassbare Nachrichten.
+title: "Sprachsupport-Konfiguration: alle Einstellungen"
+description: "Einstellungen für den Sprachsupport: Kanäle, Prioritätsrollen, Wartezeit, Wartemusik, Thread-Modus, Nachbesprechung, Nutzer-Feedback und anpassbare Nachrichten."
+sidebar_label: "Konfiguration"
 ---
 
 # Sprachsupport-Konfiguration

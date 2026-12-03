@@ -1,3 +1,9 @@
+---
+title: "Rock Paper Scissors module: usage and command"
+sidebar_label: "Rock Paper Scissors"
+description: "Covers the /rock-paper-scissors command: playing against the bot or inviting another user, how the choice buttons work and a troubleshooting tip."
+---
+
 # Rock Paper Scissors
 
 Let your users play Rock Paper Scissors against the bot and each other!

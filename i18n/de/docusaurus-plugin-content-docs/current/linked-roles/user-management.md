@@ -1,6 +1,8 @@
 ---
 sidebar_position: 4
-description: Verknüpfte Rollen müssen deinen Nutzern manuell zugewiesen werden.
+description: "Verknüpfte Rollen im SCNX-Dashboard per Nutzer-ID zuweisen, Rollen und Tagline eines Nutzers bearbeiten und Nutzer wieder entfernen."
+title: "Verknüpfte Rollen: Zuweisung an Mitglieder"
+sidebar_label: "Verknüpfte Rollen von Mitgliedern verwalten"
 ---
 
 # Verknüpfte Rollen von Mitgliedern verwalten

@@ -1,7 +1,8 @@
 ---
 sidebar_position: 7
-title: Geschätzte Wartezeit
+title: "Geschätzte Wartezeit: Support-Bot-Einstellungen"
 description: Berechne und zeige geschätzte Wartezeiten für deine Discord-Support-Tickets automatisch an.
+sidebar_label: "Geschätzte Wartezeit"
 ---
 
 # Geschätzte Wartezeit

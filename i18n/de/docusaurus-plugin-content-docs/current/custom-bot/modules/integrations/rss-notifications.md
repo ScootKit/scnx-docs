@@ -1,3 +1,9 @@
+---
+title: "RSS-Benachrichtigungen: Feeds, Medien, Optionen"
+sidebar_label: "RSS-Benachrichtigungen"
+description: "Feeds-Konfiguration für RSS und Atom: Kanal, Feed-URL und Nachricht. Mit Hinweisen zum Abruf durch SCNX-Server, zur Medien-Extraktion und zur Fehlersuche."
+---
+
 # RSS-Benachrichtigungen
 
 Sende eine Nachricht in einen Kanal, wenn ein neuer Inhalt in einem RSS- oder Atom-Feed erscheint.

@@ -1,3 +1,9 @@
+---
+title: "Automatic Messages: hourly, daily and cron"
+sidebar_label: "Automatic Messages"
+description: "Explains the hourly, daily and cron schedule types for automatic messages, the fields of each configuration file, required permissions and common fixes."
+---
+
 # Automatic Messages
 
 Send automatic messages on a schedule - hourly, daily, or using custom cron expressions.

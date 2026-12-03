@@ -1,3 +1,9 @@
+---
+title: "Threads-Benachrichtigungen: Konten und Optionen"
+sidebar_label: "Threads-Benachrichtigungen"
+description: "Einstellungen für Threads von Meta: Kanal, Threads-Nutzername und Nachricht pro Konto. Mit Prüfablauf, Bot-Berechtigungen und Hilfe bei fehlenden Meldungen."
+---
+
 # Threads-Benachrichtigungen
 
 Sende eine Nachricht in einen Kanal, wenn jemand einen neuen Thread auf Threads von Meta postet.

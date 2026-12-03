@@ -1,3 +1,9 @@
+---
+title: "Befehle-Seite: Modulbefehle und Kontextmenüs"
+sidebar_label: "Befehle"
+description: "Referenz zur Seite Befehle im Dashboard: Slash-, Nutzer- und Nachricht-Befehle der Module aktivieren, Kontextmenü-Einträge umbenennen, Limits, Fehlerbehebung."
+---
+
 # Befehle
 
 Schalte die integrierten Befehle deiner aktivierten Module ein oder aus und benenne die Kontextmenü-Befehle (Rechtsklick) um, die deine Mitglieder sehen - alles direkt aus dem SCNX-Dashboard.

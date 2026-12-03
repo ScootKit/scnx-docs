@@ -1,3 +1,9 @@
+---
+title: "RSS-Notifications module: setup and settings"
+sidebar_label: "RSS-Notifications"
+description: "Lists the feed URL, channel and message fields for RSS and Atom notifications, how feeds are fetched and media is extracted, plus troubleshooting."
+---
+
 # RSS-Notifications
 
 Send a message to a channel when a new item appears in an RSS or Atom feed.

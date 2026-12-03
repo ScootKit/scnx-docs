@@ -1,3 +1,9 @@
+---
+title: "Status-Rollen-Modul: Statusinhalt und Rollen"
+sidebar_label: "Status-Rollen"
+description: "Einstellungen des Moduls Status-Rollen: Wörter im benutzerdefinierten Discord-Status, zugewiesene Rollen, Umgang mit Offline-Nutzern und typische Fehlerquellen."
+---
+
 # Status-Rollen
 
 Ein einfaches Modul, um Nutzer mit Rollen zu belohnen, die bestimmte Wörter in ihrem benutzerdefinierten Discord-Status haben.

@@ -1,3 +1,9 @@
+---
+title: "Sticky-Nachrichten-Modul: Felder und Rechte"
+sidebar_label: "Sticky-Nachrichten"
+description: "Nachschlageseite für Sticky-Nachrichten: Kanal, Nachricht und die Option Antworten auf Bots, nötige Bot-Berechtigungen und Hilfe, wenn nichts erscheint."
+---
+
 # Sticky-Nachrichten
 
 Lasse eine festgelegte Nachricht immer am Ende eines Kanals erscheinen.

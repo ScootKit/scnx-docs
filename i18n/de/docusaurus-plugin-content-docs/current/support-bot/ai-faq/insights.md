@@ -1,7 +1,8 @@
 ---
 sidebar_position: 8
-title: Insights
+title: "AI FAQ Insights: Kennzahlen und Eskalationen"
 description: Sieh dir an, wo die KI eskaliert statt zu antworten - die AI-FAQ-Insights-Seite hilft dir, Lücken in deiner Wissensdatenbank zu finden.
+sidebar_label: "Insights"
 ---
 
 # Insights

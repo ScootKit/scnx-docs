@@ -1,3 +1,9 @@
+---
+title: "Reaction Roles module: setup and configuration"
+sidebar_label: "Reaction Roles"
+description: "Setup steps, required bot permissions and the Message Link and Reactions fields for self-assigned roles via emoji reactions, plus troubleshooting notes."
+---
+
 # Reaction Roles
 
 Let users assign roles to themselves the good old way - by adding and removing a reaction.

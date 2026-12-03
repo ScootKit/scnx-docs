@@ -1,7 +1,8 @@
 ---
 sidebar_position: 5
-title: Ticket Claiming
+title: "Ticket System claiming: settings and messages"
 description: Assign Discord support tickets to team members, send claim notifications, hide unclaimed tickets, and rename channels on claim.
+sidebar_label: "Ticket Claiming"
 ---
 
 # Ticket Claiming

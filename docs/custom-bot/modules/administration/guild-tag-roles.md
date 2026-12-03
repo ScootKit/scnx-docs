@@ -1,3 +1,9 @@
+---
+title: "Guild-Tag-Roles module: setup and settings"
+sidebar_label: "Guild-Tag-Roles"
+description: "Setup, the Roles field and troubleshooting for the module that assigns roles to users who equip and display your server's guild tag."
+---
+
 # Guild-Tag-Roles
 
 Reward users who equip your server's guild tag with roles.

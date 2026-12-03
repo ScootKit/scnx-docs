@@ -1,3 +1,9 @@
+---
+title: "Aktivitäts-Streaks: Befehle und Konfiguration"
+sidebar_label: "Aktivitäts-Streaks"
+description: "Befehle und Konfigurationsfelder der Aktivitäts-Streaks: Streak-Zeitraum, Belohnungsrollen, Nickname-Anzeige, Wiederherstellung und gespeicherte Daten."
+---
+
 # Aktivitäts-Streaks
 
 Belohne Nutzer für ihre tägliche, wöchentliche oder monatliche Aktivität mit einem Aktivitäts-Score, der automatisch zurückgesetzt wird, wenn sie wieder inaktiv werden.

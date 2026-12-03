@@ -1,6 +1,9 @@
 ---
 sidebar_position: 5
 toc_max_heading_level: 3
+title: "Account and billing FAQ: payments, 2FA, email"
+sidebar_label: "Frequently asked questions"
+description: "Answers on payment methods, subscriptions, billing address, refunds, two-factor authentication, account deletion and emails from SCNX."
 ---
 
 # Frequently asked questions

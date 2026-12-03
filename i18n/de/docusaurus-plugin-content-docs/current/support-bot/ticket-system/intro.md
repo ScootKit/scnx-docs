@@ -2,12 +2,17 @@
 sidebar_position: 1
 title: Über das Ticket-System
 description: Ein leistungsstarkes kanalbasiertes Discord-Ticket-System mit Claiming, Auto-Close, Formularen, Feedback, Statistiken und mehr  - powered by SCNX.
+inline_guides: [discord-customer-support-bot]
 ---
 
 # Über das Ticket-System
 
 :::info Auf der Suche nach einem Starter-Guide?
 Für einen schnellen und unkomplizierten Einstieg in das Ticket-System für dich und deine Teammitglieder empfehlen wir dir unseren [Starter-Guide (Ticket-System 101)](/de/docs/support-bot/ticket-system/basics).
+:::
+
+:::tip Kundensupport auf Discord aufbauen?
+In unserem Guide [Kundensupport auf Discord mit dem Support-Bot](https://scnx.xyz/de/guides/discord-customer-support-bot) zeigen wir dir den ganzen Ablauf Schritt für Schritt.
 :::
 
 ## Wie funktioniert das Ticket-System?

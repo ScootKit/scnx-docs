@@ -1,3 +1,9 @@
+---
+title: "Twitch-Benachrichtigungen: Streamer, Live-Rolle"
+sidebar_label: "Twitch-Benachrichtigungen"
+description: "Streamer-Konfiguration des Twitch-Moduls: Live-Nachricht, Kanal, Streamer und optionale Live-Rolle. Mit Hilfe, wenn Meldungen oder die Rolle ausbleiben."
+---
+
 # Twitch-Benachrichtigungen
 
 Sende eine Nachricht in einen Kanal, wenn ein Streamer auf Twitch live geht.

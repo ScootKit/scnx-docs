@@ -1,3 +1,9 @@
+---
+title: "Reddit-Notifications module: setup and settings"
+sidebar_label: "Reddit-Notifications"
+description: "Lists the subreddit, channel and message fields for new thread notifications, the needed bot permissions, how the checks run and what data is stored."
+---
+
 # Reddit-Notifications
 
 Get notifications when new threads get created in your favorite subreddit.

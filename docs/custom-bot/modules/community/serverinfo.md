@@ -1,3 +1,9 @@
+---
+title: "Server-Information-Channel: setup and variables"
+sidebar_label: "Server-Information-Channel"
+description: "Lists the channel and embed settings, the embed field variables such as member, boost and role counts, the bot permissions needed and troubleshooting tips."
+---
+
 # Server-Information-Channel
 
 Display an auto-updating embed with server statistics and information in a channel.

@@ -1,3 +1,9 @@
+---
+title: "Guess the number module: commands and settings"
+sidebar_label: "Guess the number"
+description: "Covers the /guess-the-number commands, admin roles, guess reactions, higher and lower hints, the automatic game channel mode, the leaderboard and stored data."
+---
+
 # Guess the number
 
 Select a number and let your users guess.

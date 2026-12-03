@@ -1,3 +1,9 @@
+---
+title: "Slash command permissions: roles and channels"
+sidebar_label: "Permissions & Slash Commands"
+description: "Shows where to find Discord's command permissions menu and what to set per command: roles, users and channels, default permissions and synchronization."
+---
+
 # Permissions & Slash Commands
 
 Discord provides a centralized system for managing Slash Commands.

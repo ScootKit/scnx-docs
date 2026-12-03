@@ -1,7 +1,8 @@
 ---
 sidebar_position: 1
-title: Voice Support
+title: "Voice Support overview: queue and staff flow"
 description: Offer live voice support on Discord - users queue by joining a voice channel, staff pull them into private support channels one at a time.
+sidebar_label: "Voice Support"
 ---
 
 # Voice Support

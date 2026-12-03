@@ -1,7 +1,8 @@
 ---
 sidebar_position: 5
-title: Pre-Ticket Gatekeeper
+title: "Pre-Ticket Gatekeeper: setup, options and topics"
 description: Have the AI try to answer a question before a Modmail or Ticket System ticket is opened, deflecting easy questions and reducing staff workload.
+sidebar_label: "Pre-Ticket Gatekeeper"
 ---
 
 # Pre-Ticket Gatekeeper

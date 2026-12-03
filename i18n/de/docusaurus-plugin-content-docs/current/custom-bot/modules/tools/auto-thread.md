@@ -1,3 +1,9 @@
+---
+title: "Automatisches Thread-Erstellen: Einstellungen"
+sidebar_label: "Automatisches Thread-Erstellen"
+description: "Die Felder Kanäle, Threadname und Archivierungsdauer für automatisch erstellte Threads unter Nachrichten, dazu Berechtigungen und Prüfpunkte bei Fehlern."
+---
+
 # Automatisches Thread-Erstellen
 
 Lasse automatisch Threads unter jeder Nachricht erstellen, die in einen ausgewählten Kanal gesendet wurde

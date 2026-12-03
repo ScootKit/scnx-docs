@@ -211,50 +211,6 @@
     "message": "Discord",
     "description": "The label for category 'Discord' in sidebar 'startSidebar'"
   },
-  "sidebar.modmailSidebar.category.SCNX Modmail": {
-    "message": "SCNX Modmail",
-    "description": "The label for category 'SCNX Modmail' in sidebar 'modmailSidebar'"
-  },
-  "sidebar.modmailSidebar.category.Configure Modmail": {
-    "message": "Modmail anpassen",
-    "description": "The label for category 'Configure Modmail' in sidebar 'modmailSidebar'"
-  },
-  "sidebar.modmailSidebar.category.Configure Modmail.link.generated-index.title": {
-    "message": "Modmail Konfiguration",
-    "description": "The generated-index page title for category 'Configure Modmail' in sidebar 'modmailSidebar'"
-  },
-  "sidebar.modmailSidebar.category.Configure Modmail.link.generated-index.description": {
-    "message": "Entdecke noch mehr Funktionen und passe deinen Modmail an deine Anforderungen an. Der SCNX Modmail ist für professionelle Supportteams auf Discord perfekt geeignet.",
-    "description": "The generated-index page description for category 'Configure Modmail' in sidebar 'modmailSidebar'"
-  },
-  "sidebar.modmailSidebar.category.Advanced features": {
-    "message": "Fortgeschrittene Funktionen",
-    "description": "The label for category 'Advanced features' in sidebar 'modmailSidebar'"
-  },
-  "sidebar.modmailSidebar.category.Advanced features.link.generated-index.title": {
-    "message": "Fortgeschrittene Funktionen",
-    "description": "The generated-index page title for category 'Advanced features' in sidebar 'modmailSidebar'"
-  },
-  "sidebar.modmailSidebar.category.Advanced features.link.generated-index.description": {
-    "message": "Der SCNX Modmail bietet eine große Auswahl an Funktionen für professionelle Support-Teams auf Discord an und für diese gebaut.",
-    "description": "The generated-index page description for category 'Advanced features' in sidebar 'modmailSidebar'"
-  },
-  "sidebar.modmailSidebar.link.Get started": {
-    "message": "Loslegen",
-    "description": "The label for link 'Get started' in sidebar 'modmailSidebar', linking to '/docs/modmail'"
-  },
-  "sidebar.modmailSidebar.doc.Basics about Bots on SCNX": {
-    "message": "Grundlagen über auf SCNX",
-    "description": "The label for the doc item 'Basics about Bots on SCNX' in sidebar 'modmailSidebar', linking to the doc scnx/guilds/bots"
-  },
-  "sidebar.modmailSidebar.doc.Modmail Starter Guide (Modmail 101)": {
-    "message": "Modmail für Anfänger (Modmail 101)",
-    "description": "The label for the doc item 'Modmail Starter Guide (Modmail 101)' in sidebar 'modmailSidebar', linking to the doc modmail/basics"
-  },
-  "sidebar.modmailSidebar.doc.Troubleshooting issues": {
-    "message": "Fehlerbehebung",
-    "description": "The label for the doc item 'Troubleshooting issues' in sidebar 'modmailSidebar', linking to the doc modmail/troubleshooting"
-  },
   "sidebar.startSidebar.doc.Linked Roles": {
     "message": "Verknüpfte Rollen",
     "description": "The label for the doc item 'Linked Roles' in sidebar 'startSidebar', linking to the doc linked-roles/intro"
@@ -338,5 +294,149 @@
   "sidebar.customBotSidebar.doc.Analytics: what is collected": {
     "message": "Analytics: Was erfasst wird",
     "description": "The label for the doc item custom-bot/analytics-data in sidebar customBotSidebar, linking to the doc custom-bot/analytics-data"
+  },
+  "sidebar.customCommandsSidebar.category.Custom Commands (CCV3)": {
+    "message": "Custom Commands (CCV3)",
+    "description": "The label for category 'Custom Commands (CCV3)' in sidebar 'customCommandsSidebar'"
+  },
+  "sidebar.customCommandsSidebar.category.Build": {
+    "message": "Bauen",
+    "description": "The label for category 'Build' in sidebar 'customCommandsSidebar'"
+  },
+  "sidebar.customCommandsSidebar.category.Run": {
+    "message": "Betrieb",
+    "description": "The label for category 'Run' in sidebar 'customCommandsSidebar'"
+  },
+  "sidebar.customCommandsSidebar.category.Share & manage": {
+    "message": "Teilen & verwalten",
+    "description": "The label for category 'Share & manage' in sidebar 'customCommandsSidebar'"
+  },
+  "sidebar.customCommandsSidebar.category.Reference": {
+    "message": "Referenz",
+    "description": "The label for category 'Reference' in sidebar 'customCommandsSidebar'"
+  },
+  "sidebar.customCommandsSidebar.category.Triggers": {
+    "message": "Trigger",
+    "description": "The label for category 'Triggers' in sidebar 'customCommandsSidebar'"
+  },
+  "sidebar.customCommandsSidebar.category.Actions": {
+    "message": "Aktionen",
+    "description": "The label for category 'Actions' in sidebar 'customCommandsSidebar'"
+  },
+  "sidebar.customCommandsSidebar.doc.Overview": {
+    "message": "Übersicht",
+    "description": "The label for the doc item 'Overview' in sidebar 'customCommandsSidebar'"
+  },
+  "sidebar.customCommandsSidebar.doc.Build your first flow": {
+    "message": "Deinen ersten Flow bauen",
+    "description": "The label for the doc item 'Build your first flow' in sidebar 'customCommandsSidebar'"
+  },
+  "sidebar.customCommandsSidebar.doc.Flows & the editor": {
+    "message": "Flows & der Editor",
+    "description": "The label for the doc item 'Flows & the editor' in sidebar 'customCommandsSidebar'"
+  },
+  "sidebar.customCommandsSidebar.doc.Triggers": {
+    "message": "Trigger",
+    "description": "The label for the doc item 'Triggers' in sidebar 'customCommandsSidebar'"
+  },
+  "sidebar.customCommandsSidebar.doc.Values, variables & messages": {
+    "message": "Werte, Variablen & Nachrichten",
+    "description": "The label for the doc item 'Values, variables & messages' in sidebar 'customCommandsSidebar'"
+  },
+  "sidebar.customCommandsSidebar.doc.Modules & templates": {
+    "message": "Module & Vorlagen",
+    "description": "The label for the doc item 'Modules & templates' in sidebar 'customCommandsSidebar'"
+  },
+  "sidebar.customCommandsSidebar.doc.Integrations": {
+    "message": "Integrationen",
+    "description": "The label for the doc item 'Integrations' in sidebar 'customCommandsSidebar'"
+  },
+  "sidebar.customCommandsSidebar.doc.AI actions": {
+    "message": "KI-Aktionen",
+    "description": "The label for the doc item 'AI actions' in sidebar 'customCommandsSidebar'"
+  },
+  "sidebar.customCommandsSidebar.doc.Shopify": {
+    "message": "Shopify",
+    "description": "The label for the doc item 'Shopify' in sidebar 'customCommandsSidebar'"
+  },
+  "sidebar.customCommandsSidebar.doc.Trello": {
+    "message": "Trello",
+    "description": "The label for the doc item 'Trello' in sidebar 'customCommandsSidebar'"
+  },
+  "sidebar.customCommandsSidebar.doc.Sell with Stripe": {
+    "message": "Mit Stripe verkaufen",
+    "description": "The label for the doc item 'Sell with Stripe' in sidebar 'customCommandsSidebar'"
+  },
+  "sidebar.customCommandsSidebar.doc.Google Forms responses": {
+    "message": "Google-Forms-Antworten",
+    "description": "The label for the doc item 'Google Forms responses' in sidebar 'customCommandsSidebar'"
+  },
+  "sidebar.customCommandsSidebar.doc.Build with AI (MCP)": {
+    "message": "Mit KI bauen (MCP)",
+    "description": "The label for the doc item 'Build with AI (MCP)' in sidebar 'customCommandsSidebar'"
+  },
+  "sidebar.customCommandsSidebar.doc.Data storage": {
+    "message": "Datenspeicher",
+    "description": "The label for the doc item 'Data storage' in sidebar 'customCommandsSidebar'"
+  },
+  "sidebar.customCommandsSidebar.doc.Run history & debugging": {
+    "message": "Ausführungsverlauf & Fehlersuche",
+    "description": "The label for the doc item 'Run history & debugging' in sidebar 'customCommandsSidebar'"
+  },
+  "sidebar.customCommandsSidebar.doc.Sharing & the marketplace": {
+    "message": "Teilen & der Marktplatz",
+    "description": "The label for the doc item 'Sharing & the marketplace' in sidebar 'customCommandsSidebar'"
+  },
+  "sidebar.customCommandsSidebar.doc.Moving from V2": {
+    "message": "Umstieg von V2",
+    "description": "The label for the doc item 'Moving from V2' in sidebar 'customCommandsSidebar'"
+  },
+  "sidebar.customCommandsSidebar.doc.Plans, limits & safety": {
+    "message": "Tarife, Limits & Sicherheit",
+    "description": "The label for the doc item 'Plans, limits & safety' in sidebar 'customCommandsSidebar'"
+  },
+  "sidebar.customCommandsSidebar.doc.Value types": {
+    "message": "Werttypen",
+    "description": "The label for the doc item 'Value types' in sidebar 'customCommandsSidebar'"
+  },
+  "sidebar.customCommandsSidebar.doc.Troubleshooting & FAQ": {
+    "message": "Fehlerbehebung & FAQ",
+    "description": "The label for the doc item 'Troubleshooting & FAQ' in sidebar 'customCommandsSidebar'"
+  },
+  "sidebar.customBotSidebar.category.Custom Commands V3 (Beta)": {
+    "message": "Custom Commands V3 (Beta)",
+    "description": "The label for category 'Custom Commands V3 (Beta)' in sidebar 'customBotSidebar'"
+  },
+  "sidebar.customBotSidebar.link.Overview": {
+    "message": "Übersicht",
+    "description": "The label for link Overview in sidebar customBotSidebar, linking to /docs/custom-commands"
+  },
+  "sidebar.customBotSidebar.link.Build your first flow": {
+    "message": "Deinen ersten Flow bauen",
+    "description": "The label for link Build your first flow in sidebar customBotSidebar, linking to /docs/custom-commands"
+  },
+  "sidebar.customBotSidebar.link.Flows & the editor": {
+    "message": "Flows & der Editor",
+    "description": "The label for link Flows & the editor in sidebar customBotSidebar, linking to /docs/custom-commands"
+  },
+  "sidebar.customBotSidebar.link.Triggers": {
+    "message": "Trigger",
+    "description": "The label for link Triggers in sidebar customBotSidebar, linking to /docs/custom-commands"
+  },
+  "sidebar.customBotSidebar.link.Integrations": {
+    "message": "Integrationen",
+    "description": "The label for link Integrations in sidebar customBotSidebar, linking to /docs/custom-commands"
+  },
+  "sidebar.customBotSidebar.link.Sell with Stripe": {
+    "message": "Mit Stripe verkaufen",
+    "description": "The label for link Sell with Stripe in sidebar customBotSidebar, linking to /docs/custom-commands"
+  },
+  "sidebar.customBotSidebar.link.Google Forms responses": {
+    "message": "Google-Forms-Antworten",
+    "description": "The label for link Google Forms responses in sidebar customBotSidebar, linking to /docs/custom-commands"
+  },
+  "sidebar.customBotSidebar.link.Moving from V2": {
+    "message": "Umstieg von V2",
+    "description": "The label for link Moving from V2 in sidebar customBotSidebar, linking to /docs/custom-commands"
   }
 }

@@ -1,5 +1,8 @@
 ---
 sidebar_position: 2
+title: "Message Editor: V3 and V4 editor reference"
+sidebar_label: "Message Editor"
+description: "Describes both Message Editor versions: embeds, components, buttons, dropdown menus, attachments, parameters, live preview and converting from V3 to V4."
 ---
 
 # Message Editor

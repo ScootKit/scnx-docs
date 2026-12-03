@@ -1,5 +1,8 @@
 ---
 sidebar_position: 5
+title: "Plans & Subscriptions: features and upgrades"
+sidebar_label: "Plans & Subscriptions"
+description: "Compares the features of every SCNX plan and explains upgrades, additional servers, the Enterprise Plan, Lifetime-Plans and the ad-supported Starter Plan."
 ---
 
 # Plans & Subscriptions

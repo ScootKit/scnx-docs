@@ -1,7 +1,8 @@
 ---
 sidebar_position: 6
-title: Support Feedback
+title: "Modmail support feedback: ratings and questions"
 description: Collect star ratings and custom feedback from users after Modmail tickets are closed  - with optional anonymization.
+sidebar_label: "Support Feedback"
 ---
 
 # Support Feedback

@@ -1,3 +1,9 @@
+---
+title: "Betterstatus module: bot status settings"
+sidebar_label: "Betterstatus"
+description: "Covers interval statuses, the join status, activity types, the online status, streaming links and the /status command. Read it to configure your bot's status."
+---
+
 # Betterstatus
 
 Gives you more features to make your status even better - change it when someone joins, change it every x seconds and

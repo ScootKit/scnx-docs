@@ -1,3 +1,9 @@
+---
+title: "Global parameters: bot, server and timestamps"
+sidebar_label: "Global Parameters"
+description: "Tables of the bot, server and timestamp parameters you can use in any message configuration, each with a description and an example value."
+---
+
 # Global Parameters
 
 :::info

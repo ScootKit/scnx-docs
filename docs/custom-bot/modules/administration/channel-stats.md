@@ -1,3 +1,9 @@
+---
+title: "Channel-Stats module: setup and settings"
+sidebar_label: "Channel-Stats"
+description: "Setup steps and the Channel, Channel-Name and Update-Interval fields for channels that show server stats, plus fixes when a name does not update."
+---
+
 # Channel-Stats
 
 Create channels containing stats about your server - updated automatically.

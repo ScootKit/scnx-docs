@@ -1,7 +1,7 @@
 ---
 sidebar_position: 5
 title: Team-Warteschlange & Claiming
-description: So übernimmt dein Team Forum-Support-Threads - das Live-Warteschlangen-Panel, Claimen, Mir zuweisen und Abgeben, Sperren bis zum Claimen und KI-Zusammenfassungen beim Claimen.
+description: "Das Warteschlangen-Panel im Forum-Support und seine Bereiche: Threads claimen, sich zuweisen, zurückgeben und bis zum Claimen sperren."
 ---
 
 # Team-Warteschlange & Claiming

@@ -1,7 +1,8 @@
 ---
 sidebar_position: 6
-title: Support-Bewertungen
+title: "Modmail-Bewertungen: Optionen und Fragen"
 description: Sammle Sternebewertungen und eigenes Feedback von Nutzern nach dem Schließen von Modmail-Tickets  - mit optionaler Anonymisierung.
+sidebar_label: "Support-Bewertungen"
 ---
 
 # Support-Bewertungen

@@ -1,3 +1,9 @@
+---
+title: "Role-Nicknames module: prefix and suffix rules"
+sidebar_label: "Role-Nicknames"
+description: "Explains role-based nickname prefixes and suffixes, how the central nickname manager orders changes from other modules, the role rules and troubleshooting."
+---
+
 # Role-Nicknames
 
 Simple module to edit user nicknames based on roles.

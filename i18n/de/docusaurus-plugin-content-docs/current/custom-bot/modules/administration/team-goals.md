@@ -1,3 +1,9 @@
+---
+title: "Teammitglieder-Ziele: Befehle und Konfiguration"
+sidebar_label: "Teammitglieder-Ziele"
+description: "Referenz zum Modul Teammitglieder-Ziele: wöchentliche Nachrichten- und Sprachziele, Befehle, Konfigurationsfelder, Fehlerbehebung und gespeicherte Daten."
+---
+
 # Teammitglieder-Ziele
 
 Setze wöchentliche Nachrichtenziele und Sprachaktivitätsziele für deine Teammitglieder.

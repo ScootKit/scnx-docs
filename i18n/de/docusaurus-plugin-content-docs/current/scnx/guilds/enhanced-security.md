@@ -1,6 +1,8 @@
 ---
 sidebar_position: 6
-title: Enhanced Security
+title: "Enhanced Security: 2FA-Pflicht und Sudo Mode"
+sidebar_label: "Enhanced Security"
+description: "Was Enhanced Security auf einem Server absichert und was nicht: Voraussetzungen, Aktivierung, Aktionen mit Sudo Mode, Hinweise für Trusted Admins."
 ---
 
 # Enhanced Security für Server

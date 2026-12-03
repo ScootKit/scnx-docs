@@ -1,6 +1,8 @@
 ---
 sidebar_position: 2
-description: Learn how to create, delete and configure Linked Roles.
+description: "Reference for creating a Linked Role on SCNX, linking it to a Discord role, showing it in chat, making it public and deleting it."
+title: "Linked Roles management: create, display, delete"
+sidebar_label: "Manage Linked Roles"
 ---
 
 # Manage Linked Roles

@@ -1,6 +1,17 @@
+---
+title: "Gewinnspiele-Modul: Befehle und Konfiguration"
+sidebar_label: "Gewinnspiele"
+description: "Referenz zum Gewinnspiele-Modul: Teilnahmebedingungen, die Befehle /gmanage und /gmessages, Modul-Konfiguration, Nachrichten und gespeicherte Daten."
+inline_guides: [discord-giveaway-bot]
+---
+
 # Gewinnspiele
 
 Erstelle einfach Gewinnspiele auf deinem Server.
+
+:::tip Schritt-für-Schritt-Anleitung
+Dein erstes Gewinnspiel? In unserem [Giveaway-Guide für Discord](https://scnx.xyz/de/guides/discord-giveaway-bot) führen wir dich Schritt für Schritt durch.
+:::
 
 <ModuleOverview moduleName="giveaways" />
 

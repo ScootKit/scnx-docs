@@ -1,3 +1,9 @@
+---
+title: "Vorschläge-Modul: Befehle und Konfiguration"
+sidebar_label: "Vorschläge"
+description: "Referenz zum Vorschläge-Modul: /suggestion und /manage-suggestion, Kontextmenü-Befehle, Felder für Kanal, Reaktionen, Threads und PNs sowie gespeicherte Daten."
+---
+
 # Vorschläge
 
 Fortschrittliches Modul, um Vorschläge auf deinem Server zu bearbeiten.

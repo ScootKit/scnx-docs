@@ -1,7 +1,8 @@
 ---
 sidebar_position: 4
-title: Channel Auto-Answer
+title: "AI FAQ channel auto-answer: filters and messages"
 description: Let the AI reply to member questions directly in selected channels, drawing answers from your FAQ.
+sidebar_label: "Channel Auto-Answer"
 ---
 
 # Channel Auto-Answer

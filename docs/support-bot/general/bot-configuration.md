@@ -1,7 +1,8 @@
 ---
 sidebar_position: 1
-title: Bot Configuration
+title: "Support Bot configuration: status and branding"
 description: Configure blocklist, status, branding, and staff commands for your Discord support bot.
+sidebar_label: "Bot Configuration"
 ---
 
 # Bot Configuration

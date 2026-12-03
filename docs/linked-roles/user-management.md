@@ -1,6 +1,8 @@
 ---
 sidebar_position: 4
-description: Linked Roles need to be assigned manually to your users.
+description: "Explains the Linked Roles user page in the SCNX dashboard: add a user by ID, change their roles and tagline, or delete the user. Public roles are excluded."
+title: "Linked Roles users: assign, edit, remove roles"
+sidebar_label: "Manage member's Linked Roles"
 ---
 
 # Manage member's Linked Roles

@@ -1,3 +1,9 @@
+---
+title: "Ein-Wort-Geschichte: Befehle und Einstellungen"
+sidebar_label: "Ein-Wort-Geschichte"
+description: "Referenz zum Modul Ein-Wort-Geschichte: Regeln für gültige Wörter, /word-story-Befehle, Archivkanal, Strike-System, Ziele und nötige Bot-Berechtigungen."
+---
+
 # Ein-Wort-Geschichte
 
 Kollaboratives Erzählspiel, bei dem jedes Mitglied immer genau ein Wort hinzufügt.

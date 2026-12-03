@@ -1,7 +1,8 @@
 ---
 sidebar_position: 3
-title: Configuration
+title: "Ticket System configuration: all settings"
 description: Configure your Discord ticket system  - categories, closing options, auto-close, reminders, hold, additional members, and advanced messaging.
+sidebar_label: "Configuration"
 ---
 
 # Configuration

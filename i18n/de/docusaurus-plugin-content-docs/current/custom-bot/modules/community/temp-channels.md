@@ -1,3 +1,9 @@
+---
+title: "Temporäre Kanäle: Befehle und Einstellungen"
+sidebar_label: "Temporäre Kanäle"
+description: "Übersicht aller /temp-channel-Befehle und Konfigurationsfelder für temporäre Sprachkanäle, inklusive No-Mic-Kanal, Archivierung und gespeicherter Daten."
+---
+
 # Temporäre Kanäle
 
 Ermögliche es Benutzern, schnell Sprachkanäle zu erstellen, indem sie einem Sprachkanal beitreten.

@@ -1,7 +1,8 @@
 ---
 sidebar_position: 3
-title: Konfiguration
-description: Konfiguriere dein Discord-Modmail-System  - Ticket-Kategorien, Schließoptionen, Schließgründe, Archivierung, Erinnerungen, Pausierung und erweiterte Nachrichten.
+title: "Modmail-Konfiguration: Einstellungen und Befehle"
+description: "Alle Modmail-Einstellungen im Überblick: Ticketöffnungsnachricht, Ticketschließung, automatisches Schließen, Erinnerungen, Pausierung und Statistik-Kanäle."
+sidebar_label: "Konfiguration"
 ---
 
 # Konfiguration

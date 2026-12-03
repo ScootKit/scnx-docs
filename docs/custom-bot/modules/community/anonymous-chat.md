@@ -1,3 +1,9 @@
+---
+title: "Anonymous Chat module: commands and settings"
+sidebar_label: "Anonymous Chat"
+description: "Lists the anonymous message and moderation commands, webhook and identity reset options, required bot permissions and the data stored per user and message."
+---
+
 # Anonymous Chat
 
 Let your users share their experiences anonymously while still moderating your chat.

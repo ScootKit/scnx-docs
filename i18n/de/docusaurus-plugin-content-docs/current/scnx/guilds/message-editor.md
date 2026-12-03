@@ -1,5 +1,8 @@
 ---
 sidebar_position: 2
+title: "Nachrichten-Editor: V3, V4 und Komponenten"
+sidebar_label: "Nachrichten-Editor"
+description: "Referenz zum Nachrichten-Editor im SCNX Dashboard: V3-Editor mit Embeds, V4-Editor mit Components V2, Buttons, Dropdown-Menüs, Parameter und Live-Vorschau."
 ---
 
 # Nachrichten-Editor

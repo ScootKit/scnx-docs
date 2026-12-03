@@ -1,3 +1,9 @@
+---
+title: "Kanal-Statistiken: Kanalname und Intervall"
+sidebar_label: "Kanal-Statistiken"
+description: "Einrichtung und Felder des Moduls Kanal-Statistiken: Statistik-Kanal, Kanalname mit Parametern und Aktualisierungsintervall, Hilfe bei ausbleibenden Updates."
+---
+
 # Kanal-Statistiken
 
 Erstelle Kanäle mit Statistiken über deinen Server - automatisch aktualisiert.

@@ -1,3 +1,9 @@
+---
+title: "Staff-Management-System: Befehle und Funktionen"
+sidebar_label: "Staff-Management-System"
+description: "Referenz für Verstöße, Beförderungen, Bewertungen, Schichten, LoA und RA, Teamprofile und Aktivitäts-Checks: Befehle, Felder und gespeicherte Daten."
+---
+
 # Staff-Management-System
 
 Ein leistungsstarkes, hochgradig anpassbares Staff-Management-System, mit dem du Aktivität nachverfolgst, Teammitglieder moderierst und detaillierte Team-Aufzeichnungen nahtlos pflegst.

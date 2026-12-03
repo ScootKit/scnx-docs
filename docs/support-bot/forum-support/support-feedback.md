@@ -1,7 +1,8 @@
 ---
 sidebar_position: 7
-title: Support Feedback
+title: "Forum Support feedback: setup and reviews"
 description: Ask members to rate their Forum Support experience after a thread closes - with custom questions, optional anonymity, and results in your analytics.
+sidebar_label: "Support Feedback"
 ---
 
 # Support Feedback

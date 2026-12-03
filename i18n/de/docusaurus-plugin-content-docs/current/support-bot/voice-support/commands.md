@@ -1,7 +1,8 @@
 ---
 sidebar_position: 3
-title: Befehle
-description: Referenz der Discord-Slash-Befehle unter /voice - nächsten Nutzer holen, Gespräch beenden, Notizen hinzufügen, Verlauf ansehen, Gespräche erzwungen schließen und die Sprachsupport-Blockierungsliste verwalten.
+title: "Sprachsupport-Befehle: /voice und Knöpfe"
+description: "Referenz aller /voice-Befehle für das Team: Warteschlange, Gespräche, Notizen, Verlauf und Blockierungsliste. Dazu die Knöpfe in den Kanälen."
+sidebar_label: "Befehle"
 ---
 
 # Sprachsupport-Befehle

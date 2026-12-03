@@ -1,7 +1,8 @@
 ---
 sidebar_position: 2
-title: Starter Guide
-description: Complete starter guide for your Discord ticket system  - learn how to create, claim, respond to, and close tickets with your team.
+title: "Ticket System 101: team basics and commands"
+description: "Reference for team members working in the ticket system: claiming, the full command list, forms, pausing, transfers, closing and logs."
+sidebar_label: "Starter Guide"
 ---
 
 # Starter Guide (Ticket System 101)

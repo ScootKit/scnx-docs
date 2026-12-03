@@ -1,3 +1,9 @@
+---
+title: "Automatische Nachrichten: Zeitpläne und Felder"
+sidebar_label: "Automatische Nachrichten"
+description: "Übersicht der drei Zeitplan-Arten für geplante Nachrichten: stündlich, täglich und per Cron-Ausdruck. Mit allen Feldern, Sendezeiten und Fehlerquellen."
+---
+
 # Automatische Nachrichten
 
 Sende automatische Nachrichten nach Zeitplan - stündlich, täglich oder mit eigenen Cron-Ausdrücken.

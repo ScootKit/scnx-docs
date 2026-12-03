@@ -1,7 +1,8 @@
 ---
 sidebar_position: 6
-title: KI-Autoantwort
-description: Lass die KI häufige Forum-Support-Fragen beantworten, bevor ein Mensch eingreift - mit "Hat das geholfen?"-Knöpfen, die gelöste Threads schließen und alle anderen an dein Team eskalieren.
+title: "Forum-Support KI-Autoantwort: Ablauf, Optionen"
+description: "Ablauf der KI-Erstantwort in neuen Forum-Support-Threads, die Knöpfe zum Bestätigen oder Eskalieren und die Einstellungen im Bereich KI."
+sidebar_label: "KI-Autoantwort"
 ---
 
 # KI-Autoantwort

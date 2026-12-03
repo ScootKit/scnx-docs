@@ -1,7 +1,8 @@
 ---
 sidebar_position: 4
-title: Forms
+title: "Support Bot forms: questions and settings"
 description: Create custom forms and modal dialogs for your Discord support tickets  - collect structured information from users before or during a ticket.
+sidebar_label: "Forms"
 ---
 
 # Forms

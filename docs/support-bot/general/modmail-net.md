@@ -1,7 +1,8 @@
 ---
 sidebar_position: 3
-title: modmail.net Features
+title: "modmail.net transcripts: setup and archival"
 description: View Discord support ticket transcripts in a clean web interface with modmail.net integration.
+sidebar_label: "modmail.net Features"
 ---
 
 # modmail.net Features

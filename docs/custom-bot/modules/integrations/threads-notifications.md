@@ -1,3 +1,9 @@
+---
+title: "Threads-Notifications module: setup and settings"
+sidebar_label: "Threads-Notifications"
+description: "Lists the username, channel and message fields for notifications about new posts on Threads by Meta, the needed bot permissions and troubleshooting steps."
+---
+
 # Threads-Notifications
 
 Send a message to a channel when someone posts a new thread on Threads by Meta.

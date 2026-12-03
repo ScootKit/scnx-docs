@@ -1,7 +1,8 @@
 ---
 sidebar_position: 2
-title: Konfiguration
-description: Richte Forum-Support Schritt für Schritt ein - Forum-Kanäle, Team-Warteschlange, KI-Autoantworten, SLAs und Erinnerungen, Wartezeit-Schätzungen, Nachrichten, Themen, Feedback sowie Log-Kanal und Schließ-DM.
+title: "Forum-Support Konfiguration: alle Einstellungen"
+description: "Alle Einstellungen für Forum-Support: Team-Panel und Rollen, KI, Warteschlange und SLA, Wartezeit, Nachrichten, Beitragslimit, Blocklist und Forum-Kanäle."
+sidebar_label: "Konfiguration"
 ---
 
 # Forum-Support Konfiguration

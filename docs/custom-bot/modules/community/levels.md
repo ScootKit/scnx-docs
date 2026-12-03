@@ -1,3 +1,9 @@
+---
+title: "Level System module: XP, rewards and settings"
+sidebar_label: "Level System"
+description: "Reference for the Level System: message and voice XP, level curves, role rewards, multiplicators, the live leaderboard, level up messages and all commands."
+---
+
 import LevelSimulator from '/src/components/LevelSimulator';
 
 # Level System

@@ -1,3 +1,9 @@
+---
+title: "AFK-System module: commands and settings"
+sidebar_label: "AFK-System"
+description: "Lists the /afk start and /afk end commands, the [AFK] nickname prefix, automatic session end, the editable notification messages and the data stored."
+---
+
 # AFK-System
 
 Allow users to set their AFK-Status and notify other users if they try to reach them.

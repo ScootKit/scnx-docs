@@ -1,5 +1,8 @@
 ---
 sidebar_position: 4
+title: "Werbung auf SCNX: Anzeigentypen, Preise, Status"
+sidebar_label: "Werbung auf SCNX"
+description: "Checkin- und Dashboard-Anzeigen auf SCNX: Formate, Anzeigenprüfung, Statuswerte, Anzeigenguthaben, Zahlungsmethoden, Preise und Videospezifikationen."
 ---
 
 # Werbung auf SCNX

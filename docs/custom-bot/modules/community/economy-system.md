@@ -1,3 +1,9 @@
+---
+title: "Economy module: commands, shop and settings"
+sidebar_label: "Economy"
+description: "Reference for the /economy and /shop commands, earning cooldowns, message drops, the leaderboard and shop channels, admin options and all editable messages."
+---
+
 # Economy
 
 A simple economy system, containing a shop system, message-drops and commands to earn money.

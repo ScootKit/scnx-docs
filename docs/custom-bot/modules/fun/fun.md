@@ -1,3 +1,9 @@
+---
+title: "Fun-Commands module: commands and settings"
+sidebar_label: "Fun-Commands"
+description: "Lists /hug, /kiss, /slap, /pat and the /random commands such as dice, coinflip and 8ball, plus the fields to customize their messages and images."
+---
+
 # Fun-Commands
 
 Some random fun commands like /hug or /random.

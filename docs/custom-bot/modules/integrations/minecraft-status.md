@@ -1,3 +1,9 @@
+---
+title: "Minecraft Server Status module: setup, settings"
+sidebar_label: "Minecraft Server Status"
+description: "Setup and all fields for showing a Java or Bedrock server's status in a channel name or message, plus how often it updates and why a server shows offline."
+---
+
 # Minecraft Server Status
 
 Show the amount of players on your Minecraft server in a channel and display your MOTD and more in a message.

@@ -1,3 +1,9 @@
+---
+title: "Automatische Veröffentlichung: Modi und Felder"
+sidebar_label: "Automatische Veröffentlichung"
+description: "Legt fest, in welchen Ankündigungskanälen der Bot Nachrichten veröffentlicht: Modus, Whitelist, Blacklist und Umgang mit Bot-Nachrichten. Mit Berechtigungen."
+---
+
 # Automatische Veröffentlichung
 
 Veröffentliche Nachrichten in Ankündigungskanälen

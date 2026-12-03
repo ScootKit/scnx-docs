@@ -1,3 +1,9 @@
+---
+title: "Staff-Goals module: commands and configuration"
+sidebar_label: "Staff-Goals"
+description: "Reference for weekly message and voice goals for staff: the /team-goals commands, evaluation terms, every configuration field, troubleshooting and stored data."
+---
+
 # Staff-Goals
 
 Set weekly messages-goals and voice-activity-goals for your staff-members.

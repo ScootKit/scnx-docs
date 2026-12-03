@@ -1,7 +1,8 @@
 ---
 sidebar_position: 4
-title: Themen
-description: Ordne die Tags deines Forums Themen in Forum-Support zu - gib jedem Tag eine eigene Willkommensnachricht und markiere ihn als Priority, damit dringende Threads vorgezogen werden.
+title: "Forum-Themen: Tags, Begrüßung und Priorität"
+description: "Einstellungen der Themen im Forum-Support: Forum-Tag zuordnen, eigene Willkommensnachricht je Tag festlegen und Threads als Priorität markieren."
+sidebar_label: "Themen"
 ---
 
 # Forum-Themen

@@ -3,6 +3,7 @@ import Footer from '@theme-original/DocItem/Footer';
 import {useDoc} from '@docusaurus/plugin-content-docs/client';
 import Translate from '@docusaurus/Translate';
 import Link from '@docusaurus/Link';
+import DocFunnel from '@site/src/components/DocFunnel';
 
 export default function FooterWrapper(props) {
     const data = useDoc();
@@ -24,6 +25,7 @@ export default function FooterWrapper(props) {
 
     return (
         <>
+            <DocFunnel />
             <Footer {...props} />
             {contributors ? <>
                 <div style={{marginTop: '1rem'}}>

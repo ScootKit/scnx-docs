@@ -1,7 +1,8 @@
 ---
 sidebar_position: 6
-title: Support-Bewertungen
+title: "Ticket-Bewertungen: Optionen und Feedback-Fragen"
 description: Sammle Sternebewertungen und eigenes Feedback von Nutzern nach dem Schließen von Support-Tickets  - mit optionaler Anonymisierung.
+sidebar_label: "Support-Bewertungen"
 ---
 
 # Support-Bewertungen

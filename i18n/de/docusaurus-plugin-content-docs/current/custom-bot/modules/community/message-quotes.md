@@ -1,3 +1,9 @@
+---
+title: "Nachrichten-Zitate: Konfiguration und Befehle"
+sidebar_label: "Nachrichten-Zitate"
+description: "Referenz zum Modul Nachrichten-Zitate: Zitieren per Nachrichtenlink oder Quote Message, Blacklists, Schalter, Bildarchivierung und Fehlerbehebung."
+---
+
 # Nachrichten-Zitate
 
 Poste eine Discord-Nachricht automatisch als formatiertes Zitat, sobald jemand ihren Nachrichtenlink einfügt.

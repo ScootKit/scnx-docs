@@ -1,3 +1,9 @@
+---
+title: "Support-Bot-Einrichtung: Token, Modi und Kanäle"
+sidebar_label: "Support-Bot einrichten"
+description: "Schritte der Support-Bot-Einrichtung: Discord-Applikation und Token, Bot einladen, Modmail oder Ticket-System wählen, Kanäle und erweiterte Funktionen."
+---
+
 # Support-Bot einrichten
 
 Richte den SCNX Support-Bot ein, um ein professionelles Support-Erlebnis auf deinem Discord-Server anzubieten. Die Einrichtung dauert nur wenige Minuten.

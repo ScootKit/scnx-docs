@@ -1,3 +1,9 @@
+---
+title: "Level-System-Modul: XP, Befehle, Konfiguration"
+sidebar_label: "Level-System"
+description: "Referenz zum Level-System: XP für Nachrichten und Sprachkanäle, Levelkurven, Belohnungen, Multiplikatoren, Live-Rangliste sowie Nutzer- und Adminbefehle."
+---
+
 import LevelSimulator from '/src/components/LevelSimulator';
 
 # Level-System

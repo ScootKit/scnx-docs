@@ -1,7 +1,8 @@
 ---
 sidebar_position: 1
-title: Forum Support
-description: Turn a public Discord forum channel into a structured support queue - members open threads, AI can auto-answer, and your team claims and resolves them with SLAs, transcripts and analytics.
+title: "Forum Support: member flow, staff flow, features"
+description: "Explains what Forum Support is, how the member and staff flows work, where a thread can be, its main components and key features. Read it before setup."
+sidebar_label: "Forum Support"
 ---
 
 # Forum Support

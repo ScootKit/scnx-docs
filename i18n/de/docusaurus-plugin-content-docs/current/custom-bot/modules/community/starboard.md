@@ -1,3 +1,9 @@
+---
+title: "Starboard-Modul: Einstellungen und Datennutzung"
+sidebar_label: "Starboard"
+description: "Alle Felder der Starboard-Konfiguration: Kanal, Emoji, Mindestanzahl Sterne, ausgenommene Kanäle und Rollen. Dazu Bildarchivierung und gespeicherte Daten."
+---
+
 # Starboard
 
 Lass Nutzer Nachrichten in einen Starboard-Kanal hervorheben, indem sie darauf reagieren.

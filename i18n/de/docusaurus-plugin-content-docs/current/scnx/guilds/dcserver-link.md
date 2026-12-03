@@ -1,5 +1,8 @@
 ---
 sidebar_position: 4
+title: "dcserver.link: Vanity-URL, Einladung, Konflikte"
+sidebar_label: "dcserver.link"
+description: "Einrichtung und Änderung der dcserver.link-URL eines Servers, dazu die automatischen Einladungen durch den eigenen Bot und die Regeln bei URL-Konflikten."
 ---
 
 # dcserver.link

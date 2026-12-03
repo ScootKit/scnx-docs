@@ -1,7 +1,8 @@
 ---
 sidebar_position: 5
-title: Statistiken
+title: "Support-Bot-Statistiken: Kennzahlen und Befehle"
 description: Verfolge die Leistung deines Discord-Supports mit detaillierten Statistiken, Antwortzeiten und Team-Aktivitäten.
+sidebar_label: "Statistiken"
 ---
 
 # Statistiken

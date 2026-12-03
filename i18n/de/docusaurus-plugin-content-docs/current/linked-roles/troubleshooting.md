@@ -1,6 +1,8 @@
 ---
 description: Die Verwendung von Verknüpften Rollen kann kompliziert sein und es treten leicht Probleme auf.
 sidebar_position: 5
+title: "Verknüpfte Rollen: Fehlermeldungen und Lösungen"
+sidebar_label: "Fehlerbehebung"
 ---
 
 # Fehlerbehebung
