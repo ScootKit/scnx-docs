@@ -1,10 +1,14 @@
 ---
 sidebar_position: 5
 title: Blog & Ankündigungen
-description: Schreibe Beiträge für deine SCNX-Website - Entwürfe, Planung, Titelbilder, die /blog-Seite, RSS, der Block Neueste Beiträge und Discord-Ankündigungen.
+description: Schreibe Beiträge für deine SCNX-Website - der Beitragseditor, Entwürfe und Planung, Autoren, Kategorien und Tags, die /blog-Seite, RSS, der Block Neueste Beiträge und Discord-Ankündigungen.
 ---
 
 # Blog & Ankündigungen
+
+<EarlyAccessBanner
+    feature="SCNX Sites"
+    description="SCNX Sites ist eine Early-Access-Vorschau - verfügbar für Server, deren Besitzer oder ein Trusted Admin das Early-Access-Perk der ScootKit Membership besitzt. Die Funktion wird anhand von Feedback weiterentwickelt, und die Membership schaltet sie frei. Dein SCNX-Tarif ist davon unabhängig und bleibt unverändert." />
 
 :::caution Diese Dokumentation ändert sich während der Beta
 SCNX Sites befindet sich in der aktiven Beta-Phase, und wir ändern dabei laufend eine Menge. Sobald der aktuelle Beta-Zyklus abgeschlossen ist, überarbeiten wir diese Dokumentation - bis dahin können einzelne Details auf dieser Seite veraltet sein.
@@ -21,8 +25,12 @@ Gib deiner Community einen Ort, um deine Neuigkeiten zu lesen. Der Blog ist eine
 - **Beiträge** - alle deine Beiträge, mit Suche, Filtern und Sammelaktionen. Siehe [Der Tab Beiträge](#posts-tab).
 - **Autoren** - Profile für die Menschen, die für deinen Blog schreiben. Siehe [Autoren](#authors).
 - **Kategorien & Tags** - deine Kategorien und Werkzeuge zum Aufräumen von Tags. Siehe [Kategorien](#categories) und [Tags](#tags).
-- **Anzeige** - **Blog-Layout** und **Zusätze auf der Beitragsseite**. Siehe [Layouts](#layouts) und [Die Beitragsseite](#post-page).
+- **Darstellung** - **Blog-Layout** und **Zusätze auf der Beitragsseite**. Siehe [Layouts](#layouts) und [Die Beitragsseite](#post-page).
 - **Ankündigungen** - **Neue Beiträge auf Discord ankündigen**. Siehe [Discord-Ankündigungen](#announcements).
+
+:::note Nur Blog-Zugriff
+Wer auf deinem Server die Berechtigung **Blogbeiträge schreiben** hat, kann Beiträge, Autoren, Kategorien und Tags bearbeiten. Die Tabs **Darstellung** und **Ankündigungen** sind für Leute, die die Einstellungen der Website ändern dürfen.
+:::
 
 ### Der Tab Beiträge {#posts-tab}
 
@@ -52,23 +60,37 @@ Mit **Neuer Beitrag** beginnst du einen neuen Beitrag.
 
 ## Einen Beitrag schreiben {#write}
 
-![Der Beitragseditor mit Titel, Formatierungsleiste und Markdown-Text](@site/docs/assets/sites/de/post-editor.png)
+![Der Beitragseditor mit Titel, Formatierungsleiste und Text, rechts die geöffneten Beitragseinstellungen](@site/docs/assets/sites/de/post-editor.png)
 
 Der Beitragseditor ist eine Schreibseite im Vollbild, ohne Ablenkung. Von oben nach unten:
 
 1. **Titelbild** - optional. Wähl ein Bild aus der Bildbibliothek deines Servers. Du kannst es später ersetzen oder entfernen.
 2. **Beitragstitel** - die Überschrift deines Beitrags.
-3. **Die Formatierungsleiste** - **Fett**, **Kursiv**, **H2**, **H3**, **Link**, **Bild**, **Aufzählung**, **Nummerierte Liste** und **Zitat**. Jeder Knopf umschließt den markierten Text oder fügt die Formatierung an der Stelle deines Cursors ein. Die Leiste bleibt beim Scrollen oben am Bildschirm.
-4. **Dein Text** - geschrieben in Markdown. Das Feld wächst beim Schreiben mit.
+3. **Die Formatierungsleiste** - **Fett**, **Kursiv**, Überschriften, **Link**, **Bild einfügen**, Listen, Einzug, **Zitat** und mehr. Die Leiste bleibt beim Scrollen oben am Bildschirm.
+4. **Dein Text** - du schreibst ihn so, wie er später aussieht, ganz ohne Code. Das Feld wächst beim Schreiben mit.
 
 Tastenkürzel: **Strg+B** (fett), **Strg+I** (kursiv) und **Strg+K** (Link). Auf dem Mac nutzt du **Cmd** statt **Strg**.
 
 Ein paar Dinge zum Text:
 
-- **Bilder** kommen aus der Bildbibliothek deines Servers. Nutze den Knopf **Bild**, um eins auszuwählen. Bilder von anderen Websites werden aus dem Beitrag entfernt.
+- **Formatierung** - neben den Grundlagen kannst du Durchgestrichenes, Inline-Code, Codeblöcke, Trennlinien und Tabellen einfügen. Außerdem änderst du die **Textfarbe**, die **Schriftgröße** und die **Schriftart** jedes Textes und nimmst alles mit **Formatierung entfernen** wieder weg.
+- **Überschriften** - das Überschriften-Menü bietet **Überschrift 1**, **Überschrift 2** und **Überschrift 3**. Dein Beitragstitel ist die Hauptüberschrift der Seite, das sind also Abschnittsüberschriften darunter.
+- **Listen** - **Aufzählung** und **Nummerierte Liste** lassen sich verschachteln. Mit **Listeneinzug vergrößern** und **Listeneinzug verringern** schiebst du einen Punkt hinein oder heraus. Bei einem normalen Absatz rücken dieselben Einzug-Knöpfe den ganzen Absatz ein.
+- **Bilder** kommen aus der Bildbibliothek deines Servers. Nutze **Bild einfügen**, um eins auszuwählen, und schreib eine **Bildbeschreibung** für Screenreader dazu. Bilder von anderen Websites werden aus dem Beitrag entfernt.
 - **Links** müssen mit `https://`, `http://` oder `mailto:` beginnen. Auf deiner Website öffnen sie sich in einem neuen Tab.
-- **Überschriften**: Dein Beitragstitel ist die Hauptüberschrift der Seite, deshalb erscheint eine `#`-Überschrift in deinem Text als Abschnittsüberschrift.
 - Wird ein Beitrag sehr lang, erscheint unter dem Text ein Zähler. Er wird rot, sobald du über dem Limit bist.
+
+### Quelltext-Ansicht {#source-view}
+
+Enthält ein Beitrag etwas, das der visuelle Editor noch nicht anzeigen kann, etwa eine eingefügte Tabelle oder eigenes HTML, öffnet der Editor stattdessen den reinen Markdown-Text und sagt dir, warum. Mit **Quelltext bearbeiten** und **Visuell** wechselst du selbst zwischen beiden Ansichten. In der Quelltext-Ansicht fügst du mit **Strg+K** einen Link ein, und mit **Tab** und **Umschalt+Tab** rückst du Listenpunkte ein oder aus.
+
+Lässt sich eine Formatierung nicht genau so speichern, wie sie aussieht, zeigen wir dir den Quelltext, damit du ihn zuerst prüfen kannst. Hinter deinem Rücken wird nichts umgeschrieben.
+
+### Farben und Gestaltung in Titel und Auszug {#title-styling}
+
+Titel und Auszug haben eine eigene kleine Formatierungsleiste. Klick ins Feld, dann kannst du **Textfarbe**, **Schriftgröße** und **Schriftart** ändern oder **Formatierung entfernen**. Der Zähler unter dem Feld zählt die Formatierung mit, ein stark gestalteter Titel hat also weniger Platz.
+
+Deine Gestaltung erscheint auf der Beitragsseite, auf den Blog-Karten und in den Links zum vorherigen und nächsten Beitrag. In deinem RSS-Feed, in Discord-Ankündigungen, im Browser-Tab und in Link-Vorschauen stehen Titel und Auszug als einfacher Text.
 
 ### Gespeichert wird von selbst {#autosave}
 
@@ -76,26 +98,43 @@ Du musst nicht speichern. Der Editor speichert kurz nachdem du aufhörst zu tipp
 
 | Obere Leiste zeigt                                  | Was das heißt                                                                                                        |
 | --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| **Speichert...** / **Gespeichert**                  | Deine Änderungen werden gerade gespeichert oder sind gespeichert.                                                    |
-| **Titel hinzufügen zum Speichern**                  | Ein neuer Beitrag wird erst angelegt, wenn er einen Titel hat.                                                       |
+| **Wird gespeichert…** / **Gespeichert**             | Deine Änderungen werden gerade gespeichert oder sind gespeichert.                                                    |
+| **Zum Speichern Titel hinzufügen**                  | Ein neuer Beitrag wird erst angelegt, wenn er einen Titel hat.                                                       |
 | **Nicht gespeichert: markierte Felder korrigieren** | Etwas ist ungültig. Korrigiere das markierte Feld, dann wird wieder gespeichert.                                     |
 | **Nicht gespeichert** mit **Erneut versuchen**      | Speichern hat nicht geklappt. Klick auf **Erneut versuchen**. Willst du die Seite verlassen, warnen wir dich vorher. |
+| **Nicht gespeichert: Konflikt** mit **Lösen**       | Der Beitrag wurde woanders geändert. Siehe [Speicher-Konflikte](#conflicts).                                         |
 
 Speichern bringt nie etwas auf deine Website. Das machen nur **Veröffentlichen** und **Aktualisieren**.
 
 Beim Speichern prüfen wir Beiträge außerdem auf unsichere Inhalte. Wird etwas blockiert, siehst du eine Nachricht, was du ändern musst.
+
+### Speicher-Konflikte {#conflicts}
+
+Speichert jemand anderes denselben Beitrag, während du ihn bearbeitest, zum Beispiel ein Teammitglied oder du selbst in einem anderen Tab, hören wir auf zu speichern, damit nichts von dessen Arbeit überschrieben wird. Die obere Leiste zeigt **Nicht gespeichert: Konflikt**, und ein Fenster **Speicher-Konflikt** fragt, wie du weitermachen willst:
+
+- **Neueste Version laden** - verwirft deine Änderungen an diesem Beitrag und lädt die Version, die woanders gespeichert wurde.
+- **Mit meiner Version überschreiben** - ersetzt die anderen Änderungen durch deine.
+
+Bis du dich entscheidest, bleiben deine Änderungen sicher im Editor, und du kannst nicht veröffentlichen. Mit **Lösen** in der oberen Leiste öffnest du das Fenster wieder. Seiten im Website-Editor sind genauso geschützt, siehe [Wenn eine Seite woanders geändert wurde](/docs/sites/publishing#conflicts).
 
 ### Beitragseinstellungen {#post-settings}
 
 Alles außer Titelbild, Titel und Text findest du unter **Beitragseinstellungen** in der oberen Leiste. Sie öffnen sich als Leiste auf der rechten Seite. Schließen kannst du sie mit **Esc** oder mit einem Klick daneben.
 
 - **URL-Name** - die Webadresse deines Beitrags. Die volle Adresse steht darunter. Bei einem neuen Beitrag folgt sie dem Titel, bis du sie selbst änderst, und **Auf Titel zurücksetzen** baut sie wieder aus dem Titel. Sie nutzt Kleinbuchstaben, Zahlen und Bindestriche. Jeder Beitrag braucht seinen eigenen URL-Namen.
-- **Auszug** - ein kurzer Anrisstext. Er erscheint unter dem Titel auf deiner Blog-Seite und im Block Neueste Beiträge, in deinem RSS-Feed und in Discord-Ankündigungen. Optional.
+- **Auszug** - ein kurzer Anrisstext. Er erscheint unter dem Titel auf deiner Blog-Seite und im Block Neueste Beiträge, in deinem RSS-Feed und in Discord-Ankündigungen. Er hat dieselbe Formatierungsleiste wie der Titel. Optional. Lässt du ihn leer, nutzen Discord-Ankündigungen stattdessen den Anfang deines Beitragstextes.
 - **Tags** - kurze Schlagwörter, angezeigt am Beitrag, auf seiner Karte und in deinem RSS-Feed. Drück nach jedem Tag die **Eingabetaste**. Tags, die du schon bei anderen Beiträgen genutzt hast, werden beim Tippen vorgeschlagen.
 - **Autoren** - wähl mit **Autor hinzufügen** einen oder mehrere deiner [Autorenprofile](#authors). Der erste ist der **Hauptautor**, mit den Pfeilen änderst du die Reihenfolge. Ein Beitrag kann bis zu 5 Autoren haben. Lass das Feld leer, wenn keine Autorenzeile erscheinen soll. **Autoren verwalten** führt dich in den Tab Autoren.
 - **Kategorie** - wähl eine deiner [Kategorien](#categories) oder **Keine Kategorie**. **Kategorien verwalten** führt dich in den Tab Kategorien & Tags.
+- **Inhaltsverzeichnis anzeigen** - siehe [Inhaltsverzeichnis](#toc).
 - **Suche & Teilen** - **Titel beim Teilen**, **Beschreibung beim Teilen** und **Bild beim Teilen** werden genutzt, wenn jemand den Beitrag teilt. Leer gelassen gelten stattdessen Beitragstitel, Auszug und Titelbild.
 - **Beitrag löschen** - entfernt den Beitrag endgültig, nachdem du bestätigt hast.
+
+### Inhaltsverzeichnis {#toc}
+
+Lange Beiträge lesen sich leichter, wenn man darin springen kann. Schalte in den Beitragseinstellungen **Inhaltsverzeichnis anzeigen** ein, dann bekommt der Beitrag oben ein **Inhaltsverzeichnis** mit einem Link zu jeder seiner Überschriften. Es ist standardmäßig aus und erscheint nur, wenn der Beitrag mindestens zwei Überschriften hat.
+
+Auf den normalen Seiten deiner Website übernimmt das der Block **Inhaltsverzeichnis**. Du findest ihn in der Blockauswahl unter **Inhalt**. Siehe [den Blockkatalog](/docs/sites/editor#block-catalog).
 
 ### Vorschau {#preview}
 
@@ -139,7 +178,7 @@ Geplante Beiträge funktionieren genauso. Deine Änderungen warten, bis du auf *
 
 ## Deine Blog-Seite {#blog-page}
 
-Veröffentlichte Beiträge erscheinen unter **`/blog`** auf deiner Website, die neuesten zuerst. Bei vielen Beiträgen wird die Seite aufgeteilt, und Knöpfe führen zu neueren und älteren Beiträgen. Außerdem gibt es einen sichtbaren Link zu deinem [RSS-Feed](#rss).
+Veröffentlichte Beiträge erscheinen unter **`/blog`** auf deiner Website, die neuesten zuerst. Bei vielen Beiträgen wird die Seite aufgeteilt, und Knöpfe führen zu neueren und älteren Beiträgen. Außerdem gibt es einen sichtbaren Link zu deinem [RSS-Feed](#rss). Ist die [Suche](/docs/sites/search) für deine Website eingeschaltet, erscheint oben auf der Blog-Seite ein Suchfeld.
 
 Jeder Beitrag hat seine eigene Seite unter `/blog/<slug>`.
 
@@ -147,7 +186,7 @@ Der Blog nutzt das Theme, das Menü und den Fußbereich deiner Website, damit er
 
 ### Layouts {#layouts}
 
-Unter **Blog-Layout** im Tab **Anzeige** wählst du, wie Beiträge angeordnet werden. Klick danach auf **Speichern**.
+Unter **Blog-Layout** im Tab **Darstellung** wählst du, wie Beiträge angeordnet werden. Klick danach auf **Speichern**.
 
 | Layout            | So sieht es aus                                                                                              | Gut für                                       |
 | ----------------- | ------------------------------------------------------------------------------------------------------------ | --------------------------------------------- |
@@ -167,13 +206,13 @@ Jede Beitragsseite beginnt mit einem Kopfbereich in den Farben deines Themes:
 - der Titel,
 - die Tags.
 
-Direkt nach dem Kopfbereich kommt das Titelbild, danach dein Text. Nach dem Text folgen:
+Direkt nach dem Kopfbereich kommt das Titelbild. Hast du das [Inhaltsverzeichnis](#toc) eingeschaltet, folgt es als Nächstes, danach dein Text. Nach dem Text folgen:
 
 - Eine Karte **Über den Autor** pro Autor, mit Bild, Name, Bio und Links.
 - **Ähnliche Beiträge**, bis zu 3. Beiträge aus derselben Kategorie kommen zuerst, danach Beiträge mit einem gemeinsamen Tag. Passt nichts, entfällt der Block.
 - Links zum vorherigen und nächsten Beitrag.
 
-Unter **Zusätze auf der Beitragsseite** im Tab **Anzeige** kannst du **Geschätzte Lesezeit anzeigen** und **Links zum vorherigen/nächsten Beitrag anzeigen** ausschalten. Beides ist standardmäßig an, und Änderungen erscheinen auf deiner Website, sobald du auf **Speichern** klickst.
+Unter **Zusätze auf der Beitragsseite** im Tab **Darstellung** kannst du **Geschätzte Lesezeit anzeigen** und **Links zum vorherigen/nächsten Beitrag anzeigen** ausschalten. Beides ist standardmäßig an, und Änderungen erscheinen auf deiner Website, sobald du auf **Speichern** klickst.
 
 Teilt jemand einen Beitrag, nutzt die Link-Vorschau die Einstellungen unter **Suche & Teilen** des Beitrags, sonst seinen Titel, Auszug und sein Titelbild.
 
@@ -240,14 +279,37 @@ Dein Blog kann eine Nachricht in einem Discord-Kanal posten, sobald ein Beitrag 
 1. Öffne in Discord die Einstellungen des Kanals, in dem gepostet werden soll. Leg unter **Integrationen** einen Webhook an und kopier seine URL.
 2. Füg sie in **Discord-Webhook-URL** ein.
 3. Optional: Um eine Rolle zu pingen, trag ihre ID in **Rolle pingen (optional)** ein. Eine Rollen-ID kannst du kopieren, wenn der Entwicklermodus in Discord an ist.
-4. Klick auf **Speichern**.
-5. Klick auf **Test senden**, um zu prüfen, ob es klappt. Die Testnachricht pingt nie jemanden.
+4. Wähl unter **Titelbild**, wie das Titelbild des Beitrags in der Nachricht erscheint: **Großes Bild** oder **Kleines Bild neben dem Text**.
+5. Klick auf **Speichern**.
+6. Klick auf **Vorschau senden**, um zu sehen, wie eine Ankündigung aussieht. Siehe [Vorschau senden](#announcement-preview).
+
+![Der Tab Ankündigungen im Blog-Bereich mit Discord-Webhook-URL, Rolle pingen und Titelbild](@site/docs/assets/sites/de/blog-announcements.png)
 
 Um Ankündigungen abzuschalten, leere die Webhook-URL und speichere.
 
-Die Ankündigung zeigt den Titel des Beitrags als Link, den Auszug, das Titelbild und den Namen deiner Website. Nur die gewählte Rolle kann gepingt werden. Nichts, was in einem Beitrag steht, kann jemanden pingen.
+### So sieht die Ankündigung aus {#announcement-card}
 
-So verhalten sich Ankündigungen:
+Jede Ankündigung ist eine Karte auf deinem Server, in der Akzentfarbe deines Website-Themes. Sie zeigt:
+
+- den Namen deiner Website,
+- das Titelbild, groß oder klein, so wie du es gewählt hast. Beiträge ohne Titelbild zeigen kein Bild,
+- den Titel des Beitrags und seinen Auszug. Ist der Auszug leer, nehmen wir stattdessen den Anfang des Beitragstextes,
+- **In diesem Beitrag** mit den ersten Überschriften, wenn der Beitrag mindestens zwei hat,
+- die Autoren, die Kategorie, die Lesezeit (wenn du sie auf deinen Beitragsseiten anzeigst) und das Datum,
+- die Tags,
+- einen Knopf **Beitrag lesen**, der den Beitrag öffnet.
+
+Die Wörter rund um deinen Inhalt, etwa **In diesem Beitrag** und **Beitrag lesen**, richten sich nach der Sprache deiner Website. Sie erscheinen auf Deutsch oder Englisch, bei jeder anderen Sprache auf Englisch. Alles, was du selbst geschrieben hast, bleibt genau so, wie du es geschrieben hast.
+
+Nur die gewählte Rolle kann gepingt werden. Nichts, was in einem Beitrag steht, kann jemanden pingen. Kann Discord die Karte aus irgendeinem Grund nicht zeigen, schicken wir stattdessen eine einfachere Nachricht.
+
+### Vorschau senden {#announcement-preview}
+
+**Vorschau senden** postet deinen neuesten veröffentlichten Beitrag in den Kanal, damit du die Karte mit echtem Inhalt prüfen kannst. Hast du noch keinen Beitrag veröffentlicht, siehst du eine Beispielkarte. Eine kurze Zeile darüber sagt, dass es eine Vorschau ist.
+
+Eine Vorschau pingt nie jemanden, auch nicht deine Rolle. Sie zählt außerdem nicht als echte Ankündigung, der Beitrag wird also trotzdem angekündigt, wenn er online geht. Sie nutzt nur, was du gespeichert hast. Klick also zuerst auf **Speichern**, wenn du etwas geändert hast.
+
+### So verhalten sich Ankündigungen {#announcement-rules}
 
 - **Jeder Beitrag wird genau einmal angekündigt.** Bearbeiten, Aktualisieren oder Zurückziehen und erneutes Veröffentlichen schickt ihn nicht noch einmal.
 - **Geplante Beiträge** werden angekündigt, wenn sie online gehen, meist innerhalb einer Minute.
@@ -256,7 +318,7 @@ So verhalten sich Ankündigungen:
 - **Deine Website muss live sein.** Solange deine Website nicht veröffentlicht ist oder im Wartungsmodus steckt, werden keine Ankündigungen verschickt.
 - Ist Discord in dem Moment nicht erreichbar, fällt die Ankündigung aus und wird nicht wiederholt.
 
-Sind Ankündigungen eingerichtet, zeigt das Veröffentlichen-Fenster **In Discord ankündigen**. Sind sie es nicht, steht dort ein Hinweis mit dem Link **Jetzt einrichten**. Wurde ein Beitrag schon angekündigt, siehst du dort das Datum der Ankündigung.
+Sind Ankündigungen eingerichtet, zeigt das Veröffentlichen-Fenster **In Discord ankündigen**. Sind sie es nicht, steht dort ein Hinweis mit dem Link **Einrichten**. Wurde ein Beitrag schon angekündigt, siehst du dort das Datum der Ankündigung.
 
 ## Was sofort live ist und was du veröffentlichen musst {#live}
 

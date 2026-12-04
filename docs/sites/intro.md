@@ -7,21 +7,17 @@ sidebar_label: "SCNX Sites"
 
 # SCNX Sites
 
+<EarlyAccessBanner
+    feature="SCNX Sites"
+    description="SCNX Sites is an early-access preview - available for servers whose owner or a trusted admin has the ScootKit Membership Early Access perk. The feature is still evolving based on feedback, and Membership is what unlocks it. Your SCNX plan is separate and unchanged." />
+
 :::caution This documentation is changing during the beta
 SCNX Sites is in active beta, and we're changing a lot of things as we go. We'll be reworking this documentation once the current beta cycle wraps up, so some details on this page may be outdated in the meantime.
 :::
 
 SCNX Sites turns your Discord community into a real website. You get a public home page with your own address, built from ready-made blocks in a visual editor. There is no code to write and nothing to host yourself.
 
-A site is a great landing page for new members, and a home base for the members you already have. Add a join button, show off your team, list your rules, collect applications with a form, post news, and pull in your upcoming Discord events.
-
-:::info Sites is in a private beta
-The website builder is currently rolling out to selected servers. If you open the Sites section and see "Sites isn't available here", it hasn't been enabled for your server yet.
-:::
-
-On that screen you can click **Notify me about Sites**. We send a confirmation email to your account address first, and once you confirm it, we email you when Sites opens up for more servers.
-
-Once Sites is on for your server, a short note at the top of the Sites screens (outside the editor) reminds you that it is in beta. Its **Send feedback** link opens our feedback page, where you can tell us what works, what doesn't and what you are missing.
+A site is a great landing page for new members, and a home base for the members you already have. Add a join button, show off your team, list your rules, collect applications with a form and post news.
 
 ## What you can build {#what-you-can-build}
 
@@ -31,7 +27,6 @@ Once Sites is on for your server, a short note at the top of the Sites screens (
 - A **rules page**, an **about page** and a **team page**, all with a shared menu and footer.
 - **Forms** for staff applications, event sign-ups or contact requests, with the answers collected in your dashboard.
 - A **blog** for announcements and updates, with its own `/blog` page and an RSS feed.
-- An **events** section that shows your upcoming Discord scheduled events automatically.
 - A compact **link-in-bio** page for creators.
 
 ## How it works {#how-it-works}
@@ -40,9 +35,39 @@ You build your pages in the **editor**, a full-screen workspace inside the SCNX 
 
 Every site has a free address that ends in `scnx.site`, for example `my-community.scnx.site`. You can also [connect your own domain](/docs/sites/custom-domains) later.
 
+You can work on your site yourself, or describe what you want to your AI assistant and let it prepare the changes as a draft. See [Sites in the MCP Connector](/docs/custom-commands/mcp#sites).
+
+## Who can use Sites {#access}
+
+Sites is part of early access, which comes with our [membership](https://membership.scootkit.com). A server has Sites when its owner or one of its trusted admins has early access. Servers that already got Sites during the beta keep it.
+
+The **Sites** entry shows in the sidebar of every server, for owners, co-owners and trusted admins who have a Websites permission. On a server without Sites, it opens a page that explains what Sites is and links to the membership page. If you see **Notify me about Sites** there, you can click it to get an email when Sites opens up for more servers. We send a confirmation email to your account address first, and you only get emails once you confirm it.
+
+![The Sites page of a server without Sites, with a button to see memberships and a Notify me about Sites button.](@site/docs/assets/sites/en/upsell.png)
+
+Once Sites is on for your server, a short note at the top of the Sites screens (outside the editor) reminds you that it is in beta. Its **Send feedback** link opens our feedback page, where you can tell us what works, what doesn't and what you are missing.
+
+### If your server loses access {#access-lost}
+
+If early access ends and your server no longer has Sites, your site stays online and visitors can still see it. In the dashboard, a notice says **Sites is no longer included for this server**, and your site switches to a manage-only mode. You can still:
+
+- look through your site in the dashboard,
+- update your legal information,
+- remove custom domains,
+- unpublish blog posts,
+- delete the site.
+
+You can't create a site, edit pages, change settings, publish or connect domains, and your AI assistant can't change your site either. The buttons that would do that are locked. To edit and publish again, get a membership that includes Sites. The notice links straight to it.
+
+![The Sites overview with the notice that Sites is no longer included for this server and an Open editor (view only) button.](@site/docs/assets/sites/en/manage-only.png)
+
+### If we can't check your access {#access-unavailable}
+
+Sometimes we can't check right now whether your server has Sites, for example because our membership service is not answering. The Sites pages then show **We couldn't check your Sites access right now**. Looking around still works, but changes are paused. Nothing was lost. Click **Try again**, or come back in a minute.
+
 ## Create your site {#create}
 
-Open **Sites** in your server's sidebar in the [SCNX dashboard](https://scnx.app) and click **Create your site**. You need edit access to the site to do this (see [Who can edit a site](#permissions)). The wizard has four short steps:
+Open **Sites** in your server's sidebar in the [SCNX dashboard](https://scnx.app) and click **Create your site**. You need the **Edit & publish website** permission to do this (see [Who can edit a site](#permissions)). The wizard has four short steps:
 
 1. **Name & address.** Give your site a name (you can change it later in the settings) and pick its address. We suggest an address based on the name until you type your own. The address has to be 3 to 63 letters, numbers and dashes, and it has to start and end with a letter or number. A few words are reserved, and the wizard tells you right away if you picked one. If someone else already uses the address, you find out when you click **Create site**, and the wizard sends you back to this step to pick another one. When more than one **Address ending** is offered, you also choose it here.
 2. **Template.** Start from a ready-made template, or from a **Blank** page and build it your way. See [Templates](#templates) below.
@@ -92,7 +117,7 @@ At the bottom of the section, **More information in our Docs** links back to the
 
 ### The overview {#overview}
 
-The overview card shows your site's address, its status (**Draft**, **Published** or **Disabled**) and the date you last published. **Open editor** takes you into the workspace. If you only have view access, the button reads **Open editor (view only)**.
+The overview card shows your site's address, its status (**Draft**, **Published** or **Disabled**) and the date you last published. **Open editor** takes you into the workspace. If you can only look around, the button reads **Open editor (view only)**.
 
 ![The Sites overview with the site address, status and the Before you go live list](@site/docs/assets/sites/en/overview.png)
 
@@ -103,15 +128,22 @@ Below the card, a **Before you go live** list points out anything worth fixing, 
 - your menu is empty,
 - maintenance mode is on.
 
+If you can use the AI assistant for this server, a card below the list links to the [AI assistant](/docs/custom-commands/mcp#sites) page.
+
 ## Who can edit a site {#permissions}
 
-Access to a site follows your server's website permissions. Server owners and co-owners always have full access. Everyone else needs the Websites permission, at one of three levels:
+Server owners and co-owners always have full access. Everyone else gets access through the **Websites** permissions that an owner gives them in [Trusted Admins](/docs/scnx/guilds/trusted-admins#permissions):
 
-- **View access** lets someone open the Overview, Pages, Domains, Settings and Analytics, and open the editor in a read-only **View only** mode. They can look around and read the version history, but not change anything.
-- **Edit access** lets someone build and edit pages, change the design and the footer, build the navigation, write blog posts, manage forms, manage redirects, change the site settings and publish. The Navigation, Blog and Forms entries only show up with edit access.
-- **Admin access** is needed for the sensitive actions: connecting or removing a custom domain, deleting forms and their answers, rolling back to an earlier version, resetting the preview link and deleting the whole site.
+- **Website Administrator** can do everything, including custom domains, rolling back and deleting the site.
+- **Edit & publish website** can build and edit pages, change the design and the footer, build the navigation, write blog posts, manage forms and redirects, change the site settings and publish. They can do the same through the [AI assistant](/docs/custom-commands/mcp#sites). The Navigation, Blog and Forms entries only show up with this permission.
+- **Write blog posts** is for people who only post news. They get the **Blog** entry and can write, edit, publish and delete posts and manage authors, categories and tags. They can't change pages, the design, settings or domains, and they don't see Navigation or Forms. See [Blog & announcements](/docs/sites/blog).
+- **Domains, rollback & delete** can connect and remove custom domains, roll back to an earlier version, reset the preview link and delete the whole site. It does not include editing, so give it on top of **Edit & publish website** when someone needs both. Deleting forms and their answers needs both.
 
-If you cannot do something, you probably need a higher access level. Ask a server admin who has it.
+Anyone with at least one of these can look around. They can open the Overview, Pages, Domains, Settings and Analytics, open the editor in a read-only **View only** mode and read the version history. They just can't change anything.
+
+Other pages in these docs use short names for these. **View access** means any Websites permission, **edit access** means **Edit & publish website** (or **Website Administrator**), and **admin access** means **Domains, rollback & delete** (or **Website Administrator**).
+
+If you can't do something, you probably need another permission. Ask the server owner or a co-owner.
 
 ## Branding {#branding}
 
@@ -132,7 +164,7 @@ This follows your server's plan automatically, so there is nothing to set and no
 - [Custom domains](/docs/sites/custom-domains) - connect your own domain.
 - [Forms](/docs/sites/forms) - collect applications and contact requests.
 - [Blog & announcements](/docs/sites/blog) - post news with its own page and RSS feed.
-- [Events](/docs/sites/events) - show your upcoming Discord events.
+- [Events](/docs/sites/events) - the Events block, which is paused for now.
 - [Announcement bar, redirects & link-in-bio](/docs/sites/small-features) - smaller features for your site.
 - [Settings](/docs/sites/settings) - name, sharing, legal information, maintenance mode and branding.
 - [Analytics](/docs/sites/analytics) - page views, traffic sources, campaigns and form conversion.

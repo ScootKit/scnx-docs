@@ -7,8 +7,16 @@ sidebar_label: "Events"
 
 # Events
 
+<EarlyAccessBanner
+    feature="SCNX Sites"
+    description="SCNX Sites ist eine Early-Access-Vorschau - verfügbar für Server, deren Besitzer oder ein Trusted Admin das Early-Access-Perk der ScootKit Membership besitzt. Die Funktion wird anhand von Feedback weiterentwickelt, und die Membership schaltet sie frei. Dein SCNX-Tarif ist davon unabhängig und bleibt unverändert." />
+
 :::caution Diese Dokumentation ändert sich während der Beta
 SCNX Sites befindet sich in der aktiven Beta-Phase, und wir ändern dabei laufend eine Menge. Sobald der aktuelle Beta-Zyklus abgeschlossen ist, überarbeiten wir diese Dokumentation - bis dahin können einzelne Details auf dieser Seite veraltet sein.
+:::
+
+:::info Der Events-Block ist vorerst pausiert
+Du kannst den Events-Block im Moment nicht auf einer Seite einfügen, und ein Events-Block, der schon auf einer Seite liegt, wird auf deiner Live-Website nicht angezeigt. Im Editor steht an einem vorhandenen Events-Block **Wird vorerst nicht auf deiner Live-Website angezeigt.** Der Rest dieser Seite beschreibt, wie der Block funktioniert, sobald er wieder da ist.
 :::
 
 Der **Events**-Block zeigt die kommenden geplanten Discord-Events deiner Community auf deiner Website, sodass Besucher sehen, was ansteht, ohne erst Discord zu öffnen.

@@ -6,6 +6,10 @@ description: "What you may publish on an SCNX site, how the automatic content ch
 
 # Content rules & legal
 
+<EarlyAccessBanner
+    feature="SCNX Sites"
+    description="SCNX Sites is an early-access preview - available for servers whose owner or a trusted admin has the ScootKit Membership Early Access perk. The feature is still evolving based on feedback, and Membership is what unlocks it. Your SCNX plan is separate and unchanged." />
+
 :::caution This documentation is changing during the beta
 SCNX Sites is in active beta, and we're changing a lot of things as we go. We'll be reworking this documentation once the current beta cycle wraps up, so some details on this page may be outdated in the meantime.
 :::
@@ -91,9 +95,9 @@ Whether you need these depends on the country you live in and on what your site 
 - you embed a YouTube or Twitch video (see [Third-party content](#third-party-content)),
 - you collect information in some other way, like asking people to email you.
 
-**Where to add them.** Link your privacy policy and imprint under **Legal information** in Settings, see [Settings](/docs/sites/settings#legal). Both then show up in your site's footer, and your privacy policy is also linked next to every form. You can add a contact for data questions there too, which is shown next to your forms.
+**Where to add them.** Link your privacy policy and imprint under **Legal information** in Settings, see [Settings](/docs/sites/settings#legal). Both then show up in your site's footer, and your privacy policy is also linked next to every form. You can add a contact for data questions there too, which is shown next to your forms. Link your own pages: links to ScootKit or SCNX pages are not accepted, and publishing stops with a message that says which field to fix.
 
-SCNX reminds you if something looks missing. The **Before you go live** list on your Overview tells you when there is no privacy policy or data contact yet. When you publish a site with a form but no privacy policy, the publish popover shows a reminder too. These are only reminders. They don't block you from publishing, and they can't tell whether your legal pages are complete.
+SCNX reminds you if something looks missing. The **Before you go live** list on your Overview tells you when there is no privacy policy or data contact yet. When you publish a site with a form but no privacy policy, the publish popover shows a reminder too. If your site has neither an imprint nor a privacy policy, you also get a [legal reminder](/docs/sites/publishing#legal-reminder) when you click **Publish**. These are only reminders. They don't block you from publishing, and they can't tell whether your legal pages are complete.
 
 ## Third-party content on your site {#third-party-content}
 

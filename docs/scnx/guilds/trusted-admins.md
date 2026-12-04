@@ -79,6 +79,14 @@ The following permissions can be given via Trusted-Admin-Permissions:
 | **Backups**: Manage Backups                                                           | This user can create, export & delete backups and change the settings of them.                                                                                                   |
 | **Analytics**: View & use analytics                                                   | This user can view and use your server's analytics.                                                                                                                              |
 | **Integrations**: View & edit integrations                                            | This user can view and edit any features of any integration. They can not add new integrations.                                                                                  |
+| **Websites**: Website Administrator                                                   | This user has every permission available for your website, including custom domains, rollback and deleting the site.                                                             |
+| **Websites**: Edit & publish website                                                  | This user can edit pages, posts, forms and settings, and publish changes. They can also do this through your AI assistant.                                                       |
+| **Websites**: Write blog posts                                                        | This user can write, edit, publish and delete blog posts and manage authors, categories and tags. They can't change pages, the design, settings or domains.                      |
+| **Websites**: Domains, rollback & delete                                              | This user can connect custom domains, roll the website back to an earlier version and delete it.                                                                                 |
+
+The **Websites** permissions only show up for servers that have [SCNX Sites](/docs/sites/intro). They stack: **Edit & publish website** already includes everything in **Write blog posts**, so the dialog hides the blog option once you pick it. **Domains, rollback & delete** does not include editing, so grant it on top of **Edit & publish website** when someone needs both. Anyone with any Websites permission can also look through the rest of the site in read-only mode. For what each permission unlocks, see [Who can edit a site](/docs/sites/intro#permissions).
+
+![The Add Trusted-Admin dialog with the four Websites permissions.](@site/docs/assets/sites/en/trusted-admin-websites.png)
 
 Additionally, every Trusted-Admin has a **baseline of permissions**:
 

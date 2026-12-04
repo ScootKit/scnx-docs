@@ -7,11 +7,15 @@ sidebar_label: "Statistiken"
 
 # Statistiken {#analytics}
 
+<EarlyAccessBanner
+    feature="SCNX Sites"
+    description="SCNX Sites ist eine Early-Access-Vorschau - verfügbar für Server, deren Besitzer oder ein Trusted Admin das Early-Access-Perk der ScootKit Membership besitzt. Die Funktion wird anhand von Feedback weiterentwickelt, und die Membership schaltet sie frei. Dein SCNX-Tarif ist davon unabhängig und bleibt unverändert." />
+
 :::caution Diese Dokumentation ändert sich während der Beta
 SCNX Sites befindet sich in der aktiven Beta-Phase, und wir ändern dabei laufend eine Menge. Sobald der aktuelle Beta-Zyklus abgeschlossen ist, überarbeiten wir diese Dokumentation - bis dahin können einzelne Details auf dieser Seite veraltet sein.
 :::
 
-Die **Statistiken** zeigen dir, wie viele Leute sich deine Website ansehen. Du öffnest sie über das Sites-Menü oder über den Link **Statistiken** in der Sites-Übersicht.
+Die **Statistiken** zeigen dir, wie viele Leute sich deine Website ansehen. Du öffnest sie über das Sites-Menü oder über den Link **Statistiken** in der Sites-Übersicht. Alle mit Zugriff auf die Website können sie ansehen.
 
 ![Die Statistik-Seite mit Seitenaufrufen pro Tag, Top-Seiten, Verweisen und Ländern](@site/docs/assets/sites/de/analytics.png)
 
@@ -62,7 +66,7 @@ Dazu solltest du wissen:
 
 ## Als CSV exportieren {#export}
 
-Klick auf **CSV exportieren**, um alles auf der Seite für den gewählten Zeitraum als Tabellendatei herunterzuladen. Sie enthält nur die zusammengefassten Zahlen, die du auch auf dem Bildschirm siehst.
+Klick auf **CSV exportieren**, um alles auf der Seite für den gewählten Zeitraum als Tabellendatei herunterzuladen. Sie enthält nur die zusammengefassten Zahlen, die du auch auf dem Bildschirm siehst. Der Button funktioniert, sobald deine Website Seitenaufrufe hat.
 
 ## Datenschutz und Aufbewahrung {#retention}
 

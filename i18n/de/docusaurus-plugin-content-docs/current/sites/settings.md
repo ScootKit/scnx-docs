@@ -7,6 +7,10 @@ sidebar_label: "Einstellungen"
 
 # Einstellungen {#settings}
 
+<EarlyAccessBanner
+    feature="SCNX Sites"
+    description="SCNX Sites ist eine Early-Access-Vorschau - verfügbar für Server, deren Besitzer oder ein Trusted Admin das Early-Access-Perk der ScootKit Membership besitzt. Die Funktion wird anhand von Feedback weiterentwickelt, und die Membership schaltet sie frei. Dein SCNX-Tarif ist davon unabhängig und bleibt unverändert." />
+
 :::caution Diese Dokumentation ändert sich während der Beta
 SCNX Sites befindet sich in der aktiven Beta-Phase, und wir ändern dabei laufend eine Menge. Sobald der aktuelle Beta-Zyklus abgeschlossen ist, überarbeiten wir diese Dokumentation - bis dahin können einzelne Details auf dieser Seite veraltet sein.
 :::
@@ -17,7 +21,7 @@ In den **Einstellungen** steckt alles zu deiner Website, was keine Seite und kei
 
 ![Die Karte Allgemein auf der Seite Einstellungen](@site/docs/assets/sites/de/settings.png)
 
-Jede Karte hat ihren eigenen **Speichern**-Button, es ändert sich also nichts, bis du die jeweilige Karte speicherst. Alle mit Zugriff auf die Website können diese Seite öffnen. Zum Ändern einer Karte brauchst du Bearbeitungszugriff, zum Löschen der Website Admin-Zugriff.
+Jede Karte hat ihren eigenen **Speichern**-Button, es ändert sich also nichts, bis du die jeweilige Karte speicherst. Alle mit Zugriff auf die Website können diese Seite öffnen. Zum Ändern einer Karte brauchst du die Berechtigung **Website bearbeiten & veröffentlichen**, zum Löschen der Website **Domains, Zurücksetzen & Löschen** (oder **Administrator der Website**). Siehe [Wer eine Website bearbeiten kann](/de/docs/sites/intro#permissions). Hat dein Server den Sites-Zugang verloren, funktionieren nur noch **Rechtliche Angaben** und die **Gefahrenzone**. Siehe [Wenn dein Server den Zugang verliert](/de/docs/sites/intro#access-lost).
 
 :::note Manche Einstellungen brauchen eine Veröffentlichung
 **Allgemein** und **Suche & Teilen** gehören zum Entwurf deiner Website. Nach dem Speichern erreichen deine Änderungen Besucher mit deiner nächsten [Veröffentlichung](/docs/sites/publishing#publish). Alles andere auf dieser Seite, auch der Schalter für das Vorschaubild, wirkt sofort nach dem Speichern. Die vollständige Liste findest du unter [Was eine Veröffentlichung braucht und was live ist](/docs/sites/publishing#snapshot).
