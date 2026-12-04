@@ -7,6 +7,10 @@ sidebar_label: "Eigene Domains"
 
 # Eigene Domains
 
+<EarlyAccessBanner
+    feature="SCNX Sites"
+    description="SCNX Sites ist eine Early-Access-Vorschau - verfügbar für Server, deren Besitzer oder ein Trusted Admin das Early-Access-Perk der ScootKit Membership besitzt. Die Funktion wird anhand von Feedback weiterentwickelt, und die Membership schaltet sie frei. Dein SCNX-Tarif ist davon unabhängig und bleibt unverändert." />
+
 :::caution Diese Dokumentation ändert sich während der Beta
 SCNX Sites befindet sich in der aktiven Beta-Phase, und wir ändern dabei laufend eine Menge. Sobald der aktuelle Beta-Zyklus abgeschlossen ist, überarbeiten wir diese Dokumentation - bis dahin können einzelne Details auf dieser Seite veraltet sein.
 :::
@@ -19,20 +23,21 @@ Diese Seite führt durch die ganze Einrichtung. Es ist der kniffligste Teil von 
 
 ![Die Seite Domains mit einer eigenen Domain, die auf ihre CNAME- und TXT-Einträge wartet](@site/docs/assets/sites/de/domains.png)
 
-Öffne **Domains** im Sites-Menü im Dashboard deines Servers. Die Seite hat drei Teile:
+Öffne **Domains** im Sites-Menü im Dashboard deines Servers. Die Seite hat vier Teile:
 
 - **Deine scnx.site-Adresse** ganz oben, mit Buttons zum Kopieren und Öffnen.
 - **Eigene Domains**, wo du deine eigenen Domains verbindest.
-- **Weiterleitungen** ganz unten. Siehe [Weiterleitungen](/docs/sites/small-features#redirects).
+- **Weiterleitungen** unter deinen Domains. Siehe [Weiterleitungen](/docs/sites/small-features#redirects).
+- **Embeds** ganz unten. Siehe [Embeds](#embeds).
 
-Alle mit Zugriff auf die Website können diese Seite sehen. Zum Hinzufügen, Prüfen und Entfernen eigener Domains brauchst du Admin-Zugriff. Mit Bearbeitungszugriff siehst du deine Domains und ihre DNS-Einträge trotzdem.
+Alle mit Zugriff auf die Website können diese Seite sehen. Zum Hinzufügen, Prüfen und Entfernen eigener Domains brauchst du die Berechtigung **Domains, Zurücksetzen & Löschen** (oder **Administrator der Website**). Mit **Website bearbeiten & veröffentlichen** siehst du deine Domains und ihre DNS-Einträge trotzdem. Siehe [Wer eine Website bearbeiten kann](/de/docs/sites/intro#permissions).
 
 ## Deine kostenlose Adresse vs. eine eigene Domain {#free-vs-custom}
 
 - **Deine scnx.site-Adresse** funktioniert, sobald du deine Website veröffentlichst. Es gibt nichts einzurichten. Bieten wir mehr als eine Endung an, kannst du deine unter **Adress-Endung** wählen. Die Änderung wirkt sofort, ohne Veröffentlichung, und Links mit einer anderen unserer Endungen leiten Besucher auf die gewählte weiter.
 - **Eine eigene Domain** ist eine Domain, die dir schon gehört, gekauft bei einem Anbieter wie Cloudflare, Namecheap, GoDaddy, IONOS und so weiter. Um sie zu nutzen, legst du zwei DNS-Einträge bei diesem Anbieter an, damit deine Domain auf unsere Server zeigt.
 
-Du kannst bis zu drei eigene Domains mit einer Website verbinden. Deine kostenlose Adresse funktioniert daneben weiter.
+Du kannst mehr als eine eigene Domain mit einer Website verbinden, bis zu einer Grenze, auf die dich das Dashboard hinweist, sobald du sie erreichst. Deine kostenlose Adresse funktioniert daneben weiter.
 
 ## Die zwei Einträge, die du brauchst {#the-two-records}
 
@@ -57,8 +62,31 @@ Eine Domain wird erst aktiv, wenn **beide** Einträge, CNAME und TXT, vorhanden 
 :::
 
 :::tip Nutze eine Subdomain wie www
-Verbinde eine Subdomain wie `www.example.com` oder `join.example.com`. Eine nackte Root-Domain wie `example.com` lässt sich nicht verbinden: Unsere Prüfung sucht nach einem echten CNAME-Eintrag, und eine Root-Domain kann normalerweise keinen haben. Auch Anbieter, die ein "CNAME-Flattening" auf der Root anbieten, verstecken den CNAME vor unserer Prüfung, sie würde also nie bestehen.
+Verbinde eine Subdomain wie `www.example.com` oder `join.example.com`. Das funktioniert bei jedem DNS-Anbieter. Eine Hauptdomain wie `example.com` funktioniert nur, wenn dein DNS bei Cloudflare gehostet wird. Siehe [Hauptdomains](#root-domains).
 :::
+
+## Hauptdomains (wie example.com) {#root-domains}
+
+Eine Hauptdomain, auch Root- oder Apex-Domain genannt, ist das schlichte `example.com` ohne Zusatz davor. Dort erlaubt DNS keinen normalen CNAME-Eintrag, daher geht es nur bei DNS-Anbietern mit **CNAME-Flattening**. Aktuell unterstützen wir Hauptdomains **nur, wenn dein DNS bei Cloudflare gehostet wird**.
+
+- **Dein DNS liegt bei Cloudflare.** Füge `example.com` wie gewohnt im Dashboard hinzu. Lege bei Cloudflare einen **CNAME**-Eintrag mit **Name** `@` und **Ziel** `sites.scnx.app` an, stelle ihn auf **Nur DNS** (graue Wolke) und füge den TXT-Eintrag wie bei jeder anderen Domain hinzu. Cloudflare flacht den CNAME automatisch ab.
+- **Dein DNS liegt woanders.** Wenn du eine Hauptdomain hinzufügst, sagt dir das Dashboard, dass sie sich nicht direkt verbinden lässt, und bietet an, stattdessen `www.example.com` zu verbinden. Mach das und leite die Hauptdomain wie unten beschrieben darauf weiter. Du kannst auch dein DNS zu Cloudflare umziehen (kostenlos) und die Hauptdomain danach hinzufügen.
+
+### example.com auf www weiterleiten {#redirect-to-www}
+
+Sobald `www.example.com` verbunden ist, sorge dafür, dass Besucher, die `example.com` eintippen, dort landen. Das richtest du bei dem Anbieter ein, bei dem du die Domain verwaltest, nicht in SCNX. Suche nach **Weiterleitung**, **Redirect** oder **Domain-Weiterleitung** und stelle es so ein:
+
+- **Ziel:** `https://www.example.com`
+- **Art:** dauerhaft (301)
+- **Maskierung:** aus. Nutze nicht „Weiterleitung mit Maskierung“, sie macht deine Website kaputt.
+
+Wo du es findest:
+
+- **GoDaddy:** öffne die DNS-Seite der Domain und nutze **Forwarding**.
+- **Namecheap:** öffne **Domain List → Manage** und dann **Redirect Domain**.
+- **IONOS und andere:** such in den Einstellungen der Domain nach einer Weiterleitungs-Option.
+
+Teste danach `http://example.com` und `https://example.com`. Manche Anbieter leiten die HTTPS-Version nur weiter, wenn du es aktivierst oder dafür zahlst.
 
 ## Schritt für Schritt {#steps}
 
@@ -70,6 +98,8 @@ Verbinde eine Subdomain wie `www.example.com` oder `join.example.com`. Eine nack
 6. Werden beide Einträge gefunden, wechselt die Domain auf **Aktiv** und deine Website wird darüber ausgeliefert. HTTPS wird automatisch eingerichtet. Du musst kein Zertifikat kaufen oder installieren.
 
 Deine Website muss veröffentlicht sein, damit eine eigene Domain sie zeigt. Hast du noch nicht veröffentlicht, kannst du die Domain trotzdem schon hinzufügen und prüfen. Besucher sehen deine Website dort, sobald du [veröffentlichst](/docs/sites/publishing).
+
+Wenn wir erkennen können, wo dein DNS gehostet wird, sagt dir das Dashboard das über den Einträgen und zeigt einen Button, der die DNS-Einstellungen dieses Anbieters öffnet. Bei manchen Anbietern steht außerdem ein kurzer Tipp dabei, zum Beispiel den Proxy bei Cloudflare auf **Nur DNS** zu stellen. Diese Hilfe ist optional. Erkennen wir den Anbieter nicht, siehst du einfach die zwei Einträge.
 
 ### Die Einträge bei deinem Anbieter anlegen {#provider-examples}
 
@@ -145,12 +175,29 @@ Wähle also eine Adresse, meist deine eigene Domain, und nutze sie überall, wo 
 
 Um eine Domain zu trennen, klick neben ihr auf das Papierkorb-Symbol (**Domain entfernen**) und bestätige. Besucher erreichen deine Website dann nicht mehr über diese Adresse. Die DNS-Einträge bei deinem Anbieter kannst du danach löschen.
 
+Eine Domain zu entfernen geht auch, wenn dein Server den Sites-Zugang verloren hat (siehe [Wenn dein Server den Zugang verliert](/de/docs/sites/intro#access-lost)). Domains hinzuzufügen und zu prüfen geht dann nicht mehr.
+
+## Embeds {#embeds}
+
+Die Karte **Embeds** ganz unten auf der Seite Domains verbindet deine eigenen Embeds mit deiner Website. Das sind die Link-Vorschauen, die du auf [deiner Embed-Seite](https://scnx.app/user/embeds) baust. Jedes verbundene Embed bekommt eine eigene Adresse auf deiner Website, die mit `/embeds/` beginnt, und Besucher sehen es im Design deiner Website. Die Adresse nutzt deine aktive eigene Domain, falls du eine hast, und sonst deine `scnx.site`-Adresse.
+
+![Die Karte Embeds auf der Seite Domains mit einem verbundenen Embed und dem Button Embed verbinden.](@site/docs/assets/sites/de/embeds-card.png)
+
+- Wähle unter **Embed zum Verbinden** ein Embed aus und klick auf **Embed verbinden**. Zum Entfernen klickst du auf **Trennen**. Unter der Adresse erscheint dann die Seite "Nicht gefunden".
+- Du kannst nur deine eigenen Embeds verbinden.
+- Verbinden und Trennen wirken sofort. Du musst deine Website dafür **nicht** neu veröffentlichen.
+- Ein Embed, das gelöscht oder entfernt wurde, ist als **Nicht verfügbar** markiert und zeigt nichts an, bis du es auf deiner Embed-Seite in Ordnung bringst.
+- Nutzt eine deiner Seiten oder Weiterleitungen schon `/embeds`, entferne sie, bevor du ein Embed verbindest.
+- Zum Verbinden von Embeds brauchst du die Berechtigung **Website bearbeiten & veröffentlichen**.
+
+Was Besucher und Discord sehen, steht unter [Deine Embeds auf deiner Website zeigen](/docs/sites/small-features#embed-links).
+
 ## Fehlerbehebung {#troubleshooting}
 
 - **Prüfen schlägt immer wieder fehl.** Prüf, dass beide Einträge existieren und ihre Werte genau mit deinem Dashboard übereinstimmen. Achte darauf, dass du nicht den vollen Namen in ein Feld getippt hast, das deine Domain selbst ergänzt. Bei Cloudflare achte darauf, dass der CNAME auf **DNS only** steht (graue Wolke). Warte dann ein paar Minuten und versuch es erneut.
 - **Nur der CNAME oder nur der TXT wird gefunden.** Leg den fehlenden an. Beide sind erforderlich.
-- **Ich möchte meine Root-Domain nutzen.** Root-Domains wie `example.com` lassen sich nicht verbinden. Nutze stattdessen `www.example.com`. Viele Anbieter haben eine Weiterleitungsoption, die `example.com` auf `www.example.com` schickt.
+- **Ich möchte meine Root-Domain nutzen.** Root-Domains wie `example.com` funktionieren, wenn dein DNS bei Cloudflare gehostet wird. Sonst verbinde `www.example.com` und leite die Root-Domain darauf weiter. Siehe [Hauptdomains](#root-domains).
 - **Die Domain ist aktiv, aber die Website erscheint nicht.** Stell sicher, dass deine Website veröffentlicht ist.
 - **Es hat funktioniert, dann war die Website über die eigene Domain offline.** Wahrscheinlich wurde ein Eintrag bei deinem Anbieter entfernt oder geändert. Leg beide Einträge wieder an, dann wird die Domain von selbst wieder aktiv. Deine `scnx.site`-Adresse funktioniert die ganze Zeit weiter.
 - **"Diese Domain wird bereits verwendet."** Die Domain ist schon mit einer Website verbunden. Jede Domain kann immer nur mit einer Website verbunden sein.
-- **Die Buttons fehlen bei mir.** Eigene Domains hinzuzufügen, zu prüfen und zu entfernen braucht Admin-Zugriff. Frag jemanden in deinem Team, der ihn hat.
+- **Die Buttons fehlen bei mir.** Eigene Domains hinzuzufügen, zu prüfen und zu entfernen braucht die Berechtigung **Domains, Zurücksetzen & Löschen** (oder **Administrator der Website**). Frag den Server-Eigentümer oder einen Co-Owner.

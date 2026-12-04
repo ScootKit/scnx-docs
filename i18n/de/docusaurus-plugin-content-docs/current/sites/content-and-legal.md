@@ -6,6 +6,10 @@ description: "Regeln für Inhalte auf SCNX-Websites: automatische Prüfung, Meld
 
 # Inhaltsregeln & Rechtliches
 
+<EarlyAccessBanner
+    feature="SCNX Sites"
+    description="SCNX Sites ist eine Early-Access-Vorschau - verfügbar für Server, deren Besitzer oder ein Trusted Admin das Early-Access-Perk der ScootKit Membership besitzt. Die Funktion wird anhand von Feedback weiterentwickelt, und die Membership schaltet sie frei. Dein SCNX-Tarif ist davon unabhängig und bleibt unverändert." />
+
 :::caution Diese Dokumentation ändert sich während der Beta
 SCNX Sites befindet sich in der aktiven Beta-Phase, und wir ändern dabei laufend eine Menge. Sobald der aktuelle Beta-Zyklus abgeschlossen ist, überarbeiten wir diese Dokumentation - bis dahin können einzelne Details auf dieser Seite veraltet sein.
 :::
@@ -91,9 +95,9 @@ Ob du das brauchst, hängt von deinem Land ab und davon, was deine Website macht
 - du ein YouTube- oder Twitch-Video einbettest (siehe [Inhalte von Drittanbietern](#third-party-content)),
 - du auf anderem Weg Angaben sammelst, zum Beispiel indem du Leute bittest, dir eine E-Mail zu schreiben.
 
-**Wo du sie einträgst.** Verlink deine Datenschutzerklärung und dein Impressum unter **Rechtliche Angaben** in den Einstellungen, siehe [Einstellungen](/docs/sites/settings#legal). Beide erscheinen dann im Footer deiner Website, und deine Datenschutzerklärung wird zusätzlich bei jedem Formular verlinkt. Dort kannst du auch einen Kontakt für Datenfragen hinterlegen, der bei deinen Formularen angezeigt wird.
+**Wo du sie einträgst.** Verlink deine Datenschutzerklärung und dein Impressum unter **Rechtliche Angaben** in den Einstellungen, siehe [Einstellungen](/docs/sites/settings#legal). Beide erscheinen dann im Footer deiner Website, und deine Datenschutzerklärung wird zusätzlich bei jedem Formular verlinkt. Dort kannst du auch einen Kontakt für Datenfragen hinterlegen, der bei deinen Formularen angezeigt wird. Verlinke deine eigenen Seiten: Links auf Seiten von ScootKit oder SCNX werden nicht akzeptiert, und das Veröffentlichen bricht mit einer Meldung ab, die sagt, welches Feld du korrigieren musst.
 
-SCNX erinnert dich, wenn etwas zu fehlen scheint. Die Liste **Bevor du live gehst** in der Übersicht sagt dir, wenn noch keine Datenschutzerklärung und kein Datenschutzkontakt eingetragen sind. Wenn du eine Website mit Formular, aber ohne Datenschutzerklärung veröffentlichst, zeigt auch das Veröffentlichen-Popover einen Hinweis. Das sind nur Erinnerungen. Sie halten dich nicht vom Veröffentlichen ab und können nicht beurteilen, ob deine rechtlichen Seiten vollständig sind.
+SCNX erinnert dich, wenn etwas zu fehlen scheint. Die Liste **Bevor du live gehst** in der Übersicht sagt dir, wenn noch keine Datenschutzerklärung und kein Datenschutzkontakt eingetragen sind. Wenn du eine Website mit Formular, aber ohne Datenschutzerklärung veröffentlichst, zeigt auch das Veröffentlichen-Popover einen Hinweis. Hat deine Website weder ein Impressum noch eine Datenschutzerklärung, kommt außerdem beim Klick auf **Veröffentlichen** ein [Hinweis zu rechtlichen Angaben](/docs/sites/publishing#legal-reminder). Das sind nur Erinnerungen. Sie halten dich nicht vom Veröffentlichen ab und können nicht beurteilen, ob deine rechtlichen Seiten vollständig sind.
 
 ## Inhalte von Drittanbietern auf deiner Website {#third-party-content}
 

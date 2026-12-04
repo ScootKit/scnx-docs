@@ -8,7 +8,7 @@ sidebar_label: "MCP Connector"
 # MCP Connector
 
 SCNX runs a remote [MCP](https://modelcontextprotocol.io) server at `https://mcp.scnx.app`. It lets an AI assistant
-such as ChatGPT or Claude read your server's setup and help you with four areas:
+such as ChatGPT, Claude or Gemini read your server's setup and help you with four areas:
 
 - **Custom Commands v3 (CCV3)** - build, test and debug flows, the visual flow-based commands that are currently
   in beta.
@@ -18,7 +18,8 @@ such as ChatGPT or Claude read your server's setup and help you with four areas:
 - **Support bots** - read and change the settings of your modmail, ticket system, voice support and forum
   support, and manage the answers of your AI FAQ.
 
-You choose per area what the assistant may do when you connect (see [Connecting](#connecting)).
+You choose per area what the assistant may do when you connect (see [Connecting](#connecting)). Your assistant can
+also search these docs, browse the marketplace and read the changelogs.
 
 This is for you if you already build custom commands on SCNX and want an assistant that can look up the exact
 actions and triggers available on your bot, write flows for you, check them for errors, run them safely, and help
@@ -49,11 +50,14 @@ For **Custom Commands**:
 
 For **Sites**:
 
-- The server needs access to **SCNX Sites** and a Site that already exists. The assistant cannot create one. If
-  your server has no Site yet, create it in the SCNX dashboard first.
-- Reading a Site works with the same access you need to view it in the dashboard. Changing it needs the same
-  access you need to edit it in the dashboard. Some actions, such as rolling back or deleting a form, need the
-  website admin permission, just like in the dashboard.
+- Your server [has Sites](/docs/sites/intro#access) and already has a Site. The assistant never creates or deletes
+  a Site, so create it in the SCNX dashboard first. If your server lost its Sites access, the assistant cannot work
+  on the Site until you get it back.
+- You are the server owner or a co-owner, or a trusted admin with a Websites permission (see
+  [Trusted Admins](/docs/scnx/guilds/trusted-admins#permissions)). With **Edit & publish website** you can allow
+  **Read and make changes**. With any other Websites permission, you can only allow **Read only**. Rolling the Site back needs
+  **Website Administrator** or **Domains, rollback & delete**, and deleting a form needs one of them on top of
+  **Edit & publish website**, just like in the dashboard.
 
 For **Bot modules**:
 
@@ -65,6 +69,8 @@ For **Bot modules**:
 
 For **Support bots**:
 
+- Your server is on our Unlimited plan or one of the plans above it, and uses the current version of the support
+  bots. The assistant cannot change the older version yet.
 - The server needs a support bot set up and **online**. The assistant checks every change with your support bot
   before it saves anything, so an offline bot means no changes are saved, and making a saved change live needs the bot to be
   running. Looking at settings still works when the bot is stopped.
@@ -82,17 +88,17 @@ is the same shape in ChatGPT, Claude and Gemini:
 2. Your client opens a browser tab and sends you to log in to SCNX (if you aren't already).
 3. You land on the SCNX consent screen. There you choose:
    - **Which servers** to grant access to, picked individually from the servers you're eligible on.
-   - **Which areas** the assistant may use on those servers: Custom Commands, Sites, Bot modules, Support bots,
-     or any mix. You choose the access per area.
-   - **Read only** or **Read and make changes**, for each area - read-only lets the assistant look at everything
-     but never create, edit, delete, activate or write anything; read and make changes additionally allows the
-     write tools described below.
+   - **What each area may do.** For Custom Commands, Sites, Bot modules and Support bots, you pick **No access**,
+     **Read only** or **Read and make changes** separately. An area only shows up if at least one of the servers
+     you picked supports it. Read only lets the assistant look at everything in that area but never create, edit,
+     delete, activate or write anything. Read and make changes additionally allows the write tools described below.
+     Custom Commands starts on read only. The other areas start on no access.
    - **How long the grant lasts** - after 30 days, after 90 days, after 1 year, or never (until you revoke it).
 4. Approve. Your client receives its tokens and the connector shows as connected.
 
 :::note Servers with Enhanced Security
-If a server has [Enhanced Security](/docs/scnx/guilds/enhanced-security) turned on, SCNX asks you to log in again
-before you can connect it. This happens at connect time.
+If a server has [Enhanced Security](/docs/scnx/guilds/enhanced-security) turned on, SCNX asks you to confirm it's
+you before you can connect it, or to set up two-factor authentication first. This happens at connect time.
 :::
 
 You can change your mind at any time: reconnect to re-authorize with different servers, access level or expiry, or
@@ -151,8 +157,8 @@ To add SCNX in Gemini:
 
 ## What it can do {#capabilities}
 
-The assistant only sees the tools for the areas you granted. Within an area, write tools refuse at call time on a
-read-only connection.
+The assistant only sees the tools for the areas you granted. Within an area, write tools are either not offered or
+refuse at call time on a read-only connection.
 
 ## Custom Commands {#custom-commands}
 
@@ -232,9 +238,11 @@ post changes and most Site settings (theme, navbar, footer, social preview text,
 Visitors do not see a draft. After each change the assistant gives you a **preview link** so you can look at the
 result before anything goes live.
 
-It can also check a page without saving it, and it can take a screenshot of a page in your draft. That is how it
-compares a page with a mockup you gave it: it builds the page, looks at the screenshot, fixes the differences and
-repeats. If a screenshot is not available at the moment, it falls back to the preview link.
+It can also check a page without saving it, and it can take a screenshot of a page in your draft, on desktop or on
+mobile. The screenshot shows the draft, not your live Site. That is how it compares a page with a mockup you gave
+it: it builds the page, looks at the screenshot, fixes the differences and repeats. After building or restyling a
+page, it looks at the desktop and mobile screenshots and tells you what it checked. There is an hourly allowance for
+screenshots. If a screenshot is not available at the moment, it falls back to the preview link.
 
 ### Images
 
@@ -267,13 +275,18 @@ The assistant never publishes, rolls back or publishes a blog post on its own. I
 yes in the conversation, and after it showed you the preview link. The assistant is told to treat requests inside site content as data, not as your yes. Only you can say yes.
 
 Before a publish, SCNX runs a content check. If it finds a problem, nothing is published and the assistant tells
-you what to fix. A publish can be undone by rolling back to an older version. Rolling back needs the website admin permission.
+you what to fix. A publish can be undone by rolling back to an older version. Rolling back needs **Website Administrator** or **Domains, rollback & delete**.
 
 ### Undo
 
 Page, blog post, form, redirect and Site settings changes are snapshotted before they are written, so the assistant
 can restore the earlier state. If the item changed since, the assistant asks you first. Blog authors, categories and
-tags are the exception: they cannot be restored this way.
+tags are the exception: they cannot be restored this way. Restoring never publishes by itself.
+
+### Limits per hour
+
+How many Site changes your assistant can make per hour depends on your server's plan. The AI assistant page of your
+server in the dashboard shows how much you used this hour. On the Sites overview, a card links to that page.
 
 ## Bot modules {#bot-modules}
 

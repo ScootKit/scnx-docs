@@ -7,13 +7,17 @@ sidebar_label: "Analytics"
 
 # Analytics {#analytics}
 
+<EarlyAccessBanner
+    feature="SCNX Sites"
+    description="SCNX Sites is an early-access preview - available for servers whose owner or a trusted admin has the ScootKit Membership Early Access perk. The feature is still evolving based on feedback, and Membership is what unlocks it. Your SCNX plan is separate and unchanged." />
+
 :::caution This documentation is changing during the beta
 SCNX Sites is in active beta, and we're changing a lot of things as we go. We'll be reworking this documentation once the current beta cycle wraps up, so some details on this page may be outdated in the meantime.
 :::
 
 ![The Analytics page with daily page views, top pages, referrers and countries](@site/docs/assets/sites/en/analytics.png)
 
-**Analytics** shows how many people look at your site. Open it from the Sites menu, or from the **Analytics** link on the Sites overview.
+**Analytics** shows how many people look at your site. Open it from the Sites menu, or from the **Analytics** link on the Sites overview. Everyone with access to the site can look at it.
 
 Pick a **Time period** of 7, 30 or 90 days. The numbers cover the most recent days, including today. The **Total page views** and the other totals are compared with the **previous period** of the same length, for example the 30 days before the current 30. The comparison only uses complete days, because today is still in progress, so a half-finished day does not make your site look worse. The chart **Page views per day** draws the **Previous period** behind the current one.
 
@@ -62,7 +66,7 @@ A few things to keep in mind:
 
 ## Export as CSV {#export}
 
-Click **Export CSV** to download everything on the page for the selected period as a spreadsheet file. It contains only the aggregated numbers you see on screen.
+Click **Export CSV** to download everything on the page for the selected period as a spreadsheet file. It contains only the aggregated numbers you see on screen. The button works once your site has page views.
 
 ## Privacy and how long data is kept {#retention}
 

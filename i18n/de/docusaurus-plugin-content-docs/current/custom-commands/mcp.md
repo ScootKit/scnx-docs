@@ -7,14 +7,14 @@ sidebar_label: "MCP Connector"
 
 # MCP Connector
 
-SCNX betreibt einen Remote-[MCP](https://modelcontextprotocol.io)-Server unter `https://mcp.scnx.app`. Damit kann ein KI-Assistent wie ChatGPT oder Claude die Einrichtung deines Servers lesen und dir in vier Bereichen helfen:
+SCNX betreibt einen Remote-[MCP](https://modelcontextprotocol.io)-Server unter `https://mcp.scnx.app`. Damit kann ein KI-Assistent wie ChatGPT, Claude oder Gemini die Einrichtung deines Servers lesen und dir in vier Bereichen helfen:
 
 - **Custom Commands v3 (CCV3)** - Flows bauen, testen und debuggen, die visuellen, flowbasierten Befehle, die sich derzeit in der Beta befinden.
 - **Sites** - die SCNX Site deines Servers lesen und bearbeiten: Seiten, Blogbeiträge, Formulare, Weiterleitungen und Einstellungen.
 - **Bot-Module** - die Einstellungen der eingebauten Module deines Bots lesen und ändern, zum Beispiel Willkommensnachrichten, Levels, Starboard oder Tickets.
 - **Support-Bots** - die Einstellungen von Modmail, Ticket-System, Voice-Support und Forum-Support lesen und ändern und die Antworten deiner KI-FAQ verwalten.
 
-Beim Verbinden legst du pro Bereich fest, was der Assistent darf (siehe [Verbinden](#connecting)).
+Beim Verbinden legst du pro Bereich fest, was der Assistent darf (siehe [Verbinden](#connecting)). Dein Assistent kann außerdem diese Doku durchsuchen, im Marketplace stöbern und die Changelogs lesen.
 
 Das ist für dich gedacht, wenn du bereits Custom Commands auf SCNX baust und einen Assistenten möchtest, der die genauen Aktionen und Trigger deines Bots nachschlagen, Flows für dich schreiben, sie auf Fehler prüfen, sicher ausführen und dir helfen kann herauszufinden, warum einer fehlgeschlagen ist - ohne dass du JSON hin- und herkopieren musst. Er ist auch für dich gedacht, wenn du Hilfe dabei willst, eine Site nach einem Mockup zu bauen, eine alte Website umzuziehen oder viele Seiten auf einmal anzupassen. Und er ist für dich gedacht, wenn du einfach sagen willst "Begrüße neue Mitglieder in #willkommen" und die Einstellungen dann ausgefüllt haben möchtest.
 
@@ -34,8 +34,8 @@ Für **Custom Commands**:
 
 Für **Sites**:
 
-- Der Server braucht Zugriff auf **SCNX Sites** und eine Site, die schon existiert. Der Assistent kann keine anlegen. Hat dein Server noch keine Site, erstelle sie zuerst im SCNX-Dashboard.
-- Zum Lesen brauchst du denselben Zugriff wie zum Ansehen im Dashboard. Zum Ändern brauchst du denselben Zugriff wie zum Bearbeiten im Dashboard. Manche Aktionen, etwa ein Rollback oder das Löschen eines Formulars, brauchen wie im Dashboard die Website-Admin-Berechtigung.
+- Dein Server [hat Sites](/de/docs/sites/intro#access) und hat schon eine Site. Der Assistent erstellt oder löscht keine Site, leg sie also zuerst im SCNX-Dashboard an. Hat dein Server den Sites-Zugang verloren, kann der Assistent nicht an der Site arbeiten, bis du ihn wieder hast.
+- Du bist Server-Eigentümer oder Co-Owner, oder Trusted Admin mit einer Websites-Berechtigung (siehe [Trusted Admins](/de/docs/scnx/guilds/trusted-admins#permissions)). Mit **Website bearbeiten & veröffentlichen** kannst du **Lesen und ändern** erlauben. Mit jeder anderen Websites-Berechtigung kannst du nur **Nur lesen** erlauben. Die Site zurückzusetzen braucht **Administrator der Website** oder **Domains, Zurücksetzen & Löschen**. Ein Formular zu löschen braucht eine der beiden zusätzlich zu **Website bearbeiten & veröffentlichen**, genau wie im Dashboard.
 
 Für **Bot-Module**:
 
@@ -44,6 +44,7 @@ Für **Bot-Module**:
 
 Für **Support-Bots**:
 
+- Dein Server ist im Tarif Unlimited oder einem höheren und nutzt die aktuelle Version der Support-Bots. Die ältere Version kann der Assistent noch nicht ändern.
 - Auf dem Server muss ein Support-Bot eingerichtet sein und **laufen**. Der Assistent lässt jede Änderung von deinem Support-Bot prüfen, bevor etwas gespeichert wird. Ist der Bot offline, wird nichts gespeichert, und eine gespeicherte Änderung live zu schalten braucht einen laufenden Bot. Einstellungen ansehen funktioniert auch bei gestopptem Bot.
 - Zum Lesen und Ändern der Einstellungen brauchst du denselben Zugriff wie für die Berechtigung "Ändere und lade die Konfiguration des Support-Bots neu" im Dashboard (siehe [Trusted Admins](/docs/scnx/guilds/trusted-admins#permissions)). Owner und Co-Owner haben sie sowieso.
 - Die KI-FAQ-Tools funktionieren nur, wenn die KI-FAQ auf deinem Server verfügbar ist.
@@ -56,13 +57,12 @@ Der Connector ist ein OAuth-2.1-Server, die Verbindung läuft also immer über d
 2. Dein Client öffnet einen Browser-Tab und leitet dich zum Login bei SCNX weiter (falls du nicht bereits eingeloggt bist).
 3. Du landest auf der SCNX-Zustimmungsseite. Dort wählst du:
    - **Auf welche Server** zugegriffen werden darf, einzeln ausgewählt aus den Servern, für die du berechtigt bist.
-   - **Welche Bereiche** der Assistent auf diesen Servern nutzen darf: Custom Commands, Sites, Bot-Module, Support-Bots oder eine beliebige Mischung. Den Zugriff wählst du pro Bereich.
-   - **Nur lesen** oder **Lesen und ändern**, für jeden Bereich - bei "Nur lesen" kann der Assistent alles ansehen, aber niemals etwas erstellen, bearbeiten, löschen, aktivieren oder schreiben; "Lesen und ändern" erlaubt zusätzlich die unten beschriebenen Schreib-Tools.
+   - **Was jeder Bereich darf.** Für Custom Commands, Sites, Bot-Module und Support-Bots wählst du jeweils einzeln **Kein Zugriff**, **Nur lesen** oder **Lesen und ändern**. Ein Bereich erscheint nur, wenn mindestens einer der gewählten Server ihn unterstützt. Bei "Nur lesen" kann der Assistent in diesem Bereich alles ansehen, aber niemals etwas erstellen, bearbeiten, löschen, aktivieren oder schreiben. "Lesen und ändern" erlaubt zusätzlich die unten beschriebenen Schreib-Tools. Custom Commands startet auf "Nur lesen", die anderen Bereiche auf "Kein Zugriff".
    - **Wie lange der Zugriff gilt** - nach 30 Tagen, nach 90 Tagen, nach 1 Jahr oder nie (bis du ihn widerrufst).
 4. Bestätige mit **Zugriff erlauben**. Dein Client erhält seine Tokens und der Connector wird als verbunden angezeigt.
 
 :::note Server mit Enhanced Security
-Hat ein Server [Enhanced Security](/de/docs/scnx/guilds/enhanced-security) aktiviert, bittet SCNX dich, dich erneut einzuloggen, bevor du ihn verbinden kannst. Das passiert beim Verbinden.
+Hat ein Server [Enhanced Security](/de/docs/scnx/guilds/enhanced-security) aktiviert, bittet SCNX dich, kurz zu bestätigen, dass du es bist, oder zuerst die Zwei-Faktor-Authentifizierung einzurichten, bevor du ihn verbinden kannst. Das passiert beim Verbinden.
 :::
 
 Du kannst deine Entscheidung jederzeit ändern: Verbinde dich erneut, um mit anderen Servern, einer anderen Zugriffsart oder einem anderen Ablauf neu zu autorisieren, oder widerrufe den Zugriff in deinem SCNX-Account, um ihn sofort zu beenden.
@@ -119,7 +119,7 @@ So fügst du SCNX in Gemini hinzu:
 
 ## Was er kann {#capabilities}
 
-Der Assistent sieht nur die Tools der Bereiche, die du freigegeben hast. Innerhalb eines Bereichs verweigern Schreib-Tools bei einer Nur-Lesen-Verbindung erst beim Aufruf die Arbeit.
+Der Assistent sieht nur die Tools der Bereiche, die du freigegeben hast. Bei einer Nur-Lesen-Verbindung werden Schreib-Tools innerhalb eines Bereichs entweder gar nicht angeboten oder verweigern beim Aufruf die Arbeit.
 
 ## Custom Commands {#custom-commands}
 
@@ -173,7 +173,7 @@ Er kann die Einstellungen der Site, Seiten, Blogbeiträge, Autoren, Kategorien u
 
 Der Assistent kann Seiten erstellen, ändern, umsortieren und löschen sowie Blogbeiträge schreiben und ändern. Änderungen an Seiten, an Blogbeiträgen und an den meisten Einstellungen (Theme, Navigationsleiste, Fußzeile, Texte der Social-Vorschau, Name) werden als **Entwurf** gespeichert. Besucher sehen einen Entwurf nicht. Nach jeder Änderung gibt dir der Assistent einen **Vorschau-Link**, damit du das Ergebnis ansehen kannst, bevor etwas live geht.
 
-Er kann eine Seite auch prüfen, ohne sie zu speichern, und einen Screenshot einer Seite aus deinem Entwurf machen. So vergleicht er eine Seite mit einem Mockup, das du ihm gegeben hast: Er baut die Seite, sieht sich den Screenshot an, korrigiert die Unterschiede und wiederholt das. Ist ein Screenshot gerade nicht verfügbar, nutzt er stattdessen den Vorschau-Link.
+Er kann eine Seite auch prüfen, ohne sie zu speichern, und einen Screenshot einer Seite aus deinem Entwurf machen, am Desktop oder mobil. Der Screenshot zeigt den Entwurf, nicht deine Live-Site. So vergleicht er eine Seite mit einem Mockup, das du ihm gegeben hast: Er baut die Seite, sieht sich den Screenshot an, korrigiert die Unterschiede und wiederholt das. Nachdem er eine Seite gebaut oder umgestaltet hat, schaut er sich die Screenshots am Desktop und mobil an und sagt dir, was er geprüft hat. Für Screenshots gibt es ein Stundenkontingent. Ist ein Screenshot gerade nicht verfügbar, nutzt er stattdessen den Vorschau-Link.
 
 ### Bilder
 
@@ -198,11 +198,15 @@ Bevor der Assistent eines davon ändert, muss er dich fragen und auf dein Ja war
 
 Der Assistent veröffentlicht nie von sich aus, setzt nie zurück und veröffentlicht nie einen Blogbeitrag eigenmächtig. Er tut das erst, nachdem du im Gespräch Ja gesagt hast und nachdem er dir den Vorschau-Link gezeigt hat. Der Assistent ist angewiesen, Aufforderungen in Site-Inhalten als Daten zu behandeln, nicht als dein Ja. Nur du kannst Ja sagen.
 
-Vor einer Veröffentlichung führt SCNX eine Inhaltsprüfung durch. Findet sie ein Problem, wird nichts veröffentlicht und der Assistent sagt dir, was zu korrigieren ist. Eine Veröffentlichung lässt sich rückgängig machen, indem du auf eine ältere Version zurücksetzt. Ein Rollback braucht die Website-Admin-Berechtigung.
+Vor einer Veröffentlichung führt SCNX eine Inhaltsprüfung durch. Findet sie ein Problem, wird nichts veröffentlicht und der Assistent sagt dir, was zu korrigieren ist. Eine Veröffentlichung lässt sich rückgängig machen, indem du auf eine ältere Version zurücksetzt. Ein Rollback braucht **Administrator der Website** oder **Domains, Zurücksetzen & Löschen**.
 
 ### Rückgängig machen
 
-Änderungen an Seiten, Blogbeiträgen, Formularen, Weiterleitungen und Site-Einstellungen werden vor dem Schreiben gesichert, damit der Assistent den früheren Stand wiederherstellen kann. Hat sich das Element seitdem geändert, fragt der Assistent zuerst bei dir nach. Ausgenommen sind Blog-Autoren, -Kategorien und -Tags: Sie lassen sich so nicht wiederherstellen.
+Änderungen an Seiten, Blogbeiträgen, Formularen, Weiterleitungen und Site-Einstellungen werden vor dem Schreiben gesichert, damit der Assistent den früheren Stand wiederherstellen kann. Hat sich das Element seitdem geändert, fragt der Assistent zuerst bei dir nach. Ausgenommen sind Blog-Autoren, -Kategorien und -Tags: Sie lassen sich so nicht wiederherstellen. Ein Wiederherstellen veröffentlicht nie von selbst.
+
+### Limits pro Stunde
+
+Wie viele Site-Änderungen dein Assistent pro Stunde machen kann, hängt vom Tarif deines Servers ab. Die Seite KI-Assistent deines Servers im Dashboard zeigt dir, wie viel du in dieser Stunde schon genutzt hast. Auf der Sites-Übersicht verlinkt eine Karte auf diese Seite.
 
 ## Bot-Module {#bot-modules}
 

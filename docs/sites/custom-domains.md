@@ -7,6 +7,10 @@ sidebar_label: "Custom domains"
 
 # Custom domains
 
+<EarlyAccessBanner
+    feature="SCNX Sites"
+    description="SCNX Sites is an early-access preview - available for servers whose owner or a trusted admin has the ScootKit Membership Early Access perk. The feature is still evolving based on feedback, and Membership is what unlocks it. Your SCNX plan is separate and unchanged." />
+
 :::caution This documentation is changing during the beta
 SCNX Sites is in active beta, and we're changing a lot of things as we go. We'll be reworking this documentation once the current beta cycle wraps up, so some details on this page may be outdated in the meantime.
 :::
@@ -19,20 +23,21 @@ This page walks through the whole setup. It is the most fiddly part of Sites, so
 
 ![The Domains page with a custom domain waiting for its CNAME and TXT records](@site/docs/assets/sites/en/domains.png)
 
-Open **Domains** in the Sites menu of your server's dashboard. It has three parts:
+Open **Domains** in the Sites menu of your server's dashboard. It has four parts:
 
 - **Your scnx.site address** at the top, with buttons to copy or open it.
 - **Custom domains**, where you connect your own domains.
-- **Redirects** at the bottom. See [Redirects](/docs/sites/small-features#redirects).
+- **Redirects**, below your domains. See [Redirects](/docs/sites/small-features#redirects).
+- **Embeds** at the bottom. See [Embeds](#embeds).
 
-Everyone with access to the site can see this page. Adding, checking and removing custom domains needs admin access. If you only have edit access, you can still see your domains and their DNS records.
+Everyone with access to the site can see this page. Adding, checking and removing custom domains needs the **Domains, rollback & delete** permission (or **Website Administrator**). If you only have **Edit & publish website**, you can still see your domains and their DNS records. See [Who can edit a site](/docs/sites/intro#permissions).
 
 ## Your free address vs. a custom domain {#free-vs-custom}
 
 - **Your scnx.site address** works the moment you publish your site. There is nothing to set up. If we offer more than one ending, you can pick yours under **Address ending**. The change takes effect right away, without a publish, and links that use another of our endings forward visitors to the one you picked.
 - **A custom domain** is a domain you already own, bought from a provider like Cloudflare, Namecheap, GoDaddy, IONOS and so on. To use it, you add two DNS records at that provider so your domain points at our servers.
 
-You can connect up to three custom domains to one site. Your free address keeps working alongside them.
+You can connect more than one custom domain to a site, up to a limit the dashboard tells you about when you reach it. Your free address keeps working alongside them.
 
 ## The two records you need {#the-two-records}
 
@@ -57,8 +62,31 @@ A domain only goes active once **both** the CNAME and the TXT record are in plac
 :::
 
 :::tip Use a subdomain like www
-Connect a subdomain such as `www.example.com` or `join.example.com`. A bare root domain like `example.com` cannot be connected: our check looks for a real CNAME record, and a root domain cannot normally have one. Even providers that offer "CNAME flattening" on the root hide the CNAME from our check, so it would never verify.
+Connect a subdomain such as `www.example.com` or `join.example.com`. This works with every DNS provider. A bare root domain like `example.com` only works when your DNS is hosted at Cloudflare. See [Root domains](#root-domains).
 :::
+
+## Root domains (like example.com) {#root-domains}
+
+A root domain, also called a bare or apex domain, is the plain `example.com` without anything in front. DNS does not allow a normal CNAME record there, so it only works at DNS providers that offer **CNAME flattening**. For now we support root domains **only when your DNS is hosted at Cloudflare**.
+
+- **Your DNS is at Cloudflare.** Add `example.com` in the dashboard as usual. At Cloudflare, create a **CNAME** record with **Name** `@` and **Target** `sites.scnx.app`, set it to **DNS only** (grey cloud), and add the TXT record as for any other domain. Cloudflare flattens the CNAME automatically.
+- **Your DNS is somewhere else.** When you add a root domain, the dashboard tells you it can't be connected directly and offers to connect `www.example.com` instead. Do that, then redirect the root domain to it as described below. You can also move your DNS to Cloudflare (it is free) and add the root domain afterwards.
+
+### Redirect example.com to www {#redirect-to-www}
+
+Once `www.example.com` is connected, make visitors who type `example.com` end up there. This is done at the provider where you manage the domain, not in SCNX. Look for a feature called **Forwarding**, **Redirect** or **Domain forwarding**, and set it up like this:
+
+- **Destination:** `https://www.example.com`
+- **Type:** permanent (301)
+- **Masking:** off. Don't use "forward with masking", it breaks your site.
+
+Where to find it:
+
+- **GoDaddy:** open the domain's DNS page and use **Forwarding**.
+- **Namecheap:** open **Domain List → Manage**, then **Redirect Domain**.
+- **IONOS and others:** look in the domain's settings for a redirect or forwarding option.
+
+Test both `http://example.com` and `https://example.com` afterwards. Some providers only redirect the HTTPS version if you enable it or pay for it.
 
 ## Step by step {#steps}
 
@@ -70,6 +98,8 @@ Connect a subdomain such as `www.example.com` or `join.example.com`. A bare root
 6. When both records are found, the domain flips to **Active** and your site starts serving on it. HTTPS is set up automatically. There is no certificate for you to buy or install.
 
 Your site needs to be published for a custom domain to show it. If you have not published yet, you can still add and verify the domain. Visitors will see your site there once you [publish](/docs/sites/publishing).
+
+When we can tell who hosts your DNS, the dashboard says so above the records and adds a button that opens that provider's DNS settings. For some providers it also adds a short hint, for example to switch Cloudflare's proxy to **DNS only**. This help is optional. If we can't tell, you just see the two records.
 
 ### Adding the records at your provider {#provider-examples}
 
@@ -145,12 +175,29 @@ So pick one address, usually your custom domain, and use it everywhere you share
 
 To disconnect a domain, click the trash icon (**Remove domain**) next to it and confirm. Visitors will no longer reach your site at that address. You can delete the DNS records at your provider afterwards.
 
+Removing a domain also works when your server has lost its Sites access (see [If your server loses access](/docs/sites/intro#access-lost)). Adding and verifying domains does not.
+
+## Embeds {#embeds}
+
+The **Embeds** card at the bottom of the Domains page connects your own embeds to your site. These are the link previews you build on [your embeds page](https://scnx.app/user/embeds). Each connected embed gets its own address on your site, starting with `/embeds/`, and visitors see it in your site's design. The address uses your active custom domain if you have one, and your `scnx.site` address if not.
+
+![The Embeds card on the Domains page with one connected embed and the Connect embed button.](@site/docs/assets/sites/en/embeds-card.png)
+
+- Choose an embed under **Embed to connect** and click **Connect embed**. To remove it again, click **Disconnect**. Its address then shows the page-not-found page.
+- You can only connect your own embeds.
+- Connecting and disconnecting take effect right away. You do **not** have to publish your site again.
+- An embed that was deleted or taken down is marked **Unavailable** and shows nothing until you fix it on your embeds page.
+- If one of your pages or redirects already uses `/embeds`, remove it before you connect an embed.
+- You need the **Edit & publish website** permission to connect embeds.
+
+For what visitors and Discord see, see [Showing your embeds on your site](/docs/sites/small-features#embed-links).
+
 ## Troubleshooting {#troubleshooting}
 
 - **Verify keeps failing.** Confirm both records exist and their values exactly match your dashboard. Check that you did not type the full name into a field that adds your domain by itself. On Cloudflare, make sure the CNAME is **DNS only** (grey cloud). Then wait a few minutes and try again.
 - **Only the CNAME or only the TXT is found.** Add the missing one. Both are required.
-- **I want to use my root domain.** Root domains like `example.com` cannot be connected. Use `www.example.com` instead. Many providers offer a forwarding option that sends `example.com` on to `www.example.com`.
+- **I want to use my root domain.** Root domains like `example.com` work when your DNS is hosted at Cloudflare. Otherwise connect `www.example.com` and redirect the root domain to it. See [Root domains](#root-domains).
 - **The domain is active, but the site does not show.** Make sure your site is published.
 - **It worked, then the site went offline on the custom domain.** A record was probably removed or changed at your provider. Put both records back and the domain becomes active again on its own. Your `scnx.site` address keeps working throughout.
 - **"That domain is already in use."** The domain is already connected to a site. Each domain can only be connected to one site at a time.
-- **The buttons are missing for me.** Adding, checking and removing custom domains needs admin access. Ask someone on your team who has it.
+- **The buttons are missing for me.** Adding, checking and removing custom domains needs the **Domains, rollback & delete** permission (or **Website Administrator**). Ask the server owner or a co-owner.

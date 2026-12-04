@@ -7,8 +7,16 @@ sidebar_label: "Events"
 
 # Events
 
+<EarlyAccessBanner
+    feature="SCNX Sites"
+    description="SCNX Sites is an early-access preview - available for servers whose owner or a trusted admin has the ScootKit Membership Early Access perk. The feature is still evolving based on feedback, and Membership is what unlocks it. Your SCNX plan is separate and unchanged." />
+
 :::caution This documentation is changing during the beta
 SCNX Sites is in active beta, and we're changing a lot of things as we go. We'll be reworking this documentation once the current beta cycle wraps up, so some details on this page may be outdated in the meantime.
+:::
+
+:::info The Events block is paused for now
+You can't add the Events block to a page at the moment, and an Events block that is already on a page isn't shown on your live site. In the editor, an existing Events block says **Not shown on your live site for now.** The rest of this page describes how the block works once it is back.
 :::
 
 The **Events** block shows your community's upcoming Discord scheduled events on your site, so visitors can see what is coming up without opening Discord first.

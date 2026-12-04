@@ -6,6 +6,10 @@ description: "Entwurf und Live-Version in SCNX Sites: das Veröffentlichen-Popov
 
 # Veröffentlichen & Live gehen
 
+<EarlyAccessBanner
+    feature="SCNX Sites"
+    description="SCNX Sites ist eine Early-Access-Vorschau - verfügbar für Server, deren Besitzer oder ein Trusted Admin das Early-Access-Perk der ScootKit Membership besitzt. Die Funktion wird anhand von Feedback weiterentwickelt, und die Membership schaltet sie frei. Dein SCNX-Tarif ist davon unabhängig und bleibt unverändert." />
+
 :::caution Diese Dokumentation ändert sich während der Beta
 SCNX Sites befindet sich in der aktiven Beta-Phase, und wir ändern dabei laufend eine Menge. Sobald der aktuelle Beta-Zyklus abgeschlossen ist, überarbeiten wir diese Dokumentation - bis dahin können einzelne Details auf dieser Seite veraltet sein.
 :::
@@ -27,7 +31,7 @@ Du veröffentlichst im Editor. Klick oben in der Leiste auf **Veröffentlichen**
 - eine Liste der Seiten, die sich seit deiner letzten Veröffentlichung geändert haben, markiert als **Neu**, **Geändert** oder **Entfernt**,
 - eine Zeile **Website-Einstellungen**, wenn sich deine websiteweiten Einstellungen geändert haben (zum Beispiel Design, Menü, Footer, Website-Name oder Bild beim Teilen).
 
-Prüf die Liste und klick dann unten im Popover auf **Veröffentlichen**. Eine zweite "Bist du sicher?"-Abfrage gibt es nicht: Das Popover ist die Bestätigung.
+Prüf die Liste und klick dann unten im Popover auf **Veröffentlichen**. Eine zweite "Bist du sicher?"-Abfrage gibt es nicht: Das Popover ist die Bestätigung. Die einzige Ausnahme ist der [Hinweis zu rechtlichen Angaben](#legal-reminder) weiter unten, der nur erscheint, wenn deine Website gar keine rechtlichen Angaben hat.
 
 Ein paar weitere Dinge, die du im Popover sehen kannst:
 
@@ -36,7 +40,33 @@ Ein paar weitere Dinge, die du im Popover sehen kannst:
 - Seiten können als **Geändert** auftauchen, ohne dass du ihren Text bearbeitet hast, zum Beispiel nach einem Design- oder Plattform-Update oder wenn du Seiten umsortierst. Das ist normal.
 - Brauchen manche Blöcke noch Angaben, sagt dir das Popover, wie viele. Füll sie zuerst aus. Die betroffenen Blöcke sind im Editor markiert.
 - Konnten deine letzten Änderungen nicht alle gespeichert werden, warnt dich das Popover: Dann geht dein zuletzt gespeicherter Entwurf live, und die offenen Änderungen bleiben im Editor.
-- Hat deine Website ein Formular, aber keine verlinkte Datenschutzerklärung, bekommst du einen Hinweis mit einem Link, um das zu beheben. Er hält dich nicht vom Veröffentlichen ab. Mehr dazu unter [Formulare](/docs/sites/forms).
+- Hat deine Website ein Formular, aber keine verlinkte Datenschutzerklärung, steht über dem Button ein Hinweis mit einem Link, um das zu beheben. Er hält dich nicht vom Veröffentlichen ab. Mehr dazu unter [Formulare](/docs/sites/forms#privacy).
+- Wurde die Seite, an der du arbeitest, woanders geändert, bittet dich das Popover zuerst um eine Entscheidung, welche Version bleibt. Siehe [Wenn eine Seite woanders geändert wurde](#conflicts).
+- Zeigt dein Impressum oder deine Datenschutzerklärung auf eine Seite von ScootKit oder SCNX, bricht das Veröffentlichen mit einer Meldung ab, die sagt, welches Feld du korrigieren musst. Nutze dort deine eigenen Seiten. Die Meldung enthält den Link **Rechtliche Angaben öffnen**.
+
+### Der Hinweis zu rechtlichen Angaben {#legal-reminder}
+
+Hat deine Website weder ein Impressum noch eine Datenschutzerklärung verlinkt, kommt nach dem Klick auf **Veröffentlichen** noch ein Schritt, bevor deine Website live geht. Er heißt **Noch keine rechtlichen Angaben** und erklärt, dass du sie je nachdem, wo du und deine Besucher seid, möglicherweise hinterlegen musst. Wir schreiben diese Texte nicht für dich. Prüf bitte selbst, welche Regeln für dich gelten.
+
+Du hast diese Möglichkeiten:
+
+- **Rechtliche Angaben hinzufügen** öffnet die Karte **Rechtliche Angaben** in deinen Einstellungen.
+- **Zurück** bringt dich zur Liste der Änderungen.
+- **Trotzdem veröffentlichen** veröffentlicht deine Website. Der Hinweis hält dich nie auf.
+- **Nicht mehr daran erinnern** schaltet den Hinweis ab. Das merkt sich nur dieser Browser, und erst, nachdem das Veröffentlichen geklappt hat.
+
+Trägst du ein Impressum oder eine Datenschutzerklärung ein, verschwindet der Hinweis von selbst. Worauf du achten solltest, steht unter [Inhaltsregeln & Rechtliches](/docs/sites/content-and-legal#imprint-and-privacy).
+
+## Wenn eine Seite woanders geändert wurde {#conflicts}
+
+Deine Seiten werden beim Bearbeiten von selbst gespeichert. Speichert jemand anderes dieselbe Seite, während du daran arbeitest, zum Beispiel ein Teammitglied oder du selbst in einem anderen Tab, pausieren wir das Speichern, damit nichts von dessen Version überschrieben wird. Der Speicher-Chip in der oberen Leiste zeigt **Konflikt**, und ein Fenster **Speicher-Konflikt** öffnet sich:
+
+- **Neueste Version laden** verwirft deine Änderungen an dieser Seite und lädt die Version, die woanders gespeichert wurde.
+- **Mit meiner Version überschreiben** ersetzt die anderen Änderungen durch deine.
+
+![Das Fenster Speicher-Konflikt mit den Buttons Neueste Version laden und Mit meiner Version überschreiben](@site/docs/assets/sites/de/save-conflict.png)
+
+Deine Änderungen bleiben sicher im Editor, bis du dich entscheidest. Das Fenster öffnest du wieder mit **Auswählen, wie es weitergeht** im Speicher-Chip. Solange der Konflikt offen ist, bittet dich das Veröffentlichen-Popover, zuerst eine Version zu wählen. Blog-Beiträge haben denselben Schutz, siehe [Speicher-Konflikte](/docs/sites/blog#conflicts) auf der Blog-Seite.
 
 ## Was eine Veröffentlichung braucht und was live ist {#snapshot}
 
@@ -44,20 +74,22 @@ Wenn du veröffentlichst, wird ein **Snapshot** deiner Website erstellt: Die gen
 
 Manche Dinge sind aber bewusst **live**. Sie erreichen Besucher, sobald du sie speicherst, ohne Veröffentlichung:
 
-| Braucht eine Veröffentlichung                                            | Live (aktualisiert sofort)                                                                                                                 |
-| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Seiten, Blöcke und ihr Text                                              | [Blog-Beiträge](/docs/sites/blog) (jeder Beitrag geht live, wenn du den Beitrag selbst veröffentlichst oder zu seinem geplanten Zeitpunkt) |
-| Der **Formular**-Block auf einer Seite, inklusive Button- und Danke-Text | Die Anzeige-Einstellungen deines Blogs auf der Seite **Blog**                                                                              |
-| Design und Theme                                                         | [Formulare](/docs/sites/forms) und ihre Antworten, **Bot-Schutz** und **Rechtliche Angaben**                                               |
-| Das Navigationsmenü und der Footer                                       | [Events](/docs/sites/events)                                                                                                               |
-| [Seitenlayout](/docs/sites/small-features#link-in-bio)-Einstellungen     | [Weiterleitungen](/docs/sites/small-features#redirects)                                                                                    |
-| Website-Name, Beschreibung, Sprache und Favicon                          | [Die Ankündigungsleiste](/docs/sites/small-features#announcement-bar)                                                                      |
-| Titel, Beschreibung und Bild beim Teilen                                 | [Wartungsmodus](#maintenance)                                                                                                              |
-|                                                                          | Der Schalter für das [erzeugte Vorschaubild](/docs/sites/settings#sharing)                                                                 |
-|                                                                          | Deine [Adress-Endung und eigenen Domains](/docs/sites/custom-domains)                                                                      |
-|                                                                          | Das "Diese Website läuft auf SCNX"-[Zeile](/docs/sites/settings#branding), das sich nach dem Tarif deines Servers richtet                  |
+| Braucht eine Veröffentlichung                                                        | Live (aktualisiert sofort)                                                                                                                 |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Seiten, Blöcke und ihr Text                                                          | [Blog-Beiträge](/docs/sites/blog) (jeder Beitrag geht live, wenn du den Beitrag selbst veröffentlichst oder zu seinem geplanten Zeitpunkt) |
+| Der **Formular**-Block auf einer Seite, inklusive Button, Button-Stil und Danke-Text | Autoren, Kategorien, Tags und Anzeige-Einstellungen deines Blogs auf der Seite **Blog**                                                    |
+| Design und Theme, auch Button-Farbe, Button-Schrift, Button-Form und Linkfarbe       | [Formulare](/docs/sites/forms) und ihre Antworten, **Bot-Schutz** und **Rechtliche Angaben**                                               |
+| Das Navigationsmenü und der Footer                                                   | [Events](/docs/sites/events)                                                                                                               |
+| [Seitenlayout](/docs/sites/small-features#link-in-bio)-Einstellungen                 | [Weiterleitungen](/docs/sites/small-features#redirects)                                                                                    |
+| Website-Name, Beschreibung, Sprache und Favicon                                      | [Die Ankündigungsleiste](/docs/sites/small-features#announcement-bar)                                                                      |
+| Titel, Beschreibung und Bild beim Teilen                                             | [Wartungsmodus](#maintenance)                                                                                                              |
+|                                                                                      | Der Schalter für das [erzeugte Vorschaubild](/docs/sites/settings#sharing)                                                                 |
+|                                                                                      | Deine [Adress-Endung und eigenen Domains](/docs/sites/custom-domains)                                                                      |
+|                                                                                      | Das "Diese Website läuft auf SCNX"-[Zeile](/docs/sites/settings#branding), das sich nach dem Tarif deines Servers richtet                  |
 
 Die Idee ist einfach: Wie deine Seiten aussehen, bleibt unter deiner Kontrolle und ändert sich nur, wenn du veröffentlichst. Neuigkeiten, Formulare, Events, kurze Hinweise und deine Adressen sind Dinge, die du sofort erwartest.
+
+Dazu gehören auch die websiteweiten Button- und Link-Einstellungen in deinem Design: **Button-Form**, **Button-Farbe**, **Button-Schrift** und **Linkfarbe**. Sie erreichen Besucher mit deiner nächsten Veröffentlichung, genau wie der Rest deines Designs. Ein einzelner Button mit eigenem Stil, eigener Farbe oder Schrift, zum Beispiel der Senden-Button eines Formulars, gehört zu seiner Seite und braucht ebenfalls eine Veröffentlichung.
 
 :::tip Einstellungen und der Veröffentlichen-Button
 Die Karten **Allgemein** und **Suche & Teilen** auf der Seite **Einstellungen** haben ihren eigenen **Speichern**-Button, aber das Speichern dort aktualisiert nur deinen Entwurf. Dein neuer Website-Name, deine Beschreibung, Sprache, dein Favicon oder deine Texte beim Teilen erreichen Besucher mit deiner nächsten Veröffentlichung, und das Veröffentlichen-Popover listet sie als **Website-Einstellungen**. Der Schalter für das Vorschaubild in derselben Karte ist die Ausnahme: Er ist live.

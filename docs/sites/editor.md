@@ -1,10 +1,14 @@
 ---
 sidebar_position: 2
 title: The editor workspace
-description: A tour of the SCNX Sites editor - pages, navigation, blocks, inline text editing, themes, autosave, undo/redo, preview and publishing.
+description: A tour of the SCNX Sites editor - pages, navigation, blocks, inline text editing, click to style, themes, autosave, undo/redo, preview and publishing.
 ---
 
 # The editor workspace
+
+<EarlyAccessBanner
+    feature="SCNX Sites"
+    description="SCNX Sites is an early-access preview - available for servers whose owner or a trusted admin has the ScootKit Membership Early Access perk. The feature is still evolving based on feedback, and Membership is what unlocks it. Your SCNX plan is separate and unchanged." />
 
 :::caution This documentation is changing during the beta
 SCNX Sites is in active beta, and we're changing a lot of things as we go. We'll be reworking this documentation once the current beta cycle wraps up, so some details on this page may be outdated in the meantime.
@@ -22,7 +26,7 @@ The workspace has a few regions:
 
 - **Top bar** - the **Back to the dashboard** button, your site name, shortcuts to **Pages**, **Navigation** and **Settings**, the [page switcher](#page-switcher), the undo and redo buttons, the **viewport** toggle, the **autosave** state chip, a **Preview** button and the **Publish** button.
 - **Left strip** - switches between the **Structure** list of the blocks on the current page and two site-wide panels: **Design** and **Footer & bar**. The panels slide over the structure list and never cover the page, so you see every change as you make it.
-- **Center canvas** - a live preview of your page, shown with your real navigation bar and footer. Click a link in the preview's menu or footer to move to that page, just like a visitor would.
+- **Center canvas** - a live preview of your page, shown with your real navigation bar and footer. Click a link in the preview's menu or footer to move to that page, just like a visitor would. Click an icon, image, button or the logo to [style it on the spot](#click-to-style).
 - **Right panel** - the options for whatever block you have selected. Most text is not edited here (see [inline editing](#inline-editing) below). This panel holds the other settings like images, links, toggles, layout and backgrounds.
 
 On smaller screens the structure list and the block options open as drawers, so the canvas keeps most of the space.
@@ -52,7 +56,7 @@ From here you can:
 
 Your home page is always the page at `/`, the one visitors see when they open your site's address. You can't make a different page the home page. To change what visitors land on, edit the content of that page.
 
-Drag a page, or use the arrows, to change the order. The order on this screen is the order your pages appear in your sitemap. It does not change your menu: you build that on the [Navigation](#navigation) screen.
+Drag a page by its handle to change the order, or click **Reorder** above the list to get move buttons on every page (see [Reorder mode](#reorder-mode)). The order on this screen is the order your pages appear in your sitemap. It does not change your menu: you build that on the [Navigation](#navigation) screen.
 
 You can change a page's address later, see [Changing an address](#change-address) below.
 
@@ -90,7 +94,9 @@ Open **Navigation** in the sidebar (or from the editor's top bar) to build the m
 
 ### Logo {#navigation-logo}
 
-**Logo** sets what sits on the left of your navigation bar: **Logo text**, a **Logo image** from your server's image library, or both.
+**Logo** sets what sits on the left of your navigation bar: **Logo text**, a **Logo image** from your server's image library, or both. Once you have set a logo image, **Logo size** makes it **Small**, **Medium (default)** or **Large**. You can also click the logo in the editor's preview to change the size.
+
+**Header colors** gives your header its own background and text color. The rest of the page keeps your design's colors. A color you leave on **Default** follows the design.
 
 ### Menu items {#navigation-items}
 
@@ -107,6 +113,8 @@ Removing a group also removes the items inside it. Your pages are not deleted, o
 ### Call to action button {#navigation-cta}
 
 **Call to action** adds an optional button at the end of your navigation, for example "Join our Discord". It needs both **Button text** and a **Button link**. Without either one it is not saved.
+
+You can style it with **Button style** (**Primary**, **Secondary** or **Outline**), an icon with its **Icon position** and **Icon color**, and its own **Button color** and **Button font**. Your choices are kept even while the button has no text or link yet. See [Buttons](#buttons).
 
 ### Saving and going live {#navigation-save}
 
@@ -151,47 +159,48 @@ Sections give you a whole part of a page at once. Every line a section adds is p
 
 ### The block catalog {#block-catalog}
 
-The **Options** column lists the settings you find in the right panel when the block is selected. Titles, labels and other text are edited on the page itself, so they are not listed here.
+The **Options** column lists the settings you find in the right panel when the block is selected. Titles, labels and other text are edited on the page itself, so they are not listed here. Most blocks also have a **Section style** group at the bottom of the panel, see [Section style](#section-style).
 
 **Layout**
 
-| Block          | What it does                                                                   | Options                                                                                                                                  |
-| -------------- | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Hero           | Big banner with a title and subtitle at the top of a page.                     | **Banner image**, **Show server icon** (your Discord server's icon above the title), **Alignment** (left, center, right), **Background** |
-| Section header | A heading to introduce a new section.                                          | **Alignment** (left, center, right)                                                                                                      |
-| Columns        | Place blocks side by side in multiple columns. Columns stack on small screens. | **Gap** between the columns: **Small**, **Medium** or **Large**                                                                          |
-| Spacer         | Add vertical empty space between blocks.                                       | **Height (px)**, 32 by default                                                                                                           |
-| Divider        | A horizontal line to separate content.                                         | **Style** (**Solid**, **Dashed**, **Dotted**) and **Color** (**Primary**, **Secondary**, **Accent**, **Border**, **Muted**)              |
-| Card grid      | A grid of cards with images, titles and links.                                 | **Columns**, and per card an **Image** and a **Link URL**                                                                                |
-| Tabs           | Group content into switchable tabs.                                            | None, everything is edited on the page                                                                                                   |
-| Accordion      | Expandable sections.                                                           | **Allow multiple open** lets more than one section be open at a time. When it is off, opening one closes the others.                     |
+| Block          | What it does                                                                   | Options                                                                                                                                                                                                             |
+| -------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Hero           | Big banner with a title and subtitle at the top of a page.                     | **Banner image**, **Show server icon** (your Discord server's icon above the title), **Alignment** (left, center, right), **Background**, optional **Buttons**                                                      |
+| Section header | A heading to introduce a new section.                                          | **Alignment** (left, center, right)                                                                                                                                                                                 |
+| Columns        | Place blocks side by side in multiple columns. Columns stack on small screens. | **Gap** between the columns: **Small**, **Medium** or **Large**                                                                                                                                                     |
+| Spacer         | Add vertical empty space between blocks.                                       | **Height (px)**, 32 by default                                                                                                                                                                                      |
+| Divider        | A horizontal line to separate content.                                         | **Style** (**Solid**, **Dashed**, **Dotted**) and **Color** (**Primary**, **Secondary**, **Accent**, **Border**, **Muted**)                                                                                         |
+| Card grid      | A grid of cards with images, titles and links.                                 | **Columns**, and per card an **Image**, a **Link URL**, a **Card color** and optional **Buttons**, see [Buttons](#buttons)                                                                                          |
+| Tabs           | Group content into switchable tabs. Each tab can hold blocks.                  | **Blocks in this tab**, see [Blocks inside tabs and accordion items](#blocks-in-tabs)                                                                                                                               |
+| Accordion      | Expandable sections. Each item can hold blocks.                                | **Allow several open at once** lets more than one section be open at a time. When it is off, opening one closes the others. **Blocks in this item**, see [Blocks inside tabs and accordion items](#blocks-in-tabs). |
 
 **Content**
 
-| Block                            | What it does                                       | Options                                                                                                           |
-| -------------------------------- | -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Text                             | A rich text block written in Markdown.             | **Background**                                                                                                    |
-| Image                            | A single image with an optional caption and link.  | **Alt text** (describes the image for screen readers), **Link URL**, **Width** (Small, Medium, Large, Full width) |
-| Image gallery                    | Show several images in a grid.                     | **Columns**, and per image the **Image** and its **Alt text**                                                     |
-| [Video](#video)                  | Embed a YouTube or Twitch video.                   | **URL**, see [Video](#video) below                                                                                |
-| Quote                            | Highlight a quote with an optional author.         | **Avatar**, a picture shown next to the author                                                                    |
-| Call to action                   | A prompt with buttons to drive an action.          | **Buttons**, each with a **Link URL** and a **Style** (**Primary**, **Secondary**, **Outline**), **Background**   |
-| Icon grid                        | A grid of icons with short labels.                 | **Columns**, and per item an **Icon** or an **Image** (see [Icon picker](#icon-picker))                           |
-| Countdown                        | A live countdown to a date and time.               | **Target date**, **Expired message** (shown once the countdown is over)                                           |
-| [Form](/docs/sites/forms)        | An application or contact form people can fill in. | **Form** (which form to show), **Thank-you message**                                                              |
-| [Latest posts](/docs/sites/blog) | Cards linking to your newest blog posts.           | **How many posts**, 3 by default                                                                                  |
-| [Events](/docs/sites/events)     | Upcoming Discord events from your server.          | **How many events**, 3 by default, and **Countdown to the next event**                                            |
+| Block                                   | What it does                                       | Options                                                                                                                                                |
+| --------------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Text                                    | A rich text block written in Markdown.             | **Background**                                                                                                                                         |
+| Image                                   | A single image with an optional caption and link.  | **Alt text** (describes the image for screen readers), **Link URL**, **Width** (Small, Medium, Large, Full width)                                      |
+| Image gallery                           | Show several images in a grid.                     | **Columns**, and per image the **Image** and its **Alt text**                                                                                          |
+| [Video](#video)                         | Embed a YouTube or Twitch video.                   | **URL**, see [Video](#video) below                                                                                                                     |
+| Quote                                   | Highlight a quote with an optional author.         | **Avatar**, a picture shown next to the author                                                                                                         |
+| Call to action                          | A prompt with buttons to drive an action.          | **Buttons**, each with a **Link URL**, a **Style** (**Primary**, **Secondary**, **Outline**) and its own look, see [Buttons](#buttons), **Background** |
+| Icon grid                               | A grid of icons with short labels.                 | **Columns**, and per item an **Icon** or an **Image** (see [Icon picker](#icon-picker))                                                                |
+| Countdown                               | A live countdown to a date and time.               | **Target date**, **Message when time's up** (shown once the countdown is over)                                                                         |
+| [Form](/docs/sites/forms)               | An application or contact form people can fill in. | **Form** (which form to show), **Thank-you message**                                                                                                   |
+| [Latest posts](/docs/sites/blog)        | Cards linking to your newest blog posts.           | **How many posts**, 3 by default                                                                                                                       |
+| [Events](/docs/sites/events)            | Upcoming Discord events from your server.          | **How many events**, 3 by default, and **Countdown to the next event**                                                                                 |
+| [Table of contents](#table-of-contents) | A list of links to the headings on this page.      | **Title**, **Levels to list**, **Numbered**, **Include rules**                                                                                         |
 
 **Discord**
 
-| Block                       | What it does                                    | Options                                                                                                       |
-| --------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| [Join button](#join-button) | A button that invites visitors to your Discord. | **Style** and **Size**, see [Join button](#join-button) below                                                 |
-| Links                       | A list or grid of links.                        | **Layout** (**List** or **Grid**), **Show icons**, and per link a **Link URL** and an optional **Icon** image |
-| About                       | A rich text block about your community.         | None, everything is edited on the page                                                                        |
-| Staff team                  | Introduce your team members.                    | **Layout** (**Default** or **Compact**, which fits more people in a row), and an **Avatar** per member        |
-| Rules                       | A numbered or plain list of rules.              | **Numbered**                                                                                                  |
-| FAQ                         | Frequently asked questions and answers.         | None. Your questions and answers are also added to the page as FAQ data that search engines can read.         |
+| Block                       | What it does                                        | Options                                                                                                                                                  |
+| --------------------------- | --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Join button](#join-button) | A button that invites visitors to your Discord.     | **Style** and **Size**, see [Join button](#join-button) below                                                                                            |
+| Links                       | A list or grid of links.                            | **Layout** (**List** or **Grid**), **Show icons**, and per link a **Link URL** and an optional **Icon** image                                            |
+| About                       | A rich text block about your community.             | None, everything is edited on the page                                                                                                                   |
+| Staff team                  | Introduce your team members, with optional buttons. | **Layout** (**Default** or **Compact**, which fits more people in a row), and an **Avatar** and optional **Buttons** per member, see [Buttons](#buttons) |
+| Rules                       | A numbered or plain list of rules.                  | **Numbered**, and sub-rules, see [Rules with sub-rules](#sub-rules)                                                                                      |
+| FAQ                         | Frequently asked questions and answers.             | None. Your questions and answers are also added to the page as FAQ data that search engines can read.                                                    |
 
 **Columns** holds other blocks. Use **Add column** and the remove button to change the number of columns, and **Add block** inside a column to fill it. If you remove a column that still has blocks in it, those blocks move into the neighbouring column instead of being deleted. A Columns block can't go inside another Columns block.
 
@@ -236,9 +245,32 @@ The button text is edited on the page. If you leave it empty, visitors see **Joi
 
 If no invite can be created, for example because the bot is offline, not on your server or not allowed to create invites, visitors see "Couldn't load the invite. Try again." under the button. Nothing else on the page is affected.
 
+### Blocks inside tabs and accordion items {#blocks-in-tabs}
+
+Every tab and every accordion item has its text and can also hold blocks, shown below that text. Use **Add block to tab ...** or **Add block to item ...** in the Structure list, or the **Blocks in this tab** and **Blocks in this item** list in the block's options. Drag blocks between a column, a tab, an item and the top level of the page, as long as the place accepts them. Columns, Tabs and Accordion blocks can't go inside a tab or an item. Once you add the first block to an item that already has text, the text turns into a Text block at the top of that item, so nothing is lost.
+
+### Table of contents {#table-of-contents}
+
+The **Table of contents** block lists the headings of the current page as links, so visitors can jump to a part of it. It lists the headings you write in Text and About blocks (use the **Heading** menu in the text toolbar), plus the titles of Section header and Call to action blocks. The Hero title is not listed. Headings inside tabs and accordion items are found too, and a click on their entry opens that tab or item. The options are:
+
+- **Title** - an optional title above the list.
+- **Levels to list** - **Top level only**, **Down to the second level** or **All levels**.
+- **Numbered** - number the entries.
+- **Include rules** - also list the rules of every Rules block on the page.
+
+![A Table of contents block on a Rules page, with its options for title, levels, numbering and rules.](@site/docs/assets/sites/en/table-of-contents.png)
+
+The color of its links is a [design option](#link-colors).
+
+### Rules with sub-rules {#sub-rules}
+
+In a **Rules** block, a rule can have sub-rules, numbered 1, 1.1 and 1.1.1 when **Numbered** is on. In the rule list, use **Move in one level (make it a subrule)** and **Move out one level** to change the level, or **Add a subrule** to add one under a rule. You can hide the sub-rules of a rule while you work, and **Collapse all** and **Expand all** do it for the whole list.
+
 ### Icon picker {#icon-picker}
 
 Each item in an **Icon grid** can show an icon. Click the **Icon** field to open the picker, search for an icon by name and click it. **None** clears the icon. If you set an image on the same item as well, the image is shown instead of the icon.
+
+Icons are not just for the Icon grid. Buttons in the Hero, Call to action, card and staff team blocks, link rows and the header button can show an icon too. For a button you can also pick whether the icon sits before or after the text. Use the picker the same way.
 
 ## Moving blocks {#moving-blocks}
 
@@ -250,13 +282,62 @@ There are several ways to change the order of your blocks:
 
 Each move is one step you can [undo](#undo-redo).
 
+### Reorder mode {#reorder-mode}
+
+Dragging is not for everyone. Click **Reorder** above a list to switch it into reorder mode. Every row then shows **Move up** and **Move down** buttons, and the button reads **Done reordering** until you click it again. In the Structure list the buttons move a block within its own list. To move a block into another column, tab or item, drag it. The same **Reorder** button is above your pages on the Pages screen, your footer links, your announcement messages and the lists inside a block's options.
+
+![The Pages screen in reorder mode, with Move up and Move down buttons on every page card and a Done reordering button.](@site/docs/assets/sites/en/reorder-mode.png)
+
+To drag with the keyboard, focus the handle and press **Space**. Move with the arrow keys, then press **Space** to drop or **Esc** to cancel. A screen reader announces where the block lands.
+
 ## Inline text editing {#inline-editing}
 
 You edit text right on the page, not in a side panel. Click a title, a label or a paragraph in the preview and type. Press **Enter** to commit, **Esc** to cancel, or click away to save it.
 
-Text that uses Markdown (the Text block, About, FAQ answers, tab and accordion content) works a little differently while you edit: **Enter** starts a new line, and a small floating toolbar gives you **Bold**, **Italic**, **Link**, **Heading 2** and **Heading 3**. Click **Done** or click away to save.
+Text that uses Markdown (the Text block, About, FAQ answers, tab and accordion content) works a little differently while you edit: **Enter** starts a new line, and **Ctrl+Enter** or **Done** saves. A floating toolbar appears with these tools:
+
+- **Bold**, **Italic**, **Strikethrough**, **Inline code** and **Link**.
+- A **Heading** menu with **Heading 1**, **Heading 2**, **Heading 3** and **Normal text**.
+- **Bullet list**, **Numbered list**, **Quote** and **Divider**.
+- **Increase indent** and **Decrease indent**.
+- **Text color**, **Size** and **Font**, plus **Insert image** and **Clear formatting**.
+
+Titles and other short texts get the text color, size and font tools too.
+
+The indent buttons do what fits where your cursor is. In a list item they move the item one level in or out, so you can build nested lists. In a normal paragraph they indent the whole paragraph, up to three steps. They don't apply inside a quote.
+
+If a text uses something the visual editor can't show yet, like a table, custom HTML or a task list, the editor shows the plain source instead and tells you why. **Edit source** and **Visual** in the toolbar switch between the two.
 
 Some blocks note "This block's text is edited directly on the page. Click it in the preview." That is the editor telling you where to click. A few texts only appear in a state the preview never shows, like a countdown's expired message or an image caption before the image is set. Those stay in the right panel.
+
+## Click to style {#click-to-style}
+
+You don't always need the side panel to style something. Select a block, then click the thing you want to change right on the page. A small style box opens next to it. Your change shows on the page as you make it, and a short **Saved** note confirms it. Press **Esc**, click somewhere else or click **Close** to put the box away. The box opens with the first option ready, so you can work with the keyboard too.
+
+While a block is selected, the things you can click have a faint dashed outline that gets stronger when you hover. The logo, the header button's icon and the footer show it all the time. Cards, rows and some buttons get a small round palette chip in a corner instead. Hero, Call to action, Join button and form buttons have one at the corner of the button. For card and staff team buttons and for the header button, you click the button itself.
+
+![The Button style box open next to the Hero buttons, with Button style, Button color and Button font.](@site/docs/assets/sites/en/style-popover.png)
+
+| What you click                                                                                                               | What you can change                                                                                              |
+| ---------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| A button: Hero, Call to action, card and staff team buttons, the Join button, the form's submit button and the header button | **Button style** (**Primary**, **Secondary** or **Outline**), **Button color** and **Button font**.              |
+| A button icon (the same buttons)                                                                                             | **Icon position** (**Before the text** or **After the text**) and **Icon color**, plus the button options above. |
+| An icon in an Icon grid                                                                                                      | **Icon color**.                                                                                                  |
+| The picture of an Image block                                                                                                | **Shape**: **Default**, **Square corners**, **Rounded** or **Circle**.                                           |
+| A picture in a Card grid or an Image gallery                                                                                 | **Style**: **Default**, **Inset** or **Circle**. It applies to all pictures in the block.                        |
+| The avatar of a Quote                                                                                                        | **Shape**: **Default**, **Square corners**, **Rounded** or **Circle**.                                           |
+| The palette chip on a card in a Card grid                                                                                    | **Card color** of that one card.                                                                                 |
+| The palette chip above a Staff team, Rules, Links, FAQ, Accordion or About block                                             | **Color** and **Corners** for all cards in the block. See [Card style](#card-style).                             |
+| The palette chip on a row of a Links block                                                                                   | **Color** and **Font** of that row.                                                                              |
+| The logo image in the header                                                                                                 | **Logo size**: **Small**, **Medium** or **Large**.                                                               |
+| An empty part of the footer                                                                                                  | **Footer colors**: background and text.                                                                          |
+| The **Section style** button in a block's toolbar                                                                            | **Background color**, **Padding**, **Width** and **Corners**. See [Section style](#section-style).               |
+
+Colors are hex colors like `#1a2b3c`. Each color has a reset button such as **Use site color**, **Use block color** or **Default**. It removes your choice, and the item follows the site or the block again. Until you pick a color, the field shows a faded preview of the one it follows. Fonts work the same way with **Use site font**.
+
+Everything in the box is also in the side panel or on the Navigation screen. The box is just the quick way. The header logo and the header button are saved with your navigation. If the navigation has an item that needs fixing first, the box tells you and links to **Open Navigation**.
+
+When you choose an icon color that is hard to see on what is behind it, you get a hint like "This icon color is hard to see on the button. Try a lighter or darker one." For an icon in an Icon grid it says "background" instead of "button". It is only advice. The color is saved either way.
 
 ## Design and theme {#design}
 
@@ -264,15 +345,33 @@ Some blocks note "This block's text is edited directly on the page. Click it in 
 
 Open **Design** in the left strip to change how your whole site looks. Under **Theme**, pick one of the preset themes as a starting point. Themes are grouped into Dark, Light, Gaming, Creative and Premium. Then open **Customize this theme** to fine-tune:
 
-- **Colors** - page background, surfaces, text, primary, secondary, accent, borders and dividers.
+- **Colors** - page background, surfaces, text, primary, secondary, accent, borders and dividers. Two optional link colors sit here as well: **Link color** and **Contents link color**.
 - **Typography** - heading, body and monospace fonts.
-- **Shape & feel** - corner radius, spacing density and shadow style.
+- **Shape & feel** - corner radius, spacing density, shadow style and the three button settings: **Button shape**, **Button color** and **Button font**.
 
-Every change re-skins the live canvas straight away, so you see the result as you go. Use **Reset to theme default** on any value to drop your change. The panel saves on its own, and your design goes live with your next publish.
+Every change re-skins the live canvas straight away, so you see the result as you go. Use **Reset to theme default** on any value to drop your change, or **Reset all customizations** to drop all of them at once. The panel saves on its own, and your design goes live with your next publish.
+
+### Link colors {#link-colors}
+
+**Link color** colors the text of links in the navigation and the footer when you hover them or tab to them. Links in a table of contents use it too. **Contents link color** is for the links in a table of contents only. Pick one that reads well on the background of the contents card. Both are off until you pick a color. Without **Link color** the links use your primary color, and **Use primary color** takes you back to that. **Use link color** removes the contents color, so it follows **Link color** again.
+
+![The Design panel with the Link color and Contents link color rows below the other colors.](@site/docs/assets/sites/en/design-customize.png)
+
+### Buttons {#buttons}
+
+Buttons come in three styles: **Primary**, **Secondary** and **Outline**. You set the style on each button: in a block's options, in the form's **Submit button style**, in the header button's **Button style** on the Navigation screen, or by [clicking the button](#click-to-style). Hero, Call to action, card and staff team blocks each hold a list of **Buttons**, and a card or a staff team member can have a few.
+
+Look and feel are set in layers, and the most specific one wins:
+
+1. **Site-wide** in the Design panel. **Button shape** is **Follow theme**, **Sharp**, **Rounded** or **Pill**. **Button color** applies to every button, including the outline style, while secondary buttons keep their own color. **Button font** applies to every button label. **Use theme color** and **Use theme font** take you back to the theme.
+2. **Per button.** Each button can have its own **Button color** and **Button font**. Until you pick one, the field shows what the button follows. **Use site color** and **Use site font** remove your choice. On a filled button the text switches to black or white by itself so it stays readable. On an outline button the color is used for the border and the text.
+3. **Per row** in a Links block. Each row can have its own **Link color** (**Use block color** to go back) and **Link font**. The color is the fill of that row.
+
+![The Design panel with the Button shape, Button color and Button font rows under Shape & feel.](@site/docs/assets/sites/en/design-buttons.png)
 
 ### Backgrounds {#backgrounds}
 
-The Hero, Text and Call to action blocks have a **Background** option in the right panel. You can choose:
+The Hero, Text and Call to action blocks have a **Background** option at the top of the right panel. Most other blocks have the same option in their [Section style](#section-style) group. You can choose:
 
 - **None** - the block uses your theme.
 - **Solid** - one color.
@@ -281,11 +380,37 @@ The Hero, Text and Call to action blocks have a **Background** option in the rig
 - **Pattern** - dots, grid, waves or diagonal lines in a color you pick.
 - **Animated** - a slowly moving gradient of the colors you pick.
 
+### Card style {#card-style}
+
+Six blocks show their entries as cards: **Staff team**, **Rules**, **Links**, **FAQ**, **Accordion** and **About**. Each has three options in the right panel that apply to every card in the block:
+
+- **Cards color** - the card background. Text turns black or white by itself to stay readable on it.
+- **Corner radius** - **Match theme**, **None**, **Small**, **Medium** or **Large**. In a Links block, **Match theme** follows your button shape.
+- **Card border** - switch the outline off to get cards without one.
+
+Click the palette chip above the block to change the color and the corners on the page. The border switch is in the panel only. The **Card grid** works a little differently: every card has its own color chip, and the block has its own border and corner options.
+
+### Section style {#section-style}
+
+Section style changes the area around a block's content. Select a block and click the **Section style** button in its toolbar (the small sliders icon, next to the move buttons). A box opens with:
+
+- **Background color** - a solid color. A gradient, image or pattern is set in the side panel. The box says **Custom background** when one is set, and leaves it alone.
+- **Padding** - **Default**, **None**, **Small**, **Medium** or **Large**.
+- **Width** - **Default**, **Narrow**, **Wide** or **Full width**.
+- **Corners** - **Square**, **Small**, **Medium** or **Large**. Rounded corners turn the section into a panel with a margin at the sides.
+
+![The Section style box open on an About block, with Background color, Padding, Width and Corners.](@site/docs/assets/sites/en/section-style.png)
+
+The side panel has the same options in a **Section style** group at the bottom, as **Background**, **Vertical padding**, **Content width** and **Section corners**. **Default** keeps the block's own spacing and width. A page set to a compact width still limits how wide the content gets.
+
+Text color adjusts to a solid background only on a few blocks (headings, quotes and the Join button), so check that your text stays readable. Spacer, Divider, Image and Table of contents don't have Section style, and neither do blocks inside columns, tabs or accordion items in the panel.
+
 ## Footer & bar {#footer-and-bar}
 
 Open **Footer & bar** in the left strip for the parts every page shares:
 
 - **Footer** - **Social links** (pick a platform and paste the address) and extra **Footer links**, shown at the bottom of every page. The platforms you can pick are **Discord**, **Twitter**, **YouTube**, **Twitch**, **Instagram**, **TikTok**, **GitHub** and **Website**, and each shows as its icon. Only links that start with `https://` or `http://` show up on your site. Footer changes go live with your next publish.
+- **Footer colors** - give the footer its own **Background** and **Text** color. The rest of the page keeps your design's colors, and **Default** follows the design. If two colors are hard to read together, a note shows the contrast and recommends at least 4.5:1. You can still save. You can also click an empty part of the footer in the preview to change the colors there.
 - **Announcement bar** - a strip above your navigation for one short message. Unlike almost everything else, it goes live on its own, without publishing your site again. See [Announcement bar](/docs/sites/small-features#announcement-bar).
 
 Under your footer, every site also shows a small SCNX bar with a few fixed links. See [Branding](/docs/sites/intro#branding).
@@ -305,12 +430,24 @@ If the live preview is unavailable, the editor drops into a fallback mode. You s
 There is no Save button. The editor saves the current page on its own a couple of seconds after you stop typing. The chip in the top bar tells you where things stand:
 
 - **Saved** - everything is stored.
-- **Saving...** - a save is in progress.
+- **Saving…** - a save is in progress.
 - **Needs attention** - a save could not go through. Click the chip to see why.
+- **Conflict** - the page was changed somewhere else. See [Changed somewhere else](#save-conflict).
 
 "Needs attention" happens when a block is missing required information, when your text did not pass our automatic content review, or when we could not reach the server. Autosave for that page pauses until it is sorted, but your changes stay safely in the editor in the meantime. Fill in what is missing or fix the flagged text and saving continues on its own. If the server could not be reached, the editor tries again by itself, or you can click **Try again now**.
 
 If you switch pages or leave the editor while a page could not be saved, the editor asks before it discards those changes.
+
+### Changed somewhere else {#save-conflict}
+
+If someone saves the same page after you opened it, for example a teammate or you in another tab, autosave stops so their version isn't lost. Your edits stay safe in the editor, the chip says **Conflict**, and a **Save conflict** box asks what to do:
+
+- **Load the newest version** - discards your changes to this page and loads the version that was saved elsewhere.
+- **Overwrite with my version** - replaces the changes made elsewhere with your version.
+
+![The Save conflict window with the buttons Load the newest version and Overwrite with my version.](@site/docs/assets/sites/en/save-conflict.png)
+
+If you close the box without choosing, saving stays paused. Click the chip and **Choose what to do** to get the question back. The [publish popover](#publish) also asks you to choose a version before you publish. Blog posts have the same protection.
 
 ## Undo and redo {#undo-redo}
 

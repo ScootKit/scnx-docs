@@ -7,6 +7,10 @@ sidebar_label: "Formulare"
 
 # Formulare
 
+<EarlyAccessBanner
+    feature="SCNX Sites"
+    description="SCNX Sites ist eine Early-Access-Vorschau - verfügbar für Server, deren Besitzer oder ein Trusted Admin das Early-Access-Perk der ScootKit Membership besitzt. Die Funktion wird anhand von Feedback weiterentwickelt, und die Membership schaltet sie frei. Dein SCNX-Tarif ist davon unabhängig und bleibt unverändert." />
+
 :::caution Diese Dokumentation ändert sich während der Beta
 SCNX Sites befindet sich in der aktiven Beta-Phase, und wir ändern dabei laufend eine Menge. Sobald der aktuelle Beta-Zyklus abgeschlossen ist, überarbeiten wir diese Dokumentation - bis dahin können einzelne Details auf dieser Seite veraltet sein.
 :::
@@ -30,12 +34,26 @@ Die Seite **Formulare** braucht Bearbeitungszugriff auf die Website, auch nur zu
 
 Ein Formular erscheint erst auf deiner Website, wenn du einen Formular-Block auf eine Seite setzt und es dort auswählst. Hast du noch kein Formular gebaut, führt dich die Auswahl im Block mit **Leg eins unter Formulare an** zu **Formulare**.
 
-Die Auswahl **Formular** im Block zeigt dir auch, wenn mit dem gewählten Formular etwas nicht stimmt:
+### Der Formular-Block {#form-block}
+
+In der Option **Formular** des Blocks wählst du, welches Formular angezeigt wird. Die Auswahl zeigt dir auch, wenn mit dem gewählten Formular etwas nicht stimmt:
 
 - Ein Formular, das du geschlossen hast, zeigt "(geschlossen)" hinter seinem Namen, zum Beispiel "Bewerbung (geschlossen)". Der Block bleibt auf deiner Seite, und Besucher sehen, dass das Formular geschlossen ist. Siehe [Ein Formular öffnen und schließen](#open-close).
 - Ein Formular, das du gelöscht hast, erscheint als "Gelöschtes Formular" mit einem Code dahinter. Besucher sehen "Dieses Formular ist gerade nicht verfügbar." Wähle ein anderes Formular oder entferne den Block und veröffentliche danach.
 
-Der Formular-Block hat außerdem zwei eigene, optionale Texte: **Absenden-Button** (die Beschriftung des Buttons) und **Danke-Nachricht** (was Besucher nach dem Absenden sehen). Hat der Footer deiner Website einen Discord-Link, erscheint unter der Danke-Nachricht auch ein Link **Tritt unserem Discord-Server bei**.
+Außerdem hat der Block ein paar eigene Optionen:
+
+- **Absenden-Button** - die Beschriftung des Buttons. Du kannst sie auch direkt auf der Seite anklicken und ändern.
+- **Stil des Senden-Buttons** - **Primär**, **Sekundär** oder **Umriss**. Primär ist die Voreinstellung.
+- **Farbe des Senden-Buttons** - deine eigene Farbe als Hex-Code, zum Beispiel `#1a2b3c`. Mit **Farbe der Website verwenden** nimmst du sie wieder weg.
+- **Schrift des Senden-Buttons** - eine eigene Schrift für die Beschriftung des Buttons. Mit **Schrift der Website verwenden** nimmst du sie wieder weg.
+- **Danke-Nachricht** - was Besucher nach dem Absenden sehen.
+
+Lässt du Farbe und Schrift unberührt, folgt der Button der **Button-Farbe** und der **Button-Schrift** aus dem Design deiner Website (ein sekundärer Button behält seine eigene Farbe). Deine eigenen Einstellungen ändern nur diesen einen Button. Du kannst im Editor auch direkt den Senden-Button anklicken. Dann öffnet sich ein Popover **Senden-Button** mit denselben Reglern für Stil, Farbe und Schrift.
+
+Hat der Footer deiner Website einen Discord-Link, erscheint unter der Danke-Nachricht auch ein Link **Tritt unserem Discord-Server bei**.
+
+### Die Tabs eines Formulars {#tabs}
 
 Jedes Formular hat drei Tabs: **Fragen**, **Einstellungen** und **Antworten**. Mit **Alle Formulare** kommst du zurück zur Liste.
 
@@ -51,7 +69,7 @@ Jede Frage hat eine **Art**:
 | **Mehrfachauswahl** | Beliebig viele Optionen aus einer von dir festgelegten Liste ankreuzen. |
 | **Ja / Nein**       | Eine einfache Ja-oder-Nein-Wahl.                                        |
 
-Für jede Frage kannst du festlegen, ob sie **Muss ausgefüllt werden**, und für Textantworten eine Grenze bei **Max. Zeichen** setzen. Fragen mit **Eine Auswahl** und **Mehrfachauswahl** brauchen mindestens eine Auswahlmöglichkeit, und jede muss sich von den anderen unterscheiden. Mit den Pfeilen schiebst du eine Frage nach oben oder unten.
+Für jede Frage kannst du festlegen, ob sie ein **Pflichtfeld** ist, und für Textantworten eine Grenze bei **Max. Zeichen** setzen. Fragen mit **Eine Auswahl** und **Mehrfachauswahl** brauchen mindestens eine Auswahlmöglichkeit, und jede muss sich von den anderen unterscheiden. Mit den Pfeilen schiebst du eine Frage nach oben oder unten.
 
 Wenn du die Fragen änderst, ändert das nichts an Antworten, die du schon hast. Jede Antwort behält den Fragetext, unter dem sie abgegeben wurde.
 
@@ -166,18 +184,18 @@ Unter jedem Formular sehen Besucher einen kurzen Hinweis, wer ihre Antworten bek
 
 ### Worum du dich kümmern solltest {#your-part}
 
-- **Verlinke deine Datenschutzerklärung.** Geh zu **Einstellungen** und füll die Karte **Rechtliche Angaben** aus. Deine **Datenschutzerklärung** erscheint im Footer deiner Website und bei jedem Formular. Dein **Kontakt für Datenfragen** (eine E-Mail-Adresse oder ein Link) erscheint nur bei deinen Formularen, nie im Footer. Wir schreiben diese Texte nicht für dich, verlinke also, was du schon hast. Änderungen hier wirken sofort, ohne erneutes Veröffentlichen.
+- **Verlinke deine Datenschutzerklärung.** Geh zu **Einstellungen** und füll die Karte **Rechtliche Angaben** aus. Deine **Datenschutzerklärung** erscheint im Footer deiner Website und bei jedem Formular. Verlinke deine eigenen Seiten: Links auf Seiten von ScootKit oder SCNX werden nicht akzeptiert. Dein **Kontakt für Datenfragen** (eine E-Mail-Adresse oder ein Link) erscheint nur bei deinen Formularen, nie im Footer. Wir schreiben diese Texte nicht für dich, verlinke also, was du schon hast. Änderungen hier wirken sofort, ohne erneutes Veröffentlichen.
 - **Erwähne die Spamschutz-Prüfung** in deiner Datenschutzerklärung, wenn sie die Dienste aufzählt, die deine Website nutzt.
 - **Frag nur, was du brauchst**, und halte die Aufbewahrung so kurz, wie es für dich passt.
 - **Achte auf Kopien.** Antworten, die du als CSV exportierst oder in Discord bekommst, liegen außerhalb unserer automatischen Löschung.
 - **Kümmere dich um Anfragen von Besuchern**, zum Beispiel wenn jemand möchte, dass du seine Antwort löschst. Einzelne Antworten löschst du im [Antworten-Eingang](#inbox).
 
-Hat deine Website mindestens ein Formular und keine verlinkte Datenschutzerklärung, erinnern wir dich auf der Seite **Formulare** und beim Veröffentlichen daran. Das ist nur eine Erinnerung: du kannst trotzdem ohne veröffentlichen.
+Hat deine Website mindestens ein Formular und keine verlinkte Datenschutzerklärung, erinnern wir dich auf der Seite **Formulare** und im Veröffentlichen-Popover daran. Hat deine Website weder ein Impressum noch eine Datenschutzerklärung, kommt außerdem beim Klick auf **Veröffentlichen** ein [Hinweis zu rechtlichen Angaben](/docs/sites/publishing#legal-reminder). Das sind nur Erinnerungen: du kannst trotzdem ohne veröffentlichen.
 
 ## Was live ist und was veröffentlicht werden muss {#live}
 
 Formulare selbst sind live. Ihre Fragen und Einstellungen wirken sofort, genauso deine Wahl beim **Bot-Schutz** und deine **Rechtlichen Angaben**. Du musst deine Website **nicht** erneut veröffentlichen, nachdem du ein Formular geändert, geöffnet oder geschlossen oder seine Fragen bearbeitet hast.
 
-Der **Formular**-Block gehört aber zu deiner Seite. Den Block auf eine Seite zu setzen, ihn zu entfernen oder den Text bei **Absenden-Button** oder **Danke-Nachricht** zu ändern, erscheint auf deiner Live-Website erst, nachdem du [veröffentlichst](/docs/sites/publishing).
+Der **Formular**-Block gehört aber zu deiner Seite. Den Block auf eine Seite zu setzen, ihn zu entfernen oder den Text, den Stil, die Farbe oder die Schrift des **Absenden-Buttons** oder die **Danke-Nachricht** zu ändern, erscheint auf deiner Live-Website erst, nachdem du [veröffentlichst](/docs/sites/publishing). Das Gleiche gilt für die **Button-Farbe** und die **Button-Schrift** in deinem Design.
 
 Löschst du ein Formular, das noch auf einer Seite steht, bleibt der Block stehen, die Auswahl zeigt "Gelöschtes Formular", und Besucher sehen "Dieses Formular ist gerade nicht verfügbar." Entferne den Block oder wähle ein anderes Formular und veröffentliche danach.

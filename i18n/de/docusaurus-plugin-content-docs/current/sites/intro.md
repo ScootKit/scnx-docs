@@ -7,21 +7,17 @@ sidebar_label: "SCNX Sites"
 
 # SCNX Sites
 
+<EarlyAccessBanner
+    feature="SCNX Sites"
+    description="SCNX Sites ist eine Early-Access-Vorschau - verfügbar für Server, deren Besitzer oder ein Trusted Admin das Early-Access-Perk der ScootKit Membership besitzt. Die Funktion wird anhand von Feedback weiterentwickelt, und die Membership schaltet sie frei. Dein SCNX-Tarif ist davon unabhängig und bleibt unverändert." />
+
 :::caution Diese Dokumentation ändert sich während der Beta
 SCNX Sites befindet sich in der aktiven Beta-Phase, und wir ändern dabei laufend eine Menge. Sobald der aktuelle Beta-Zyklus abgeschlossen ist, überarbeiten wir diese Dokumentation - bis dahin können einzelne Details auf dieser Seite veraltet sein.
 :::
 
 SCNX Sites macht aus deiner Discord-Community eine echte Website. Du bekommst eine öffentliche Startseite mit deiner eigenen Adresse, gebaut aus fertigen Blöcken in einem visuellen Editor. Du musst nichts programmieren und nichts selbst hosten.
 
-Eine Website ist eine tolle Landingpage für neue Mitglieder und ein Zuhause für die, die schon da sind. Füge einen Beitritts-Button hinzu, stelle dein Team vor, liste deine Regeln auf, sammle Bewerbungen über ein Formular, poste Neuigkeiten und zeige deine kommenden Discord-Events.
-
-:::info Sites ist in einer geschlossenen Beta
-Der Website-Builder wird gerade für ausgewählte Server freigeschaltet. Wenn du den Sites-Bereich öffnest und "Sites ist hier nicht verfügbar" siehst, ist die Funktion für deinen Server noch nicht aktiviert.
-:::
-
-Auf diesem Bildschirm kannst du auf **Benachrichtige mich zu Sites** klicken. Wir schicken dir zuerst eine Bestätigungsmail an die Adresse deines Kontos. Sobald du sie bestätigt hast, schreiben wir dir, wenn Sites für mehr Server freigeschaltet wird.
-
-Sobald Sites für deinen Server freigeschaltet ist, erinnert dich ein kurzer Hinweis oben auf den Sites-Bildschirmen (außerhalb des Editors) daran, dass es sich um eine Beta handelt. Über den Link **Sende uns Feedback** kommst du zu unserer Feedback-Seite. Dort kannst du uns sagen, was gut läuft, was nicht und was dir fehlt.
+Eine Website ist eine tolle Landingpage für neue Mitglieder und ein Zuhause für die, die schon da sind. Füge einen Beitritts-Button hinzu, stelle dein Team vor, liste deine Regeln auf, sammle Bewerbungen über ein Formular und poste Neuigkeiten.
 
 ## Was du bauen kannst {#what-you-can-build}
 
@@ -31,7 +27,6 @@ Sobald Sites für deinen Server freigeschaltet ist, erinnert dich ein kurzer Hin
 - Eine **Regelseite**, eine **Über-uns-Seite** und eine **Team-Seite**, alle mit gemeinsamem Menü und Fußbereich.
 - **Formulare** für Team-Bewerbungen, Event-Anmeldungen oder Kontaktanfragen, deren Antworten in deinem Dashboard landen.
 - Einen **Blog** für Ankündigungen und Updates, mit eigener `/blog`-Seite und einem RSS-Feed.
-- Einen **Events**-Bereich, der deine kommenden geplanten Discord-Events automatisch anzeigt.
 - Eine kompakte **Link-in-Bio**-Seite für Creator.
 
 ## So funktioniert es {#how-it-works}
@@ -40,9 +35,39 @@ Deine Seiten baust du im **Editor**, einem bildschirmfüllenden Arbeitsbereich i
 
 Jede Website hat eine kostenlose Adresse, die auf `scnx.site` endet, zum Beispiel `my-community.scnx.site`. Du kannst später auch [deine eigene Domain verbinden](/docs/sites/custom-domains).
 
+Du kannst selbst an deiner Website arbeiten oder deinem KI-Assistenten sagen, was du dir wünschst, und ihn die Änderungen als Entwurf vorbereiten lassen. Siehe [Sites im MCP Connector](/de/docs/custom-commands/mcp#sites).
+
+## Wer Sites nutzen kann {#access}
+
+Sites gehört zu Early Access, den es mit unserer [Mitgliedschaft](https://membership.scootkit.com/de) gibt. Ein Server hat Sites, wenn sein Eigentümer oder einer seiner Trusted Admins Early Access hat. Server, die Sites schon in der Beta bekommen haben, behalten es.
+
+Der Eintrag **Sites** erscheint in der Seitenleiste jedes Servers, für Eigentümer, Co-Owner und Trusted Admins mit einer Websites-Berechtigung. Auf einem Server ohne Sites öffnet er eine Seite, die erklärt, was Sites ist, und auf die Mitgliedschaft verlinkt. Siehst du dort **Über Sites benachrichtigen**, kannst du darauf klicken und bekommst eine E-Mail, sobald Sites für mehr Server geöffnet wird. Wir schicken dir zuerst eine Bestätigungsmail an die Adresse deines Kontos. E-Mails bekommst du erst, wenn du sie bestätigt hast.
+
+![Die Sites-Seite eines Servers ohne Sites mit einem Button zu den Mitgliedschaften und dem Button Über Sites benachrichtigen.](@site/docs/assets/sites/de/upsell.png)
+
+Sobald Sites für deinen Server freigeschaltet ist, erinnert dich ein kurzer Hinweis oben auf den Sites-Bildschirmen (außerhalb des Editors) daran, dass es sich um eine Beta handelt. Über den Link **Sende uns Feedback** kommst du zu unserer Feedback-Seite. Dort kannst du uns sagen, was gut läuft, was nicht und was dir fehlt.
+
+### Wenn dein Server den Zugang verliert {#access-lost}
+
+Endet Early Access und dein Server hat Sites nicht mehr, bleibt deine Website online, und Besucher sehen sie weiterhin. Im Dashboard erscheint ein Hinweis mit dem Titel **Sites ist für diesen Server nicht mehr enthalten**, und deine Website wechselt in einen Verwaltungsmodus. Du kannst weiterhin:
+
+- deine Website im Dashboard ansehen,
+- deine rechtlichen Angaben aktualisieren,
+- eigene Domains entfernen,
+- Blogbeiträge zurückziehen,
+- die Website löschen.
+
+Du kannst keine Website erstellen, keine Seiten bearbeiten, keine Einstellungen ändern, nicht veröffentlichen und keine Domains verbinden. Auch dein KI-Assistent kann deine Website dann nicht mehr ändern. Die Buttons dafür sind gesperrt. Um wieder zu bearbeiten und zu veröffentlichen, hol dir eine Mitgliedschaft, die Sites enthält. Der Hinweis führt direkt dorthin.
+
+![Die Sites-Übersicht mit dem Hinweis, dass Sites für diesen Server nicht mehr enthalten ist, und dem Button Editor öffnen (nur ansehen).](@site/docs/assets/sites/de/manage-only.png)
+
+### Wenn wir deinen Zugang nicht prüfen können {#access-unavailable}
+
+Manchmal können wir gerade nicht prüfen, ob dein Server Sites hat, zum Beispiel weil unser Mitgliedschaftsdienst nicht antwortet. Die Sites-Seiten zeigen dann **Wir konnten deinen Sites-Zugang gerade nicht prüfen**. Ansehen funktioniert weiterhin, Änderungen sind pausiert. Es ist nichts verloren gegangen. Klick auf **Erneut versuchen** oder komm in einer Minute wieder.
+
 ## Deine Website erstellen {#create}
 
-Öffne **Sites** in der Seitenleiste deines Servers im [SCNX-Dashboard](https://scnx.app) und klicke auf **Website erstellen**. Dafür brauchst du Bearbeitungsrechte für die Website (siehe [Wer eine Website bearbeiten kann](#permissions)). Der Assistent hat vier kurze Schritte:
+Öffne **Sites** in der Seitenleiste deines Servers im [SCNX-Dashboard](https://scnx.app) und klicke auf **Website erstellen**. Dafür brauchst du die Berechtigung **Website bearbeiten & veröffentlichen** (siehe [Wer eine Website bearbeiten kann](#permissions)). Der Assistent hat vier kurze Schritte:
 
 1. **Name & Adresse.** Gib deiner Website einen Namen (den du später in den Einstellungen ändern kannst) und wähle ihre Adresse. Solange du keine eigene eintippst, schlagen wir eine Adresse auf Basis des Namens vor. Die Adresse muss 3 bis 63 Buchstaben, Zahlen und Bindestriche haben und mit einem Buchstaben oder einer Zahl beginnen und enden. Ein paar Wörter sind reserviert, und der Assistent sagt dir sofort, wenn du eins davon gewählt hast. Ob jemand anderes die Adresse schon benutzt, erfährst du, wenn du auf **Website erstellen** klickst. Dann bringt dich der Assistent zurück zu diesem Schritt, damit du eine andere wählen kannst. Wenn mehr als eine **Adress-Endung** angeboten wird, wählst du sie auch hier.
 2. **Vorlage.** Starte mit einer fertigen Vorlage oder mit einer leeren Seite (**Leer**) und bau alles selbst. Siehe [Vorlagen](#templates) weiter unten.
@@ -92,7 +117,7 @@ Ganz unten im Bereich führt **Mehr Informationen in unseren Docs** zurück zu d
 
 ### Die Übersicht {#overview}
 
-Die Übersichtskarte zeigt die Adresse deiner Website, ihren Status (**Entwurf**, **Veröffentlicht** oder **Deaktiviert**) und wann du zuletzt veröffentlicht hast. **Editor öffnen** bringt dich in den Arbeitsbereich. Wenn du nur ansehen darfst, heißt der Button **Editor öffnen (nur ansehen)**.
+Die Übersichtskarte zeigt die Adresse deiner Website, ihren Status (**Entwurf**, **Veröffentlicht** oder **Deaktiviert**) und wann du zuletzt veröffentlicht hast. **Editor öffnen** bringt dich in den Arbeitsbereich. Wenn du dich nur umsehen kannst, heißt der Button **Editor öffnen (nur ansehen)**.
 
 ![Die Sites-Übersicht mit Adresse, Status und der Liste Bevor du live gehst](@site/docs/assets/sites/de/overview.png)
 
@@ -103,15 +128,22 @@ Unter der Karte zeigt die Liste **Bevor du live gehst** alles, was du dir noch a
 - dein Menü ist leer,
 - der Wartungsmodus ist aktiv.
 
+Kannst du den KI-Assistenten für diesen Server nutzen, verlinkt eine Karte unter der Liste auf die Seite [KI-Assistent](/de/docs/custom-commands/mcp#sites).
+
 ## Wer eine Website bearbeiten kann {#permissions}
 
-Der Zugriff auf eine Website richtet sich nach den Website-Berechtigungen deines Servers. Server-Eigentümer und Co-Owner haben immer vollen Zugriff. Alle anderen brauchen die Berechtigung Websites, in einer von drei Stufen:
+Server-Eigentümer und Co-Owner haben immer vollen Zugriff. Alle anderen bekommen Zugriff über die **Websites**-Berechtigungen, die ein Eigentümer ihnen bei den [Trusted Admins](/de/docs/scnx/guilds/trusted-admins#permissions) gibt:
 
-- **Ansehen** erlaubt es, Übersicht, Seiten, Domains, Einstellungen und Statistiken zu öffnen und den Editor im schreibgeschützten Modus **Nur ansehen** zu nutzen. Man kann sich umsehen und den Versionsverlauf lesen, aber nichts ändern.
-- **Bearbeiten** erlaubt es, Seiten zu bauen und zu bearbeiten, Design und Fußbereich zu ändern, die Navigation zu bauen, Blog-Beiträge zu schreiben, Formulare und Weiterleitungen zu verwalten, die Website-Einstellungen zu ändern und zu veröffentlichen. Die Einträge Navigation, Blog und Formulare erscheinen nur mit Bearbeitungsrechten.
-- **Admin** wird für die heiklen Aktionen gebraucht: eine eigene Domain verbinden oder entfernen, Formulare samt Antworten löschen, auf eine frühere Version zurücksetzen, den Vorschau-Link zurücksetzen und die ganze Website löschen.
+- **Administrator der Website** kann alles, auch eigene Domains, Zurücksetzen und das Löschen der Website.
+- **Website bearbeiten & veröffentlichen** kann Seiten bauen und bearbeiten, Design und Fußbereich ändern, die Navigation bauen, Blogbeiträge schreiben, Formulare und Weiterleitungen verwalten, die Website-Einstellungen ändern und veröffentlichen. Dasselbe geht über den [KI-Assistenten](/de/docs/custom-commands/mcp#sites). Die Einträge Navigation, Blog und Formulare erscheinen nur mit dieser Berechtigung.
+- **Blogbeiträge schreiben** ist für alle, die nur Neuigkeiten posten. Sie sehen den Eintrag **Blog** und können Beiträge schreiben, bearbeiten, veröffentlichen und löschen sowie Autoren, Kategorien und Tags verwalten. Seiten, Design, Einstellungen und Domains können sie nicht ändern, und Navigation und Formulare sehen sie nicht. Siehe [Blog & Ankündigungen](/docs/sites/blog).
+- **Domains, Zurücksetzen & Löschen** kann eigene Domains verbinden und entfernen, auf eine frühere Version zurücksetzen, den Vorschau-Link zurücksetzen und die ganze Website löschen. Bearbeiten ist darin nicht enthalten, vergib sie also zusätzlich zu **Website bearbeiten & veröffentlichen**, wenn jemand beides braucht. Formulare samt Antworten zu löschen, geht nur mit beiden.
 
-Wenn du etwas nicht tun kannst, brauchst du wahrscheinlich eine höhere Stufe. Frag einen Server-Admin, der sie hat.
+Wer mindestens eine davon hat, kann sich umsehen: Übersicht, Seiten, Domains, Einstellungen und Statistiken öffnen, den Editor im schreibgeschützten Modus **Nur ansehen** nutzen und den Versionsverlauf lesen. Nur ändern können sie nichts.
+
+Andere Seiten dieser Doku nutzen Kurzformen dafür. **Ansichtszugriff** heißt: irgendeine Websites-Berechtigung. **Bearbeitungszugriff** heißt: **Website bearbeiten & veröffentlichen** (oder **Administrator der Website**). **Admin-Zugriff** heißt: **Domains, Zurücksetzen & Löschen** (oder **Administrator der Website**).
+
+Wenn du etwas nicht tun kannst, fehlt dir wahrscheinlich eine andere Berechtigung. Frag den Server-Eigentümer oder einen Co-Owner.
 
 ## Branding {#branding}
 
@@ -132,7 +164,7 @@ Das richtet sich automatisch nach dem Tarif deines Servers. Du musst nichts eins
 - [Eigene Domains](/docs/sites/custom-domains) - verbinde deine eigene Domain.
 - [Formulare](/docs/sites/forms) - sammle Bewerbungen und Kontaktanfragen.
 - [Blog & Ankündigungen](/docs/sites/blog) - poste Neuigkeiten mit eigener Seite und RSS-Feed.
-- [Events](/docs/sites/events) - zeige deine kommenden Discord-Events.
+- [Events](/docs/sites/events) - der Events-Block, der vorerst pausiert ist.
 - [Ankündigungsleiste, Weiterleitungen & Link-in-Bio](/docs/sites/small-features) - kleinere Funktionen für deine Website.
 - [Einstellungen](/docs/sites/settings) - Name, Teilen, rechtliche Angaben, Wartungsmodus und Branding.
 - [Statistiken](/docs/sites/analytics) - Seitenaufrufe, Traffic-Quellen, Kampagnen und Formular-Conversion.

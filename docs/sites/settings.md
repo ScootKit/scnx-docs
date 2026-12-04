@@ -7,6 +7,10 @@ sidebar_label: "Settings"
 
 # Settings {#settings}
 
+<EarlyAccessBanner
+    feature="SCNX Sites"
+    description="SCNX Sites is an early-access preview - available for servers whose owner or a trusted admin has the ScootKit Membership Early Access perk. The feature is still evolving based on feedback, and Membership is what unlocks it. Your SCNX plan is separate and unchanged." />
+
 :::caution This documentation is changing during the beta
 SCNX Sites is in active beta, and we're changing a lot of things as we go. We'll be reworking this documentation once the current beta cycle wraps up, so some details on this page may be outdated in the meantime.
 :::
@@ -17,7 +21,7 @@ You find **Settings** in the Sites menu in your server's dashboard, next to **Ov
 
 **Settings** holds everything about your site that is not a page and not its look. It is split into cards, in this order: **General**, **Search & sharing**, **Legal information**, **Bot protection**, **Maintenance mode**, **Branding** and **Danger zone**.
 
-Each card has its own **Save** button, so nothing changes until you save that card. Everyone with access to the site can open this page. Changing a card needs edit access, and deleting the site needs admin access.
+Each card has its own **Save** button, so nothing changes until you save that card. Everyone with access to the site can open this page. Changing a card needs the **Edit & publish website** permission, and deleting the site needs **Domains, rollback & delete** (or **Website Administrator**). See [Who can edit a site](/docs/sites/intro#permissions). If your server has lost its Sites access, only **Legal information** and the **Danger zone** still work. See [If your server loses access](/docs/sites/intro#access-lost).
 
 :::note Some settings need a publish
 **General** and **Search & sharing** are part of your site's draft. After you save them, your changes reach visitors with your next [publish](/docs/sites/publishing#publish). Everything else on this page, including the share card switch, takes effect as soon as you save. See [what needs a publish and what is live](/docs/sites/publishing#snapshot) for the full list.

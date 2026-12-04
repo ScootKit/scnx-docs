@@ -1,10 +1,14 @@
 ---
 sidebar_position: 5
 title: Blog & announcements
-description: Write posts for your SCNX site - drafts, scheduling, cover images, the /blog page, RSS, the Latest posts block and Discord announcements.
+description: Write posts for your SCNX site - the post editor, drafts and scheduling, authors, categories and tags, the /blog page, RSS, the Latest posts block and Discord announcements.
 ---
 
 # Blog & announcements
+
+<EarlyAccessBanner
+    feature="SCNX Sites"
+    description="SCNX Sites is an early-access preview - available for servers whose owner or a trusted admin has the ScootKit Membership Early Access perk. The feature is still evolving based on feedback, and Membership is what unlocks it. Your SCNX plan is separate and unchanged." />
 
 :::caution This documentation is changing during the beta
 SCNX Sites is in active beta, and we're changing a lot of things as we go. We'll be reworking this documentation once the current beta cycle wraps up, so some details on this page may be outdated in the meantime.
@@ -23,6 +27,10 @@ Open **Blog** in the Sites menu of your dashboard. It is split into five tabs:
 - **Categories & tags** - your categories, and tools to tidy up tags. See [Categories](#categories) and [Tags](#tags).
 - **Display** - **Blog layout** and **Post page extras**. See [Layouts](#layouts) and [The post page](#post-page).
 - **Announcements** - **Announce new posts on Discord**. See [Discord announcements](#announcements).
+
+:::note Blog-only access
+If someone on your server has the **Write blog posts** permission, they can work with posts, authors, categories and tags. The **Display** and **Announcements** tabs are for people who can change the site settings.
+:::
 
 ### The Posts tab {#posts-tab}
 
@@ -52,50 +60,81 @@ Click **New post** to start a new post.
 
 ## Writing a post {#write}
 
-![The post editor with the title, the formatting bar and the Markdown text](@site/docs/assets/sites/en/post-editor.png)
+![The post editor with the title, the formatting bar and the text, and the Post settings panel open on the right](@site/docs/assets/sites/en/post-editor.png)
 
 The post editor is a full-screen writing page with nothing else in the way. From top to bottom:
 
 1. **Cover image** - optional. Pick a picture from your server's image library. You can replace or remove it later.
 2. **Post title** - the headline of your post.
-3. **The formatting bar** - **Bold**, **Italic**, **H2**, **H3**, **Link**, **Image**, **Bulleted list**, **Numbered list** and **Quote**. Each button wraps the text you selected, or inserts the formatting where your cursor is. It stays at the top of the screen while you scroll.
-4. **Your text** - written in Markdown. The box grows as you write.
+3. **The formatting bar** - **Bold**, **Italic**, headings, **Link**, **Insert image**, lists, indent, **Quote** and more. It stays at the top of the screen while you scroll.
+4. **Your text** - you write it the way it will look, with no code in the way. The box grows as you write.
 
 Shortcuts: **Ctrl+B** (bold), **Ctrl+I** (italic) and **Ctrl+K** (link). On a Mac, use **Cmd** instead of **Ctrl**.
 
 A few things to know about the text:
 
-- **Images** come from your server's image library. Use the **Image** button to pick one. Images from other websites are removed from the post.
+- **Formatting** - besides the basics, you can add strikethrough, inline code, code blocks, dividers and tables. You can also change the **Text color**, the **Size** and the **Font** of any text, and remove all of it again with **Clear formatting**.
+- **Headings** - the heading menu offers **Heading 1**, **Heading 2** and **Heading 3**. Your post title is the main heading of the page, so these are section headings below it.
+- **Lists** - **Bulleted list** and **Numbered list** can be nested. Use **Increase list indent** and **Decrease list indent** to move an item in or out. On a normal paragraph, the same indent buttons indent the whole paragraph.
+- **Images** come from your server's image library. Use **Insert image** to pick one, and add a **Picture description** for screen readers. Images from other websites are removed from the post.
 - **Links** must start with `https://`, `http://` or `mailto:`. On your site, they open in a new tab.
-- **Headings**: your post title is the main heading of the page, so a `#` heading in your text shows up as a section heading.
 - If a post gets very long, a counter appears under the text and turns red when you are over the limit.
+
+### Source view {#source-view}
+
+If a post contains something the visual editor can't show yet, like a table you pasted in or custom HTML, the editor opens the plain Markdown text instead and tells you why. You can switch between the two yourself with **Edit source** and **Visual**. In the source view, **Ctrl+K** adds a link, and **Tab** and **Shift+Tab** nest and un-nest list items.
+
+If some formatting can't be saved exactly the way it looks, we show you the source so you can check it first. Nothing gets rewritten behind your back.
+
+### Colors and styling in the title and excerpt {#title-styling}
+
+The title and the excerpt have a small formatting bar of their own. Click into the field, and you can change the **Text color**, the **Size** and the **Font**, or use **Clear formatting**. The counter under the field counts the formatting too, so a heavily styled title has less room.
+
+Your styling shows on the post page, on the blog cards and in the previous/next links. In your RSS feed, in Discord announcements, in the browser tab and in link previews, the title and excerpt show as plain text.
 
 ### Saving happens on its own {#autosave}
 
 You don't need to save. The editor saves a moment after you stop typing, and the top bar tells you how it went:
 
-| Top bar shows                         | What it means                                                                    |
-| ------------------------------------- | -------------------------------------------------------------------------------- |
-| **Saving...** / **Saved**             | Your changes are being saved, or are saved.                                      |
-| **Add a title to save**               | A new post is only created once it has a title.                                  |
-| **Not saved: fix highlighted fields** | Something is not valid. Fix the field that is marked, and saving picks up again. |
-| **Not saved** with **Retry**          | Saving failed. Click **Retry**. If you try to leave, we warn you first.          |
+| Top bar shows                            | What it means                                                                    |
+| ---------------------------------------- | -------------------------------------------------------------------------------- |
+| **Saving...** / **Saved**                | Your changes are being saved, or are saved.                                      |
+| **Add a title to save**                  | A new post is only created once it has a title.                                  |
+| **Not saved: fix highlighted fields**    | Something is not valid. Fix the field that is marked, and saving picks up again. |
+| **Not saved** with **Retry**             | Saving failed. Click **Retry**. If you try to leave, we warn you first.          |
+| **Not saved: conflict** with **Resolve** | The post was changed somewhere else. See [Save conflicts](#conflicts).           |
 
 Saving never puts anything on your site. Only **Publish** and **Update** do that.
 
 We also check posts for unsafe content when they are saved. If something is blocked, you see a message telling you what to change.
+
+### Save conflicts {#conflicts}
+
+If someone else saves the same post while you are editing it, for example a teammate or you in another tab, we stop saving so we don't overwrite their work. The top bar shows **Not saved: conflict**, and a **Save conflict** window asks how you want to continue:
+
+- **Load the newest version** - drops your changes to this post and loads the version saved elsewhere.
+- **Overwrite with my version** - replaces the other changes with yours.
+
+Until you choose, your edits stay safe in the editor, and you can't publish. Click **Resolve** in the top bar to open the window again. Pages in the site editor have the same protection, see [When a page was changed somewhere else](/docs/sites/publishing#conflicts).
 
 ### Post settings {#post-settings}
 
 Everything that is not the cover, title or text lives in **Post settings** in the top bar. It opens as a panel on the right. Close it with **Esc** or by clicking next to it.
 
 - **URL slug** - the web address of your post. The full address is shown underneath. For a new post it follows the title until you change it yourself, and **Reset to title** builds it from the title again. It uses lowercase letters, numbers and dashes. Each post needs its own slug.
-- **Excerpt** - a short teaser. It shows under the title on your blog page and in the Latest posts block, in your RSS feed, and in Discord announcements. Optional.
+- **Excerpt** - a short teaser. It shows under the title on your blog page and in the Latest posts block, in your RSS feed, and in Discord announcements. It has the same formatting bar as the title. Optional. If you leave it empty, Discord announcements use the start of your post text instead.
 - **Tags** - short labels, shown on the post, on its card and in your RSS feed. Press **Enter** after each one. Tags you already used on other posts are suggested as you type.
 - **Authors** - pick one or more of your [author profiles](#authors) with **Add an author**. The first one is the **Main author**, and the arrows change the order. A post can have up to 5 authors. Leave it empty for no byline. **Manage authors** takes you to the Authors tab.
 - **Category** - pick one of your [categories](#categories), or **No category**. **Manage categories** takes you to the Categories & tags tab.
+- **Show table of contents** - see [Table of contents](#toc).
 - **Search & sharing** - the **Share title**, **Share description** and **Share image** used when someone shares the post. Each falls back to the post title, the excerpt and the cover image.
 - **Delete post** - removes the post for good, after you confirm.
+
+### Table of contents {#toc}
+
+Long posts are easier to read with a way to jump around. Turn on **Show table of contents** in the post settings, and the post gets a **Table of contents** at the top, with a link to each of its headings. It is off by default, and it only shows when the post has at least two headings.
+
+On your site's normal pages, the same idea is the **Table of contents** block. You find it under **Content** in the block picker. See [the block catalog](/docs/sites/editor#block-catalog).
 
 ### Preview {#preview}
 
@@ -139,7 +178,7 @@ Scheduled posts work the same way. Your edits wait until you click **Update**, s
 
 ## Your blog page {#blog-page}
 
-Published posts appear at **`/blog`** on your site, newest first. With lots of posts, the page is split into pages with **Newer posts** and **Older posts** buttons. There is also a visible link to your [RSS feed](#rss).
+Published posts appear at **`/blog`** on your site, newest first. With lots of posts, the page is split into pages with **Newer posts** and **Older posts** buttons. There is also a visible link to your [RSS feed](#rss). If [site search](/docs/sites/search) is turned on, a search box shows at the top of the blog page.
 
 Each post has its own page at `/blog/<slug>`.
 
@@ -167,7 +206,7 @@ Every post page starts with a header in your theme's colours:
 - the title,
 - the tags.
 
-The cover image comes right after the header, followed by your text. After the text:
+The cover image comes right after the header. If you turned on the [table of contents](#toc), it comes next, followed by your text. After the text:
 
 - An **About the author** card for each author, with their picture, name, bio and links.
 - **Related posts**, up to 3. Posts in the same category come first, then posts that share a tag. If nothing matches, the block is left out.
@@ -240,14 +279,37 @@ Your blog can post a message in a Discord channel whenever a post goes live. Set
 1. In Discord, open the settings of the channel you want to post in. Under **Integrations**, create a webhook and copy its URL.
 2. Paste it into **Discord webhook URL**.
 3. Optional: to ping a role, enter its ID in **Role to ping (optional)**. You can copy a role ID with Discord's Developer Mode turned on.
-4. Click **Save**.
-5. Click **Send a test** to check it works. The test message never pings anyone.
+4. Under **Cover image**, choose how the post's cover shows in the message: **Large image** or **Small image next to the text**.
+5. Click **Save**.
+6. Click **Send a preview** to see what an announcement looks like. See [Send a preview](#announcement-preview).
+
+![The Announcements tab of the Blog screen with the Discord webhook URL, the role to ping and the cover image](@site/docs/assets/sites/en/blog-announcements.png)
 
 To turn announcements off, empty the webhook URL and save.
 
-The announcement shows the post's title as a link, the excerpt, the cover image and your site's name. Only the role you picked can be pinged. Nothing written in a post itself can ping anyone.
+### What the announcement looks like {#announcement-card}
 
-How announcements behave:
+Each announcement is a card in your server, in the accent color of your site's theme. It shows:
+
+- the name of your site,
+- the cover image, large or small as you chose. Posts without a cover show no image,
+- the post's title and its excerpt. If the excerpt is empty, we use the start of the post text instead,
+- **In this post** with the first few headings, if the post has at least two,
+- the authors, the category, the read time (if you show it on your post pages) and the date,
+- the tags,
+- a **Read post** button that opens the post.
+
+The words around your content, like **In this post** and **Read post**, follow your site's language. They appear in English or German, and in English for any other language. Everything you wrote yourself stays exactly as you wrote it.
+
+Only the role you picked can be pinged. Nothing written in a post itself can ping anyone. If Discord can't show the card for some reason, we send a simpler message instead.
+
+### Send a preview {#announcement-preview}
+
+**Send a preview** posts your latest published post to the channel, so you can check the card with real content. If you haven't published a post yet, you see a sample card. A short line above it says it is a preview.
+
+A preview never pings anyone, not even your role. It also doesn't count as the real announcement, so the post is still announced when it goes live. It only uses what you have saved, so click **Save** first if you changed something.
+
+### How announcements behave {#announcement-rules}
 
 - **Each post is announced once, ever.** Editing, updating, or unpublishing and publishing again does not send it again.
 - **Scheduled posts** are announced when they go live, usually within a minute.

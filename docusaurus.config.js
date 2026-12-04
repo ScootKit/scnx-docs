@@ -178,6 +178,12 @@ const config = {
                     },
                     {
                         type: 'docSidebar',
+                        sidebarId: 'sitesSidebar',
+                        position: 'left',
+                        label: 'Sites'
+                    },
+                    {
+                        type: 'docSidebar',
                         sidebarId: 'customCommandsSidebar',
                         position: 'left',
                         label: 'CCV3 (beta)'
@@ -226,6 +232,10 @@ const config = {
                             {
                                 label: 'Linked Roles',
                                 to: '/docs/linked-roles/intro'
+                            },
+                            {
+                                label: 'Sites',
+                                to: '/docs/sites/intro'
                             }
                         ]
                     },

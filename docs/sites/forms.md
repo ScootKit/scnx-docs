@@ -7,6 +7,10 @@ sidebar_label: "Forms"
 
 # Forms
 
+<EarlyAccessBanner
+    feature="SCNX Sites"
+    description="SCNX Sites is an early-access preview - available for servers whose owner or a trusted admin has the ScootKit Membership Early Access perk. The feature is still evolving based on feedback, and Membership is what unlocks it. Your SCNX plan is separate and unchanged." />
+
 :::caution This documentation is changing during the beta
 SCNX Sites is in active beta, and we're changing a lot of things as we go. We'll be reworking this documentation once the current beta cycle wraps up, so some details on this page may be outdated in the meantime.
 :::
@@ -30,12 +34,26 @@ The **Forms** page needs edit access to the site, even just to look at it, becau
 
 A form only shows up on your site once you add a Form block to a page and pick it there. If you haven't built a form yet, the block's picker links you to **Forms** with **Create one in Forms**.
 
-The **Form** picker in the block also tells you when something is off with the form you picked:
+### The Form block {#form-block}
+
+In the block's **Form** option, you pick which form to show. The picker also tells you when something is off with the form you picked:
 
 - A form you have closed shows "(closed)" after its name, for example "Application form (closed)". The block stays on your page, and visitors see that the form is closed. See [Opening and closing a form](#open-close).
 - A form you have deleted shows as "Deleted form" followed by a code. Visitors see "This form isn't available right now." Pick another form or remove the block, then publish.
 
-The Form block also has two optional texts of its own: **Submit button** (the button label) and **Thank-you message** (what visitors see after sending). If your site's footer has a Discord link, a **Join us on Discord** link shows under the thank-you message too.
+Besides the form itself, the block has a few options of its own:
+
+- **Submit button** - the button label. You can also click the label on the page to edit it.
+- **Submit button style** - **Primary**, **Secondary** or **Outline**. Primary is the default.
+- **Submit button color** - your own color, as a hex code like `#1a2b3c`. **Use site color** takes it away again.
+- **Submit button font** - your own font for the button label. **Use site font** takes it away again.
+- **Thank-you message** - what visitors see after sending.
+
+If you leave the color and the font alone, the button follows the **Button color** and **Button font** from your site's design (a Secondary button keeps its own color). Your own choices only change this one button. You can also click the submit button in the editor to open a **Submit button** popover with the same style, color and font controls.
+
+If your site's footer has a Discord link, a **Join us on Discord** link shows under the thank-you message too.
+
+### The form's tabs {#tabs}
 
 Each form has three tabs: **Questions**, **Settings** and **Answers**. Click **All forms** to go back to the list.
 
@@ -51,7 +69,7 @@ Each question has a **Type**:
 | **Pick several** | Tick any number of options from a list you define. |
 | **Yes / No**     | A simple yes-or-no choice.                         |
 
-For each question you can set whether it **Has to be filled in**, and a **Max characters** limit for text answers. **Pick one** and **Pick several** questions need at least one choice, and every choice has to be different. Use the arrows to move a question up or down.
+For each question you can set whether it **Required**, and a **Max characters** limit for text answers. **Pick one** and **Pick several** questions need at least one choice, and every choice has to be different. Use the arrows to move a question up or down.
 
 Changing the questions does not change answers you already got. Each answer keeps the question text it was given under.
 
@@ -166,18 +184,18 @@ Below every form, visitors see a short notice saying who gets their answers and 
 
 ### What you should take care of {#your-part}
 
-- **Link your privacy policy.** Go to **Settings** and fill in the **Legal information** card. Your **Privacy policy** shows in your site's footer and next to every form. Your **Contact for data questions** (an email address or a link) shows next to your forms only, never in the footer. We don't write these texts for you, so link to what you already have. Changes here take effect right away, without publishing again.
+- **Link your privacy policy.** Go to **Settings** and fill in the **Legal information** card. Your **Privacy policy** shows in your site's footer and next to every form. Link your own pages: links to ScootKit or SCNX pages are not accepted. Your **Contact for data questions** (an email address or a link) shows next to your forms only, never in the footer. We don't write these texts for you, so link to what you already have. Changes here take effect right away, without publishing again.
 - **Mention the spam check** in your privacy policy if your policy lists the services your site uses.
 - **Only ask for what you need**, and keep the retention as short as works for you.
 - **Look after copies.** Answers you export as CSV or receive in Discord are outside our automatic deletion.
 - **Handle requests from visitors**, for example someone asking you to delete their answer. You can delete single answers in the [inbox](#inbox).
 
-If your site has at least one form and no privacy policy linked, we remind you on the **Forms** page and when you publish. It's only a reminder: you can still publish without one.
+If your site has at least one form and no privacy policy linked, we remind you on the **Forms** page and in the publish popover. If your site has neither an imprint nor a privacy policy, you also get a [legal reminder](/docs/sites/publishing#legal-reminder) when you click **Publish**. These are only reminders: you can still publish without them.
 
 ## What is live and what needs publishing {#live}
 
 Forms themselves are live. Their questions and settings take effect right away, and so do your **Bot protection** choice and your **Legal information**. You do **not** have to publish your site again after changing a form, opening or closing it, or editing its questions.
 
-The **Form** block is part of your page, though. Adding the block to a page, removing it, or changing its **Submit button** or **Thank-you message** text shows up on your live site after you [publish](/docs/sites/publishing).
+The **Form** block is part of your page, though. Adding the block to a page, removing it, or changing its **Submit button** text, style, color or font or its **Thank-you message** shows up on your live site after you [publish](/docs/sites/publishing). The same goes for the **Button color** and **Button font** in your design.
 
 If you delete a form that is still placed on a page, the block stays, the picker shows "Deleted form", and visitors see "This form isn't available right now." Remove the block or pick another form, then publish.
