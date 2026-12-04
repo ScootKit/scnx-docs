@@ -78,7 +78,7 @@ Sobald `www.example.com` verbunden ist, sorge dafür, dass Besucher, die `exampl
 
 - **Ziel:** `https://www.example.com`
 - **Art:** dauerhaft (301)
-- **Maskierung:** aus. Nutze nicht „Weiterleitung mit Maskierung“, sie macht deine Website kaputt.
+- **Maskierung:** aus. Nutze nicht „Weiterleitung mit Maskierung", sie macht deine Website kaputt.
 
 Wo du es findest:
 
