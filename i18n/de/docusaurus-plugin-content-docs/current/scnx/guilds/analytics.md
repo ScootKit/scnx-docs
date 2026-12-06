@@ -70,7 +70,11 @@ Kommen neue Karten zu den Statistiken dazu, erscheinen sie unter deinem gespeich
 
 ### Server Wrapped {#wrapped}
 
-Gegen Ende jedes Jahres erscheint auf der Statistiken-Seite ein Banner **Server Wrapped**. Es fasst das Jahr deines Servers auf einer Karte zusammen, die du teilen kannst. Wrapped-Karten aus vergangenen Jahren bleiben das ganze Jahr über abrufbar.
+Vom 1. Dezember bis zum 16. Januar erscheinen auf der Statistiken-Seite ein Banner **Server Wrapped** und ein einmaliges Pop-up. Wrapped blickt auf den Zeitraum vom 1. Dezember bis zum 30. November zurück und macht daraus eine Story aus Karten, durch die du klicken oder wischen kannst: deine Nachrichten insgesamt, dein aktivster Tag, dein Jahr Monat für Monat, deine aktivste Stunde, deine Top-Kanäle und Top-Mitglieder, dein Wachstum und Highlights aus den Modulen, die du wirklich nutzt, zum Beispiel Tickets, Gewinnspiele, Vorschläge oder Bewerbungen.
+
+Karten ohne genug Daten werden ausgelassen, und ein Modul, das du zwar aktiviert hast, aber kaum nutzt, bekommt keine Karte. Ist dein Server zu neu oder gibt es zu wenig aufgezeichnete Aktivität, siehst du statt der Story einen Hinweis.
+
+Lade jede Karte als Bild im Story- oder Quadrat-Format herunter und poste sie auf deinem eigenen Server oder in sozialen Netzwerken, oder teile sie im [SCNX-Discord](https://scootkit.com/discord). Die Bilder werden in deinem Browser erstellt, es wird also nichts hochgeladen. Mitglieder, die sich von den Statistiken abgemeldet haben, tauchen in der Karte der Top-Mitglieder nie auf. Wrapped aus früheren Jahren bleibt das ganze Jahr über abrufbar.
 
 ## Slash-Befehle {#slash-commands}
 

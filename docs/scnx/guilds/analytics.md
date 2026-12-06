@@ -70,7 +70,11 @@ When new cards are added to analytics, they show up below your saved layout so y
 
 ### Server Wrapped {#wrapped}
 
-Around the end of each year, a **Server Wrapped** banner appears on the analytics page. It sums up your server's year on one card you can share. Wrapped cards from past years stay available all year.
+From December 1 to January 16, a **Server Wrapped** banner and a one-time pop-up appear on the analytics page. Wrapped looks back at the period from December 1 to November 30 and turns it into a story of cards you can click or swipe through: your total messages, your busiest day, your year month by month, your busiest hour, your top channels and members, your growth, and highlights from the modules you actually use, like tickets, giveaways, suggestions or applications.
+
+Cards without enough data are left out, and a module you turned on but barely use doesn't get a card. If your server is too new or has too little recorded activity, you see a notice instead of the story.
+
+Download any card as an image in story or square format and post it in your own server or on social media, or share it in the [SCNX Discord](https://scootkit.com/discord). The images are created in your browser, so nothing is uploaded. Members who opted out of analytics never appear in the top members card. Wrapped from earlier years stays available all year.
 
 ## Slash commands {#slash-commands}
 
