@@ -81,8 +81,9 @@ For **Support bots**:
 
 ## Connecting {#connecting}
 
-The connector is an OAuth 2.1 server, so connecting always goes through your browser - no API key to copy. The flow
-is the same shape in ChatGPT, Claude and Gemini:
+The connector is an OAuth 2.1 server, so connecting always goes through your browser - no API key to copy. In ChatGPT,
+the easiest way is the [official SCNX plugin](#chatgpt-plugin), which needs no URL. In Claude and Gemini, and for the
+[manual setup in ChatGPT](#chatgpt-manual), the flow looks like this:
 
 1. Add a custom connector (in ChatGPT and Gemini: a custom MCP server) and paste the server URL: **`https://mcp.scnx.app/mcp`**.
 2. Your client opens a browser tab and sends you to log in to SCNX (if you aren't already).
@@ -104,9 +105,35 @@ you before you can connect it, or to set up two-factor authentication first. Thi
 You can change your mind at any time: reconnect to re-authorize with different servers, access level or expiry, or
 revoke the grant from your SCNX account to cut it off immediately.
 
-### In ChatGPT
+### In ChatGPT {#chatgpt}
 
-ChatGPT calls connectors "plugins". To add SCNX:
+#### Install the official SCNX plugin {#chatgpt-plugin}
+
+SCNX has an official plugin in the ChatGPT plugin directory. OpenAI approved it for the directory. Anyone can add it
+in ChatGPT for free. It is the easiest way to connect ChatGPT: you don't need to copy the connector URL. The plugin
+adds the SCNX connection and 8 skills, for example one for building a custom command.
+
+1. Open the [SCNX plugin page](https://chatgpt.com/plugins/plugin_asdk_app_6ade87badb3081919137683a56f13d5b) and click
+   **Install plugin**.
+
+   ![The SCNX plugin page in ChatGPT with the Install plugin button at the top right.](@site/docs/assets/scnx/guilds/mcp/chatgpt-plugin-listing.webp)
+
+2. In the dialog, click **Connect SCNX**.
+
+   ![The SCNX dialog in ChatGPT with the Connect SCNX and Cancel buttons.](@site/docs/assets/scnx/guilds/mcp/chatgpt-plugin-connect-dialog.webp)
+
+3. ChatGPT sends you to SCNX. Log in and approve access on the consent screen described above. There you pick your
+   servers and what the assistant may do.
+4. Back in ChatGPT, you see **SCNX plugin installed**. Click **Try in chat** to start a chat with SCNX.
+
+   ![The SCNX plugin page in ChatGPT with the message SCNX plugin installed and the Try in chat button.](@site/docs/assets/scnx/guilds/mcp/chatgpt-plugin-installed.webp)
+
+In a chat, type `@SCNX` to bring SCNX in, then describe what you want. The
+[requirements](#requirements) are the same as for every other way of connecting.
+
+#### Set up manually {#chatgpt-manual}
+
+You can also add SCNX yourself as a custom MCP server. ChatGPT calls connectors "plugins". To add SCNX:
 
 1. Open **Plugins** in the left sidebar of ChatGPT.
 2. Click **Add** at the top right, then **Add custom MCP server**.
