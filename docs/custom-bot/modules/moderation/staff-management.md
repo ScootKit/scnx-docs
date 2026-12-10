@@ -10,6 +10,12 @@ A powerful, highly customizable staff management system designed to track activi
 
 <ModuleOverview moduleName="staff-management-system" />
 
+:::warning Made for community teams, not for employment
+The Staff Management System is designed for community staff teams, for example volunteer moderators. It is not designed to manage employment relationships.
+
+It stores infractions, reviews, shift times and similar records about individual people. If you use it for real employees or other regulated relationships, you are responsible for meeting the legal requirements that apply to you, for example employee data protection rules and works council rights under EU law or comparable laws.
+:::
+
 ## Features {#features}
 
 - **Infractions & Suspensions**: Issue warnings, strikes, demotions, terminations, mark staff as under investigation or issue custom infraction types. Suspensions temporarily remove the staff roles of a staff member for the specified duration in the command.

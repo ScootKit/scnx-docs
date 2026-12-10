@@ -10,6 +10,12 @@ Ein leistungsstarkes, hochgradig anpassbares Staff-Management-System, mit dem du
 
 <ModuleOverview moduleName="staff-management-system" />
 
+:::warning Für Community-Teams gedacht, nicht für Arbeitsverhältnisse
+Das Staff Management System ist für Community-Teams gedacht, zum Beispiel ehrenamtliche Moderatoren. Es ist nicht dafür ausgelegt, Arbeitsverhältnisse zu verwalten.
+
+Es speichert Verwarnungen, Bewertungen, Schichtzeiten und ähnliche Daten zu einzelnen Personen. Wenn du es für echte Angestellte oder andere regulierte Beziehungen einsetzt, bist du selbst dafür verantwortlich, die geltenden rechtlichen Vorgaben einzuhalten, zum Beispiel Beschäftigtendatenschutz und Mitbestimmungsrechte des Betriebsrats nach EU-Recht oder vergleichbaren Gesetzen.
+:::
+
 ## Funktionen {#features}
 
 - **Verstöße & Suspendierungen**: Vergib Verwarnungen, Strikes, Degradierungen und Kündigungen, markiere Teammitglieder als „Unter Untersuchung" oder erstelle eigene Verstoßarten. Suspendierungen entziehen einem Teammitglied für die im Befehl angegebene Dauer vorübergehend seine Team-Rollen.
