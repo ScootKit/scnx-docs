@@ -32,6 +32,8 @@ A powerful, highly customizable staff management system designed to track activi
 
 ## Usage {#usage}
 
+Everyone can always view their **own** records. Viewing another member's infractions, promotions, reviews, profile or user panel requires **Supervisor** or higher (see the [General Configuration](https://scnx.app/glink?page=bot/configuration?file=staff-management-system%7Cconfiguration)). This also applies to the buttons and menus of these views.
+
 ### Infractions {#infractions}
 
 [Supervisors](https://scnx.app/glink?page=bot/configuration?file=staff-management-system%7Cconfiguration) can issue infractions to staff members with the `\staff-management infraction issue` command. Infraction types can be configured in the [configuration](https://scnx.app/glink?page=bot/configuration?file=staff-management-system%7Cinfractions), with the default infraction types being: 'Warning, Strike, Demotion, Termination and Under Investigation'.
@@ -45,7 +47,7 @@ Infractions (including suspensions) can optionally also be sent to the infracted
 
 ### Promotions {#promotions}
 
-[Supervisors](https://scnx.app/glink?page=bot/configuration?file=staff-management-system%7Cconfiguration) can promote staff members to a higher rank by using the `/staff-management promotion promote` command. Users can also view an user's promotion history with the `/staff-management promotion history` command - this shows the full history of promotions for that user.
+[Supervisors](https://scnx.app/glink?page=bot/configuration?file=staff-management-system%7Cconfiguration) can promote staff members to a higher rank by using the `/staff-management promotion promote` command. Users can view their own promotion history with the `/staff-management promotion history` command, and supervisors+ can view the promotion history of any user - this shows the full history of promotions for that user.
 
 The promotion message is customizable, and a message could be sent to the promotes user's DM's by enabling the 'DM Promoted User' option - that message is also customizable.
 
@@ -140,21 +142,21 @@ Results are sent into the configured results channel (leave empty to use the def
 | `/staff-status ra view [user:<User>]`                                                           | Check your own or another target staff member's active Reduced Activity details.                                                                                                         |
 | `/staff-status ra list filter:<Text>`                                                           | List filtered Reduced Activity status records based on your choice (`Active`, `Expired`, or `All`).                                                                                      |
 | `/staff-status ra admin user:<User>`                                                            | Administrative command to extend or manually end a staff member's active RA period, or view their complete history.                                                                      |
-| `/staff-management panel user:<User>`                                                           | Opens an interactive dashboard overview of a staff member with details per feature and data deletion options.                                                                            |
+| `/staff-management panel user:<User>`                                                           | Opens an interactive dashboard overview of a staff member with details per feature and data deletion options. Viewing other users requires supervisors+.                                 |
 | `/staff-management infraction issue user:<User> type:<Text> reason:<Text> [expiry:<Text>]`      | Issue an infraction type to a staff member.                                                                                                                                              |
 | `/staff-management infraction suspend user:<User> duration:<Text> reason:<Text>`                | Temporarily suspend a staff member, stripping their staff roles automatically for a custom duration.                                                                                     |
-| `/staff-management infraction history user:<User>`                                              | View the infractions history of an user.                                                                                                                                                 |
+| `/staff-management infraction history user:<User>`                                              | View the infractions history of an user. Viewing other users requires supervisors+.                                                                                                      |
 | `/staff-management infraction void reference:<Text>`                                            | Voids an infraction via its case ID or message link while keeping the history.                                                                                                           |
 | `/staff-management promotion promote user:<User> rank:<Role> reason:<Text> [channel:<Channel>]` | Promotes a staff member. Optionally in a different channel than the default with the 'channel' option.                                                                                   |
-| `/staff-management promotion history user:<User>`                                               | View the promotions history of an user.                                                                                                                                                  |
+| `/staff-management promotion history user:<User>`                                               | View the promotions history of an user. Viewing other users requires supervisors+.                                                                                                       |
 | `/staff-management activity-check start [channel:<Channel>]`                                    | Manually starts an activity check for the staff members.                                                                                                                                 |
 | `/staff-management activity-check view`                                                         | Check the current status of the current active activity check.                                                                                                                           |
 | `/staff-management activity-check end`                                                          | Manually ends an activity check.                                                                                                                                                         |
-| `/staff-management profile view [user:<User>]`                                                  | View the profile of a (staff) member.                                                                                                                                                    |
+| `/staff-management profile view [user:<User>]`                                                  | View the profile of a (staff) member. Viewing other users requires supervisors+.                                                                                                         |
 | `/staff-management profile edit`                                                                | Allows (staff) members to edit their profile.                                                                                                                                            |
 | `/staff-management profile wipe user:<User>`                                                    | Allows supervisors+ or management+ to reset the profile of a (staff) member.                                                                                                             |
 | `/staff-management review submit user:<User> stars:<Integer> comment:<Text>`                    | Submit a review to a (staff) member with a rating (1 - 5 stars) and feedback.                                                                                                            |
-| `/staff-management review history [user:<User>]`                                                | View the review history of an user.                                                                                                                                                      |
+| `/staff-management review history [user:<User>]`                                                | View the review history of an user. Viewing other users requires supervisors+.                                                                                                           |
 
 We recommend changing your server settings to adjust who can/can't see a specific command. This applies for all commands:
 
@@ -175,7 +177,7 @@ The following actions are also available by right-clicking a user (or long-press
 | `Issue Infraction`   | Opens a form to issue an infraction (type, reason and optional expiry) to the user, like `/staff-management infraction issue`. Only supervisors+ can use it.  |
 | `Promote User`       | Shows a role selection to promote the user, like `/staff-management promotion promote`. Only supervisors+ can use it.                                         |
 | `Submit Review`      | Opens a form for the stars and comment to review the user, like `/staff-management review submit`. The 'Only let users review staff' option applies here too. |
-| `View Staff Profile` | Shows the profile of the user, like `/staff-management profile view`.                                                                                         |
+| `View Staff Profile` | Shows the profile of the user, like `/staff-management profile view`. Viewing other users requires supervisors+.                                              |
 
 ## Configuration {#configuration}
 
