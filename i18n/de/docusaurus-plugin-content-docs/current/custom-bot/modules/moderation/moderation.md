@@ -333,25 +333,27 @@ Diese Einstellungen befinden sich in der [Anti-Spam-Konfiguration](https://scnx.
 
 In dieser Konfigurationsdatei richtest du Honeypot-Kanäle ein. Öffne sie in deinem [Dashboard](https://scnx.app/de/glink?page=bot/configuration?file=moderation%7Cconfigs/honeypot).
 
-Ein Honeypot ist ein Kanal, den echte Mitglieder meiden, in dem Spam-Bots und gekaperte Accounts aber trotzdem schreiben. Wer in einem Honeypot-Kanal schreibt, wird automatisch mit einer Verwarnung, Stummschaltung, einem Kick oder einem Ban bestraft, und auf Wunsch wird die Nachricht gelöscht. Die Bestrafung ist ein ganz normaler Moderationsfall, daher stammen der Fall, der Log-Eintrag und die DM an das Mitglied aus dem regulären Moderationssystem. Honeypot-Treffer zählen außerdem als Auto-Moderations-Auslöser in den Analysen deines Servers.
+Ein Honeypot ist ein Kanal, den echte Mitglieder meiden, in dem Spam-Bots und gekaperte Accounts aber trotzdem schreiben. Wer in einem Honeypot-Kanal schreibt, wird automatisch mit einer Verwarnung, Stummschaltung, einem Kick, Softban, einer Quarantäne oder einem Ban bestraft, und auf Wunsch wird die Nachricht gelöscht. Die Bestrafung ist ein ganz normaler Moderationsfall, daher stammen der Fall, der Log-Eintrag und die DM an das Mitglied aus dem regulären Moderationssystem. Honeypot-Treffer zählen außerdem als Auto-Moderations-Auslöser in den Analysen deines Servers.
 
 :::warning Lass den Kanal für alle sichtbar und beschreibbar
 Mitglieder lösen den Honeypot nur durch Schreiben aus, daher muss der Kanal für alle sichtbar und beschreibbar bleiben. In einem Kanal, den ein Mitglied nicht sehen kann, kann es auch nicht schreiben. Gib dem Kanal einen auffälligen Namen und ein Thema wie "Hier nicht schreiben" und platziere ihn ganz oben oder ganz unten in deiner Kanalliste, damit echte Mitglieder ihn meiden, während Spam-Bots in jedem Kanal schreiben, den sie finden.
 :::
 
-| Feld                          | Beschreibung                                                                                                                                          |
-| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Aktiviert                     | Aktiviert oder deaktiviert das Honeypot-System.                                                                                                       |
-| Honeypot-Kanäle               | Die Kanäle, die als Honeypots dienen. Wer dort schreibt, wird bestraft.                                                                               |
-| Nachricht löschen             | Löscht die Nachricht, die im Honeypot-Kanal gesendet wurde. Standardmäßig aktiviert.                                                                  |
-| Aktion                        | Was mit einem Mitglied passiert, das in einem Honeypot-Kanal schreibt: verwarnen, stummschalten, kicken oder bannen. Standard ist Stummschaltung.     |
-| Dauer der Stummschaltung      | Wird nur verwendet, wenn die Aktion "Mitglied stummschalten" ist. Dauer der Stummschaltung (z. B. 1h, 7d); leer lassen für die Standarddauer.         |
-| Nur neue Mitglieder bestrafen | Wenn aktiviert, werden nur Mitglieder bestraft, die erst kürzlich beigetreten sind; alle anderen werden ignoriert.                                    |
-| Alter neuer Mitglieder        | Mitglieder, die vor weniger als dieser Zeit beigetreten sind (z. B. 1d, 7d), gelten als neue Mitglieder. Standard ist 7d.                             |
-| Ignorierte Rollen             | Mitglieder mit einer dieser Rollen werden nie bestraft.                                                                                               |
-| Ignorierte Nutzer             | Diese Nutzer werden nie bestraft.                                                                                                                     |
-| Hinweis am Ende behalten      | Hält eine Warnnachricht als letzte Nachricht in jedem Honeypot-Kanal, damit echte Mitglieder sie sehen, bevor sie schreiben. Standardmäßig aktiviert. |
-| Hinweisnachricht              | Nachricht, die am Ende jedes Honeypot-Kanals gehalten wird. Unterstützt Embeds.                                                                       |
+| Feld                                 | Beschreibung                                                                                                                                                                           |
+| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Aktiviert                            | Aktiviert oder deaktiviert das Honeypot-System.                                                                                                                                        |
+| Honeypot-Kanäle                      | Die Kanäle, die als Honeypots dienen. Wer dort schreibt, wird bestraft.                                                                                                                |
+| Nachricht löschen                    | Löscht die Nachricht, die im Honeypot-Kanal gesendet wurde. Standardmäßig aktiviert.                                                                                                   |
+| Aktion                               | Was mit einem Mitglied passiert, das in einem Honeypot-Kanal schreibt: verwarnen, stummschalten, kicken, softbannen, in Quarantäne setzen oder bannen. Standard ist Stummschaltung.    |
+| Dauer der Stummschaltung             | Wird nur verwendet, wenn die Aktion "Mitglied stummschalten" ist. Dauer der Stummschaltung (z. B. 1h, 7d); leer lassen für die Standarddauer.                                          |
+| Dauer der Quarantäne                 | Wird nur verwendet, wenn die Aktion "Quarantäne" ist. Wie lange die Quarantäne dauert (z. B. 1h, 7d); leer lassen, um bis zur Aufhebung durch einen Moderator in Quarantäne zu halten. |
+| Nachrichten der letzten Tage löschen | Wird nur verwendet, wenn die Aktion "Softban" ist. Wie viele Tage an Nachrichten des Mitglieds entfernt werden (0 bis 7).                                                              |
+| Nur neue Mitglieder bestrafen        | Wenn aktiviert, werden nur Mitglieder bestraft, die erst kürzlich beigetreten sind; alle anderen werden ignoriert.                                                                     |
+| Alter neuer Mitglieder               | Mitglieder, die vor weniger als dieser Zeit beigetreten sind (z. B. 1d, 7d), gelten als neue Mitglieder. Standard ist 7d.                                                              |
+| Ignorierte Rollen                    | Mitglieder mit einer dieser Rollen werden nie bestraft.                                                                                                                                |
+| Ignorierte Nutzer                    | Diese Nutzer werden nie bestraft.                                                                                                                                                      |
+| Hinweis am Ende behalten             | Hält eine Warnnachricht als letzte Nachricht in jedem Honeypot-Kanal, damit echte Mitglieder sie sehen, bevor sie schreiben. Standardmäßig aktiviert.                                  |
+| Hinweisnachricht                     | Nachricht, die am Ende jedes Honeypot-Kanals gehalten wird. Unterstützt Embeds.                                                                                                        |
 
 #### Wer bestraft wird {#honeypot-scope}
 

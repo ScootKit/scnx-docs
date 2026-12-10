@@ -333,25 +333,27 @@ These settings live in the [Anti-Spam configuration](https://scnx.app/glink?page
 
 In this configuration file, you set up honeypot channels. Open it in your [dashboard](https://scnx.app/glink?page=bot/configuration?file=moderation%7Cconfigs/honeypot).
 
-A honeypot is a channel that real members avoid but spam bots and compromised accounts post in anyway. Anyone who posts in a honeypot channel is punished automatically with a warn, mute, kick, or ban, and optionally has the message deleted. The punishment is a normal moderation case, so the case, the log entry, and the DM to the member come from the regular moderation system. Honeypot hits also count as an auto-moderation trigger in your server's analytics.
+A honeypot is a channel that real members avoid but spam bots and compromised accounts post in anyway. Anyone who posts in a honeypot channel is punished automatically with a warn, mute, kick, softban, quarantine, or ban, and optionally has the message deleted. The punishment is a normal moderation case, so the case, the log entry, and the DM to the member come from the regular moderation system. Honeypot hits also count as an auto-moderation trigger in your server's analytics.
 
 :::warning Keep the channel visible and writable for everyone
 Members can only trigger the honeypot by posting, so the channel must stay visible and writable for everyone. A member cannot post in a channel they cannot see. Give the channel an obvious name and topic such as "do not post here", and place it at the top or bottom of your channel list, so real members avoid it while spam bots post in every channel they find.
 :::
 
-| Field                       | Description                                                                                                                         |
-| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Enabled?                    | Enable or disable the honeypot system.                                                                                              |
-| Honeypot channels           | The channels that act as honeypots. Anyone who posts in them is punished.                                                           |
-| Delete the message          | Delete the message that was posted in the honeypot channel. Enabled by default.                                                     |
-| Action                      | What happens to a member who posts in a honeypot channel: warn, mute, kick, or ban. Mute is the default.                            |
-| Mute duration               | Only used when the action is "Mute member". Duration of the mute (e.g. 1h, 7d); leave empty for the default mute duration.          |
-| Only punish new members     | If enabled, only members who joined recently are punished; everyone else is ignored.                                                |
-| New member age              | Members who joined less than this long ago (e.g. 1d, 7d) count as new members. Defaults to 7d.                                      |
-| Ignored roles               | Members with one of these roles are never punished.                                                                                 |
-| Ignored users               | These users are never punished.                                                                                                     |
-| Keep a notice at the bottom | Keep a warning message as the latest message in each honeypot channel, so real members see it before they post. Enabled by default. |
-| Notice message              | Message that is kept at the bottom of every honeypot channel. Supports embeds.                                                      |
+| Field                            | Description                                                                                                                                   |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Enabled?                         | Enable or disable the honeypot system.                                                                                                        |
+| Honeypot channels                | The channels that act as honeypots. Anyone who posts in them is punished.                                                                     |
+| Delete the message               | Delete the message that was posted in the honeypot channel. Enabled by default.                                                               |
+| Action                           | What happens to a member who posts in a honeypot channel: warn, mute, kick, softban, quarantine, or ban. Mute is the default.                 |
+| Mute duration                    | Only used when the action is "Mute member". Duration of the mute (e.g. 1h, 7d); leave empty for the default mute duration.                    |
+| Quarantine duration              | Only used when the action is "Quarantine". How long the quarantine lasts (e.g. 1h, 7d); leave empty to quarantine until a moderator lifts it. |
+| Delete messages of the last days | Only used when the action is "Softban". How many days of the member's messages are removed (0 to 7).                                          |
+| Only punish new members          | If enabled, only members who joined recently are punished; everyone else is ignored.                                                          |
+| New member age                   | Members who joined less than this long ago (e.g. 1d, 7d) count as new members. Defaults to 7d.                                                |
+| Ignored roles                    | Members with one of these roles are never punished.                                                                                           |
+| Ignored users                    | These users are never punished.                                                                                                               |
+| Keep a notice at the bottom      | Keep a warning message as the latest message in each honeypot channel, so real members see it before they post. Enabled by default.           |
+| Notice message                   | Message that is kept at the bottom of every honeypot channel. Supports embeds.                                                                |
 
 #### Who is punished {#honeypot-scope}
 
