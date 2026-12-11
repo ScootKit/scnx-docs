@@ -13,829 +13,146 @@ Verwalte JNKIE-Lizenz-Keys, HWID-Sperren, Services, Provider und Integrationen u
 
 Listet alle deine Services auf. Schalte Ausführungen einbeziehen ein, um zu sehen, wie oft jedes Script lief.
 
-**Eingaben**
-
-| Name                     | Typ                                        | Pflicht | Details                                                                                               |
-| ------------------------ | ------------------------------------------ | ------- | ----------------------------------------------------------------------------------------------------- |
-| Verbindung               | [Text](../../../value-types.md#STRING)     | Nein    | Die JNKIE-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Ausführungen einbeziehen | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Wahr liefert auch, wie oft jedes Script lief. JNKIE merkt sich das 5 Minuten. Leer: nicht enthalten.  |
-
-**Ausgaben**
-
-| Name     | Typ                                                              | Details                                                                                                                                                                                                                                |
-| -------- | ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Services | Liste von [JNKIE-Service](../../../value-types.md#jnkie-Service) | Deine Services.                                                                                                                                                                                                                        |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                           | Die ganze Antwort von JNKIE als JSON-Text, bei 60000 Zeichen mit einer Markierung gekürzt (ein gekürzter Wert ist kein gültiges JSON mehr). Werte ihn aus, um an das zu kommen, was die anderen Ausgaben nicht zeigen. Kann leer sein. |
-
 ### Service erstellen {#jnkie-create-service}
 
 Erstellt einen Service, das Produkt, für das Keys ausgestellt werden. Ein Mindest-Key-Tarif braucht eigene Tarife und die aktuelle Richtlinien-Version.
-
-**Eingaben**
-
-| Name                          | Typ                                        | Pflicht | Details                                                                                                                                                 |
-| ----------------------------- | ------------------------------------------ | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung                    | [Text](../../../value-types.md#STRING)     | Nein    | Die JNKIE-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                   |
-| Name                          | [Text](../../../value-types.md#STRING)     | Ja      | Der Name des Services, bis zu 100 Zeichen. Maximale Länge: 100 Zeichen.                                                                                 |
-| Beschreibung                  | [Text](../../../value-types.md#STRING)     | Nein    | Eine Beschreibung, bis zu 500 Zeichen. Maximale Länge: 500 Zeichen.                                                                                     |
-| Premium                       | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Wahr lässt den Service einen Premium-Key brauchen. Nicht mit einem Mindest-Key-Tarif kombinieren.                                                       |
-| Slug                          | [Text](../../../value-types.md#STRING)     | Nein    | Ein Kurzname für Links, 3 bis 50 Zeichen: Buchstaben, Ziffern, Bindestrich und Unterstrich. Maximale Länge: 50 Zeichen.                                 |
-| Keyless-Modus                 | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Wahr lässt Personen den Service ohne Key nutzen.                                                                                                        |
-| Keyless-Wochentage            | [Beliebig](../../../value-types.md#ANY)    | Nein    | Eine Liste von Wochentagsnummern, an denen der Keyless-Modus an ist: 0 ist Montag, 6 ist Sonntag.                                                       |
-| Mindest-Key-Tarif-ID          | [Text](../../../value-types.md#STRING)     | Nein    | Der niedrigste Tarif, der den Service nutzen darf, als Text. Braucht eigene Tarife. Maximale Länge: 40 Zeichen.                                         |
-| Erwartete Richtlinien-Version | [Text](../../../value-types.md#STRING)     | Nein    | Die Version der Tarif-Richtlinie, die du geprüft hast, als Text. Nötig, sobald du einen Tarif setzt. Braucht eigene Tarife. Maximale Länge: 40 Zeichen. |
-
-**Ausgaben**
-
-| Name     | Typ                                                    | Details                                                                                                                                                                                                                                |
-| -------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Service  | [JNKIE-Service](../../../value-types.md#jnkie-Service) | Der neue Service. Leer, wenn JNKIE in einer Form geantwortet hat, die diese Aktion nicht kennt; nutze dann Roh-JSON. Kann leer sein.                                                                                                   |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                 | Die ganze Antwort von JNKIE als JSON-Text, bei 60000 Zeichen mit einer Markierung gekürzt (ein gekürzter Wert ist kein gültiges JSON mehr). Werte ihn aus, um an das zu kommen, was die anderen Ausgaben nicht zeigen. Kann leer sein. |
 
 ### Service abrufen {#jnkie-get-service}
 
 Liest einen Service.
 
-**Eingaben**
-
-| Name                     | Typ                                        | Pflicht | Details                                                                                               |
-| ------------------------ | ------------------------------------------ | ------- | ----------------------------------------------------------------------------------------------------- |
-| Verbindung               | [Text](../../../value-types.md#STRING)     | Nein    | Die JNKIE-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Service-ID               | [ID](../../../value-types.md#ID)           | Ja      | Die ID des Services, eine Zahl. Du bekommst sie mit Services auflisten. Maximale Länge: 100 Zeichen.  |
-| Ausführungen einbeziehen | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Wahr liefert auch, wie oft jedes Script lief. JNKIE merkt sich das 5 Minuten. Leer: nicht enthalten.  |
-
-**Ausgaben**
-
-| Name     | Typ                                                    | Details                                                                                                                                                                                                                                |
-| -------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Service  | [JNKIE-Service](../../../value-types.md#jnkie-Service) | Der Service.                                                                                                                                                                                                                           |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                 | Die ganze Antwort von JNKIE als JSON-Text, bei 60000 Zeichen mit einer Markierung gekürzt (ein gekürzter Wert ist kein gültiges JSON mehr). Werte ihn aus, um an das zu kommen, was die anderen Ausgaben nicht zeigen. Kann leer sein. |
-
 ### Service ändern {#jnkie-update-service}
 
 Ändert einen Service. Nur was du ausfüllst, ändert sich. Der Name lässt sich nicht ändern. Eine leere Liste von Wochentagen schaltet den Keyless-Modus nach Wochentag aus. Der Antworttext von JNKIE wird nicht angezeigt.
-
-**Eingaben**
-
-| Name                          | Typ                                        | Pflicht | Details                                                                                                                                                 |
-| ----------------------------- | ------------------------------------------ | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung                    | [Text](../../../value-types.md#STRING)     | Nein    | Die JNKIE-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                   |
-| Service-ID                    | [ID](../../../value-types.md#ID)           | Ja      | Die ID des Services, eine Zahl. Du bekommst sie mit Services auflisten. Maximale Länge: 100 Zeichen.                                                    |
-| Beschreibung                  | [Text](../../../value-types.md#STRING)     | Nein    | Eine neue Beschreibung, bis zu 500 Zeichen. Maximale Länge: 500 Zeichen.                                                                                |
-| Premium                       | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Wahr lässt den Service einen Premium-Key brauchen. Nicht mit einem Mindest-Key-Tarif kombinieren.                                                       |
-| Slug                          | [Text](../../../value-types.md#STRING)     | Nein    | Ein neuer Kurzname für Links, 3 bis 50 Zeichen. Maximale Länge: 50 Zeichen.                                                                             |
-| Keyless-Modus                 | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Wahr lässt Personen den Service ohne Key nutzen.                                                                                                        |
-| Keyless-Wochentage            | [Beliebig](../../../value-types.md#ANY)    | Nein    | Eine Liste von Wochentagsnummern, an denen der Keyless-Modus an ist: 0 ist Montag, 6 ist Sonntag. Eine leere Liste schaltet ihn aus.                    |
-| Mindest-Key-Tarif-ID          | [Text](../../../value-types.md#STRING)     | Nein    | Der niedrigste Tarif, der den Service nutzen darf, als Text. Braucht eigene Tarife. Maximale Länge: 40 Zeichen.                                         |
-| Erwartete Richtlinien-Version | [Text](../../../value-types.md#STRING)     | Nein    | Die Version der Tarif-Richtlinie, die du geprüft hast, als Text. Nötig, sobald du einen Tarif setzt. Braucht eigene Tarife. Maximale Länge: 40 Zeichen. |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                      |
-| -------- | ------------------------------------------ | -------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Wahr, wenn JNKIE die Anfrage angenommen hat. |
 
 ### Service löschen {#jnkie-delete-service}
 
 Destruktiv: Löscht einen Service. Das lässt sich aus einem Flow nicht rückgängig machen. Der Antworttext von JNKIE wird nicht angezeigt.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                               |
-| ---------- | -------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die JNKIE-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Service-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID des Services, eine Zahl. Du bekommst sie mit Services auflisten. Maximale Länge: 100 Zeichen.  |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                      |
-| -------- | ------------------------------------------ | -------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Wahr, wenn JNKIE die Anfrage angenommen hat. |
-
 ### Provider auflisten {#jnkie-list-providers}
 
 Listet alle deine Provider auf, die Abläufe, die Keys ausstellen.
-
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                               |
-| ---------- | -------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die JNKIE-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-
-**Ausgaben**
-
-| Name     | Typ                                                                | Details                                                                                                                                                                                                                                |
-| -------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Provider | Liste von [JNKIE-Provider](../../../value-types.md#jnkie-Provider) | Deine Provider.                                                                                                                                                                                                                        |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                             | Die ganze Antwort von JNKIE als JSON-Text, bei 60000 Zeichen mit einer Markierung gekürzt (ein gekürzter Wert ist kein gültiges JSON mehr). Werte ihn aus, um an das zu kommen, was die anderen Ausgaben nicht zeigen. Kann leer sein. |
 
 ### Provider erstellen {#jnkie-create-provider}
 
 Erstellt einen Provider: den Ablauf und die Vorgaben für die Keys, die er ausstellt. Einmalig und Startet bei erster Nutzung können nicht beide an sein.
 
-**Eingaben**
-
-| Name                             | Typ                                         | Pflicht | Details                                                                                                                                                 |
-| -------------------------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung                       | [Text](../../../value-types.md#STRING)      | Nein    | Die JNKIE-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                   |
-| Name                             | [Text](../../../value-types.md#STRING)      | Ja      | Der Name des Providers, 2 bis 100 Zeichen. Maximale Länge: 100 Zeichen.                                                                                 |
-| Key-Gültigkeit in Minuten        | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Wie lange seine Keys gültig sind, 5 bis 525960 Minuten. Wert: 5 bis 525960.                                                                             |
-| Service-ID                       | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Der Service, für den der Provider Keys ausstellt. Minimum: 1.                                                                                           |
-| Script-Link                      | [Text](../../../value-types.md#STRING)      | Nein    | Der https-Link des Scripts, der nach dem Ablauf gezeigt wird, bis zu 500 Zeichen. Maximale Länge: 500 Zeichen.                                          |
-| Abgelaufene löschen nach Stunden | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Abgelaufene Keys so viele Stunden später löschen, 1 bis 8760. Wert: 1 bis 8760.                                                                         |
-| Person wählt Integrationen       | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Wahr lässt die Person wählen, welche Integrationen sie durchläuft.                                                                                      |
-| Zu durchlaufende Integrationen   | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Integrationen die Person wählen muss, 1 bis 50. Wert: 1 bis 50.                                                                               |
-| Gleiche doppelt erlauben         | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Wahr lässt die Person dieselbe Integration doppelt wählen.                                                                                              |
-| Person wählt die Dauer           | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Wahr lässt die Person wählen, wie lange der Key gültig ist.                                                                                             |
-| Dauer-Auswahl                    | [Beliebig](../../../value-types.md#ANY)     | Nein    | Eine Liste von Objekten mit id, label, hours und required_checkpoints für die Dauern, die eine Person wählen kann. Eine leere Liste entfernt sie.       |
-| Einmalig                         | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Wahr lässt seine Keys nur einmal funktionieren. Nicht zusammen mit Startet bei erster Nutzung.                                                          |
-| Startet bei erster Nutzung       | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Wahr startet die Gültigkeit seiner Keys bei der ersten Nutzung. Nicht zusammen mit Einmalig.                                                            |
-| HWID-Limit                       | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Hardware-IDs ein Key binden kann, 1 bis 100. Wert: 1 bis 100.                                                                                 |
-| Max. Sitzungen                   | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Sitzungen pro Key gleichzeitig laufen können, 1 bis 1000. Wert: 1 bis 1000.                                                                   |
-| Serien-Bonus                     | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Wahr gibt Bonuszeit für tägliche Rückkehr.                                                                                                              |
-| Serien-Minuten pro Tag           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Die Bonusminuten pro Tag der Serie, 1 bis 1440. Wert: 1 bis 1440.                                                                                       |
-| Serien-Maximum in Stunden        | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Die meisten Bonusstunden, die eine Serie bringen kann, 1 bis 168. Wert: 1 bis 168.                                                                      |
-| Key-Tarif-ID                     | [Text](../../../value-types.md#STRING)      | Nein    | Der Standard-Tarif der Keys, die dieser Provider ausstellt, als Text. Braucht eigene Tarife. Maximale Länge: 40 Zeichen.                                |
-| Erwartete Richtlinien-Version    | [Text](../../../value-types.md#STRING)      | Nein    | Die Version der Tarif-Richtlinie, die du geprüft hast, als Text. Nötig, sobald du einen Tarif setzt. Braucht eigene Tarife. Maximale Länge: 40 Zeichen. |
-
-**Ausgaben**
-
-| Name     | Typ                                                      | Details                                                                                                                                                                                                                                |
-| -------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Provider | [JNKIE-Provider](../../../value-types.md#jnkie-Provider) | Der neue Provider. Leer, wenn JNKIE in einer Form geantwortet hat, die diese Aktion nicht kennt; nutze dann Roh-JSON. Kann leer sein.                                                                                                  |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                   | Die ganze Antwort von JNKIE als JSON-Text, bei 60000 Zeichen mit einer Markierung gekürzt (ein gekürzter Wert ist kein gültiges JSON mehr). Werte ihn aus, um an das zu kommen, was die anderen Ausgaben nicht zeigen. Kann leer sein. |
-
 ### Provider abrufen {#jnkie-get-provider}
 
 Liest einen Provider.
-
-**Eingaben**
-
-| Name        | Typ                                    | Pflicht | Details                                                                                               |
-| ----------- | -------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
-| Verbindung  | [Text](../../../value-types.md#STRING) | Nein    | Die JNKIE-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Provider-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID des Providers, eine Zahl. Du bekommst sie mit Provider auflisten. Maximale Länge: 100 Zeichen. |
-
-**Ausgaben**
-
-| Name     | Typ                                                      | Details                                                                                                                                                                                                                                |
-| -------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Provider | [JNKIE-Provider](../../../value-types.md#jnkie-Provider) | Der Provider. Leer, wenn JNKIE in einer Form geantwortet hat, die diese Aktion nicht kennt; nutze dann Roh-JSON. Kann leer sein.                                                                                                       |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                   | Die ganze Antwort von JNKIE als JSON-Text, bei 60000 Zeichen mit einer Markierung gekürzt (ein gekürzter Wert ist kein gültiges JSON mehr). Werte ihn aus, um an das zu kommen, was die anderen Ausgaben nicht zeigen. Kann leer sein. |
 
 ### Provider ändern {#jnkie-update-provider}
 
 Ändert einen Provider. Nur was du ausfüllst, ändert sich. Mit den Entfernen-Optionen löschst du einen Wert. Wer einen Key-Tarif ändert, auch auf keinen, braucht die Richtlinien-Version. Der Antworttext von JNKIE wird nicht angezeigt.
 
-**Eingaben**
-
-| Name                              | Typ                                         | Pflicht | Details                                                                                                                                                 |
-| --------------------------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung                        | [Text](../../../value-types.md#STRING)      | Nein    | Die JNKIE-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                   |
-| Provider-ID                       | [ID](../../../value-types.md#ID)            | Ja      | Die ID des Providers, eine Zahl. Du bekommst sie mit Provider auflisten. Maximale Länge: 100 Zeichen.                                                   |
-| Name                              | [Text](../../../value-types.md#STRING)      | Nein    | Der Name des Providers, 2 bis 100 Zeichen. Maximale Länge: 100 Zeichen.                                                                                 |
-| Aktiv                             | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Wahr schaltet den Provider ein, falsch schaltet ihn aus.                                                                                                |
-| Key-Gültigkeit in Minuten         | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie lange seine Keys gültig sind, 5 bis 525960 Minuten. Wert: 5 bis 525960.                                                                             |
-| Service-ID                        | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Der Service, für den der Provider Keys ausstellt. Minimum: 1.                                                                                           |
-| Script-Link                       | [Text](../../../value-types.md#STRING)      | Nein    | Der https-Link des Scripts, der nach dem Ablauf gezeigt wird, bis zu 500 Zeichen. Maximale Länge: 500 Zeichen.                                          |
-| Abgelaufene löschen nach Stunden  | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Abgelaufene Keys so viele Stunden später löschen, 1 bis 8760. Wert: 1 bis 8760.                                                                         |
-| Person wählt Integrationen        | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Wahr lässt die Person wählen, welche Integrationen sie durchläuft.                                                                                      |
-| Zu durchlaufende Integrationen    | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Integrationen die Person wählen muss, 1 bis 50. Wert: 1 bis 50.                                                                               |
-| Gleiche doppelt erlauben          | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Wahr lässt die Person dieselbe Integration doppelt wählen.                                                                                              |
-| Person wählt die Dauer            | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Wahr lässt die Person wählen, wie lange der Key gültig ist.                                                                                             |
-| Dauer-Auswahl                     | [Beliebig](../../../value-types.md#ANY)     | Nein    | Eine Liste von Objekten mit id, label, hours und required_checkpoints für die Dauern, die eine Person wählen kann. Eine leere Liste entfernt sie.       |
-| Einmalig                          | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Wahr lässt seine Keys nur einmal funktionieren. Nicht zusammen mit Startet bei erster Nutzung.                                                          |
-| Startet bei erster Nutzung        | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Wahr startet die Gültigkeit seiner Keys bei der ersten Nutzung. Nicht zusammen mit Einmalig.                                                            |
-| HWID-Limit                        | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Hardware-IDs ein Key binden kann, 1 bis 100. Wert: 1 bis 100.                                                                                 |
-| Max. Sitzungen                    | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Sitzungen pro Key gleichzeitig laufen können, 1 bis 1000. Wert: 1 bis 1000.                                                                   |
-| Serien-Bonus                      | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Wahr gibt Bonuszeit für tägliche Rückkehr.                                                                                                              |
-| Serien-Minuten pro Tag            | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Die Bonusminuten pro Tag der Serie, 1 bis 1440. Wert: 1 bis 1440.                                                                                       |
-| Serien-Maximum in Stunden         | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Die meisten Bonusstunden, die eine Serie bringen kann, 1 bis 168. Wert: 1 bis 168.                                                                      |
-| Key-Tarif-ID                      | [Text](../../../value-types.md#STRING)      | Nein    | Der Standard-Tarif der Keys, die dieser Provider ausstellt, als Text. Braucht eigene Tarife. Maximale Länge: 40 Zeichen.                                |
-| Erwartete Richtlinien-Version     | [Text](../../../value-types.md#STRING)      | Nein    | Die Version der Tarif-Richtlinie, die du geprüft hast, als Text. Nötig, sobald du einen Tarif setzt. Braucht eigene Tarife. Maximale Länge: 40 Zeichen. |
-| Service entfernen                 | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Wahr löst den Provider von seinem Service.                                                                                                              |
-| Script-Link entfernen             | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Wahr entfernt den Script-Link.                                                                                                                          |
-| Löschen abgelaufener Keys beenden | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Wahr beendet das Löschen abgelaufener Keys.                                                                                                             |
-| Sitzungslimit entfernen           | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Wahr entfernt das Limit der Sitzungen pro Key.                                                                                                          |
-| Key-Tarif entfernen               | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Wahr kehrt zur Standard- oder Premium-Einstellung zurück. Braucht weiterhin die Richtlinien-Version.                                                    |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                      |
-| -------- | ------------------------------------------ | -------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Wahr, wenn JNKIE die Anfrage angenommen hat. |
-
 ### Provider löschen {#jnkie-delete-provider}
 
 Destruktiv: Löscht einen Provider. Das lässt sich aus einem Flow nicht rückgängig machen. Der Antworttext von JNKIE wird nicht angezeigt.
-
-**Eingaben**
-
-| Name        | Typ                                    | Pflicht | Details                                                                                               |
-| ----------- | -------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
-| Verbindung  | [Text](../../../value-types.md#STRING) | Nein    | Die JNKIE-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Provider-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID des Providers, eine Zahl. Du bekommst sie mit Provider auflisten. Maximale Länge: 100 Zeichen. |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                      |
-| -------- | ------------------------------------------ | -------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Wahr, wenn JNKIE die Anfrage angenommen hat. |
 
 ### JNKIE-Integrationen auflisten {#jnkie-list-integrations}
 
 Listet deine Integrationen (Checkpoints) auf. Ihre Einstellungen werden nie gezeigt, weil sie Geheimnisse anderer Dienste enthalten können.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                               |
-| ---------- | -------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die JNKIE-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-
-**Ausgaben**
-
-| Name          | Typ                                                                      | Details                                                                                                                                                                                                                                                                                                                                                                   |
-| ------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Integrationen | Liste von [JNKIE-Integration](../../../value-types.md#jnkie-Integration) | Deine Integrationen.                                                                                                                                                                                                                                                                                                                                                      |
-| Roh-JSON      | [Text](../../../value-types.md#STRING)                                   | Die ganze Antwort von JNKIE als JSON-Text, bei 60000 Zeichen mit einer Markierung gekürzt (ein gekürzter Wert ist kein gültiges JSON mehr). Werte ihn aus, um an das zu kommen, was die anderen Ausgaben nicht zeigen. Die Einstellungen (config) von Integrationen sind durch "[hidden]" ersetzt, weil sie Geheimnisse anderer Dienste enthalten können. Kann leer sein. |
-
 ### JNKIE-Integration erstellen {#jnkie-create-integration}
 
 Erstellt eine Integration. Die Einstellungen sind je Typ verschieden und JNKIE prüft sie: Die Typen bekommst du mit JNKIE-Integrationstypen auflisten.
-
-**Eingaben**
-
-| Name          | Typ                                     | Pflicht | Details                                                                                               |
-| ------------- | --------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
-| Verbindung    | [Text](../../../value-types.md#STRING)  | Nein    | Die JNKIE-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Typ           | [Text](../../../value-types.md#STRING)  | Ja      | Der Typ, aus JNKIE-Integrationstypen auflisten. Maximale Länge: 100 Zeichen.                          |
-| Name          | [Text](../../../value-types.md#STRING)  | Ja      | Der Name der Integration, 2 bis 100 Zeichen. Maximale Länge: 100 Zeichen.                             |
-| Einstellungen | [Beliebig](../../../value-types.md#ANY) | Ja      | Die Einstellungen der Integration als Objekt. Die Felder hängen vom Typ ab.                           |
-
-**Ausgaben**
-
-| Name        | Typ                                                            | Details                                                                                                                                                                                                                                                                                                                                                                   |
-| ----------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Integration | [JNKIE-Integration](../../../value-types.md#jnkie-Integration) | Die neue Integration. Leer, wenn JNKIE in einer Form geantwortet hat, die diese Aktion nicht kennt; nutze dann Roh-JSON. Kann leer sein.                                                                                                                                                                                                                                  |
-| Roh-JSON    | [Text](../../../value-types.md#STRING)                         | Die ganze Antwort von JNKIE als JSON-Text, bei 60000 Zeichen mit einer Markierung gekürzt (ein gekürzter Wert ist kein gültiges JSON mehr). Werte ihn aus, um an das zu kommen, was die anderen Ausgaben nicht zeigen. Die Einstellungen (config) von Integrationen sind durch "[hidden]" ersetzt, weil sie Geheimnisse anderer Dienste enthalten können. Kann leer sein. |
 
 ### JNKIE-Integrationstypen auflisten {#jnkie-list-integration-types}
 
 Listet die Arten von Integrationen auf, die du erstellen kannst, und ob Provider-Abläufe sie unterstützen.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                               |
-| ---------- | -------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die JNKIE-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-
-**Ausgaben**
-
-| Name     | Typ                                                                              | Details                                                                                                                                                                                                                                |
-| -------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Typen    | Liste von [JNKIE-Integrationstyp](../../../value-types.md#jnkie-IntegrationType) | Die Integrationstypen.                                                                                                                                                                                                                 |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                           | Die ganze Antwort von JNKIE als JSON-Text, bei 60000 Zeichen mit einer Markierung gekürzt (ein gekürzter Wert ist kein gültiges JSON mehr). Werte ihn aus, um an das zu kommen, was die anderen Ausgaben nicht zeigen. Kann leer sein. |
-
 ### JNKIE-Integration abrufen {#jnkie-get-integration}
 
 Liest eine Integration. Ihre Einstellungen werden nie gezeigt, weil sie Geheimnisse anderer Dienste enthalten können.
-
-**Eingaben**
-
-| Name            | Typ                                    | Pflicht | Details                                                                                                            |
-| --------------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------ |
-| Verbindung      | [Text](../../../value-types.md#STRING) | Nein    | Die JNKIE-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.              |
-| Integrations-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID der Integration, eine Zahl. Du bekommst sie mit JNKIE-Integrationen auflisten. Maximale Länge: 100 Zeichen. |
-
-**Ausgaben**
-
-| Name        | Typ                                                            | Details                                                                                                                                                                                                                                                                                                                                                                   |
-| ----------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Integration | [JNKIE-Integration](../../../value-types.md#jnkie-Integration) | Die Integration. Leer, wenn JNKIE in einer Form geantwortet hat, die diese Aktion nicht kennt; nutze dann Roh-JSON. Kann leer sein.                                                                                                                                                                                                                                       |
-| Roh-JSON    | [Text](../../../value-types.md#STRING)                         | Die ganze Antwort von JNKIE als JSON-Text, bei 60000 Zeichen mit einer Markierung gekürzt (ein gekürzter Wert ist kein gültiges JSON mehr). Werte ihn aus, um an das zu kommen, was die anderen Ausgaben nicht zeigen. Die Einstellungen (config) von Integrationen sind durch "[hidden]" ersetzt, weil sie Geheimnisse anderer Dienste enthalten können. Kann leer sein. |
 
 ### JNKIE-Integration ändern {#jnkie-update-integration}
 
 Ändert eine Integration. Nur was du ausfüllst, ändert sich. Neue Einstellungen ersetzen die alten, wie JNKIE es festlegt. Der Antworttext von JNKIE wird nicht angezeigt.
 
-**Eingaben**
-
-| Name            | Typ                                        | Pflicht | Details                                                                                                            |
-| --------------- | ------------------------------------------ | ------- | ------------------------------------------------------------------------------------------------------------------ |
-| Verbindung      | [Text](../../../value-types.md#STRING)     | Nein    | Die JNKIE-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.              |
-| Integrations-ID | [ID](../../../value-types.md#ID)           | Ja      | Die ID der Integration, eine Zahl. Du bekommst sie mit JNKIE-Integrationen auflisten. Maximale Länge: 100 Zeichen. |
-| Name            | [Text](../../../value-types.md#STRING)     | Nein    | Ein neuer Name, 2 bis 100 Zeichen. Maximale Länge: 100 Zeichen.                                                    |
-| Einstellungen   | [Beliebig](../../../value-types.md#ANY)    | Nein    | Neue Einstellungen als Objekt. Die Felder hängen vom Typ ab.                                                       |
-| Aktiv           | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Wahr schaltet die Integration ein, falsch schaltet sie aus.                                                        |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                      |
-| -------- | ------------------------------------------ | -------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Wahr, wenn JNKIE die Anfrage angenommen hat. |
-
 ### JNKIE-Integration löschen {#jnkie-delete-integration}
 
 Destruktiv: Löscht eine Integration. Das lässt sich aus einem Flow nicht rückgängig machen. Der Antworttext von JNKIE wird nicht angezeigt.
-
-**Eingaben**
-
-| Name            | Typ                                    | Pflicht | Details                                                                                                            |
-| --------------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------ |
-| Verbindung      | [Text](../../../value-types.md#STRING) | Nein    | Die JNKIE-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.              |
-| Integrations-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID der Integration, eine Zahl. Du bekommst sie mit JNKIE-Integrationen auflisten. Maximale Länge: 100 Zeichen. |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                      |
-| -------- | ------------------------------------------ | -------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Wahr, wenn JNKIE die Anfrage angenommen hat. |
 
 ### Keys suchen {#jnkie-search-keys}
 
 Listet Keys auf, 50 pro Seite, gefiltert nach Discord-Benutzer, Key-Text, HWID, Service, Provider, Ordner, Zustand, Ablauf oder Tarif. Key-Text und HWID passen auch teilweise. Ruft GET /keys auf.
 
-**Eingaben**
-
-| Name          | Typ                                                   | Pflicht | Details                                                                                                                         |
-| ------------- | ----------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung    | [Text](../../../value-types.md#STRING)                | Nein    | Die JNKIE-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                           |
-| Seite         | [Ganzzahl](../../../value-types.md#INTEGER)           | Nein    | Welche Seite, ab 1. Leer: 1. Minimum: 1. Standard: `1`.                                                                         |
-| Pro Seite     | [Ganzzahl](../../../value-types.md#INTEGER)           | Nein    | Wie viele Keys pro Seite, 1 bis 100. Leer: 50. Wert: 1 bis 100. Standard: `50`.                                                 |
-| Discord-ID    | [Discord-ID](../../../value-types.md#SNOWFLAKE)       | Nein    | Nur Keys, die mit diesem Discord-Benutzer verknüpft sind.                                                                       |
-| Key-Text      | [Text](../../../value-types.md#STRING)                | Nein    | Nur Keys, deren Text dies enthält. Ein Teil genügt. Maximale Länge: 255 Zeichen.                                                |
-| HWID          | [Text](../../../value-types.md#STRING)                | Nein    | Nur Keys mit einer gebundenen Hardware-ID, die dies enthält. Maximale Länge: 255 Zeichen.                                       |
-| Service-ID    | [ID](../../../value-types.md#ID)                      | Nein    | Nur Keys dieses Services.                                                                                                       |
-| Provider-ID   | [ID](../../../value-types.md#ID)                      | Nein    | Nur Keys dieses Providers.                                                                                                      |
-| Ordner-ID     | [ID](../../../value-types.md#ID)                      | Nein    | Nur Keys in diesem Ordner.                                                                                                      |
-| Zustand       | [Text](../../../value-types.md#STRING)                | Nein    | Nur Keys in diesem Zustand: active, used, expired oder invalidated. Erlaubte Werte: `active`, `used`, `expired`, `invalidated`. |
-| Läuft ab vor  | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Nein    | Nur Keys, die vor diesem Zeitpunkt ablaufen.                                                                                    |
-| Läuft ab nach | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Nein    | Nur Keys, die nach diesem Zeitpunkt ablaufen.                                                                                   |
-| Key-Tarif-ID  | [Text](../../../value-types.md#STRING)                | Nein    | Nur Keys, deren wirksamer Tarif dieser ist. Braucht eigene Tarife. Maximale Länge: 40 Zeichen.                                  |
-
-**Ausgaben**
-
-| Name          | Typ                                                      | Details                                                                                                                                                                                                                                |
-| ------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Keys          | Liste von [JNKIE-Key](../../../value-types.md#jnkie-Key) | Die Keys dieser Seite.                                                                                                                                                                                                                 |
-| Seite         | [Ganzzahl](../../../value-types.md#INTEGER)              | Die Seitennummer dieser Antwort. Kann leer sein.                                                                                                                                                                                       |
-| Pro Seite     | [Ganzzahl](../../../value-types.md#INTEGER)              | Wie viele pro Seite angefragt wurden. Kann leer sein.                                                                                                                                                                                  |
-| Gesamt        | [Ganzzahl](../../../value-types.md#INTEGER)              | Wie viele es insgesamt gibt. Kann leer sein.                                                                                                                                                                                           |
-| Seiten gesamt | [Ganzzahl](../../../value-types.md#INTEGER)              | Wie viele Seiten es gibt. Kann leer sein.                                                                                                                                                                                              |
-| Roh-JSON      | [Text](../../../value-types.md#STRING)                   | Die ganze Antwort von JNKIE als JSON-Text, bei 60000 Zeichen mit einer Markierung gekürzt (ein gekürzter Wert ist kein gültiges JSON mehr). Werte ihn aus, um an das zu kommen, was die anderen Ausgaben nicht zeigen. Kann leer sein. |
-
 ### Key erstellen {#jnkie-create-key}
 
 Erstellt einen Key von einem Provider. Mit einem Key-Tarif braucht es eigene Tarife und den Scope zum Ausstellen von Key-Tarifen, und eine Anfrage-ID macht eine Wiederholung sicher. Ruft POST /keys auf.
-
-**Eingaben**
-
-| Name                          | Typ                                              | Pflicht | Details                                                                                                                                                                                                           |
-| ----------------------------- | ------------------------------------------------ | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung                    | [Text](../../../value-types.md#STRING)           | Nein    | Die JNKIE-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                                             |
-| Provider-ID                   | [Ganzzahl](../../../value-types.md#INTEGER)      | Ja      | Der Provider, von dem der Key kommt. Du bekommst ihn mit Provider auflisten. Minimum: 1.                                                                                                                          |
-| Service-ID                    | [Ganzzahl](../../../value-types.md#INTEGER)      | Nein    | Der Service, zu dem der Key gehört. Minimum: 1.                                                                                                                                                                   |
-| Ordner-ID                     | [Ganzzahl](../../../value-types.md#INTEGER)      | Nein    | Der Key-Ordner, aus Key-Ordner auflisten. Minimum: 1.                                                                                                                                                             |
-| Name                          | [Text](../../../value-types.md#STRING)           | Nein    | Eine Bezeichnung für den Key, bis zu 255 Zeichen. Maximale Länge: 255 Zeichen.                                                                                                                                    |
-| Gültigkeit in Minuten         | [Ganzzahl](../../../value-types.md#INTEGER)      | Nein    | Wie lange der Key gültig ist, in Minuten. 0: für immer. Leer: der Provider entscheidet. Minimum: 0.                                                                                                               |
-| HWID                          | [Text](../../../value-types.md#STRING)           | Nein    | Eine Hardware-ID, die sofort gebunden wird. Maximale Länge: 255 Zeichen.                                                                                                                                          |
-| HWIDs                         | Liste von [Text](../../../value-types.md#STRING) | Nein    | Mehrere Hardware-IDs, die sofort gebunden werden. Sie ersetzen HWID. Maximale Länge: 255 Zeichen. Höchstens 100 Einträge.                                                                                         |
-| Discord-ID                    | [Discord-ID](../../../value-types.md#SNOWFLAKE)  | Nein    | Der Discord-Benutzer, mit dem der Key verknüpft wird.                                                                                                                                                             |
-| Premium                       | [Ja/Nein](../../../value-types.md#BOOLEAN)       | Nein    | Wahr erstellt Premium-Keys. Nicht mit einem Key-Tarif kombinieren.                                                                                                                                                |
-| Einmalig                      | [Ja/Nein](../../../value-types.md#BOOLEAN)       | Nein    | Wahr lässt den Key nur einmal funktionieren. Nicht zusammen mit Startet bei erster Nutzung.                                                                                                                       |
-| Startet bei erster Nutzung    | [Ja/Nein](../../../value-types.md#BOOLEAN)       | Nein    | Wahr startet die Gültigkeit bei der ersten Nutzung. Nicht zusammen mit Einmalig.                                                                                                                                  |
-| Keine HWID-Prüfung            | [Ja/Nein](../../../value-types.md#BOOLEAN)       | Nein    | Wahr überspringt die Prüfung der Hardware-ID für den Key.                                                                                                                                                         |
-| HWID-Limit                    | [Ganzzahl](../../../value-types.md#INTEGER)      | Nein    | Wie viele Hardware-IDs der Key binden kann, 0 bis 100. 0: kein Limit. Wert: 0 bis 100.                                                                                                                            |
-| Max. Sitzungen                | [Ganzzahl](../../../value-types.md#INTEGER)      | Nein    | Wie viele Sitzungen gleichzeitig laufen können, 0 bis 1000. 0: kein Limit. Wert: 0 bis 1000.                                                                                                                      |
-| Key-Tarif-ID                  | [Text](../../../value-types.md#STRING)           | Nein    | Der Tarif für den Key, als Text. Braucht eigene Tarife und den Scope zum Ausstellen von Key-Tarifen. Nicht mit Premium kombinieren. Maximale Länge: 40 Zeichen.                                                   |
-| Erwartete Richtlinien-Version | [Text](../../../value-types.md#STRING)           | Nein    | Die Version der Tarif-Richtlinie, die du geprüft hast, als Text. Nötig, sobald du einen Tarif setzt. Braucht eigene Tarife. Maximale Länge: 40 Zeichen.                                                           |
-| Anfrage-ID                    | [Text](../../../value-types.md#STRING)           | Nein    | Eine UUID v4 in Kleinbuchstaben, die du dir ausdenkst. Wiederhole mit derselben UUID und demselben Inhalt, dann stellt JNKIE nicht doppelt aus. Funktioniert nur mit einem Key-Tarif. Maximale Länge: 36 Zeichen. |
-| Braucht Discord-Einlösung     | [Ja/Nein](../../../value-types.md#BOOLEAN)       | Nein    | Wahr heißt, der Key muss über Discord eingelöst werden, falsch, dass er es nicht muss. Leer: der Provider entscheidet.                                                                                            |
-
-**Ausgaben**
-
-| Name     | Typ                                            | Details                                                                                                                                                                                                                                |
-| -------- | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Key      | [JNKIE-Key](../../../value-types.md#jnkie-Key) | Der neue Key. Leer, wenn JNKIE in einer Form geantwortet hat, die diese Aktion nicht kennt; Key-Text und ID gibt es trotzdem einzeln. Kann leer sein.                                                                                  |
-| Key-ID   | [ID](../../../value-types.md#ID)               | Die ID des neuen Keys. Kann leer sein.                                                                                                                                                                                                 |
-| Key-Text | [Text](../../../value-types.md#STRING)         | Der Text des neuen Keys, den du dem Kunden gibst. Kann leer sein.                                                                                                                                                                      |
-| Roh-JSON | [Text](../../../value-types.md#STRING)         | Die ganze Antwort von JNKIE als JSON-Text, bei 60000 Zeichen mit einer Markierung gekürzt (ein gekürzter Wert ist kein gültiges JSON mehr). Werte ihn aus, um an das zu kommen, was die anderen Ausgaben nicht zeigen. Kann leer sein. |
 
 ### Mehrere Keys erstellen {#jnkie-create-keys-batch}
 
 Erstellt viele Keys auf einmal mit denselben Einstellungen. Nutze normalerweise Anzahl (1 bis 100) oder Menge (1 bis 1000) zusammen mit einem Key-Tarif. Ruft POST /keys/batch auf.
 
-**Eingaben**
-
-| Name                          | Typ                                             | Pflicht | Details                                                                                                                                                                                                           |
-| ----------------------------- | ----------------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung                    | [Text](../../../value-types.md#STRING)          | Nein    | Die JNKIE-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                                             |
-| Provider-ID                   | [Ganzzahl](../../../value-types.md#INTEGER)     | Ja      | Der Provider, von dem der Key kommt. Du bekommst ihn mit Provider auflisten. Minimum: 1.                                                                                                                          |
-| Anzahl                        | [Ganzzahl](../../../value-types.md#INTEGER)     | Nein    | Wie viele Keys erstellt werden, 1 bis 100. Nutze das ohne Key-Tarif. Wert: 1 bis 100.                                                                                                                             |
-| Menge                         | [Ganzzahl](../../../value-types.md#INTEGER)     | Nein    | Wie viele Keys erstellt werden, 1 bis 1000. Nutze das mit einem Key-Tarif. Wert: 1 bis 1000.                                                                                                                      |
-| Service-ID                    | [Ganzzahl](../../../value-types.md#INTEGER)     | Nein    | Der Service, zu dem der Key gehört. Minimum: 1.                                                                                                                                                                   |
-| Ordner-ID                     | [Ganzzahl](../../../value-types.md#INTEGER)     | Nein    | Der Key-Ordner, aus Key-Ordner auflisten. Minimum: 1.                                                                                                                                                             |
-| Name                          | [Text](../../../value-types.md#STRING)          | Nein    | Eine Bezeichnung für den Key, bis zu 255 Zeichen. Maximale Länge: 255 Zeichen.                                                                                                                                    |
-| Gültigkeit in Minuten         | [Ganzzahl](../../../value-types.md#INTEGER)     | Nein    | Wie lange der Key gültig ist, in Minuten. 0: für immer. Leer: der Provider entscheidet. Minimum: 0.                                                                                                               |
-| HWID                          | [Text](../../../value-types.md#STRING)          | Nein    | Eine Hardware-ID, die sofort gebunden wird. Maximale Länge: 255 Zeichen.                                                                                                                                          |
-| Discord-ID                    | [Discord-ID](../../../value-types.md#SNOWFLAKE) | Nein    | Der Discord-Benutzer, mit dem der Key verknüpft wird.                                                                                                                                                             |
-| Premium                       | [Ja/Nein](../../../value-types.md#BOOLEAN)      | Nein    | Wahr erstellt Premium-Keys. Nicht mit einem Key-Tarif kombinieren.                                                                                                                                                |
-| Einmalig                      | [Ja/Nein](../../../value-types.md#BOOLEAN)      | Nein    | Wahr lässt den Key nur einmal funktionieren. Nicht zusammen mit Startet bei erster Nutzung.                                                                                                                       |
-| Startet bei erster Nutzung    | [Ja/Nein](../../../value-types.md#BOOLEAN)      | Nein    | Wahr startet die Gültigkeit bei der ersten Nutzung. Nicht zusammen mit Einmalig.                                                                                                                                  |
-| Keine HWID-Prüfung            | [Ja/Nein](../../../value-types.md#BOOLEAN)      | Nein    | Wahr überspringt die Prüfung der Hardware-ID für den Key.                                                                                                                                                         |
-| HWID-Limit                    | [Ganzzahl](../../../value-types.md#INTEGER)     | Nein    | Wie viele Hardware-IDs der Key binden kann, 0 bis 100. 0: kein Limit. Wert: 0 bis 100.                                                                                                                            |
-| Max. Sitzungen                | [Ganzzahl](../../../value-types.md#INTEGER)     | Nein    | Wie viele Sitzungen gleichzeitig laufen können, 0 bis 1000. 0: kein Limit. Wert: 0 bis 1000.                                                                                                                      |
-| Key-Tarif-ID                  | [Text](../../../value-types.md#STRING)          | Nein    | Der Tarif für alle Keys, als Text. Braucht eigene Tarife und den Scope zum Ausstellen von Key-Tarifen. Nicht mit Premium kombinieren. Maximale Länge: 40 Zeichen.                                                 |
-| Erwartete Richtlinien-Version | [Text](../../../value-types.md#STRING)          | Nein    | Die Version der Tarif-Richtlinie, die du geprüft hast, als Text. Nötig, sobald du einen Tarif setzt. Braucht eigene Tarife. Maximale Länge: 40 Zeichen.                                                           |
-| Anfrage-ID                    | [Text](../../../value-types.md#STRING)          | Nein    | Eine UUID v4 in Kleinbuchstaben, die du dir ausdenkst. Wiederhole mit derselben UUID und demselben Inhalt, dann stellt JNKIE nicht doppelt aus. Funktioniert nur mit einem Key-Tarif. Maximale Länge: 36 Zeichen. |
-
-**Ausgaben**
-
-| Name      | Typ                                              | Details                                                                                                                                                                                                                                |
-| --------- | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Key-Texte | Liste von [Text](../../../value-types.md#STRING) | Die Texte der neuen Keys.                                                                                                                                                                                                              |
-| Menge     | [Ganzzahl](../../../value-types.md#INTEGER)      | Wie viele Keys erstellt wurden. Kann leer sein.                                                                                                                                                                                        |
-| Roh-JSON  | [Text](../../../value-types.md#STRING)           | Die ganze Antwort von JNKIE als JSON-Text, bei 60000 Zeichen mit einer Markierung gekürzt (ein gekürzter Wert ist kein gültiges JSON mehr). Werte ihn aus, um an das zu kommen, was die anderen Ausgaben nicht zeigen. Kann leer sein. |
-
 ### Key-Ordner auflisten {#jnkie-list-key-folders}
 
 Listet deine Key-Ordner auf.
-
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                               |
-| ---------- | -------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die JNKIE-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-
-**Ausgaben**
-
-| Name     | Typ                                                                   | Details                                                                                                                                                                                                                                |
-| -------- | --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ordner   | Liste von [JNKIE-Key-Ordner](../../../value-types.md#jnkie-KeyFolder) | Deine Key-Ordner.                                                                                                                                                                                                                      |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                | Die ganze Antwort von JNKIE als JSON-Text, bei 60000 Zeichen mit einer Markierung gekürzt (ein gekürzter Wert ist kein gültiges JSON mehr). Werte ihn aus, um an das zu kommen, was die anderen Ausgaben nicht zeigen. Kann leer sein. |
 
 ### Key abrufen {#jnkie-get-key}
 
 Liest einen Key im Detail: Grenzen, Zustand, gebundene HWIDs und wer ihn über Discord eingelöst hat. Ruft GET /keys/\{id\} auf.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                                           |
-| ---------- | -------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die JNKIE-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                             |
-| Key-ID     | [ID](../../../value-types.md#ID)       | Ja      | Die ID des Keys, eine Zahl (nicht der Key-Text). Du bekommst sie mit Keys suchen oder Key erstellen. Maximale Länge: 100 Zeichen. |
-
-**Ausgaben**
-
-| Name     | Typ                                            | Details                                                                                                                                                                                                                                |
-| -------- | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Key      | [JNKIE-Key](../../../value-types.md#jnkie-Key) | Der Key.                                                                                                                                                                                                                               |
-| Roh-JSON | [Text](../../../value-types.md#STRING)         | Die ganze Antwort von JNKIE als JSON-Text, bei 60000 Zeichen mit einer Markierung gekürzt (ein gekürzter Wert ist kein gültiges JSON mehr). Werte ihn aus, um an das zu kommen, was die anderen Ausgaben nicht zeigen. Kann leer sein. |
-
 ### Key ändern {#jnkie-update-key}
 
 Ändert einen Key: verlängern oder verkürzen, umbenennen, verschieben, einen Discord-Benutzer verknüpfen, seine HWIDs ersetzen, ihn widerrufen oder wiederherstellen oder seinen Tarif setzen. Nur was du ausfüllst, ändert sich. Mit den Entfernen-Optionen löschst du einen Wert. Ruft PUT /keys/\{id\} auf; Key widerrufen und Key wiederherstellen sind Abkürzungen dafür.
-
-**Eingaben**
-
-| Name                               | Typ                                                   | Pflicht | Details                                                                                                                                                                                                           |
-| ---------------------------------- | ----------------------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung                         | [Text](../../../value-types.md#STRING)                | Nein    | Die JNKIE-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                                             |
-| Key-ID                             | [ID](../../../value-types.md#ID)                      | Ja      | Die ID des Keys, eine Zahl (nicht der Key-Text). Du bekommst sie mit Keys suchen oder Key erstellen. Maximale Länge: 100 Zeichen.                                                                                 |
-| Name                               | [Text](../../../value-types.md#STRING)                | Nein    | Eine Bezeichnung für den Key, bis zu 255 Zeichen. Maximale Länge: 255 Zeichen.                                                                                                                                    |
-| Name entfernen                     | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Wahr entfernt den Namen des Keys.                                                                                                                                                                                 |
-| Ordner-ID                          | [Ganzzahl](../../../value-types.md#INTEGER)           | Nein    | Der Key-Ordner, aus Key-Ordner auflisten. Minimum: 1.                                                                                                                                                             |
-| Aus Ordner entfernen               | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Wahr nimmt den Key aus seinem Ordner.                                                                                                                                                                             |
-| Gültigkeit in Minuten              | [Ganzzahl](../../../value-types.md#INTEGER)           | Nein    | Eine neue Gültigkeit in Minuten. 0: für immer. Minimum: 0.                                                                                                                                                        |
-| Läuft ab am                        | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Nein    | Ein neuer Zeitpunkt, zu dem der Key nicht mehr funktioniert.                                                                                                                                                      |
-| Ablauf entfernen                   | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Wahr lässt den Key nie ablaufen.                                                                                                                                                                                  |
-| Premium                            | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Wahr macht ihn zum Premium-Key. Nicht mit einem Key-Tarif kombinieren.                                                                                                                                            |
-| Einmalig                           | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Wahr lässt den Key nur einmal funktionieren. Nicht zusammen mit Startet bei erster Nutzung.                                                                                                                       |
-| Startet bei erster Nutzung         | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Wahr startet die Gültigkeit bei der ersten Nutzung. Nicht zusammen mit Einmalig.                                                                                                                                  |
-| Keine HWID-Prüfung                 | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Wahr überspringt die Prüfung der Hardware-ID für den Key.                                                                                                                                                         |
-| HWID-Limit                         | [Ganzzahl](../../../value-types.md#INTEGER)           | Nein    | Wie viele Hardware-IDs der Key binden kann, 0 bis 100. 0: kein Limit. Wert: 0 bis 100.                                                                                                                            |
-| Max. Sitzungen                     | [Ganzzahl](../../../value-types.md#INTEGER)           | Nein    | Wie viele Sitzungen gleichzeitig laufen können, 0 bis 1000. 0: kein Limit. Wert: 0 bis 1000.                                                                                                                      |
-| Sitzungslimit des Providers nutzen | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Wahr entfernt das Limit des Keys, sodass der Provider entscheidet.                                                                                                                                                |
-| Widerrufen                         | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Wahr widerruft den Key, falsch stellt ihn wieder her.                                                                                                                                                             |
-| Discord-ID                         | [Discord-ID](../../../value-types.md#SNOWFLAKE)       | Nein    | Der Discord-Benutzer, mit dem der Key verknüpft wird.                                                                                                                                                             |
-| Discord-Verknüpfung entfernen      | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Wahr entfernt den Discord-Benutzer vom Key.                                                                                                                                                                       |
-| HWIDs                              | [Beliebig](../../../value-types.md#ANY)               | Nein    | Eine Liste von Hardware-ID-Texten, die alle gebundenen HWIDs ersetzt. Eine leere Liste entfernt sie alle.                                                                                                         |
-| Key-Tarif-ID                       | [Text](../../../value-types.md#STRING)                | Nein    | Verschiebt den Key in diesen Tarif, als Text. Braucht eigene Tarife und den Scope zum Ausstellen von Key-Tarifen. Nicht mit Premium kombinieren. Braucht die Richtlinien-Version. Maximale Länge: 40 Zeichen.     |
-| Erwartete Richtlinien-Version      | [Text](../../../value-types.md#STRING)                | Nein    | Die Version der Tarif-Richtlinie, die du geprüft hast, als Text. Nötig, sobald du einen Tarif setzt. Braucht eigene Tarife. Maximale Länge: 40 Zeichen.                                                           |
-| Anfrage-ID                         | [Text](../../../value-types.md#STRING)                | Nein    | Eine UUID v4 in Kleinbuchstaben, die du dir ausdenkst. Wiederhole mit derselben UUID und demselben Inhalt, dann stellt JNKIE nicht doppelt aus. Funktioniert nur mit einem Key-Tarif. Maximale Länge: 36 Zeichen. |
-
-**Ausgaben**
-
-| Name         | Typ                                              | Details                                                                                                                                                                                                                                |
-| ------------ | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Erfolg       | [Ja/Nein](../../../value-types.md#BOOLEAN)       | Ob JNKIE meldet, dass es geklappt hat. Kann leer sein.                                                                                                                                                                                 |
-| Nachricht    | [Text](../../../value-types.md#STRING)           | Die Nachricht von JNKIE. Kann leer sein.                                                                                                                                                                                               |
-| OK           | [Ja/Nein](../../../value-types.md#BOOLEAN)       | Wahr, wenn der Tarif-Schreiber von JNKIE die Änderung angenommen hat. Kann leer sein.                                                                                                                                                  |
-| Key-Tarif-ID | [ID](../../../value-types.md#ID)                 | Der Tarif des Keys nach der Änderung, wenn JNKIE ihn nennt. Kann leer sein.                                                                                                                                                            |
-| HWID-Texte   | Liste von [Text](../../../value-types.md#STRING) | Die gebundenen Hardware-IDs nach der Änderung, wenn du sie geändert hast. Kann leer sein.                                                                                                                                              |
-| Roh-JSON     | [Text](../../../value-types.md#STRING)           | Die ganze Antwort von JNKIE als JSON-Text, bei 60000 Zeichen mit einer Markierung gekürzt (ein gekürzter Wert ist kein gültiges JSON mehr). Werte ihn aus, um an das zu kommen, was die anderen Ausgaben nicht zeigen. Kann leer sein. |
 
 ### Key löschen {#jnkie-delete-key}
 
 Destruktiv: Löscht einen Key endgültig. Das lässt sich nicht rückgängig machen. Damit der Key gelistet bleibt, nutze stattdessen Key widerrufen. Ruft DELETE /keys/\{id\} auf. Der Antworttext von JNKIE wird nicht angezeigt.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                                           |
-| ---------- | -------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die JNKIE-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                             |
-| Key-ID     | [ID](../../../value-types.md#ID)       | Ja      | Die ID des Keys, eine Zahl (nicht der Key-Text). Du bekommst sie mit Keys suchen oder Key erstellen. Maximale Länge: 100 Zeichen. |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                      |
-| -------- | ------------------------------------------ | -------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Wahr, wenn JNKIE die Anfrage angenommen hat. |
-
 ### Mehrere Keys löschen {#jnkie-delete-keys-bulk}
 
 Destruktiv: Löscht bis zu 1000 Keys endgültig, angegeben per Key-ID oder per Key-Text. Das lässt sich nicht rückgängig machen. Ruft POST /keys/bulk-delete auf.
-
-**Eingaben**
-
-| Name       | Typ                                     | Pflicht | Details                                                                                               |
-| ---------- | --------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING)  | Nein    | Die JNKIE-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Keys       | [Beliebig](../../../value-types.md#ANY) | Ja      | Eine Liste von 1 bis 1000 Key-IDs (Zahlen) oder Key-Texten, auch gemischt.                            |
-
-**Ausgaben**
-
-| Name      | Typ                                         | Details                                                                                                                                                                                                                                |
-| --------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Gelöscht  | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Keys gelöscht wurden. Kann leer sein.                                                                                                                                                                                        |
-| Angefragt | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Keys du zum Löschen angegeben hast. Kann leer sein.                                                                                                                                                                          |
-| Roh-JSON  | [Text](../../../value-types.md#STRING)      | Die ganze Antwort von JNKIE als JSON-Text, bei 60000 Zeichen mit einer Markierung gekürzt (ein gekürzter Wert ist kein gültiges JSON mehr). Werte ihn aus, um an das zu kommen, was die anderen Ausgaben nicht zeigen. Kann leer sein. |
 
 ### Key-HWIDs zurücksetzen {#jnkie-reset-key-hwid}
 
 Destruktiv: Entfernt jede an einen Key gebundene Hardware-ID, sodass der Kunde ein neues Gerät binden kann. Der Key selbst bleibt. Ruft POST /keys/\{id\}/reset-hwid auf.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                                           |
-| ---------- | -------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die JNKIE-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                             |
-| Key-ID     | [ID](../../../value-types.md#ID)       | Ja      | Die ID des Keys, eine Zahl (nicht der Key-Text). Du bekommst sie mit Keys suchen oder Key erstellen. Maximale Länge: 100 Zeichen. |
-
-**Ausgaben**
-
-| Name      | Typ                                        | Details                                                                                                                                                                                                                                |
-| --------- | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Erfolg    | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob JNKIE meldet, dass es geklappt hat. Kann leer sein.                                                                                                                                                                                 |
-| Nachricht | [Text](../../../value-types.md#STRING)     | Die Nachricht von JNKIE. Kann leer sein.                                                                                                                                                                                               |
-| Roh-JSON  | [Text](../../../value-types.md#STRING)     | Die ganze Antwort von JNKIE als JSON-Text, bei 60000 Zeichen mit einer Markierung gekürzt (ein gekürzter Wert ist kein gültiges JSON mehr). Werte ihn aus, um an das zu kommen, was die anderen Ausgaben nicht zeigen. Kann leer sein. |
-
 ### Key widerrufen {#jnkie-revoke-key}
 
 Widerruft einen Key, sodass er nicht mehr funktioniert. Mit Key wiederherstellen machst du es rückgängig. Das ist Key ändern mit Widerrufen auf wahr: Es ruft PUT /keys/\{id\} auf.
-
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                                           |
-| ---------- | -------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die JNKIE-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                             |
-| Key-ID     | [ID](../../../value-types.md#ID)       | Ja      | Die ID des Keys, eine Zahl (nicht der Key-Text). Du bekommst sie mit Keys suchen oder Key erstellen. Maximale Länge: 100 Zeichen. |
-
-**Ausgaben**
-
-| Name         | Typ                                              | Details                                                                                                                                                                                                                                |
-| ------------ | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Erfolg       | [Ja/Nein](../../../value-types.md#BOOLEAN)       | Ob JNKIE meldet, dass es geklappt hat. Kann leer sein.                                                                                                                                                                                 |
-| Nachricht    | [Text](../../../value-types.md#STRING)           | Die Nachricht von JNKIE. Kann leer sein.                                                                                                                                                                                               |
-| OK           | [Ja/Nein](../../../value-types.md#BOOLEAN)       | Wahr, wenn der Tarif-Schreiber von JNKIE die Änderung angenommen hat. Kann leer sein.                                                                                                                                                  |
-| Key-Tarif-ID | [ID](../../../value-types.md#ID)                 | Der Tarif des Keys nach der Änderung, wenn JNKIE ihn nennt. Kann leer sein.                                                                                                                                                            |
-| HWID-Texte   | Liste von [Text](../../../value-types.md#STRING) | Die gebundenen Hardware-IDs nach der Änderung, wenn du sie geändert hast. Kann leer sein.                                                                                                                                              |
-| Roh-JSON     | [Text](../../../value-types.md#STRING)           | Die ganze Antwort von JNKIE als JSON-Text, bei 60000 Zeichen mit einer Markierung gekürzt (ein gekürzter Wert ist kein gültiges JSON mehr). Werte ihn aus, um an das zu kommen, was die anderen Ausgaben nicht zeigen. Kann leer sein. |
 
 ### Key wiederherstellen {#jnkie-restore-key}
 
 Stellt einen widerrufenen Key wieder her, sodass er wieder funktioniert. Das ist Key ändern mit Widerrufen auf falsch: Es ruft PUT /keys/\{id\} auf.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                                           |
-| ---------- | -------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die JNKIE-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                             |
-| Key-ID     | [ID](../../../value-types.md#ID)       | Ja      | Die ID des Keys, eine Zahl (nicht der Key-Text). Du bekommst sie mit Keys suchen oder Key erstellen. Maximale Länge: 100 Zeichen. |
-
-**Ausgaben**
-
-| Name         | Typ                                              | Details                                                                                                                                                                                                                                |
-| ------------ | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Erfolg       | [Ja/Nein](../../../value-types.md#BOOLEAN)       | Ob JNKIE meldet, dass es geklappt hat. Kann leer sein.                                                                                                                                                                                 |
-| Nachricht    | [Text](../../../value-types.md#STRING)           | Die Nachricht von JNKIE. Kann leer sein.                                                                                                                                                                                               |
-| OK           | [Ja/Nein](../../../value-types.md#BOOLEAN)       | Wahr, wenn der Tarif-Schreiber von JNKIE die Änderung angenommen hat. Kann leer sein.                                                                                                                                                  |
-| Key-Tarif-ID | [ID](../../../value-types.md#ID)                 | Der Tarif des Keys nach der Änderung, wenn JNKIE ihn nennt. Kann leer sein.                                                                                                                                                            |
-| HWID-Texte   | Liste von [Text](../../../value-types.md#STRING) | Die gebundenen Hardware-IDs nach der Änderung, wenn du sie geändert hast. Kann leer sein.                                                                                                                                              |
-| Roh-JSON     | [Text](../../../value-types.md#STRING)           | Die ganze Antwort von JNKIE als JSON-Text, bei 60000 Zeichen mit einer Markierung gekürzt (ein gekürzter Wert ist kein gültiges JSON mehr). Werte ihn aus, um an das zu kommen, was die anderen Ausgaben nicht zeigen. Kann leer sein. |
-
 ### Key anhand des Wertes finden {#jnkie-find-key-by-key}
 
 Sucht einen Key anhand seines Textes, zum Beispiel um einen zu prüfen, den dir ein Kunde geschickt hat. JNKIE vergleicht auch teilweise, gib also den ganzen Key an und prüfe den Key-Text des ersten Treffers. Das ist Keys suchen nur mit dem Key-Text: Es ruft GET /keys?key= auf.
-
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                               |
-| ---------- | -------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die JNKIE-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Key-Text   | [Text](../../../value-types.md#STRING) | Ja      | Der Key-Text, der gesucht wird. Maximale Länge: 255 Zeichen.                                          |
-
-**Ausgaben**
-
-| Name     | Typ                                                      | Details                                                                                                                                                                                                                                |
-| -------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Gefunden | [Ja/Nein](../../../value-types.md#BOOLEAN)               | Ob ein Key gepasst hat.                                                                                                                                                                                                                |
-| Key      | [JNKIE-Key](../../../value-types.md#jnkie-Key)           | Der erste Treffer. Leer, wenn nichts gepasst hat. Kann leer sein.                                                                                                                                                                      |
-| Treffer  | Liste von [JNKIE-Key](../../../value-types.md#jnkie-Key) | Alle Treffer der ersten Seite.                                                                                                                                                                                                         |
-| Gesamt   | [Ganzzahl](../../../value-types.md#INTEGER)              | Wie viele Keys insgesamt gepasst haben. Kann leer sein.                                                                                                                                                                                |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                   | Die ganze Antwort von JNKIE als JSON-Text, bei 60000 Zeichen mit einer Markierung gekürzt (ein gekürzter Wert ist kein gültiges JSON mehr). Werte ihn aus, um an das zu kommen, was die anderen Ausgaben nicht zeigen. Kann leer sein. |
 
 ### HWID-Sperren auflisten {#jnkie-list-hwid-bans}
 
 Listet gesperrte Hardware-IDs auf, 100 pro Seite. Ruft GET /hwid-bans auf.
 
-**Eingaben**
-
-| Name         | Typ                                         | Pflicht | Details                                                                                               |
-| ------------ | ------------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
-| Verbindung   | [Text](../../../value-types.md#STRING)      | Nein    | Die JNKIE-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Pro Seite    | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Sperren geholt werden, 1 bis 500. Leer: 100. Wert: 1 bis 500. Standard: `100`.              |
-| Überspringen | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Sperren übersprungen werden, um spätere zu erreichen. Leer: 0. Minimum: 0. Standard: `0`.   |
-
-**Ausgaben**
-
-| Name         | Typ                                                                  | Details                                                                                                                                                                                                                                |
-| ------------ | -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Sperren      | Liste von [JNKIE-HWID-Sperre](../../../value-types.md#jnkie-HwidBan) | Die Sperren dieser Seite.                                                                                                                                                                                                              |
-| Gesamt       | [Ganzzahl](../../../value-types.md#INTEGER)                          | Wie viele es insgesamt gibt. Kann leer sein.                                                                                                                                                                                           |
-| Pro Seite    | [Ganzzahl](../../../value-types.md#INTEGER)                          | Wie viele angefragt wurden. Kann leer sein.                                                                                                                                                                                            |
-| Übersprungen | [Ganzzahl](../../../value-types.md#INTEGER)                          | Wie viele übersprungen wurden. Kann leer sein.                                                                                                                                                                                         |
-| Roh-JSON     | [Text](../../../value-types.md#STRING)                               | Die ganze Antwort von JNKIE als JSON-Text, bei 60000 Zeichen mit einer Markierung gekürzt (ein gekürzter Wert ist kein gültiges JSON mehr). Werte ihn aus, um an das zu kommen, was die anderen Ausgaben nicht zeigen. Kann leer sein. |
-
 ### HWID sperren {#jnkie-ban-hwid}
 
 Destruktiv: Sperrt eine Hardware-ID. Ohne Endzeit ist die Sperre dauerhaft, und mit Keys ungültig machen werden zugleich alle Keys ungültig, die an diese HWID gebunden sind. Ruft POST /hwid-bans auf.
-
-**Eingaben**
-
-| Name                 | Typ                                                   | Pflicht | Details                                                                                               |
-| -------------------- | ----------------------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
-| Verbindung           | [Text](../../../value-types.md#STRING)                | Nein    | Die JNKIE-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| HWID                 | [Text](../../../value-types.md#STRING)                | Ja      | Die Hardware-ID, die gesperrt wird, 3 bis 128 Zeichen. Maximale Länge: 128 Zeichen.                   |
-| Grund                | [Text](../../../value-types.md#STRING)                | Nein    | Warum sie gesperrt wird, bis zu 255 Zeichen. Maximale Länge: 255 Zeichen.                             |
-| Endet am             | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Nein    | Wann die Sperre endet. Leer: die Sperre ist dauerhaft.                                                |
-| Keys ungültig machen | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Wahr macht auch jeden an diese HWID gebundenen Key ungültig. Leer: falsch.                            |
-
-**Ausgaben**
-
-| Name                  | Typ                                                        | Details                                                                                                                                                                                                                                |
-| --------------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Sperre                | [JNKIE-HWID-Sperre](../../../value-types.md#jnkie-HwidBan) | Die neue Sperre. Leer, wenn JNKIE in einer Form geantwortet hat, die diese Aktion nicht kennt; nutze dann Roh-JSON. Kann leer sein.                                                                                                    |
-| Keys ungültig gemacht | [Ja/Nein](../../../value-types.md#BOOLEAN)                 | Ob Keys ungültig gemacht wurden. Kann leer sein.                                                                                                                                                                                       |
-| Roh-JSON              | [Text](../../../value-types.md#STRING)                     | Die ganze Antwort von JNKIE als JSON-Text, bei 60000 Zeichen mit einer Markierung gekürzt (ein gekürzter Wert ist kein gültiges JSON mehr). Werte ihn aus, um an das zu kommen, was die anderen Ausgaben nicht zeigen. Kann leer sein. |
 
 ### HWID-Sperre abrufen {#jnkie-get-hwid-ban}
 
 Liest eine Sperre anhand ihrer ID. Ruft GET /hwid-bans/\{id\} auf.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------ |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die JNKIE-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.  |
-| Sperr-ID   | [ID](../../../value-types.md#ID)       | Ja      | Die ID der Sperre, eine Zahl. Du bekommst sie mit HWID-Sperren auflisten. Maximale Länge: 100 Zeichen. |
-
-**Ausgaben**
-
-| Name     | Typ                                                        | Details                                                                                                                                                                                                                                |
-| -------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Sperre   | [JNKIE-HWID-Sperre](../../../value-types.md#jnkie-HwidBan) | Die Sperre.                                                                                                                                                                                                                            |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                     | Die ganze Antwort von JNKIE als JSON-Text, bei 60000 Zeichen mit einer Markierung gekürzt (ein gekürzter Wert ist kein gültiges JSON mehr). Werte ihn aus, um an das zu kommen, was die anderen Ausgaben nicht zeigen. Kann leer sein. |
-
 ### HWID-Sperre ändern {#jnkie-update-hwid-ban}
 
 Ändert eine Sperre: ihre HWID, den Grund oder die Endzeit. Nur was du ausfüllst, ändert sich. Mit Dauerhaft machen entfernst du die Endzeit. Ruft PUT /hwid-bans/\{id\} auf.
-
-**Eingaben**
-
-| Name             | Typ                                                   | Pflicht | Details                                                                                                |
-| ---------------- | ----------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------ |
-| Verbindung       | [Text](../../../value-types.md#STRING)                | Nein    | Die JNKIE-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.  |
-| Sperr-ID         | [ID](../../../value-types.md#ID)                      | Ja      | Die ID der Sperre, eine Zahl. Du bekommst sie mit HWID-Sperren auflisten. Maximale Länge: 100 Zeichen. |
-| HWID             | [Text](../../../value-types.md#STRING)                | Nein    | Eine andere Hardware-ID, die gesperrt wird, 3 bis 128 Zeichen. Maximale Länge: 128 Zeichen.            |
-| Grund            | [Text](../../../value-types.md#STRING)                | Nein    | Ein neuer Grund, bis zu 255 Zeichen. Maximale Länge: 255 Zeichen.                                      |
-| Endet am         | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Nein    | Ein neuer Zeitpunkt, zu dem die Sperre endet.                                                          |
-| Dauerhaft machen | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Wahr entfernt die Endzeit, sodass die Sperre dauerhaft ist.                                            |
-
-**Ausgaben**
-
-| Name     | Typ                                                        | Details                                                                                                                                                                                                                                |
-| -------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Sperre   | [JNKIE-HWID-Sperre](../../../value-types.md#jnkie-HwidBan) | Die geänderte Sperre.                                                                                                                                                                                                                  |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                     | Die ganze Antwort von JNKIE als JSON-Text, bei 60000 Zeichen mit einer Markierung gekürzt (ein gekürzter Wert ist kein gültiges JSON mehr). Werte ihn aus, um an das zu kommen, was die anderen Ausgaben nicht zeigen. Kann leer sein. |
 
 ### HWID per Sperr-ID entsperren {#jnkie-unban-hwid-by-id}
 
 Destruktiv: Hebt eine Sperre anhand ihrer ID auf. Keys, die die Sperre ungültig gemacht hat, bleiben widerrufen. Ruft DELETE /hwid-bans/\{id\} auf.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------ |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die JNKIE-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.  |
-| Sperr-ID   | [ID](../../../value-types.md#ID)       | Ja      | Die ID der Sperre, eine Zahl. Du bekommst sie mit HWID-Sperren auflisten. Maximale Länge: 100 Zeichen. |
-
-**Ausgaben**
-
-| Name            | Typ                                        | Details                                                                                                                                                                                                                                |
-| --------------- | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Erfolg          | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob JNKIE meldet, dass es geklappt hat. Kann leer sein.                                                                                                                                                                                 |
-| Entsperrte HWID | [Text](../../../value-types.md#STRING)     | Die Hardware-ID, die nicht mehr gesperrt ist. Kann leer sein.                                                                                                                                                                          |
-| Roh-JSON        | [Text](../../../value-types.md#STRING)     | Die ganze Antwort von JNKIE als JSON-Text, bei 60000 Zeichen mit einer Markierung gekürzt (ein gekürzter Wert ist kein gültiges JSON mehr). Werte ihn aus, um an das zu kommen, was die anderen Ausgaben nicht zeigen. Kann leer sein. |
-
 ### HWID per Wert entsperren {#jnkie-unban-hwid-by-value}
 
 Destruktiv: Hebt die Sperre einer Hardware-ID auf, die als Text angegeben wird. Keys, die die Sperre ungültig gemacht hat, bleiben widerrufen. Eine HWID mit einem Schrägstrich lässt sich hier nicht verwenden; nimm stattdessen HWID per Sperr-ID entsperren. Ruft DELETE /hwid-bans/by-hwid/\{hwid\} auf.
-
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                               |
-| ---------- | -------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die JNKIE-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| HWID       | [Text](../../../value-types.md#STRING) | Ja      | Die Hardware-ID, um die es geht. Maximale Länge: 128 Zeichen.                                         |
-
-**Ausgaben**
-
-| Name            | Typ                                        | Details                                                                                                                                                                                                                                |
-| --------------- | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Erfolg          | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob JNKIE meldet, dass es geklappt hat. Kann leer sein.                                                                                                                                                                                 |
-| Entsperrte HWID | [Text](../../../value-types.md#STRING)     | Die Hardware-ID, die nicht mehr gesperrt ist. Kann leer sein.                                                                                                                                                                          |
-| Roh-JSON        | [Text](../../../value-types.md#STRING)     | Die ganze Antwort von JNKIE als JSON-Text, bei 60000 Zeichen mit einer Markierung gekürzt (ein gekürzter Wert ist kein gültiges JSON mehr). Werte ihn aus, um an das zu kommen, was die anderen Ausgaben nicht zeigen. Kann leer sein. |
 
 ### HWID-Sperre prüfen {#jnkie-check-hwid-ban}
 
 Prüft, ob eine Hardware-ID gesperrt ist, und gibt die Sperre, wenn ja. Eine HWID mit einem Schrägstrich lässt sich hier nicht prüfen. Ruft GET /hwid-bans/check/\{hwid\} auf.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                               |
-| ---------- | -------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die JNKIE-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| HWID       | [Text](../../../value-types.md#STRING) | Ja      | Die Hardware-ID, um die es geht. Maximale Länge: 128 Zeichen.                                         |
-
-**Ausgaben**
-
-| Name     | Typ                                                        | Details                                                                                                                                                                                                                                |
-| -------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Gesperrt | [Ja/Nein](../../../value-types.md#BOOLEAN)                 | Ob die Hardware-ID gesperrt ist.                                                                                                                                                                                                       |
-| HWID     | [Text](../../../value-types.md#STRING)                     | Die Hardware-ID, die geprüft wurde. Kann leer sein.                                                                                                                                                                                    |
-| Sperre   | [JNKIE-HWID-Sperre](../../../value-types.md#jnkie-HwidBan) | Die Sperre. Leer, wenn die Hardware-ID nicht gesperrt ist. Kann leer sein.                                                                                                                                                             |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                     | Die ganze Antwort von JNKIE als JSON-Text, bei 60000 Zeichen mit einer Markierung gekürzt (ein gekürzter Wert ist kein gültiges JSON mehr). Werte ihn aus, um an das zu kommen, was die anderen Ausgaben nicht zeigen. Kann leer sein. |
-
 ### Live-Benutzer zählen {#jnkie-get-live-user-counts}
 
 Zählt die Personen, die gerade deine Scripts ausführen, pro Script, die meisten zuerst. JNKIE kann melden, dass sein Heartbeat-Dienst ausgefallen ist. Ruft GET /live-users auf.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                               |
-| ---------- | -------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die JNKIE-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-
-**Ausgaben**
-
-| Name     | Typ                                                                    | Details                                                                                                                                                                                                                                |
-| -------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Scripts  | Liste von [JNKIE-Live-Anzahl](../../../value-types.md#jnkie-LiveCount) | Die aktiven Sitzungen pro Script, die meisten zuerst.                                                                                                                                                                                  |
-| Gesamt   | [Ganzzahl](../../../value-types.md#INTEGER)                            | Die aktiven Sitzungen über alle Scripts. Kann leer sein.                                                                                                                                                                               |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                 | Die ganze Antwort von JNKIE als JSON-Text, bei 60000 Zeichen mit einer Markierung gekürzt (ein gekürzter Wert ist kein gültiges JSON mehr). Werte ihn aus, um an das zu kommen, was die anderen Ausgaben nicht zeigen. Kann leer sein. |
-
 ### Live-Sitzungen auflisten {#jnkie-list-live-sessions}
 
 Listet die aktiven Sitzungen eines Scripts auf, 20 pro Seite. Nur der Eigentümer des Scripts kann sie sehen. Ruft GET /live-users/\{scriptId\} auf.
-
-**Eingaben**
-
-| Name                | Typ                                         | Pflicht | Details                                                                                               |
-| ------------------- | ------------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
-| Verbindung          | [Text](../../../value-types.md#STRING)      | Nein    | Die JNKIE-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Script-ID           | [ID](../../../value-types.md#ID)            | Ja      | Die ID des Scripts, wie sie in Live-Benutzer zählen erscheint. Maximale Länge: 100 Zeichen.           |
-| Seite               | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite, ab 1. Leer: 1. Minimum: 1. Standard: `1`.                                               |
-| Pro Seite           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Sitzungen pro Seite, 1 bis 50. Leer: 20. Wert: 1 bis 50. Standard: `20`.                    |
-| Roblox-Benutzername | [Text](../../../value-types.md#STRING)      | Nein    | Nur Sitzungen, deren Roblox-Name dies enthält, egal ob groß oder klein. Maximale Länge: 100 Zeichen.  |
-
-**Ausgaben**
-
-| Name          | Typ                                                                       | Details                                                                                                                                                                                                                                |
-| ------------- | ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Sitzungen     | Liste von [JNKIE-Live-Sitzung](../../../value-types.md#jnkie-LiveSession) | Die Sitzungen dieser Seite.                                                                                                                                                                                                            |
-| Gesamt        | [Ganzzahl](../../../value-types.md#INTEGER)                               | Wie viele es insgesamt gibt. Kann leer sein.                                                                                                                                                                                           |
-| Seite         | [Ganzzahl](../../../value-types.md#INTEGER)                               | Die Seitennummer dieser Antwort. Kann leer sein.                                                                                                                                                                                       |
-| Pro Seite     | [Ganzzahl](../../../value-types.md#INTEGER)                               | Wie viele pro Seite angefragt wurden. Kann leer sein.                                                                                                                                                                                  |
-| Seiten gesamt | [Ganzzahl](../../../value-types.md#INTEGER)                               | Wie viele Seiten es gibt. Kann leer sein.                                                                                                                                                                                              |
-| Roh-JSON      | [Text](../../../value-types.md#STRING)                                    | Die ganze Antwort von JNKIE als JSON-Text, bei 60000 Zeichen mit einer Markierung gekürzt (ein gekürzter Wert ist kein gültiges JSON mehr). Werte ihn aus, um an das zu kommen, was die anderen Ausgaben nicht zeigen. Kann leer sein. |

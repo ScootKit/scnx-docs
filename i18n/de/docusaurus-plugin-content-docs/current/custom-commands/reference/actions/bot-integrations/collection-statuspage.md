@@ -13,3255 +13,434 @@ Aktionen in der Kategorie "Statuspage".
 
 Listet die Metriken auf, die auf einer Statusseite angezeigt werden.
 
-**Eingaben**
-
-| Name                 | Typ                                         | Pflicht | Details                                                                                                             |
-| -------------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------- |
-| Verbindung           | [Text](../../../value-types.md#STRING)      | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.          |
-| Seiten-ID            | [Text](../../../value-types.md#STRING)      | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten. |
-| Seite                | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse abgerufen wird. Leer: die erste Seite.                                                  |
-| Ergebnisse pro Seite | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse auf einer Seite kommen, höchstens 100. Leer: 100.                                              |
-
-**Ausgaben**
-
-| Name     | Typ                                                                      | Details                                                                                                                                                                                                   |
-| -------- | ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Metriken | Liste von [Statuspage-Metrik](../../../value-types.md#statuspage-Metric) | Die Metriken als Liste.                                                                                                                                                                                   |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                   | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln auflistet. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Metriken eines Metrik-Anbieters auflisten {#statuspage-list-provider-metrics}
 
 Listet die Metriken auf, die ein Metrik-Anbieter der Statusseite liefert.
-
-**Eingaben**
-
-| Name                 | Typ                                         | Pflicht | Details                                                                                                             |
-| -------------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------- |
-| Verbindung           | [Text](../../../value-types.md#STRING)      | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.          |
-| Seiten-ID            | [Text](../../../value-types.md#STRING)      | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten. |
-| Anbieter-ID          | [Text](../../../value-types.md#STRING)      | Ja      | Die ID des Metrik-Anbieters. Du bekommst sie mit Metrik-Anbieter auflisten.                                         |
-| Seite                | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse abgerufen wird. Leer: die erste Seite.                                                  |
-| Ergebnisse pro Seite | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse auf einer Seite kommen, höchstens 100. Leer: 100.                                              |
-
-**Ausgaben**
-
-| Name     | Typ                                                                      | Details                                                                                                                                                                                                   |
-| -------- | ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Metriken | Liste von [Statuspage-Metrik](../../../value-types.md#statuspage-Metric) | Die Metriken als Liste.                                                                                                                                                                                   |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                   | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln auflistet. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Berechtigungen eines Benutzers abrufen {#statuspage-get-user-permissions}
 
 Berechtigungen eines Benutzers abrufen
 
-**Eingaben**
-
-| Name             | Typ                                    | Pflicht | Details                                                                                                    |
-| ---------------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------- |
-| Verbindung       | [Text](../../../value-types.md#STRING) | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Organisations-ID | [Text](../../../value-types.md#STRING) | Ja      | Organisationskennung.                                                                                      |
-| Benutzer-ID      | [Text](../../../value-types.md#STRING) | Ja      | Benutzerkennung.                                                                                           |
-
-**Ausgaben**
-
-| Name              | Typ                                    | Details                                                                                                                                                                                                  |
-| ----------------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten Benutzer-ID | [Text](../../../value-types.md#STRING) | Benutzerkennung. Kann leer sein.                                                                                                                                                                         |
-| Roh-JSON          | [Text](../../../value-types.md#STRING) | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Rollenberechtigungen eines Benutzers aktualisieren {#statuspage-set-user-permissions}
 
 Ersetzt die Rollen eines Benutzers. Sende die Seiten, die der Benutzer erreichen darf, jeweils mit den Rollen, die er bekommt; eine Seite ohne rollenbasierten Zugriff bekommt ein leeres Objekt. Der Benutzer verliert den Zugriff auf jede Seite, die du weglässt.
-
-**Eingaben**
-
-| Name             | Typ                                     | Pflicht | Details                                                                                                    |
-| ---------------- | --------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------- |
-| Verbindung       | [Text](../../../value-types.md#STRING)  | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Organisations-ID | [Text](../../../value-types.md#STRING)  | Ja      | Organisationskennung.                                                                                      |
-| Benutzer-ID      | [Text](../../../value-types.md#STRING)  | Ja      | Benutzerkennung.                                                                                           |
-| Seiten           | [Beliebig](../../../value-types.md#ANY) | Ja      | Seiten.                                                                                                    |
-
-**Ausgaben**
-
-| Name              | Typ                                    | Details                                                                                                                                                                                                  |
-| ----------------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten Benutzer-ID | [Text](../../../value-types.md#STRING) | Benutzerkennung. Kann leer sein.                                                                                                                                                                         |
-| Roh-JSON          | [Text](../../../value-types.md#STRING) | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Liste von Benutzern abrufen {#statuspage-list-organization-users}
 
 Liste von Benutzern abrufen
 
-**Eingaben**
-
-| Name             | Typ                                         | Pflicht | Details                                                                                                                                                                                                                                  |
-| ---------------- | ------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung       | [Text](../../../value-types.md#STRING)      | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                                                               |
-| Organisations-ID | [Text](../../../value-types.md#STRING)      | Ja      | Organisationskennung.                                                                                                                                                                                                                    |
-| Seite            | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Seiten-Offset, der abgerufen werden soll. Ab dem 28. Februar 2023 gibt dieser Endpunkt paginierte Daten zurück, auch wenn dieser Abfrageparameter nicht angegeben wird.                                                                  |
-| Pro Seite        | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Anzahl der Ergebnisse, die pro Seite zurückgegeben werden. Ab dem 28. Februar 2023 gilt ein Standard- und Höchstlimit von 100, und dieser Endpunkt gibt paginierte Daten zurück, auch wenn dieser Abfrageparameter nicht angegeben wird. |
-
-**Ausgaben**
-
-| Name     | Typ                                                           | Details                                                                                                                                                                                                  |
-| -------- | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Einträge | Liste von [Benutzer](../../../value-types.md#statuspage-User) | Einträge.                                                                                                                                                                                                |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                        | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Statuspage-Benutzer erstellen {#statuspage-create-organization-user}
 
 Benutzer erstellen
-
-**Eingaben**
-
-| Name                   | Typ                                    | Pflicht | Details                                                                                                    |
-| ---------------------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------- |
-| Verbindung             | [Text](../../../value-types.md#STRING) | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Organisations-ID       | [Text](../../../value-types.md#STRING) | Ja      | Organisationskennung.                                                                                      |
-| Benutzer-E-Mail        | [Text](../../../value-types.md#STRING) | Nein    | E-Mail-Adresse des Teammitglieds.                                                                          |
-| Benutzerpasswort       | [Text](../../../value-types.md#STRING) | Nein    | Passwort, mit dem das Teammitglied auf die Website zugreift.                                               |
-| Vorname des Benutzers  | [Text](../../../value-types.md#STRING) | Nein    | Vorname des Benutzers.                                                                                     |
-| Nachname des Benutzers | [Text](../../../value-types.md#STRING) | Nein    | Nachname des Benutzers.                                                                                    |
-
-**Ausgaben**
-
-| Name             | Typ                                                   | Details                                                                                                                                                                                                  |
-| ---------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID               | [Text](../../../value-types.md#STRING)                | Benutzerkennung. Kann leer sein.                                                                                                                                                                         |
-| Organisations-ID | [Text](../../../value-types.md#STRING)                | Organisationskennung. Kann leer sein.                                                                                                                                                                    |
-| E-Mail           | [Text](../../../value-types.md#STRING)                | E-Mail-Adresse des Teammitglieds. Kann leer sein.                                                                                                                                                        |
-| Vorname          | [Text](../../../value-types.md#STRING)                | Vorname. Kann leer sein.                                                                                                                                                                                 |
-| Nachname         | [Text](../../../value-types.md#STRING)                | Nachname. Kann leer sein.                                                                                                                                                                                |
-| Erstellt am      | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Erstellt am. Kann leer sein.                                                                                                                                                                             |
-| Aktualisiert am  | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Aktualisiert am. Kann leer sein.                                                                                                                                                                         |
-| Roh-JSON         | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Statuspage-Benutzer löschen {#statuspage-delete-organization-user}
 
 Destruktiv: Benutzer löschen
 
-**Eingaben**
-
-| Name             | Typ                                    | Pflicht | Details                                                                                                    |
-| ---------------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------- |
-| Verbindung       | [Text](../../../value-types.md#STRING) | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Organisations-ID | [Text](../../../value-types.md#STRING) | Ja      | Organisationskennung.                                                                                      |
-| Benutzer-ID      | [Text](../../../value-types.md#STRING) | Ja      | Benutzerkennung.                                                                                           |
-
-**Ausgaben**
-
-| Name             | Typ                                                   | Details                                                                                                                                                                                                  |
-| ---------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID               | [Text](../../../value-types.md#STRING)                | Benutzerkennung. Kann leer sein.                                                                                                                                                                         |
-| Organisations-ID | [Text](../../../value-types.md#STRING)                | Organisationskennung. Kann leer sein.                                                                                                                                                                    |
-| E-Mail           | [Text](../../../value-types.md#STRING)                | E-Mail-Adresse des Teammitglieds. Kann leer sein.                                                                                                                                                        |
-| Vorname          | [Text](../../../value-types.md#STRING)                | Vorname. Kann leer sein.                                                                                                                                                                                 |
-| Nachname         | [Text](../../../value-types.md#STRING)                | Nachname. Kann leer sein.                                                                                                                                                                                |
-| Erstellt am      | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Erstellt am. Kann leer sein.                                                                                                                                                                             |
-| Aktualisiert am  | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Aktualisiert am. Kann leer sein.                                                                                                                                                                         |
-| Roh-JSON         | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Statusseiten auflisten {#statuspage-list-pages}
 
 Listet die Statusseiten auf, die dein API-Key erreicht, mit ihren IDs und Einstellungen.
-
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                    |
-| ---------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-
-**Ausgaben**
-
-| Name         | Typ                                                                         | Details                                                                                                                                                                                                  |
-| ------------ | --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Statusseiten | Liste von [Statuspage-Statusseite](../../../value-types.md#statuspage-Page) | Die Statusseiten, die dein Key erreicht.                                                                                                                                                                 |
-| Roh-JSON     | [Text](../../../value-types.md#STRING)                                      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Statusseite abrufen {#statuspage-get-page}
 
 Liest die Einstellungen einer Statusseite: Name, Domain, Zeitzone, Abo-Optionen und mehr.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                             |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.          |
-| Seiten-ID  | [Text](../../../value-types.md#STRING) | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten. |
-
-**Ausgaben**
-
-| Name                | Typ                                                   | Details                                                                                                                                                                                                  |
-| ------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                  | [Text](../../../value-types.md#STRING)                | Die ID der Statusseite. Kann leer sein.                                                                                                                                                                  |
-| Name                | [Text](../../../value-types.md#STRING)                | Der Name der Statusseite. Kann leer sein.                                                                                                                                                                |
-| Beschreibung        | [Text](../../../value-types.md#STRING)                | Die Beschreibung, die auf der Statusseite steht. Kann leer sein.                                                                                                                                         |
-| Überschrift         | [Text](../../../value-types.md#STRING)                | Die Überschrift, die auf der Statusseite steht. Kann leer sein.                                                                                                                                          |
-| Branding            | [Text](../../../value-types.md#STRING)                | Das Branding der Seite: basic oder premium. Kann leer sein.                                                                                                                                              |
-| Subdomain           | [Text](../../../value-types.md#STRING)                | Die Subdomain der Seite auf statuspage.io. Kann leer sein.                                                                                                                                               |
-| Eigene Domain       | [Text](../../../value-types.md#STRING)                | Die eigene Domain der Seite, falls sie eine hat. Kann leer sein.                                                                                                                                         |
-| Firmen-URL          | [Text](../../../value-types.md#STRING)                | Der Link zu deiner Firma oder deinem Produkt, auf den die Seite verweist. Kann leer sein.                                                                                                                |
-| Support-URL         | [Text](../../../value-types.md#STRING)                | Der Link, über den man deinen Support erreicht. Kann leer sein.                                                                                                                                          |
-| Zeitzone            | [Text](../../../value-types.md#STRING)                | Die Zeitzone der Seite, zum Beispiel Europe/Berlin. Kann leer sein.                                                                                                                                      |
-| Erstellt am         | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann die Statusseite erstellt wurde. Kann leer sein.                                                                                                                                                     |
-| Aktualisiert am     | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann die Statusseite zuletzt geändert wurde. Kann leer sein.                                                                                                                                             |
-| Vor Suche verborgen | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob Suchmaschinen die Seite überspringen sollen. Kann leer sein.                                                                                                                                          |
-| Seiten-Abos         | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob man die ganze Seite abonnieren kann. Kann leer sein.                                                                                                                                                  |
-| Vorfall-Abos        | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob man einzelne Vorfälle abonnieren kann. Kann leer sein.                                                                                                                                                |
-| E-Mail-Abos         | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob man per E-Mail abonnieren kann. Kann leer sein.                                                                                                                                                       |
-| SMS-Abos            | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob man per SMS abonnieren kann. Kann leer sein.                                                                                                                                                          |
-| RSS- und Atom-Feeds | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob die Seite RSS- und Atom-Feeds anbietet. Kann leer sein.                                                                                                                                               |
-| Webhook-Abos        | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob man mit einem Webhook abonnieren kann. Kann leer sein.                                                                                                                                                |
-| Absender-E-Mail     | [Text](../../../value-types.md#STRING)                | Die Adresse, von der Benachrichtigungs-E-Mails kommen. Kann leer sein.                                                                                                                                   |
-| E-Mail-Fußzeile     | [Text](../../../value-types.md#STRING)                | Der Fußzeilentext der Benachrichtigungs-E-Mails. Kann leer sein.                                                                                                                                         |
-| Aktivitätswert      | [Dezimalzahl](../../../value-types.md#FLOAT)          | Wie aktiv die Seite ist, von Statuspage berechnet. Kann leer sein.                                                                                                                                       |
-| X-Benutzername      | [Text](../../../value-types.md#STRING)                | Das mit der Seite verbundene X-Konto (Twitter). Kann leer sein.                                                                                                                                          |
-| Nur Teammitglieder  | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob nur Teammitglieder die Seite sehen können. Kann leer sein.                                                                                                                                            |
-| Roh-JSON            | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Statusseite ändern (PUT) {#statuspage-update-page-put}
 
 Ändert die Einstellungen einer Statusseite: Name, Domain, Farben, welche Abo-Arten erlaubt sind, die Absenderadresse und mehr. Nur die Felder, die du ausfüllst, ändern sich. Statuspage akzeptiert für diesen Aufruf PUT und PATCH und behandelt beide gleich.
-
-**Eingaben**
-
-| Name                                  | Typ                                        | Pflicht | Details                                                                                                             |
-| ------------------------------------- | ------------------------------------------ | ------- | ------------------------------------------------------------------------------------------------------------------- |
-| Verbindung                            | [Text](../../../value-types.md#STRING)     | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.          |
-| Seiten-ID                             | [Text](../../../value-types.md#STRING)     | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten. |
-| Name                                  | [Text](../../../value-types.md#STRING)     | Nein    | Der Name der Statusseite.                                                                                           |
-| Eigene Domain                         | [Text](../../../value-types.md#STRING)     | Nein    | Die eigene Domain der Seite, falls sie eine hat.                                                                    |
-| Subdomain                             | [Text](../../../value-types.md#STRING)     | Nein    | Die Subdomain der Seite auf statuspage.io.                                                                          |
-| Firmen-URL                            | [Text](../../../value-types.md#STRING)     | Nein    | Der Link zu deiner Firma oder deinem Produkt, auf den die Seite verweist.                                           |
-| Branding                              | [Text](../../../value-types.md#STRING)     | Nein    | Das Branding der Seite: basic oder premium.                                                                         |
-| Farbe: Seitenhintergrund              | [Text](../../../value-types.md#STRING)     | Nein    | Die Farbe für Seitenhintergrund auf der Seite, als Hex-Code wie #ffffff.                                            |
-| Farbe: Text                           | [Text](../../../value-types.md#STRING)     | Nein    | Die Farbe für Text auf der Seite, als Hex-Code wie #ffffff.                                                         |
-| Farbe: hellen Text                    | [Text](../../../value-types.md#STRING)     | Nein    | Die Farbe für hellen Text auf der Seite, als Hex-Code wie #ffffff.                                                  |
-| Farbe: den Status in Betrieb (Grün)   | [Text](../../../value-types.md#STRING)     | Nein    | Die Farbe für den Status in Betrieb (Grün) auf der Seite, als Hex-Code wie #ffffff.                                 |
-| Farbe: eingeschränkte Leistung (Gelb) | [Text](../../../value-types.md#STRING)     | Nein    | Die Farbe für eingeschränkte Leistung (Gelb) auf der Seite, als Hex-Code wie #ffffff.                               |
-| Farbe: Teilausfälle (Orange)          | [Text](../../../value-types.md#STRING)     | Nein    | Die Farbe für Teilausfälle (Orange) auf der Seite, als Hex-Code wie #ffffff.                                        |
-| Farbe: Totalausfälle (Rot)            | [Text](../../../value-types.md#STRING)     | Nein    | Die Farbe für Totalausfälle (Rot) auf der Seite, als Hex-Code wie #ffffff.                                          |
-| Farbe: Wartungen (Blau)               | [Text](../../../value-types.md#STRING)     | Nein    | Die Farbe für Wartungen (Blau) auf der Seite, als Hex-Code wie #ffffff.                                             |
-| Farbe: Rahmen                         | [Text](../../../value-types.md#STRING)     | Nein    | Die Farbe für Rahmen auf der Seite, als Hex-Code wie #ffffff.                                                       |
-| Farbe: das Uptime-Diagramm            | [Text](../../../value-types.md#STRING)     | Nein    | Die Farbe für das Uptime-Diagramm auf der Seite, als Hex-Code wie #ffffff.                                          |
-| Farbe: Links                          | [Text](../../../value-types.md#STRING)     | Nein    | Die Farbe für Links auf der Seite, als Hex-Code wie #ffffff.                                                        |
-| Farbe: Tage ohne Daten                | [Text](../../../value-types.md#STRING)     | Nein    | Die Farbe für Tage ohne Daten auf der Seite, als Hex-Code wie #ffffff.                                              |
-| Vor Suche verborgen                   | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob Suchmaschinen die Seite überspringen sollen.                                                                     |
-| Nur Teammitglieder                    | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob nur Teammitglieder die Seite sehen können.                                                                       |
-| Seiten-Abos                           | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob man die ganze Seite abonnieren kann.                                                                             |
-| Vorfall-Abos                          | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob man einzelne Vorfälle abonnieren kann.                                                                           |
-| E-Mail-Abos                           | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob man per E-Mail abonnieren kann.                                                                                  |
-| SMS-Abos                              | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob man per SMS abonnieren kann.                                                                                     |
-| RSS- und Atom-Feeds                   | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob die Seite RSS- und Atom-Feeds anbietet.                                                                          |
-| Webhook-Abos                          | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob man mit einem Webhook abonnieren kann.                                                                           |
-| Absender-E-Mail                       | [Text](../../../value-types.md#STRING)     | Nein    | Die Adresse, von der Benachrichtigungs-E-Mails kommen.                                                              |
-| Zeitzone                              | [Text](../../../value-types.md#STRING)     | Nein    | Die Zeitzone der Seite, zum Beispiel Europe/Berlin.                                                                 |
-| E-Mail-Fußzeile                       | [Text](../../../value-types.md#STRING)     | Nein    | Der Fußzeilentext der Benachrichtigungs-E-Mails.                                                                    |
-
-**Ausgaben**
-
-| Name                | Typ                                                   | Details                                                                                                                                                                                                  |
-| ------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                  | [Text](../../../value-types.md#STRING)                | Die ID der Statusseite. Kann leer sein.                                                                                                                                                                  |
-| Name                | [Text](../../../value-types.md#STRING)                | Der Name der Statusseite. Kann leer sein.                                                                                                                                                                |
-| Beschreibung        | [Text](../../../value-types.md#STRING)                | Die Beschreibung, die auf der Statusseite steht. Kann leer sein.                                                                                                                                         |
-| Überschrift         | [Text](../../../value-types.md#STRING)                | Die Überschrift, die auf der Statusseite steht. Kann leer sein.                                                                                                                                          |
-| Branding            | [Text](../../../value-types.md#STRING)                | Das Branding der Seite: basic oder premium. Kann leer sein.                                                                                                                                              |
-| Subdomain           | [Text](../../../value-types.md#STRING)                | Die Subdomain der Seite auf statuspage.io. Kann leer sein.                                                                                                                                               |
-| Eigene Domain       | [Text](../../../value-types.md#STRING)                | Die eigene Domain der Seite, falls sie eine hat. Kann leer sein.                                                                                                                                         |
-| Firmen-URL          | [Text](../../../value-types.md#STRING)                | Der Link zu deiner Firma oder deinem Produkt, auf den die Seite verweist. Kann leer sein.                                                                                                                |
-| Support-URL         | [Text](../../../value-types.md#STRING)                | Der Link, über den man deinen Support erreicht. Kann leer sein.                                                                                                                                          |
-| Zeitzone            | [Text](../../../value-types.md#STRING)                | Die Zeitzone der Seite, zum Beispiel Europe/Berlin. Kann leer sein.                                                                                                                                      |
-| Erstellt am         | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann die Statusseite erstellt wurde. Kann leer sein.                                                                                                                                                     |
-| Aktualisiert am     | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann die Statusseite zuletzt geändert wurde. Kann leer sein.                                                                                                                                             |
-| Vor Suche verborgen | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob Suchmaschinen die Seite überspringen sollen. Kann leer sein.                                                                                                                                          |
-| Seiten-Abos         | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob man die ganze Seite abonnieren kann. Kann leer sein.                                                                                                                                                  |
-| Vorfall-Abos        | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob man einzelne Vorfälle abonnieren kann. Kann leer sein.                                                                                                                                                |
-| E-Mail-Abos         | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob man per E-Mail abonnieren kann. Kann leer sein.                                                                                                                                                       |
-| SMS-Abos            | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob man per SMS abonnieren kann. Kann leer sein.                                                                                                                                                          |
-| RSS- und Atom-Feeds | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob die Seite RSS- und Atom-Feeds anbietet. Kann leer sein.                                                                                                                                               |
-| Webhook-Abos        | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob man mit einem Webhook abonnieren kann. Kann leer sein.                                                                                                                                                |
-| Absender-E-Mail     | [Text](../../../value-types.md#STRING)                | Die Adresse, von der Benachrichtigungs-E-Mails kommen. Kann leer sein.                                                                                                                                   |
-| E-Mail-Fußzeile     | [Text](../../../value-types.md#STRING)                | Der Fußzeilentext der Benachrichtigungs-E-Mails. Kann leer sein.                                                                                                                                         |
-| Aktivitätswert      | [Dezimalzahl](../../../value-types.md#FLOAT)          | Wie aktiv die Seite ist, von Statuspage berechnet. Kann leer sein.                                                                                                                                       |
-| X-Benutzername      | [Text](../../../value-types.md#STRING)                | Das mit der Seite verbundene X-Konto (Twitter). Kann leer sein.                                                                                                                                          |
-| Nur Teammitglieder  | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob nur Teammitglieder die Seite sehen können. Kann leer sein.                                                                                                                                            |
-| Roh-JSON            | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Statusseite ändern {#statuspage-update-page}
 
 Ändert die Einstellungen einer Statusseite: Name, Domain, Farben, welche Abo-Arten erlaubt sind, die Absenderadresse und mehr. Nur die Felder, die du ausfüllst, ändern sich.
 
-**Eingaben**
-
-| Name                                  | Typ                                        | Pflicht | Details                                                                                                             |
-| ------------------------------------- | ------------------------------------------ | ------- | ------------------------------------------------------------------------------------------------------------------- |
-| Verbindung                            | [Text](../../../value-types.md#STRING)     | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.          |
-| Seiten-ID                             | [Text](../../../value-types.md#STRING)     | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten. |
-| Name                                  | [Text](../../../value-types.md#STRING)     | Nein    | Der Name der Statusseite.                                                                                           |
-| Eigene Domain                         | [Text](../../../value-types.md#STRING)     | Nein    | Die eigene Domain der Seite, falls sie eine hat.                                                                    |
-| Subdomain                             | [Text](../../../value-types.md#STRING)     | Nein    | Die Subdomain der Seite auf statuspage.io.                                                                          |
-| Firmen-URL                            | [Text](../../../value-types.md#STRING)     | Nein    | Der Link zu deiner Firma oder deinem Produkt, auf den die Seite verweist.                                           |
-| Branding                              | [Text](../../../value-types.md#STRING)     | Nein    | Das Branding der Seite: basic oder premium.                                                                         |
-| Farbe: Seitenhintergrund              | [Text](../../../value-types.md#STRING)     | Nein    | Die Farbe für Seitenhintergrund auf der Seite, als Hex-Code wie #ffffff.                                            |
-| Farbe: Text                           | [Text](../../../value-types.md#STRING)     | Nein    | Die Farbe für Text auf der Seite, als Hex-Code wie #ffffff.                                                         |
-| Farbe: hellen Text                    | [Text](../../../value-types.md#STRING)     | Nein    | Die Farbe für hellen Text auf der Seite, als Hex-Code wie #ffffff.                                                  |
-| Farbe: den Status in Betrieb (Grün)   | [Text](../../../value-types.md#STRING)     | Nein    | Die Farbe für den Status in Betrieb (Grün) auf der Seite, als Hex-Code wie #ffffff.                                 |
-| Farbe: eingeschränkte Leistung (Gelb) | [Text](../../../value-types.md#STRING)     | Nein    | Die Farbe für eingeschränkte Leistung (Gelb) auf der Seite, als Hex-Code wie #ffffff.                               |
-| Farbe: Teilausfälle (Orange)          | [Text](../../../value-types.md#STRING)     | Nein    | Die Farbe für Teilausfälle (Orange) auf der Seite, als Hex-Code wie #ffffff.                                        |
-| Farbe: Totalausfälle (Rot)            | [Text](../../../value-types.md#STRING)     | Nein    | Die Farbe für Totalausfälle (Rot) auf der Seite, als Hex-Code wie #ffffff.                                          |
-| Farbe: Wartungen (Blau)               | [Text](../../../value-types.md#STRING)     | Nein    | Die Farbe für Wartungen (Blau) auf der Seite, als Hex-Code wie #ffffff.                                             |
-| Farbe: Rahmen                         | [Text](../../../value-types.md#STRING)     | Nein    | Die Farbe für Rahmen auf der Seite, als Hex-Code wie #ffffff.                                                       |
-| Farbe: das Uptime-Diagramm            | [Text](../../../value-types.md#STRING)     | Nein    | Die Farbe für das Uptime-Diagramm auf der Seite, als Hex-Code wie #ffffff.                                          |
-| Farbe: Links                          | [Text](../../../value-types.md#STRING)     | Nein    | Die Farbe für Links auf der Seite, als Hex-Code wie #ffffff.                                                        |
-| Farbe: Tage ohne Daten                | [Text](../../../value-types.md#STRING)     | Nein    | Die Farbe für Tage ohne Daten auf der Seite, als Hex-Code wie #ffffff.                                              |
-| Vor Suche verborgen                   | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob Suchmaschinen die Seite überspringen sollen.                                                                     |
-| Nur Teammitglieder                    | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob nur Teammitglieder die Seite sehen können.                                                                       |
-| Seiten-Abos                           | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob man die ganze Seite abonnieren kann.                                                                             |
-| Vorfall-Abos                          | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob man einzelne Vorfälle abonnieren kann.                                                                           |
-| E-Mail-Abos                           | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob man per E-Mail abonnieren kann.                                                                                  |
-| SMS-Abos                              | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob man per SMS abonnieren kann.                                                                                     |
-| RSS- und Atom-Feeds                   | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob die Seite RSS- und Atom-Feeds anbietet.                                                                          |
-| Webhook-Abos                          | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob man mit einem Webhook abonnieren kann.                                                                           |
-| Absender-E-Mail                       | [Text](../../../value-types.md#STRING)     | Nein    | Die Adresse, von der Benachrichtigungs-E-Mails kommen.                                                              |
-| Zeitzone                              | [Text](../../../value-types.md#STRING)     | Nein    | Die Zeitzone der Seite, zum Beispiel Europe/Berlin.                                                                 |
-| E-Mail-Fußzeile                       | [Text](../../../value-types.md#STRING)     | Nein    | Der Fußzeilentext der Benachrichtigungs-E-Mails.                                                                    |
-
-**Ausgaben**
-
-| Name                | Typ                                                   | Details                                                                                                                                                                                                  |
-| ------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                  | [Text](../../../value-types.md#STRING)                | Die ID der Statusseite. Kann leer sein.                                                                                                                                                                  |
-| Name                | [Text](../../../value-types.md#STRING)                | Der Name der Statusseite. Kann leer sein.                                                                                                                                                                |
-| Beschreibung        | [Text](../../../value-types.md#STRING)                | Die Beschreibung, die auf der Statusseite steht. Kann leer sein.                                                                                                                                         |
-| Überschrift         | [Text](../../../value-types.md#STRING)                | Die Überschrift, die auf der Statusseite steht. Kann leer sein.                                                                                                                                          |
-| Branding            | [Text](../../../value-types.md#STRING)                | Das Branding der Seite: basic oder premium. Kann leer sein.                                                                                                                                              |
-| Subdomain           | [Text](../../../value-types.md#STRING)                | Die Subdomain der Seite auf statuspage.io. Kann leer sein.                                                                                                                                               |
-| Eigene Domain       | [Text](../../../value-types.md#STRING)                | Die eigene Domain der Seite, falls sie eine hat. Kann leer sein.                                                                                                                                         |
-| Firmen-URL          | [Text](../../../value-types.md#STRING)                | Der Link zu deiner Firma oder deinem Produkt, auf den die Seite verweist. Kann leer sein.                                                                                                                |
-| Support-URL         | [Text](../../../value-types.md#STRING)                | Der Link, über den man deinen Support erreicht. Kann leer sein.                                                                                                                                          |
-| Zeitzone            | [Text](../../../value-types.md#STRING)                | Die Zeitzone der Seite, zum Beispiel Europe/Berlin. Kann leer sein.                                                                                                                                      |
-| Erstellt am         | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann die Statusseite erstellt wurde. Kann leer sein.                                                                                                                                                     |
-| Aktualisiert am     | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann die Statusseite zuletzt geändert wurde. Kann leer sein.                                                                                                                                             |
-| Vor Suche verborgen | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob Suchmaschinen die Seite überspringen sollen. Kann leer sein.                                                                                                                                          |
-| Seiten-Abos         | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob man die ganze Seite abonnieren kann. Kann leer sein.                                                                                                                                                  |
-| Vorfall-Abos        | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob man einzelne Vorfälle abonnieren kann. Kann leer sein.                                                                                                                                                |
-| E-Mail-Abos         | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob man per E-Mail abonnieren kann. Kann leer sein.                                                                                                                                                       |
-| SMS-Abos            | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob man per SMS abonnieren kann. Kann leer sein.                                                                                                                                                          |
-| RSS- und Atom-Feeds | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob die Seite RSS- und Atom-Feeds anbietet. Kann leer sein.                                                                                                                                               |
-| Webhook-Abos        | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob man mit einem Webhook abonnieren kann. Kann leer sein.                                                                                                                                                |
-| Absender-E-Mail     | [Text](../../../value-types.md#STRING)                | Die Adresse, von der Benachrichtigungs-E-Mails kommen. Kann leer sein.                                                                                                                                   |
-| E-Mail-Fußzeile     | [Text](../../../value-types.md#STRING)                | Der Fußzeilentext der Benachrichtigungs-E-Mails. Kann leer sein.                                                                                                                                         |
-| Aktivitätswert      | [Dezimalzahl](../../../value-types.md#FLOAT)          | Wie aktiv die Seite ist, von Statuspage berechnet. Kann leer sein.                                                                                                                                       |
-| X-Benutzername      | [Text](../../../value-types.md#STRING)                | Das mit der Seite verbundene X-Konto (Twitter). Kann leer sein.                                                                                                                                          |
-| Nur Teammitglieder  | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob nur Teammitglieder die Seite sehen können. Kann leer sein.                                                                                                                                            |
-| Roh-JSON            | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Komponentengruppen auflisten {#statuspage-list-component-groups}
 
 Listet die Komponentengruppen einer Statusseite auf, jeweils eine Seite mit bis zu 100.
-
-**Eingaben**
-
-| Name                 | Typ                                         | Pflicht | Details                                                                                                             |
-| -------------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------- |
-| Verbindung           | [Text](../../../value-types.md#STRING)      | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.          |
-| Seiten-ID            | [Text](../../../value-types.md#STRING)      | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten. |
-| Seite                | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse abgerufen wird. Leer: die erste Seite.                                                  |
-| Ergebnisse pro Seite | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse auf einer Seite kommen, höchstens 100. Leer: 100.                                              |
-
-**Ausgaben**
-
-| Name               | Typ                                                                                         | Details                                                                                                                                                                                                  |
-| ------------------ | ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Komponentengruppen | Liste von [Statuspage-Komponentengruppe](../../../value-types.md#statuspage-GroupComponent) | Die Komponentengruppen dieser Seite als Liste.                                                                                                                                                           |
-| Roh-JSON           | [Text](../../../value-types.md#STRING)                                                      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Komponentengruppe erstellen {#statuspage-create-component-group}
 
 Erstellt eine Gruppe aus vorhandenen Komponenten. Eine Gruppe braucht mindestens eine Komponente.
 
-**Eingaben**
-
-| Name            | Typ                                              | Pflicht | Details                                                                                                                                                                        |
-| --------------- | ------------------------------------------------ | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Verbindung      | [Text](../../../value-types.md#STRING)           | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                     |
-| Seiten-ID       | [Text](../../../value-types.md#STRING)           | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten.                                                            |
-| Komponenten-IDs | Liste von [Text](../../../value-types.md#STRING) | Ja      | Die IDs der Komponenten in der Gruppe, bis zu 100 Einträge. Eine Gruppe braucht mindestens eine und darf nicht leer sein. Maximale Länge: 500 Zeichen. Höchstens 100 Einträge. |
-| Name            | [Text](../../../value-types.md#STRING)           | Ja      | Der Name der Gruppe.                                                                                                                                                           |
-| Beschreibung    | [Text](../../../value-types.md#STRING)           | Nein    | Eine kurze Beschreibung der Gruppe.                                                                                                                                            |
-
-**Ausgaben**
-
-| Name            | Typ                                                   | Details                                                                                                                                                                                                  |
-| --------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID              | [Text](../../../value-types.md#STRING)                | Die ID der Komponentengruppe. Kann leer sein.                                                                                                                                                            |
-| Seiten-ID       | [Text](../../../value-types.md#STRING)                | Die ID der Statusseite, zu der die Komponentengruppe gehört. Kann leer sein.                                                                                                                             |
-| Name            | [Text](../../../value-types.md#STRING)                | Der Name der Komponentengruppe. Kann leer sein.                                                                                                                                                          |
-| Beschreibung    | [Text](../../../value-types.md#STRING)                | Eine kurze Beschreibung der Gruppe. Kann leer sein.                                                                                                                                                      |
-| Komponenten     | Liste von [Text](../../../value-types.md#STRING)      | Die Komponenten, die der Vorfall betrifft. Kann leer sein.                                                                                                                                               |
-| Position        | [Ganzzahl](../../../value-types.md#INTEGER)           | Die Position der Gruppe auf der Seite. Kann leer sein.                                                                                                                                                   |
-| Erstellt am     | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann die Komponentengruppe erstellt wurde. Kann leer sein.                                                                                                                                               |
-| Aktualisiert am | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann die Komponentengruppe zuletzt geändert wurde. Kann leer sein.                                                                                                                                       |
-| Roh-JSON        | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Komponentengruppe abrufen {#statuspage-get-component-group}
 
 Liest eine Komponentengruppe mit den IDs ihrer Komponenten.
-
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                             |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.          |
-| Seiten-ID  | [Text](../../../value-types.md#STRING) | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten. |
-| Gruppen-ID | [Text](../../../value-types.md#STRING) | Ja      | Die ID der Komponentengruppe. Du bekommst sie mit Komponentengruppen auflisten.                                     |
-
-**Ausgaben**
-
-| Name            | Typ                                                   | Details                                                                                                                                                                                                  |
-| --------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID              | [Text](../../../value-types.md#STRING)                | Die ID der Komponentengruppe. Kann leer sein.                                                                                                                                                            |
-| Seiten-ID       | [Text](../../../value-types.md#STRING)                | Die ID der Statusseite, zu der die Komponentengruppe gehört. Kann leer sein.                                                                                                                             |
-| Name            | [Text](../../../value-types.md#STRING)                | Der Name der Komponentengruppe. Kann leer sein.                                                                                                                                                          |
-| Beschreibung    | [Text](../../../value-types.md#STRING)                | Eine kurze Beschreibung der Gruppe. Kann leer sein.                                                                                                                                                      |
-| Komponenten     | Liste von [Text](../../../value-types.md#STRING)      | Die Komponenten, die der Vorfall betrifft. Kann leer sein.                                                                                                                                               |
-| Position        | [Ganzzahl](../../../value-types.md#INTEGER)           | Die Position der Gruppe auf der Seite. Kann leer sein.                                                                                                                                                   |
-| Erstellt am     | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann die Komponentengruppe erstellt wurde. Kann leer sein.                                                                                                                                               |
-| Aktualisiert am | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann die Komponentengruppe zuletzt geändert wurde. Kann leer sein.                                                                                                                                       |
-| Roh-JSON        | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Komponentengruppe ändern (PUT) {#statuspage-update-component-group-put}
 
 Ändert eine Komponentengruppe: ihren Namen, ihre Beschreibung oder die enthaltenen Komponenten. Die Liste der Komponenten ersetzt die alte. Statuspage akzeptiert für diesen Aufruf PUT und PATCH und behandelt beide gleich.
 
-**Eingaben**
-
-| Name            | Typ                                              | Pflicht | Details                                                                                                                                                                        |
-| --------------- | ------------------------------------------------ | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Verbindung      | [Text](../../../value-types.md#STRING)           | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                     |
-| Seiten-ID       | [Text](../../../value-types.md#STRING)           | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten.                                                            |
-| Gruppen-ID      | [Text](../../../value-types.md#STRING)           | Ja      | Die ID der Komponentengruppe. Du bekommst sie mit Komponentengruppen auflisten.                                                                                                |
-| Komponenten-IDs | Liste von [Text](../../../value-types.md#STRING) | Ja      | Die IDs der Komponenten in der Gruppe, bis zu 100 Einträge. Eine Gruppe braucht mindestens eine und darf nicht leer sein. Maximale Länge: 500 Zeichen. Höchstens 100 Einträge. |
-| Name            | [Text](../../../value-types.md#STRING)           | Ja      | Der Name der Gruppe.                                                                                                                                                           |
-| Beschreibung    | [Text](../../../value-types.md#STRING)           | Nein    | Eine kurze Beschreibung der Gruppe.                                                                                                                                            |
-
-**Ausgaben**
-
-| Name            | Typ                                                   | Details                                                                                                                                                                                                  |
-| --------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID              | [Text](../../../value-types.md#STRING)                | Die ID der Komponentengruppe. Kann leer sein.                                                                                                                                                            |
-| Seiten-ID       | [Text](../../../value-types.md#STRING)                | Die ID der Statusseite, zu der die Komponentengruppe gehört. Kann leer sein.                                                                                                                             |
-| Name            | [Text](../../../value-types.md#STRING)                | Der Name der Komponentengruppe. Kann leer sein.                                                                                                                                                          |
-| Beschreibung    | [Text](../../../value-types.md#STRING)                | Eine kurze Beschreibung der Gruppe. Kann leer sein.                                                                                                                                                      |
-| Komponenten     | Liste von [Text](../../../value-types.md#STRING)      | Die Komponenten, die der Vorfall betrifft. Kann leer sein.                                                                                                                                               |
-| Position        | [Ganzzahl](../../../value-types.md#INTEGER)           | Die Position der Gruppe auf der Seite. Kann leer sein.                                                                                                                                                   |
-| Erstellt am     | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann die Komponentengruppe erstellt wurde. Kann leer sein.                                                                                                                                               |
-| Aktualisiert am | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann die Komponentengruppe zuletzt geändert wurde. Kann leer sein.                                                                                                                                       |
-| Roh-JSON        | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Komponentengruppe löschen {#statuspage-delete-component-group}
 
 Destruktiv: Löscht eine Komponentengruppe. Das lässt sich nicht rückgängig machen.
-
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                             |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.          |
-| Seiten-ID  | [Text](../../../value-types.md#STRING) | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten. |
-| Gruppen-ID | [Text](../../../value-types.md#STRING) | Ja      | Die ID der Komponentengruppe. Du bekommst sie mit Komponentengruppen auflisten.                                     |
-
-**Ausgaben**
-
-| Name            | Typ                                                   | Details                                                                                                                                                                                                  |
-| --------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID              | [Text](../../../value-types.md#STRING)                | Die ID der Komponentengruppe. Kann leer sein.                                                                                                                                                            |
-| Seiten-ID       | [Text](../../../value-types.md#STRING)                | Die ID der Statusseite, zu der die Komponentengruppe gehört. Kann leer sein.                                                                                                                             |
-| Name            | [Text](../../../value-types.md#STRING)                | Der Name der Komponentengruppe. Kann leer sein.                                                                                                                                                          |
-| Beschreibung    | [Text](../../../value-types.md#STRING)                | Eine kurze Beschreibung der Gruppe. Kann leer sein.                                                                                                                                                      |
-| Komponenten     | Liste von [Text](../../../value-types.md#STRING)      | Die Komponenten, die der Vorfall betrifft. Kann leer sein.                                                                                                                                               |
-| Position        | [Ganzzahl](../../../value-types.md#INTEGER)           | Die Position der Gruppe auf der Seite. Kann leer sein.                                                                                                                                                   |
-| Erstellt am     | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann die Komponentengruppe erstellt wurde. Kann leer sein.                                                                                                                                               |
-| Aktualisiert am | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann die Komponentengruppe zuletzt geändert wurde. Kann leer sein.                                                                                                                                       |
-| Roh-JSON        | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Komponentengruppe ändern {#statuspage-update-component-group}
 
 Ändert eine Komponentengruppe: ihren Namen, ihre Beschreibung oder die enthaltenen Komponenten. Die Liste der Komponenten ersetzt die alte.
 
-**Eingaben**
-
-| Name            | Typ                                              | Pflicht | Details                                                                                                                                                                        |
-| --------------- | ------------------------------------------------ | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Verbindung      | [Text](../../../value-types.md#STRING)           | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                     |
-| Seiten-ID       | [Text](../../../value-types.md#STRING)           | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten.                                                            |
-| Gruppen-ID      | [Text](../../../value-types.md#STRING)           | Ja      | Die ID der Komponentengruppe. Du bekommst sie mit Komponentengruppen auflisten.                                                                                                |
-| Komponenten-IDs | Liste von [Text](../../../value-types.md#STRING) | Ja      | Die IDs der Komponenten in der Gruppe, bis zu 100 Einträge. Eine Gruppe braucht mindestens eine und darf nicht leer sein. Maximale Länge: 500 Zeichen. Höchstens 100 Einträge. |
-| Name            | [Text](../../../value-types.md#STRING)           | Ja      | Der Name der Gruppe.                                                                                                                                                           |
-| Beschreibung    | [Text](../../../value-types.md#STRING)           | Nein    | Eine kurze Beschreibung der Gruppe.                                                                                                                                            |
-
-**Ausgaben**
-
-| Name            | Typ                                                   | Details                                                                                                                                                                                                  |
-| --------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID              | [Text](../../../value-types.md#STRING)                | Die ID der Komponentengruppe. Kann leer sein.                                                                                                                                                            |
-| Seiten-ID       | [Text](../../../value-types.md#STRING)                | Die ID der Statusseite, zu der die Komponentengruppe gehört. Kann leer sein.                                                                                                                             |
-| Name            | [Text](../../../value-types.md#STRING)                | Der Name der Komponentengruppe. Kann leer sein.                                                                                                                                                          |
-| Beschreibung    | [Text](../../../value-types.md#STRING)                | Eine kurze Beschreibung der Gruppe. Kann leer sein.                                                                                                                                                      |
-| Komponenten     | Liste von [Text](../../../value-types.md#STRING)      | Die Komponenten, die der Vorfall betrifft. Kann leer sein.                                                                                                                                               |
-| Position        | [Ganzzahl](../../../value-types.md#INTEGER)           | Die Position der Gruppe auf der Seite. Kann leer sein.                                                                                                                                                   |
-| Erstellt am     | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann die Komponentengruppe erstellt wurde. Kann leer sein.                                                                                                                                               |
-| Aktualisiert am | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann die Komponentengruppe zuletzt geändert wurde. Kann leer sein.                                                                                                                                       |
-| Roh-JSON        | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Uptime einer Komponentengruppe abrufen {#statuspage-get-component-group-uptime}
 
 Berechnet die Uptime einer ganzen Komponentengruppe über einen Zeitraum von höchstens sechs Monaten.
-
-**Eingaben**
-
-| Name                               | Typ                                        | Pflicht | Details                                                                                                                                                                            |
-| ---------------------------------- | ------------------------------------------ | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung                         | [Text](../../../value-types.md#STRING)     | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                         |
-| Seiten-ID                          | [Text](../../../value-types.md#STRING)     | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten.                                                                |
-| Gruppen-ID                         | [Text](../../../value-types.md#STRING)     | Ja      | Die ID der Komponentengruppe. Du bekommst sie mit Komponentengruppen auflisten.                                                                                                    |
-| Zugehörige Ereignisse überspringen | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob die Antwort die zum Ausfall gehörenden Vorfälle weglässt.                                                                                                                       |
-| Start                              | [Text](../../../value-types.md#STRING)     | Nein    | Der erste Tag: JJJJ-MM-TT, JJJJ-MM oder JJJJ. Leer: das Startdatum der Komponente oder vor 90 Tagen, je nachdem was später ist. Der Zeitraum darf höchstens sechs Monate umfassen. |
-| Ende                               | [Text](../../../value-types.md#STRING)     | Nein    | Der letzte Tag: JJJJ-MM-TT, JJJJ-MM oder JJJJ. Leer: heute in der Zeitzone der Seite.                                                                                              |
-
-**Ausgaben**
-
-| Name                          | Typ                                              | Details                                                                                                                                                                                                  |
-| ----------------------------- | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Zeitraum von                  | [Text](../../../value-types.md#STRING)           | Der erste Tag der Uptime-Berechnung. Kann leer sein.                                                                                                                                                     |
-| Zeitraum bis                  | [Text](../../../value-types.md#STRING)           | Der letzte Tag der Uptime-Berechnung. Kann leer sein.                                                                                                                                                    |
-| Uptime                        | [Dezimalzahl](../../../value-types.md#FLOAT)     | Die Uptime im Zeitraum, in Prozent. Kann leer sein.                                                                                                                                                      |
-| Sekunden Totalausfall         | [Ganzzahl](../../../value-types.md#INTEGER)      | Wie viele Sekunden Totalausfall es gab. Kann leer sein.                                                                                                                                                  |
-| Sekunden Teilausfall          | [Ganzzahl](../../../value-types.md#INTEGER)      | Wie viele Sekunden Teilausfall es gab. Kann leer sein.                                                                                                                                                   |
-| Warnungen                     | Liste von [Text](../../../value-types.md#STRING) | Hinweise zur Berechnung, zum Beispiel wenn die Daten angepasst wurden. Kann leer sein.                                                                                                                   |
-| ID                            | [Text](../../../value-types.md#STRING)           | Die ID der Komponente oder Gruppe. Kann leer sein.                                                                                                                                                       |
-| Name                          | [Text](../../../value-types.md#STRING)           | Der Name der Komponente oder Gruppe. Kann leer sein.                                                                                                                                                     |
-| ID der zugehörigen Komponente | [Text](../../../value-types.md#STRING)           | Die Komponente, die zur Ausfallzeit gehört. Kann leer sein.                                                                                                                                              |
-| Roh-JSON                      | [Text](../../../value-types.md#STRING)           | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Komponenten auflisten {#statuspage-list-components}
 
 Listet die Komponenten einer Statusseite mit ihrem aktuellen Status auf, jeweils eine Seite mit bis zu 100.
 
-**Eingaben**
-
-| Name                 | Typ                                         | Pflicht | Details                                                                                                             |
-| -------------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------- |
-| Verbindung           | [Text](../../../value-types.md#STRING)      | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.          |
-| Seiten-ID            | [Text](../../../value-types.md#STRING)      | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten. |
-| Seite                | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse abgerufen wird. Leer: die erste Seite.                                                  |
-| Ergebnisse pro Seite | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse auf einer Seite kommen, höchstens 100. Leer: 100. Wert: 1 bis 1100.                            |
-
-**Ausgaben**
-
-| Name        | Typ                                                                             | Details                                                                                                                                                                                                  |
-| ----------- | ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Komponenten | Liste von [Statuspage-Komponente](../../../value-types.md#statuspage-Component) | Die Komponenten dieser Seite als Liste.                                                                                                                                                                  |
-| Roh-JSON    | [Text](../../../value-types.md#STRING)                                          | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Komponente erstellen {#statuspage-create-component}
 
 Fügt einer Statusseite eine Komponente hinzu, zum Beispiel einen Dienst oder eine Website, über die du berichten willst.
-
-**Eingaben**
-
-| Name                     | Typ                                        | Pflicht | Details                                                                                                                                                                                |
-| ------------------------ | ------------------------------------------ | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung               | [Text](../../../value-types.md#STRING)     | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                             |
-| Seiten-ID                | [Text](../../../value-types.md#STRING)     | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten.                                                                    |
-| Beschreibung             | [Text](../../../value-types.md#STRING)     | Nein    | Eine kurze Beschreibung, die bei der Komponente steht.                                                                                                                                 |
-| Status                   | [Text](../../../value-types.md#STRING)     | Nein    | Der neue Status: operational, under_maintenance, degraded_performance, partial_outage oder major_outage.                                                                               |
-| Name                     | [Text](../../../value-types.md#STRING)     | Nein    | Der Name der Komponente.                                                                                                                                                               |
-| Nur bei Störung anzeigen | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob die Komponente nur angezeigt wird, solange sie nicht in Betrieb ist.                                                                                                                |
-| Gruppen-ID               | [Text](../../../value-types.md#STRING)     | Nein    | Die ID der Gruppe, in der die Komponente liegt. Leer, wenn sie keine Gruppe hat. Um eine Komponente aus ihrer Gruppe zu nehmen, gib die vier Buchstaben n, u, l, l hintereinander ein. |
-| Uptime anzeigen          | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob die Uptime der Komponente auf der Seite angezeigt wird.                                                                                                                             |
-| Startdatum               | [Text](../../../value-types.md#STRING)     | Nein    | Der Tag, ab dem die Uptime der Komponente zählt, als JJJJ-MM-TT.                                                                                                                       |
-
-**Ausgaben**
-
-| Name                     | Typ                                                   | Details                                                                                                                                                                                                  |
-| ------------------------ | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                       | [Text](../../../value-types.md#STRING)                | Die ID der Komponente. Kann leer sein.                                                                                                                                                                   |
-| Seiten-ID                | [Text](../../../value-types.md#STRING)                | Die ID der Statusseite, zu der die Komponente gehört. Kann leer sein.                                                                                                                                    |
-| Gruppen-ID               | [Text](../../../value-types.md#STRING)                | Die ID der Gruppe, in der die Komponente liegt. Leer, wenn sie keine Gruppe hat. Um eine Komponente aus ihrer Gruppe zu nehmen, gib die vier Buchstaben n, u, l, l hintereinander ein. Kann leer sein.   |
-| Erstellt am              | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann die Komponente erstellt wurde. Kann leer sein.                                                                                                                                                      |
-| Aktualisiert am          | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann die Komponente zuletzt geändert wurde. Kann leer sein.                                                                                                                                              |
-| Ist eine Gruppe          | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob dieser Eintrag eine Komponentengruppe ist. Kann leer sein.                                                                                                                                            |
-| Name                     | [Text](../../../value-types.md#STRING)                | Der Name der Komponente. Kann leer sein.                                                                                                                                                                 |
-| Beschreibung             | [Text](../../../value-types.md#STRING)                | Eine kurze Beschreibung, die bei der Komponente steht. Kann leer sein.                                                                                                                                   |
-| Position                 | [Ganzzahl](../../../value-types.md#INTEGER)           | Die Position der Komponente unter den anderen auf der Seite. Kann leer sein.                                                                                                                             |
-| Status                   | [Text](../../../value-types.md#STRING)                | Der Status: operational, under_maintenance, degraded_performance, partial_outage oder major_outage. Kann leer sein.                                                                                      |
-| Uptime anzeigen          | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob die Uptime der Komponente auf der Seite angezeigt wird. Kann leer sein.                                                                                                                               |
-| Nur bei Störung anzeigen | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob die Komponente nur angezeigt wird, solange sie nicht in Betrieb ist. Kann leer sein.                                                                                                                  |
-| Automations-E-Mail       | [Text](../../../value-types.md#STRING)                | Die E-Mail-Adresse, über die sich der Status der Komponente per Mail ändern lässt. Kann leer sein.                                                                                                       |
-| Startdatum               | [Text](../../../value-types.md#STRING)                | Der Tag, ab dem die Uptime der Komponente zählt, als JJJJ-MM-TT. Kann leer sein.                                                                                                                         |
-| Roh-JSON                 | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Komponente abrufen {#statuspage-get-component}
 
 Liest eine Komponente mit Status, Gruppe und Einstellungen.
 
-**Eingaben**
-
-| Name           | Typ                                    | Pflicht | Details                                                                                                             |
-| -------------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------- |
-| Verbindung     | [Text](../../../value-types.md#STRING) | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.          |
-| Seiten-ID      | [Text](../../../value-types.md#STRING) | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten. |
-| Komponenten-ID | [Text](../../../value-types.md#STRING) | Ja      | Die ID der Komponente. Du bekommst sie mit Komponenten auflisten.                                                   |
-
-**Ausgaben**
-
-| Name                     | Typ                                                   | Details                                                                                                                                                                                                  |
-| ------------------------ | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                       | [Text](../../../value-types.md#STRING)                | Die ID der Komponente. Kann leer sein.                                                                                                                                                                   |
-| Seiten-ID                | [Text](../../../value-types.md#STRING)                | Die ID der Statusseite, zu der die Komponente gehört. Kann leer sein.                                                                                                                                    |
-| Gruppen-ID               | [Text](../../../value-types.md#STRING)                | Die ID der Gruppe, in der die Komponente liegt. Leer, wenn sie keine Gruppe hat. Um eine Komponente aus ihrer Gruppe zu nehmen, gib die vier Buchstaben n, u, l, l hintereinander ein. Kann leer sein.   |
-| Erstellt am              | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann die Komponente erstellt wurde. Kann leer sein.                                                                                                                                                      |
-| Aktualisiert am          | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann die Komponente zuletzt geändert wurde. Kann leer sein.                                                                                                                                              |
-| Ist eine Gruppe          | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob dieser Eintrag eine Komponentengruppe ist. Kann leer sein.                                                                                                                                            |
-| Name                     | [Text](../../../value-types.md#STRING)                | Der Name der Komponente. Kann leer sein.                                                                                                                                                                 |
-| Beschreibung             | [Text](../../../value-types.md#STRING)                | Eine kurze Beschreibung, die bei der Komponente steht. Kann leer sein.                                                                                                                                   |
-| Position                 | [Ganzzahl](../../../value-types.md#INTEGER)           | Die Position der Komponente unter den anderen auf der Seite. Kann leer sein.                                                                                                                             |
-| Status                   | [Text](../../../value-types.md#STRING)                | Der Status: operational, under_maintenance, degraded_performance, partial_outage oder major_outage. Kann leer sein.                                                                                      |
-| Uptime anzeigen          | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob die Uptime der Komponente auf der Seite angezeigt wird. Kann leer sein.                                                                                                                               |
-| Nur bei Störung anzeigen | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob die Komponente nur angezeigt wird, solange sie nicht in Betrieb ist. Kann leer sein.                                                                                                                  |
-| Automations-E-Mail       | [Text](../../../value-types.md#STRING)                | Die E-Mail-Adresse, über die sich der Status der Komponente per Mail ändern lässt. Kann leer sein.                                                                                                       |
-| Startdatum               | [Text](../../../value-types.md#STRING)                | Der Tag, ab dem die Uptime der Komponente zählt, als JJJJ-MM-TT. Kann leer sein.                                                                                                                         |
-| Roh-JSON                 | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Komponente ändern (PUT) {#statuspage-update-component-put}
 
 Ändert eine Komponente: meistens ihren Status, aber auch Name, Beschreibung oder Gruppe. Eine Statusänderung erscheint sofort auf der Seite und benachrichtigt Abonnenten der Komponente. Statuspage akzeptiert für diesen Aufruf PUT und PATCH und behandelt beide gleich.
-
-**Eingaben**
-
-| Name                     | Typ                                        | Pflicht | Details                                                                                                                                                                                |
-| ------------------------ | ------------------------------------------ | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung               | [Text](../../../value-types.md#STRING)     | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                             |
-| Seiten-ID                | [Text](../../../value-types.md#STRING)     | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten.                                                                    |
-| Komponenten-ID           | [Text](../../../value-types.md#STRING)     | Ja      | Die ID der Komponente. Du bekommst sie mit Komponenten auflisten.                                                                                                                      |
-| Beschreibung             | [Text](../../../value-types.md#STRING)     | Nein    | Eine kurze Beschreibung, die bei der Komponente steht.                                                                                                                                 |
-| Status                   | [Text](../../../value-types.md#STRING)     | Nein    | Der neue Status: operational, under_maintenance, degraded_performance, partial_outage oder major_outage.                                                                               |
-| Name                     | [Text](../../../value-types.md#STRING)     | Nein    | Der Name der Komponente.                                                                                                                                                               |
-| Nur bei Störung anzeigen | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob die Komponente nur angezeigt wird, solange sie nicht in Betrieb ist.                                                                                                                |
-| Gruppen-ID               | [Text](../../../value-types.md#STRING)     | Nein    | Die ID der Gruppe, in der die Komponente liegt. Leer, wenn sie keine Gruppe hat. Um eine Komponente aus ihrer Gruppe zu nehmen, gib die vier Buchstaben n, u, l, l hintereinander ein. |
-| Uptime anzeigen          | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob die Uptime der Komponente auf der Seite angezeigt wird.                                                                                                                             |
-| Startdatum               | [Text](../../../value-types.md#STRING)     | Nein    | Der Tag, ab dem die Uptime der Komponente zählt, als JJJJ-MM-TT.                                                                                                                       |
-
-**Ausgaben**
-
-| Name                     | Typ                                                   | Details                                                                                                                                                                                                  |
-| ------------------------ | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                       | [Text](../../../value-types.md#STRING)                | Die ID der Komponente. Kann leer sein.                                                                                                                                                                   |
-| Seiten-ID                | [Text](../../../value-types.md#STRING)                | Die ID der Statusseite, zu der die Komponente gehört. Kann leer sein.                                                                                                                                    |
-| Gruppen-ID               | [Text](../../../value-types.md#STRING)                | Die ID der Gruppe, in der die Komponente liegt. Leer, wenn sie keine Gruppe hat. Um eine Komponente aus ihrer Gruppe zu nehmen, gib die vier Buchstaben n, u, l, l hintereinander ein. Kann leer sein.   |
-| Erstellt am              | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann die Komponente erstellt wurde. Kann leer sein.                                                                                                                                                      |
-| Aktualisiert am          | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann die Komponente zuletzt geändert wurde. Kann leer sein.                                                                                                                                              |
-| Ist eine Gruppe          | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob dieser Eintrag eine Komponentengruppe ist. Kann leer sein.                                                                                                                                            |
-| Name                     | [Text](../../../value-types.md#STRING)                | Der Name der Komponente. Kann leer sein.                                                                                                                                                                 |
-| Beschreibung             | [Text](../../../value-types.md#STRING)                | Eine kurze Beschreibung, die bei der Komponente steht. Kann leer sein.                                                                                                                                   |
-| Position                 | [Ganzzahl](../../../value-types.md#INTEGER)           | Die Position der Komponente unter den anderen auf der Seite. Kann leer sein.                                                                                                                             |
-| Status                   | [Text](../../../value-types.md#STRING)                | Der Status: operational, under_maintenance, degraded_performance, partial_outage oder major_outage. Kann leer sein.                                                                                      |
-| Uptime anzeigen          | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob die Uptime der Komponente auf der Seite angezeigt wird. Kann leer sein.                                                                                                                               |
-| Nur bei Störung anzeigen | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob die Komponente nur angezeigt wird, solange sie nicht in Betrieb ist. Kann leer sein.                                                                                                                  |
-| Automations-E-Mail       | [Text](../../../value-types.md#STRING)                | Die E-Mail-Adresse, über die sich der Status der Komponente per Mail ändern lässt. Kann leer sein.                                                                                                       |
-| Startdatum               | [Text](../../../value-types.md#STRING)                | Der Tag, ab dem die Uptime der Komponente zählt, als JJJJ-MM-TT. Kann leer sein.                                                                                                                         |
-| Roh-JSON                 | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Komponente löschen {#statuspage-delete-component}
 
 Destruktiv: Löscht eine Komponente von der Statusseite. Die letzte Komponente einer Gruppe nimmt die Gruppe mit. Das lässt sich nicht rückgängig machen.
 
-**Eingaben**
-
-| Name           | Typ                                    | Pflicht | Details                                                                                                             |
-| -------------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------- |
-| Verbindung     | [Text](../../../value-types.md#STRING) | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.          |
-| Seiten-ID      | [Text](../../../value-types.md#STRING) | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten. |
-| Komponenten-ID | [Text](../../../value-types.md#STRING) | Ja      | Die ID der Komponente. Du bekommst sie mit Komponenten auflisten.                                                   |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                                          |
-| -------- | ------------------------------------------ | ---------------------------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob der Aufruf geklappt hat. Die Aktion schlägt fehl, wenn nicht. |
-
 ### Komponente ändern {#statuspage-update-component}
 
 Ändert eine Komponente: meistens ihren Status, aber auch Name, Beschreibung oder Gruppe. Eine Statusänderung erscheint sofort auf der Seite und benachrichtigt Abonnenten der Komponente.
-
-**Eingaben**
-
-| Name                     | Typ                                        | Pflicht | Details                                                                                                                                                                                |
-| ------------------------ | ------------------------------------------ | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung               | [Text](../../../value-types.md#STRING)     | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                             |
-| Seiten-ID                | [Text](../../../value-types.md#STRING)     | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten.                                                                    |
-| Komponenten-ID           | [Text](../../../value-types.md#STRING)     | Ja      | Die ID der Komponente. Du bekommst sie mit Komponenten auflisten.                                                                                                                      |
-| Beschreibung             | [Text](../../../value-types.md#STRING)     | Nein    | Eine kurze Beschreibung, die bei der Komponente steht.                                                                                                                                 |
-| Status                   | [Text](../../../value-types.md#STRING)     | Nein    | Der neue Status: operational, under_maintenance, degraded_performance, partial_outage oder major_outage.                                                                               |
-| Name                     | [Text](../../../value-types.md#STRING)     | Nein    | Der Name der Komponente.                                                                                                                                                               |
-| Nur bei Störung anzeigen | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob die Komponente nur angezeigt wird, solange sie nicht in Betrieb ist.                                                                                                                |
-| Gruppen-ID               | [Text](../../../value-types.md#STRING)     | Nein    | Die ID der Gruppe, in der die Komponente liegt. Leer, wenn sie keine Gruppe hat. Um eine Komponente aus ihrer Gruppe zu nehmen, gib die vier Buchstaben n, u, l, l hintereinander ein. |
-| Uptime anzeigen          | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob die Uptime der Komponente auf der Seite angezeigt wird.                                                                                                                             |
-| Startdatum               | [Text](../../../value-types.md#STRING)     | Nein    | Der Tag, ab dem die Uptime der Komponente zählt, als JJJJ-MM-TT.                                                                                                                       |
-
-**Ausgaben**
-
-| Name                     | Typ                                                   | Details                                                                                                                                                                                                  |
-| ------------------------ | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                       | [Text](../../../value-types.md#STRING)                | Die ID der Komponente. Kann leer sein.                                                                                                                                                                   |
-| Seiten-ID                | [Text](../../../value-types.md#STRING)                | Die ID der Statusseite, zu der die Komponente gehört. Kann leer sein.                                                                                                                                    |
-| Gruppen-ID               | [Text](../../../value-types.md#STRING)                | Die ID der Gruppe, in der die Komponente liegt. Leer, wenn sie keine Gruppe hat. Um eine Komponente aus ihrer Gruppe zu nehmen, gib die vier Buchstaben n, u, l, l hintereinander ein. Kann leer sein.   |
-| Erstellt am              | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann die Komponente erstellt wurde. Kann leer sein.                                                                                                                                                      |
-| Aktualisiert am          | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann die Komponente zuletzt geändert wurde. Kann leer sein.                                                                                                                                              |
-| Ist eine Gruppe          | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob dieser Eintrag eine Komponentengruppe ist. Kann leer sein.                                                                                                                                            |
-| Name                     | [Text](../../../value-types.md#STRING)                | Der Name der Komponente. Kann leer sein.                                                                                                                                                                 |
-| Beschreibung             | [Text](../../../value-types.md#STRING)                | Eine kurze Beschreibung, die bei der Komponente steht. Kann leer sein.                                                                                                                                   |
-| Position                 | [Ganzzahl](../../../value-types.md#INTEGER)           | Die Position der Komponente unter den anderen auf der Seite. Kann leer sein.                                                                                                                             |
-| Status                   | [Text](../../../value-types.md#STRING)                | Der Status: operational, under_maintenance, degraded_performance, partial_outage oder major_outage. Kann leer sein.                                                                                      |
-| Uptime anzeigen          | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob die Uptime der Komponente auf der Seite angezeigt wird. Kann leer sein.                                                                                                                               |
-| Nur bei Störung anzeigen | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob die Komponente nur angezeigt wird, solange sie nicht in Betrieb ist. Kann leer sein.                                                                                                                  |
-| Automations-E-Mail       | [Text](../../../value-types.md#STRING)                | Die E-Mail-Adresse, über die sich der Status der Komponente per Mail ändern lässt. Kann leer sein.                                                                                                       |
-| Startdatum               | [Text](../../../value-types.md#STRING)                | Der Tag, ab dem die Uptime der Komponente zählt, als JJJJ-MM-TT. Kann leer sein.                                                                                                                         |
-| Roh-JSON                 | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Seitenzugriffsgruppen zu einer Komponente hinzufügen {#statuspage-add-component-page-access-groups}
 
 Seitenzugriffsgruppen zu einer Komponente hinzufügen
 
-**Eingaben**
-
-| Name           | Typ                                    | Pflicht | Details                                                                                                    |
-| -------------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------- |
-| Verbindung     | [Text](../../../value-types.md#STRING) | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Seiten-ID      | [Text](../../../value-types.md#STRING) | Ja      | Seitenkennung.                                                                                             |
-| Komponenten-ID | [Text](../../../value-types.md#STRING) | Ja      | Komponentenkennung.                                                                                        |
-
-**Ausgaben**
-
-| Name                              | Typ                                                   | Details                                                                                                                                                                                                  |
-| --------------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                                | [Text](../../../value-types.md#STRING)                | Kennung der Komponente. Kann leer sein.                                                                                                                                                                  |
-| Seiten-ID                         | [Text](../../../value-types.md#STRING)                | Seitenkennung. Kann leer sein.                                                                                                                                                                           |
-| Gruppen-ID                        | [Text](../../../value-types.md#STRING)                | Komponentengruppen-Kennung. Kann leer sein.                                                                                                                                                              |
-| Erstellt am                       | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Erstellt am. Kann leer sein.                                                                                                                                                                             |
-| Aktualisiert am                   | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Aktualisiert am. Kann leer sein.                                                                                                                                                                         |
-| Gruppe                            | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ist diese Komponente eine Gruppe. Kann leer sein.                                                                                                                                                        |
-| Name                              | [Text](../../../value-types.md#STRING)                | Anzeigename der Komponente. Kann leer sein.                                                                                                                                                              |
-| Beschreibung                      | [Text](../../../value-types.md#STRING)                | Ausführlichere Beschreibung der Komponente. Kann leer sein.                                                                                                                                              |
-| Position                          | [Ganzzahl](../../../value-types.md#INTEGER)           | Reihenfolge, in der die Komponente auf der Seite erscheint. Kann leer sein.                                                                                                                              |
-| Status                            | [Text](../../../value-types.md#STRING)                | Status der Komponente. Kann leer sein.                                                                                                                                                                   |
-| Hervorhebung                      | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Soll diese Komponente hervorgehoben werden. Kann leer sein.                                                                                                                                              |
-| Nur anzeigen, wenn beeinträchtigt | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Erfordert, dass ein spezielles Feature-Flag aktiviert ist. Kann leer sein.                                                                                                                               |
-| Automatisierungs-E-Mail           | [Text](../../../value-types.md#STRING)                | Erfordert, dass ein spezielles Feature-Flag aktiviert ist. Kann leer sein.                                                                                                                               |
-| Startdatum                        | [Text](../../../value-types.md#STRING)                | Das Datum, ab dem diese Komponente verwendet wurde. Kann leer sein.                                                                                                                                      |
-| Roh-JSON                          | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Seitenzugriffsgruppen von einer Komponente entfernen {#statuspage-remove-component-page-access-groups}
 
 Destruktiv: Seitenzugriffsgruppen von einer Komponente entfernen
-
-**Eingaben**
-
-| Name           | Typ                                    | Pflicht | Details                                                                                                    |
-| -------------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------- |
-| Verbindung     | [Text](../../../value-types.md#STRING) | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Seiten-ID      | [Text](../../../value-types.md#STRING) | Ja      | Seitenkennung.                                                                                             |
-| Komponenten-ID | [Text](../../../value-types.md#STRING) | Ja      | Komponentenkennung.                                                                                        |
-
-**Ausgaben**
-
-| Name                              | Typ                                                   | Details                                                                                                                                                                                                  |
-| --------------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                                | [Text](../../../value-types.md#STRING)                | Kennung der Komponente. Kann leer sein.                                                                                                                                                                  |
-| Seiten-ID                         | [Text](../../../value-types.md#STRING)                | Seitenkennung. Kann leer sein.                                                                                                                                                                           |
-| Gruppen-ID                        | [Text](../../../value-types.md#STRING)                | Komponentengruppen-Kennung. Kann leer sein.                                                                                                                                                              |
-| Erstellt am                       | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Erstellt am. Kann leer sein.                                                                                                                                                                             |
-| Aktualisiert am                   | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Aktualisiert am. Kann leer sein.                                                                                                                                                                         |
-| Gruppe                            | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ist diese Komponente eine Gruppe. Kann leer sein.                                                                                                                                                        |
-| Name                              | [Text](../../../value-types.md#STRING)                | Anzeigename der Komponente. Kann leer sein.                                                                                                                                                              |
-| Beschreibung                      | [Text](../../../value-types.md#STRING)                | Ausführlichere Beschreibung der Komponente. Kann leer sein.                                                                                                                                              |
-| Position                          | [Ganzzahl](../../../value-types.md#INTEGER)           | Reihenfolge, in der die Komponente auf der Seite erscheint. Kann leer sein.                                                                                                                              |
-| Status                            | [Text](../../../value-types.md#STRING)                | Status der Komponente. Kann leer sein.                                                                                                                                                                   |
-| Hervorhebung                      | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Soll diese Komponente hervorgehoben werden. Kann leer sein.                                                                                                                                              |
-| Nur anzeigen, wenn beeinträchtigt | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Erfordert, dass ein spezielles Feature-Flag aktiviert ist. Kann leer sein.                                                                                                                               |
-| Automatisierungs-E-Mail           | [Text](../../../value-types.md#STRING)                | Erfordert, dass ein spezielles Feature-Flag aktiviert ist. Kann leer sein.                                                                                                                               |
-| Startdatum                        | [Text](../../../value-types.md#STRING)                | Das Datum, ab dem diese Komponente verwendet wurde. Kann leer sein.                                                                                                                                      |
-| Roh-JSON                          | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Seitenzugriffs-Benutzer zu einer Komponente hinzufügen {#statuspage-add-component-page-access-users}
 
 Seitenzugriffs-Benutzer zu einer Komponente hinzufügen
 
-**Eingaben**
-
-| Name                            | Typ                                              | Pflicht | Details                                                                                                                               |
-| ------------------------------- | ------------------------------------------------ | ------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung                      | [Text](../../../value-types.md#STRING)           | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                            |
-| Seiten-ID                       | [Text](../../../value-types.md#STRING)           | Ja      | Seitenkennung.                                                                                                                        |
-| Komponenten-ID                  | [Text](../../../value-types.md#STRING)           | Ja      | Komponentenkennung.                                                                                                                   |
-| IDs der Seitenzugriffs-Benutzer | Liste von [Text](../../../value-types.md#STRING) | Ja      | Liste der Seitenzugriffs-Benutzer, die zur Komponente hinzugefügt werden sollen. Maximale Länge: 500 Zeichen. Höchstens 100 Einträge. |
-
-**Ausgaben**
-
-| Name                              | Typ                                                   | Details                                                                                                                                                                                                  |
-| --------------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                                | [Text](../../../value-types.md#STRING)                | Kennung der Komponente. Kann leer sein.                                                                                                                                                                  |
-| Seiten-ID                         | [Text](../../../value-types.md#STRING)                | Seitenkennung. Kann leer sein.                                                                                                                                                                           |
-| Gruppen-ID                        | [Text](../../../value-types.md#STRING)                | Komponentengruppen-Kennung. Kann leer sein.                                                                                                                                                              |
-| Erstellt am                       | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Erstellt am. Kann leer sein.                                                                                                                                                                             |
-| Aktualisiert am                   | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Aktualisiert am. Kann leer sein.                                                                                                                                                                         |
-| Gruppe                            | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ist diese Komponente eine Gruppe. Kann leer sein.                                                                                                                                                        |
-| Name                              | [Text](../../../value-types.md#STRING)                | Anzeigename der Komponente. Kann leer sein.                                                                                                                                                              |
-| Beschreibung                      | [Text](../../../value-types.md#STRING)                | Ausführlichere Beschreibung der Komponente. Kann leer sein.                                                                                                                                              |
-| Position                          | [Ganzzahl](../../../value-types.md#INTEGER)           | Reihenfolge, in der die Komponente auf der Seite erscheint. Kann leer sein.                                                                                                                              |
-| Status                            | [Text](../../../value-types.md#STRING)                | Status der Komponente. Kann leer sein.                                                                                                                                                                   |
-| Hervorhebung                      | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Soll diese Komponente hervorgehoben werden. Kann leer sein.                                                                                                                                              |
-| Nur anzeigen, wenn beeinträchtigt | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Erfordert, dass ein spezielles Feature-Flag aktiviert ist. Kann leer sein.                                                                                                                               |
-| Automatisierungs-E-Mail           | [Text](../../../value-types.md#STRING)                | Erfordert, dass ein spezielles Feature-Flag aktiviert ist. Kann leer sein.                                                                                                                               |
-| Startdatum                        | [Text](../../../value-types.md#STRING)                | Das Datum, ab dem diese Komponente verwendet wurde. Kann leer sein.                                                                                                                                      |
-| Roh-JSON                          | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Seitenzugriffs-Benutzer von einer Komponente entfernen {#statuspage-remove-component-page-access-users}
 
 Destruktiv: Seitenzugriffs-Benutzer von einer Komponente entfernen
-
-**Eingaben**
-
-| Name           | Typ                                    | Pflicht | Details                                                                                                    |
-| -------------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------- |
-| Verbindung     | [Text](../../../value-types.md#STRING) | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Seiten-ID      | [Text](../../../value-types.md#STRING) | Ja      | Seitenkennung.                                                                                             |
-| Komponenten-ID | [Text](../../../value-types.md#STRING) | Ja      | Komponentenkennung.                                                                                        |
-
-**Ausgaben**
-
-| Name                              | Typ                                                   | Details                                                                                                                                                                                                  |
-| --------------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                                | [Text](../../../value-types.md#STRING)                | Kennung der Komponente. Kann leer sein.                                                                                                                                                                  |
-| Seiten-ID                         | [Text](../../../value-types.md#STRING)                | Seitenkennung. Kann leer sein.                                                                                                                                                                           |
-| Gruppen-ID                        | [Text](../../../value-types.md#STRING)                | Komponentengruppen-Kennung. Kann leer sein.                                                                                                                                                              |
-| Erstellt am                       | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Erstellt am. Kann leer sein.                                                                                                                                                                             |
-| Aktualisiert am                   | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Aktualisiert am. Kann leer sein.                                                                                                                                                                         |
-| Gruppe                            | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ist diese Komponente eine Gruppe. Kann leer sein.                                                                                                                                                        |
-| Name                              | [Text](../../../value-types.md#STRING)                | Anzeigename der Komponente. Kann leer sein.                                                                                                                                                              |
-| Beschreibung                      | [Text](../../../value-types.md#STRING)                | Ausführlichere Beschreibung der Komponente. Kann leer sein.                                                                                                                                              |
-| Position                          | [Ganzzahl](../../../value-types.md#INTEGER)           | Reihenfolge, in der die Komponente auf der Seite erscheint. Kann leer sein.                                                                                                                              |
-| Status                            | [Text](../../../value-types.md#STRING)                | Status der Komponente. Kann leer sein.                                                                                                                                                                   |
-| Hervorhebung                      | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Soll diese Komponente hervorgehoben werden. Kann leer sein.                                                                                                                                              |
-| Nur anzeigen, wenn beeinträchtigt | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Erfordert, dass ein spezielles Feature-Flag aktiviert ist. Kann leer sein.                                                                                                                               |
-| Automatisierungs-E-Mail           | [Text](../../../value-types.md#STRING)                | Erfordert, dass ein spezielles Feature-Flag aktiviert ist. Kann leer sein.                                                                                                                               |
-| Startdatum                        | [Text](../../../value-types.md#STRING)                | Das Datum, ab dem diese Komponente verwendet wurde. Kann leer sein.                                                                                                                                      |
-| Roh-JSON                          | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Uptime einer Komponente abrufen {#statuspage-get-component-uptime}
 
 Berechnet die Uptime einer Komponente über einen Zeitraum von höchstens sechs Monaten. Bei der Komponente muss Uptime anzeigen eingeschaltet sein.
 
-**Eingaben**
-
-| Name                               | Typ                                        | Pflicht | Details                                                                                                                                                                            |
-| ---------------------------------- | ------------------------------------------ | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung                         | [Text](../../../value-types.md#STRING)     | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                         |
-| Seiten-ID                          | [Text](../../../value-types.md#STRING)     | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten.                                                                |
-| Komponenten-ID                     | [Text](../../../value-types.md#STRING)     | Ja      | Die ID der Komponente. Du bekommst sie mit Komponenten auflisten.                                                                                                                  |
-| Zugehörige Ereignisse überspringen | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob die Antwort die zum Ausfall gehörenden Vorfälle weglässt.                                                                                                                       |
-| Start                              | [Text](../../../value-types.md#STRING)     | Nein    | Der erste Tag: JJJJ-MM-TT, JJJJ-MM oder JJJJ. Leer: das Startdatum der Komponente oder vor 90 Tagen, je nachdem was später ist. Der Zeitraum darf höchstens sechs Monate umfassen. |
-| Ende                               | [Text](../../../value-types.md#STRING)     | Nein    | Der letzte Tag: JJJJ-MM-TT, JJJJ-MM oder JJJJ. Leer: heute in der Zeitzone der Seite.                                                                                              |
-
-**Ausgaben**
-
-| Name                        | Typ                                              | Details                                                                                                                                                                                                  |
-| --------------------------- | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Zeitraum von                | [Text](../../../value-types.md#STRING)           | Der erste Tag der Uptime-Berechnung. Kann leer sein.                                                                                                                                                     |
-| Zeitraum bis                | [Text](../../../value-types.md#STRING)           | Der letzte Tag der Uptime-Berechnung. Kann leer sein.                                                                                                                                                    |
-| Uptime                      | [Dezimalzahl](../../../value-types.md#FLOAT)     | Die Uptime im Zeitraum, in Prozent. Kann leer sein.                                                                                                                                                      |
-| Sekunden Totalausfall       | [Ganzzahl](../../../value-types.md#INTEGER)      | Wie viele Sekunden Totalausfall es gab. Kann leer sein.                                                                                                                                                  |
-| Sekunden Teilausfall        | [Ganzzahl](../../../value-types.md#INTEGER)      | Wie viele Sekunden Teilausfall es gab. Kann leer sein.                                                                                                                                                   |
-| Warnungen                   | Liste von [Text](../../../value-types.md#STRING) | Hinweise zur Berechnung, zum Beispiel wenn die Daten angepasst wurden. Kann leer sein.                                                                                                                   |
-| ID                          | [Text](../../../value-types.md#STRING)           | Die ID der Komponente oder Gruppe. Kann leer sein.                                                                                                                                                       |
-| Name                        | [Text](../../../value-types.md#STRING)           | Der Name der Komponente oder Gruppe. Kann leer sein.                                                                                                                                                     |
-| ID des zugehörigen Vorfalls | [Text](../../../value-types.md#STRING)           | Der Vorfall, der zur Ausfallzeit gehört. Kann leer sein.                                                                                                                                                 |
-| Roh-JSON                    | [Text](../../../value-types.md#STRING)           | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Vorfallsvorlagen auflisten {#statuspage-list-incident-templates}
 
 Listet die Vorfallsvorlagen einer Statusseite auf.
-
-**Eingaben**
-
-| Name                 | Typ                                         | Pflicht | Details                                                                                                             |
-| -------------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------- |
-| Verbindung           | [Text](../../../value-types.md#STRING)      | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.          |
-| Seiten-ID            | [Text](../../../value-types.md#STRING)      | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten. |
-| Seite                | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse abgerufen wird. Leer: die erste Seite. Standard: `1`.                                   |
-| Ergebnisse pro Seite | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse auf einer Seite kommen, höchstens 100. Leer: 100. Standard: `100`.                             |
-
-**Ausgaben**
-
-| Name     | Typ                                                                                         | Details                                                                                                                                                                                                  |
-| -------- | ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Vorlagen | Liste von [Statuspage-Vorfallsvorlage](../../../value-types.md#statuspage-IncidentTemplate) | Die Vorfallsvorlagen dieser Seite als Liste.                                                                                                                                                             |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                                      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Vorfallsvorlage erstellen {#statuspage-create-incident-template}
 
 Erstellt eine Vorlage, aus der Vorfälle gestartet werden können. Ihre Felder füllen nur das Formular aus; niemand wird benachrichtigt.
 
-**Eingaben**
-
-| Name                       | Typ                                              | Pflicht | Details                                                                                                                                                                                                                                    |
-| -------------------------- | ------------------------------------------------ | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Verbindung                 | [Text](../../../value-types.md#STRING)           | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                                                                 |
-| Seiten-ID                  | [Text](../../../value-types.md#STRING)           | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten.                                                                                                                        |
-| Name                       | [Text](../../../value-types.md#STRING)           | Ja      | Der Name der Vorlage. Er erscheint nur im Statuspage-Dashboard.                                                                                                                                                                            |
-| Vorfallstitel              | [Text](../../../value-types.md#STRING)           | Ja      | Der Titel, den Vorfälle aus der Vorlage bekommen.                                                                                                                                                                                          |
-| Nachricht                  | [Text](../../../value-types.md#STRING)           | Ja      | Der Text des ersten Updates von Vorfällen aus der Vorlage.                                                                                                                                                                                 |
-| Vorlagengruppen-ID         | [Text](../../../value-types.md#STRING)           | Nein    | Die ID der Vorlagengruppe, in der die Vorlage liegt.                                                                                                                                                                                       |
-| Status                     | [Text](../../../value-types.md#STRING)           | Nein    | Der Status, mit dem Vorfälle aus der Vorlage beginnen: investigating, identified, monitoring oder resolved. Erlaubte Werte: `investigating`, `identified`, `monitoring`, `resolved`, `scheduled`, `in_progress`, `verifying`, `completed`. |
-| Auf X posten               | [Ja/Nein](../../../value-types.md#BOOLEAN)       | Nein    | Ob Vorfälle aus der Vorlage auf X gepostet werden.                                                                                                                                                                                         |
-| Abonnenten benachrichtigen | [Ja/Nein](../../../value-types.md#BOOLEAN)       | Nein    | Ob Vorfälle aus der Vorlage die Abonnenten benachrichtigen.                                                                                                                                                                                |
-| Komponenten-IDs            | Liste von [Text](../../../value-types.md#STRING) | Nein    | Die IDs der Komponenten, die Vorfälle aus der Vorlage betreffen, bis zu 100 Einträge. Maximale Länge: 500 Zeichen. Höchstens 100 Einträge.                                                                                                 |
-
-**Ausgaben**
-
-| Name                       | Typ                                                                             | Details                                                                                                                                                                                                  |
-| -------------------------- | ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                         | [Text](../../../value-types.md#STRING)                                          | Die ID der Vorfallsvorlage. Kann leer sein.                                                                                                                                                              |
-| Komponenten                | Liste von [Statuspage-Komponente](../../../value-types.md#statuspage-Component) | Die Komponenten, die der Vorfall betrifft. Kann leer sein.                                                                                                                                               |
-| Name                       | [Text](../../../value-types.md#STRING)                                          | Der Name der Vorlage. Er erscheint nur im Statuspage-Dashboard. Kann leer sein.                                                                                                                          |
-| Vorfallstitel              | [Text](../../../value-types.md#STRING)                                          | Der Titel, den Vorfälle aus der Vorlage bekommen. Kann leer sein.                                                                                                                                        |
-| Nachricht                  | [Text](../../../value-types.md#STRING)                                          | Der Text des ersten Updates von Vorfällen aus der Vorlage. Kann leer sein.                                                                                                                               |
-| Vorlagengruppen-ID         | [Text](../../../value-types.md#STRING)                                          | Die ID der Vorlagengruppe, in der die Vorlage liegt. Kann leer sein.                                                                                                                                     |
-| Status                     | [Text](../../../value-types.md#STRING)                                          | Der Status, mit dem Vorfälle aus der Vorlage beginnen: investigating, identified, monitoring oder resolved. Kann leer sein.                                                                              |
-| Auf X posten               | [Ja/Nein](../../../value-types.md#BOOLEAN)                                      | Ob Vorfälle aus der Vorlage auf X gepostet werden. Kann leer sein.                                                                                                                                       |
-| Abonnenten benachrichtigen | [Ja/Nein](../../../value-types.md#BOOLEAN)                                      | Ob Vorfälle aus der Vorlage die Abonnenten benachrichtigen. Kann leer sein.                                                                                                                              |
-| Roh-JSON                   | [Text](../../../value-types.md#STRING)                                          | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Vorfälle auflisten {#statuspage-list-incidents}
 
 Listet die Vorfälle und geplanten Wartungen einer Statusseite auf, jeweils eine Seite mit bis zu 100. Mit dem Suchtext findest du Vorfälle nach Name, Status oder Nachricht.
-
-**Eingaben**
-
-| Name       | Typ                                         | Pflicht | Details                                                                                                             |
-| ---------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING)      | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.          |
-| Seiten-ID  | [Text](../../../value-types.md#STRING)      | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten. |
-| Suchtext   | [Text](../../../value-types.md#STRING)      | Nein    | Gibt nur Einträge zurück, die diesen Text enthalten.                                                                |
-| Limit      | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse auf einer Seite kommen, höchstens 100.                                                         |
-| Seite      | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse abgerufen wird. Leer: die erste Seite.                                                  |
-
-**Ausgaben**
-
-| Name     | Typ                                                                         | Details                                                                                                                                                                                                  |
-| -------- | --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Vorfälle | Liste von [Statuspage-Vorfall](../../../value-types.md#statuspage-Incident) | Die Vorfälle dieser Seite als Liste.                                                                                                                                                                     |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Vorfall erstellen {#statuspage-create-incident}
 
 Erstellt einen Vorfall oder eine geplante Wartung und veröffentlicht das erste Update. Abonnenten werden benachrichtigt, außer du schaltest Abonnenten benachrichtigen aus. Für eine Wartung setze den Status auf scheduled und fülle Geplant für und Geplant bis. Komponentenstatus setzt du mit Komponentenstatus, Komponenten-IDs mit je einem Status, zum Beispiel \{"abc123": "major_outage"\}.
 
-**Eingaben**
-
-| Name                            | Typ                                                   | Pflicht | Details                                                                                                                                                                                                                                                                |
-| ------------------------------- | ----------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung                      | [Text](../../../value-types.md#STRING)                | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                                                                                             |
-| Seiten-ID                       | [Text](../../../value-types.md#STRING)                | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten.                                                                                                                                                    |
-| Name                            | [Text](../../../value-types.md#STRING)                | Ja      | Der Name des Vorfalls. Höchstens 255 Zeichen.                                                                                                                                                                                                                          |
-| Status                          | [Text](../../../value-types.md#STRING)                | Nein    | Der Status. Vorfälle: investigating, identified, monitoring oder resolved. Wartungen: scheduled, in_progress, verifying oder completed. Erlaubte Werte: `investigating`, `identified`, `monitoring`, `resolved`, `scheduled`, `in_progress`, `verifying`, `completed`. |
-| Auswirkung festlegen            | [Text](../../../value-types.md#STRING)                | Nein    | Legt die Auswirkung selbst fest, statt sie aus den Komponenten abzuleiten: none, maintenance, minor, major oder critical. Erlaubte Werte: `none`, `maintenance`, `minor`, `major`, `critical`.                                                                         |
-| Geplant für                     | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Nein    | Wann eine geplante Wartung beginnt.                                                                                                                                                                                                                                    |
-| Geplant bis                     | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Nein    | Wann eine geplante Wartung endet.                                                                                                                                                                                                                                      |
-| Vor dem Start erinnern          | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Ob Abonnenten vor einer geplanten Wartung eine Erinnerung bekommen.                                                                                                                                                                                                    |
-| Komponenten in Wartung          | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Ob die betroffenen Komponenten beim Start der Wartung auf under_maintenance wechseln.                                                                                                                                                                                  |
-| Komponenten in Betrieb          | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Ob die betroffenen Komponenten am Ende der Wartung auf operational wechseln.                                                                                                                                                                                           |
-| Automatisch starten             | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Ob eine geplante Wartung von selbst auf in Arbeit wechselt.                                                                                                                                                                                                            |
-| Automatisch beenden             | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Ob eine geplante Wartung von selbst auf abgeschlossen wechselt.                                                                                                                                                                                                        |
-| Beim Start benachrichtigen      | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Ob Abonnenten benachrichtigt werden, wenn die Wartung von selbst beginnt.                                                                                                                                                                                              |
-| Am Ende benachrichtigen         | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Ob Abonnenten benachrichtigt werden, wenn die Wartung von selbst endet.                                                                                                                                                                                                |
-| Erinnerungsintervalle           | [Text](../../../value-types.md#STRING)                | Nein    | In welchem Abstand Abonnenten an den offenen Vorfall erinnert werden, in Stunden. Beispiele: [3, 6, 12, 24], 4 oder [] für keine. Leer lässt die Vorgabe.                                                                                                              |
-| Metadaten                       | [Beliebig](../../../value-types.md#ANY)               | Nein    | Zusätzliche Daten zum Vorfall als JSON. Jeder Wert auf oberster Ebene muss selbst ein Objekt sein, zum Beispiel \{"jira": \{"issue_id": "ABC-1"\}\}.                                                                                                                   |
-| Abonnenten benachrichtigen      | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Ob die Abonnenten über diese Änderung benachrichtigt werden. Leer: Statuspage entscheidet, normalerweise also ja.                                                                                                                                                      |
-| Bei Beginn auf X posten         | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Ob eine Wartung bei ihrem Beginn auf X gepostet wird.                                                                                                                                                                                                                  |
-| Am Ende auf X posten            | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Ob der Vorfall bei seinem Abschluss auf X gepostet wird.                                                                                                                                                                                                               |
-| Bei Erstellung auf X posten     | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Ob der Vorfall bei seiner Erstellung auf X gepostet wird.                                                                                                                                                                                                              |
-| Eine Stunde vorher auf X posten | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Ob eine Wartung eine Stunde vor ihrem Beginn auf X gepostet wird.                                                                                                                                                                                                      |
-| Nachtragsdatum                  | [Text](../../../value-types.md#STRING)                | Nein    | Das Datum eines Vorfalls, den du nachträglich einträgst, als JJJJ-MM-TT.                                                                                                                                                                                               |
-| Nachträglich eingetragen        | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Ob der Vorfall nachträglich eingetragen wurde. Nachgetragene Vorfälle benachrichtigen niemanden.                                                                                                                                                                       |
-| Nachricht                       | [Text](../../../value-types.md#STRING)                | Nein    | Der Text des ersten Updates. Er erscheint auf der Seite und in Benachrichtigungen.                                                                                                                                                                                     |
-| Komponentenstatus               | [Beliebig](../../../value-types.md#ANY)               | Nein    | Setzt den Status betroffener Komponenten als JSON: Komponenten-IDs mit ihrem neuen Status, zum Beispiel \{"abc123def456": "major_outage"\}. So viele Komponenten, wie die Seite hat.                                                                                   |
-| IDs betroffener Komponenten     | Liste von [Text](../../../value-types.md#STRING)      | Nein    | Die IDs der Komponenten, die der Vorfall betrifft, bis zu 100 Einträge. Ihr Status ändert sich nur über Komponentenstatus. Maximale Länge: 500 Zeichen. Höchstens 100 Einträge.                                                                                        |
-| Automatisch wechseln            | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Ob eine geplante Wartung von selbst beginnt und endet.                                                                                                                                                                                                                 |
-
-**Ausgaben**
-
-| Name                              | Typ                                                                                          | Details                                                                                                                                                                                                  |
-| --------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                                | [Text](../../../value-types.md#STRING)                                                       | Die ID des Vorfalls. Kann leer sein.                                                                                                                                                                     |
-| Komponenten                       | Liste von [Statuspage-Komponente](../../../value-types.md#statuspage-Component)              | Die Komponenten, die der Vorfall betrifft. Kann leer sein.                                                                                                                                               |
-| Erstellt am                       | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                                        | Wann der Vorfall erstellt wurde. Kann leer sein.                                                                                                                                                         |
-| Auswirkung                        | [Text](../../../value-types.md#STRING)                                                       | Wie schwer der Vorfall ist: none, maintenance, minor, major oder critical. Kann leer sein.                                                                                                               |
-| Auswirkung festlegen              | [Text](../../../value-types.md#STRING)                                                       | Legt die Auswirkung selbst fest, statt sie aus den Komponenten abzuleiten: none, maintenance, minor, major oder critical. Kann leer sein.                                                                |
-| Vorfall-Updates                   | Liste von [Statuspage-Vorfall-Update](../../../value-types.md#statuspage-IncidentUpdate)     | Die Updates des Vorfalls, neueste zuerst. Kann leer sein.                                                                                                                                                |
-| Auswirkungseinträge               | Liste von [Statuspage-Auswirkungseintrag](../../../value-types.md#statuspage-IncidentImpact) | Atlassian-Produkte, die der Vorfall betrifft, höchstens 500. Kann leer sein.                                                                                                                             |
-| Beobachtet seit                   | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                                        | Wann der Vorfall in die Beobachtung ging. Kann leer sein.                                                                                                                                                |
-| Name                              | [Text](../../../value-types.md#STRING)                                                       | Der Name des Vorfalls. Höchstens 255 Zeichen. Kann leer sein.                                                                                                                                            |
-| Seiten-ID                         | [Text](../../../value-types.md#STRING)                                                       | Die ID der Statusseite, zu der der Vorfall gehört. Kann leer sein.                                                                                                                                       |
-| Postmortem-Text                   | [Text](../../../value-types.md#STRING)                                                       | Das veröffentlichte Postmortem des Vorfalls. Kann leer sein.                                                                                                                                             |
-| Postmortem geändert am            | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                                        | Wann der Postmortem-Text zuletzt geändert wurde. Kann leer sein.                                                                                                                                         |
-| Postmortem übersprungen           | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Ob für den Vorfall kein Postmortem geschrieben wird. Kann leer sein.                                                                                                                                     |
-| Postmortem an Abonnenten gesendet | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Ob die Abonnenten über das Postmortem informiert wurden. Kann leer sein.                                                                                                                                 |
-| Postmortem auf X gepostet         | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Ob das Postmortem auf X (Twitter) gepostet wurde. Kann leer sein.                                                                                                                                        |
-| Postmortem veröffentlicht am      | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                                        | Wann das Postmortem veröffentlicht wurde. Kann leer sein.                                                                                                                                                |
-| Gelöst am                         | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                                        | Wann der Vorfall gelöst wurde. Leer, solange er offen ist. Kann leer sein.                                                                                                                               |
-| Automatisch beenden               | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Ob eine geplante Wartung von selbst auf abgeschlossen wechselt. Kann leer sein.                                                                                                                          |
-| Automatisch starten               | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Ob eine geplante Wartung von selbst auf in Arbeit wechselt. Kann leer sein.                                                                                                                              |
-| Geplant für                       | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                                        | Wann eine geplante Wartung beginnt. Kann leer sein.                                                                                                                                                      |
-| Am Ende benachrichtigen           | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Ob Abonnenten benachrichtigt werden, wenn die Wartung von selbst endet. Kann leer sein.                                                                                                                  |
-| Beim Start benachrichtigen        | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Ob Abonnenten benachrichtigt werden, wenn die Wartung von selbst beginnt. Kann leer sein.                                                                                                                |
-| Komponenten in Wartung            | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Ob die betroffenen Komponenten beim Start der Wartung auf under_maintenance wechseln. Kann leer sein.                                                                                                    |
-| Komponenten in Betrieb            | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Ob die betroffenen Komponenten am Ende der Wartung auf operational wechseln. Kann leer sein.                                                                                                             |
-| Vor dem Start erinnern            | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Ob Abonnenten vor einer geplanten Wartung eine Erinnerung bekommen. Kann leer sein.                                                                                                                      |
-| Erinnert am                       | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                                        | Wann die Abonnenten an die Wartung erinnert wurden. Kann leer sein.                                                                                                                                      |
-| Geplant bis                       | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                                        | Wann eine geplante Wartung endet. Kann leer sein.                                                                                                                                                        |
-| Kurzlink                          | [Text](../../../value-types.md#STRING)                                                       | Ein Kurzlink zum Vorfall. Kann leer sein.                                                                                                                                                                |
-| Status                            | [Text](../../../value-types.md#STRING)                                                       | Der Status. Vorfälle: investigating, identified, monitoring oder resolved. Wartungen: scheduled, in_progress, verifying oder completed. Kann leer sein.                                                  |
-| Aktualisiert am                   | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                                        | Wann der Vorfall zuletzt geändert wurde. Kann leer sein.                                                                                                                                                 |
-| Erinnerungsintervalle             | [Text](../../../value-types.md#STRING)                                                       | In welchem Abstand Abonnenten an den offenen Vorfall erinnert werden, in Stunden. Beispiele: [3, 6, 12, 24], 4 oder [] für keine. Leer lässt die Vorgabe. Kann leer sein.                                |
-| Roh-JSON                          | [Text](../../../value-types.md#STRING)                                                       | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Laufende Wartungen auflisten {#statuspage-list-active-maintenances}
 
 Listet die Wartungen auf, die gerade laufen.
-
-**Eingaben**
-
-| Name                 | Typ                                         | Pflicht | Details                                                                                                             |
-| -------------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------- |
-| Verbindung           | [Text](../../../value-types.md#STRING)      | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.          |
-| Seiten-ID            | [Text](../../../value-types.md#STRING)      | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten. |
-| Seite                | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse abgerufen wird. Leer: die erste Seite. Standard: `1`.                                   |
-| Ergebnisse pro Seite | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse auf einer Seite kommen, höchstens 100. Leer: 100. Standard: `100`.                             |
-
-**Ausgaben**
-
-| Name     | Typ                                                                         | Details                                                                                                                                                                                                  |
-| -------- | --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Vorfälle | Liste von [Statuspage-Vorfall](../../../value-types.md#statuspage-Incident) | Die Vorfälle dieser Seite als Liste.                                                                                                                                                                     |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Geplante Wartungen auflisten {#statuspage-list-scheduled-incidents}
 
 Listet die geplanten Wartungen der Seite auf.
 
-**Eingaben**
-
-| Name                 | Typ                                         | Pflicht | Details                                                                                                             |
-| -------------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------- |
-| Verbindung           | [Text](../../../value-types.md#STRING)      | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.          |
-| Seiten-ID            | [Text](../../../value-types.md#STRING)      | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten. |
-| Seite                | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse abgerufen wird. Leer: die erste Seite. Standard: `1`.                                   |
-| Ergebnisse pro Seite | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse auf einer Seite kommen, höchstens 100. Leer: 100. Standard: `100`.                             |
-
-**Ausgaben**
-
-| Name     | Typ                                                                         | Details                                                                                                                                                                                                  |
-| -------- | --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Vorfälle | Liste von [Statuspage-Vorfall](../../../value-types.md#statuspage-Incident) | Die Vorfälle dieser Seite als Liste.                                                                                                                                                                     |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Ungelöste Vorfälle auflisten {#statuspage-list-unresolved-incidents}
 
 Listet die Vorfälle auf, die noch nicht gelöst sind.
-
-**Eingaben**
-
-| Name                 | Typ                                         | Pflicht | Details                                                                                                             |
-| -------------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------- |
-| Verbindung           | [Text](../../../value-types.md#STRING)      | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.          |
-| Seiten-ID            | [Text](../../../value-types.md#STRING)      | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten. |
-| Seite                | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse abgerufen wird. Leer: die erste Seite. Standard: `1`.                                   |
-| Ergebnisse pro Seite | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse auf einer Seite kommen, höchstens 100. Leer: 100. Standard: `100`.                             |
-
-**Ausgaben**
-
-| Name     | Typ                                                                         | Details                                                                                                                                                                                                  |
-| -------- | --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Vorfälle | Liste von [Statuspage-Vorfall](../../../value-types.md#statuspage-Incident) | Die Vorfälle dieser Seite als Liste.                                                                                                                                                                     |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Bevorstehende Wartungen auflisten {#statuspage-list-upcoming-incidents}
 
 Listet die Wartungen auf, die noch nicht begonnen haben.
 
-**Eingaben**
-
-| Name                 | Typ                                         | Pflicht | Details                                                                                                             |
-| -------------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------- |
-| Verbindung           | [Text](../../../value-types.md#STRING)      | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.          |
-| Seiten-ID            | [Text](../../../value-types.md#STRING)      | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten. |
-| Seite                | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse abgerufen wird. Leer: die erste Seite. Standard: `1`.                                   |
-| Ergebnisse pro Seite | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse auf einer Seite kommen, höchstens 100. Leer: 100. Standard: `100`.                             |
-
-**Ausgaben**
-
-| Name     | Typ                                                                         | Details                                                                                                                                                                                                  |
-| -------- | --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Vorfälle | Liste von [Statuspage-Vorfall](../../../value-types.md#statuspage-Incident) | Die Vorfälle dieser Seite als Liste.                                                                                                                                                                     |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Vorfall abrufen {#statuspage-get-incident}
 
 Liest einen Vorfall oder eine Wartung mit Status, Auswirkung, betroffenen Komponenten und allen Updates.
-
-**Eingaben**
-
-| Name        | Typ                                    | Pflicht | Details                                                                                                             |
-| ----------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------- |
-| Verbindung  | [Text](../../../value-types.md#STRING) | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.          |
-| Seiten-ID   | [Text](../../../value-types.md#STRING) | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten. |
-| Vorfalls-ID | [Text](../../../value-types.md#STRING) | Ja      | Die ID des Vorfalls. Du bekommst sie mit Vorfälle auflisten oder Vorfall erstellen.                                 |
-
-**Ausgaben**
-
-| Name                              | Typ                                                                                          | Details                                                                                                                                                                                                  |
-| --------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                                | [Text](../../../value-types.md#STRING)                                                       | Die ID des Vorfalls. Kann leer sein.                                                                                                                                                                     |
-| Komponenten                       | Liste von [Statuspage-Komponente](../../../value-types.md#statuspage-Component)              | Die Komponenten, die der Vorfall betrifft. Kann leer sein.                                                                                                                                               |
-| Erstellt am                       | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                                        | Wann der Vorfall erstellt wurde. Kann leer sein.                                                                                                                                                         |
-| Auswirkung                        | [Text](../../../value-types.md#STRING)                                                       | Wie schwer der Vorfall ist: none, maintenance, minor, major oder critical. Kann leer sein.                                                                                                               |
-| Auswirkung festlegen              | [Text](../../../value-types.md#STRING)                                                       | Legt die Auswirkung selbst fest, statt sie aus den Komponenten abzuleiten: none, maintenance, minor, major oder critical. Kann leer sein.                                                                |
-| Vorfall-Updates                   | Liste von [Statuspage-Vorfall-Update](../../../value-types.md#statuspage-IncidentUpdate)     | Die Updates des Vorfalls, neueste zuerst. Kann leer sein.                                                                                                                                                |
-| Auswirkungseinträge               | Liste von [Statuspage-Auswirkungseintrag](../../../value-types.md#statuspage-IncidentImpact) | Atlassian-Produkte, die der Vorfall betrifft, höchstens 500. Kann leer sein.                                                                                                                             |
-| Beobachtet seit                   | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                                        | Wann der Vorfall in die Beobachtung ging. Kann leer sein.                                                                                                                                                |
-| Name                              | [Text](../../../value-types.md#STRING)                                                       | Der Name des Vorfalls. Höchstens 255 Zeichen. Kann leer sein.                                                                                                                                            |
-| Seiten-ID                         | [Text](../../../value-types.md#STRING)                                                       | Die ID der Statusseite, zu der der Vorfall gehört. Kann leer sein.                                                                                                                                       |
-| Postmortem-Text                   | [Text](../../../value-types.md#STRING)                                                       | Das veröffentlichte Postmortem des Vorfalls. Kann leer sein.                                                                                                                                             |
-| Postmortem geändert am            | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                                        | Wann der Postmortem-Text zuletzt geändert wurde. Kann leer sein.                                                                                                                                         |
-| Postmortem übersprungen           | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Ob für den Vorfall kein Postmortem geschrieben wird. Kann leer sein.                                                                                                                                     |
-| Postmortem an Abonnenten gesendet | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Ob die Abonnenten über das Postmortem informiert wurden. Kann leer sein.                                                                                                                                 |
-| Postmortem auf X gepostet         | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Ob das Postmortem auf X (Twitter) gepostet wurde. Kann leer sein.                                                                                                                                        |
-| Postmortem veröffentlicht am      | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                                        | Wann das Postmortem veröffentlicht wurde. Kann leer sein.                                                                                                                                                |
-| Gelöst am                         | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                                        | Wann der Vorfall gelöst wurde. Leer, solange er offen ist. Kann leer sein.                                                                                                                               |
-| Automatisch beenden               | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Ob eine geplante Wartung von selbst auf abgeschlossen wechselt. Kann leer sein.                                                                                                                          |
-| Automatisch starten               | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Ob eine geplante Wartung von selbst auf in Arbeit wechselt. Kann leer sein.                                                                                                                              |
-| Geplant für                       | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                                        | Wann eine geplante Wartung beginnt. Kann leer sein.                                                                                                                                                      |
-| Am Ende benachrichtigen           | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Ob Abonnenten benachrichtigt werden, wenn die Wartung von selbst endet. Kann leer sein.                                                                                                                  |
-| Beim Start benachrichtigen        | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Ob Abonnenten benachrichtigt werden, wenn die Wartung von selbst beginnt. Kann leer sein.                                                                                                                |
-| Komponenten in Wartung            | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Ob die betroffenen Komponenten beim Start der Wartung auf under_maintenance wechseln. Kann leer sein.                                                                                                    |
-| Komponenten in Betrieb            | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Ob die betroffenen Komponenten am Ende der Wartung auf operational wechseln. Kann leer sein.                                                                                                             |
-| Vor dem Start erinnern            | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Ob Abonnenten vor einer geplanten Wartung eine Erinnerung bekommen. Kann leer sein.                                                                                                                      |
-| Erinnert am                       | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                                        | Wann die Abonnenten an die Wartung erinnert wurden. Kann leer sein.                                                                                                                                      |
-| Geplant bis                       | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                                        | Wann eine geplante Wartung endet. Kann leer sein.                                                                                                                                                        |
-| Kurzlink                          | [Text](../../../value-types.md#STRING)                                                       | Ein Kurzlink zum Vorfall. Kann leer sein.                                                                                                                                                                |
-| Status                            | [Text](../../../value-types.md#STRING)                                                       | Der Status. Vorfälle: investigating, identified, monitoring oder resolved. Wartungen: scheduled, in_progress, verifying oder completed. Kann leer sein.                                                  |
-| Aktualisiert am                   | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                                        | Wann der Vorfall zuletzt geändert wurde. Kann leer sein.                                                                                                                                                 |
-| Erinnerungsintervalle             | [Text](../../../value-types.md#STRING)                                                       | In welchem Abstand Abonnenten an den offenen Vorfall erinnert werden, in Stunden. Beispiele: [3, 6, 12, 24], 4 oder [] für keine. Leer lässt die Vorgabe. Kann leer sein.                                |
-| Roh-JSON                          | [Text](../../../value-types.md#STRING)                                                       | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Vorfall ändern (PUT) {#statuspage-update-incident-put}
 
 Ändert einen Vorfall oder eine Wartung. Um ein neues Update zu veröffentlichen, setze einen neuen Status und eine Nachricht. Komponentenstatus setzt du mit Komponentenstatus, Komponenten-IDs mit je einem Status, zum Beispiel \{"abc123": "major_outage"\}. Abonnenten werden benachrichtigt, außer du schaltest Abonnenten benachrichtigen aus. Statuspage akzeptiert für diesen Aufruf PUT und PATCH und behandelt beide gleich.
 
-**Eingaben**
-
-| Name                            | Typ                                                   | Pflicht | Details                                                                                                                                                                                                                                                                |
-| ------------------------------- | ----------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung                      | [Text](../../../value-types.md#STRING)                | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                                                                                             |
-| Seiten-ID                       | [Text](../../../value-types.md#STRING)                | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten.                                                                                                                                                    |
-| Vorfalls-ID                     | [Text](../../../value-types.md#STRING)                | Ja      | Die ID des Vorfalls. Du bekommst sie mit Vorfälle auflisten oder Vorfall erstellen.                                                                                                                                                                                    |
-| Name                            | [Text](../../../value-types.md#STRING)                | Nein    | Der Name des Vorfalls. Höchstens 255 Zeichen.                                                                                                                                                                                                                          |
-| Status                          | [Text](../../../value-types.md#STRING)                | Nein    | Der Status. Vorfälle: investigating, identified, monitoring oder resolved. Wartungen: scheduled, in_progress, verifying oder completed. Erlaubte Werte: `investigating`, `identified`, `monitoring`, `resolved`, `scheduled`, `in_progress`, `verifying`, `completed`. |
-| Auswirkung festlegen            | [Text](../../../value-types.md#STRING)                | Nein    | Legt die Auswirkung selbst fest, statt sie aus den Komponenten abzuleiten: none, maintenance, minor, major oder critical. Erlaubte Werte: `none`, `maintenance`, `minor`, `major`, `critical`.                                                                         |
-| Geplant für                     | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Nein    | Wann eine geplante Wartung beginnt.                                                                                                                                                                                                                                    |
-| Geplant bis                     | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Nein    | Wann eine geplante Wartung endet.                                                                                                                                                                                                                                      |
-| Vor dem Start erinnern          | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Ob Abonnenten vor einer geplanten Wartung eine Erinnerung bekommen.                                                                                                                                                                                                    |
-| Komponenten in Wartung          | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Ob die betroffenen Komponenten beim Start der Wartung auf under_maintenance wechseln.                                                                                                                                                                                  |
-| Komponenten in Betrieb          | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Ob die betroffenen Komponenten am Ende der Wartung auf operational wechseln.                                                                                                                                                                                           |
-| Automatisch starten             | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Ob eine geplante Wartung von selbst auf in Arbeit wechselt.                                                                                                                                                                                                            |
-| Automatisch beenden             | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Ob eine geplante Wartung von selbst auf abgeschlossen wechselt.                                                                                                                                                                                                        |
-| Beim Start benachrichtigen      | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Ob Abonnenten benachrichtigt werden, wenn die Wartung von selbst beginnt.                                                                                                                                                                                              |
-| Am Ende benachrichtigen         | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Ob Abonnenten benachrichtigt werden, wenn die Wartung von selbst endet.                                                                                                                                                                                                |
-| Erinnerungsintervalle           | [Text](../../../value-types.md#STRING)                | Nein    | In welchem Abstand Abonnenten an den offenen Vorfall erinnert werden, in Stunden. Beispiele: [3, 6, 12, 24], 4 oder [] für keine. Leer lässt die Vorgabe.                                                                                                              |
-| Metadaten                       | [Beliebig](../../../value-types.md#ANY)               | Nein    | Zusätzliche Daten zum Vorfall als JSON. Jeder Wert auf oberster Ebene muss selbst ein Objekt sein, zum Beispiel \{"jira": \{"issue_id": "ABC-1"\}\}.                                                                                                                   |
-| Abonnenten benachrichtigen      | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Ob die Abonnenten über diese Änderung benachrichtigt werden. Leer: Statuspage entscheidet, normalerweise also ja.                                                                                                                                                      |
-| Bei Beginn auf X posten         | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Ob eine Wartung bei ihrem Beginn auf X gepostet wird.                                                                                                                                                                                                                  |
-| Am Ende auf X posten            | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Ob der Vorfall bei seinem Abschluss auf X gepostet wird.                                                                                                                                                                                                               |
-| Bei Erstellung auf X posten     | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Ob der Vorfall bei seiner Erstellung auf X gepostet wird.                                                                                                                                                                                                              |
-| Eine Stunde vorher auf X posten | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Ob eine Wartung eine Stunde vor ihrem Beginn auf X gepostet wird.                                                                                                                                                                                                      |
-| Nachtragsdatum                  | [Text](../../../value-types.md#STRING)                | Nein    | Das Datum eines Vorfalls, den du nachträglich einträgst, als JJJJ-MM-TT.                                                                                                                                                                                               |
-| Nachträglich eingetragen        | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Ob der Vorfall nachträglich eingetragen wurde. Nachgetragene Vorfälle benachrichtigen niemanden.                                                                                                                                                                       |
-| Nachricht                       | [Text](../../../value-types.md#STRING)                | Nein    | Der Text des ersten Updates. Er erscheint auf der Seite und in Benachrichtigungen.                                                                                                                                                                                     |
-| Komponentenstatus               | [Beliebig](../../../value-types.md#ANY)               | Nein    | Setzt den Status betroffener Komponenten als JSON: Komponenten-IDs mit ihrem neuen Status, zum Beispiel \{"abc123def456": "major_outage"\}. So viele Komponenten, wie die Seite hat.                                                                                   |
-| IDs betroffener Komponenten     | Liste von [Text](../../../value-types.md#STRING)      | Nein    | Die IDs der Komponenten, die der Vorfall betrifft, bis zu 100 Einträge. Ihr Status ändert sich nur über Komponentenstatus. Maximale Länge: 500 Zeichen. Höchstens 100 Einträge.                                                                                        |
-| Automatisch wechseln            | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Ob eine geplante Wartung von selbst beginnt und endet.                                                                                                                                                                                                                 |
-
-**Ausgaben**
-
-| Name                              | Typ                                                                                          | Details                                                                                                                                                                                                  |
-| --------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                                | [Text](../../../value-types.md#STRING)                                                       | Die ID des Vorfalls. Kann leer sein.                                                                                                                                                                     |
-| Komponenten                       | Liste von [Statuspage-Komponente](../../../value-types.md#statuspage-Component)              | Die Komponenten, die der Vorfall betrifft. Kann leer sein.                                                                                                                                               |
-| Erstellt am                       | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                                        | Wann der Vorfall erstellt wurde. Kann leer sein.                                                                                                                                                         |
-| Auswirkung                        | [Text](../../../value-types.md#STRING)                                                       | Wie schwer der Vorfall ist: none, maintenance, minor, major oder critical. Kann leer sein.                                                                                                               |
-| Auswirkung festlegen              | [Text](../../../value-types.md#STRING)                                                       | Legt die Auswirkung selbst fest, statt sie aus den Komponenten abzuleiten: none, maintenance, minor, major oder critical. Kann leer sein.                                                                |
-| Vorfall-Updates                   | Liste von [Statuspage-Vorfall-Update](../../../value-types.md#statuspage-IncidentUpdate)     | Die Updates des Vorfalls, neueste zuerst. Kann leer sein.                                                                                                                                                |
-| Auswirkungseinträge               | Liste von [Statuspage-Auswirkungseintrag](../../../value-types.md#statuspage-IncidentImpact) | Atlassian-Produkte, die der Vorfall betrifft, höchstens 500. Kann leer sein.                                                                                                                             |
-| Beobachtet seit                   | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                                        | Wann der Vorfall in die Beobachtung ging. Kann leer sein.                                                                                                                                                |
-| Name                              | [Text](../../../value-types.md#STRING)                                                       | Der Name des Vorfalls. Höchstens 255 Zeichen. Kann leer sein.                                                                                                                                            |
-| Seiten-ID                         | [Text](../../../value-types.md#STRING)                                                       | Die ID der Statusseite, zu der der Vorfall gehört. Kann leer sein.                                                                                                                                       |
-| Postmortem-Text                   | [Text](../../../value-types.md#STRING)                                                       | Das veröffentlichte Postmortem des Vorfalls. Kann leer sein.                                                                                                                                             |
-| Postmortem geändert am            | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                                        | Wann der Postmortem-Text zuletzt geändert wurde. Kann leer sein.                                                                                                                                         |
-| Postmortem übersprungen           | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Ob für den Vorfall kein Postmortem geschrieben wird. Kann leer sein.                                                                                                                                     |
-| Postmortem an Abonnenten gesendet | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Ob die Abonnenten über das Postmortem informiert wurden. Kann leer sein.                                                                                                                                 |
-| Postmortem auf X gepostet         | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Ob das Postmortem auf X (Twitter) gepostet wurde. Kann leer sein.                                                                                                                                        |
-| Postmortem veröffentlicht am      | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                                        | Wann das Postmortem veröffentlicht wurde. Kann leer sein.                                                                                                                                                |
-| Gelöst am                         | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                                        | Wann der Vorfall gelöst wurde. Leer, solange er offen ist. Kann leer sein.                                                                                                                               |
-| Automatisch beenden               | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Ob eine geplante Wartung von selbst auf abgeschlossen wechselt. Kann leer sein.                                                                                                                          |
-| Automatisch starten               | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Ob eine geplante Wartung von selbst auf in Arbeit wechselt. Kann leer sein.                                                                                                                              |
-| Geplant für                       | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                                        | Wann eine geplante Wartung beginnt. Kann leer sein.                                                                                                                                                      |
-| Am Ende benachrichtigen           | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Ob Abonnenten benachrichtigt werden, wenn die Wartung von selbst endet. Kann leer sein.                                                                                                                  |
-| Beim Start benachrichtigen        | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Ob Abonnenten benachrichtigt werden, wenn die Wartung von selbst beginnt. Kann leer sein.                                                                                                                |
-| Komponenten in Wartung            | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Ob die betroffenen Komponenten beim Start der Wartung auf under_maintenance wechseln. Kann leer sein.                                                                                                    |
-| Komponenten in Betrieb            | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Ob die betroffenen Komponenten am Ende der Wartung auf operational wechseln. Kann leer sein.                                                                                                             |
-| Vor dem Start erinnern            | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Ob Abonnenten vor einer geplanten Wartung eine Erinnerung bekommen. Kann leer sein.                                                                                                                      |
-| Erinnert am                       | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                                        | Wann die Abonnenten an die Wartung erinnert wurden. Kann leer sein.                                                                                                                                      |
-| Geplant bis                       | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                                        | Wann eine geplante Wartung endet. Kann leer sein.                                                                                                                                                        |
-| Kurzlink                          | [Text](../../../value-types.md#STRING)                                                       | Ein Kurzlink zum Vorfall. Kann leer sein.                                                                                                                                                                |
-| Status                            | [Text](../../../value-types.md#STRING)                                                       | Der Status. Vorfälle: investigating, identified, monitoring oder resolved. Wartungen: scheduled, in_progress, verifying oder completed. Kann leer sein.                                                  |
-| Aktualisiert am                   | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                                        | Wann der Vorfall zuletzt geändert wurde. Kann leer sein.                                                                                                                                                 |
-| Erinnerungsintervalle             | [Text](../../../value-types.md#STRING)                                                       | In welchem Abstand Abonnenten an den offenen Vorfall erinnert werden, in Stunden. Beispiele: [3, 6, 12, 24], 4 oder [] für keine. Leer lässt die Vorgabe. Kann leer sein.                                |
-| Roh-JSON                          | [Text](../../../value-types.md#STRING)                                                       | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Vorfall löschen {#statuspage-delete-incident}
 
 Destruktiv: Löscht einen Vorfall oder eine Wartung endgültig, mit allen Updates. Das lässt sich nicht rückgängig machen.
-
-**Eingaben**
-
-| Name        | Typ                                    | Pflicht | Details                                                                                                             |
-| ----------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------- |
-| Verbindung  | [Text](../../../value-types.md#STRING) | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.          |
-| Seiten-ID   | [Text](../../../value-types.md#STRING) | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten. |
-| Vorfalls-ID | [Text](../../../value-types.md#STRING) | Ja      | Die ID des Vorfalls. Du bekommst sie mit Vorfälle auflisten oder Vorfall erstellen.                                 |
-
-**Ausgaben**
-
-| Name                              | Typ                                                                                          | Details                                                                                                                                                                                                  |
-| --------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                                | [Text](../../../value-types.md#STRING)                                                       | Die ID des Vorfalls. Kann leer sein.                                                                                                                                                                     |
-| Komponenten                       | Liste von [Statuspage-Komponente](../../../value-types.md#statuspage-Component)              | Die Komponenten, die der Vorfall betrifft. Kann leer sein.                                                                                                                                               |
-| Erstellt am                       | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                                        | Wann der Vorfall erstellt wurde. Kann leer sein.                                                                                                                                                         |
-| Auswirkung                        | [Text](../../../value-types.md#STRING)                                                       | Wie schwer der Vorfall ist: none, maintenance, minor, major oder critical. Kann leer sein.                                                                                                               |
-| Auswirkung festlegen              | [Text](../../../value-types.md#STRING)                                                       | Legt die Auswirkung selbst fest, statt sie aus den Komponenten abzuleiten: none, maintenance, minor, major oder critical. Kann leer sein.                                                                |
-| Vorfall-Updates                   | Liste von [Statuspage-Vorfall-Update](../../../value-types.md#statuspage-IncidentUpdate)     | Die Updates des Vorfalls, neueste zuerst. Kann leer sein.                                                                                                                                                |
-| Auswirkungseinträge               | Liste von [Statuspage-Auswirkungseintrag](../../../value-types.md#statuspage-IncidentImpact) | Atlassian-Produkte, die der Vorfall betrifft, höchstens 500. Kann leer sein.                                                                                                                             |
-| Beobachtet seit                   | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                                        | Wann der Vorfall in die Beobachtung ging. Kann leer sein.                                                                                                                                                |
-| Name                              | [Text](../../../value-types.md#STRING)                                                       | Der Name des Vorfalls. Höchstens 255 Zeichen. Kann leer sein.                                                                                                                                            |
-| Seiten-ID                         | [Text](../../../value-types.md#STRING)                                                       | Die ID der Statusseite, zu der der Vorfall gehört. Kann leer sein.                                                                                                                                       |
-| Postmortem-Text                   | [Text](../../../value-types.md#STRING)                                                       | Das veröffentlichte Postmortem des Vorfalls. Kann leer sein.                                                                                                                                             |
-| Postmortem geändert am            | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                                        | Wann der Postmortem-Text zuletzt geändert wurde. Kann leer sein.                                                                                                                                         |
-| Postmortem übersprungen           | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Ob für den Vorfall kein Postmortem geschrieben wird. Kann leer sein.                                                                                                                                     |
-| Postmortem an Abonnenten gesendet | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Ob die Abonnenten über das Postmortem informiert wurden. Kann leer sein.                                                                                                                                 |
-| Postmortem auf X gepostet         | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Ob das Postmortem auf X (Twitter) gepostet wurde. Kann leer sein.                                                                                                                                        |
-| Postmortem veröffentlicht am      | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                                        | Wann das Postmortem veröffentlicht wurde. Kann leer sein.                                                                                                                                                |
-| Gelöst am                         | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                                        | Wann der Vorfall gelöst wurde. Leer, solange er offen ist. Kann leer sein.                                                                                                                               |
-| Automatisch beenden               | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Ob eine geplante Wartung von selbst auf abgeschlossen wechselt. Kann leer sein.                                                                                                                          |
-| Automatisch starten               | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Ob eine geplante Wartung von selbst auf in Arbeit wechselt. Kann leer sein.                                                                                                                              |
-| Geplant für                       | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                                        | Wann eine geplante Wartung beginnt. Kann leer sein.                                                                                                                                                      |
-| Am Ende benachrichtigen           | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Ob Abonnenten benachrichtigt werden, wenn die Wartung von selbst endet. Kann leer sein.                                                                                                                  |
-| Beim Start benachrichtigen        | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Ob Abonnenten benachrichtigt werden, wenn die Wartung von selbst beginnt. Kann leer sein.                                                                                                                |
-| Komponenten in Wartung            | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Ob die betroffenen Komponenten beim Start der Wartung auf under_maintenance wechseln. Kann leer sein.                                                                                                    |
-| Komponenten in Betrieb            | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Ob die betroffenen Komponenten am Ende der Wartung auf operational wechseln. Kann leer sein.                                                                                                             |
-| Vor dem Start erinnern            | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Ob Abonnenten vor einer geplanten Wartung eine Erinnerung bekommen. Kann leer sein.                                                                                                                      |
-| Erinnert am                       | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                                        | Wann die Abonnenten an die Wartung erinnert wurden. Kann leer sein.                                                                                                                                      |
-| Geplant bis                       | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                                        | Wann eine geplante Wartung endet. Kann leer sein.                                                                                                                                                        |
-| Kurzlink                          | [Text](../../../value-types.md#STRING)                                                       | Ein Kurzlink zum Vorfall. Kann leer sein.                                                                                                                                                                |
-| Status                            | [Text](../../../value-types.md#STRING)                                                       | Der Status. Vorfälle: investigating, identified, monitoring oder resolved. Wartungen: scheduled, in_progress, verifying oder completed. Kann leer sein.                                                  |
-| Aktualisiert am                   | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                                        | Wann der Vorfall zuletzt geändert wurde. Kann leer sein.                                                                                                                                                 |
-| Erinnerungsintervalle             | [Text](../../../value-types.md#STRING)                                                       | In welchem Abstand Abonnenten an den offenen Vorfall erinnert werden, in Stunden. Beispiele: [3, 6, 12, 24], 4 oder [] für keine. Leer lässt die Vorgabe. Kann leer sein.                                |
-| Roh-JSON                          | [Text](../../../value-types.md#STRING)                                                       | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Vorfall ändern {#statuspage-update-incident}
 
 Ändert einen Vorfall oder eine Wartung. Um ein neues Update zu veröffentlichen, setze einen neuen Status und eine Nachricht. Komponentenstatus setzt du mit Komponentenstatus, Komponenten-IDs mit je einem Status, zum Beispiel \{"abc123": "major_outage"\}. Abonnenten werden benachrichtigt, außer du schaltest Abonnenten benachrichtigen aus.
 
-**Eingaben**
-
-| Name                            | Typ                                                   | Pflicht | Details                                                                                                                                                                                                                                                                |
-| ------------------------------- | ----------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung                      | [Text](../../../value-types.md#STRING)                | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                                                                                             |
-| Seiten-ID                       | [Text](../../../value-types.md#STRING)                | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten.                                                                                                                                                    |
-| Vorfalls-ID                     | [Text](../../../value-types.md#STRING)                | Ja      | Die ID des Vorfalls. Du bekommst sie mit Vorfälle auflisten oder Vorfall erstellen.                                                                                                                                                                                    |
-| Name                            | [Text](../../../value-types.md#STRING)                | Nein    | Der Name des Vorfalls. Höchstens 255 Zeichen.                                                                                                                                                                                                                          |
-| Status                          | [Text](../../../value-types.md#STRING)                | Nein    | Der Status. Vorfälle: investigating, identified, monitoring oder resolved. Wartungen: scheduled, in_progress, verifying oder completed. Erlaubte Werte: `investigating`, `identified`, `monitoring`, `resolved`, `scheduled`, `in_progress`, `verifying`, `completed`. |
-| Auswirkung festlegen            | [Text](../../../value-types.md#STRING)                | Nein    | Legt die Auswirkung selbst fest, statt sie aus den Komponenten abzuleiten: none, maintenance, minor, major oder critical. Erlaubte Werte: `none`, `maintenance`, `minor`, `major`, `critical`.                                                                         |
-| Geplant für                     | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Nein    | Wann eine geplante Wartung beginnt.                                                                                                                                                                                                                                    |
-| Geplant bis                     | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Nein    | Wann eine geplante Wartung endet.                                                                                                                                                                                                                                      |
-| Vor dem Start erinnern          | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Ob Abonnenten vor einer geplanten Wartung eine Erinnerung bekommen.                                                                                                                                                                                                    |
-| Komponenten in Wartung          | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Ob die betroffenen Komponenten beim Start der Wartung auf under_maintenance wechseln.                                                                                                                                                                                  |
-| Komponenten in Betrieb          | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Ob die betroffenen Komponenten am Ende der Wartung auf operational wechseln.                                                                                                                                                                                           |
-| Automatisch starten             | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Ob eine geplante Wartung von selbst auf in Arbeit wechselt.                                                                                                                                                                                                            |
-| Automatisch beenden             | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Ob eine geplante Wartung von selbst auf abgeschlossen wechselt.                                                                                                                                                                                                        |
-| Beim Start benachrichtigen      | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Ob Abonnenten benachrichtigt werden, wenn die Wartung von selbst beginnt.                                                                                                                                                                                              |
-| Am Ende benachrichtigen         | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Ob Abonnenten benachrichtigt werden, wenn die Wartung von selbst endet.                                                                                                                                                                                                |
-| Erinnerungsintervalle           | [Text](../../../value-types.md#STRING)                | Nein    | In welchem Abstand Abonnenten an den offenen Vorfall erinnert werden, in Stunden. Beispiele: [3, 6, 12, 24], 4 oder [] für keine. Leer lässt die Vorgabe.                                                                                                              |
-| Metadaten                       | [Beliebig](../../../value-types.md#ANY)               | Nein    | Zusätzliche Daten zum Vorfall als JSON. Jeder Wert auf oberster Ebene muss selbst ein Objekt sein, zum Beispiel \{"jira": \{"issue_id": "ABC-1"\}\}.                                                                                                                   |
-| Abonnenten benachrichtigen      | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Ob die Abonnenten über diese Änderung benachrichtigt werden. Leer: Statuspage entscheidet, normalerweise also ja.                                                                                                                                                      |
-| Bei Beginn auf X posten         | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Ob eine Wartung bei ihrem Beginn auf X gepostet wird.                                                                                                                                                                                                                  |
-| Am Ende auf X posten            | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Ob der Vorfall bei seinem Abschluss auf X gepostet wird.                                                                                                                                                                                                               |
-| Bei Erstellung auf X posten     | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Ob der Vorfall bei seiner Erstellung auf X gepostet wird.                                                                                                                                                                                                              |
-| Eine Stunde vorher auf X posten | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Ob eine Wartung eine Stunde vor ihrem Beginn auf X gepostet wird.                                                                                                                                                                                                      |
-| Nachtragsdatum                  | [Text](../../../value-types.md#STRING)                | Nein    | Das Datum eines Vorfalls, den du nachträglich einträgst, als JJJJ-MM-TT.                                                                                                                                                                                               |
-| Nachträglich eingetragen        | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Ob der Vorfall nachträglich eingetragen wurde. Nachgetragene Vorfälle benachrichtigen niemanden.                                                                                                                                                                       |
-| Nachricht                       | [Text](../../../value-types.md#STRING)                | Nein    | Der Text des ersten Updates. Er erscheint auf der Seite und in Benachrichtigungen.                                                                                                                                                                                     |
-| Komponentenstatus               | [Beliebig](../../../value-types.md#ANY)               | Nein    | Setzt den Status betroffener Komponenten als JSON: Komponenten-IDs mit ihrem neuen Status, zum Beispiel \{"abc123def456": "major_outage"\}. So viele Komponenten, wie die Seite hat.                                                                                   |
-| IDs betroffener Komponenten     | Liste von [Text](../../../value-types.md#STRING)      | Nein    | Die IDs der Komponenten, die der Vorfall betrifft, bis zu 100 Einträge. Ihr Status ändert sich nur über Komponentenstatus. Maximale Länge: 500 Zeichen. Höchstens 100 Einträge.                                                                                        |
-| Automatisch wechseln            | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Ob eine geplante Wartung von selbst beginnt und endet.                                                                                                                                                                                                                 |
-
-**Ausgaben**
-
-| Name                              | Typ                                                                                          | Details                                                                                                                                                                                                  |
-| --------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                                | [Text](../../../value-types.md#STRING)                                                       | Die ID des Vorfalls. Kann leer sein.                                                                                                                                                                     |
-| Komponenten                       | Liste von [Statuspage-Komponente](../../../value-types.md#statuspage-Component)              | Die Komponenten, die der Vorfall betrifft. Kann leer sein.                                                                                                                                               |
-| Erstellt am                       | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                                        | Wann der Vorfall erstellt wurde. Kann leer sein.                                                                                                                                                         |
-| Auswirkung                        | [Text](../../../value-types.md#STRING)                                                       | Wie schwer der Vorfall ist: none, maintenance, minor, major oder critical. Kann leer sein.                                                                                                               |
-| Auswirkung festlegen              | [Text](../../../value-types.md#STRING)                                                       | Legt die Auswirkung selbst fest, statt sie aus den Komponenten abzuleiten: none, maintenance, minor, major oder critical. Kann leer sein.                                                                |
-| Vorfall-Updates                   | Liste von [Statuspage-Vorfall-Update](../../../value-types.md#statuspage-IncidentUpdate)     | Die Updates des Vorfalls, neueste zuerst. Kann leer sein.                                                                                                                                                |
-| Auswirkungseinträge               | Liste von [Statuspage-Auswirkungseintrag](../../../value-types.md#statuspage-IncidentImpact) | Atlassian-Produkte, die der Vorfall betrifft, höchstens 500. Kann leer sein.                                                                                                                             |
-| Beobachtet seit                   | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                                        | Wann der Vorfall in die Beobachtung ging. Kann leer sein.                                                                                                                                                |
-| Name                              | [Text](../../../value-types.md#STRING)                                                       | Der Name des Vorfalls. Höchstens 255 Zeichen. Kann leer sein.                                                                                                                                            |
-| Seiten-ID                         | [Text](../../../value-types.md#STRING)                                                       | Die ID der Statusseite, zu der der Vorfall gehört. Kann leer sein.                                                                                                                                       |
-| Postmortem-Text                   | [Text](../../../value-types.md#STRING)                                                       | Das veröffentlichte Postmortem des Vorfalls. Kann leer sein.                                                                                                                                             |
-| Postmortem geändert am            | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                                        | Wann der Postmortem-Text zuletzt geändert wurde. Kann leer sein.                                                                                                                                         |
-| Postmortem übersprungen           | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Ob für den Vorfall kein Postmortem geschrieben wird. Kann leer sein.                                                                                                                                     |
-| Postmortem an Abonnenten gesendet | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Ob die Abonnenten über das Postmortem informiert wurden. Kann leer sein.                                                                                                                                 |
-| Postmortem auf X gepostet         | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Ob das Postmortem auf X (Twitter) gepostet wurde. Kann leer sein.                                                                                                                                        |
-| Postmortem veröffentlicht am      | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                                        | Wann das Postmortem veröffentlicht wurde. Kann leer sein.                                                                                                                                                |
-| Gelöst am                         | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                                        | Wann der Vorfall gelöst wurde. Leer, solange er offen ist. Kann leer sein.                                                                                                                               |
-| Automatisch beenden               | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Ob eine geplante Wartung von selbst auf abgeschlossen wechselt. Kann leer sein.                                                                                                                          |
-| Automatisch starten               | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Ob eine geplante Wartung von selbst auf in Arbeit wechselt. Kann leer sein.                                                                                                                              |
-| Geplant für                       | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                                        | Wann eine geplante Wartung beginnt. Kann leer sein.                                                                                                                                                      |
-| Am Ende benachrichtigen           | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Ob Abonnenten benachrichtigt werden, wenn die Wartung von selbst endet. Kann leer sein.                                                                                                                  |
-| Beim Start benachrichtigen        | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Ob Abonnenten benachrichtigt werden, wenn die Wartung von selbst beginnt. Kann leer sein.                                                                                                                |
-| Komponenten in Wartung            | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Ob die betroffenen Komponenten beim Start der Wartung auf under_maintenance wechseln. Kann leer sein.                                                                                                    |
-| Komponenten in Betrieb            | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Ob die betroffenen Komponenten am Ende der Wartung auf operational wechseln. Kann leer sein.                                                                                                             |
-| Vor dem Start erinnern            | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Ob Abonnenten vor einer geplanten Wartung eine Erinnerung bekommen. Kann leer sein.                                                                                                                      |
-| Erinnert am                       | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                                        | Wann die Abonnenten an die Wartung erinnert wurden. Kann leer sein.                                                                                                                                      |
-| Geplant bis                       | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                                        | Wann eine geplante Wartung endet. Kann leer sein.                                                                                                                                                        |
-| Kurzlink                          | [Text](../../../value-types.md#STRING)                                                       | Ein Kurzlink zum Vorfall. Kann leer sein.                                                                                                                                                                |
-| Status                            | [Text](../../../value-types.md#STRING)                                                       | Der Status. Vorfälle: investigating, identified, monitoring oder resolved. Wartungen: scheduled, in_progress, verifying oder completed. Kann leer sein.                                                  |
-| Aktualisiert am                   | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                                        | Wann der Vorfall zuletzt geändert wurde. Kann leer sein.                                                                                                                                                 |
-| Erinnerungsintervalle             | [Text](../../../value-types.md#STRING)                                                       | In welchem Abstand Abonnenten an den offenen Vorfall erinnert werden, in Stunden. Beispiele: [3, 6, 12, 24], 4 oder [] für keine. Leer lässt die Vorgabe. Kann leer sein.                                |
-| Roh-JSON                          | [Text](../../../value-types.md#STRING)                                                       | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Vorfall-Update bearbeiten (PUT) {#statuspage-update-incident-update-put}
 
 Bearbeitet ein früheres Update eines Vorfalls, zum Beispiel um einen Tippfehler in der Nachricht zu korrigieren. Abonnenten werden benachrichtigt, wenn Abonnenten benachrichtigen an ist. Statuspage akzeptiert für diesen Aufruf PUT und PATCH und behandelt beide gleich.
-
-**Eingaben**
-
-| Name                       | Typ                                                   | Pflicht | Details                                                                                                             |
-| -------------------------- | ----------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------- |
-| Verbindung                 | [Text](../../../value-types.md#STRING)                | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.          |
-| Seiten-ID                  | [Text](../../../value-types.md#STRING)                | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten. |
-| Vorfalls-ID                | [Text](../../../value-types.md#STRING)                | Ja      | Die ID des Vorfalls. Du bekommst sie mit Vorfälle auflisten oder Vorfall erstellen.                                 |
-| Update-ID                  | [Text](../../../value-types.md#STRING)                | Ja      | Die ID des Vorfall-Updates. Der Vorfall listet seine Updates unter Vorfall-Updates.                                 |
-| Auf X posten               | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Ob das Update auf X gepostet wird.                                                                                  |
-| Nachricht                  | [Text](../../../value-types.md#STRING)                | Nein    | Der neue Text des Updates.                                                                                          |
-| Angezeigt am               | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Nein    | Die Zeit, zu der das Update auf der Seite angezeigt wird. Leer behält sie bei.                                      |
-| Abonnenten benachrichtigen | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Ob die Abonnenten über die Änderung benachrichtigt werden. Leer: Statuspage entscheidet, normalerweise also ja.     |
-
-**Ausgaben**
-
-| Name                       | Typ                                                   | Details                                                                                                                                                                                                  |
-| -------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                         | [Text](../../../value-types.md#STRING)                | Die ID des Vorfall-Updates. Kann leer sein.                                                                                                                                                              |
-| Vorfalls-ID                | [Text](../../../value-types.md#STRING)                | Die ID des Vorfalls, zu dem das Update gehört. Kann leer sein.                                                                                                                                           |
-| Nachricht                  | [Text](../../../value-types.md#STRING)                | Der Text des Updates. Kann leer sein.                                                                                                                                                                    |
-| Erstellt am                | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann das Vorfall-Update erstellt wurde. Kann leer sein.                                                                                                                                                  |
-| Eigener X-Post             | [Text](../../../value-types.md#STRING)                | Der Text, der für dieses Update auf X gepostet wird, falls du einen gesetzt hast. Kann leer sein.                                                                                                        |
-| Abonnenten benachrichtigen | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob die Abonnenten über die Änderung benachrichtigt werden. Leer: Statuspage entscheidet, normalerweise also ja. Kann leer sein.                                                                          |
-| Angezeigt am               | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Die Zeit, zu der das Update auf der Seite angezeigt wird. Kann leer sein.                                                                                                                                |
-| Status                     | [Text](../../../value-types.md#STRING)                | Der Status, den der Vorfall mit diesem Update hatte. Kann leer sein.                                                                                                                                     |
-| X-Post-ID                  | [Text](../../../value-types.md#STRING)                | Die ID des Posts auf X, falls das Update gepostet wurde. Kann leer sein.                                                                                                                                 |
-| X aktualisiert am          | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann der Post auf X zuletzt aktualisiert wurde. Kann leer sein.                                                                                                                                          |
-| Aktualisiert am            | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann das Vorfall-Update zuletzt geändert wurde. Kann leer sein.                                                                                                                                          |
-| Auf X posten               | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob das Update auf X gepostet wird. Kann leer sein.                                                                                                                                                       |
-| Roh-JSON                   | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Vorfall-Update bearbeiten {#statuspage-update-incident-update}
 
 Bearbeitet ein früheres Update eines Vorfalls, zum Beispiel um einen Tippfehler in der Nachricht zu korrigieren. Abonnenten werden benachrichtigt, wenn Abonnenten benachrichtigen an ist.
 
-**Eingaben**
-
-| Name                       | Typ                                                   | Pflicht | Details                                                                                                             |
-| -------------------------- | ----------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------- |
-| Verbindung                 | [Text](../../../value-types.md#STRING)                | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.          |
-| Seiten-ID                  | [Text](../../../value-types.md#STRING)                | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten. |
-| Vorfalls-ID                | [Text](../../../value-types.md#STRING)                | Ja      | Die ID des Vorfalls. Du bekommst sie mit Vorfälle auflisten oder Vorfall erstellen.                                 |
-| Update-ID                  | [Text](../../../value-types.md#STRING)                | Ja      | Die ID des Vorfall-Updates. Der Vorfall listet seine Updates unter Vorfall-Updates.                                 |
-| Auf X posten               | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Ob das Update auf X gepostet wird.                                                                                  |
-| Nachricht                  | [Text](../../../value-types.md#STRING)                | Nein    | Der neue Text des Updates.                                                                                          |
-| Angezeigt am               | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Nein    | Die Zeit, zu der das Update auf der Seite angezeigt wird. Leer behält sie bei.                                      |
-| Abonnenten benachrichtigen | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Ob die Abonnenten über die Änderung benachrichtigt werden. Leer: Statuspage entscheidet, normalerweise also ja.     |
-
-**Ausgaben**
-
-| Name                       | Typ                                                   | Details                                                                                                                                                                                                  |
-| -------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                         | [Text](../../../value-types.md#STRING)                | Die ID des Vorfall-Updates. Kann leer sein.                                                                                                                                                              |
-| Vorfalls-ID                | [Text](../../../value-types.md#STRING)                | Die ID des Vorfalls, zu dem das Update gehört. Kann leer sein.                                                                                                                                           |
-| Nachricht                  | [Text](../../../value-types.md#STRING)                | Der Text des Updates. Kann leer sein.                                                                                                                                                                    |
-| Erstellt am                | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann das Vorfall-Update erstellt wurde. Kann leer sein.                                                                                                                                                  |
-| Eigener X-Post             | [Text](../../../value-types.md#STRING)                | Der Text, der für dieses Update auf X gepostet wird, falls du einen gesetzt hast. Kann leer sein.                                                                                                        |
-| Abonnenten benachrichtigen | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob die Abonnenten über die Änderung benachrichtigt werden. Leer: Statuspage entscheidet, normalerweise also ja. Kann leer sein.                                                                          |
-| Angezeigt am               | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Die Zeit, zu der das Update auf der Seite angezeigt wird. Kann leer sein.                                                                                                                                |
-| Status                     | [Text](../../../value-types.md#STRING)                | Der Status, den der Vorfall mit diesem Update hatte. Kann leer sein.                                                                                                                                     |
-| X-Post-ID                  | [Text](../../../value-types.md#STRING)                | Die ID des Posts auf X, falls das Update gepostet wurde. Kann leer sein.                                                                                                                                 |
-| X aktualisiert am          | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann der Post auf X zuletzt aktualisiert wurde. Kann leer sein.                                                                                                                                          |
-| Aktualisiert am            | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann das Vorfall-Update zuletzt geändert wurde. Kann leer sein.                                                                                                                                          |
-| Auf X posten               | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob das Update auf X gepostet wird. Kann leer sein.                                                                                                                                                       |
-| Roh-JSON                   | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Postmortem abrufen {#statuspage-get-postmortem}
 
 Liest das Postmortem eines Vorfalls: den Entwurf, den veröffentlichten Text und ob Abonnenten informiert wurden.
-
-**Eingaben**
-
-| Name        | Typ                                    | Pflicht | Details                                                                                                             |
-| ----------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------- |
-| Verbindung  | [Text](../../../value-types.md#STRING) | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.          |
-| Seiten-ID   | [Text](../../../value-types.md#STRING) | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten. |
-| Vorfalls-ID | [Text](../../../value-types.md#STRING) | Ja      | Die ID des Vorfalls. Du bekommst sie mit Vorfälle auflisten oder Vorfall erstellen.                                 |
-
-**Ausgaben**
-
-| Name                       | Typ                                                   | Details                                                                                                                                                                                                  |
-| -------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Vorschauschlüssel          | [Text](../../../value-types.md#STRING)                | Der Schlüssel für den Vorschau-Link des Postmortems. Kann leer sein.                                                                                                                                     |
-| Veröffentlichter Text      | [Text](../../../value-types.md#STRING)                | Der veröffentlichte Text des Postmortems. Kann leer sein.                                                                                                                                                |
-| Text geändert am           | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann der veröffentlichte Text zuletzt geändert wurde. Kann leer sein.                                                                                                                                    |
-| Entwurfstext               | [Text](../../../value-types.md#STRING)                | Der Entwurfstext des Postmortems. Veröffentliche ihn danach, damit er sichtbar wird. Kann leer sein.                                                                                                     |
-| Entwurf geändert am        | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann der Entwurf zuletzt geändert wurde. Kann leer sein.                                                                                                                                                 |
-| Veröffentlicht am          | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann das Postmortem veröffentlicht wurde. Leer, solange es ein Entwurf ist. Kann leer sein.                                                                                                              |
-| Abonnenten benachrichtigen | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob E-Mail-Abonnenten über das Postmortem informiert werden. Kann leer sein.                                                                                                                              |
-| Auf X posten               | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob das Postmortem auf X gepostet wird. Kann leer sein.                                                                                                                                                   |
-| Eigener X-Post             | [Text](../../../value-types.md#STRING)                | Der Text, der für das Postmortem auf X gepostet wird. Kann leer sein.                                                                                                                                    |
-| Erstellt am                | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann das Postmortem erstellt wurde. Kann leer sein.                                                                                                                                                      |
-| Aktualisiert am            | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann das Postmortem zuletzt geändert wurde. Kann leer sein.                                                                                                                                              |
-| Roh-JSON                   | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Postmortem-Entwurf speichern {#statuspage-save-postmortem}
 
 Erstellt das Postmortem eines Vorfalls oder ersetzt seinen Entwurfstext. Es bleibt unsichtbar, bis du es veröffentlichst.
 
-**Eingaben**
-
-| Name         | Typ                                    | Pflicht | Details                                                                                                             |
-| ------------ | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------- |
-| Verbindung   | [Text](../../../value-types.md#STRING) | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.          |
-| Seiten-ID    | [Text](../../../value-types.md#STRING) | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten. |
-| Vorfalls-ID  | [Text](../../../value-types.md#STRING) | Ja      | Die ID des Vorfalls. Du bekommst sie mit Vorfälle auflisten oder Vorfall erstellen.                                 |
-| Entwurfstext | [Text](../../../value-types.md#STRING) | Ja      | Der Text des Postmortem-Entwurfs. Nutze danach Postmortem veröffentlichen, damit er sichtbar wird.                  |
-
-**Ausgaben**
-
-| Name                       | Typ                                                   | Details                                                                                                                                                                                                  |
-| -------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Vorschauschlüssel          | [Text](../../../value-types.md#STRING)                | Der Schlüssel für den Vorschau-Link des Postmortems. Kann leer sein.                                                                                                                                     |
-| Veröffentlichter Text      | [Text](../../../value-types.md#STRING)                | Der veröffentlichte Text des Postmortems. Kann leer sein.                                                                                                                                                |
-| Text geändert am           | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann der veröffentlichte Text zuletzt geändert wurde. Kann leer sein.                                                                                                                                    |
-| Entwurfstext               | [Text](../../../value-types.md#STRING)                | Der Entwurfstext des Postmortems. Veröffentliche ihn danach, damit er sichtbar wird. Kann leer sein.                                                                                                     |
-| Entwurf geändert am        | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann der Entwurf zuletzt geändert wurde. Kann leer sein.                                                                                                                                                 |
-| Veröffentlicht am          | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann das Postmortem veröffentlicht wurde. Leer, solange es ein Entwurf ist. Kann leer sein.                                                                                                              |
-| Abonnenten benachrichtigen | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob E-Mail-Abonnenten über das Postmortem informiert werden. Kann leer sein.                                                                                                                              |
-| Auf X posten               | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob das Postmortem auf X gepostet wird. Kann leer sein.                                                                                                                                                   |
-| Eigener X-Post             | [Text](../../../value-types.md#STRING)                | Der Text, der für das Postmortem auf X gepostet wird. Kann leer sein.                                                                                                                                    |
-| Erstellt am                | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann das Postmortem erstellt wurde. Kann leer sein.                                                                                                                                                      |
-| Aktualisiert am            | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann das Postmortem zuletzt geändert wurde. Kann leer sein.                                                                                                                                              |
-| Roh-JSON                   | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Postmortem löschen {#statuspage-delete-postmortem}
 
 Destruktiv: Postmortem löschen
-
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                    |
-| ---------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Seiten-ID  | [Text](../../../value-types.md#STRING) | Ja      | Seitenkennung.                                                                                             |
-| Vorfall-ID | [Text](../../../value-types.md#STRING) | Ja      | Vorfallkennung.                                                                                            |
-
-**Ausgaben**
-
-| Name                           | Typ                                                   | Details                                                                                                                                                                                                  |
-| ------------------------------ | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Vorschauschlüssel              | [Text](../../../value-types.md#STRING)                | Vorschauschlüssel. Kann leer sein.                                                                                                                                                                       |
-| Inhalt                         | [Text](../../../value-types.md#STRING)                | Postmortem-Inhalt. Kann leer sein.                                                                                                                                                                       |
-| Inhalt aktualisiert am         | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Inhalt aktualisiert am. Kann leer sein.                                                                                                                                                                  |
-| Inhaltsentwurf                 | [Text](../../../value-types.md#STRING)                | Inhaltsentwurf. Kann leer sein.                                                                                                                                                                          |
-| Inhaltsentwurf aktualisiert am | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Inhaltsentwurf aktualisiert am. Kann leer sein.                                                                                                                                                          |
-| Veröffentlicht am              | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Veröffentlicht am. Kann leer sein.                                                                                                                                                                       |
-| Abonnenten benachrichtigen     | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Sollen E-Mail-Abonnenten benachrichtigt werden. Kann leer sein.                                                                                                                                          |
-| Twitter benachrichtigen        | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Sollen Twitter-Follower benachrichtigt werden. Kann leer sein.                                                                                                                                           |
-| Benutzerdefinierter Tweet      | [Text](../../../value-types.md#STRING)                | Benutzerdefinierter Tweet für das Vorfall-Postmortem. Kann leer sein.                                                                                                                                    |
-| Erstellt am                    | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Erstellt am. Kann leer sein.                                                                                                                                                                             |
-| Aktualisiert am                | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Aktualisiert am. Kann leer sein.                                                                                                                                                                         |
-| Roh-JSON                       | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Postmortem veröffentlichen {#statuspage-publish-postmortem}
 
 Veröffentlicht den Entwurf des Postmortems auf der Statusseite. Es kann auch E-Mail-Abonnenten informieren und auf X posten.
 
-**Eingaben**
-
-| Name                       | Typ                                        | Pflicht | Details                                                                                                             |
-| -------------------------- | ------------------------------------------ | ------- | ------------------------------------------------------------------------------------------------------------------- |
-| Verbindung                 | [Text](../../../value-types.md#STRING)     | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.          |
-| Seiten-ID                  | [Text](../../../value-types.md#STRING)     | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten. |
-| Vorfalls-ID                | [Text](../../../value-types.md#STRING)     | Ja      | Die ID des Vorfalls. Du bekommst sie mit Vorfälle auflisten oder Vorfall erstellen.                                 |
-| Auf X posten               | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob das Postmortem auf X gepostet wird.                                                                              |
-| Abonnenten benachrichtigen | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob E-Mail-Abonnenten über das Postmortem informiert werden.                                                         |
-| Eigener X-Post             | [Text](../../../value-types.md#STRING)     | Nein    | Der Text, der für das Postmortem auf X gepostet wird.                                                               |
-
-**Ausgaben**
-
-| Name                       | Typ                                                   | Details                                                                                                                                                                                                  |
-| -------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Vorschauschlüssel          | [Text](../../../value-types.md#STRING)                | Der Schlüssel für den Vorschau-Link des Postmortems. Kann leer sein.                                                                                                                                     |
-| Veröffentlichter Text      | [Text](../../../value-types.md#STRING)                | Der veröffentlichte Text des Postmortems. Kann leer sein.                                                                                                                                                |
-| Text geändert am           | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann der veröffentlichte Text zuletzt geändert wurde. Kann leer sein.                                                                                                                                    |
-| Entwurfstext               | [Text](../../../value-types.md#STRING)                | Der Entwurfstext des Postmortems. Veröffentliche ihn danach, damit er sichtbar wird. Kann leer sein.                                                                                                     |
-| Entwurf geändert am        | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann der Entwurf zuletzt geändert wurde. Kann leer sein.                                                                                                                                                 |
-| Veröffentlicht am          | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann das Postmortem veröffentlicht wurde. Leer, solange es ein Entwurf ist. Kann leer sein.                                                                                                              |
-| Abonnenten benachrichtigen | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob E-Mail-Abonnenten über das Postmortem informiert werden. Kann leer sein.                                                                                                                              |
-| Auf X posten               | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob das Postmortem auf X gepostet wird. Kann leer sein.                                                                                                                                                   |
-| Eigener X-Post             | [Text](../../../value-types.md#STRING)                | Der Text, der für das Postmortem auf X gepostet wird. Kann leer sein.                                                                                                                                    |
-| Erstellt am                | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann das Postmortem erstellt wurde. Kann leer sein.                                                                                                                                                      |
-| Aktualisiert am            | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann das Postmortem zuletzt geändert wurde. Kann leer sein.                                                                                                                                              |
-| Roh-JSON                   | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Postmortem zurücksetzen {#statuspage-revert-postmortem}
 
 Postmortem zurücksetzen
-
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                    |
-| ---------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Seiten-ID  | [Text](../../../value-types.md#STRING) | Ja      | Seitenkennung.                                                                                             |
-| Vorfall-ID | [Text](../../../value-types.md#STRING) | Ja      | Vorfallkennung.                                                                                            |
-
-**Ausgaben**
-
-| Name                           | Typ                                                   | Details                                                                                                                                                                                                  |
-| ------------------------------ | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Vorschauschlüssel              | [Text](../../../value-types.md#STRING)                | Vorschauschlüssel. Kann leer sein.                                                                                                                                                                       |
-| Inhalt                         | [Text](../../../value-types.md#STRING)                | Postmortem-Inhalt. Kann leer sein.                                                                                                                                                                       |
-| Inhalt aktualisiert am         | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Inhalt aktualisiert am. Kann leer sein.                                                                                                                                                                  |
-| Inhaltsentwurf                 | [Text](../../../value-types.md#STRING)                | Inhaltsentwurf. Kann leer sein.                                                                                                                                                                          |
-| Inhaltsentwurf aktualisiert am | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Inhaltsentwurf aktualisiert am. Kann leer sein.                                                                                                                                                          |
-| Veröffentlicht am              | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Veröffentlicht am. Kann leer sein.                                                                                                                                                                       |
-| Abonnenten benachrichtigen     | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Sollen E-Mail-Abonnenten benachrichtigt werden. Kann leer sein.                                                                                                                                          |
-| Twitter benachrichtigen        | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Sollen Twitter-Follower benachrichtigt werden. Kann leer sein.                                                                                                                                           |
-| Benutzerdefinierter Tweet      | [Text](../../../value-types.md#STRING)                | Benutzerdefinierter Tweet für das Vorfall-Postmortem. Kann leer sein.                                                                                                                                    |
-| Erstellt am                    | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Erstellt am. Kann leer sein.                                                                                                                                                                             |
-| Aktualisiert am                | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Aktualisiert am. Kann leer sein.                                                                                                                                                                         |
-| Roh-JSON                       | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Vorfall-Abonnenten auflisten {#statuspage-list-incident-subscribers}
 
 Listet die Personen auf, die einen Vorfall abonniert haben.
 
-**Eingaben**
-
-| Name                 | Typ                                         | Pflicht | Details                                                                                                             |
-| -------------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------- |
-| Verbindung           | [Text](../../../value-types.md#STRING)      | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.          |
-| Seiten-ID            | [Text](../../../value-types.md#STRING)      | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten. |
-| Vorfalls-ID          | [Text](../../../value-types.md#STRING)      | Ja      | Die ID des Vorfalls. Du bekommst sie mit Vorfälle auflisten oder Vorfall erstellen.                                 |
-| Seite                | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse abgerufen wird. Leer: die erste Seite.                                                  |
-| Ergebnisse pro Seite | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse auf einer Seite kommen, höchstens 100. Leer: 100.                                              |
-
-**Ausgaben**
-
-| Name       | Typ                                                                            | Details                                                                                                                                                                                                  |
-| ---------- | ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Abonnenten | Liste von [Statuspage-Abonnent](../../../value-types.md#statuspage-Subscriber) | Die Abonnenten als Liste.                                                                                                                                                                                |
-| Roh-JSON   | [Text](../../../value-types.md#STRING)                                         | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Vorfall-Abonnent anlegen {#statuspage-create-incident-subscriber}
 
 Abonniert eine E-Mail-Adresse oder Telefonnummer auf einen Vorfall. Sie bekommen eine Bestätigungsnachricht, außer du überspringst sie.
-
-**Eingaben**
-
-| Name                     | Typ                                        | Pflicht | Details                                                                                                                                       |
-| ------------------------ | ------------------------------------------ | ------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung               | [Text](../../../value-types.md#STRING)     | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                    |
-| Seiten-ID                | [Text](../../../value-types.md#STRING)     | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten.                           |
-| Vorfalls-ID              | [Text](../../../value-types.md#STRING)     | Ja      | Die ID des Vorfalls. Du bekommst sie mit Vorfälle auflisten oder Vorfall erstellen.                                                           |
-| E-Mail                   | [Text](../../../value-types.md#STRING)     | Nein    | Die E-Mail-Adresse eines E-Mail-Abonnenten. Ein Webhook-Abonnent braucht sie ebenfalls, als Kontaktadresse.                                   |
-| Telefonland              | [Text](../../../value-types.md#STRING)     | Nein    | Der zweistellige Ländercode der Telefonnummer, zum Beispiel US oder DE.                                                                       |
-| Telefonnummer            | [Text](../../../value-types.md#STRING)     | Nein    | Die Telefonnummer eines SMS-Abonnenten, so wie man sie aus dem Telefonland wählt.                                                             |
-| Bestätigung überspringen | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob der Abonnent keine Bestätigungsnachricht bekommt. E-Mail-Abonnenten sind dann sofort angemeldet. Nur auf bezahlten Seiten. Standard: Nein. |
-
-**Ausgaben**
-
-| Name                      | Typ                                                   | Details                                                                                                                                                                                                  |
-| ------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                        | [Text](../../../value-types.md#STRING)                | Die ID des Abonnenten. Kann leer sein.                                                                                                                                                                   |
-| Bestätigung überspringen  | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob der Abonnent keine Bestätigungsnachricht bekommt. E-Mail-Abonnenten sind dann sofort angemeldet. Nur auf bezahlten Seiten. Kann leer sein.                                                            |
-| Art                       | [Text](../../../value-types.md#STRING)                | Wie der Abonnent benachrichtigt wird: email, sms, webhook, slack, teams oder integration_partner. Kann leer sein.                                                                                        |
-| E-Mail                    | [Text](../../../value-types.md#STRING)                | Die E-Mail-Adresse eines E-Mail- oder Webhook-Abonnenten. Kann leer sein.                                                                                                                                |
-| Webhook-URL               | [Text](../../../value-types.md#STRING)                | Die URL, an die ein Webhook-Abonnent Updates bekommt. Kann leer sein.                                                                                                                                    |
-| Telefonnummer             | [Text](../../../value-types.md#STRING)                | Die Telefonnummer eines SMS-Abonnenten, so wie man sie aus dem Land wählt. Kann leer sein.                                                                                                               |
-| Telefonland               | [Text](../../../value-types.md#STRING)                | Der zweistellige Ländercode der Telefonnummer, zum Beispiel US oder DE. Kann leer sein.                                                                                                                  |
-| Telefonnummer (angezeigt) | [Text](../../../value-types.md#STRING)                | Die Telefonnummer, wie Statuspage sie anzeigt. Kann leer sein.                                                                                                                                           |
-| Kanalname                 | [Text](../../../value-types.md#STRING)                | Der teilweise verborgene Kanalname eines Slack- oder Teams-Abonnenten. Kann leer sein.                                                                                                                   |
-| Workspace                 | [Text](../../../value-types.md#STRING)                | Der Workspace eines Slack- oder Teams-Abonnenten. Kann leer sein.                                                                                                                                        |
-| In Quarantäne seit        | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Seit wann der Abonnent in Quarantäne ist, weil er nicht erreichbar war. Kann leer sein.                                                                                                                  |
-| Entfernt am               | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann ein Abonnent in Quarantäne entfernt wird. Kann leer sein.                                                                                                                                           |
-| Komponenten               | Liste von [Text](../../../value-types.md#STRING)      | Die Komponenten, die der Vorfall betrifft. Kann leer sein.                                                                                                                                               |
-| Seitenzugriff-Benutzer-ID | [Text](../../../value-types.md#STRING)                | Die ID des Seitenzugriff-Benutzers, zu dem der Abonnent gehört. Kann leer sein.                                                                                                                          |
-| Erstellt am               | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann der Abonnent erstellt wurde. Kann leer sein.                                                                                                                                                        |
-| Roh-JSON                  | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Einen Vorfall-Abonnenten abrufen {#statuspage-get-incident-subscriber}
 
 Einen Vorfall-Abonnenten abrufen
 
-**Eingaben**
-
-| Name          | Typ                                    | Pflicht | Details                                                                                                    |
-| ------------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------- |
-| Verbindung    | [Text](../../../value-types.md#STRING) | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Seiten-ID     | [Text](../../../value-types.md#STRING) | Ja      | Seitenkennung.                                                                                             |
-| Vorfall-ID    | [Text](../../../value-types.md#STRING) | Ja      | Vorfallkennung.                                                                                            |
-| Abonnenten-ID | [Text](../../../value-types.md#STRING) | Ja      | Abonnentenkennung.                                                                                         |
-
-**Ausgaben**
-
-| Name                                      | Typ                                                   | Details                                                                                                                                                                                                  |
-| ----------------------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                                        | [Text](../../../value-types.md#STRING)                | Abonnentenkennung. Kann leer sein.                                                                                                                                                                       |
-| Bestätigungsbenachrichtigung überspringen | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Wenn dies true ist, wird der Benutzer nicht über Änderungen an seinem Abonnement benachrichtigt. Kann leer sein.                                                                                         |
-| Modus                                     | [Text](../../../value-types.md#STRING)                | Der Kommunikationsmodus des Abonnenten. Kann leer sein.                                                                                                                                                  |
-| E-Mail                                    | [Text](../../../value-types.md#STRING)                | Die E-Mail-Adresse, über die der Abonnent kontaktiert wird. Wird für E-Mail- und Webhook-Abonnenten verwendet. Kann leer sein.                                                                           |
-| Endpunkt                                  | [Text](../../../value-types.md#STRING)                | Die URL, unter der ein Webhook-Abonnent Updates erhalten möchte. Kann leer sein.                                                                                                                         |
-| Telefonnummer                             | [Text](../../../value-types.md#STRING)                | Die Telefonnummer, über die ein SMS-Abonnent kontaktiert wird. Kann leer sein.                                                                                                                           |
-| Telefonland                               | [Text](../../../value-types.md#STRING)                | Der zweistellige Ländercode des Landes, zu dem phone_number gehört. Kann leer sein.                                                                                                                      |
-| Angezeigte Telefonnummer                  | [Text](../../../value-types.md#STRING)                | Eine formatierte Version des Paars aus phone_number und phone_country, übersichtlich für die Anzeige formatiert. Kann leer sein.                                                                         |
-| Verschleierter Kanalname                  | [Text](../../../value-types.md#STRING)                | Verschleierter Slack-Kanalname. Kann leer sein.                                                                                                                                                          |
-| Workspace-Name                            | [Text](../../../value-types.md#STRING)                | Der Workspace-Name des Slack-Abonnenten. Kann leer sein.                                                                                                                                                 |
-| In Quarantäne seit                        | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Der Zeitstempel, zu dem der Abonnent wegen eines Zustellproblems unter Quarantäne gestellt wurde. Kann leer sein.                                                                                        |
-| Löschen am                                | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Der Zeitstempel, zu dem ein unter Quarantäne gestellter Abonnent gelöscht (abgemeldet) wird. Kann leer sein.                                                                                             |
-| Komponenten                               | Liste von [Text](../../../value-types.md#STRING)      | Die Komponenten, für die der Abonnent Updates erhalten möchte. Kann leer sein.                                                                                                                           |
-| Seitenzugriffs-Benutzer-ID                | [Text](../../../value-types.md#STRING)                | Der Seitenzugriffs-Benutzer, zu dem dieser Abonnent gehört (nur für zielgruppenspezifische Seiten). Kann leer sein.                                                                                      |
-| Erstellt am                               | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Erstellt am. Kann leer sein.                                                                                                                                                                             |
-| Roh-JSON                                  | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Einen Vorfall-Abonnenten abmelden {#statuspage-unsubscribe-incident-subscriber}
 
 Destruktiv: Einen Vorfall-Abonnenten abmelden
-
-**Eingaben**
-
-| Name          | Typ                                    | Pflicht | Details                                                                                                    |
-| ------------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------- |
-| Verbindung    | [Text](../../../value-types.md#STRING) | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Seiten-ID     | [Text](../../../value-types.md#STRING) | Ja      | Seitenkennung.                                                                                             |
-| Vorfall-ID    | [Text](../../../value-types.md#STRING) | Ja      | Vorfallkennung.                                                                                            |
-| Abonnenten-ID | [Text](../../../value-types.md#STRING) | Ja      | Abonnentenkennung.                                                                                         |
-
-**Ausgaben**
-
-| Name                                      | Typ                                                   | Details                                                                                                                                                                                                  |
-| ----------------------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                                        | [Text](../../../value-types.md#STRING)                | Abonnentenkennung. Kann leer sein.                                                                                                                                                                       |
-| Bestätigungsbenachrichtigung überspringen | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Wenn dies true ist, wird der Benutzer nicht über Änderungen an seinem Abonnement benachrichtigt. Kann leer sein.                                                                                         |
-| Modus                                     | [Text](../../../value-types.md#STRING)                | Der Kommunikationsmodus des Abonnenten. Kann leer sein.                                                                                                                                                  |
-| E-Mail                                    | [Text](../../../value-types.md#STRING)                | Die E-Mail-Adresse, über die der Abonnent kontaktiert wird. Wird für E-Mail- und Webhook-Abonnenten verwendet. Kann leer sein.                                                                           |
-| Endpunkt                                  | [Text](../../../value-types.md#STRING)                | Die URL, unter der ein Webhook-Abonnent Updates erhalten möchte. Kann leer sein.                                                                                                                         |
-| Telefonnummer                             | [Text](../../../value-types.md#STRING)                | Die Telefonnummer, über die ein SMS-Abonnent kontaktiert wird. Kann leer sein.                                                                                                                           |
-| Telefonland                               | [Text](../../../value-types.md#STRING)                | Der zweistellige Ländercode des Landes, zu dem phone_number gehört. Kann leer sein.                                                                                                                      |
-| Angezeigte Telefonnummer                  | [Text](../../../value-types.md#STRING)                | Eine formatierte Version des Paars aus phone_number und phone_country, übersichtlich für die Anzeige formatiert. Kann leer sein.                                                                         |
-| Verschleierter Kanalname                  | [Text](../../../value-types.md#STRING)                | Verschleierter Slack-Kanalname. Kann leer sein.                                                                                                                                                          |
-| Workspace-Name                            | [Text](../../../value-types.md#STRING)                | Der Workspace-Name des Slack-Abonnenten. Kann leer sein.                                                                                                                                                 |
-| In Quarantäne seit                        | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Der Zeitstempel, zu dem der Abonnent wegen eines Zustellproblems unter Quarantäne gestellt wurde. Kann leer sein.                                                                                        |
-| Löschen am                                | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Der Zeitstempel, zu dem ein unter Quarantäne gestellter Abonnent gelöscht (abgemeldet) wird. Kann leer sein.                                                                                             |
-| Komponenten                               | Liste von [Text](../../../value-types.md#STRING)      | Die Komponenten, für die der Abonnent Updates erhalten möchte. Kann leer sein.                                                                                                                           |
-| Seitenzugriffs-Benutzer-ID                | [Text](../../../value-types.md#STRING)                | Der Seitenzugriffs-Benutzer, zu dem dieser Abonnent gehört (nur für zielgruppenspezifische Seiten). Kann leer sein.                                                                                      |
-| Erstellt am                               | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Erstellt am. Kann leer sein.                                                                                                                                                                             |
-| Roh-JSON                                  | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Bestätigung erneut an einen Vorfall-Abonnenten senden {#statuspage-resend-incident-subscriber-confirmation}
 
 Bestätigung erneut an einen Vorfall-Abonnenten senden
 
-**Eingaben**
-
-| Name          | Typ                                    | Pflicht | Details                                                                                                    |
-| ------------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------- |
-| Verbindung    | [Text](../../../value-types.md#STRING) | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Seiten-ID     | [Text](../../../value-types.md#STRING) | Ja      | Seitenkennung.                                                                                             |
-| Vorfall-ID    | [Text](../../../value-types.md#STRING) | Ja      | Vorfallkennung.                                                                                            |
-| Abonnenten-ID | [Text](../../../value-types.md#STRING) | Ja      | Abonnentenkennung.                                                                                         |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                                               |
-| -------- | ------------------------------------------ | --------------------------------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob der Aufruf durchgegangen ist. Die Aktion schlägt fehl, wenn nicht. |
-
 ### Daten zu mehreren Metriken hinzufügen {#statuspage-add-metrics-data}
 
 Fügt mehreren Metriken in einem Aufruf Datenpunkte hinzu. Nur Metriken der Art Self nehmen Daten so an.
-
-**Eingaben**
-
-| Name        | Typ                                     | Pflicht | Details                                                                                                                                                                                          |
-| ----------- | --------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Verbindung  | [Text](../../../value-types.md#STRING)  | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                       |
-| Seiten-ID   | [Text](../../../value-types.md#STRING)  | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten.                                                                              |
-| Datenpunkte | [Beliebig](../../../value-types.md#ANY) | Ja      | Die Datenpunkte als JSON: Metrik-IDs mit einer Liste von Punkten, zum Beispiel \{"abc123": [\{"timestamp": 1767225600, "value": 1.5\}]\}. Statuspage will mindestens alle 5 Minuten einen Punkt. |
-
-**Ausgaben**
-
-| Name        | Typ                                                                                                      | Details                                                                                                                                                                                                  |
-| ----------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Datenpunkte | Liste von [Statuspage-Datenpunkt](../../../value-types.md#statuspage-PostPagesPageIdMetricsDataMetricId) | Die Datenpunkte, die Statuspage zurückmeldet. Kann leer sein.                                                                                                                                            |
-| Roh-JSON    | [Text](../../../value-types.md#STRING)                                                                   | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Metrik abrufen {#statuspage-get-metric}
 
 Liest eine Metrik mit ihren Anzeigeeinstellungen.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                             |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.          |
-| Seiten-ID  | [Text](../../../value-types.md#STRING) | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten. |
-| Metrik-ID  | [Text](../../../value-types.md#STRING) | Ja      | Die ID der Metrik. Du bekommst sie mit Metriken auflisten.                                                          |
-
-**Ausgaben**
-
-| Name                 | Typ                                                   | Details                                                                                                                                                                                                  |
-| -------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                   | [Text](../../../value-types.md#STRING)                | Die ID der Metrik. Kann leer sein.                                                                                                                                                                       |
-| Anbieter-ID          | [Text](../../../value-types.md#STRING)                | Die ID des Metrik-Anbieters, von dem die Metrik kommt. Kann leer sein.                                                                                                                                   |
-| Kennung              | [Text](../../../value-types.md#STRING)                | Die Kennung der Metrik bei ihrem Anbieter. Kann leer sein.                                                                                                                                               |
-| Name                 | [Text](../../../value-types.md#STRING)                | Der Name der Metrik. Kann leer sein.                                                                                                                                                                     |
-| Angezeigt            | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob die Metrik auf der Statusseite angezeigt wird. Kann leer sein.                                                                                                                                        |
-| Tooltip              | [Text](../../../value-types.md#STRING)                | Der Text, der beim Überfahren der Metrik erscheint. Kann leer sein.                                                                                                                                      |
-| Nachgetragen         | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob die Metrik mit vergangenen Daten gefüllt wurde. Kann leer sein.                                                                                                                                       |
-| Achsenminimum        | [Dezimalzahl](../../../value-types.md#FLOAT)          | Der kleinste Wert der senkrechten Achse. Kann leer sein.                                                                                                                                                 |
-| Achsenmaximum        | [Dezimalzahl](../../../value-types.md#FLOAT)          | Der größte Wert der senkrechten Achse. Kann leer sein.                                                                                                                                                   |
-| Achse verborgen      | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob die senkrechte Achse verborgen ist. Kann leer sein.                                                                                                                                                   |
-| Einheit              | [Text](../../../value-types.md#STRING)                | Die Einheit hinter den Werten, zum Beispiel ms. Kann leer sein.                                                                                                                                          |
-| Nachkommastellen     | [Ganzzahl](../../../value-types.md#INTEGER)           | Wie viele Nachkommastellen die Werte zeigen. Kann leer sein.                                                                                                                                             |
-| Neueste Daten von    | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann der neueste Datenpunkt aufgezeichnet wurde. Kann leer sein.                                                                                                                                         |
-| Erstellt am          | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann die Metrik erstellt wurde. Kann leer sein.                                                                                                                                                          |
-| Aktualisiert am      | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann die Metrik zuletzt geändert wurde. Kann leer sein.                                                                                                                                                  |
-| Zuletzt abgerufen am | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann die Daten zuletzt vom Anbieter abgerufen wurden. Kann leer sein.                                                                                                                                    |
-| Nachtragsfortschritt | [Ganzzahl](../../../value-types.md#INTEGER)           | Wie viel der vergangenen Daten nachgetragen ist, in Prozent. Kann leer sein.                                                                                                                             |
-| Referenzname         | [Text](../../../value-types.md#STRING)                | Der Name, unter dem auf die Metrik verwiesen wird. Kann leer sein.                                                                                                                                       |
-| Roh-JSON             | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Eine Metrik aktualisieren (PUT) {#statuspage-update-metric-put}
 
 Eine Metrik aktualisieren
-
-**Eingaben**
-
-| Name                 | Typ                                    | Pflicht | Details                                                                                                    |
-| -------------------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------- |
-| Verbindung           | [Text](../../../value-types.md#STRING) | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Seiten-ID            | [Text](../../../value-types.md#STRING) | Ja      | Seitenkennung.                                                                                             |
-| Metrik-ID            | [Text](../../../value-types.md#STRING) | Ja      | Metrikkennung.                                                                                             |
-| Metrikname           | [Text](../../../value-types.md#STRING) | Nein    | Name der Metrik.                                                                                           |
-| Metrik-Metrikkennung | [Text](../../../value-types.md#STRING) | Nein    | Angezeigte Metrikkennung, mit der die Metrikdaten beim Anbieter abgefragt werden.                          |
-
-**Ausgaben**
-
-| Name                 | Typ                                                   | Details                                                                                                                                                                                                  |
-| -------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                   | [Text](../../../value-types.md#STRING)                | Metrikkennung. Kann leer sein.                                                                                                                                                                           |
-| Metrikanbieter-ID    | [Text](../../../value-types.md#STRING)                | Metrikanbieterkennung. Kann leer sein.                                                                                                                                                                   |
-| Metrikkennung        | [Text](../../../value-types.md#STRING)                | Angezeigte Metrikkennung, mit der die Metrikdaten beim Anbieter abgefragt werden. Kann leer sein.                                                                                                        |
-| Name                 | [Text](../../../value-types.md#STRING)                | Name der Metrik. Kann leer sein.                                                                                                                                                                         |
-| Anzeige              | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Soll die Metrik angezeigt werden. Kann leer sein.                                                                                                                                                        |
-| Tooltip-Beschreibung | [Text](../../../value-types.md#STRING)                | Tooltip-Beschreibung. Kann leer sein.                                                                                                                                                                    |
-| Nachgefüllt          | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nachgefüllt. Kann leer sein.                                                                                                                                                                             |
-| Y-Achse Minimum      | [Dezimalzahl](../../../value-types.md#FLOAT)          | Y-Achse Minimum. Kann leer sein.                                                                                                                                                                         |
-| Y-Achse Maximum      | [Dezimalzahl](../../../value-types.md#FLOAT)          | Y-Achse Maximum. Kann leer sein.                                                                                                                                                                         |
-| Y-Achse ausgeblendet | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Sollen die Werte auf der Y-Achse beim Rendern ausgeblendet werden. Kann leer sein.                                                                                                                       |
-| Suffix               | [Text](../../../value-types.md#STRING)                | Suffix zur Beschreibung der Einheiten im Diagramm. Kann leer sein.                                                                                                                                       |
-| Dezimalstellen       | [Ganzzahl](../../../value-types.md#INTEGER)           | Dezimalstellen. Kann leer sein.                                                                                                                                                                          |
-| Neueste Daten am     | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Neueste Daten am. Kann leer sein.                                                                                                                                                                        |
-| Erstellt am          | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Erstellt am. Kann leer sein.                                                                                                                                                                             |
-| Aktualisiert am      | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Aktualisiert am. Kann leer sein.                                                                                                                                                                         |
-| Zuletzt abgerufen am | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Zuletzt abgerufen am. Kann leer sein.                                                                                                                                                                    |
-| Nachfüllprozentsatz  | [Ganzzahl](../../../value-types.md#INTEGER)           | Nachfüllprozentsatz. Kann leer sein.                                                                                                                                                                     |
-| Referenzname         | [Text](../../../value-types.md#STRING)                | Referenzname. Kann leer sein.                                                                                                                                                                            |
-| Roh-JSON             | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Eine Metrik löschen {#statuspage-delete-metric}
 
 Destruktiv: Eine Metrik löschen
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                    |
-| ---------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Seiten-ID  | [Text](../../../value-types.md#STRING) | Ja      | Seitenkennung.                                                                                             |
-| Metrik-ID  | [Text](../../../value-types.md#STRING) | Ja      | Metrikkennung.                                                                                             |
-
-**Ausgaben**
-
-| Name                 | Typ                                                   | Details                                                                                                                                                                                                  |
-| -------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                   | [Text](../../../value-types.md#STRING)                | Metrikkennung. Kann leer sein.                                                                                                                                                                           |
-| Metrikanbieter-ID    | [Text](../../../value-types.md#STRING)                | Metrikanbieterkennung. Kann leer sein.                                                                                                                                                                   |
-| Metrikkennung        | [Text](../../../value-types.md#STRING)                | Angezeigte Metrikkennung, mit der die Metrikdaten beim Anbieter abgefragt werden. Kann leer sein.                                                                                                        |
-| Name                 | [Text](../../../value-types.md#STRING)                | Name der Metrik. Kann leer sein.                                                                                                                                                                         |
-| Anzeige              | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Soll die Metrik angezeigt werden. Kann leer sein.                                                                                                                                                        |
-| Tooltip-Beschreibung | [Text](../../../value-types.md#STRING)                | Tooltip-Beschreibung. Kann leer sein.                                                                                                                                                                    |
-| Nachgefüllt          | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nachgefüllt. Kann leer sein.                                                                                                                                                                             |
-| Y-Achse Minimum      | [Dezimalzahl](../../../value-types.md#FLOAT)          | Y-Achse Minimum. Kann leer sein.                                                                                                                                                                         |
-| Y-Achse Maximum      | [Dezimalzahl](../../../value-types.md#FLOAT)          | Y-Achse Maximum. Kann leer sein.                                                                                                                                                                         |
-| Y-Achse ausgeblendet | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Sollen die Werte auf der Y-Achse beim Rendern ausgeblendet werden. Kann leer sein.                                                                                                                       |
-| Suffix               | [Text](../../../value-types.md#STRING)                | Suffix zur Beschreibung der Einheiten im Diagramm. Kann leer sein.                                                                                                                                       |
-| Dezimalstellen       | [Ganzzahl](../../../value-types.md#INTEGER)           | Dezimalstellen. Kann leer sein.                                                                                                                                                                          |
-| Neueste Daten am     | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Neueste Daten am. Kann leer sein.                                                                                                                                                                        |
-| Erstellt am          | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Erstellt am. Kann leer sein.                                                                                                                                                                             |
-| Aktualisiert am      | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Aktualisiert am. Kann leer sein.                                                                                                                                                                         |
-| Zuletzt abgerufen am | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Zuletzt abgerufen am. Kann leer sein.                                                                                                                                                                    |
-| Nachfüllprozentsatz  | [Ganzzahl](../../../value-types.md#INTEGER)           | Nachfüllprozentsatz. Kann leer sein.                                                                                                                                                                     |
-| Referenzname         | [Text](../../../value-types.md#STRING)                | Referenzname. Kann leer sein.                                                                                                                                                                            |
-| Roh-JSON             | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Eine Metrik aktualisieren {#statuspage-update-metric}
 
 Eine Metrik aktualisieren
-
-**Eingaben**
-
-| Name                 | Typ                                    | Pflicht | Details                                                                                                    |
-| -------------------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------- |
-| Verbindung           | [Text](../../../value-types.md#STRING) | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Seiten-ID            | [Text](../../../value-types.md#STRING) | Ja      | Seitenkennung.                                                                                             |
-| Metrik-ID            | [Text](../../../value-types.md#STRING) | Ja      | Metrikkennung.                                                                                             |
-| Metrikname           | [Text](../../../value-types.md#STRING) | Nein    | Name der Metrik.                                                                                           |
-| Metrik-Metrikkennung | [Text](../../../value-types.md#STRING) | Nein    | Angezeigte Metrikkennung, mit der die Metrikdaten beim Anbieter abgefragt werden.                          |
-
-**Ausgaben**
-
-| Name                 | Typ                                                   | Details                                                                                                                                                                                                  |
-| -------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                   | [Text](../../../value-types.md#STRING)                | Metrikkennung. Kann leer sein.                                                                                                                                                                           |
-| Metrikanbieter-ID    | [Text](../../../value-types.md#STRING)                | Metrikanbieterkennung. Kann leer sein.                                                                                                                                                                   |
-| Metrikkennung        | [Text](../../../value-types.md#STRING)                | Angezeigte Metrikkennung, mit der die Metrikdaten beim Anbieter abgefragt werden. Kann leer sein.                                                                                                        |
-| Name                 | [Text](../../../value-types.md#STRING)                | Name der Metrik. Kann leer sein.                                                                                                                                                                         |
-| Anzeige              | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Soll die Metrik angezeigt werden. Kann leer sein.                                                                                                                                                        |
-| Tooltip-Beschreibung | [Text](../../../value-types.md#STRING)                | Tooltip-Beschreibung. Kann leer sein.                                                                                                                                                                    |
-| Nachgefüllt          | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nachgefüllt. Kann leer sein.                                                                                                                                                                             |
-| Y-Achse Minimum      | [Dezimalzahl](../../../value-types.md#FLOAT)          | Y-Achse Minimum. Kann leer sein.                                                                                                                                                                         |
-| Y-Achse Maximum      | [Dezimalzahl](../../../value-types.md#FLOAT)          | Y-Achse Maximum. Kann leer sein.                                                                                                                                                                         |
-| Y-Achse ausgeblendet | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Sollen die Werte auf der Y-Achse beim Rendern ausgeblendet werden. Kann leer sein.                                                                                                                       |
-| Suffix               | [Text](../../../value-types.md#STRING)                | Suffix zur Beschreibung der Einheiten im Diagramm. Kann leer sein.                                                                                                                                       |
-| Dezimalstellen       | [Ganzzahl](../../../value-types.md#INTEGER)           | Dezimalstellen. Kann leer sein.                                                                                                                                                                          |
-| Neueste Daten am     | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Neueste Daten am. Kann leer sein.                                                                                                                                                                        |
-| Erstellt am          | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Erstellt am. Kann leer sein.                                                                                                                                                                             |
-| Aktualisiert am      | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Aktualisiert am. Kann leer sein.                                                                                                                                                                         |
-| Zuletzt abgerufen am | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Zuletzt abgerufen am. Kann leer sein.                                                                                                                                                                    |
-| Nachfüllprozentsatz  | [Ganzzahl](../../../value-types.md#INTEGER)           | Nachfüllprozentsatz. Kann leer sein.                                                                                                                                                                     |
-| Referenzname         | [Text](../../../value-types.md#STRING)                | Referenzname. Kann leer sein.                                                                                                                                                                            |
-| Roh-JSON             | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Daten zu Metrik hinzufügen {#statuspage-add-metric-data}
 
 Fügt einer Metrik einen Datenpunkt hinzu. Punkte werden auf 30 Sekunden gerundet, und ein Diagramm zeigt eine Lücke, wenn 5 Minuten lang kein Punkt da ist.
 
-**Eingaben**
-
-| Name       | Typ                                          | Pflicht | Details                                                                                                             |
-| ---------- | -------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING)       | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.          |
-| Seiten-ID  | [Text](../../../value-types.md#STRING)       | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten. |
-| Metrik-ID  | [Text](../../../value-types.md#STRING)       | Ja      | Die ID der Metrik. Du bekommst sie mit Metriken auflisten.                                                          |
-| Zeit       | [Ganzzahl](../../../value-types.md#INTEGER)  | Nein    | Die Zeit des Datenpunkts, als Unix-Sekunden.                                                                        |
-| Wert       | [Dezimalzahl](../../../value-types.md#FLOAT) | Nein    | Der Wert des Datenpunkts.                                                                                           |
-
-**Ausgaben**
-
-| Name     | Typ                                          | Details                                                                                                                                                                                                  |
-| -------- | -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Zeit     | [Ganzzahl](../../../value-types.md#INTEGER)  | Die Zeit des Datenpunkts, als Unix-Sekunden. Kann leer sein.                                                                                                                                             |
-| Wert     | [Dezimalzahl](../../../value-types.md#FLOAT) | Der Wert des Datenpunkts. Kann leer sein.                                                                                                                                                                |
-| Roh-JSON | [Text](../../../value-types.md#STRING)       | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Daten einer Metrik zurücksetzen {#statuspage-reset-metric-data}
 
 Destruktiv: Daten einer Metrik zurücksetzen
-
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                    |
-| ---------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Seiten-ID  | [Text](../../../value-types.md#STRING) | Ja      | Seitenkennung.                                                                                             |
-| Metrik-ID  | [Text](../../../value-types.md#STRING) | Ja      | Metrikkennung.                                                                                             |
-
-**Ausgaben**
-
-| Name                 | Typ                                                   | Details                                                                                                                                                                                                  |
-| -------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                   | [Text](../../../value-types.md#STRING)                | Metrikkennung. Kann leer sein.                                                                                                                                                                           |
-| Metrikanbieter-ID    | [Text](../../../value-types.md#STRING)                | Metrikanbieterkennung. Kann leer sein.                                                                                                                                                                   |
-| Metrikkennung        | [Text](../../../value-types.md#STRING)                | Angezeigte Metrikkennung, mit der die Metrikdaten beim Anbieter abgefragt werden. Kann leer sein.                                                                                                        |
-| Name                 | [Text](../../../value-types.md#STRING)                | Name der Metrik. Kann leer sein.                                                                                                                                                                         |
-| Anzeige              | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Soll die Metrik angezeigt werden. Kann leer sein.                                                                                                                                                        |
-| Tooltip-Beschreibung | [Text](../../../value-types.md#STRING)                | Tooltip-Beschreibung. Kann leer sein.                                                                                                                                                                    |
-| Nachgefüllt          | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nachgefüllt. Kann leer sein.                                                                                                                                                                             |
-| Y-Achse Minimum      | [Dezimalzahl](../../../value-types.md#FLOAT)          | Y-Achse Minimum. Kann leer sein.                                                                                                                                                                         |
-| Y-Achse Maximum      | [Dezimalzahl](../../../value-types.md#FLOAT)          | Y-Achse Maximum. Kann leer sein.                                                                                                                                                                         |
-| Y-Achse ausgeblendet | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Sollen die Werte auf der Y-Achse beim Rendern ausgeblendet werden. Kann leer sein.                                                                                                                       |
-| Suffix               | [Text](../../../value-types.md#STRING)                | Suffix zur Beschreibung der Einheiten im Diagramm. Kann leer sein.                                                                                                                                       |
-| Dezimalstellen       | [Ganzzahl](../../../value-types.md#INTEGER)           | Dezimalstellen. Kann leer sein.                                                                                                                                                                          |
-| Neueste Daten am     | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Neueste Daten am. Kann leer sein.                                                                                                                                                                        |
-| Erstellt am          | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Erstellt am. Kann leer sein.                                                                                                                                                                             |
-| Aktualisiert am      | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Aktualisiert am. Kann leer sein.                                                                                                                                                                         |
-| Zuletzt abgerufen am | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Zuletzt abgerufen am. Kann leer sein.                                                                                                                                                                    |
-| Nachfüllprozentsatz  | [Ganzzahl](../../../value-types.md#INTEGER)           | Nachfüllprozentsatz. Kann leer sein.                                                                                                                                                                     |
-| Referenzname         | [Text](../../../value-types.md#STRING)                | Referenzname. Kann leer sein.                                                                                                                                                                            |
-| Roh-JSON             | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Metrik-Anbieter auflisten {#statuspage-list-metrics-providers}
 
 Listet die Dienste auf, die der Seite Metrikdaten liefern.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                             |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.          |
-| Seiten-ID  | [Text](../../../value-types.md#STRING) | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten. |
-
-**Ausgaben**
-
-| Name            | Typ                                                                                        | Details                                                                                                                                                                                                  |
-| --------------- | ------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Metrik-Anbieter | Liste von [Statuspage-Metrik-Anbieter](../../../value-types.md#statuspage-MetricsProvider) | Die Metrik-Anbieter dieser Seite als Liste.                                                                                                                                                              |
-| Roh-JSON        | [Text](../../../value-types.md#STRING)                                                     | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Einen Metrikanbieter erstellen {#statuspage-create-metrics-provider}
 
 Einen Metrikanbieter erstellen
-
-**Eingaben**
-
-| Name                                     | Typ                                    | Pflicht | Details                                                                                                    |
-| ---------------------------------------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------- |
-| Verbindung                               | [Text](../../../value-types.md#STRING) | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Seiten-ID                                | [Text](../../../value-types.md#STRING) | Ja      | Seitenkennung.                                                                                             |
-| Metrikanbieter-E-Mail                    | [Text](../../../value-types.md#STRING) | Nein    | Erforderlich für den Metrikanbieter Librato.                                                               |
-| Metrikanbieter-Passwort                  | [Text](../../../value-types.md#STRING) | Nein    | Metrikanbieter-Passwort.                                                                                   |
-| API-Schlüssel des Metrikanbieters        | [Text](../../../value-types.md#STRING) | Nein    | Erforderlich für Metrikanbieter vom Typ Datadog und NewRelic.                                              |
-| API-Token des Metrikanbieters            | [Text](../../../value-types.md#STRING) | Nein    | Erforderlich für Metrikanbieter vom Typ Librato, Datadog und Pingdom.                                      |
-| Anwendungsschlüssel des Metrikanbieters  | [Text](../../../value-types.md#STRING) | Nein    | Erforderlich für Metrikanbieter vom Typ Pingdom.                                                           |
-| Metrikanbieter-Typ                       | [Text](../../../value-types.md#STRING) | Nein    | Einer von "Pingdom", "NewRelic", "Librato", "Datadog" oder "Self"                                          |
-| Basis-URI der Metrik des Metrikanbieters | [Text](../../../value-types.md#STRING) | Nein    | Erforderlich für Metrikanbieter vom Typ Datadog und NewRelic.                                              |
-
-**Ausgaben**
-
-| Name                        | Typ                                                   | Details                                                                                                                                                                                                  |
-| --------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                          | [Text](../../../value-types.md#STRING)                | Kennung des Metrikanbieters. Kann leer sein.                                                                                                                                                             |
-| Typ                         | [Text](../../../value-types.md#STRING)                | Typ. Kann leer sein.                                                                                                                                                                                     |
-| Deaktiviert                 | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Deaktiviert. Kann leer sein.                                                                                                                                                                             |
-| Metrik-Basis-URI            | [Text](../../../value-types.md#STRING)                | Metrik-Basis-URI. Kann leer sein.                                                                                                                                                                        |
-| Zuletzt erneut validiert am | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Zuletzt erneut validiert am. Kann leer sein.                                                                                                                                                             |
-| Erstellt am                 | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Erstellt am. Kann leer sein.                                                                                                                                                                             |
-| Aktualisiert am             | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Aktualisiert am. Kann leer sein.                                                                                                                                                                         |
-| Roh-JSON                    | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Einen Metrikanbieter abrufen {#statuspage-get-metrics-provider}
 
 Einen Metrikanbieter abrufen
 
-**Eingaben**
-
-| Name              | Typ                                    | Pflicht | Details                                                                                                    |
-| ----------------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------- |
-| Verbindung        | [Text](../../../value-types.md#STRING) | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Seiten-ID         | [Text](../../../value-types.md#STRING) | Ja      | Seitenkennung.                                                                                             |
-| Metrikanbieter-ID | [Text](../../../value-types.md#STRING) | Ja      | Metrikanbieterkennung.                                                                                     |
-
-**Ausgaben**
-
-| Name                        | Typ                                                   | Details                                                                                                                                                                                                  |
-| --------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                          | [Text](../../../value-types.md#STRING)                | Kennung des Metrikanbieters. Kann leer sein.                                                                                                                                                             |
-| Typ                         | [Text](../../../value-types.md#STRING)                | Typ. Kann leer sein.                                                                                                                                                                                     |
-| Deaktiviert                 | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Deaktiviert. Kann leer sein.                                                                                                                                                                             |
-| Metrik-Basis-URI            | [Text](../../../value-types.md#STRING)                | Metrik-Basis-URI. Kann leer sein.                                                                                                                                                                        |
-| Zuletzt erneut validiert am | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Zuletzt erneut validiert am. Kann leer sein.                                                                                                                                                             |
-| Erstellt am                 | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Erstellt am. Kann leer sein.                                                                                                                                                                             |
-| Aktualisiert am             | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Aktualisiert am. Kann leer sein.                                                                                                                                                                         |
-| Roh-JSON                    | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Einen Metrikanbieter aktualisieren (PUT) {#statuspage-update-metrics-provider-put}
 
 Einen Metrikanbieter aktualisieren
-
-**Eingaben**
-
-| Name                                     | Typ                                    | Pflicht | Details                                                                                                    |
-| ---------------------------------------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------- |
-| Verbindung                               | [Text](../../../value-types.md#STRING) | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Seiten-ID                                | [Text](../../../value-types.md#STRING) | Ja      | Seitenkennung.                                                                                             |
-| Metrikanbieter-ID                        | [Text](../../../value-types.md#STRING) | Ja      | Metrikanbieterkennung.                                                                                     |
-| Metrikanbieter-Typ                       | [Text](../../../value-types.md#STRING) | Nein    | Metrikanbieter-Typ.                                                                                        |
-| Basis-URI der Metrik des Metrikanbieters | [Text](../../../value-types.md#STRING) | Nein    | Basis-URI der Metrik des Metrikanbieters.                                                                  |
-
-**Ausgaben**
-
-| Name                        | Typ                                                   | Details                                                                                                                                                                                                  |
-| --------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                          | [Text](../../../value-types.md#STRING)                | Kennung des Metrikanbieters. Kann leer sein.                                                                                                                                                             |
-| Typ                         | [Text](../../../value-types.md#STRING)                | Typ. Kann leer sein.                                                                                                                                                                                     |
-| Deaktiviert                 | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Deaktiviert. Kann leer sein.                                                                                                                                                                             |
-| Metrik-Basis-URI            | [Text](../../../value-types.md#STRING)                | Metrik-Basis-URI. Kann leer sein.                                                                                                                                                                        |
-| Zuletzt erneut validiert am | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Zuletzt erneut validiert am. Kann leer sein.                                                                                                                                                             |
-| Erstellt am                 | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Erstellt am. Kann leer sein.                                                                                                                                                                             |
-| Aktualisiert am             | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Aktualisiert am. Kann leer sein.                                                                                                                                                                         |
-| Roh-JSON                    | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Einen Metrikanbieter löschen {#statuspage-delete-metrics-provider}
 
 Destruktiv: Einen Metrikanbieter löschen
 
-**Eingaben**
-
-| Name              | Typ                                    | Pflicht | Details                                                                                                    |
-| ----------------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------- |
-| Verbindung        | [Text](../../../value-types.md#STRING) | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Seiten-ID         | [Text](../../../value-types.md#STRING) | Ja      | Seitenkennung.                                                                                             |
-| Metrikanbieter-ID | [Text](../../../value-types.md#STRING) | Ja      | Metrikanbieterkennung.                                                                                     |
-
-**Ausgaben**
-
-| Name                        | Typ                                                   | Details                                                                                                                                                                                                  |
-| --------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                          | [Text](../../../value-types.md#STRING)                | Kennung des Metrikanbieters. Kann leer sein.                                                                                                                                                             |
-| Typ                         | [Text](../../../value-types.md#STRING)                | Typ. Kann leer sein.                                                                                                                                                                                     |
-| Deaktiviert                 | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Deaktiviert. Kann leer sein.                                                                                                                                                                             |
-| Metrik-Basis-URI            | [Text](../../../value-types.md#STRING)                | Metrik-Basis-URI. Kann leer sein.                                                                                                                                                                        |
-| Zuletzt erneut validiert am | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Zuletzt erneut validiert am. Kann leer sein.                                                                                                                                                             |
-| Erstellt am                 | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Erstellt am. Kann leer sein.                                                                                                                                                                             |
-| Aktualisiert am             | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Aktualisiert am. Kann leer sein.                                                                                                                                                                         |
-| Roh-JSON                    | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Einen Metrikanbieter aktualisieren {#statuspage-update-metrics-provider}
 
 Einen Metrikanbieter aktualisieren
-
-**Eingaben**
-
-| Name                                     | Typ                                    | Pflicht | Details                                                                                                    |
-| ---------------------------------------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------- |
-| Verbindung                               | [Text](../../../value-types.md#STRING) | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Seiten-ID                                | [Text](../../../value-types.md#STRING) | Ja      | Seitenkennung.                                                                                             |
-| Metrikanbieter-ID                        | [Text](../../../value-types.md#STRING) | Ja      | Metrikanbieterkennung.                                                                                     |
-| Metrikanbieter-Typ                       | [Text](../../../value-types.md#STRING) | Nein    | Metrikanbieter-Typ.                                                                                        |
-| Basis-URI der Metrik des Metrikanbieters | [Text](../../../value-types.md#STRING) | Nein    | Basis-URI der Metrik des Metrikanbieters.                                                                  |
-
-**Ausgaben**
-
-| Name                        | Typ                                                   | Details                                                                                                                                                                                                  |
-| --------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                          | [Text](../../../value-types.md#STRING)                | Kennung des Metrikanbieters. Kann leer sein.                                                                                                                                                             |
-| Typ                         | [Text](../../../value-types.md#STRING)                | Typ. Kann leer sein.                                                                                                                                                                                     |
-| Deaktiviert                 | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Deaktiviert. Kann leer sein.                                                                                                                                                                             |
-| Metrik-Basis-URI            | [Text](../../../value-types.md#STRING)                | Metrik-Basis-URI. Kann leer sein.                                                                                                                                                                        |
-| Zuletzt erneut validiert am | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Zuletzt erneut validiert am. Kann leer sein.                                                                                                                                                             |
-| Erstellt am                 | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Erstellt am. Kann leer sein.                                                                                                                                                                             |
-| Aktualisiert am             | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Aktualisiert am. Kann leer sein.                                                                                                                                                                         |
-| Roh-JSON                    | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Eine Metrik für einen Metrikanbieter erstellen {#statuspage-create-provider-metric}
 
 Eine Metrik für einen Metrikanbieter erstellen
 
-**Eingaben**
-
-| Name                        | Typ                                         | Pflicht | Details                                                                                                                                                |
-| --------------------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Verbindung                  | [Text](../../../value-types.md#STRING)      | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                             |
-| Seiten-ID                   | [Text](../../../value-types.md#STRING)      | Ja      | Seitenkennung.                                                                                                                                         |
-| Metrikanbieter-ID           | [Text](../../../value-types.md#STRING)      | Ja      | Metrikanbieterkennung.                                                                                                                                 |
-| Metrikname                  | [Text](../../../value-types.md#STRING)      | Nein    | Name der Metrik.                                                                                                                                       |
-| Metrik-Metrikkennung        | [Text](../../../value-types.md#STRING)      | Nein    | Die Kennung, mit der die Metrikdaten beim Anbieter abgefragt werden.                                                                                   |
-| Metrik-Transformation       | [Text](../../../value-types.md#STRING)      | Nein    | Die Transformation, die auf die Metrik angewendet wird, bevor sie in Statuspage übernommen wird. Eine von: "average", "count", "max", "min" oder "sum" |
-| Metrik-Anwendungs-ID        | [Text](../../../value-types.md#STRING)      | Nein    | Die Kennung der New-Relic-Anwendung. Nur im Fall von NewRelic erforderlich.                                                                            |
-| Metrik-Suffix               | [Text](../../../value-types.md#STRING)      | Nein    | Suffix zur Beschreibung der Einheiten im Diagramm.                                                                                                     |
-| Metrik Y-Achse Minimum      | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Die untere Grenze der Y-Achse.                                                                                                                         |
-| Metrik Y-Achse Maximum      | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Die obere Grenze der Y-Achse.                                                                                                                          |
-| Metrik Y-Achse ausgeblendet | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Sollen die Werte auf der Y-Achse beim Rendern ausgeblendet werden.                                                                                     |
-| Metrik-Anzeige              | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Soll die Metrik angezeigt werden.                                                                                                                      |
-| Metrik-Dezimalstellen       | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Dezimalstellen im Diagramm gerendert werden.                                                                                                 |
-| Metrik-Tooltip-Beschreibung | [Text](../../../value-types.md#STRING)      | Nein    | Metrik-Tooltip-Beschreibung.                                                                                                                           |
-
-**Ausgaben**
-
-| Name                 | Typ                                                   | Details                                                                                                                                                                                                  |
-| -------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                   | [Text](../../../value-types.md#STRING)                | Metrikkennung. Kann leer sein.                                                                                                                                                                           |
-| Metrikanbieter-ID    | [Text](../../../value-types.md#STRING)                | Metrikanbieterkennung. Kann leer sein.                                                                                                                                                                   |
-| Metrikkennung        | [Text](../../../value-types.md#STRING)                | Angezeigte Metrikkennung, mit der die Metrikdaten beim Anbieter abgefragt werden. Kann leer sein.                                                                                                        |
-| Name                 | [Text](../../../value-types.md#STRING)                | Name der Metrik. Kann leer sein.                                                                                                                                                                         |
-| Anzeige              | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Soll die Metrik angezeigt werden. Kann leer sein.                                                                                                                                                        |
-| Tooltip-Beschreibung | [Text](../../../value-types.md#STRING)                | Tooltip-Beschreibung. Kann leer sein.                                                                                                                                                                    |
-| Nachgefüllt          | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nachgefüllt. Kann leer sein.                                                                                                                                                                             |
-| Y-Achse Minimum      | [Dezimalzahl](../../../value-types.md#FLOAT)          | Y-Achse Minimum. Kann leer sein.                                                                                                                                                                         |
-| Y-Achse Maximum      | [Dezimalzahl](../../../value-types.md#FLOAT)          | Y-Achse Maximum. Kann leer sein.                                                                                                                                                                         |
-| Y-Achse ausgeblendet | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Sollen die Werte auf der Y-Achse beim Rendern ausgeblendet werden. Kann leer sein.                                                                                                                       |
-| Suffix               | [Text](../../../value-types.md#STRING)                | Suffix zur Beschreibung der Einheiten im Diagramm. Kann leer sein.                                                                                                                                       |
-| Dezimalstellen       | [Ganzzahl](../../../value-types.md#INTEGER)           | Dezimalstellen. Kann leer sein.                                                                                                                                                                          |
-| Neueste Daten am     | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Neueste Daten am. Kann leer sein.                                                                                                                                                                        |
-| Erstellt am          | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Erstellt am. Kann leer sein.                                                                                                                                                                             |
-| Aktualisiert am      | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Aktualisiert am. Kann leer sein.                                                                                                                                                                         |
-| Zuletzt abgerufen am | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Zuletzt abgerufen am. Kann leer sein.                                                                                                                                                                    |
-| Nachfüllprozentsatz  | [Ganzzahl](../../../value-types.md#INTEGER)           | Nachfüllprozentsatz. Kann leer sein.                                                                                                                                                                     |
-| Referenzname         | [Text](../../../value-types.md#STRING)                | Referenzname. Kann leer sein.                                                                                                                                                                            |
-| Roh-JSON             | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Liste der Seitenzugriffsgruppen abrufen {#statuspage-list-page-access-groups}
 
 Liste der Seitenzugriffsgruppen abrufen
-
-**Eingaben**
-
-| Name       | Typ                                         | Pflicht | Details                                                                                                                                                                                                                                  |
-| ---------- | ------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING)      | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                                                               |
-| Seiten-ID  | [Text](../../../value-types.md#STRING)      | Ja      | Seitenkennung.                                                                                                                                                                                                                           |
-| Seite      | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Seiten-Offset, der abgerufen werden soll. Ab dem 28. Februar 2023 gibt dieser Endpunkt paginierte Daten zurück, auch wenn dieser Abfrageparameter nicht angegeben wird.                                                                  |
-| Pro Seite  | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Anzahl der Ergebnisse, die pro Seite zurückgegeben werden. Ab dem 28. Februar 2023 gilt ein Standard- und Höchstlimit von 100, und dieser Endpunkt gibt paginierte Daten zurück, auch wenn dieser Abfrageparameter nicht angegeben wird. |
-
-**Ausgaben**
-
-| Name     | Typ                                                                                  | Details                                                                                                                                                                                                  |
-| -------- | ------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Einträge | Liste von [Seitenzugriffsgruppe](../../../value-types.md#statuspage-PageAccessGroup) | Einträge.                                                                                                                                                                                                |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                               | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Eine Seitenzugriffsgruppe erstellen {#statuspage-create-page-access-group}
 
 Eine Seitenzugriffsgruppe erstellen
 
-**Eingaben**
-
-| Name                                                 | Typ                                              | Pflicht | Details                                                                                                    |
-| ---------------------------------------------------- | ------------------------------------------------ | ------- | ---------------------------------------------------------------------------------------------------------- |
-| Verbindung                                           | [Text](../../../value-types.md#STRING)           | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Seiten-ID                                            | [Text](../../../value-types.md#STRING)           | Ja      | Seitenkennung.                                                                                             |
-| Name der Seitenzugriffsgruppe                        | [Text](../../../value-types.md#STRING)           | Nein    | Name dieser Gruppe.                                                                                        |
-| Externe Kennung der Seitenzugriffsgruppe             | [Text](../../../value-types.md#STRING)           | Nein    | Verknüpft die Gruppe mit einer externen Gruppe.                                                            |
-| Komponenten-IDs der Seitenzugriffsgruppe             | Liste von [Text](../../../value-types.md#STRING) | Nein    | Komponenten-IDs der Seitenzugriffsgruppe. Maximale Länge: 500 Zeichen. Höchstens 100 Einträge.             |
-| Metrik-IDs der Seitenzugriffsgruppe                  | Liste von [Text](../../../value-types.md#STRING) | Nein    | Metrik-IDs der Seitenzugriffsgruppe. Maximale Länge: 500 Zeichen. Höchstens 100 Einträge.                  |
-| Seitenzugriffs-Benutzer-IDs der Seitenzugriffsgruppe | Liste von [Text](../../../value-types.md#STRING) | Nein    | Seitenzugriffs-Benutzer-IDs der Seitenzugriffsgruppe. Maximale Länge: 500 Zeichen. Höchstens 100 Einträge. |
-
-**Ausgaben**
-
-| Name                            | Typ                                                   | Details                                                                                                                                                                                                  |
-| ------------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                              | [Text](../../../value-types.md#STRING)                | Seitenzugriffsgruppen-Kennung. Kann leer sein.                                                                                                                                                           |
-| Seiten-ID                       | [Text](../../../value-types.md#STRING)                | Seitenkennung. Kann leer sein.                                                                                                                                                                           |
-| Name                            | [Text](../../../value-types.md#STRING)                | Name dieser Gruppe. Kann leer sein.                                                                                                                                                                      |
-| IDs der Seitenzugriffs-Benutzer | Liste von [Text](../../../value-types.md#STRING)      | Seitenzugriffs-Benutzer-IDs. Kann leer sein.                                                                                                                                                             |
-| Externe Kennung                 | [Text](../../../value-types.md#STRING)                | Verknüpft die Gruppe mit einer externen Gruppe. Kann leer sein.                                                                                                                                          |
-| Metrik-IDs                      | Liste von [Text](../../../value-types.md#STRING)      | Metrik-IDs. Kann leer sein.                                                                                                                                                                              |
-| Komponenten-IDs                 | Liste von [Text](../../../value-types.md#STRING)      | Komponenten-IDs. Kann leer sein.                                                                                                                                                                         |
-| Erstellt am                     | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Erstellt am. Kann leer sein.                                                                                                                                                                             |
-| Aktualisiert am                 | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Aktualisiert am. Kann leer sein.                                                                                                                                                                         |
-| Roh-JSON                        | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Eine Seitenzugriffsgruppe abrufen {#statuspage-get-page-access-group}
 
 Eine Seitenzugriffsgruppe abrufen
-
-**Eingaben**
-
-| Name                     | Typ                                    | Pflicht | Details                                                                                                    |
-| ------------------------ | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------- |
-| Verbindung               | [Text](../../../value-types.md#STRING) | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Seiten-ID                | [Text](../../../value-types.md#STRING) | Ja      | Seitenkennung.                                                                                             |
-| Seitenzugriffsgruppen-ID | [Text](../../../value-types.md#STRING) | Ja      | Seitenzugriffsgruppen-Kennung.                                                                             |
-
-**Ausgaben**
-
-| Name                            | Typ                                                   | Details                                                                                                                                                                                                  |
-| ------------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                              | [Text](../../../value-types.md#STRING)                | Seitenzugriffsgruppen-Kennung. Kann leer sein.                                                                                                                                                           |
-| Seiten-ID                       | [Text](../../../value-types.md#STRING)                | Seitenkennung. Kann leer sein.                                                                                                                                                                           |
-| Name                            | [Text](../../../value-types.md#STRING)                | Name dieser Gruppe. Kann leer sein.                                                                                                                                                                      |
-| IDs der Seitenzugriffs-Benutzer | Liste von [Text](../../../value-types.md#STRING)      | Seitenzugriffs-Benutzer-IDs. Kann leer sein.                                                                                                                                                             |
-| Externe Kennung                 | [Text](../../../value-types.md#STRING)                | Verknüpft die Gruppe mit einer externen Gruppe. Kann leer sein.                                                                                                                                          |
-| Metrik-IDs                      | Liste von [Text](../../../value-types.md#STRING)      | Metrik-IDs. Kann leer sein.                                                                                                                                                                              |
-| Komponenten-IDs                 | Liste von [Text](../../../value-types.md#STRING)      | Komponenten-IDs. Kann leer sein.                                                                                                                                                                         |
-| Erstellt am                     | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Erstellt am. Kann leer sein.                                                                                                                                                                             |
-| Aktualisiert am                 | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Aktualisiert am. Kann leer sein.                                                                                                                                                                         |
-| Roh-JSON                        | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Eine Seitenzugriffsgruppe aktualisieren (PUT) {#statuspage-update-page-access-group-put}
 
 Eine Seitenzugriffsgruppe aktualisieren
 
-**Eingaben**
-
-| Name                                                 | Typ                                              | Pflicht | Details                                                                                                    |
-| ---------------------------------------------------- | ------------------------------------------------ | ------- | ---------------------------------------------------------------------------------------------------------- |
-| Verbindung                                           | [Text](../../../value-types.md#STRING)           | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Seiten-ID                                            | [Text](../../../value-types.md#STRING)           | Ja      | Seitenkennung.                                                                                             |
-| Seitenzugriffsgruppen-ID                             | [Text](../../../value-types.md#STRING)           | Ja      | Seitenzugriffsgruppen-Kennung.                                                                             |
-| Name der Seitenzugriffsgruppe                        | [Text](../../../value-types.md#STRING)           | Nein    | Name dieser Gruppe.                                                                                        |
-| Externe Kennung der Seitenzugriffsgruppe             | [Text](../../../value-types.md#STRING)           | Nein    | Verknüpft die Gruppe mit einer externen Gruppe.                                                            |
-| Komponenten-IDs der Seitenzugriffsgruppe             | Liste von [Text](../../../value-types.md#STRING) | Nein    | Komponenten-IDs der Seitenzugriffsgruppe. Maximale Länge: 500 Zeichen. Höchstens 100 Einträge.             |
-| Metrik-IDs der Seitenzugriffsgruppe                  | Liste von [Text](../../../value-types.md#STRING) | Nein    | Metrik-IDs der Seitenzugriffsgruppe. Maximale Länge: 500 Zeichen. Höchstens 100 Einträge.                  |
-| Seitenzugriffs-Benutzer-IDs der Seitenzugriffsgruppe | Liste von [Text](../../../value-types.md#STRING) | Nein    | Seitenzugriffs-Benutzer-IDs der Seitenzugriffsgruppe. Maximale Länge: 500 Zeichen. Höchstens 100 Einträge. |
-
-**Ausgaben**
-
-| Name                            | Typ                                                   | Details                                                                                                                                                                                                  |
-| ------------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                              | [Text](../../../value-types.md#STRING)                | Seitenzugriffsgruppen-Kennung. Kann leer sein.                                                                                                                                                           |
-| Seiten-ID                       | [Text](../../../value-types.md#STRING)                | Seitenkennung. Kann leer sein.                                                                                                                                                                           |
-| Name                            | [Text](../../../value-types.md#STRING)                | Name dieser Gruppe. Kann leer sein.                                                                                                                                                                      |
-| IDs der Seitenzugriffs-Benutzer | Liste von [Text](../../../value-types.md#STRING)      | Seitenzugriffs-Benutzer-IDs. Kann leer sein.                                                                                                                                                             |
-| Externe Kennung                 | [Text](../../../value-types.md#STRING)                | Verknüpft die Gruppe mit einer externen Gruppe. Kann leer sein.                                                                                                                                          |
-| Metrik-IDs                      | Liste von [Text](../../../value-types.md#STRING)      | Metrik-IDs. Kann leer sein.                                                                                                                                                                              |
-| Komponenten-IDs                 | Liste von [Text](../../../value-types.md#STRING)      | Komponenten-IDs. Kann leer sein.                                                                                                                                                                         |
-| Erstellt am                     | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Erstellt am. Kann leer sein.                                                                                                                                                                             |
-| Aktualisiert am                 | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Aktualisiert am. Kann leer sein.                                                                                                                                                                         |
-| Roh-JSON                        | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Eine Seitenzugriffsgruppe entfernen {#statuspage-delete-page-access-group}
 
 Destruktiv: Eine Seitenzugriffsgruppe entfernen
-
-**Eingaben**
-
-| Name                     | Typ                                    | Pflicht | Details                                                                                                    |
-| ------------------------ | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------- |
-| Verbindung               | [Text](../../../value-types.md#STRING) | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Seiten-ID                | [Text](../../../value-types.md#STRING) | Ja      | Seitenkennung.                                                                                             |
-| Seitenzugriffsgruppen-ID | [Text](../../../value-types.md#STRING) | Ja      | Seitenzugriffsgruppen-Kennung.                                                                             |
-
-**Ausgaben**
-
-| Name                            | Typ                                                   | Details                                                                                                                                                                                                  |
-| ------------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                              | [Text](../../../value-types.md#STRING)                | Seitenzugriffsgruppen-Kennung. Kann leer sein.                                                                                                                                                           |
-| Seiten-ID                       | [Text](../../../value-types.md#STRING)                | Seitenkennung. Kann leer sein.                                                                                                                                                                           |
-| Name                            | [Text](../../../value-types.md#STRING)                | Name dieser Gruppe. Kann leer sein.                                                                                                                                                                      |
-| IDs der Seitenzugriffs-Benutzer | Liste von [Text](../../../value-types.md#STRING)      | Seitenzugriffs-Benutzer-IDs. Kann leer sein.                                                                                                                                                             |
-| Externe Kennung                 | [Text](../../../value-types.md#STRING)                | Verknüpft die Gruppe mit einer externen Gruppe. Kann leer sein.                                                                                                                                          |
-| Metrik-IDs                      | Liste von [Text](../../../value-types.md#STRING)      | Metrik-IDs. Kann leer sein.                                                                                                                                                                              |
-| Komponenten-IDs                 | Liste von [Text](../../../value-types.md#STRING)      | Komponenten-IDs. Kann leer sein.                                                                                                                                                                         |
-| Erstellt am                     | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Erstellt am. Kann leer sein.                                                                                                                                                                             |
-| Aktualisiert am                 | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Aktualisiert am. Kann leer sein.                                                                                                                                                                         |
-| Roh-JSON                        | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Eine Seitenzugriffsgruppe aktualisieren {#statuspage-update-page-access-group}
 
 Eine Seitenzugriffsgruppe aktualisieren
 
-**Eingaben**
-
-| Name                                                 | Typ                                              | Pflicht | Details                                                                                                    |
-| ---------------------------------------------------- | ------------------------------------------------ | ------- | ---------------------------------------------------------------------------------------------------------- |
-| Verbindung                                           | [Text](../../../value-types.md#STRING)           | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Seiten-ID                                            | [Text](../../../value-types.md#STRING)           | Ja      | Seitenkennung.                                                                                             |
-| Seitenzugriffsgruppen-ID                             | [Text](../../../value-types.md#STRING)           | Ja      | Seitenzugriffsgruppen-Kennung.                                                                             |
-| Name der Seitenzugriffsgruppe                        | [Text](../../../value-types.md#STRING)           | Nein    | Name dieser Gruppe.                                                                                        |
-| Externe Kennung der Seitenzugriffsgruppe             | [Text](../../../value-types.md#STRING)           | Nein    | Verknüpft die Gruppe mit einer externen Gruppe.                                                            |
-| Komponenten-IDs der Seitenzugriffsgruppe             | Liste von [Text](../../../value-types.md#STRING) | Nein    | Komponenten-IDs der Seitenzugriffsgruppe. Maximale Länge: 500 Zeichen. Höchstens 100 Einträge.             |
-| Metrik-IDs der Seitenzugriffsgruppe                  | Liste von [Text](../../../value-types.md#STRING) | Nein    | Metrik-IDs der Seitenzugriffsgruppe. Maximale Länge: 500 Zeichen. Höchstens 100 Einträge.                  |
-| Seitenzugriffs-Benutzer-IDs der Seitenzugriffsgruppe | Liste von [Text](../../../value-types.md#STRING) | Nein    | Seitenzugriffs-Benutzer-IDs der Seitenzugriffsgruppe. Maximale Länge: 500 Zeichen. Höchstens 100 Einträge. |
-
-**Ausgaben**
-
-| Name                            | Typ                                                   | Details                                                                                                                                                                                                  |
-| ------------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                              | [Text](../../../value-types.md#STRING)                | Seitenzugriffsgruppen-Kennung. Kann leer sein.                                                                                                                                                           |
-| Seiten-ID                       | [Text](../../../value-types.md#STRING)                | Seitenkennung. Kann leer sein.                                                                                                                                                                           |
-| Name                            | [Text](../../../value-types.md#STRING)                | Name dieser Gruppe. Kann leer sein.                                                                                                                                                                      |
-| IDs der Seitenzugriffs-Benutzer | Liste von [Text](../../../value-types.md#STRING)      | Seitenzugriffs-Benutzer-IDs. Kann leer sein.                                                                                                                                                             |
-| Externe Kennung                 | [Text](../../../value-types.md#STRING)                | Verknüpft die Gruppe mit einer externen Gruppe. Kann leer sein.                                                                                                                                          |
-| Metrik-IDs                      | Liste von [Text](../../../value-types.md#STRING)      | Metrik-IDs. Kann leer sein.                                                                                                                                                                              |
-| Komponenten-IDs                 | Liste von [Text](../../../value-types.md#STRING)      | Komponenten-IDs. Kann leer sein.                                                                                                                                                                         |
-| Erstellt am                     | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Erstellt am. Kann leer sein.                                                                                                                                                                             |
-| Aktualisiert am                 | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Aktualisiert am. Kann leer sein.                                                                                                                                                                         |
-| Roh-JSON                        | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Komponenten einer Seitenzugriffsgruppe auflisten {#statuspage-list-page-access-group-components}
 
 Komponenten einer Seitenzugriffsgruppe auflisten
-
-**Eingaben**
-
-| Name                     | Typ                                         | Pflicht | Details                                                                                                                                                                                                                                  |
-| ------------------------ | ------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung               | [Text](../../../value-types.md#STRING)      | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                                                               |
-| Seiten-ID                | [Text](../../../value-types.md#STRING)      | Ja      | Seitenkennung.                                                                                                                                                                                                                           |
-| Seitenzugriffsgruppen-ID | [Text](../../../value-types.md#STRING)      | Ja      | Seitenzugriffsgruppen-Kennung.                                                                                                                                                                                                           |
-| Seite                    | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Seiten-Offset, der abgerufen werden soll. Ab dem 28. Februar 2023 gibt dieser Endpunkt paginierte Daten zurück, auch wenn dieser Abfrageparameter nicht angegeben wird.                                                                  |
-| Pro Seite                | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Anzahl der Ergebnisse, die pro Seite zurückgegeben werden. Ab dem 28. Februar 2023 gilt ein Standard- und Höchstlimit von 100, und dieser Endpunkt gibt paginierte Daten zurück, auch wenn dieser Abfrageparameter nicht angegeben wird. |
-
-**Ausgaben**
-
-| Name     | Typ                                                                             | Details                                                                                                                                                                                                  |
-| -------- | ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Einträge | Liste von [Statuspage-Komponente](../../../value-types.md#statuspage-Component) | Einträge.                                                                                                                                                                                                |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                          | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Komponenten zu einer Seitenzugriffsgruppe hinzufügen (PUT) {#statuspage-add-page-access-group-components-put}
 
 Komponenten zu einer Seitenzugriffsgruppe hinzufügen
 
-**Eingaben**
-
-| Name                     | Typ                                              | Pflicht | Details                                                                                                    |
-| ------------------------ | ------------------------------------------------ | ------- | ---------------------------------------------------------------------------------------------------------- |
-| Verbindung               | [Text](../../../value-types.md#STRING)           | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Seiten-ID                | [Text](../../../value-types.md#STRING)           | Ja      | Seitenkennung.                                                                                             |
-| Seitenzugriffsgruppen-ID | [Text](../../../value-types.md#STRING)           | Ja      | Seitenzugriffsgruppen-Kennung.                                                                             |
-| Komponenten-IDs          | Liste von [Text](../../../value-types.md#STRING) | Nein    | Liste der Komponentenkennungen. Maximale Länge: 500 Zeichen. Höchstens 100 Einträge.                       |
-
-**Ausgaben**
-
-| Name                            | Typ                                                   | Details                                                                                                                                                                                                  |
-| ------------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                              | [Text](../../../value-types.md#STRING)                | Seitenzugriffsgruppen-Kennung. Kann leer sein.                                                                                                                                                           |
-| Seiten-ID                       | [Text](../../../value-types.md#STRING)                | Seitenkennung. Kann leer sein.                                                                                                                                                                           |
-| Name                            | [Text](../../../value-types.md#STRING)                | Name dieser Gruppe. Kann leer sein.                                                                                                                                                                      |
-| IDs der Seitenzugriffs-Benutzer | Liste von [Text](../../../value-types.md#STRING)      | Seitenzugriffs-Benutzer-IDs. Kann leer sein.                                                                                                                                                             |
-| Externe Kennung                 | [Text](../../../value-types.md#STRING)                | Verknüpft die Gruppe mit einer externen Gruppe. Kann leer sein.                                                                                                                                          |
-| Metrik-IDs                      | Liste von [Text](../../../value-types.md#STRING)      | Metrik-IDs. Kann leer sein.                                                                                                                                                                              |
-| Komponenten-IDs                 | Liste von [Text](../../../value-types.md#STRING)      | Komponenten-IDs. Kann leer sein.                                                                                                                                                                         |
-| Erstellt am                     | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Erstellt am. Kann leer sein.                                                                                                                                                                             |
-| Aktualisiert am                 | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Aktualisiert am. Kann leer sein.                                                                                                                                                                         |
-| Roh-JSON                        | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Komponenten einer Seitenzugriffsgruppe ersetzen {#statuspage-replace-page-access-group-components}
 
 Komponenten einer Seitenzugriffsgruppe ersetzen
-
-**Eingaben**
-
-| Name                     | Typ                                              | Pflicht | Details                                                                                                                           |
-| ------------------------ | ------------------------------------------------ | ------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung               | [Text](../../../value-types.md#STRING)           | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                        |
-| Seiten-ID                | [Text](../../../value-types.md#STRING)           | Ja      | Seitenkennung.                                                                                                                    |
-| Seitenzugriffsgruppen-ID | [Text](../../../value-types.md#STRING)           | Ja      | Seitenzugriffsgruppen-Kennung.                                                                                                    |
-| Komponenten-IDs          | Liste von [Text](../../../value-types.md#STRING) | Ja      | Liste der Komponentencodes, die für die Seitenzugriffsgruppe gesetzt werden. Maximale Länge: 500 Zeichen. Höchstens 100 Einträge. |
-
-**Ausgaben**
-
-| Name                            | Typ                                                   | Details                                                                                                                                                                                                  |
-| ------------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                              | [Text](../../../value-types.md#STRING)                | Seitenzugriffsgruppen-Kennung. Kann leer sein.                                                                                                                                                           |
-| Seiten-ID                       | [Text](../../../value-types.md#STRING)                | Seitenkennung. Kann leer sein.                                                                                                                                                                           |
-| Name                            | [Text](../../../value-types.md#STRING)                | Name dieser Gruppe. Kann leer sein.                                                                                                                                                                      |
-| IDs der Seitenzugriffs-Benutzer | Liste von [Text](../../../value-types.md#STRING)      | Seitenzugriffs-Benutzer-IDs. Kann leer sein.                                                                                                                                                             |
-| Externe Kennung                 | [Text](../../../value-types.md#STRING)                | Verknüpft die Gruppe mit einer externen Gruppe. Kann leer sein.                                                                                                                                          |
-| Metrik-IDs                      | Liste von [Text](../../../value-types.md#STRING)      | Metrik-IDs. Kann leer sein.                                                                                                                                                                              |
-| Komponenten-IDs                 | Liste von [Text](../../../value-types.md#STRING)      | Komponenten-IDs. Kann leer sein.                                                                                                                                                                         |
-| Erstellt am                     | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Erstellt am. Kann leer sein.                                                                                                                                                                             |
-| Aktualisiert am                 | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Aktualisiert am. Kann leer sein.                                                                                                                                                                         |
-| Roh-JSON                        | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Komponenten zu einer Seitenzugriffsgruppe hinzufügen {#statuspage-add-page-access-group-components}
 
 Komponenten zu einer Seitenzugriffsgruppe hinzufügen
 
-**Eingaben**
-
-| Name                     | Typ                                              | Pflicht | Details                                                                                                    |
-| ------------------------ | ------------------------------------------------ | ------- | ---------------------------------------------------------------------------------------------------------- |
-| Verbindung               | [Text](../../../value-types.md#STRING)           | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Seiten-ID                | [Text](../../../value-types.md#STRING)           | Ja      | Seitenkennung.                                                                                             |
-| Seitenzugriffsgruppen-ID | [Text](../../../value-types.md#STRING)           | Ja      | Seitenzugriffsgruppen-Kennung.                                                                             |
-| Komponenten-IDs          | Liste von [Text](../../../value-types.md#STRING) | Nein    | Liste der Komponentenkennungen. Maximale Länge: 500 Zeichen. Höchstens 100 Einträge.                       |
-
-**Ausgaben**
-
-| Name                            | Typ                                                   | Details                                                                                                                                                                                                  |
-| ------------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                              | [Text](../../../value-types.md#STRING)                | Seitenzugriffsgruppen-Kennung. Kann leer sein.                                                                                                                                                           |
-| Seiten-ID                       | [Text](../../../value-types.md#STRING)                | Seitenkennung. Kann leer sein.                                                                                                                                                                           |
-| Name                            | [Text](../../../value-types.md#STRING)                | Name dieser Gruppe. Kann leer sein.                                                                                                                                                                      |
-| IDs der Seitenzugriffs-Benutzer | Liste von [Text](../../../value-types.md#STRING)      | Seitenzugriffs-Benutzer-IDs. Kann leer sein.                                                                                                                                                             |
-| Externe Kennung                 | [Text](../../../value-types.md#STRING)                | Verknüpft die Gruppe mit einer externen Gruppe. Kann leer sein.                                                                                                                                          |
-| Metrik-IDs                      | Liste von [Text](../../../value-types.md#STRING)      | Metrik-IDs. Kann leer sein.                                                                                                                                                                              |
-| Komponenten-IDs                 | Liste von [Text](../../../value-types.md#STRING)      | Komponenten-IDs. Kann leer sein.                                                                                                                                                                         |
-| Erstellt am                     | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Erstellt am. Kann leer sein.                                                                                                                                                                             |
-| Aktualisiert am                 | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Aktualisiert am. Kann leer sein.                                                                                                                                                                         |
-| Roh-JSON                        | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Eine Komponente aus einer Seitenzugriffsgruppe entfernen {#statuspage-remove-page-access-group-component}
 
 Destruktiv: Eine Komponente aus einer Seitenzugriffsgruppe entfernen
-
-**Eingaben**
-
-| Name                     | Typ                                    | Pflicht | Details                                                                                                    |
-| ------------------------ | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------- |
-| Verbindung               | [Text](../../../value-types.md#STRING) | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Seiten-ID                | [Text](../../../value-types.md#STRING) | Ja      | Seitenkennung.                                                                                             |
-| Seitenzugriffsgruppen-ID | [Text](../../../value-types.md#STRING) | Ja      | Seitenzugriffsgruppen-Kennung.                                                                             |
-| Komponenten-ID           | [Text](../../../value-types.md#STRING) | Ja      | Komponentenkennung.                                                                                        |
-
-**Ausgaben**
-
-| Name                            | Typ                                                   | Details                                                                                                                                                                                                  |
-| ------------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                              | [Text](../../../value-types.md#STRING)                | Seitenzugriffsgruppen-Kennung. Kann leer sein.                                                                                                                                                           |
-| Seiten-ID                       | [Text](../../../value-types.md#STRING)                | Seitenkennung. Kann leer sein.                                                                                                                                                                           |
-| Name                            | [Text](../../../value-types.md#STRING)                | Name dieser Gruppe. Kann leer sein.                                                                                                                                                                      |
-| IDs der Seitenzugriffs-Benutzer | Liste von [Text](../../../value-types.md#STRING)      | Seitenzugriffs-Benutzer-IDs. Kann leer sein.                                                                                                                                                             |
-| Externe Kennung                 | [Text](../../../value-types.md#STRING)                | Verknüpft die Gruppe mit einer externen Gruppe. Kann leer sein.                                                                                                                                          |
-| Metrik-IDs                      | Liste von [Text](../../../value-types.md#STRING)      | Metrik-IDs. Kann leer sein.                                                                                                                                                                              |
-| Komponenten-IDs                 | Liste von [Text](../../../value-types.md#STRING)      | Komponenten-IDs. Kann leer sein.                                                                                                                                                                         |
-| Erstellt am                     | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Erstellt am. Kann leer sein.                                                                                                                                                                             |
-| Aktualisiert am                 | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Aktualisiert am. Kann leer sein.                                                                                                                                                                         |
-| Roh-JSON                        | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Liste der Seitenzugriffs-Benutzer abrufen {#statuspage-list-page-access-users}
 
 Liste der Seitenzugriffs-Benutzer abrufen
 
-**Eingaben**
-
-| Name       | Typ                                         | Pflicht | Details                                                                                                                                                                                                                                  |
-| ---------- | ------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING)      | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                                                               |
-| Seiten-ID  | [Text](../../../value-types.md#STRING)      | Ja      | Seitenkennung.                                                                                                                                                                                                                           |
-| E-Mail     | [Text](../../../value-types.md#STRING)      | Nein    | E-Mail-Adresse, nach der gesucht wird.                                                                                                                                                                                                   |
-| Seite      | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Seiten-Offset, der abgerufen werden soll. Ab dem 28. Februar 2023 gibt dieser Endpunkt paginierte Daten zurück, auch wenn dieser Abfrageparameter nicht angegeben wird.                                                                  |
-| Pro Seite  | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Anzahl der Ergebnisse, die pro Seite zurückgegeben werden. Ab dem 28. Februar 2023 gilt ein Standard- und Höchstlimit von 100, und dieser Endpunkt gibt paginierte Daten zurück, auch wenn dieser Abfrageparameter nicht angegeben wird. |
-
-**Ausgaben**
-
-| Name     | Typ                                                                                    | Details                                                                                                                                                                                                  |
-| -------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Einträge | Liste von [Seitenzugriffs-Benutzer](../../../value-types.md#statuspage-PageAccessUser) | Einträge.                                                                                                                                                                                                |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                                 | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Einen Seitenzugriffs-Benutzer hinzufügen {#statuspage-add-page-access-user}
 
 Einen Seitenzugriffs-Benutzer hinzufügen
-
-**Eingaben**
-
-| Name                                                   | Typ                                              | Pflicht | Details                                                                                                      |
-| ------------------------------------------------------ | ------------------------------------------------ | ------- | ------------------------------------------------------------------------------------------------------------ |
-| Verbindung                                             | [Text](../../../value-types.md#STRING)           | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.   |
-| Seiten-ID                                              | [Text](../../../value-types.md#STRING)           | Ja      | Seitenkennung.                                                                                               |
-| Externer Login des Seitenzugriffs-Benutzers            | [Text](../../../value-types.md#STRING)           | Nein    | IDP-Login-Benutzer-ID. Der Schlüssel ist typischerweise "uid".                                               |
-| E-Mail des Seitenzugriffs-Benutzers                    | [Text](../../../value-types.md#STRING)           | Nein    | E-Mail des Seitenzugriffs-Benutzers.                                                                         |
-| Seitenzugriffsgruppen-IDs des Seitenzugriffs-Benutzers | Liste von [Text](../../../value-types.md#STRING) | Nein    | Seitenzugriffsgruppen-IDs des Seitenzugriffs-Benutzers. Maximale Länge: 500 Zeichen. Höchstens 100 Einträge. |
-| Seitenzugriffs-Benutzer abonniert Komponenten          | [Ja/Nein](../../../value-types.md#BOOLEAN)       | Nein    | Seitenzugriffs-Benutzer abonniert Komponenten.                                                               |
-
-**Ausgaben**
-
-| Name                      | Typ                                                   | Details                                                                                                                                                                                                  |
-| ------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                        | [Text](../../../value-types.md#STRING)                | Seitenzugriffs-Benutzerkennung. Kann leer sein.                                                                                                                                                          |
-| Seiten-ID                 | [Text](../../../value-types.md#STRING)                | Seiten-ID. Kann leer sein.                                                                                                                                                                               |
-| E-Mail                    | [Text](../../../value-types.md#STRING)                | E-Mail. Kann leer sein.                                                                                                                                                                                  |
-| Externer Login            | [Text](../../../value-types.md#STRING)                | IDP-Login-Benutzer-ID. Der Schlüssel ist typischerweise "uid". Kann leer sein.                                                                                                                           |
-| Seitenzugriffsgruppen-ID  | [Text](../../../value-types.md#STRING)                | Seitenzugriffsgruppen-ID. Kann leer sein.                                                                                                                                                                |
-| Seitenzugriffsgruppen-IDs | Liste von [Text](../../../value-types.md#STRING)      | Seitenzugriffsgruppen-IDs. Kann leer sein.                                                                                                                                                               |
-| Erstellt am               | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Erstellt am. Kann leer sein.                                                                                                                                                                             |
-| Aktualisiert am           | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Aktualisiert am. Kann leer sein.                                                                                                                                                                         |
-| Roh-JSON                  | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Seitenzugriffs-Benutzer abrufen {#statuspage-get-page-access-user}
 
 Seitenzugriffs-Benutzer abrufen
 
-**Eingaben**
-
-| Name                       | Typ                                    | Pflicht | Details                                                                                                    |
-| -------------------------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------- |
-| Verbindung                 | [Text](../../../value-types.md#STRING) | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Seiten-ID                  | [Text](../../../value-types.md#STRING) | Ja      | Seitenkennung.                                                                                             |
-| Seitenzugriffs-Benutzer-ID | [Text](../../../value-types.md#STRING) | Ja      | Seitenzugriffs-Benutzerkennung.                                                                            |
-
-**Ausgaben**
-
-| Name                      | Typ                                                   | Details                                                                                                                                                                                                  |
-| ------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                        | [Text](../../../value-types.md#STRING)                | Seitenzugriffs-Benutzerkennung. Kann leer sein.                                                                                                                                                          |
-| Seiten-ID                 | [Text](../../../value-types.md#STRING)                | Seiten-ID. Kann leer sein.                                                                                                                                                                               |
-| E-Mail                    | [Text](../../../value-types.md#STRING)                | E-Mail. Kann leer sein.                                                                                                                                                                                  |
-| Externer Login            | [Text](../../../value-types.md#STRING)                | IDP-Login-Benutzer-ID. Der Schlüssel ist typischerweise "uid". Kann leer sein.                                                                                                                           |
-| Seitenzugriffsgruppen-ID  | [Text](../../../value-types.md#STRING)                | Seitenzugriffsgruppen-ID. Kann leer sein.                                                                                                                                                                |
-| Seitenzugriffsgruppen-IDs | Liste von [Text](../../../value-types.md#STRING)      | Seitenzugriffsgruppen-IDs. Kann leer sein.                                                                                                                                                               |
-| Erstellt am               | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Erstellt am. Kann leer sein.                                                                                                                                                                             |
-| Aktualisiert am           | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Aktualisiert am. Kann leer sein.                                                                                                                                                                         |
-| Roh-JSON                  | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Seitenzugriffs-Benutzer aktualisieren (PUT) {#statuspage-update-page-access-user-put}
 
 Seitenzugriffs-Benutzer aktualisieren
-
-**Eingaben**
-
-| Name                       | Typ                                    | Pflicht | Details                                                                                                    |
-| -------------------------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------- |
-| Verbindung                 | [Text](../../../value-types.md#STRING) | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Seiten-ID                  | [Text](../../../value-types.md#STRING) | Ja      | Seitenkennung.                                                                                             |
-| Seitenzugriffs-Benutzer-ID | [Text](../../../value-types.md#STRING) | Ja      | Seitenzugriffs-Benutzerkennung.                                                                            |
-
-**Ausgaben**
-
-| Name                      | Typ                                                   | Details                                                                                                                                                                                                  |
-| ------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                        | [Text](../../../value-types.md#STRING)                | Seitenzugriffs-Benutzerkennung. Kann leer sein.                                                                                                                                                          |
-| Seiten-ID                 | [Text](../../../value-types.md#STRING)                | Seiten-ID. Kann leer sein.                                                                                                                                                                               |
-| E-Mail                    | [Text](../../../value-types.md#STRING)                | E-Mail. Kann leer sein.                                                                                                                                                                                  |
-| Externer Login            | [Text](../../../value-types.md#STRING)                | IDP-Login-Benutzer-ID. Der Schlüssel ist typischerweise "uid". Kann leer sein.                                                                                                                           |
-| Seitenzugriffsgruppen-ID  | [Text](../../../value-types.md#STRING)                | Seitenzugriffsgruppen-ID. Kann leer sein.                                                                                                                                                                |
-| Seitenzugriffsgruppen-IDs | Liste von [Text](../../../value-types.md#STRING)      | Seitenzugriffsgruppen-IDs. Kann leer sein.                                                                                                                                                               |
-| Erstellt am               | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Erstellt am. Kann leer sein.                                                                                                                                                                             |
-| Aktualisiert am           | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Aktualisiert am. Kann leer sein.                                                                                                                                                                         |
-| Roh-JSON                  | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Seitenzugriffs-Benutzer löschen {#statuspage-delete-page-access-user}
 
 Destruktiv: Seitenzugriffs-Benutzer löschen
 
-**Eingaben**
-
-| Name                       | Typ                                    | Pflicht | Details                                                                                                    |
-| -------------------------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------- |
-| Verbindung                 | [Text](../../../value-types.md#STRING) | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Seiten-ID                  | [Text](../../../value-types.md#STRING) | Ja      | Seitenkennung.                                                                                             |
-| Seitenzugriffs-Benutzer-ID | [Text](../../../value-types.md#STRING) | Ja      | Seitenzugriffs-Benutzerkennung.                                                                            |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                                               |
-| -------- | ------------------------------------------ | --------------------------------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob der Aufruf durchgegangen ist. Die Aktion schlägt fehl, wenn nicht. |
-
 ### Seitenzugriffs-Benutzer aktualisieren {#statuspage-update-page-access-user}
 
 Seitenzugriffs-Benutzer aktualisieren
-
-**Eingaben**
-
-| Name                       | Typ                                    | Pflicht | Details                                                                                                    |
-| -------------------------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------- |
-| Verbindung                 | [Text](../../../value-types.md#STRING) | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Seiten-ID                  | [Text](../../../value-types.md#STRING) | Ja      | Seitenkennung.                                                                                             |
-| Seitenzugriffs-Benutzer-ID | [Text](../../../value-types.md#STRING) | Ja      | Seitenzugriffs-Benutzerkennung.                                                                            |
-
-**Ausgaben**
-
-| Name                      | Typ                                                   | Details                                                                                                                                                                                                  |
-| ------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                        | [Text](../../../value-types.md#STRING)                | Seitenzugriffs-Benutzerkennung. Kann leer sein.                                                                                                                                                          |
-| Seiten-ID                 | [Text](../../../value-types.md#STRING)                | Seiten-ID. Kann leer sein.                                                                                                                                                                               |
-| E-Mail                    | [Text](../../../value-types.md#STRING)                | E-Mail. Kann leer sein.                                                                                                                                                                                  |
-| Externer Login            | [Text](../../../value-types.md#STRING)                | IDP-Login-Benutzer-ID. Der Schlüssel ist typischerweise "uid". Kann leer sein.                                                                                                                           |
-| Seitenzugriffsgruppen-ID  | [Text](../../../value-types.md#STRING)                | Seitenzugriffsgruppen-ID. Kann leer sein.                                                                                                                                                                |
-| Seitenzugriffsgruppen-IDs | Liste von [Text](../../../value-types.md#STRING)      | Seitenzugriffsgruppen-IDs. Kann leer sein.                                                                                                                                                               |
-| Erstellt am               | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Erstellt am. Kann leer sein.                                                                                                                                                                             |
-| Aktualisiert am           | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Aktualisiert am. Kann leer sein.                                                                                                                                                                         |
-| Roh-JSON                  | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Komponenten eines Seitenzugriffs-Benutzers abrufen {#statuspage-list-page-access-user-components}
 
 Komponenten eines Seitenzugriffs-Benutzers abrufen
 
-**Eingaben**
-
-| Name                       | Typ                                         | Pflicht | Details                                                                                                                                                                                                                                  |
-| -------------------------- | ------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung                 | [Text](../../../value-types.md#STRING)      | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                                                               |
-| Seiten-ID                  | [Text](../../../value-types.md#STRING)      | Ja      | Seitenkennung.                                                                                                                                                                                                                           |
-| Seitenzugriffs-Benutzer-ID | [Text](../../../value-types.md#STRING)      | Ja      | Seitenzugriffs-Benutzerkennung.                                                                                                                                                                                                          |
-| Seite                      | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Seiten-Offset, der abgerufen werden soll. Ab dem 28. Februar 2023 gibt dieser Endpunkt paginierte Daten zurück, auch wenn dieser Abfrageparameter nicht angegeben wird.                                                                  |
-| Pro Seite                  | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Anzahl der Ergebnisse, die pro Seite zurückgegeben werden. Ab dem 28. Februar 2023 gilt ein Standard- und Höchstlimit von 100, und dieser Endpunkt gibt paginierte Daten zurück, auch wenn dieser Abfrageparameter nicht angegeben wird. |
-
-**Ausgaben**
-
-| Name     | Typ                                                                             | Details                                                                                                                                                                                                  |
-| -------- | ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Einträge | Liste von [Statuspage-Komponente](../../../value-types.md#statuspage-Component) | Einträge.                                                                                                                                                                                                |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                          | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Komponenten für einen Seitenzugriffs-Benutzer hinzufügen (PUT) {#statuspage-add-page-access-user-components-put}
 
 Komponenten für einen Seitenzugriffs-Benutzer hinzufügen
-
-**Eingaben**
-
-| Name                       | Typ                                              | Pflicht | Details                                                                                                        |
-| -------------------------- | ------------------------------------------------ | ------- | -------------------------------------------------------------------------------------------------------------- |
-| Verbindung                 | [Text](../../../value-types.md#STRING)           | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.     |
-| Seiten-ID                  | [Text](../../../value-types.md#STRING)           | Ja      | Seitenkennung.                                                                                                 |
-| Seitenzugriffs-Benutzer-ID | [Text](../../../value-types.md#STRING)           | Ja      | Seitenzugriffs-Benutzerkennung.                                                                                |
-| Komponenten-IDs            | Liste von [Text](../../../value-types.md#STRING) | Ja      | Liste der Komponentencodes, auf die Zugriff erlaubt wird. Maximale Länge: 500 Zeichen. Höchstens 100 Einträge. |
-
-**Ausgaben**
-
-| Name                      | Typ                                                   | Details                                                                                                                                                                                                  |
-| ------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                        | [Text](../../../value-types.md#STRING)                | Seitenzugriffs-Benutzerkennung. Kann leer sein.                                                                                                                                                          |
-| Seiten-ID                 | [Text](../../../value-types.md#STRING)                | Seiten-ID. Kann leer sein.                                                                                                                                                                               |
-| E-Mail                    | [Text](../../../value-types.md#STRING)                | E-Mail. Kann leer sein.                                                                                                                                                                                  |
-| Externer Login            | [Text](../../../value-types.md#STRING)                | IDP-Login-Benutzer-ID. Der Schlüssel ist typischerweise "uid". Kann leer sein.                                                                                                                           |
-| Seitenzugriffsgruppen-ID  | [Text](../../../value-types.md#STRING)                | Seitenzugriffsgruppen-ID. Kann leer sein.                                                                                                                                                                |
-| Seitenzugriffsgruppen-IDs | Liste von [Text](../../../value-types.md#STRING)      | Seitenzugriffsgruppen-IDs. Kann leer sein.                                                                                                                                                               |
-| Erstellt am               | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Erstellt am. Kann leer sein.                                                                                                                                                                             |
-| Aktualisiert am           | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Aktualisiert am. Kann leer sein.                                                                                                                                                                         |
-| Roh-JSON                  | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Komponenten für einen Seitenzugriffs-Benutzer ersetzen {#statuspage-replace-page-access-user-components}
 
 Komponenten für einen Seitenzugriffs-Benutzer ersetzen
 
-**Eingaben**
-
-| Name                       | Typ                                              | Pflicht | Details                                                                                                        |
-| -------------------------- | ------------------------------------------------ | ------- | -------------------------------------------------------------------------------------------------------------- |
-| Verbindung                 | [Text](../../../value-types.md#STRING)           | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.     |
-| Seiten-ID                  | [Text](../../../value-types.md#STRING)           | Ja      | Seitenkennung.                                                                                                 |
-| Seitenzugriffs-Benutzer-ID | [Text](../../../value-types.md#STRING)           | Ja      | Seitenzugriffs-Benutzerkennung.                                                                                |
-| Komponenten-IDs            | Liste von [Text](../../../value-types.md#STRING) | Ja      | Liste der Komponentencodes, auf die Zugriff erlaubt wird. Maximale Länge: 500 Zeichen. Höchstens 100 Einträge. |
-
-**Ausgaben**
-
-| Name                      | Typ                                                   | Details                                                                                                                                                                                                  |
-| ------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                        | [Text](../../../value-types.md#STRING)                | Seitenzugriffs-Benutzerkennung. Kann leer sein.                                                                                                                                                          |
-| Seiten-ID                 | [Text](../../../value-types.md#STRING)                | Seiten-ID. Kann leer sein.                                                                                                                                                                               |
-| E-Mail                    | [Text](../../../value-types.md#STRING)                | E-Mail. Kann leer sein.                                                                                                                                                                                  |
-| Externer Login            | [Text](../../../value-types.md#STRING)                | IDP-Login-Benutzer-ID. Der Schlüssel ist typischerweise "uid". Kann leer sein.                                                                                                                           |
-| Seitenzugriffsgruppen-ID  | [Text](../../../value-types.md#STRING)                | Seitenzugriffsgruppen-ID. Kann leer sein.                                                                                                                                                                |
-| Seitenzugriffsgruppen-IDs | Liste von [Text](../../../value-types.md#STRING)      | Seitenzugriffsgruppen-IDs. Kann leer sein.                                                                                                                                                               |
-| Erstellt am               | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Erstellt am. Kann leer sein.                                                                                                                                                                             |
-| Aktualisiert am           | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Aktualisiert am. Kann leer sein.                                                                                                                                                                         |
-| Roh-JSON                  | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Komponenten für einen Seitenzugriffs-Benutzer hinzufügen {#statuspage-add-page-access-user-components}
 
 Komponenten für einen Seitenzugriffs-Benutzer hinzufügen
-
-**Eingaben**
-
-| Name                       | Typ                                              | Pflicht | Details                                                                                                        |
-| -------------------------- | ------------------------------------------------ | ------- | -------------------------------------------------------------------------------------------------------------- |
-| Verbindung                 | [Text](../../../value-types.md#STRING)           | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.     |
-| Seiten-ID                  | [Text](../../../value-types.md#STRING)           | Ja      | Seitenkennung.                                                                                                 |
-| Seitenzugriffs-Benutzer-ID | [Text](../../../value-types.md#STRING)           | Ja      | Seitenzugriffs-Benutzerkennung.                                                                                |
-| Komponenten-IDs            | Liste von [Text](../../../value-types.md#STRING) | Ja      | Liste der Komponentencodes, auf die Zugriff erlaubt wird. Maximale Länge: 500 Zeichen. Höchstens 100 Einträge. |
-
-**Ausgaben**
-
-| Name                      | Typ                                                   | Details                                                                                                                                                                                                  |
-| ------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                        | [Text](../../../value-types.md#STRING)                | Seitenzugriffs-Benutzerkennung. Kann leer sein.                                                                                                                                                          |
-| Seiten-ID                 | [Text](../../../value-types.md#STRING)                | Seiten-ID. Kann leer sein.                                                                                                                                                                               |
-| E-Mail                    | [Text](../../../value-types.md#STRING)                | E-Mail. Kann leer sein.                                                                                                                                                                                  |
-| Externer Login            | [Text](../../../value-types.md#STRING)                | IDP-Login-Benutzer-ID. Der Schlüssel ist typischerweise "uid". Kann leer sein.                                                                                                                           |
-| Seitenzugriffsgruppen-ID  | [Text](../../../value-types.md#STRING)                | Seitenzugriffsgruppen-ID. Kann leer sein.                                                                                                                                                                |
-| Seitenzugriffsgruppen-IDs | Liste von [Text](../../../value-types.md#STRING)      | Seitenzugriffsgruppen-IDs. Kann leer sein.                                                                                                                                                               |
-| Erstellt am               | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Erstellt am. Kann leer sein.                                                                                                                                                                             |
-| Aktualisiert am           | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Aktualisiert am. Kann leer sein.                                                                                                                                                                         |
-| Roh-JSON                  | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Komponente für einen Seitenzugriffs-Benutzer entfernen {#statuspage-remove-page-access-user-component}
 
 Destruktiv: Komponente für einen Seitenzugriffs-Benutzer entfernen
 
-**Eingaben**
-
-| Name                       | Typ                                    | Pflicht | Details                                                                                                    |
-| -------------------------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------- |
-| Verbindung                 | [Text](../../../value-types.md#STRING) | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Seiten-ID                  | [Text](../../../value-types.md#STRING) | Ja      | Seitenkennung.                                                                                             |
-| Seitenzugriffs-Benutzer-ID | [Text](../../../value-types.md#STRING) | Ja      | Seitenzugriffs-Benutzerkennung.                                                                            |
-| Komponenten-ID             | [Text](../../../value-types.md#STRING) | Ja      | Komponentenkennung.                                                                                        |
-
-**Ausgaben**
-
-| Name                      | Typ                                                   | Details                                                                                                                                                                                                  |
-| ------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                        | [Text](../../../value-types.md#STRING)                | Seitenzugriffs-Benutzerkennung. Kann leer sein.                                                                                                                                                          |
-| Seiten-ID                 | [Text](../../../value-types.md#STRING)                | Seiten-ID. Kann leer sein.                                                                                                                                                                               |
-| E-Mail                    | [Text](../../../value-types.md#STRING)                | E-Mail. Kann leer sein.                                                                                                                                                                                  |
-| Externer Login            | [Text](../../../value-types.md#STRING)                | IDP-Login-Benutzer-ID. Der Schlüssel ist typischerweise "uid". Kann leer sein.                                                                                                                           |
-| Seitenzugriffsgruppen-ID  | [Text](../../../value-types.md#STRING)                | Seitenzugriffsgruppen-ID. Kann leer sein.                                                                                                                                                                |
-| Seitenzugriffsgruppen-IDs | Liste von [Text](../../../value-types.md#STRING)      | Seitenzugriffsgruppen-IDs. Kann leer sein.                                                                                                                                                               |
-| Erstellt am               | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Erstellt am. Kann leer sein.                                                                                                                                                                             |
-| Aktualisiert am           | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Aktualisiert am. Kann leer sein.                                                                                                                                                                         |
-| Roh-JSON                  | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Metriken eines Seitenzugriffs-Benutzers abrufen {#statuspage-list-page-access-user-metrics}
 
 Metriken eines Seitenzugriffs-Benutzers abrufen
-
-**Eingaben**
-
-| Name                       | Typ                                         | Pflicht | Details                                                                                                                                                                                                                                  |
-| -------------------------- | ------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung                 | [Text](../../../value-types.md#STRING)      | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                                                               |
-| Seiten-ID                  | [Text](../../../value-types.md#STRING)      | Ja      | Seitenkennung.                                                                                                                                                                                                                           |
-| Seitenzugriffs-Benutzer-ID | [Text](../../../value-types.md#STRING)      | Ja      | Seitenzugriffs-Benutzerkennung.                                                                                                                                                                                                          |
-| Seite                      | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Seiten-Offset, der abgerufen werden soll. Ab dem 28. Februar 2023 gibt dieser Endpunkt paginierte Daten zurück, auch wenn dieser Abfrageparameter nicht angegeben wird.                                                                  |
-| Pro Seite                  | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Anzahl der Ergebnisse, die pro Seite zurückgegeben werden. Ab dem 28. Februar 2023 gilt ein Standard- und Höchstlimit von 100, und dieser Endpunkt gibt paginierte Daten zurück, auch wenn dieser Abfrageparameter nicht angegeben wird. |
-
-**Ausgaben**
-
-| Name     | Typ                                                                      | Details                                                                                                                                                                                                  |
-| -------- | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Einträge | Liste von [Statuspage-Metrik](../../../value-types.md#statuspage-Metric) | Einträge.                                                                                                                                                                                                |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                   | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Metriken für einen Seitenzugriffs-Benutzer hinzufügen (PUT) {#statuspage-add-page-access-user-metrics-put}
 
 Metriken für einen Seitenzugriffs-Benutzer hinzufügen
 
-**Eingaben**
-
-| Name                       | Typ                                              | Pflicht | Details                                                                                                    |
-| -------------------------- | ------------------------------------------------ | ------- | ---------------------------------------------------------------------------------------------------------- |
-| Verbindung                 | [Text](../../../value-types.md#STRING)           | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Seiten-ID                  | [Text](../../../value-types.md#STRING)           | Ja      | Seitenkennung.                                                                                             |
-| Seitenzugriffs-Benutzer-ID | [Text](../../../value-types.md#STRING)           | Ja      | Seitenzugriffs-Benutzerkennung.                                                                            |
-| Metrik-IDs                 | Liste von [Text](../../../value-types.md#STRING) | Ja      | Liste der hinzuzufügenden Metriken. Maximale Länge: 500 Zeichen. Höchstens 100 Einträge.                   |
-
-**Ausgaben**
-
-| Name                      | Typ                                                   | Details                                                                                                                                                                                                  |
-| ------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                        | [Text](../../../value-types.md#STRING)                | Seitenzugriffs-Benutzerkennung. Kann leer sein.                                                                                                                                                          |
-| Seiten-ID                 | [Text](../../../value-types.md#STRING)                | Seiten-ID. Kann leer sein.                                                                                                                                                                               |
-| E-Mail                    | [Text](../../../value-types.md#STRING)                | E-Mail. Kann leer sein.                                                                                                                                                                                  |
-| Externer Login            | [Text](../../../value-types.md#STRING)                | IDP-Login-Benutzer-ID. Der Schlüssel ist typischerweise "uid". Kann leer sein.                                                                                                                           |
-| Seitenzugriffsgruppen-ID  | [Text](../../../value-types.md#STRING)                | Seitenzugriffsgruppen-ID. Kann leer sein.                                                                                                                                                                |
-| Seitenzugriffsgruppen-IDs | Liste von [Text](../../../value-types.md#STRING)      | Seitenzugriffsgruppen-IDs. Kann leer sein.                                                                                                                                                               |
-| Erstellt am               | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Erstellt am. Kann leer sein.                                                                                                                                                                             |
-| Aktualisiert am           | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Aktualisiert am. Kann leer sein.                                                                                                                                                                         |
-| Roh-JSON                  | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Metriken für einen Seitenzugriffs-Benutzer ersetzen {#statuspage-replace-page-access-user-metrics}
 
 Metriken für einen Seitenzugriffs-Benutzer ersetzen
-
-**Eingaben**
-
-| Name                       | Typ                                              | Pflicht | Details                                                                                                    |
-| -------------------------- | ------------------------------------------------ | ------- | ---------------------------------------------------------------------------------------------------------- |
-| Verbindung                 | [Text](../../../value-types.md#STRING)           | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Seiten-ID                  | [Text](../../../value-types.md#STRING)           | Ja      | Seitenkennung.                                                                                             |
-| Seitenzugriffs-Benutzer-ID | [Text](../../../value-types.md#STRING)           | Ja      | Seitenzugriffs-Benutzerkennung.                                                                            |
-| Metrik-IDs                 | Liste von [Text](../../../value-types.md#STRING) | Ja      | Liste der hinzuzufügenden Metriken. Maximale Länge: 500 Zeichen. Höchstens 100 Einträge.                   |
-
-**Ausgaben**
-
-| Name                      | Typ                                                   | Details                                                                                                                                                                                                  |
-| ------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                        | [Text](../../../value-types.md#STRING)                | Seitenzugriffs-Benutzerkennung. Kann leer sein.                                                                                                                                                          |
-| Seiten-ID                 | [Text](../../../value-types.md#STRING)                | Seiten-ID. Kann leer sein.                                                                                                                                                                               |
-| E-Mail                    | [Text](../../../value-types.md#STRING)                | E-Mail. Kann leer sein.                                                                                                                                                                                  |
-| Externer Login            | [Text](../../../value-types.md#STRING)                | IDP-Login-Benutzer-ID. Der Schlüssel ist typischerweise "uid". Kann leer sein.                                                                                                                           |
-| Seitenzugriffsgruppen-ID  | [Text](../../../value-types.md#STRING)                | Seitenzugriffsgruppen-ID. Kann leer sein.                                                                                                                                                                |
-| Seitenzugriffsgruppen-IDs | Liste von [Text](../../../value-types.md#STRING)      | Seitenzugriffsgruppen-IDs. Kann leer sein.                                                                                                                                                               |
-| Erstellt am               | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Erstellt am. Kann leer sein.                                                                                                                                                                             |
-| Aktualisiert am           | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Aktualisiert am. Kann leer sein.                                                                                                                                                                         |
-| Roh-JSON                  | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Metriken für einen Seitenzugriffs-Benutzer hinzufügen {#statuspage-add-page-access-user-metrics}
 
 Metriken für einen Seitenzugriffs-Benutzer hinzufügen
 
-**Eingaben**
-
-| Name                       | Typ                                              | Pflicht | Details                                                                                                    |
-| -------------------------- | ------------------------------------------------ | ------- | ---------------------------------------------------------------------------------------------------------- |
-| Verbindung                 | [Text](../../../value-types.md#STRING)           | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Seiten-ID                  | [Text](../../../value-types.md#STRING)           | Ja      | Seitenkennung.                                                                                             |
-| Seitenzugriffs-Benutzer-ID | [Text](../../../value-types.md#STRING)           | Ja      | Seitenzugriffs-Benutzerkennung.                                                                            |
-| Metrik-IDs                 | Liste von [Text](../../../value-types.md#STRING) | Ja      | Liste der hinzuzufügenden Metriken. Maximale Länge: 500 Zeichen. Höchstens 100 Einträge.                   |
-
-**Ausgaben**
-
-| Name                      | Typ                                                   | Details                                                                                                                                                                                                  |
-| ------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                        | [Text](../../../value-types.md#STRING)                | Seitenzugriffs-Benutzerkennung. Kann leer sein.                                                                                                                                                          |
-| Seiten-ID                 | [Text](../../../value-types.md#STRING)                | Seiten-ID. Kann leer sein.                                                                                                                                                                               |
-| E-Mail                    | [Text](../../../value-types.md#STRING)                | E-Mail. Kann leer sein.                                                                                                                                                                                  |
-| Externer Login            | [Text](../../../value-types.md#STRING)                | IDP-Login-Benutzer-ID. Der Schlüssel ist typischerweise "uid". Kann leer sein.                                                                                                                           |
-| Seitenzugriffsgruppen-ID  | [Text](../../../value-types.md#STRING)                | Seitenzugriffsgruppen-ID. Kann leer sein.                                                                                                                                                                |
-| Seitenzugriffsgruppen-IDs | Liste von [Text](../../../value-types.md#STRING)      | Seitenzugriffsgruppen-IDs. Kann leer sein.                                                                                                                                                               |
-| Erstellt am               | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Erstellt am. Kann leer sein.                                                                                                                                                                             |
-| Aktualisiert am           | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Aktualisiert am. Kann leer sein.                                                                                                                                                                         |
-| Roh-JSON                  | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Metrik für einen Seitenzugriffs-Benutzer löschen {#statuspage-remove-page-access-user-metric}
 
 Destruktiv: Metrik für einen Seitenzugriffs-Benutzer löschen
-
-**Eingaben**
-
-| Name                       | Typ                                    | Pflicht | Details                                                                                                    |
-| -------------------------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------- |
-| Verbindung                 | [Text](../../../value-types.md#STRING) | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Seiten-ID                  | [Text](../../../value-types.md#STRING) | Ja      | Seitenkennung.                                                                                             |
-| Seitenzugriffs-Benutzer-ID | [Text](../../../value-types.md#STRING) | Ja      | Seitenzugriffs-Benutzerkennung.                                                                            |
-| Metrik-ID                  | [Text](../../../value-types.md#STRING) | Ja      | Kennung der angefragten Metrik.                                                                            |
-
-**Ausgaben**
-
-| Name                      | Typ                                                   | Details                                                                                                                                                                                                  |
-| ------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                        | [Text](../../../value-types.md#STRING)                | Seitenzugriffs-Benutzerkennung. Kann leer sein.                                                                                                                                                          |
-| Seiten-ID                 | [Text](../../../value-types.md#STRING)                | Seiten-ID. Kann leer sein.                                                                                                                                                                               |
-| E-Mail                    | [Text](../../../value-types.md#STRING)                | E-Mail. Kann leer sein.                                                                                                                                                                                  |
-| Externer Login            | [Text](../../../value-types.md#STRING)                | IDP-Login-Benutzer-ID. Der Schlüssel ist typischerweise "uid". Kann leer sein.                                                                                                                           |
-| Seitenzugriffsgruppen-ID  | [Text](../../../value-types.md#STRING)                | Seitenzugriffsgruppen-ID. Kann leer sein.                                                                                                                                                                |
-| Seitenzugriffsgruppen-IDs | Liste von [Text](../../../value-types.md#STRING)      | Seitenzugriffsgruppen-IDs. Kann leer sein.                                                                                                                                                               |
-| Erstellt am               | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Erstellt am. Kann leer sein.                                                                                                                                                                             |
-| Aktualisiert am           | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Aktualisiert am. Kann leer sein.                                                                                                                                                                         |
-| Roh-JSON                  | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Status-Embed-Einstellungen abrufen {#statuspage-get-status-embed-config}
 
 Liest, wie das Status-Embed für deine eigene Website aussieht: Position und Farben.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                             |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.          |
-| Seiten-ID  | [Text](../../../value-types.md#STRING) | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten. |
-
-**Ausgaben**
-
-| Name                    | Typ                                    | Details                                                                                                                                                                                                  |
-| ----------------------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Seiten-ID               | [Text](../../../value-types.md#STRING) | Die ID der Statusseite, zu der das Status-Embed gehört. Kann leer sein.                                                                                                                                  |
-| Position                | [Text](../../../value-types.md#STRING) | Wo das Embed auf deiner Website sitzt. Kann leer sein.                                                                                                                                                   |
-| Hintergrund bei Vorfall | [Text](../../../value-types.md#STRING) | Die Hintergrundfarbe bei einem Vorfall, als Hex-Code. Kann leer sein.                                                                                                                                    |
-| Textfarbe bei Vorfall   | [Text](../../../value-types.md#STRING) | Die Textfarbe bei einem Vorfall, als Hex-Code. Kann leer sein.                                                                                                                                           |
-| Hintergrund bei Wartung | [Text](../../../value-types.md#STRING) | Die Hintergrundfarbe bei einer Wartung, als Hex-Code. Kann leer sein.                                                                                                                                    |
-| Textfarbe bei Wartung   | [Text](../../../value-types.md#STRING) | Die Textfarbe bei einer Wartung, als Hex-Code. Kann leer sein.                                                                                                                                           |
-| Roh-JSON                | [Text](../../../value-types.md#STRING) | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Einstellungen der Status-Embed-Konfiguration aktualisieren (PUT) {#statuspage-update-status-embed-config-put}
 
 Einstellungen der Status-Embed-Konfiguration aktualisieren
-
-**Eingaben**
-
-| Name                                                        | Typ                                    | Pflicht | Details                                                                                                    |
-| ----------------------------------------------------------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------- |
-| Verbindung                                                  | [Text](../../../value-types.md#STRING) | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Seiten-ID                                                   | [Text](../../../value-types.md#STRING) | Ja      | Seitenkennung.                                                                                             |
-| Position der Status-Embed-Konfiguration                     | [Text](../../../value-types.md#STRING) | Nein    | Ecke, in der das Status-Embed-iframe auf der Seite erscheint.                                              |
-| Hintergrundfarbe bei Vorfall der Status-Embed-Konfiguration | [Text](../../../value-types.md#STRING) | Nein    | Farbe des Hintergrunds des Status-Embed-iframes bei Anzeige eines Vorfalls.                                |
-| Textfarbe bei Vorfall der Status-Embed-Konfiguration        | [Text](../../../value-types.md#STRING) | Nein    | Farbe des Texts des Status-Embed-iframes bei Anzeige eines Vorfalls.                                       |
-| Hintergrundfarbe bei Wartung der Status-Embed-Konfiguration | [Text](../../../value-types.md#STRING) | Nein    | Farbe des Hintergrunds des Status-Embed-iframes bei Anzeige einer Wartung.                                 |
-| Textfarbe bei Wartung der Status-Embed-Konfiguration        | [Text](../../../value-types.md#STRING) | Nein    | Farbe des Texts des Status-Embed-iframes bei Anzeige einer Wartung.                                        |
-
-**Ausgaben**
-
-| Name                         | Typ                                    | Details                                                                                                                                                                                                  |
-| ---------------------------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Seiten-ID                    | [Text](../../../value-types.md#STRING) | Seitenkennung. Kann leer sein.                                                                                                                                                                           |
-| Position                     | [Text](../../../value-types.md#STRING) | Ecke, in der das Status-Embed-iframe auf der Seite erscheint. Kann leer sein.                                                                                                                            |
-| Hintergrundfarbe bei Vorfall | [Text](../../../value-types.md#STRING) | Farbe des Hintergrunds des Status-Embed-iframes bei Anzeige eines Vorfalls. Kann leer sein.                                                                                                              |
-| Textfarbe bei Vorfall        | [Text](../../../value-types.md#STRING) | Farbe des Texts des Status-Embed-iframes bei Anzeige eines Vorfalls. Kann leer sein.                                                                                                                     |
-| Hintergrundfarbe bei Wartung | [Text](../../../value-types.md#STRING) | Farbe des Hintergrunds des Status-Embed-iframes bei Anzeige einer Wartung. Kann leer sein.                                                                                                               |
-| Textfarbe bei Wartung        | [Text](../../../value-types.md#STRING) | Farbe des Texts des Status-Embed-iframes bei Anzeige einer Wartung. Kann leer sein.                                                                                                                      |
-| Roh-JSON                     | [Text](../../../value-types.md#STRING) | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Einstellungen der Status-Embed-Konfiguration aktualisieren {#statuspage-update-status-embed-config}
 
 Einstellungen der Status-Embed-Konfiguration aktualisieren
 
-**Eingaben**
-
-| Name                                                        | Typ                                    | Pflicht | Details                                                                                                    |
-| ----------------------------------------------------------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------- |
-| Verbindung                                                  | [Text](../../../value-types.md#STRING) | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Seiten-ID                                                   | [Text](../../../value-types.md#STRING) | Ja      | Seitenkennung.                                                                                             |
-| Position der Status-Embed-Konfiguration                     | [Text](../../../value-types.md#STRING) | Nein    | Ecke, in der das Status-Embed-iframe auf der Seite erscheint.                                              |
-| Hintergrundfarbe bei Vorfall der Status-Embed-Konfiguration | [Text](../../../value-types.md#STRING) | Nein    | Farbe des Hintergrunds des Status-Embed-iframes bei Anzeige eines Vorfalls.                                |
-| Textfarbe bei Vorfall der Status-Embed-Konfiguration        | [Text](../../../value-types.md#STRING) | Nein    | Farbe des Texts des Status-Embed-iframes bei Anzeige eines Vorfalls.                                       |
-| Hintergrundfarbe bei Wartung der Status-Embed-Konfiguration | [Text](../../../value-types.md#STRING) | Nein    | Farbe des Hintergrunds des Status-Embed-iframes bei Anzeige einer Wartung.                                 |
-| Textfarbe bei Wartung der Status-Embed-Konfiguration        | [Text](../../../value-types.md#STRING) | Nein    | Farbe des Texts des Status-Embed-iframes bei Anzeige einer Wartung.                                        |
-
-**Ausgaben**
-
-| Name                         | Typ                                    | Details                                                                                                                                                                                                  |
-| ---------------------------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Seiten-ID                    | [Text](../../../value-types.md#STRING) | Seitenkennung. Kann leer sein.                                                                                                                                                                           |
-| Position                     | [Text](../../../value-types.md#STRING) | Ecke, in der das Status-Embed-iframe auf der Seite erscheint. Kann leer sein.                                                                                                                            |
-| Hintergrundfarbe bei Vorfall | [Text](../../../value-types.md#STRING) | Farbe des Hintergrunds des Status-Embed-iframes bei Anzeige eines Vorfalls. Kann leer sein.                                                                                                              |
-| Textfarbe bei Vorfall        | [Text](../../../value-types.md#STRING) | Farbe des Texts des Status-Embed-iframes bei Anzeige eines Vorfalls. Kann leer sein.                                                                                                                     |
-| Hintergrundfarbe bei Wartung | [Text](../../../value-types.md#STRING) | Farbe des Hintergrunds des Status-Embed-iframes bei Anzeige einer Wartung. Kann leer sein.                                                                                                               |
-| Textfarbe bei Wartung        | [Text](../../../value-types.md#STRING) | Farbe des Texts des Status-Embed-iframes bei Anzeige einer Wartung. Kann leer sein.                                                                                                                      |
-| Roh-JSON                     | [Text](../../../value-types.md#STRING) | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Abonnenten auflisten {#statuspage-list-subscribers}
 
 Listet die Abonnenten einer Statusseite auf. Filtere nach Art oder Zustand, suche nach Kontakt und sortiere. Die erste Seite ist Seite 0.
-
-**Eingaben**
-
-| Name            | Typ                                         | Pflicht | Details                                                                                                                                                                                           |
-| --------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung      | [Text](../../../value-types.md#STRING)      | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                        |
-| Seiten-ID       | [Text](../../../value-types.md#STRING)      | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten.                                                                               |
-| Suchtext        | [Text](../../../value-types.md#STRING)      | Nein    | Gibt nur Einträge zurück, die diesen Text enthalten.                                                                                                                                              |
-| Art             | [Text](../../../value-types.md#STRING)      | Nein    | Nur Abonnenten dieser Art: email, sms, webhook, slack, teams oder integration_partner. Erlaubte Werte: `email`, `sms`, `webhook`, `slack`, `teams`, `integration_partner`.                        |
-| Zustand         | [Text](../../../value-types.md#STRING)      | Nein    | Nur Abonnenten in diesem Zustand: active, unconfirmed, quarantined oder all. Leer: active. Erlaubte Werte: `active`, `unconfirmed`, `quarantined`, `all`. Standard: `active`.                     |
-| Limit           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse auf einer Seite kommen, höchstens 100.                                                                                                                                       |
-| Seite           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse abgerufen wird. Leer: die erste Seite. Standard: `0`.                                                                                                                 |
-| Sortieren nach  | [Text](../../../value-types.md#STRING)      | Nein    | Das Feld, nach dem sortiert wird: primary, created_at, quarantined_at oder relevance. Leer: primary. Erlaubte Werte: `primary`, `created_at`, `quarantined_at`, `relevance`. Standard: `primary`. |
-| Sortierrichtung | [Text](../../../value-types.md#STRING)      | Nein    | asc für aufsteigend oder desc für absteigend. Leer: asc. Erlaubte Werte: `asc`, `desc`. Standard: `asc`.                                                                                          |
-
-**Ausgaben**
-
-| Name       | Typ                                                                            | Details                                                                                                                                                                                                  |
-| ---------- | ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Abonnenten | Liste von [Statuspage-Abonnent](../../../value-types.md#statuspage-Subscriber) | Die Abonnenten als Liste.                                                                                                                                                                                |
-| Roh-JSON   | [Text](../../../value-types.md#STRING)                                         | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Abonnent anlegen {#statuspage-create-subscriber}
 
 Abonniert eine E-Mail-Adresse, eine Webhook-URL oder eine Telefonnummer auf die ganze Seite. Gib genau eine Art von Kontakt an. Slack-Abonnenten lassen sich hier nicht erstellen.
 
-**Eingaben**
-
-| Name                      | Typ                                              | Pflicht | Details                                                                                                                                                                            |
-| ------------------------- | ------------------------------------------------ | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung                | [Text](../../../value-types.md#STRING)           | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                         |
-| Seiten-ID                 | [Text](../../../value-types.md#STRING)           | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten.                                                                |
-| E-Mail                    | [Text](../../../value-types.md#STRING)           | Nein    | Die E-Mail-Adresse eines E-Mail-Abonnenten. Ein Webhook-Abonnent braucht sie ebenfalls, als Kontaktadresse.                                                                        |
-| Webhook-URL               | [Text](../../../value-types.md#STRING)           | Nein    | Die URL, an die ein Webhook-Abonnent Updates bekommt.                                                                                                                              |
-| Telefonland               | [Text](../../../value-types.md#STRING)           | Nein    | Der zweistellige Ländercode der Telefonnummer, zum Beispiel US oder DE.                                                                                                            |
-| Telefonnummer             | [Text](../../../value-types.md#STRING)           | Nein    | Die Telefonnummer eines SMS-Abonnenten, so wie man sie aus dem Telefonland wählt.                                                                                                  |
-| Bestätigung überspringen  | [Ja/Nein](../../../value-types.md#BOOLEAN)       | Nein    | Ob der Abonnent keine Bestätigungsnachricht bekommt. E-Mail-Abonnenten sind dann sofort angemeldet. Nur auf bezahlten Seiten. Standard: Nein.                                      |
-| Seitenzugriff-Benutzer-ID | [Text](../../../value-types.md#STRING)           | Nein    | Die ID des Seitenzugriff-Benutzers, zu dem der Abonnent gehört.                                                                                                                    |
-| Komponenten-IDs           | Liste von [Text](../../../value-types.md#STRING) | Nein    | Beschränkt den Abonnenten auf Updates zu diesen Komponenten, bis zu 100 Einträge. Braucht mindestens eine ID, wenn angegeben. Maximale Länge: 500 Zeichen. Höchstens 100 Einträge. |
-
-**Ausgaben**
-
-| Name                      | Typ                                                   | Details                                                                                                                                                                                                  |
-| ------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                        | [Text](../../../value-types.md#STRING)                | Die ID des Abonnenten. Kann leer sein.                                                                                                                                                                   |
-| Bestätigung überspringen  | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob der Abonnent keine Bestätigungsnachricht bekommt. E-Mail-Abonnenten sind dann sofort angemeldet. Nur auf bezahlten Seiten. Kann leer sein.                                                            |
-| Art                       | [Text](../../../value-types.md#STRING)                | Wie der Abonnent benachrichtigt wird: email, sms, webhook, slack, teams oder integration_partner. Kann leer sein.                                                                                        |
-| E-Mail                    | [Text](../../../value-types.md#STRING)                | Die E-Mail-Adresse eines E-Mail- oder Webhook-Abonnenten. Kann leer sein.                                                                                                                                |
-| Webhook-URL               | [Text](../../../value-types.md#STRING)                | Die URL, an die ein Webhook-Abonnent Updates bekommt. Kann leer sein.                                                                                                                                    |
-| Telefonnummer             | [Text](../../../value-types.md#STRING)                | Die Telefonnummer eines SMS-Abonnenten, so wie man sie aus dem Land wählt. Kann leer sein.                                                                                                               |
-| Telefonland               | [Text](../../../value-types.md#STRING)                | Der zweistellige Ländercode der Telefonnummer, zum Beispiel US oder DE. Kann leer sein.                                                                                                                  |
-| Telefonnummer (angezeigt) | [Text](../../../value-types.md#STRING)                | Die Telefonnummer, wie Statuspage sie anzeigt. Kann leer sein.                                                                                                                                           |
-| Kanalname                 | [Text](../../../value-types.md#STRING)                | Der teilweise verborgene Kanalname eines Slack- oder Teams-Abonnenten. Kann leer sein.                                                                                                                   |
-| Workspace                 | [Text](../../../value-types.md#STRING)                | Der Workspace eines Slack- oder Teams-Abonnenten. Kann leer sein.                                                                                                                                        |
-| In Quarantäne seit        | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Seit wann der Abonnent in Quarantäne ist, weil er nicht erreichbar war. Kann leer sein.                                                                                                                  |
-| Entfernt am               | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann ein Abonnent in Quarantäne entfernt wird. Kann leer sein.                                                                                                                                           |
-| Komponenten               | Liste von [Text](../../../value-types.md#STRING)      | Die Komponenten, die der Vorfall betrifft. Kann leer sein.                                                                                                                                               |
-| Seitenzugriff-Benutzer-ID | [Text](../../../value-types.md#STRING)                | Die ID des Seitenzugriff-Benutzers, zu dem der Abonnent gehört. Kann leer sein.                                                                                                                          |
-| Erstellt am               | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann der Abonnent erstellt wurde. Kann leer sein.                                                                                                                                                        |
-| Roh-JSON                  | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Abonnenten zählen {#statuspage-count-subscribers}
 
 Zählt die Abonnenten einer Seite nach Art, auf Wunsch nur in einem Zustand.
-
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                                                                                       |
-| ---------- | -------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                    |
-| Seiten-ID  | [Text](../../../value-types.md#STRING) | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten.                                                           |
-| Art        | [Text](../../../value-types.md#STRING) | Nein    | Nur Abonnenten dieser Art: email, sms, webhook, slack, teams oder integration_partner. Erlaubte Werte: `email`, `sms`, `slack`, `webhook`, `teams`, `integration_partner`.    |
-| Zustand    | [Text](../../../value-types.md#STRING) | Nein    | Nur Abonnenten in diesem Zustand: active, unconfirmed, quarantined oder all. Leer: active. Erlaubte Werte: `active`, `unconfirmed`, `quarantined`, `all`. Standard: `active`. |
-
-**Ausgaben**
-
-| Name                    | Typ                                         | Details                                                                                                                                                                                                  |
-| ----------------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| E-Mail-Abonnenten       | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele E-Mail-Abonnenten passen. Kann leer sein.                                                                                                                                                      |
-| SMS-Abonnenten          | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele SMS-Abonnenten passen. Kann leer sein.                                                                                                                                                         |
-| Webhook-Abonnenten      | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Webhook-Abonnenten passen. Kann leer sein.                                                                                                                                                     |
-| Integrations-Abonnenten | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Abonnenten von Integrationspartnern passen. Kann leer sein.                                                                                                                                    |
-| Slack-Abonnenten        | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Slack-Abonnenten passen. Kann leer sein.                                                                                                                                                       |
-| Teams-Abonnenten        | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Microsoft-Teams-Abonnenten passen. Kann leer sein.                                                                                                                                             |
-| Roh-JSON                | [Text](../../../value-types.md#STRING)      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Abonnentenzahlen nach Zustand abrufen {#statuspage-get-subscriber-histogram}
 
 Zählt die Abonnenten einer Seite nach Art und Zustand: aktiv, unbestätigt, in Quarantäne und gesamt.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                             |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.          |
-| Seiten-ID  | [Text](../../../value-types.md#STRING) | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten. |
-
-**Ausgaben**
-
-| Name                     | Typ                                         | Details                                                                                                                                                                                                  |
-| ------------------------ | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| E-Mail active            | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele E-Mail-Abonnenten es mit dem Status active (aktiven) gibt. Kann leer sein.                                                                                                                     |
-| E-Mail unconfirmed       | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele E-Mail-Abonnenten es mit dem Status unconfirmed (unbestätigten) gibt. Kann leer sein.                                                                                                          |
-| E-Mail quarantined       | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele E-Mail-Abonnenten es mit dem Status quarantined (in Quarantäne befindlichen) gibt. Kann leer sein.                                                                                             |
-| E-Mail gesamt            | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele E-Mail-Abonnenten es insgesamt gibt. Kann leer sein.                                                                                                                                           |
-| SMS aktiv                | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele SMS-Abonnenten es mit dem Status active (aktiven) gibt. Kann leer sein.                                                                                                                        |
-| SMS unbestätigt          | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele SMS-Abonnenten es mit dem Status unconfirmed (unbestätigten) gibt. Kann leer sein.                                                                                                             |
-| SMS in Quarantäne        | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele SMS-Abonnenten es mit dem Status quarantined (in Quarantäne befindlichen) gibt. Kann leer sein.                                                                                                |
-| SMS gesamt               | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele SMS-Abonnenten es insgesamt gibt. Kann leer sein.                                                                                                                                              |
-| Webhook aktiv            | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Webhook-Abonnenten es mit dem Status active (aktiven) gibt. Kann leer sein.                                                                                                                    |
-| Webhook unbestätigt      | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Webhook-Abonnenten es mit dem Status unconfirmed (unbestätigten) gibt. Kann leer sein.                                                                                                         |
-| Webhook in Quarantäne    | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Webhook-Abonnenten es mit dem Status quarantined (in Quarantäne befindlichen) gibt. Kann leer sein.                                                                                            |
-| Webhook gesamt           | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Webhook-Abonnenten es insgesamt gibt. Kann leer sein.                                                                                                                                          |
-| Integrations active      | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Integrations-Abonnenten es mit dem Status active (aktiven) gibt. Kann leer sein.                                                                                                               |
-| Integrations unconfirmed | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Integrations-Abonnenten es mit dem Status unconfirmed (unbestätigten) gibt. Kann leer sein.                                                                                                    |
-| Integrations quarantined | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Integrations-Abonnenten es mit dem Status quarantined (in Quarantäne befindlichen) gibt. Kann leer sein.                                                                                       |
-| Integrations gesamt      | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Integrations-Abonnenten es insgesamt gibt. Kann leer sein.                                                                                                                                     |
-| Slack aktiv              | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Slack-Abonnenten es mit dem Status active (aktiven) gibt. Kann leer sein.                                                                                                                      |
-| Slack unbestätigt        | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Slack-Abonnenten es mit dem Status unconfirmed (unbestätigten) gibt. Kann leer sein.                                                                                                           |
-| Slack in Quarantäne      | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Slack-Abonnenten es mit dem Status quarantined (in Quarantäne befindlichen) gibt. Kann leer sein.                                                                                              |
-| Slack gesamt             | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Slack-Abonnenten es insgesamt gibt. Kann leer sein.                                                                                                                                            |
-| Teams aktiv              | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Teams-Abonnenten es mit dem Status active (aktiven) gibt. Kann leer sein.                                                                                                                      |
-| Teams unbestätigt        | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Teams-Abonnenten es mit dem Status unconfirmed (unbestätigten) gibt. Kann leer sein.                                                                                                           |
-| Teams in Quarantäne      | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Teams-Abonnenten es mit dem Status quarantined (in Quarantäne befindlichen) gibt. Kann leer sein.                                                                                              |
-| Teams gesamt             | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Teams-Abonnenten es insgesamt gibt. Kann leer sein.                                                                                                                                            |
-| Roh-JSON                 | [Text](../../../value-types.md#STRING)      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Eine Liste von Abonnenten reaktivieren {#statuspage-reactivate-subscribers}
 
 Eine Liste von Abonnenten unter Quarantäne reaktivieren
-
-**Eingaben**
-
-| Name       | Typ                                     | Pflicht | Details                                                                                                                                            |
-| ---------- | --------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING)  | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                         |
-| Seiten-ID  | [Text](../../../value-types.md#STRING)  | Ja      | Seitenkennung.                                                                                                                                     |
-| Abonnenten | [Beliebig](../../../value-types.md#ANY) | Ja      | Die Codes der Abonnenten als JSON-Liste, zum Beispiel ["abc123", "def456"], oder der Text "all". Höchstens 100 Codes.                              |
-| Typ        | [Text](../../../value-types.md#STRING)  | Nein    | Wenn dies angegeben ist, werden nur Abonnenten dieses Typs reaktiviert. Erlaubte Werte: `email`, `sms`, `slack`, `webhook`, `integration_partner`. |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                                               |
-| -------- | ------------------------------------------ | --------------------------------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob der Aufruf durchgegangen ist. Die Aktion schlägt fehl, wenn nicht. |
 
 ### Bestätigungen erneut an eine Liste von Abonnenten senden {#statuspage-resend-subscriber-confirmations}
 
 Bestätigungen erneut an eine Liste von Abonnenten senden
 
-**Eingaben**
-
-| Name       | Typ                                     | Pflicht | Details                                                                                                               |
-| ---------- | --------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING)  | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.            |
-| Seiten-ID  | [Text](../../../value-types.md#STRING)  | Ja      | Seitenkennung.                                                                                                        |
-| Abonnenten | [Beliebig](../../../value-types.md#ANY) | Ja      | Die Codes der Abonnenten als JSON-Liste, zum Beispiel ["abc123", "def456"], oder der Text "all". Höchstens 100 Codes. |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                                               |
-| -------- | ------------------------------------------ | --------------------------------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob der Aufruf durchgegangen ist. Die Aktion schlägt fehl, wenn nicht. |
-
 ### Viele Abonnenten abmelden {#statuspage-unsubscribe-subscribers}
 
 Destruktiv: Meldet bis zu 100 Abonnenten auf einmal ab, oder alle, wenn es weniger als 100 sind. Sie bekommen eine Nachricht, außer du überspringst sie.
-
-**Eingaben**
-
-| Name                          | Typ                                        | Pflicht | Details                                                                                                                                                                       |
-| ----------------------------- | ------------------------------------------ | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung                    | [Text](../../../value-types.md#STRING)     | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                    |
-| Seiten-ID                     | [Text](../../../value-types.md#STRING)     | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten.                                                           |
-| Abonnenten                    | [Beliebig](../../../value-types.md#ANY)    | Ja      | Die Codes der Abonnenten als JSON-Liste, zum Beispiel ["abc123", "def456"], oder der Text "all". Höchstens 100 Codes.                                                         |
-| Art                           | [Text](../../../value-types.md#STRING)     | Nein    | Nur Abonnenten dieser Art: email, sms, webhook, slack, teams oder integration_partner. Erlaubte Werte: `email`, `sms`, `slack`, `webhook`, `teams`, `integration_partner`.    |
-| Zustand                       | [Text](../../../value-types.md#STRING)     | Nein    | Nur Abonnenten in diesem Zustand: active, unconfirmed, quarantined oder all. Leer: active. Erlaubte Werte: `active`, `unconfirmed`, `quarantined`, `all`. Standard: `active`. |
-| Benachrichtigung überspringen | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob der Abonnent keine Nachricht bekommt, dass er abgemeldet wurde. Standard: Nein.                                                                                            |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                                          |
-| -------- | ------------------------------------------ | ---------------------------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob der Aufruf geklappt hat. Die Aktion schlägt fehl, wenn nicht. |
 
 ### Abgemeldete Abonnenten auflisten {#statuspage-list-unsubscribed-subscribers}
 
 Listet die Personen auf, die sich von der Seite abgemeldet haben.
 
-**Eingaben**
-
-| Name                 | Typ                                         | Pflicht | Details                                                                                                             |
-| -------------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------- |
-| Verbindung           | [Text](../../../value-types.md#STRING)      | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.          |
-| Seiten-ID            | [Text](../../../value-types.md#STRING)      | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten. |
-| Seite                | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse abgerufen wird. Leer: die erste Seite.                                                  |
-| Ergebnisse pro Seite | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse auf einer Seite kommen, höchstens 100. Leer: 100.                                              |
-
-**Ausgaben**
-
-| Name       | Typ                                                                            | Details                                                                                                                                                                                                  |
-| ---------- | ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Abonnenten | Liste von [Statuspage-Abonnent](../../../value-types.md#statuspage-Subscriber) | Die Abonnenten als Liste.                                                                                                                                                                                |
-| Roh-JSON   | [Text](../../../value-types.md#STRING)                                         | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Abonnent abrufen {#statuspage-get-subscriber}
 
 Liest einen Abonnenten mit Art, Kontakt und Komponenten.
-
-**Eingaben**
-
-| Name          | Typ                                    | Pflicht | Details                                                                                                             |
-| ------------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------- |
-| Verbindung    | [Text](../../../value-types.md#STRING) | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.          |
-| Seiten-ID     | [Text](../../../value-types.md#STRING) | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten. |
-| Abonnenten-ID | [Text](../../../value-types.md#STRING) | Ja      | Die ID des Abonnenten. Du bekommst sie mit Abonnenten auflisten.                                                    |
-
-**Ausgaben**
-
-| Name                      | Typ                                                   | Details                                                                                                                                                                                                  |
-| ------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                        | [Text](../../../value-types.md#STRING)                | Die ID des Abonnenten. Kann leer sein.                                                                                                                                                                   |
-| Bestätigung überspringen  | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob der Abonnent keine Bestätigungsnachricht bekommt. E-Mail-Abonnenten sind dann sofort angemeldet. Nur auf bezahlten Seiten. Kann leer sein.                                                            |
-| Art                       | [Text](../../../value-types.md#STRING)                | Wie der Abonnent benachrichtigt wird: email, sms, webhook, slack, teams oder integration_partner. Kann leer sein.                                                                                        |
-| E-Mail                    | [Text](../../../value-types.md#STRING)                | Die E-Mail-Adresse eines E-Mail- oder Webhook-Abonnenten. Kann leer sein.                                                                                                                                |
-| Webhook-URL               | [Text](../../../value-types.md#STRING)                | Die URL, an die ein Webhook-Abonnent Updates bekommt. Kann leer sein.                                                                                                                                    |
-| Telefonnummer             | [Text](../../../value-types.md#STRING)                | Die Telefonnummer eines SMS-Abonnenten, so wie man sie aus dem Land wählt. Kann leer sein.                                                                                                               |
-| Telefonland               | [Text](../../../value-types.md#STRING)                | Der zweistellige Ländercode der Telefonnummer, zum Beispiel US oder DE. Kann leer sein.                                                                                                                  |
-| Telefonnummer (angezeigt) | [Text](../../../value-types.md#STRING)                | Die Telefonnummer, wie Statuspage sie anzeigt. Kann leer sein.                                                                                                                                           |
-| Kanalname                 | [Text](../../../value-types.md#STRING)                | Der teilweise verborgene Kanalname eines Slack- oder Teams-Abonnenten. Kann leer sein.                                                                                                                   |
-| Workspace                 | [Text](../../../value-types.md#STRING)                | Der Workspace eines Slack- oder Teams-Abonnenten. Kann leer sein.                                                                                                                                        |
-| In Quarantäne seit        | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Seit wann der Abonnent in Quarantäne ist, weil er nicht erreichbar war. Kann leer sein.                                                                                                                  |
-| Entfernt am               | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann ein Abonnent in Quarantäne entfernt wird. Kann leer sein.                                                                                                                                           |
-| Komponenten               | Liste von [Text](../../../value-types.md#STRING)      | Die Komponenten, die der Vorfall betrifft. Kann leer sein.                                                                                                                                               |
-| Seitenzugriff-Benutzer-ID | [Text](../../../value-types.md#STRING)                | Die ID des Seitenzugriff-Benutzers, zu dem der Abonnent gehört. Kann leer sein.                                                                                                                          |
-| Erstellt am               | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann der Abonnent erstellt wurde. Kann leer sein.                                                                                                                                                        |
-| Roh-JSON                  | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Abonnent abmelden {#statuspage-unsubscribe-subscriber}
 
 Destruktiv: Meldet einen Abonnenten von der Seite ab. Er bekommt eine Nachricht, außer du überspringst sie.
 
-**Eingaben**
-
-| Name                          | Typ                                        | Pflicht | Details                                                                                                             |
-| ----------------------------- | ------------------------------------------ | ------- | ------------------------------------------------------------------------------------------------------------------- |
-| Verbindung                    | [Text](../../../value-types.md#STRING)     | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.          |
-| Seiten-ID                     | [Text](../../../value-types.md#STRING)     | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten. |
-| Abonnenten-ID                 | [Text](../../../value-types.md#STRING)     | Ja      | Die ID des Abonnenten. Du bekommst sie mit Abonnenten auflisten.                                                    |
-| Benachrichtigung überspringen | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob der Abonnent keine Nachricht bekommt, dass er abgemeldet wurde. Standard: Nein.                                  |
-
-**Ausgaben**
-
-| Name                      | Typ                                                   | Details                                                                                                                                                                                                  |
-| ------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                        | [Text](../../../value-types.md#STRING)                | Die ID des Abonnenten. Kann leer sein.                                                                                                                                                                   |
-| Bestätigung überspringen  | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob der Abonnent keine Bestätigungsnachricht bekommt. E-Mail-Abonnenten sind dann sofort angemeldet. Nur auf bezahlten Seiten. Kann leer sein.                                                            |
-| Art                       | [Text](../../../value-types.md#STRING)                | Wie der Abonnent benachrichtigt wird: email, sms, webhook, slack, teams oder integration_partner. Kann leer sein.                                                                                        |
-| E-Mail                    | [Text](../../../value-types.md#STRING)                | Die E-Mail-Adresse eines E-Mail- oder Webhook-Abonnenten. Kann leer sein.                                                                                                                                |
-| Webhook-URL               | [Text](../../../value-types.md#STRING)                | Die URL, an die ein Webhook-Abonnent Updates bekommt. Kann leer sein.                                                                                                                                    |
-| Telefonnummer             | [Text](../../../value-types.md#STRING)                | Die Telefonnummer eines SMS-Abonnenten, so wie man sie aus dem Land wählt. Kann leer sein.                                                                                                               |
-| Telefonland               | [Text](../../../value-types.md#STRING)                | Der zweistellige Ländercode der Telefonnummer, zum Beispiel US oder DE. Kann leer sein.                                                                                                                  |
-| Telefonnummer (angezeigt) | [Text](../../../value-types.md#STRING)                | Die Telefonnummer, wie Statuspage sie anzeigt. Kann leer sein.                                                                                                                                           |
-| Kanalname                 | [Text](../../../value-types.md#STRING)                | Der teilweise verborgene Kanalname eines Slack- oder Teams-Abonnenten. Kann leer sein.                                                                                                                   |
-| Workspace                 | [Text](../../../value-types.md#STRING)                | Der Workspace eines Slack- oder Teams-Abonnenten. Kann leer sein.                                                                                                                                        |
-| In Quarantäne seit        | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Seit wann der Abonnent in Quarantäne ist, weil er nicht erreichbar war. Kann leer sein.                                                                                                                  |
-| Entfernt am               | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann ein Abonnent in Quarantäne entfernt wird. Kann leer sein.                                                                                                                                           |
-| Komponenten               | Liste von [Text](../../../value-types.md#STRING)      | Die Komponenten, die der Vorfall betrifft. Kann leer sein.                                                                                                                                               |
-| Seitenzugriff-Benutzer-ID | [Text](../../../value-types.md#STRING)                | Die ID des Seitenzugriff-Benutzers, zu dem der Abonnent gehört. Kann leer sein.                                                                                                                          |
-| Erstellt am               | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann der Abonnent erstellt wurde. Kann leer sein.                                                                                                                                                        |
-| Roh-JSON                  | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Abonnent ändern {#statuspage-update-subscriber}
 
 Ändert die Komponenten, zu denen ein Abonnent Updates bekommt.
 
-**Eingaben**
-
-| Name            | Typ                                              | Pflicht | Details                                                                                                                                                                            |
-| --------------- | ------------------------------------------------ | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung      | [Text](../../../value-types.md#STRING)           | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                         |
-| Seiten-ID       | [Text](../../../value-types.md#STRING)           | Ja      | Die ID deiner Statusseite. Du findest sie unter API info im Statuspage-Avatar-Menü oder mit Statusseiten auflisten.                                                                |
-| Abonnenten-ID   | [Text](../../../value-types.md#STRING)           | Ja      | Die ID des Abonnenten. Du bekommst sie mit Abonnenten auflisten.                                                                                                                   |
-| Komponenten-IDs | Liste von [Text](../../../value-types.md#STRING) | Nein    | Beschränkt den Abonnenten auf Updates zu diesen Komponenten, bis zu 100 Einträge. Braucht mindestens eine ID, wenn angegeben. Maximale Länge: 500 Zeichen. Höchstens 100 Einträge. |
-
-**Ausgaben**
-
-| Name                      | Typ                                                   | Details                                                                                                                                                                                                  |
-| ------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                        | [Text](../../../value-types.md#STRING)                | Die ID des Abonnenten. Kann leer sein.                                                                                                                                                                   |
-| Bestätigung überspringen  | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob der Abonnent keine Bestätigungsnachricht bekommt. E-Mail-Abonnenten sind dann sofort angemeldet. Nur auf bezahlten Seiten. Kann leer sein.                                                            |
-| Art                       | [Text](../../../value-types.md#STRING)                | Wie der Abonnent benachrichtigt wird: email, sms, webhook, slack, teams oder integration_partner. Kann leer sein.                                                                                        |
-| E-Mail                    | [Text](../../../value-types.md#STRING)                | Die E-Mail-Adresse eines E-Mail- oder Webhook-Abonnenten. Kann leer sein.                                                                                                                                |
-| Webhook-URL               | [Text](../../../value-types.md#STRING)                | Die URL, an die ein Webhook-Abonnent Updates bekommt. Kann leer sein.                                                                                                                                    |
-| Telefonnummer             | [Text](../../../value-types.md#STRING)                | Die Telefonnummer eines SMS-Abonnenten, so wie man sie aus dem Land wählt. Kann leer sein.                                                                                                               |
-| Telefonland               | [Text](../../../value-types.md#STRING)                | Der zweistellige Ländercode der Telefonnummer, zum Beispiel US oder DE. Kann leer sein.                                                                                                                  |
-| Telefonnummer (angezeigt) | [Text](../../../value-types.md#STRING)                | Die Telefonnummer, wie Statuspage sie anzeigt. Kann leer sein.                                                                                                                                           |
-| Kanalname                 | [Text](../../../value-types.md#STRING)                | Der teilweise verborgene Kanalname eines Slack- oder Teams-Abonnenten. Kann leer sein.                                                                                                                   |
-| Workspace                 | [Text](../../../value-types.md#STRING)                | Der Workspace eines Slack- oder Teams-Abonnenten. Kann leer sein.                                                                                                                                        |
-| In Quarantäne seit        | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Seit wann der Abonnent in Quarantäne ist, weil er nicht erreichbar war. Kann leer sein.                                                                                                                  |
-| Entfernt am               | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann ein Abonnent in Quarantäne entfernt wird. Kann leer sein.                                                                                                                                           |
-| Komponenten               | Liste von [Text](../../../value-types.md#STRING)      | Die Komponenten, die der Vorfall betrifft. Kann leer sein.                                                                                                                                               |
-| Seitenzugriff-Benutzer-ID | [Text](../../../value-types.md#STRING)                | Die ID des Seitenzugriff-Benutzers, zu dem der Abonnent gehört. Kann leer sein.                                                                                                                          |
-| Erstellt am               | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann der Abonnent erstellt wurde. Kann leer sein.                                                                                                                                                        |
-| Roh-JSON                  | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Bestätigung erneut an einen Abonnenten senden {#statuspage-resend-subscriber-confirmation}
 
 Bestätigung erneut an einen Abonnenten senden
-
-**Eingaben**
-
-| Name          | Typ                                    | Pflicht | Details                                                                                                    |
-| ------------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------- |
-| Verbindung    | [Text](../../../value-types.md#STRING) | Nein    | Die Statuspage-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Seiten-ID     | [Text](../../../value-types.md#STRING) | Ja      | Seitenkennung.                                                                                             |
-| Abonnenten-ID | [Text](../../../value-types.md#STRING) | Ja      | Abonnentenkennung.                                                                                         |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                                               |
-| -------- | ------------------------------------------ | --------------------------------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob der Aufruf durchgegangen ist. Die Aktion schlägt fehl, wenn nicht. |

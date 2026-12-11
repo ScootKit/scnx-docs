@@ -13,783 +13,150 @@ Actions in the category "Tally".
 
 Reads the Tally user the API key belongs to. Use it to check the connection and to find the organization ID that the organization actions need.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                               |
-| ---------- | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Tally connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-
-**Outputs**
-
-| Name            | Type                                   | Details                                               |
-| --------------- | -------------------------------------- | ----------------------------------------------------- |
-| ID              | [ID](../../../value-types.md#ID)       | The ID of the user.                                   |
-| Name            | [Text](../../../value-types.md#STRING) | The full name. May be empty.                          |
-| Email           | [Text](../../../value-types.md#STRING) | The email address.                                    |
-| Avatar          | [URL](../../../value-types.md#URL)     | The profile picture, when there is one. May be empty. |
-| Organization ID | [ID](../../../value-types.md#ID)       | The organization of the user. May be empty.           |
-| Plan            | [Text](../../../value-types.md#STRING) | FREE, PRO or BUSINESS. May be empty.                  |
-
 ### List forms {#tally-list-forms}
 
 Lists the forms the key can see, one page at a time. Filter by workspace, then use the ID of a form in the other actions.
-
-**Inputs**
-
-| Name         | Type                                            | Required | Details                                                                                               |
-| ------------ | ----------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection   | [Text](../../../value-types.md#STRING)          | No       | The Tally connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Page         | [Whole number](../../../value-types.md#INTEGER) | No       | Which page of the list, starting at 1. Empty: 1. Minimum: 1. Default: `1`.                            |
-| How many     | [Whole number](../../../value-types.md#INTEGER) | No       | How many to get per page, 1 to 500. Empty: 50. Value: 1 to 500. Default: `50`.                        |
-| Workspace ID | [ID](../../../value-types.md#ID)                | No       | Only forms of this workspace. Empty: all workspaces. Maximum length: 100 characters.                  |
-
-**Outputs**
-
-| Name     | Type                                                     | Details                                       |
-| -------- | -------------------------------------------------------- | --------------------------------------------- |
-| Forms    | List of [Tally form](../../../value-types.md#tally-Form) | The forms of this page.                       |
-| Page     | [Whole number](../../../value-types.md#INTEGER)          | The page number of this answer.               |
-| Has more | [Yes/No](../../../value-types.md#BOOLEAN)                | Whether there is another page after this one. |
-| Total    | [Whole number](../../../value-types.md#INTEGER)          | How many forms there are in all.              |
 
 ### Create form {#tally-create-form}
 
 Creates a form from blocks, optionally from a template or inside a workspace or folder. Use DRAFT to review it first or PUBLISHED to make it live. Folders need a paid Tally plan.
 
-**Inputs**
-
-| Name         | Type                                   | Required | Details                                                                                                         |
-| ------------ | -------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------- |
-| Connection   | [Text](../../../value-types.md#STRING) | No       | The Tally connection from the Integrations page that this action uses. Maximum length: 64 characters.           |
-| Status       | [Text](../../../value-types.md#STRING) | No       | BLANK, DRAFT or PUBLISHED. Empty: DRAFT. Allowed values: `BLANK`, `DRAFT`, `PUBLISHED`. Default: `DRAFT`.       |
-| Blocks       | [Any](../../../value-types.md#ANY)     | Yes      | The blocks of the form as a list, in the format of the Tally API. Use an empty list for a form without content. |
-| Workspace ID | [ID](../../../value-types.md#ID)       | No       | The workspace for the form. Empty: your default workspace. Maximum length: 100 characters.                      |
-| Template ID  | [ID](../../../value-types.md#ID)       | No       | The template to start from. Empty: none. Maximum length: 100 characters.                                        |
-| Folder ID    | [ID](../../../value-types.md#ID)       | No       | The folder for the form, in the same workspace. Empty: none. Maximum length: 100 characters.                    |
-| Settings     | [Any](../../../value-types.md#ANY)     | No       | The settings of the form as an object, in the format of the Tally API. Empty: the defaults.                     |
-
-**Outputs**
-
-| Name         | Type                                              | Details                         |
-| ------------ | ------------------------------------------------- | ------------------------------- |
-| ID           | [ID](../../../value-types.md#ID)                  | The ID of the form.             |
-| Name         | [Text](../../../value-types.md#STRING)            | The name of the form.           |
-| Workspace ID | [ID](../../../value-types.md#ID)                  | The workspace the form is in.   |
-| Status       | [Text](../../../value-types.md#STRING)            | BLANK, DRAFT or PUBLISHED.      |
-| Created at   | [Date and time](../../../value-types.md#DATETIME) | When the form was created.      |
-| Updated at   | [Date and time](../../../value-types.md#DATETIME) | When the form was last changed. |
-
 ### Get form {#tally-get-form}
 
 Reads one form: name, status, number of submissions and how many blocks it has. A form that does not exist sets Found to false.
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                                   |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Tally connection from the Integrations page that this action uses. Maximum length: 64 characters.                     |
-| Form ID    | [ID](../../../value-types.md#ID)       | Yes      | The ID of the form, for example qnGe3Z. It is the last part of the form link on tally.so. Maximum length: 100 characters. |
-
-**Outputs**
-
-| Name         | Type                                              | Details                                                                                                                                                              |
-| ------------ | ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Found        | [Yes/No](../../../value-types.md#BOOLEAN)         | Whether the form exists. When not, everything else is empty.                                                                                                         |
-| ID           | [ID](../../../value-types.md#ID)                  | The ID of the form. May be empty.                                                                                                                                    |
-| Name         | [Text](../../../value-types.md#STRING)            | The name of the form. May be empty.                                                                                                                                  |
-| Workspace ID | [ID](../../../value-types.md#ID)                  | The workspace the form is in. May be empty.                                                                                                                          |
-| Status       | [Text](../../../value-types.md#STRING)            | BLANK, DRAFT or PUBLISHED. May be empty.                                                                                                                             |
-| Submissions  | [Whole number](../../../value-types.md#INTEGER)   | How many submissions the form has. May be empty.                                                                                                                     |
-| Closed       | [Yes/No](../../../value-types.md#BOOLEAN)         | Whether the form no longer takes submissions. May be empty.                                                                                                          |
-| Created at   | [Date and time](../../../value-types.md#DATETIME) | When the form was created. May be empty.                                                                                                                             |
-| Updated at   | [Date and time](../../../value-types.md#DATETIME) | When the form was last changed. May be empty.                                                                                                                        |
-| Blocks       | [Whole number](../../../value-types.md#INTEGER)   | How many blocks the form has. May be empty.                                                                                                                          |
-| Raw JSON     | [Text](../../../value-types.md#STRING)            | The whole form with its blocks and settings as JSON text, cut at 60000 characters with a marker. Parse it to reach what the other outputs do not show. May be empty. |
 
 ### Update form {#tally-update-form}
 
 Changes the name, status, blocks or settings of a form. Only what you fill in changes, but blocks replaces the whole block list. Publishing without blocks publishes the saved draft.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                                                         |
-| ---------- | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Tally connection from the Integrations page that this action uses. Maximum length: 64 characters.                                           |
-| Form ID    | [ID](../../../value-types.md#ID)       | Yes      | The ID of the form, for example qnGe3Z. It is the last part of the form link on tally.so. Maximum length: 100 characters.                       |
-| Name       | [Text](../../../value-types.md#STRING) | No       | The new name. Empty: unchanged. Maximum length: 200 characters.                                                                                 |
-| Status     | [Text](../../../value-types.md#STRING) | No       | BLANK, DRAFT or PUBLISHED. Empty: unchanged. PUBLISHED without blocks publishes the saved draft. Allowed values: `BLANK`, `DRAFT`, `PUBLISHED`. |
-| Blocks     | [Any](../../../value-types.md#ANY)     | No       | The blocks of the form as a list, in the format of the Tally API. Use an empty list for a form without content.                                 |
-| Settings   | [Any](../../../value-types.md#ANY)     | No       | New settings of the form as an object, in the format of the Tally API. Empty: unchanged.                                                        |
-
-**Outputs**
-
-| Name         | Type                                              | Details                         |
-| ------------ | ------------------------------------------------- | ------------------------------- |
-| ID           | [ID](../../../value-types.md#ID)                  | The ID of the form.             |
-| Name         | [Text](../../../value-types.md#STRING)            | The name of the form.           |
-| Workspace ID | [ID](../../../value-types.md#ID)                  | The workspace the form is in.   |
-| Status       | [Text](../../../value-types.md#STRING)            | BLANK, DRAFT or PUBLISHED.      |
-| Created at   | [Date and time](../../../value-types.md#DATETIME) | When the form was created.      |
-| Updated at   | [Date and time](../../../value-types.md#DATETIME) | When the form was last changed. |
-
 ### Delete form {#tally-delete-form}
 
 Destructive: Moves a form to the trash. You can restore it in Tally, but not from a flow.
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                                   |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Tally connection from the Integrations page that this action uses. Maximum length: 64 characters.                     |
-| Form ID    | [ID](../../../value-types.md#ID)       | Yes      | The ID of the form, for example qnGe3Z. It is the last part of the form link on tally.so. Maximum length: 100 characters. |
-
-**Outputs**
-
-| Name | Type                                      | Details                               |
-| ---- | ----------------------------------------- | ------------------------------------- |
-| Done | [Yes/No](../../../value-types.md#BOOLEAN) | True when Tally accepted the request. |
 
 ### List questions {#tally-list-questions}
 
 Lists the questions of a form with their IDs and types. The IDs match the Question ID of the answers in submissions.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                                   |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Tally connection from the Integrations page that this action uses. Maximum length: 64 characters.                     |
-| Form ID    | [ID](../../../value-types.md#ID)       | Yes      | The ID of the form, for example qnGe3Z. It is the last part of the form link on tally.so. Maximum length: 100 characters. |
-
-**Outputs**
-
-| Name          | Type                                                             | Details                                             |
-| ------------- | ---------------------------------------------------------------- | --------------------------------------------------- |
-| Questions     | List of [Tally question](../../../value-types.md#tally-Question) | The questions of the form.                          |
-| Has responses | [Yes/No](../../../value-types.md#BOOLEAN)                        | Whether the form has any submissions. May be empty. |
-
 ### Rename question {#tally-rename-question}
 
 Changes the text of one question.
-
-**Inputs**
-
-| Name        | Type                                   | Required | Details                                                                                                                   |
-| ----------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Connection  | [Text](../../../value-types.md#STRING) | No       | The Tally connection from the Integrations page that this action uses. Maximum length: 64 characters.                     |
-| Form ID     | [ID](../../../value-types.md#ID)       | Yes      | The ID of the form, for example qnGe3Z. It is the last part of the form link on tally.so. Maximum length: 100 characters. |
-| Question ID | [ID](../../../value-types.md#ID)       | Yes      | The ID of the question. Get it from List questions. Maximum length: 100 characters.                                       |
-| New text    | [Text](../../../value-types.md#STRING) | Yes      | The new text of the question. Maximum length: 1000 characters.                                                            |
-
-**Outputs**
-
-| Name     | Type                                   | Details                       |
-| -------- | -------------------------------------- | ----------------------------- |
-| ID       | [ID](../../../value-types.md#ID)       | The ID of the question.       |
-| Question | [Text](../../../value-types.md#STRING) | The new text of the question. |
 
 ### Get form blocks {#tally-get-form-blocks}
 
 Lists the blocks of a form with their types.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                                   |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Tally connection from the Integrations page that this action uses. Maximum length: 64 characters.                     |
-| Form ID    | [ID](../../../value-types.md#ID)       | Yes      | The ID of the form, for example qnGe3Z. It is the last part of the form link on tally.so. Maximum length: 100 characters. |
-
-**Outputs**
-
-| Name        | Type                                                       | Details                                                                                                             |
-| ----------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| Form name   | [Text](../../../value-types.md#STRING)                     | The name of the form. May be empty.                                                                                 |
-| Blocks      | List of [Tally block](../../../value-types.md#tally-Block) | The blocks of the form. May be empty.                                                                               |
-| Block count | [Whole number](../../../value-types.md#INTEGER)            | How many blocks the form has. May be empty.                                                                         |
-| Raw JSON    | [Text](../../../value-types.md#STRING)                     | The blocks as JSON text, cut at 60000 characters with a marker. Parse it to reach the block contents. May be empty. |
-
 ### Replace form blocks {#tally-replace-form-blocks}
 
 Replaces the whole block list of a form, and optionally its settings. Anything not in the new list is removed from the form.
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                                   |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Tally connection from the Integrations page that this action uses. Maximum length: 64 characters.                     |
-| Form ID    | [ID](../../../value-types.md#ID)       | Yes      | The ID of the form, for example qnGe3Z. It is the last part of the form link on tally.so. Maximum length: 100 characters. |
-| Blocks     | [Any](../../../value-types.md#ANY)     | Yes      | The blocks of the form as a list, in the format of the Tally API. Use an empty list for a form without content.           |
-| Settings   | [Any](../../../value-types.md#ANY)     | No       | New settings of the form as an object. Empty: unchanged.                                                                  |
-
-**Outputs**
-
-| Name | Type                                      | Details                               |
-| ---- | ----------------------------------------- | ------------------------------------- |
-| Done | [Yes/No](../../../value-types.md#BOOLEAN) | True when Tally accepted the request. |
 
 ### List submissions {#tally-list-submissions}
 
 Lists the submissions of a form, one page at a time, with every answer as text. Choice answers may show option IDs, because Tally does not send the option texts here. To fetch only new ones, pass the ID of the last submission you handled or a start date. Keep the count small for forms with many questions: the answer is limited to 1 MB.
 
-**Inputs**
-
-| Name       | Type                                              | Required | Details                                                                                                                   |
-| ---------- | ------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING)            | No       | The Tally connection from the Integrations page that this action uses. Maximum length: 64 characters.                     |
-| Form ID    | [ID](../../../value-types.md#ID)                  | Yes      | The ID of the form, for example qnGe3Z. It is the last part of the form link on tally.so. Maximum length: 100 characters. |
-| Page       | [Whole number](../../../value-types.md#INTEGER)   | No       | Which page of the list, starting at 1. Empty: 1. Minimum: 1. Default: `1`.                                                |
-| How many   | [Whole number](../../../value-types.md#INTEGER)   | No       | How many to get per page, 1 to 100. Empty: 25. Value: 1 to 100. Default: `25`.                                            |
-| Filter     | [Text](../../../value-types.md#STRING)            | No       | all, completed or partial. Empty: all. Allowed values: `all`, `completed`, `partial`.                                     |
-| From       | [Date and time](../../../value-types.md#DATETIME) | No       | Only submissions from this time on. Empty: no start.                                                                      |
-| Until      | [Date and time](../../../value-types.md#DATETIME) | No       | Only submissions up to this time. Empty: no end.                                                                          |
-| After ID   | [ID](../../../value-types.md#ID)                  | No       | Only submissions after this submission ID. Empty: from the start. Maximum length: 100 characters.                         |
-
-**Outputs**
-
-| Name            | Type                                                                 | Details                                                 |
-| --------------- | -------------------------------------------------------------------- | ------------------------------------------------------- |
-| Submissions     | List of [Tally submission](../../../value-types.md#tally-Submission) | The submissions of this page, each with its answers.    |
-| Page            | [Whole number](../../../value-types.md#INTEGER)                      | The page number of this answer.                         |
-| Has more        | [Yes/No](../../../value-types.md#BOOLEAN)                            | Whether there is another page after this one.           |
-| Total           | [Whole number](../../../value-types.md#INTEGER)                      | How many submissions the form has in all. May be empty. |
-| Total completed | [Whole number](../../../value-types.md#INTEGER)                      | How many submissions are completed. May be empty.       |
-| Total partial   | [Whole number](../../../value-types.md#INTEGER)                      | How many submissions are partial. May be empty.         |
-
 ### Get submission {#tally-get-submission}
 
 Reads one submission with all its answers as text. Choice answers may show option IDs, because Tally does not send the option texts here. Use it with the form ID and submission ID from the Form submitted trigger. A submission that does not exist sets Found to false.
-
-**Inputs**
-
-| Name          | Type                                   | Required | Details                                                                                                                   |
-| ------------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Connection    | [Text](../../../value-types.md#STRING) | No       | The Tally connection from the Integrations page that this action uses. Maximum length: 64 characters.                     |
-| Form ID       | [ID](../../../value-types.md#ID)       | Yes      | The ID of the form, for example qnGe3Z. It is the last part of the form link on tally.so. Maximum length: 100 characters. |
-| Submission ID | [ID](../../../value-types.md#ID)       | Yes      | The ID of the submission, for example GG6z5L. Maximum length: 100 characters.                                             |
-
-**Outputs**
-
-| Name          | Type                                                         | Details                                                                                                                            |
-| ------------- | ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
-| Found         | [Yes/No](../../../value-types.md#BOOLEAN)                    | Whether the submission exists. When not, everything else is empty.                                                                 |
-| ID            | [ID](../../../value-types.md#ID)                             | The ID of the submission. May be empty.                                                                                            |
-| Form ID       | [ID](../../../value-types.md#ID)                             | The form the submission belongs to. May be empty.                                                                                  |
-| Completed     | [Yes/No](../../../value-types.md#BOOLEAN)                    | False for a partial submission that was not sent. May be empty.                                                                    |
-| Submitted at  | [Date and time](../../../value-types.md#DATETIME)            | When the submission was sent. May be empty.                                                                                        |
-| Language      | [Text](../../../value-types.md#STRING)                       | The language of the form the person used, for example en. May be empty.                                                            |
-| Preview link  | [URL](../../../value-types.md#URL)                           | A link to view the submission. Anyone with the link can read it. May be empty.                                                     |
-| PDF link      | [URL](../../../value-types.md#URL)                           | A link to the submission as PDF. Anyone with the link can read it. May be empty.                                                   |
-| Respondent ID | [ID](../../../value-types.md#ID)                             | The ID Tally gives the person who submitted. May be empty.                                                                         |
-| Answers       | List of [Tally answer](../../../value-types.md#tally-Answer) | The answers, one entry per question, in the order of the form. Questions nobody answered are listed with empty text. May be empty. |
 
 ### Delete submission {#tally-delete-submission}
 
 Destructive: Deletes one submission for good. Tally keeps no trash for submissions.
 
-**Inputs**
-
-| Name          | Type                                   | Required | Details                                                                                                                   |
-| ------------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Connection    | [Text](../../../value-types.md#STRING) | No       | The Tally connection from the Integrations page that this action uses. Maximum length: 64 characters.                     |
-| Form ID       | [ID](../../../value-types.md#ID)       | Yes      | The ID of the form, for example qnGe3Z. It is the last part of the form link on tally.so. Maximum length: 100 characters. |
-| Submission ID | [ID](../../../value-types.md#ID)       | Yes      | The ID of the submission, for example GG6z5L. Maximum length: 100 characters.                                             |
-
-**Outputs**
-
-| Name | Type                                      | Details                               |
-| ---- | ----------------------------------------- | ------------------------------------- |
-| Done | [Yes/No](../../../value-types.md#BOOLEAN) | True when Tally accepted the request. |
-
 ### Get form metrics {#tally-get-form-metrics}
 
 Reads the visits, starts, completions and rates of a form for a time span.
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                                                                                            |
-| ---------- | -------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Tally connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                              |
-| Form ID    | [ID](../../../value-types.md#ID)       | Yes      | The ID of the form, for example qnGe3Z. It is the last part of the form link on tally.so. Maximum length: 100 characters.                                                          |
-| Period     | [Text](../../../value-types.md#STRING) | No       | The time span: today, yesterday, 24h, 7d, 30d, 3m, 6m, 12m or all. Empty: 30d. Allowed values: `today`, `yesterday`, `24h`, `7d`, `30d`, `3m`, `6m`, `12m`, `all`. Default: `30d`. |
-
-**Outputs**
-
-| Name                | Type                                            | Details                                                       |
-| ------------------- | ----------------------------------------------- | ------------------------------------------------------------- |
-| Visits              | [Whole number](../../../value-types.md#INTEGER) | How many visits.                                              |
-| Visit duration      | [Decimal number](../../../value-types.md#FLOAT) | The average visit duration in seconds. May be empty.          |
-| Submissions         | [Whole number](../../../value-types.md#INTEGER) | How many submissions.                                         |
-| Unique respondents  | [Whole number](../../../value-types.md#INTEGER) | How many different people submitted.                          |
-| Views               | [Whole number](../../../value-types.md#INTEGER) | How many times the form was viewed.                           |
-| Starts              | [Whole number](../../../value-types.md#INTEGER) | How many people started the form.                             |
-| Completions         | [Whole number](../../../value-types.md#INTEGER) | How many people finished the form.                            |
-| Completion duration | [Decimal number](../../../value-types.md#FLOAT) | The average time to finish the form in seconds. May be empty. |
-| Completion rate     | [Decimal number](../../../value-types.md#FLOAT) | The share of starts that finished, in percent. May be empty.  |
 
 ### Get form visits over time {#tally-get-form-visits}
 
 Reads the visits of a form per time bucket.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                                                                                            |
-| ---------- | -------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Tally connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                              |
-| Form ID    | [ID](../../../value-types.md#ID)       | Yes      | The ID of the form, for example qnGe3Z. It is the last part of the form link on tally.so. Maximum length: 100 characters.                                                          |
-| Period     | [Text](../../../value-types.md#STRING) | No       | The time span: today, yesterday, 24h, 7d, 30d, 3m, 6m, 12m or all. Empty: 30d. Allowed values: `today`, `yesterday`, `24h`, `7d`, `30d`, `3m`, `6m`, `12m`, `all`. Default: `30d`. |
-
-**Outputs**
-
-| Name     | Type                                                                   | Details                                                     |
-| -------- | ---------------------------------------------------------------------- | ----------------------------------------------------------- |
-| Visits   | List of [Tally visits point](../../../value-types.md#tally-VisitPoint) | The visits per time bucket, in the order Tally sends them.  |
-| Interval | [Decimal number](../../../value-types.md#FLOAT)                        | The length of one bucket as Tally reports it. May be empty. |
-
 ### Get form submissions over time {#tally-get-form-submission-stats}
 
 Reads completed and partial submissions per time bucket.
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                                                                                            |
-| ---------- | -------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Tally connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                              |
-| Form ID    | [ID](../../../value-types.md#ID)       | Yes      | The ID of the form, for example qnGe3Z. It is the last part of the form link on tally.so. Maximum length: 100 characters.                                                          |
-| Period     | [Text](../../../value-types.md#STRING) | No       | The time span: today, yesterday, 24h, 7d, 30d, 3m, 6m, 12m or all. Empty: 30d. Allowed values: `today`, `yesterday`, `24h`, `7d`, `30d`, `3m`, `6m`, `12m`, `all`. Default: `30d`. |
-
-**Outputs**
-
-| Name        | Type                                                                             | Details                                                         |
-| ----------- | -------------------------------------------------------------------------------- | --------------------------------------------------------------- |
-| Submissions | List of [Tally submissions point](../../../value-types.md#tally-SubmissionPoint) | The submissions per time bucket, in the order Tally sends them. |
-| Interval    | [Decimal number](../../../value-types.md#FLOAT)                                  | The length of one bucket as Tally reports it. May be empty.     |
 
 ### Get form visitor breakdown {#tally-get-form-dimensions}
 
 Reads where visitors come from and what they use, each sorted by visits.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                                                                                            |
-| ---------- | -------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Tally connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                              |
-| Form ID    | [ID](../../../value-types.md#ID)       | Yes      | The ID of the form, for example qnGe3Z. It is the last part of the form link on tally.so. Maximum length: 100 characters.                                                          |
-| Period     | [Text](../../../value-types.md#STRING) | No       | The time span: today, yesterday, 24h, 7d, 30d, 3m, 6m, 12m or all. Empty: 30d. Allowed values: `today`, `yesterday`, `24h`, `7d`, `30d`, `3m`, `6m`, `12m`, `all`. Default: `30d`. |
-
-**Outputs**
-
-| Name              | Type                                                       | Details                                                     |
-| ----------------- | ---------------------------------------------------------- | ----------------------------------------------------------- |
-| Sources           | List of [Tally count](../../../value-types.md#tally-Count) | The sources with their visits, most visits first.           |
-| Browsers          | List of [Tally count](../../../value-types.md#tally-Count) | The browsers with their visits, most visits first.          |
-| Operating systems | List of [Tally count](../../../value-types.md#tally-Count) | The operating systems with their visits, most visits first. |
-| Devices           | List of [Tally count](../../../value-types.md#tally-Count) | The devices with their visits, most visits first.           |
-| Countries         | List of [Tally count](../../../value-types.md#tally-Count) | The countries with their visits, most visits first.         |
-| Cities            | List of [Tally count](../../../value-types.md#tally-Count) | The cities with their visits, most visits first.            |
-| Languages         | List of [Tally count](../../../value-types.md#tally-Count) | The languages with their visits, most visits first.         |
-
 ### Get form drop-off {#tally-get-form-drop-off}
 
 Reads where people leave a form, question by question. Empty until Tally has data.
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                                                                                            |
-| ---------- | -------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Tally connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                              |
-| Form ID    | [ID](../../../value-types.md#ID)       | Yes      | The ID of the form, for example qnGe3Z. It is the last part of the form link on tally.so. Maximum length: 100 characters.                                                          |
-| Period     | [Text](../../../value-types.md#STRING) | No       | The time span: today, yesterday, 24h, 7d, 30d, 3m, 6m, 12m or all. Empty: 30d. Allowed values: `today`, `yesterday`, `24h`, `7d`, `30d`, `3m`, `6m`, `12m`, `all`. Default: `30d`. |
-
-**Outputs**
-
-| Name            | Type                                                                   | Details                                                                                       |
-| --------------- | ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| Has data        | [Yes/No](../../../value-types.md#BOOLEAN)                              | Whether Tally has drop-off data for this form and time span.                                  |
-| Visitors        | [Whole number](../../../value-types.md#INTEGER)                        | How many people visited. May be empty.                                                        |
-| Starts          | [Whole number](../../../value-types.md#INTEGER)                        | How many people started the form. May be empty.                                               |
-| Completions     | [Whole number](../../../value-types.md#INTEGER)                        | How many people finished the form. May be empty.                                              |
-| Completion rate | [Decimal number](../../../value-types.md#FLOAT)                        | The share of starts that finished, in percent. May be empty.                                  |
-| Completion time | [Decimal number](../../../value-types.md#FLOAT)                        | The average time to finish the form in seconds. May be empty.                                 |
-| Visit duration  | [Decimal number](../../../value-types.md#FLOAT)                        | The average visit duration in seconds. May be empty.                                          |
-| Data since      | [Date and time](../../../value-types.md#DATETIME)                      | The time from which Tally has drop-off data. May be empty.                                    |
-| Has logic       | [Yes/No](../../../value-types.md#BOOLEAN)                              | Whether the form uses conditional logic, which changes how to read the numbers. May be empty. |
-| Questions       | List of [Tally drop-off row](../../../value-types.md#tally-DropOffRow) | One row per question. May be empty.                                                           |
 
 ### List workspaces {#tally-list-workspaces}
 
 Lists the workspaces of the key with their members and folders.
 
-**Inputs**
-
-| Name       | Type                                            | Required | Details                                                                                               |
-| ---------- | ----------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING)          | No       | The Tally connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Page       | [Whole number](../../../value-types.md#INTEGER) | No       | Which page of the list, starting at 1. Empty: 1. Minimum: 1. Default: `1`.                            |
-
-**Outputs**
-
-| Name       | Type                                                               | Details                                       |
-| ---------- | ------------------------------------------------------------------ | --------------------------------------------- |
-| Workspaces | List of [Tally workspace](../../../value-types.md#tally-Workspace) | The workspaces of this page.                  |
-| Page       | [Whole number](../../../value-types.md#INTEGER)                    | The page number of this answer.               |
-| Has more   | [Yes/No](../../../value-types.md#BOOLEAN)                          | Whether there is another page after this one. |
-| Total      | [Whole number](../../../value-types.md#INTEGER)                    | How many workspaces there are in all.         |
-
 ### Create workspace {#tally-create-workspace}
 
 Creates a workspace. Needs a paid Tally plan.
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                               |
-| ---------- | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Tally connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Name       | [Text](../../../value-types.md#STRING) | Yes      | The name of the new workspace. Maximum length: 200 characters.                                        |
-
-**Outputs**
-
-| Name | Type                                   | Details                    |
-| ---- | -------------------------------------- | -------------------------- |
-| ID   | [ID](../../../value-types.md#ID)       | The ID of the workspace.   |
-| Name | [Text](../../../value-types.md#STRING) | The name of the workspace. |
 
 ### Get workspace {#tally-get-workspace}
 
 Reads one workspace with its members and folders.
 
-**Inputs**
-
-| Name         | Type                                   | Required | Details                                                                                               |
-| ------------ | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection   | [Text](../../../value-types.md#STRING) | No       | The Tally connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Workspace ID | [ID](../../../value-types.md#ID)       | Yes      | The ID of the workspace. Maximum length: 100 characters.                                              |
-
-**Outputs**
-
-| Name    | Type                                                         | Details                                     |
-| ------- | ------------------------------------------------------------ | ------------------------------------------- |
-| ID      | [ID](../../../value-types.md#ID)                             | The ID of the workspace.                    |
-| Name    | [Text](../../../value-types.md#STRING)                       | The name of the workspace.                  |
-| Members | List of [Tally user](../../../value-types.md#tally-User)     | The users in the workspace. May be empty.   |
-| Folders | List of [Tally folder](../../../value-types.md#tally-Folder) | The folders of the workspace. May be empty. |
-
 ### Rename workspace {#tally-rename-workspace}
 
 Changes the name of a workspace.
-
-**Inputs**
-
-| Name         | Type                                   | Required | Details                                                                                               |
-| ------------ | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection   | [Text](../../../value-types.md#STRING) | No       | The Tally connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Workspace ID | [ID](../../../value-types.md#ID)       | Yes      | The ID of the workspace. Maximum length: 100 characters.                                              |
-| Name         | [Text](../../../value-types.md#STRING) | Yes      | The new name of the workspace. Maximum length: 200 characters.                                        |
-
-**Outputs**
-
-| Name | Type                                      | Details                               |
-| ---- | ----------------------------------------- | ------------------------------------- |
-| Done | [Yes/No](../../../value-types.md#BOOLEAN) | True when Tally accepted the request. |
 
 ### Delete workspace {#tally-delete-workspace}
 
 Destructive: Moves a workspace and all its forms to the trash. Tally may refuse this depending on your role and plan.
 
-**Inputs**
-
-| Name         | Type                                   | Required | Details                                                                                               |
-| ------------ | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection   | [Text](../../../value-types.md#STRING) | No       | The Tally connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Workspace ID | [ID](../../../value-types.md#ID)       | Yes      | The ID of the workspace. Maximum length: 100 characters.                                              |
-
-**Outputs**
-
-| Name | Type                                      | Details                               |
-| ---- | ----------------------------------------- | ------------------------------------- |
-| Done | [Yes/No](../../../value-types.md#BOOLEAN) | True when Tally accepted the request. |
-
 ### List folders {#tally-list-folders}
 
 Lists the folders of a workspace. Needs a paid Tally plan.
-
-**Inputs**
-
-| Name         | Type                                   | Required | Details                                                                                               |
-| ------------ | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection   | [Text](../../../value-types.md#STRING) | No       | The Tally connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Workspace ID | [ID](../../../value-types.md#ID)       | Yes      | The ID of the workspace. Maximum length: 100 characters.                                              |
-
-**Outputs**
-
-| Name    | Type                                                         | Details                       |
-| ------- | ------------------------------------------------------------ | ----------------------------- |
-| Folders | List of [Tally folder](../../../value-types.md#tally-Folder) | The folders of the workspace. |
 
 ### Create folder {#tally-create-folder}
 
 Creates a folder in a workspace. Needs a paid Tally plan.
 
-**Inputs**
-
-| Name             | Type                                   | Required | Details                                                                                               |
-| ---------------- | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection       | [Text](../../../value-types.md#STRING) | No       | The Tally connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Workspace ID     | [ID](../../../value-types.md#ID)       | Yes      | The ID of the workspace. Maximum length: 100 characters.                                              |
-| Name             | [Text](../../../value-types.md#STRING) | Yes      | The name of the folder. Maximum length: 200 characters.                                               |
-| Parent folder ID | [ID](../../../value-types.md#ID)       | No       | The folder to create it in. Empty: top level. Maximum length: 100 characters.                         |
-
-**Outputs**
-
-| Name             | Type                                   | Details                                                              |
-| ---------------- | -------------------------------------- | -------------------------------------------------------------------- |
-| ID               | [ID](../../../value-types.md#ID)       | The ID of the folder.                                                |
-| Name             | [Text](../../../value-types.md#STRING) | The name of the folder.                                              |
-| Parent folder ID | [ID](../../../value-types.md#ID)       | The folder this one is inside. Empty at the top level. May be empty. |
-
 ### Rename folder {#tally-rename-folder}
 
 Changes the name of a folder. Needs a paid Tally plan.
-
-**Inputs**
-
-| Name         | Type                                   | Required | Details                                                                                               |
-| ------------ | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection   | [Text](../../../value-types.md#STRING) | No       | The Tally connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Workspace ID | [ID](../../../value-types.md#ID)       | Yes      | The ID of the workspace. Maximum length: 100 characters.                                              |
-| Folder ID    | [ID](../../../value-types.md#ID)       | Yes      | The ID of the folder. Maximum length: 100 characters.                                                 |
-| Name         | [Text](../../../value-types.md#STRING) | Yes      | The new name of the folder. Maximum length: 200 characters.                                           |
-
-**Outputs**
-
-| Name | Type                                      | Details                               |
-| ---- | ----------------------------------------- | ------------------------------------- |
-| Done | [Yes/No](../../../value-types.md#BOOLEAN) | True when Tally accepted the request. |
 
 ### Delete folder {#tally-delete-folder}
 
 Destructive: Deletes a folder and the folders inside it. Its forms move to the trash. Needs a paid Tally plan.
 
-**Inputs**
-
-| Name         | Type                                   | Required | Details                                                                                               |
-| ------------ | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection   | [Text](../../../value-types.md#STRING) | No       | The Tally connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Workspace ID | [ID](../../../value-types.md#ID)       | Yes      | The ID of the workspace. Maximum length: 100 characters.                                              |
-| Folder ID    | [ID](../../../value-types.md#ID)       | Yes      | The ID of the folder. Maximum length: 100 characters.                                                 |
-
-**Outputs**
-
-| Name | Type                                      | Details                               |
-| ---- | ----------------------------------------- | ------------------------------------- |
-| Done | [Yes/No](../../../value-types.md#BOOLEAN) | True when Tally accepted the request. |
-
 ### List organization users {#tally-list-organization-users}
 
 Lists the users of an organization.
-
-**Inputs**
-
-| Name            | Type                                   | Required | Details                                                                                               |
-| --------------- | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection      | [Text](../../../value-types.md#STRING) | No       | The Tally connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Organization ID | [ID](../../../value-types.md#ID)       | Yes      | The ID of the organization. Get it from Get current user. Maximum length: 100 characters.             |
-
-**Outputs**
-
-| Name  | Type                                                     | Details                        |
-| ----- | -------------------------------------------------------- | ------------------------------ |
-| Users | List of [Tally user](../../../value-types.md#tally-User) | The users of the organization. |
 
 ### Remove organization user {#tally-remove-organization-user}
 
 Destructive: Removes a user from an organization. Only the organization creator can remove others.
 
-**Inputs**
-
-| Name            | Type                                   | Required | Details                                                                                               |
-| --------------- | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection      | [Text](../../../value-types.md#STRING) | No       | The Tally connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Organization ID | [ID](../../../value-types.md#ID)       | Yes      | The ID of the organization. Get it from Get current user. Maximum length: 100 characters.             |
-| User ID         | [ID](../../../value-types.md#ID)       | Yes      | The ID of the user to remove. Maximum length: 100 characters.                                         |
-
-**Outputs**
-
-| Name | Type                                      | Details                               |
-| ---- | ----------------------------------------- | ------------------------------------- |
-| Done | [Yes/No](../../../value-types.md#BOOLEAN) | True when Tally accepted the request. |
-
 ### List organization invitations {#tally-list-organization-invites}
 
 Lists the open invitations of an organization.
-
-**Inputs**
-
-| Name            | Type                                   | Required | Details                                                                                               |
-| --------------- | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection      | [Text](../../../value-types.md#STRING) | No       | The Tally connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Organization ID | [ID](../../../value-types.md#ID)       | Yes      | The ID of the organization. Get it from Get current user. Maximum length: 100 characters.             |
-
-**Outputs**
-
-| Name        | Type                                                             | Details               |
-| ----------- | ---------------------------------------------------------------- | --------------------- |
-| Invitations | List of [Tally invitation](../../../value-types.md#tally-Invite) | The open invitations. |
 
 ### Invite users {#tally-invite-users}
 
 Invites people by email to workspaces. Tally sends them an email. Needs a paid Tally plan.
 
-**Inputs**
-
-| Name            | Type                                     | Required | Details                                                                                               |
-| --------------- | ---------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection      | [Text](../../../value-types.md#STRING)   | No       | The Tally connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Organization ID | [ID](../../../value-types.md#ID)         | Yes      | The ID of the organization. Get it from Get current user. Maximum length: 100 characters.             |
-| Workspace IDs   | List of [ID](../../../value-types.md#ID) | Yes      | The workspaces to invite them to. Maximum length: 100 characters. Maximum items: 20.                  |
-| Emails          | [Text](../../../value-types.md#STRING)   | Yes      | The email addresses to invite, separated by commas or semicolons. Maximum length: 2000 characters.    |
-
-**Outputs**
-
-| Name | Type                                      | Details                               |
-| ---- | ----------------------------------------- | ------------------------------------- |
-| Done | [Yes/No](../../../value-types.md#BOOLEAN) | True when Tally accepted the request. |
-
 ### Cancel invitation {#tally-cancel-invite}
 
 Destructive: Cancels an open invitation. Only the person who sent it can cancel it.
-
-**Inputs**
-
-| Name            | Type                                   | Required | Details                                                                                               |
-| --------------- | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection      | [Text](../../../value-types.md#STRING) | No       | The Tally connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Organization ID | [ID](../../../value-types.md#ID)       | Yes      | The ID of the organization. Get it from Get current user. Maximum length: 100 characters.             |
-| Invitation ID   | [ID](../../../value-types.md#ID)       | Yes      | The ID of the invitation. Maximum length: 100 characters.                                             |
-
-**Outputs**
-
-| Name | Type                                      | Details                               |
-| ---- | ----------------------------------------- | ------------------------------------- |
-| Done | [Yes/No](../../../value-types.md#BOOLEAN) | True when Tally accepted the request. |
 
 ### List webhooks {#tally-list-webhooks}
 
 Lists the webhooks of all forms the key can see. The signing secret and custom headers are not returned.
 
-**Inputs**
-
-| Name       | Type                                            | Required | Details                                                                                               |
-| ---------- | ----------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING)          | No       | The Tally connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Page       | [Whole number](../../../value-types.md#INTEGER) | No       | Which page of the list, starting at 1. Empty: 1. Minimum: 1. Default: `1`.                            |
-| How many   | [Whole number](../../../value-types.md#INTEGER) | No       | How many to get per page, 1 to 100. Empty: 25. Value: 1 to 100. Default: `25`.                        |
-
-**Outputs**
-
-| Name     | Type                                                           | Details                                           |
-| -------- | -------------------------------------------------------------- | ------------------------------------------------- |
-| Webhooks | List of [Tally webhook](../../../value-types.md#tally-Webhook) | The webhooks of this page.                        |
-| Page     | [Whole number](../../../value-types.md#INTEGER)                | The page number of this answer.                   |
-| Has more | [Yes/No](../../../value-types.md#BOOLEAN)                      | Whether there is another page after this one.     |
-| Total    | [Whole number](../../../value-types.md#INTEGER)                | How many webhooks there are in all. May be empty. |
-
 ### Create Tally webhook {#tally-create-webhook}
 
 Registers a webhook so Tally sends every new submission of a form to a URL, for example the URL of the Form submitted trigger. Publish the form first. Set a signing secret and enter the same secret in SCNX so deliveries can be verified.
-
-**Inputs**
-
-| Name           | Type                                   | Required | Details                                                                                                                     |
-| -------------- | -------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------- |
-| Connection     | [Text](../../../value-types.md#STRING) | No       | The Tally connection from the Integrations page that this action uses. Maximum length: 64 characters.                       |
-| Form ID        | [ID](../../../value-types.md#ID)       | Yes      | The form to send submissions of. Maximum length: 100 characters.                                                            |
-| URL            | [Text](../../../value-types.md#STRING) | Yes      | The address Tally sends the events to. It must answer with a 2xx status within 10 seconds. Maximum length: 2000 characters. |
-| Signing secret | [Text](../../../value-types.md#STRING) | No       | A secret you choose. Tally signs every delivery with it. Empty: deliveries are not signed. Maximum length: 500 characters.  |
-| Custom headers | [Any](../../../value-types.md#ANY)     | No       | Extra headers Tally sends with every delivery, as a list of objects with name and value. Empty: none.                       |
-
-**Outputs**
-
-| Name       | Type                                              | Details                                |
-| ---------- | ------------------------------------------------- | -------------------------------------- |
-| ID         | [ID](../../../value-types.md#ID)                  | The ID of the new webhook.             |
-| URL        | [Text](../../../value-types.md#STRING)            | The address Tally sends the events to. |
-| Enabled    | [Yes/No](../../../value-types.md#BOOLEAN)         | Whether the webhook is switched on.    |
-| Created at | [Date and time](../../../value-types.md#DATETIME) | When the webhook was created.          |
 
 ### Update Tally webhook {#tally-update-webhook}
 
 Changes the URL or switches a webhook on or off. Tally replaces the webhook, so URL and Enabled are always needed. Empty fields are left unchanged where Tally allows it; use the remove options to clear the secret or the headers.
 
-**Inputs**
-
-| Name                  | Type                                      | Required | Details                                                                                                                    |
-| --------------------- | ----------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------- |
-| Connection            | [Text](../../../value-types.md#STRING)    | No       | The Tally connection from the Integrations page that this action uses. Maximum length: 64 characters.                      |
-| Webhook ID            | [ID](../../../value-types.md#ID)          | Yes      | The ID of the webhook. Get it from List webhooks or Create Tally webhook. Maximum length: 100 characters.                  |
-| URL                   | [Text](../../../value-types.md#STRING)    | Yes      | The address Tally sends the events to. Maximum length: 2000 characters.                                                    |
-| Enabled               | [Yes/No](../../../value-types.md#BOOLEAN) | Yes      | Whether the webhook is switched on.                                                                                        |
-| Signing secret        | [Text](../../../value-types.md#STRING)    | No       | A new secret. Empty: not sent, so Tally keeps the current one where it allows it. Maximum length: 500 characters.          |
-| Remove signing secret | [Yes/No](../../../value-types.md#BOOLEAN) | No       | True removes the secret, so deliveries are no longer signed. Do not combine it with a new secret.                          |
-| Custom headers        | [Any](../../../value-types.md#ANY)        | No       | New headers as a list of objects with name and value. Empty: not sent, so Tally keeps the current ones where it allows it. |
-| Remove custom headers | [Yes/No](../../../value-types.md#BOOLEAN) | No       | True removes all custom headers. Do not combine it with new headers.                                                       |
-
-**Outputs**
-
-| Name | Type                                      | Details                               |
-| ---- | ----------------------------------------- | ------------------------------------- |
-| Done | [Yes/No](../../../value-types.md#BOOLEAN) | True when Tally accepted the request. |
-
 ### Delete Tally webhook {#tally-delete-webhook}
 
 Destructive: Deletes a webhook, so Tally stops sending submissions to it. Webhooks that another integration created may only be removable there.
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                   |
-| ---------- | -------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Tally connection from the Integrations page that this action uses. Maximum length: 64 characters.     |
-| Webhook ID | [ID](../../../value-types.md#ID)       | Yes      | The ID of the webhook. Get it from List webhooks or Create Tally webhook. Maximum length: 100 characters. |
-
-**Outputs**
-
-| Name | Type                                      | Details                               |
-| ---- | ----------------------------------------- | ------------------------------------- |
-| Done | [Yes/No](../../../value-types.md#BOOLEAN) | True when Tally accepted the request. |
 
 ### List webhook deliveries {#tally-list-webhook-events}
 
 Lists the delivery log of a webhook, 25 per page, with the answers each delivery carried. Use it to find deliveries that failed, then retry them.
 
-**Inputs**
-
-| Name       | Type                                            | Required | Details                                                                                                   |
-| ---------- | ----------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING)          | No       | The Tally connection from the Integrations page that this action uses. Maximum length: 64 characters.     |
-| Webhook ID | [ID](../../../value-types.md#ID)                | Yes      | The ID of the webhook. Get it from List webhooks or Create Tally webhook. Maximum length: 100 characters. |
-| Page       | [Whole number](../../../value-types.md#INTEGER) | No       | Which page of the list, starting at 1. Empty: 1. Minimum: 1. Default: `1`.                                |
-
-**Outputs**
-
-| Name       | Type                                                                         | Details                                             |
-| ---------- | ---------------------------------------------------------------------------- | --------------------------------------------------- |
-| Deliveries | List of [Tally webhook delivery](../../../value-types.md#tally-WebhookEvent) | The deliveries of this page.                        |
-| Page       | [Whole number](../../../value-types.md#INTEGER)                              | The page number of this answer.                     |
-| Has more   | [Yes/No](../../../value-types.md#BOOLEAN)                                    | Whether there is another page after this one.       |
-| Total      | [Whole number](../../../value-types.md#INTEGER)                              | How many deliveries there are in all. May be empty. |
-
 ### Retry webhook delivery {#tally-retry-webhook-event}
 
 Sends a failed delivery again. Your endpoint may receive the same event twice, so skip repeats by the event ID.
-
-**Inputs**
-
-| Name        | Type                                   | Required | Details                                                                                                   |
-| ----------- | -------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------- |
-| Connection  | [Text](../../../value-types.md#STRING) | No       | The Tally connection from the Integrations page that this action uses. Maximum length: 64 characters.     |
-| Webhook ID  | [ID](../../../value-types.md#ID)       | Yes      | The ID of the webhook. Get it from List webhooks or Create Tally webhook. Maximum length: 100 characters. |
-| Delivery ID | [ID](../../../value-types.md#ID)       | Yes      | The ID of the delivery. Get it from List webhook deliveries. Maximum length: 100 characters.              |
-
-**Outputs**
-
-| Name | Type                                      | Details                               |
-| ---- | ----------------------------------------- | ------------------------------------- |
-| Done | [Yes/No](../../../value-types.md#BOOLEAN) | True when Tally accepted the request. |

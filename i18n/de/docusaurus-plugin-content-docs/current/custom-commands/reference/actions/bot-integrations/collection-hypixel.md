@@ -13,706 +13,142 @@ Lies Hypixel-Spielerdaten, Gruppen, Booster, Spielerzahlen, SkyBlock-Daten und S
 
 Liest Rang, Level und Loginzeiten eines Spielers auf Hypixel.
 
-**Eingaben**
-
-| Name           | Typ                                    | Pflicht | Details                                                                                                                      |
-| -------------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung     | [Text](../../../value-types.md#STRING) | Nein    | Die Hypixel-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                      |
-| Minecraft-UUID | [Text](../../../value-types.md#STRING) | Ja      | Die UUID des Spielers, mit oder ohne Bindestriche. Du bekommst sie mit „Minecraft-UUID abrufen“. Maximale Länge: 36 Zeichen. |
-
-**Ausgaben**
-
-| Name          | Typ                                                   | Details                                                                                                                             |
-| ------------- | ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Gefunden      | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob der Spieler jemals auf Hypixel war. Wenn nicht, ist alles andere leer.                                                           |
-| Name          | [Text](../../../value-types.md#STRING)                | Der Minecraft-Name, den Hypixel kennt. Kann leer sein.                                                                              |
-| Rang          | [Text](../../../value-types.md#STRING)                | Der Rangcode, zum Beispiel „VIP“, „VIP_PLUS“, „MVP“, „MVP_PLUS“, „MVP_PLUS_PLUS“ oder ein Teamrang. Leer ohne Rang. Kann leer sein. |
-| Netzwerklevel | [Dezimalzahl](../../../value-types.md#FLOAT)          | Das Netzwerklevel mit Fortschritt, zum Beispiel 152.37. Kann leer sein.                                                             |
-| Karma         | [Ganzzahl](../../../value-types.md#INTEGER)           | Das Karma des Spielers. Kann leer sein.                                                                                             |
-| Erfolgspunkte | [Ganzzahl](../../../value-types.md#INTEGER)           | Die Erfolgspunkte des Spielers. Kann leer sein.                                                                                     |
-| Erster Login  | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann der Spieler zum ersten Mal da war. Kann leer sein.                                                                             |
-| Letzter Login | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann der Spieler zuletzt da war. Leer, wenn der Spieler das verbirgt. Kann leer sein.                                               |
-
 ### Onlinestatus abrufen {#hypixel-get-status}
 
 Prüft, ob ein Spieler gerade auf Hypixel ist und was er spielt.
-
-**Eingaben**
-
-| Name           | Typ                                    | Pflicht | Details                                                                                                                      |
-| -------------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung     | [Text](../../../value-types.md#STRING) | Nein    | Die Hypixel-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                      |
-| Minecraft-UUID | [Text](../../../value-types.md#STRING) | Ja      | Die UUID des Spielers, mit oder ohne Bindestriche. Du bekommst sie mit „Minecraft-UUID abrufen“. Maximale Länge: 36 Zeichen. |
-
-**Ausgaben**
-
-| Name       | Typ                                        | Details                                                               |
-| ---------- | ------------------------------------------ | --------------------------------------------------------------------- |
-| Ist online | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob der Spieler online ist. Auch false, wenn der Spieler das verbirgt. |
-| Spiel      | [Text](../../../value-types.md#STRING)     | Das Spiel, zum Beispiel BEDWARS. Kann leer sein.                      |
-| Modus      | [Text](../../../value-types.md#STRING)     | Der Modus, zum Beispiel LOBBY. Kann leer sein.                        |
-| Arena      | [Text](../../../value-types.md#STRING)     | Die gespielte Arena oder Welt, wenn es eine gibt. Kann leer sein.     |
 
 ### Hypixel-Gruppe eines Spielers abrufen {#hypixel-get-guild-by-player}
 
 Liest die Hypixel-Gruppe, in der ein Spieler Mitglied ist: Name, Tag, Erfahrung, Gründungszeit und die Mitgliederliste. Die API-Richtlinie von Hypixel erlaubt kein dauerhaftes Abfragen von Spielerdaten, also führe diese Aktion nicht in einer kurzen Schleife aus. Wird keine Gruppe gefunden, ist Gefunden false und alles andere leer.
 
-**Eingaben**
-
-| Name         | Typ                                    | Pflicht | Details                                                                                                                                              |
-| ------------ | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung   | [Text](../../../value-types.md#STRING) | Nein    | Die Hypixel-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                              |
-| Spieler-UUID | [Text](../../../value-types.md#STRING) | Ja      | Die Minecraft-UUID eines Mitglieds der Gruppe, mit oder ohne Bindestriche. Du bekommst sie mit „Minecraft-UUID abrufen“. Maximale Länge: 36 Zeichen. |
-
-**Ausgaben**
-
-| Name                | Typ                                                                      | Details                                                                                                                                                                                                  |
-| ------------------- | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Gefunden            | [Ja/Nein](../../../value-types.md#BOOLEAN)                               | Ob eine Gruppe gefunden wurde. Wenn nicht, ist alles andere leer.                                                                                                                                        |
-| Gruppen-ID          | [Text](../../../value-types.md#STRING)                                   | Die ID der Gruppe. Kann leer sein.                                                                                                                                                                       |
-| Name                | [Text](../../../value-types.md#STRING)                                   | Der Name der Gruppe. Kann leer sein.                                                                                                                                                                     |
-| Tag                 | [Text](../../../value-types.md#STRING)                                   | Das Kürzel (Tag) der Gruppe. Leer, wenn sie keins hat. Kann leer sein.                                                                                                                                   |
-| Tag-Farbe           | [Text](../../../value-types.md#STRING)                                   | Der Name der Farbe des Tags. Leer, wenn die Gruppe keine hat. Kann leer sein.                                                                                                                            |
-| Beschreibung        | [Text](../../../value-types.md#STRING)                                   | Die Beschreibung der Gruppe. Leer, wenn sie keine hat. Kann leer sein.                                                                                                                                   |
-| Erfahrung           | [Ganzzahl](../../../value-types.md#INTEGER)                              | Die Erfahrungspunkte der Gruppe. Kann leer sein.                                                                                                                                                         |
-| Gegründet           | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                    | Wann die Gruppe erstellt wurde. Kann leer sein.                                                                                                                                                          |
-| Öffentlich gelistet | [Ja/Nein](../../../value-types.md#BOOLEAN)                               | Ob die Gruppe öffentlich gelistet ist. Kann leer sein.                                                                                                                                                   |
-| Mitgliederzahl      | [Ganzzahl](../../../value-types.md#INTEGER)                              | Wie viele Mitglieder die Gruppe hat. Kann leer sein.                                                                                                                                                     |
-| Mitglieder          | Liste von [Gruppenmitglied](../../../value-types.md#hypixel-GuildMember) | Die Mitglieder der Gruppe mit UUID, Rang und Beitrittszeit. Kann leer sein.                                                                                                                              |
-| Bevorzugte Spiele   | Liste von [Text](../../../value-types.md#STRING)                         | Die Spiele, die die Gruppe als Favoriten gewählt hat, als Spieltyp-Namen. Kann leer sein.                                                                                                                |
-| Roh-JSON            | [Text](../../../value-types.md#STRING)                                   | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Hypixel-Gruppe per ID abrufen {#hypixel-get-guild-by-id}
 
 Liest eine Hypixel-Gruppe anhand ihrer Gruppen-ID: Name, Tag, Erfahrung, Gründungszeit und die Mitgliederliste. Wird keine Gruppe gefunden, ist Gefunden false und alles andere leer.
-
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                            |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------ |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Hypixel-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.            |
-| Gruppen-ID | [Text](../../../value-types.md#STRING) | Ja      | Die ID der Gruppe, wie die Ausgabe Gruppen-ID der anderen Gruppenaktionen sie liefert. Maximale Länge: 24 Zeichen. |
-
-**Ausgaben**
-
-| Name                | Typ                                                                      | Details                                                                                                                                                                                                  |
-| ------------------- | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Gefunden            | [Ja/Nein](../../../value-types.md#BOOLEAN)                               | Ob eine Gruppe gefunden wurde. Wenn nicht, ist alles andere leer.                                                                                                                                        |
-| Gruppen-ID          | [Text](../../../value-types.md#STRING)                                   | Die ID der Gruppe. Kann leer sein.                                                                                                                                                                       |
-| Name                | [Text](../../../value-types.md#STRING)                                   | Der Name der Gruppe. Kann leer sein.                                                                                                                                                                     |
-| Tag                 | [Text](../../../value-types.md#STRING)                                   | Das Kürzel (Tag) der Gruppe. Leer, wenn sie keins hat. Kann leer sein.                                                                                                                                   |
-| Tag-Farbe           | [Text](../../../value-types.md#STRING)                                   | Der Name der Farbe des Tags. Leer, wenn die Gruppe keine hat. Kann leer sein.                                                                                                                            |
-| Beschreibung        | [Text](../../../value-types.md#STRING)                                   | Die Beschreibung der Gruppe. Leer, wenn sie keine hat. Kann leer sein.                                                                                                                                   |
-| Erfahrung           | [Ganzzahl](../../../value-types.md#INTEGER)                              | Die Erfahrungspunkte der Gruppe. Kann leer sein.                                                                                                                                                         |
-| Gegründet           | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                    | Wann die Gruppe erstellt wurde. Kann leer sein.                                                                                                                                                          |
-| Öffentlich gelistet | [Ja/Nein](../../../value-types.md#BOOLEAN)                               | Ob die Gruppe öffentlich gelistet ist. Kann leer sein.                                                                                                                                                   |
-| Mitgliederzahl      | [Ganzzahl](../../../value-types.md#INTEGER)                              | Wie viele Mitglieder die Gruppe hat. Kann leer sein.                                                                                                                                                     |
-| Mitglieder          | Liste von [Gruppenmitglied](../../../value-types.md#hypixel-GuildMember) | Die Mitglieder der Gruppe mit UUID, Rang und Beitrittszeit. Kann leer sein.                                                                                                                              |
-| Bevorzugte Spiele   | Liste von [Text](../../../value-types.md#STRING)                         | Die Spiele, die die Gruppe als Favoriten gewählt hat, als Spieltyp-Namen. Kann leer sein.                                                                                                                |
-| Roh-JSON            | [Text](../../../value-types.md#STRING)                                   | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Hypixel-Gruppe per Name abrufen {#hypixel-get-guild-by-name}
 
 Liest eine Hypixel-Gruppe anhand ihres Namens: Tag, Erfahrung, Gründungszeit und die Mitgliederliste. Wird keine Gruppe gefunden, ist Gefunden false und alles andere leer.
 
-**Eingaben**
-
-| Name        | Typ                                    | Pflicht | Details                                                                                                 |
-| ----------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung  | [Text](../../../value-types.md#STRING) | Nein    | Die Hypixel-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Gruppenname | [Text](../../../value-types.md#STRING) | Ja      | Der Name der Gruppe.                                                                                    |
-
-**Ausgaben**
-
-| Name                | Typ                                                                      | Details                                                                                                                                                                                                  |
-| ------------------- | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Gefunden            | [Ja/Nein](../../../value-types.md#BOOLEAN)                               | Ob eine Gruppe gefunden wurde. Wenn nicht, ist alles andere leer.                                                                                                                                        |
-| Gruppen-ID          | [Text](../../../value-types.md#STRING)                                   | Die ID der Gruppe. Kann leer sein.                                                                                                                                                                       |
-| Name                | [Text](../../../value-types.md#STRING)                                   | Der Name der Gruppe. Kann leer sein.                                                                                                                                                                     |
-| Tag                 | [Text](../../../value-types.md#STRING)                                   | Das Kürzel (Tag) der Gruppe. Leer, wenn sie keins hat. Kann leer sein.                                                                                                                                   |
-| Tag-Farbe           | [Text](../../../value-types.md#STRING)                                   | Der Name der Farbe des Tags. Leer, wenn die Gruppe keine hat. Kann leer sein.                                                                                                                            |
-| Beschreibung        | [Text](../../../value-types.md#STRING)                                   | Die Beschreibung der Gruppe. Leer, wenn sie keine hat. Kann leer sein.                                                                                                                                   |
-| Erfahrung           | [Ganzzahl](../../../value-types.md#INTEGER)                              | Die Erfahrungspunkte der Gruppe. Kann leer sein.                                                                                                                                                         |
-| Gegründet           | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                    | Wann die Gruppe erstellt wurde. Kann leer sein.                                                                                                                                                          |
-| Öffentlich gelistet | [Ja/Nein](../../../value-types.md#BOOLEAN)                               | Ob die Gruppe öffentlich gelistet ist. Kann leer sein.                                                                                                                                                   |
-| Mitgliederzahl      | [Ganzzahl](../../../value-types.md#INTEGER)                              | Wie viele Mitglieder die Gruppe hat. Kann leer sein.                                                                                                                                                     |
-| Mitglieder          | Liste von [Gruppenmitglied](../../../value-types.md#hypixel-GuildMember) | Die Mitglieder der Gruppe mit UUID, Rang und Beitrittszeit. Kann leer sein.                                                                                                                              |
-| Bevorzugte Spiele   | Liste von [Text](../../../value-types.md#STRING)                         | Die Spiele, die die Gruppe als Favoriten gewählt hat, als Spieltyp-Namen. Kann leer sein.                                                                                                                |
-| Roh-JSON            | [Text](../../../value-types.md#STRING)                                   | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### SkyBlock-Auktion abrufen {#hypixel-get-auction}
 
 Liest eine SkyBlock-Auktion anhand ihrer Auktions-UUID: Itemname, Stufe, Startgebot, höchstes Gebot und Zeiten. Hypixel akzeptiert pro Anfrage nur einen der drei Wege, Auktionen nachzuschlagen, darum ist jeder Weg eine eigene Aktion. Die Itemdaten sind gepackt und nur Teil des Roh-JSON.
-
-**Eingaben**
-
-| Name          | Typ                                    | Pflicht | Details                                                                                                 |
-| ------------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung    | [Text](../../../value-types.md#STRING) | Nein    | Die Hypixel-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Auktions-UUID | [Text](../../../value-types.md#STRING) | Ja      | Die UUID der Auktion, mit oder ohne Bindestriche. Maximale Länge: 36 Zeichen.                           |
-
-**Ausgaben**
-
-| Name      | Typ                                                                   | Details                                                                                                                                                                                                  |
-| --------- | --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Auktionen | Liste von [SkyBlock-Auktion](../../../value-types.md#hypixel-Auction) | Die Auktionen, die Hypixel gefunden hat. Kann leer sein.                                                                                                                                                 |
-| Anzahl    | [Ganzzahl](../../../value-types.md#INTEGER)                           | Wie viele Auktionen in der Liste sind. Kann leer sein.                                                                                                                                                   |
-| Roh-JSON  | [Text](../../../value-types.md#STRING)                                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### SkyBlock-Auktionen eines Spielers auflisten {#hypixel-list-player-auctions}
 
 Listet die SkyBlock-Auktionen eines Spielers auf, gefunden über die Minecraft-UUID des Verkäufers. Hypixel akzeptiert pro Anfrage nur einen der drei Wege, Auktionen nachzuschlagen, darum ist jeder Weg eine eigene Aktion. Die Itemdaten sind gepackt und nur Teil des Roh-JSON.
 
-**Eingaben**
-
-| Name         | Typ                                    | Pflicht | Details                                                                                                                                  |
-| ------------ | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung   | [Text](../../../value-types.md#STRING) | Nein    | Die Hypixel-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                  |
-| Spieler-UUID | [Text](../../../value-types.md#STRING) | Ja      | Die Minecraft-UUID des Verkäufers, mit oder ohne Bindestriche. Du bekommst sie mit „Minecraft-UUID abrufen“. Maximale Länge: 36 Zeichen. |
-
-**Ausgaben**
-
-| Name      | Typ                                                                   | Details                                                                                                                                                                                                  |
-| --------- | --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Auktionen | Liste von [SkyBlock-Auktion](../../../value-types.md#hypixel-Auction) | Die Auktionen, die Hypixel gefunden hat. Kann leer sein.                                                                                                                                                 |
-| Anzahl    | [Ganzzahl](../../../value-types.md#INTEGER)                           | Wie viele Auktionen in der Liste sind. Kann leer sein.                                                                                                                                                   |
-| Roh-JSON  | [Text](../../../value-types.md#STRING)                                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### SkyBlock-Auktionen eines Profils auflisten {#hypixel-list-profile-auctions}
 
 Listet die SkyBlock-Auktionen eines SkyBlock-Profils auf, gefunden über die Profil-UUID. Hypixel akzeptiert pro Anfrage nur einen der drei Wege, Auktionen nachzuschlagen, darum ist jeder Weg eine eigene Aktion. Die Itemdaten sind gepackt und nur Teil des Roh-JSON.
-
-**Eingaben**
-
-| Name        | Typ                                    | Pflicht | Details                                                                                                 |
-| ----------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung  | [Text](../../../value-types.md#STRING) | Nein    | Die Hypixel-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Profil-UUID | [Text](../../../value-types.md#STRING) | Ja      | Die UUID des SkyBlock-Profils, mit oder ohne Bindestriche. Maximale Länge: 36 Zeichen.                  |
-
-**Ausgaben**
-
-| Name      | Typ                                                                   | Details                                                                                                                                                                                                  |
-| --------- | --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Auktionen | Liste von [SkyBlock-Auktion](../../../value-types.md#hypixel-Auction) | Die Auktionen, die Hypixel gefunden hat. Kann leer sein.                                                                                                                                                 |
-| Anzahl    | [Ganzzahl](../../../value-types.md#INTEGER)                           | Wie viele Auktionen in der Liste sind. Kann leer sein.                                                                                                                                                   |
-| Roh-JSON  | [Text](../../../value-types.md#STRING)                                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### SkyBlock-Bürgermeister und Wahl abrufen {#hypixel-get-skyblock-election}
 
 Liest den aktuellen SkyBlock-Bürgermeister mit seinen Perks und den Minister sowie die Kandidaten mit ihren Stimmen, solange eine Wahl läuft. Hypixel prüft bei diesem Aufruf den Schlüssel nicht, die Aktion braucht aber trotzdem eine Hypixel-Verbindung. Die Perk-Texte kommen ohne Minecraft-Farbcodes.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                 |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Hypixel-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-
-**Ausgaben**
-
-| Name                     | Typ                                                                         | Details                                                                                                                                                                                                  |
-| ------------------------ | --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bürgermeister            | [Text](../../../value-types.md#STRING)                                      | Der Name des aktuellen Bürgermeisters. Kann leer sein.                                                                                                                                                   |
-| Bürgermeister-Schlüssel  | [Text](../../../value-types.md#STRING)                                      | Der Schlüssel, den Hypixel für den Bürgermeister verwendet. Kann leer sein.                                                                                                                              |
-| Perks des Bürgermeisters | Liste von [Text](../../../value-types.md#STRING)                            | Die Perks des Bürgermeisters, ein Text pro Perk mit Name und Beschreibung. Kann leer sein.                                                                                                               |
-| Minister                 | [Text](../../../value-types.md#STRING)                                      | Der Name des aktuellen Ministers. Kann leer sein.                                                                                                                                                        |
-| Perk des Ministers       | [Text](../../../value-types.md#STRING)                                      | Der Perk des Ministers mit Name und Beschreibung. Kann leer sein.                                                                                                                                        |
-| Jahr des Bürgermeisters  | [Ganzzahl](../../../value-types.md#INTEGER)                                 | Das SkyBlock-Jahr der Wahl, die der Bürgermeister gewonnen hat. Kann leer sein.                                                                                                                          |
-| Wahl offen               | [Ja/Nein](../../../value-types.md#BOOLEAN)                                  | Ob gerade eine Wahl läuft.                                                                                                                                                                               |
-| Wahljahr                 | [Ganzzahl](../../../value-types.md#INTEGER)                                 | Das SkyBlock-Jahr der laufenden Wahl. Leer, wenn keine Wahl läuft. Kann leer sein.                                                                                                                       |
-| Kandidaten               | Liste von [Wahlkandidat](../../../value-types.md#hypixel-ElectionCandidate) | Die Kandidaten der laufenden Wahl mit ihren Stimmen und Perks. Leer, wenn keine Wahl läuft. Kann leer sein.                                                                                              |
-| Zuletzt aktualisiert     | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                       | Wann Hypixel diese Daten zuletzt aktualisiert hat. Kann leer sein.                                                                                                                                       |
-| Roh-JSON                 | [Text](../../../value-types.md#STRING)                                      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Hypixel-Booster auflisten {#hypixel-get-boosters}
 
 Listet die Coin-Booster des Hypixel-Netzwerks auf, aktive und wartende, mit Spiel, Menge, Dauer und Käufer. Hypixel nennt die Einheit der Dauer in seiner Referenz nicht. Hypixel erlaubt es, diesen Aufruf in respektvollen Abständen regelmäßig abzufragen.
-
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                 |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Hypixel-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-
-**Ausgaben**
-
-| Name           | Typ                                                          | Details                                                                                                                                                                                                  |
-| -------------- | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Booster        | Liste von [Booster](../../../value-types.md#hypixel-Booster) | Die Booster, aktive und wartende. Kann leer sein.                                                                                                                                                        |
-| Zählt herunter | [Ja/Nein](../../../value-types.md#BOOLEAN)                   | Der Wert decrementing des Booster-Status, wie Hypixel ihn meldet. Kann leer sein.                                                                                                                        |
-| Roh-JSON       | [Text](../../../value-types.md#STRING)                       | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Hypixel-Spielerzahlen abrufen {#hypixel-get-player-counts}
 
 Liest, wie viele Spieler gerade auf Hypixel sind. Die Zahlen pro Spiel und Modus stehen im Roh-JSON. Hypixel erlaubt es, diesen Aufruf in respektvollen Abständen regelmäßig abzufragen.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                 |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Hypixel-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-
-**Ausgaben**
-
-| Name           | Typ                                         | Details                                                                                                                                                                                                  |
-| -------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spieler online | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Spieler gerade auf Hypixel sind. Kann leer sein.                                                                                                                                               |
-| Roh-JSON       | [Text](../../../value-types.md#STRING)      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Aktive Hypixel-Häuser auflisten {#hypixel-list-active-houses}
 
 Listet die öffentlichen Housing-Häuser auf, die gerade aktiv sind, mit Eigentümer, Name, Spielern und Cookies. Hypixel kann diese Daten kurze Zeit zwischenspeichern. Hypixel erlaubt es, diesen Aufruf in respektvollen Abständen regelmäßig abzufragen.
-
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                 |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Hypixel-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-
-**Ausgaben**
-
-| Name     | Typ                                                                    | Details                                                                                                                                                                                                  |
-| -------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Häuser   | Liste von [Housing-Haus](../../../value-types.md#hypixel-HousingHouse) | Die Häuser, die gerade aktiv sind.                                                                                                                                                                       |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                 | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Hypixel-Haus abrufen {#hypixel-get-house}
 
 Liest ein öffentliches Housing-Haus anhand seiner UUID. Hypixel kann diese Daten kurze Zeit zwischenspeichern.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                 |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Hypixel-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Haus-UUID  | [Text](../../../value-types.md#STRING) | Ja      | Die UUID des Hauses, wie die Ausgabe UUID der Hauslisten sie liefert.                                   |
-
-**Ausgaben**
-
-| Name                | Typ                                                   | Details                                                                                                                                                                                                  |
-| ------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Haus-UUID           | [Text](../../../value-types.md#STRING)                | Die UUID des Hauses. Kann leer sein.                                                                                                                                                                     |
-| Eigentümer-UUID     | [Text](../../../value-types.md#STRING)                | Die UUID des Eigentümers des Hauses. Kann leer sein.                                                                                                                                                     |
-| Name                | [Text](../../../value-types.md#STRING)                | Der Name des Hauses. Er kann Minecraft-Farbcodes enthalten. Kann leer sein.                                                                                                                              |
-| Erstellt            | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann das Haus erstellt wurde. Kann leer sein.                                                                                                                                                            |
-| Spieler             | [Ganzzahl](../../../value-types.md#INTEGER)           | Die Anzahl der Spieler im Haus. Kann leer sein.                                                                                                                                                          |
-| Cookies diese Woche | [Ganzzahl](../../../value-types.md#INTEGER)           | Die aktuelle Anzahl an Cookies, die das Haus für die aktuelle Woche hat. Kann leer sein.                                                                                                                 |
-| Roh-JSON            | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Hypixel-Häuser eines Spielers auflisten {#hypixel-list-player-houses}
 
 Listet die öffentlichen Housing-Häuser eines Spielers auf. Hypixel kann diese Daten kurze Zeit zwischenspeichern.
-
-**Eingaben**
-
-| Name         | Typ                                    | Pflicht | Details                                                                                                 |
-| ------------ | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung   | [Text](../../../value-types.md#STRING) | Nein    | Die Hypixel-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Spieler-UUID | [Text](../../../value-types.md#STRING) | Ja      | Die UUID des Spielers, mit oder ohne Bindestriche. Du bekommst sie mit "Minecraft-UUID abrufen".        |
-
-**Ausgaben**
-
-| Name     | Typ                                                                    | Details                                                                                                                                                                                                  |
-| -------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Häuser   | Liste von [Housing-Haus](../../../value-types.md#hypixel-HousingHouse) | Die öffentlichen Häuser des Spielers.                                                                                                                                                                    |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                 | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Hypixel-Bestenlisten abrufen {#hypixel-get-leaderboards}
 
 Liest die aktuellen Bestenlisten der Spiele als JSON-Text im Roh-JSON. Solange Hypixel die Daten noch nicht gefüllt hat, schlägt die Aktion fehl. Das Roh-JSON wird bei 60000 Zeichen abgeschnitten, eine große Antwort steckt also nur zum Teil darin. Hypixel erlaubt es, diesen Aufruf in respektvollen Abständen regelmäßig abzufragen.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                 |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Hypixel-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-
-**Ausgaben**
-
-| Name     | Typ                                    | Details                                                                                                                                                                                                  |
-| -------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Roh-JSON | [Text](../../../value-types.md#STRING) | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Hypixel-Strafstatistik abrufen {#hypixel-get-punishment-stats}
 
 Liest die Strafzähler von Hypixel für Watchdog und Team: die letzte Minute, den gleitenden letzten Tag und die Gesamtzahl. Solange Hypixel die Daten noch nicht gefüllt hat, schlägt die Aktion fehl. Hypixel erlaubt es, diesen Aufruf in respektvollen Abständen regelmäßig abzufragen.
-
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                 |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Hypixel-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-
-**Ausgaben**
-
-| Name                     | Typ                                         | Details                                                                                                                                                                                                  |
-| ------------------------ | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Watchdog, letzte Minute  | [Ganzzahl](../../../value-types.md#INTEGER) | Der Watchdog-Zähler für die letzte Minute, wie Hypixel ihn meldet. Kann leer sein.                                                                                                                       |
-| Watchdog, gleitender Tag | [Ganzzahl](../../../value-types.md#INTEGER) | Der Watchdog-Zähler für den gleitenden letzten Tag. Kann leer sein.                                                                                                                                      |
-| Watchdog, gesamt         | [Ganzzahl](../../../value-types.md#INTEGER) | Der Watchdog-Zähler insgesamt. Kann leer sein.                                                                                                                                                           |
-| Team, gleitender Tag     | [Ganzzahl](../../../value-types.md#INTEGER) | Der Team-Zähler für den gleitenden letzten Tag. Kann leer sein.                                                                                                                                          |
-| Team, gesamt             | [Ganzzahl](../../../value-types.md#INTEGER) | Der Team-Zähler insgesamt. Kann leer sein.                                                                                                                                                               |
-| Roh-JSON                 | [Text](../../../value-types.md#STRING)      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Letzte Hypixel-Spiele abrufen {#hypixel-get-recent-games}
 
 Listet die Spiele auf, die ein Spieler zuletzt gespielt hat, mit Spiel, Modus, Arena, Start und Ende. Die API-Richtlinie von Hypixel erlaubt kein dauerhaftes Abfragen von Spielerdaten, also führe diese Aktion nicht in einer kurzen Schleife aus.
 
-**Eingaben**
-
-| Name           | Typ                                    | Pflicht | Details                                                                                                 |
-| -------------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung     | [Text](../../../value-types.md#STRING) | Nein    | Die Hypixel-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Minecraft-UUID | [Text](../../../value-types.md#STRING) | Ja      | Die UUID des Spielers, mit oder ohne Bindestriche. Du bekommst sie mit "Minecraft-UUID abrufen".        |
-
-**Ausgaben**
-
-| Name           | Typ                                                                      | Details                                                                                                                                                                                                  |
-| -------------- | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Minecraft-UUID | [Text](../../../value-types.md#STRING)                                   | Die UUID des Spielers. Kann leer sein.                                                                                                                                                                   |
-| Spiele         | Liste von [Gespieltes Spiel](../../../value-types.md#hypixel-RecentGame) | Die Spiele, die der Spieler zuletzt gespielt hat. Kann leer sein.                                                                                                                                        |
-| Roh-JSON       | [Text](../../../value-types.md#STRING)                                   | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Hypixel-Erfolge abrufen {#hypixel-get-achievements}
 
 Liest alle Erfolge aller Spiele als JSON-Text im Roh-JSON. Hypixel prüft bei diesem Aufruf den Schlüssel nicht, die Aktion braucht aber trotzdem eine Hypixel-Verbindung. Das Roh-JSON wird bei 60000 Zeichen abgeschnitten, eine große Antwort steckt also nur zum Teil darin.
-
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                 |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Hypixel-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-
-**Ausgaben**
-
-| Name                 | Typ                                                   | Details                                                                                                                                                                                                  |
-| -------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Zuletzt aktualisiert | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann Hypixel diese Daten zuletzt aktualisiert hat. Kann leer sein.                                                                                                                                       |
-| Roh-JSON             | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Hypixel-Herausforderungen abrufen {#hypixel-get-challenges}
 
 Liest die Herausforderungen aller Spiele als JSON-Text im Roh-JSON. Hypixel prüft bei diesem Aufruf den Schlüssel nicht, die Aktion braucht aber trotzdem eine Hypixel-Verbindung. Das Roh-JSON wird bei 60000 Zeichen abgeschnitten, eine große Antwort steckt also nur zum Teil darin.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                 |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Hypixel-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-
-**Ausgaben**
-
-| Name                 | Typ                                                   | Details                                                                                                                                                                                                  |
-| -------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Zuletzt aktualisiert | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann Hypixel diese Daten zuletzt aktualisiert hat. Kann leer sein.                                                                                                                                       |
-| Roh-JSON             | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Hypixel-Spiele abrufen {#hypixel-get-games}
 
 Liest die Liste der Hypixel-Spiele als JSON-Text im Roh-JSON: zu jedem Spiel Nummer, Name, Datenbankname und Modusnamen. Hypixel prüft bei diesem Aufruf den Schlüssel nicht, die Aktion braucht aber trotzdem eine Hypixel-Verbindung.
-
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                 |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Hypixel-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-
-**Ausgaben**
-
-| Name                 | Typ                                                   | Details                                                                                                                                                                                                  |
-| -------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Zuletzt aktualisiert | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann Hypixel diese Daten zuletzt aktualisiert hat. Kann leer sein.                                                                                                                                       |
-| Roh-JSON             | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Hypixel-Gruppenerfolge abrufen {#hypixel-get-guild-achievements}
 
 Liest die Erfolge der Hypixel-Gruppen als JSON-Text im Roh-JSON. Die Ausgabe Zuletzt aktualisiert zeigt, wie alt die Liste ist. Hypixel prüft bei diesem Aufruf den Schlüssel nicht, die Aktion braucht aber trotzdem eine Hypixel-Verbindung.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                 |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Hypixel-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-
-**Ausgaben**
-
-| Name                 | Typ                                                   | Details                                                                                                                                                                                                  |
-| -------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Zuletzt aktualisiert | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann Hypixel diese Daten zuletzt aktualisiert hat. Kann leer sein.                                                                                                                                       |
-| Roh-JSON             | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Hypixel-Ressourcenpakete auflisten {#hypixel-get-resource-packs}
 
 Listet die aktiven Ressourcenpakete von Hypixel auf, mit ID, letzter Aktualisierung und Deploy-ID. Die Versionen mit ihren Download-Links stehen im Roh-JSON. Hypixel prüft bei diesem Aufruf den Schlüssel nicht, die Aktion braucht aber trotzdem eine Hypixel-Verbindung.
-
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                 |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Hypixel-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-
-**Ausgaben**
-
-| Name             | Typ                                                                       | Details                                                                                                                                                                                                  |
-| ---------------- | ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ressourcenpakete | Liste von [Ressourcenpaket](../../../value-types.md#hypixel-ResourcePack) | Die aktiven Ressourcenpakete. Kann leer sein.                                                                                                                                                            |
-| Roh-JSON         | [Text](../../../value-types.md#STRING)                                    | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Hypixel-Quests abrufen {#hypixel-get-quests}
 
 Liest die Quests aller Spiele als JSON-Text im Roh-JSON. Hypixel prüft bei diesem Aufruf den Schlüssel nicht, die Aktion braucht aber trotzdem eine Hypixel-Verbindung. Das Roh-JSON wird bei 60000 Zeichen abgeschnitten, eine große Antwort steckt also nur zum Teil darin.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                 |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Hypixel-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-
-**Ausgaben**
-
-| Name                 | Typ                                                   | Details                                                                                                                                                                                                  |
-| -------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Zuletzt aktualisiert | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann Hypixel diese Daten zuletzt aktualisiert hat. Kann leer sein.                                                                                                                                       |
-| Roh-JSON             | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Aktuelles SkyBlock-Bingo-Event abrufen {#hypixel-get-skyblock-bingo-event}
 
 Liest das aktuelle SkyBlock-Bingo-Event: Name, Start, Ende, Modifikator und die Ziele mit ihrem globalen Fortschritt. Hypixel prüft bei diesem Aufruf den Schlüssel nicht, die Aktion braucht aber trotzdem eine Hypixel-Verbindung.
-
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                 |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Hypixel-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-
-**Ausgaben**
-
-| Name                 | Typ                                                               | Details                                                                                                                                                                                                  |
-| -------------------- | ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Zuletzt aktualisiert | [Datum und Uhrzeit](../../../value-types.md#DATETIME)             | Wann Hypixel diese Daten zuletzt aktualisiert hat. Kann leer sein.                                                                                                                                       |
-| Event-ID             | [Ganzzahl](../../../value-types.md#INTEGER)                       | Die ID des Bingo-Events. Sie steigt mit jedem Bingo um 1. Kann leer sein.                                                                                                                                |
-| Name                 | [Text](../../../value-types.md#STRING)                            | Der Name des Bingo-Events. Kann leer sein.                                                                                                                                                               |
-| Start                | [Datum und Uhrzeit](../../../value-types.md#DATETIME)             | Wann das Bingo-Event beginnt. Kann leer sein.                                                                                                                                                            |
-| Ende                 | [Datum und Uhrzeit](../../../value-types.md#DATETIME)             | Wann das Bingo-Event endet. Kann leer sein.                                                                                                                                                              |
-| Modifikator          | [Text](../../../value-types.md#STRING)                            | Der Modifikator des Events: NORMAL, EXTREME oder SECRET. Kann leer sein.                                                                                                                                 |
-| Ziele                | Liste von [Bingo-Ziel](../../../value-types.md#hypixel-BingoGoal) | Die Ziele des Events mit ihrem globalen Fortschritt. Kann leer sein.                                                                                                                                     |
-| Roh-JSON             | [Text](../../../value-types.md#STRING)                            | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### SkyBlock-Sammlungen abrufen {#hypixel-get-skyblock-collections}
 
 Liest die Sammlungen von SkyBlock als JSON-Text im Roh-JSON, mit der Version der Daten. Hypixel prüft bei diesem Aufruf den Schlüssel nicht, die Aktion braucht aber trotzdem eine Hypixel-Verbindung. Das Roh-JSON wird bei 60000 Zeichen abgeschnitten, eine große Antwort steckt also nur zum Teil darin.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                 |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Hypixel-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-
-**Ausgaben**
-
-| Name                 | Typ                                                   | Details                                                                                                                                                                                                  |
-| -------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Zuletzt aktualisiert | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann Hypixel diese Daten zuletzt aktualisiert hat. Kann leer sein.                                                                                                                                       |
-| Version              | [Text](../../../value-types.md#STRING)                | Die SkyBlock-Version dieser Daten. Kann leer sein.                                                                                                                                                       |
-| Roh-JSON             | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### SkyBlock-Fähigkeiten abrufen {#hypixel-get-skyblock-skills}
 
 Liest die Fähigkeiten von SkyBlock mit ihren Stufen als JSON-Text im Roh-JSON, mit der Version der Daten. Hypixel prüft bei diesem Aufruf den Schlüssel nicht, die Aktion braucht aber trotzdem eine Hypixel-Verbindung. Das Roh-JSON wird bei 60000 Zeichen abgeschnitten, eine große Antwort steckt also nur zum Teil darin.
-
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                 |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Hypixel-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-
-**Ausgaben**
-
-| Name                 | Typ                                                   | Details                                                                                                                                                                                                  |
-| -------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Zuletzt aktualisiert | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann Hypixel diese Daten zuletzt aktualisiert hat. Kann leer sein.                                                                                                                                       |
-| Version              | [Text](../../../value-types.md#STRING)                | Die SkyBlock-Version dieser Daten. Kann leer sein.                                                                                                                                                       |
-| Roh-JSON             | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Hypixel-Vanity-Begleiter auflisten {#hypixel-get-vanity-companions}
 
 Listet die Vanity-Begleiter von Hypixel auf, mit Schlüssel, Name, Seltenheit und Paket. Die Seltenheiten mit ihren Farben stehen im Roh-JSON. Hypixel prüft bei diesem Aufruf den Schlüssel nicht, die Aktion braucht aber trotzdem eine Hypixel-Verbindung.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                 |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Hypixel-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-
-**Ausgaben**
-
-| Name                 | Typ                                                                | Details                                                                                                                                                                                                  |
-| -------------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Zuletzt aktualisiert | [Datum und Uhrzeit](../../../value-types.md#DATETIME)              | Wann Hypixel diese Daten zuletzt aktualisiert hat. Kann leer sein.                                                                                                                                       |
-| Begleiter            | Liste von [Vanity-Art](../../../value-types.md#hypixel-VanityType) | Die Vanity-Begleiter. Kann leer sein.                                                                                                                                                                    |
-| Roh-JSON             | [Text](../../../value-types.md#STRING)                             | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Hypixel-Vanity-Pets auflisten {#hypixel-get-vanity-pets}
 
 Listet die Vanity-Pets von Hypixel auf, mit Schlüssel, Name, Seltenheit und Paket. Die Seltenheiten mit ihren Farben stehen im Roh-JSON. Hypixel prüft bei diesem Aufruf den Schlüssel nicht, die Aktion braucht aber trotzdem eine Hypixel-Verbindung.
-
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                 |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Hypixel-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-
-**Ausgaben**
-
-| Name                 | Typ                                                                | Details                                                                                                                                                                                                  |
-| -------------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Zuletzt aktualisiert | [Datum und Uhrzeit](../../../value-types.md#DATETIME)              | Wann Hypixel diese Daten zuletzt aktualisiert hat. Kann leer sein.                                                                                                                                       |
-| Haustiere            | Liste von [Vanity-Art](../../../value-types.md#hypixel-VanityType) | Die Vanity-Pets. Kann leer sein.                                                                                                                                                                         |
-| Roh-JSON             | [Text](../../../value-types.md#STRING)                             | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Kürzlich beendete SkyBlock-Auktionen auflisten {#hypixel-list-ended-auctions}
 
 Listet die SkyBlock-Auktionen auf, die in den letzten 60 Sekunden beendet wurden, mit Verkäufer, Käufer, Preis und ob es ein Sofortkauf war. Die gepackten Itemdaten stehen nur im Roh-JSON. Hypixel prüft bei diesem Aufruf den Schlüssel nicht, die Aktion braucht aber trotzdem eine Hypixel-Verbindung. Das Roh-JSON wird bei 60000 Zeichen abgeschnitten, eine große Antwort steckt also nur zum Teil darin.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                 |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Hypixel-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-
-**Ausgaben**
-
-| Name                 | Typ                                                                        | Details                                                                                                                                                                                                  |
-| -------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Zuletzt aktualisiert | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                      | Wann Hypixel diese Daten zuletzt aktualisiert hat. Kann leer sein.                                                                                                                                       |
-| Auktionen            | Liste von [Beendete Auktion](../../../value-types.md#hypixel-EndedAuction) | Die Auktionen, die beendet wurden. Kann leer sein.                                                                                                                                                       |
-| Roh-JSON             | [Text](../../../value-types.md#STRING)                                     | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### SkyBlock-Bingo-Fortschritt eines Spielers abrufen {#hypixel-get-skyblock-player-bingo}
 
 Listet die SkyBlock-Bingo-Events auf, an denen ein Spieler teilgenommen hat, mit Punkten und abgeschlossenen Zielen. Hat Hypixel keine Bingo-Daten für den Spieler, findet es nichts und die Aktion schlägt fehl.
-
-**Eingaben**
-
-| Name           | Typ                                    | Pflicht | Details                                                                                                 |
-| -------------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung     | [Text](../../../value-types.md#STRING) | Nein    | Die Hypixel-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Minecraft-UUID | [Text](../../../value-types.md#STRING) | Ja      | Die UUID des Spielers, mit oder ohne Bindestriche. Du bekommst sie mit "Minecraft-UUID abrufen".        |
-
-**Ausgaben**
-
-| Name         | Typ                                                                                | Details                                                                                                                                                                                                  |
-| ------------ | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bingo-Events | Liste von [Bingo-Event-Fortschritt](../../../value-types.md#hypixel-BingoProgress) | Die Bingo-Events, an denen der Spieler teilgenommen hat. Kann leer sein.                                                                                                                                 |
-| Roh-JSON     | [Text](../../../value-types.md#STRING)                                             | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### SkyBlock-Fire-Sales auflisten {#hypixel-get-fire-sales}
 
 Listet die aktiven und kommenden SkyBlock-Fire-Sales auf, mit Item, Start, Ende, Menge und Preis in Gems. Hypixel prüft bei diesem Aufruf den Schlüssel nicht, die Aktion braucht aber trotzdem eine Hypixel-Verbindung.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                 |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Hypixel-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-
-**Ausgaben**
-
-| Name       | Typ                                                                     | Details                                                                                                                                                                                                  |
-| ---------- | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Fire Sales | Liste von [Fire Sale](../../../value-types.md#hypixel-SkyBlockFireSale) | Die aktiven und kommenden Fire Sales. Kann leer sein.                                                                                                                                                    |
-| Roh-JSON   | [Text](../../../value-types.md#STRING)                                  | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### SkyBlock-Garten abrufen {#hypixel-get-skyblock-garden}
 
 Liest den Garten eines SkyBlock-Profils: Erfahrung, freigeschaltete Plots und Scheunen-Skins. Die Aufträge sowie die Composter- und Pflanzendaten stehen im Roh-JSON. Hat das Profil keinen Garten, findet Hypixel nichts und die Aktion schlägt fehl. Das Roh-JSON wird bei 60000 Zeichen abgeschnitten, eine große Antwort steckt also nur zum Teil darin.
-
-**Eingaben**
-
-| Name        | Typ                                    | Pflicht | Details                                                                                                 |
-| ----------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung  | [Text](../../../value-types.md#STRING) | Nein    | Die Hypixel-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Profil-UUID | [Text](../../../value-types.md#STRING) | Ja      | Die UUID des SkyBlock-Profils, mit oder ohne Bindestriche.                                              |
-
-**Ausgaben**
-
-| Name                           | Typ                                              | Details                                                                                                                                                                                                  |
-| ------------------------------ | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Profil-ID                      | [Text](../../../value-types.md#STRING)           | Die ID des Profils, zu dem dieser Garten gehört. Kann leer sein.                                                                                                                                         |
-| Freigeschaltete Plots          | Liste von [Text](../../../value-types.md#STRING) | Die IDs der freigeschalteten Plots. Kann leer sein.                                                                                                                                                      |
-| Erfahrung                      | [Dezimalzahl](../../../value-types.md#FLOAT)     | Die Garten-Erfahrung. Kann leer sein.                                                                                                                                                                    |
-| Freigeschaltete Scheunen-Skins | Liste von [Text](../../../value-types.md#STRING) | Die freigeschalteten Scheunen-Skins. Kann leer sein.                                                                                                                                                     |
-| Gewählter Scheunen-Skin        | [Text](../../../value-types.md#STRING)           | Der verwendete Scheunen-Skin. Kann leer sein.                                                                                                                                                            |
-| Roh-JSON                       | [Text](../../../value-types.md#STRING)           | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### SkyBlock-Museum abrufen {#hypixel-get-skyblock-museum}
 
 Liest die Museumsdaten aller Mitglieder eines SkyBlock-Profils als JSON-Text im Roh-JSON. Die Referenz von Hypixel beschreibt diese Antwort nur grob, darum gibt es nur das Roh-JSON. Die Daten können sich je nach den API-Einstellungen der Spieler im Spiel unterscheiden. Antwortet Hypixel mit mehr als 1 MB, schlägt die Aktion fehl, weil die Plattform keine größere Antwort annimmt. Das Roh-JSON wird bei 60000 Zeichen abgeschnitten, eine große Antwort steckt also nur zum Teil darin.
 
-**Eingaben**
-
-| Name        | Typ                                    | Pflicht | Details                                                                                                 |
-| ----------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung  | [Text](../../../value-types.md#STRING) | Nein    | Die Hypixel-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Profil-UUID | [Text](../../../value-types.md#STRING) | Ja      | Die UUID des SkyBlock-Profils, mit oder ohne Bindestriche.                                              |
-
-**Ausgaben**
-
-| Name     | Typ                                    | Details                                                                                                                                                                                                  |
-| -------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Roh-JSON | [Text](../../../value-types.md#STRING) | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### SkyBlock-News auflisten {#hypixel-get-skyblock-news}
 
 Listet die News-Einträge von SkyBlock auf, mit Titel, Text, Link und dem dazu gezeigten Item. Hypixel prüft bei diesem Aufruf den Schlüssel nicht, die Aktion braucht aber trotzdem eine Hypixel-Verbindung. Hypixel erlaubt es, diesen Aufruf in respektvollen Abständen regelmäßig abzufragen.
-
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                 |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Hypixel-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-
-**Ausgaben**
-
-| Name          | Typ                                                                | Details                                                                                                                                                                                                  |
-| ------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| News-Einträge | Liste von [News-Eintrag](../../../value-types.md#hypixel-NewsItem) | Die News-Einträge. Kann leer sein.                                                                                                                                                                       |
-| Roh-JSON      | [Text](../../../value-types.md#STRING)                             | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### SkyBlock-Profil abrufen {#hypixel-get-skyblock-profile}
 
 Liest ein SkyBlock-Profil anhand seiner Profil-UUID. Der Profilname und die Markierung "ausgewählt" kommen nur von "SkyBlock-Profile eines Spielers auflisten". Die Mitglieder und ihre Daten stehen im Roh-JSON und können groß sein. Antwortet Hypixel mit mehr als 1 MB, schlägt die Aktion fehl, weil die Plattform keine größere Antwort annimmt. Das Roh-JSON wird bei 60000 Zeichen abgeschnitten, eine große Antwort steckt also nur zum Teil darin.
 
-**Eingaben**
-
-| Name        | Typ                                    | Pflicht | Details                                                                                                                           |
-| ----------- | -------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung  | [Text](../../../value-types.md#STRING) | Nein    | Die Hypixel-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                           |
-| Profil-UUID | [Text](../../../value-types.md#STRING) | Ja      | Die UUID des SkyBlock-Profils, mit oder ohne Bindestriche. "SkyBlock-Profile eines Spielers auflisten" liefert sie als Profil-ID. |
-
-**Ausgaben**
-
-| Name       | Typ                                        | Details                                                                                                                                                                                                  |
-| ---------- | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Profil-ID  | [Text](../../../value-types.md#STRING)     | Die ID des SkyBlock-Profils. Kann leer sein.                                                                                                                                                             |
-| Profilname | [Text](../../../value-types.md#STRING)     | Der Profilname (Cute Name) des Profils. Hier leer, Hypixel sendet ihn nur in der Profilliste. Kann leer sein.                                                                                            |
-| Ausgewählt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob dies das ausgewählte Profil ist. Hier leer, Hypixel sendet es nur in der Profilliste. Kann leer sein.                                                                                                 |
-| Spielmodus | [Text](../../../value-types.md#STRING)     | Der SkyBlock-Spielmodus des Profils. Leer im normalen Modus. Kann leer sein.                                                                                                                             |
-| Roh-JSON   | [Text](../../../value-types.md#STRING)     | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### SkyBlock-Profile eines Spielers auflisten {#hypixel-list-skyblock-profiles}
 
 Listet alle SkyBlock-Profile eines Spielers auf, mit Profil-ID, Profilname, Spielmodus und ob es das ausgewählte Profil ist. Die Mitglieder und ihre Daten stehen im Roh-JSON. Profile sehr aktiver Spieler können groß sein. Antwortet Hypixel mit mehr als 1 MB, schlägt die Aktion fehl, weil die Plattform keine größere Antwort annimmt. Das Roh-JSON wird bei 60000 Zeichen abgeschnitten, eine große Antwort steckt also nur zum Teil darin.
-
-**Eingaben**
-
-| Name           | Typ                                    | Pflicht | Details                                                                                                 |
-| -------------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung     | [Text](../../../value-types.md#STRING) | Nein    | Die Hypixel-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Minecraft-UUID | [Text](../../../value-types.md#STRING) | Ja      | Die UUID des Spielers, mit oder ohne Bindestriche. Du bekommst sie mit "Minecraft-UUID abrufen".        |
-
-**Ausgaben**
-
-| Name     | Typ                                                                          | Details                                                                                                                                                                                                  |
-| -------- | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Profile  | Liste von [SkyBlock-Profil](../../../value-types.md#hypixel-SkyBlockProfile) | Die SkyBlock-Profile des Spielers. Kann leer sein.                                                                                                                                                       |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                       | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |

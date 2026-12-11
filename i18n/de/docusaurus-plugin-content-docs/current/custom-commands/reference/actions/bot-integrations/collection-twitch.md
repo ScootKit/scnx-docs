@@ -13,2672 +13,486 @@ Lies und verwalte Twitch: Benutzer, Streams, Kanäle, Clips, Chat, Moderation, K
 
 Sucht ein Twitch-Konto über seinen Login-Namen oder seine Twitch-ID. Ohne beides liest es das verbundene Konto.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                   |
-| ---------- | -------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.    |
-| Login-Name | [Text](../../../value-types.md#STRING) | Nein    | Der Name in der Kanaladresse, zum Beispiel twitchdev für twitch.tv/twitchdev. Maximale Länge: 25 Zeichen. |
-| Twitch-ID  | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID des Kontos. Nutze diese oder den Login-Namen, nicht beides.                                 |
-
-**Ausgaben**
-
-| Name          | Typ                                                   | Details                                                                  |
-| ------------- | ----------------------------------------------------- | ------------------------------------------------------------------------ |
-| Gefunden      | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob das Konto existiert. Wenn nicht, ist alles andere leer.               |
-| Twitch-ID     | [ID](../../../value-types.md#ID)                      | Die Twitch-ID des Kontos. Kann leer sein.                                |
-| Login-Name    | [Text](../../../value-types.md#STRING)                | Der Login-Name in Kleinbuchstaben. Kann leer sein.                       |
-| Anzeigename   | [Text](../../../value-types.md#STRING)                | Der Name, den Twitch anzeigt. Kann leer sein.                            |
-| Info          | [Text](../../../value-types.md#STRING)                | Die Kanalbeschreibung. Kann leer sein.                                   |
-| Profilbild    | [URL](../../../value-types.md#URL)                    | Das Profilbild des Kontos. Kann leer sein.                               |
-| Partnerstatus | [Text](../../../value-types.md#STRING)                | partner, affiliate oder leerer Text bei anderen Kanälen. Kann leer sein. |
-| Erstellt am   | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann das Konto erstellt wurde. Kann leer sein.                           |
-
 ### Stream abrufen {#twitch-get-stream}
 
 Prüft, ob ein Kanal live ist, und liest seinen Stream. Fülle genau eines von Login-Name, Twitch-ID oder Spiel-ID aus. Mit einer Spiel-ID liest es den Livestream mit den meisten Zuschauern in diesem Spiel. Wenn es keinen Livestream gibt, ist alles außer „Ist live“ leer.
-
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------ |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Login-Name | [Text](../../../value-types.md#STRING) | Nein    | Der Login-Name des Kanals, zum Beispiel twitchdev. Maximale Länge: 25 Zeichen.                         |
-| Twitch-ID  | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID des Kanals. Nutze dies statt des Login-Namens.                                           |
-| Spiel-ID   | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID eines Spiels oder einer Kategorie. Du bekommst sie mit „Twitch-Kategorien suchen“.       |
-
-**Ausgaben**
-
-| Name       | Typ                                                   | Details                                                   |
-| ---------- | ----------------------------------------------------- | --------------------------------------------------------- |
-| Ist live   | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob der Kanal gerade live ist.                             |
-| Titel      | [Text](../../../value-types.md#STRING)                | Der Titel des Streams. Kann leer sein.                    |
-| Spiel      | [Text](../../../value-types.md#STRING)                | Das gestreamte Spiel oder die Kategorie. Kann leer sein.  |
-| Zuschauer  | [Ganzzahl](../../../value-types.md#INTEGER)           | Wie viele Leute zuschauen. Kann leer sein.                |
-| Live seit  | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann der Stream begonnen hat. Kann leer sein.             |
-| Sprache    | [Text](../../../value-types.md#STRING)                | Die Sprache des Streams, zum Beispiel de. Kann leer sein. |
-| Twitch-ID  | [ID](../../../value-types.md#ID)                      | Die Twitch-ID des Kanals, der live ist. Kann leer sein.   |
-| Login-Name | [Text](../../../value-types.md#STRING)                | Der Login-Name des Kanals, der live ist. Kann leer sein.  |
 
 ### Kanalinfos abrufen {#twitch-get-channel-info}
 
 Liest Titel, Spiel und Tags eines Kanals über seine Twitch-ID.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                                         |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                          |
-| Twitch-ID  | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit „Twitch-Benutzer abrufen“. Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-
-**Ausgaben**
-
-| Name        | Typ                                              | Details                                                                          |
-| ----------- | ------------------------------------------------ | -------------------------------------------------------------------------------- |
-| Gefunden    | [Ja/Nein](../../../value-types.md#BOOLEAN)       | Ob der Kanal existiert. Wenn nicht, ist alles andere leer.                       |
-| Anzeigename | [Text](../../../value-types.md#STRING)           | Der Name, den Twitch anzeigt. Kann leer sein.                                    |
-| Login-Name  | [Text](../../../value-types.md#STRING)           | Der Login-Name des Kanals. Kann leer sein.                                       |
-| Sprache     | [Text](../../../value-types.md#STRING)           | Die Sprache des Kanals, zum Beispiel de. Kann leer sein.                         |
-| Spiel       | [Text](../../../value-types.md#STRING)           | Das Spiel oder die Kategorie des aktuellen oder letzten Streams. Kann leer sein. |
-| Titel       | [Text](../../../value-types.md#STRING)           | Der Titel des aktuellen oder letzten Streams. Kann leer sein.                    |
-| Tags        | Liste von [Text](../../../value-types.md#STRING) | Die Tags des Kanals. Kann leer sein.                                             |
-
 ### Neueste Clips abrufen {#twitch-get-latest-clips}
 
 Holt die Clips eines Kanals oder eines Spiels aus der Woche nach einem Zeitpunkt, die meistgesehenen zuerst, oder einen Clip über seine ID. Fülle genau eines von Kanal, Spiel-ID und Clip-ID aus; sind alle drei leer, liest es das verbundene Twitch-Konto. Setze den Zeitpunkt auf vor 7 Tagen für die Clips dieser Woche.
-
-**Eingaben**
-
-| Name                      | Typ                                                   | Pflicht | Details                                                                                                                                           |
-| ------------------------- | ----------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung                | [Text](../../../value-types.md#STRING)                | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                            |
-| Twitch-ID                 | [ID](../../../value-types.md#ID)                      | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit „Twitch-Benutzer abrufen“. Leer lassen, um das verbundene Twitch-Konto zu nutzen.                   |
-| Erstellt nach             | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Nein    | Beginn der Woche, aus der Clips gelesen werden. Leer: die meistgesehenen Clips überhaupt.                                                         |
-| Anzahl                    | [Ganzzahl](../../../value-types.md#INTEGER)           | Nein    | Wie viele Clips geholt werden, 1 bis 100. Wert: 1 bis 100. Standard: `5`.                                                                         |
-| Erstellt vor              | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Nein    | Ende des Zeitfensters. Leer: eine Woche nach dem Beginn.                                                                                          |
-| Cursor der nächsten Seite | [Text](../../../value-types.md#STRING)                | Nein    | Die Ausgabe "Cursor der nächsten Seite" des vorigen Aufrufs. Leer: die erste Seite. Maximale Länge: 500 Zeichen.                                  |
-| Spiel-ID                  | [ID](../../../value-types.md#ID)                      | Nein    | Die Twitch-ID eines Spiels oder einer Kategorie, um dessen Clips statt die eines Kanals zu holen. Du bekommst sie mit "Twitch-Kategorien suchen". |
-| Clip-ID                   | [ID](../../../value-types.md#ID)                      | Nein    | Die ID eines Clips, zum Beispiel die "Clip-ID", die "Twitch-Clip erstellen" liefert. Lass die Zeit- und Seiteneingaben leer.                      |
-
-**Ausgaben**
-
-| Name                      | Typ                                                          | Details                                                                                                   |
-| ------------------------- | ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
-| Clips                     | Liste von [Twitch-Clip](../../../value-types.md#twitch-Clip) | Die Clips, die meistgesehenen zuerst.                                                                     |
-| Cursor der nächsten Seite | [Text](../../../value-types.md#STRING)                       | Gib das beim nächsten Aufruf als Cursor an, um mehr zu holen. Leer auf der letzten Seite. Kann leer sein. |
 
 ### Abonnentenzahl abrufen {#twitch-get-subscriber-count}
 
 Liest, wie viele Leute deinen Kanal abonniert haben. Klappt nur für den Kanal, dessen Twitch-Konto verbunden ist.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------ |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Twitch-ID  | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID deines Kanals. Leer lassen, um das verbundene Twitch-Konto zu nutzen.                    |
-
-**Ausgaben**
-
-| Name       | Typ                                         | Details                                                                   |
-| ---------- | ------------------------------------------- | ------------------------------------------------------------------------- |
-| Abonnenten | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Leute abonniert haben.                                          |
-| Abo-Punkte | [Ganzzahl](../../../value-types.md#INTEGER) | Punkte aus allen Abos: Stufe 1 zählt 1, Stufe 2 zählt 2, Stufe 3 zählt 6. |
-
 ### Twitch-Sendeplan abrufen {#twitch-get-stream-schedule}
 
 Liest die geplanten Sendungen eines Kanals mit Beginn, Ende, Titel und Kategorie. Ein Kanal ohne Sendeplan liefert leere Ausgaben.
-
-**Eingaben**
-
-| Name                      | Typ                                                   | Pflicht | Details                                                                                                                         |
-| ------------------------- | ----------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung                | [Text](../../../value-types.md#STRING)                | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                          |
-| Twitch-ID                 | [ID](../../../value-types.md#ID)                      | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-| Segment-ID                | [ID](../../../value-types.md#ID)                      | Nein    | Die ID eines Eintrags. Leer: alle kommenden Einträge.                                                                           |
-| Ab                        | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Nein    | Nur Einträge ab diesem Zeitpunkt. Leer: ab jetzt.                                                                               |
-| Anzahl                    | [Ganzzahl](../../../value-types.md#INTEGER)           | Nein    | Wie viele Einträge geholt werden, 1 bis 25. Wert: 1 bis 25.                                                                     |
-| Cursor der nächsten Seite | [Text](../../../value-types.md#STRING)                | Nein    | Die Ausgabe "Cursor der nächsten Seite" des vorigen Aufrufs. Leer: die erste Seite. Maximale Länge: 500 Zeichen.                |
-
-**Ausgaben**
-
-| Name                      | Typ                                                                                  | Details                                                                                                   |
-| ------------------------- | ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
-| Kanalname                 | [Text](../../../value-types.md#STRING)                                               | Der Name, den Twitch für den Kanal anzeigt. Kann leer sein.                                               |
-| Einträge                  | Liste von [Twitch-Sendeplan-Eintrag](../../../value-types.md#twitch-ScheduleSegment) | Die geplanten Sendungen, die nächste zuerst. Kann leer sein.                                              |
-| Urlaubsbeginn             | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                                | Wann der Urlaub beginnt. Leer ohne Urlaub. Kann leer sein.                                                |
-| Urlaubsende               | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                                | Wann der Urlaub endet. Leer ohne Urlaub. Kann leer sein.                                                  |
-| Cursor der nächsten Seite | [Text](../../../value-types.md#STRING)                                               | Gib das beim nächsten Aufruf als Cursor an, um mehr zu holen. Leer auf der letzten Seite. Kann leer sein. |
 
 ### Twitch-Sendeplan-Eintrag hinzufügen {#twitch-create-schedule-segment}
 
 Fügt dem Sendeplan des verbundenen Kanals eine geplante Sendung hinzu. Nur Partner und Affiliates dürfen eine einzelne Sendung ohne Wiederholung hinzufügen.
 
-**Eingaben**
-
-| Name                      | Typ                                                   | Pflicht | Details                                                                                                                                       |
-| ------------------------- | ----------------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung                | [Text](../../../value-types.md#STRING)                | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                        |
-| Twitch-ID                 | [ID](../../../value-types.md#ID)                      | Nein    | Die Twitch-ID des Kanals, dem der Sendeplan gehört. Es muss das verbundene Konto sein. Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-| Beginn                    | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Ja      | Wann die Sendung beginnt.                                                                                                                     |
-| Zeitzone                  | [Text](../../../value-types.md#STRING)                | Ja      | Die Zeitzone des Beginns, zum Beispiel Europe/Berlin. Nutze einen Namen aus der IANA-Liste. Maximale Länge: 64 Zeichen.                       |
-| Länge in Minuten          | [Text](../../../value-types.md#STRING)                | Ja      | Wie lange die Sendung dauert, in ganzen Minuten von 30 bis 1380. Maximale Länge: 4 Zeichen.                                                   |
-| Wöchentlich wiederkehrend | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Wahr wiederholt die Sendung jede Woche. Leer: Twitch entscheidet.                                                                             |
-| Kategorie-ID              | [ID](../../../value-types.md#ID)                      | Nein    | Die ID des Spiels oder der Kategorie. Du bekommst sie mit "Twitch-Kategorien suchen".                                                         |
-| Titel                     | [Text](../../../value-types.md#STRING)                | Nein    | Der Titel der Sendung, höchstens 140 Zeichen. Maximale Länge: 140 Zeichen.                                                                    |
-
-**Ausgaben**
-
-| Name       | Typ                                                   | Details                                        |
-| ---------- | ----------------------------------------------------- | ---------------------------------------------- |
-| Segment-ID | [ID](../../../value-types.md#ID)                      | Die ID des Sendeplan-Eintrags. Kann leer sein. |
-| Beginn     | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann der Eintrag beginnt. Kann leer sein.      |
-| Ende       | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann der Eintrag endet. Kann leer sein.        |
-| Titel      | [Text](../../../value-types.md#STRING)                | Der Titel des Eintrags. Kann leer sein.        |
-
 ### Twitch-Sendeplan-Eintrag ändern {#twitch-update-schedule-segment}
 
 Ändert eine geplante Sendung des verbundenen Kanals. Leere Eingaben bleiben unverändert. "Abgesagt" auf wahr sagt diesen Termin ab.
-
-**Eingaben**
-
-| Name             | Typ                                                   | Pflicht | Details                                                                                                                                       |
-| ---------------- | ----------------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung       | [Text](../../../value-types.md#STRING)                | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                        |
-| Twitch-ID        | [ID](../../../value-types.md#ID)                      | Nein    | Die Twitch-ID des Kanals, dem der Sendeplan gehört. Es muss das verbundene Konto sein. Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-| Segment-ID       | [ID](../../../value-types.md#ID)                      | Ja      | Die ID des Sendeplan-Eintrags. Du bekommst sie mit "Twitch-Sendeplan abrufen".                                                                |
-| Beginn           | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Nein    | Der neue Beginn. Leer: unverändert.                                                                                                           |
-| Länge in Minuten | [Text](../../../value-types.md#STRING)                | Nein    | Die neue Länge in ganzen Minuten von 30 bis 1380. Leer: unverändert. Maximale Länge: 4 Zeichen.                                               |
-| Kategorie-ID     | [ID](../../../value-types.md#ID)                      | Nein    | Die ID des neuen Spiels oder der neuen Kategorie. Leer: unverändert.                                                                          |
-| Titel            | [Text](../../../value-types.md#STRING)                | Nein    | Der neue Titel, höchstens 140 Zeichen. Leer: unverändert. Maximale Länge: 140 Zeichen.                                                        |
-| Abgesagt         | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Wahr sagt diese Sendung ab, falsch holt sie zurück. Leer: unverändert.                                                                        |
-| Zeitzone         | [Text](../../../value-types.md#STRING)                | Nein    | Die neue Zeitzone, zum Beispiel Europe/Berlin. Leer: unverändert. Maximale Länge: 64 Zeichen.                                                 |
-
-**Ausgaben**
-
-| Name       | Typ                                                   | Details                                        |
-| ---------- | ----------------------------------------------------- | ---------------------------------------------- |
-| Segment-ID | [ID](../../../value-types.md#ID)                      | Die ID des Sendeplan-Eintrags. Kann leer sein. |
-| Beginn     | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann der Eintrag beginnt. Kann leer sein.      |
-| Ende       | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann der Eintrag endet. Kann leer sein.        |
-| Titel      | [Text](../../../value-types.md#STRING)                | Der Titel des Eintrags. Kann leer sein.        |
 
 ### Twitch-Clip erstellen {#twitch-create-clip}
 
 Erstellt einen Clip aus einem Livestream. Standardmäßig veröffentlicht Twitch bis zu den letzten 30 Sekunden. Der Clip entsteht im Hintergrund: Es kann kurz dauern, bis er existiert, und Twitch wertet den Aufruf als fehlgeschlagen, wenn der Clip nach 60 Sekunden noch fehlt. Um zu prüfen, ob er existiert, nutze "Neueste Clips abrufen" mit der Clip-ID.
 
-**Eingaben**
-
-| Name              | Typ                                         | Pflicht | Details                                                                                                                         |
-| ----------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung        | [Text](../../../value-types.md#STRING)      | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                          |
-| Twitch-ID         | [ID](../../../value-types.md#ID)            | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-| Titel             | [Text](../../../value-types.md#STRING)      | Nein    | Der Titel des Clips. Leer: Twitch wählt einen. Maximale Länge: 140 Zeichen.                                                     |
-| Länge in Sekunden | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie lang der Clip ist, 5 bis 60 Sekunden. Leer: 30. Wert: 5 bis 60.                                                             |
-
-**Ausgaben**
-
-| Name            | Typ                                | Details                                                                                                 |
-| --------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Clip-ID         | [ID](../../../value-types.md#ID)   | Die ID des neuen Clips. Die Adresse ist https://clips.twitch.tv/ gefolgt von dieser ID. Kann leer sein. |
-| Bearbeiten-Link | [URL](../../../value-types.md#URL) | Die Adresse, unter der die Person den Clip bearbeiten kann. Kann leer sein.                             |
-
 ### Twitch-Chatnachricht senden {#twitch-send-chat-message}
 
 Sendet eine Nachricht als verbundenes Konto in den Chat eines Kanals. Twitch kann den Aufruf annehmen und die Nachricht trotzdem zurückhalten (zum Beispiel wegen AutoMod): Prüfe "Wurde gesendet".
-
-**Eingaben**
-
-| Name                       | Typ                                        | Pflicht | Details                                                                                                                                                                                                                                |
-| -------------------------- | ------------------------------------------ | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung                 | [Text](../../../value-types.md#STRING)     | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                                                                 |
-| Twitch-ID                  | [ID](../../../value-types.md#ID)           | Nein    | Die Twitch-ID des Kanals, in dessen Chat die Nachricht geht. Leer lassen, um das verbundene Twitch-Konto zu nutzen.                                                                                                                    |
-| Absender-ID                | [ID](../../../value-types.md#ID)           | Nein    | Die Twitch-ID des Absenders. Es muss das verbundene Konto sein. Leer lassen, um das verbundene Twitch-Konto zu nutzen.                                                                                                                 |
-| Nachricht                  | [Text](../../../value-types.md#STRING)     | Ja      | Die Nachricht, höchstens 500 Zeichen. Schreibe ein Emote mit seinem Namen. Maximale Länge: 500 Zeichen.                                                                                                                                |
-| Nachricht anheften         | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Wahr heftet die Nachricht gleich nach dem Senden an. Es braucht auch die Berechtigung, Chatnachrichten zu verwalten, der Absender muss der Broadcaster oder ein Moderator sein, und es lässt sich nicht mit einer Antwort kombinieren. |
-| Antwort auf Nachrichten-ID | [ID](../../../value-types.md#ID)           | Nein    | Die ID der Chatnachricht, auf die geantwortet wird. Leer: eine normale Nachricht.                                                                                                                                                      |
-
-**Ausgaben**
-
-| Name                    | Typ                                        | Details                                                                                                |
-| ----------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
-| Nachrichten-ID          | [ID](../../../value-types.md#ID)           | Die ID der Nachricht. Kann leer sein.                                                                  |
-| Wurde gesendet          | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob die Nachricht in den Chat gegangen ist. Falsch, wenn Twitch sie zurückgehalten hat. Kann leer sein. |
-| Grund fürs Zurückhalten | [Text](../../../value-types.md#STRING)     | Warum Twitch die Nachricht nicht gesendet hat. Leer, wenn sie gesendet wurde. Kann leer sein.          |
 
 ### Twitch-Erweiterungsanalysen abrufen {#twitch-get-extension-analytics}
 
 Ruft einen Analysebericht für eine oder mehrere Erweiterungen ab. Die Antwort enthält die URLs zum Herunterladen der Berichte (CSV-Dateien). Mehr erfahren
 
-**Eingaben**
-
-| Name            | Typ                                                   | Pflicht | Details                                                                                                                                                                                                                                                                               |
-| --------------- | ----------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung      | [Text](../../../value-types.md#STRING)                | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                                                                                                                |
-| Erweiterungs-ID | [ID](../../../value-types.md#ID)                      | Nein    | Die Client-ID der Erweiterung. Wenn angegeben, enthält die Antwort einen Bericht für die angegebene Erweiterung. Wenn nicht angegeben, enthält die Antwort einen Bericht für jede Erweiterung, die der authentifizierte Benutzer besitzt.                                             |
-| Typ             | [Text](../../../value-types.md#STRING)                | Nein    | Der Typ des abzurufenden Analyseberichts. Mögliche Werte sind: overview_v2. Erlaubte Werte: `overview_v2`.                                                                                                                                                                            |
-| Gestartet am    | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Nein    | Das Startdatum des Berichtszeitraums im RFC3339-Format. Setze den Zeitanteil auf Nullen (zum Beispiel 2021-10-22T00:00:00Z). Das Startdatum muss am oder nach dem 31. Januar 2018 liegen. Wenn du ein früheres Datum angibst, ignoriert die API es und verwendet den 31. Januar 2018. |
-| Beendet am      | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Nein    | Das Enddatum des Berichtszeitraums im RFC3339-Format. Setze den Zeitanteil auf Nullen (zum Beispiel 2021-10-27T00:00:00Z). Der Bericht schließt das Enddatum ein. Gib ein Enddatum nur an, wenn du ein Startdatum angibst.                                                            |
-| Erste           | [Ganzzahl](../../../value-types.md#INTEGER)           | Nein    | Die maximale Anzahl an Bericht-URLs pro Seite in der Antwort. Die minimale Seitengröße ist 1 URL pro Seite und die maximale 100 URLs pro Seite. Der Standardwert ist 20. HINWEIS: Du kannst zwar höchstens 100 angeben, die Antwort enthält aber höchstens 20 URLs pro Seite.         |
-| Danach          | [Text](../../../value-types.md#STRING)                | Nein    | Der Cursor, mit dem die nächste Ergebnisseite abgerufen wird. Das Pagination-Objekt in der Antwort enthält den Wert des Cursors. Weiterlesen Dieser Parameter wird ignoriert, wenn der Parameter extension_id gesetzt ist.                                                            |
-
-**Ausgaben**
-
-| Name              | Typ                                                                                       | Details                                                                                                                                                                                                                                                                                                                                                     |
-| ----------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten             | Liste von [Twitch-Erweiterungsbericht](../../../value-types.md#twitch-ExtensionAnalytics) | Eine Liste von Berichten. Die Berichte werden in keiner bestimmten Reihenfolge zurückgegeben; die Daten innerhalb jedes Berichts sind jedoch nach Datum aufsteigend sortiert (neueste zuerst). Der Bericht enthält eine Datenzeile pro Tag des Berichtszeitraums; er enthält nur Zeilen für Tage, an denen die Erweiterung verwendet wurde. Kann leer sein. |
-| Pagination-Cursor | [Text](../../../value-types.md#STRING)                                                    | Der Cursor, mit dem die nächste Ergebnisseite abgerufen wird. Verwende den Cursor, um den Abfrageparameter after der Anfrage zu setzen. Kann leer sein.                                                                                                                                                                                                     |
-| Roh-JSON          | [Text](../../../value-types.md#STRING)                                                    | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein.                                                                                                                                                    |
-
 ### Twitch-Spielanalysen abrufen {#twitch-get-game-analytics}
 
 Ruft einen Analysebericht für ein oder mehrere Spiele ab. Die Antwort enthält die URLs zum Herunterladen der Berichte (CSV-Dateien). Mehr erfahren
-
-**Eingaben**
-
-| Name         | Typ                                                   | Pflicht | Details                                                                                                                                                                                                                                                                       |
-| ------------ | ----------------------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung   | [Text](../../../value-types.md#STRING)                | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                                                                                                        |
-| Spiel-ID     | [ID](../../../value-types.md#ID)                      | Nein    | Die Client-ID des Spiels. Wenn angegeben, enthält die Antwort einen Bericht für das angegebene Spiel. Wenn nicht angegeben, enthält die Antwort einen Bericht für jedes Spiel des authentifizierten Benutzers.                                                                |
-| Typ          | [Text](../../../value-types.md#STRING)                | Nein    | Der Typ des abzurufenden Analyseberichts. Mögliche Werte sind: overview_v2. Erlaubte Werte: `overview_v2`.                                                                                                                                                                    |
-| Gestartet am | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Nein    | Das Startdatum des Berichtszeitraums im RFC3339-Format. Setze den Zeitanteil auf Nullen (zum Beispiel 2021-10-22T00:00:00Z). Wenn du ein Startdatum angibst, musst du auch ein Enddatum angeben. Das Startdatum muss innerhalb eines Jahres ab heute liegen.                  |
-| Beendet am   | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Nein    | Das Enddatum des Berichtszeitraums im RFC3339-Format. Setze den Zeitanteil auf Nullen (zum Beispiel 2021-10-22T00:00:00Z). Der Bericht schließt das Enddatum ein. Gib ein Enddatum nur an, wenn du ein Startdatum angibst.                                                    |
-| Erste        | [Ganzzahl](../../../value-types.md#INTEGER)           | Nein    | Die maximale Anzahl an Bericht-URLs pro Seite in der Antwort. Die minimale Seitengröße ist 1 URL pro Seite und die maximale 100 URLs pro Seite. Der Standardwert ist 20. HINWEIS: Du kannst zwar höchstens 100 angeben, die Antwort enthält aber höchstens 20 URLs pro Seite. |
-| Danach       | [Text](../../../value-types.md#STRING)                | Nein    | Der Cursor, mit dem die nächste Ergebnisseite abgerufen wird. Das Pagination-Objekt in der Antwort enthält den Wert des Cursors. Weiterlesen Dieser Parameter wird ignoriert, wenn der Parameter game_id gesetzt ist.                                                         |
-
-**Ausgaben**
-
-| Name              | Typ                                                                           | Details                                                                                                                                                                                                                                                                                                                                               |
-| ----------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten             | Liste von [Twitch-Spielbericht](../../../value-types.md#twitch-GameAnalytics) | Eine Liste von Berichten. Die Berichte werden in keiner bestimmten Reihenfolge zurückgegeben; die Daten innerhalb jedes Berichts sind jedoch nach Datum aufsteigend sortiert (neueste zuerst). Der Bericht enthält eine Datenzeile pro Tag des Berichtszeitraums; er enthält nur Zeilen für Tage, an denen das Spiel verwendet wurde. Kann leer sein. |
-| Pagination-Cursor | [Text](../../../value-types.md#STRING)                                        | Der Cursor, mit dem die nächste Ergebnisseite abgerufen wird. Verwende den Cursor, um den Abfrageparameter after der Anfrage zu setzen. Kann leer sein.                                                                                                                                                                                               |
-| Roh-JSON          | [Text](../../../value-types.md#STRING)                                        | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein.                                                                                                                                              |
 
 ### Twitch-Cheermotes abrufen {#twitch-get-cheermotes}
 
 Ruft eine Liste von Cheermotes ab, mit denen Benutzer im Chatraum jedes Bits-fähigen Kanals Bits cheeren können. Cheermotes sind animierte Emotes, denen Zuschauer Bits zuweisen können.
 
-**Eingaben**
-
-| Name           | Typ                                    | Pflicht | Details                                                                                                                                                                                                                                                                                        |
-| -------------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung     | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                                                                                                                         |
-| Broadcaster-ID | [ID](../../../value-types.md#ID)       | Nein    | Die ID des Broadcasters, dessen benutzerdefinierte Cheermotes du abrufen möchtest. Gib die ID des Broadcasters an, wenn du dessen Cheermotes in die Antwort aufnehmen willst (nicht alle Broadcaster laden Cheermotes hoch). Wenn nicht angegeben, enthält die Antwort nur globale Cheermotes. |
-
-**Ausgaben**
-
-| Name     | Typ                                                                    | Details                                                                                                                                                                                                  |
-| -------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten    | Liste von [Twitch-Cheermote](../../../value-types.md#twitch-Cheermote) | Die Liste der Cheermotes. Die Liste ist nach dem Wert des Felds 'order' aufsteigend sortiert. Kann leer sein.                                                                                            |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                 | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Benutzerdefinierte Twitch-Power-ups abrufen {#twitch-get-custom-power-ups}
 
 Ruft die benutzerdefinierten Power-ups ab, die ein Kanal erstellt hat. Ein Kanal kann höchstens 50 benutzerdefinierte Power-ups anbieten, aktivierte und deaktivierte zusammen.
-
-**Eingaben**
-
-| Name           | Typ                                    | Pflicht | Details                                                                                                                                            |
-| -------------- | -------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung     | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                             |
-| Broadcaster-ID | [ID](../../../value-types.md#ID)       | Nein    | Die ID des Broadcasters, dessen benutzerdefinierte Power-ups du abrufen möchtest. Diese ID muss mit der Benutzer-ID im OAuth-Token übereinstimmen. |
-| Power-up-ID    | [Text](../../../value-types.md#STRING) | Nein    | Die ID eines abzurufenden Power-ups. Leer: alle. Maximale Länge: 500 Zeichen.                                                                      |
-
-**Ausgaben**
-
-| Name     | Typ                                                                                                  | Details                                                                                                                                                                                                  |
-| -------- | ---------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten    | Liste von [Benutzerdefiniertes Twitch-Power-up](../../../value-types.md#twitch-GetCustomPowerUpData) | Eine Liste benutzerdefinierter Power-ups. Die Liste ist nach 'id' aufsteigend sortiert. Wenn der Broadcaster keine benutzerdefinierten Power-ups erstellt hat, ist die Liste leer. Kann leer sein.       |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                                               | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Twitch-Bits-Rangliste abrufen {#twitch-get-bits-leaderboard}
 
 Holt die Benutzer, die im verbundenen Kanal die meisten Bits gespendet haben, die besten zuerst.
 
-**Eingaben**
-
-| Name                 | Typ                                                   | Pflicht | Details                                                                                                            |
-| -------------------- | ----------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------ |
-| Verbindung           | [Text](../../../value-types.md#STRING)                | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.             |
-| Anzahl               | [Ganzzahl](../../../value-types.md#INTEGER)           | Nein    | Wie viele pro Seite geholt werden. Leer: der Standard von Twitch.                                                  |
-| Zeitraum             | [Text](../../../value-types.md#STRING)                | Nein    | day, week, month, year oder all. Leer: Standard von Twitch. Erlaubte Werte: `day`, `week`, `month`, `year`, `all`. |
-| Beginn des Zeitraums | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Nein    | Der Beginn des Zeitraums. Nur zusammen mit einem Zeitraum.                                                         |
-| Benutzer-ID          | [ID](../../../value-types.md#ID)                      | Nein    | Ein Benutzer, der in der Rangliste gesucht wird. Leer: die Spitzenreiter.                                          |
-
-**Ausgaben**
-
-| Name                 | Typ                                                                                  | Details                                                                                                                                                                                                  |
-| -------------------- | ------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spitzenreiter        | Liste von [Twitch-Ranglisteneintrag](../../../value-types.md#twitch-BitsLeaderboard) | Die Benutzer in Reihenfolge des Rangs. Kann leer sein.                                                                                                                                                   |
-| Beginn des Zeitraums | [Text](../../../value-types.md#STRING)                                               | Der Beginn des Berichtszeitraums. Leer, wenn kein Beginn angegeben wurde. Kann leer sein.                                                                                                                |
-| Ende des Zeitraums   | [Text](../../../value-types.md#STRING)                                               | Das Ende des Berichtszeitraums. Leer, wenn kein Beginn angegeben wurde. Kann leer sein.                                                                                                                  |
-| Gesamtzahl           | [Ganzzahl](../../../value-types.md#INTEGER)                                          | Wie viele es insgesamt gibt, nicht nur auf dieser Seite. Kann leer sein.                                                                                                                                 |
-| Roh-JSON             | [Text](../../../value-types.md#STRING)                                               | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Twitch-Belohnungen abrufen {#twitch-get-rewards}
 
 Holt die eigenen Belohnungen des verbundenen Kanals. Schalte "Nur Belohnungen dieser App" ein, um den Rest auszulassen.
-
-**Eingaben**
-
-| Name                       | Typ                                        | Pflicht | Details                                                                                                                         |
-| -------------------------- | ------------------------------------------ | ------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung                 | [Text](../../../value-types.md#STRING)     | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                          |
-| Twitch-ID                  | [ID](../../../value-types.md#ID)           | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-| Belohnungs-ID              | [Text](../../../value-types.md#STRING)     | Nein    | Die ID einer Belohnung. Leer: alle Belohnungen. Maximale Länge: 500 Zeichen.                                                    |
-| Nur Belohnungen dieser App | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Wahr liefert nur die Belohnungen, die diese App erstellt hat und ändern kann. Leer: alle Belohnungen.                           |
-
-**Ausgaben**
-
-| Name        | Typ                                                                       | Details                                                                                                                                                                                                  |
-| ----------- | ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Belohnungen | Liste von [Twitch-Belohnung](../../../value-types.md#twitch-CustomReward) | Die eigenen Belohnungen. Kann leer sein.                                                                                                                                                                 |
-| Roh-JSON    | [Text](../../../value-types.md#STRING)                                    | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Twitch-Belohnung erstellen {#twitch-create-reward}
 
 Erstellt eine eigene Belohnung, die Zuschauer im verbundenen Kanal mit Kanalpunkten einlösen können. Ein Kanal kann bis zu 50 eigene Belohnungen haben.
 
-**Eingaben**
-
-| Name                       | Typ                                         | Pflicht | Details                                                                                                                         |
-| -------------------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung                 | [Text](../../../value-types.md#STRING)      | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                          |
-| Titel                      | [Text](../../../value-types.md#STRING)      | Ja      | Der Titel der Belohnung, höchstens 45 Zeichen. Er muss unter den Belohnungen des Kanals einmalig sein.                          |
-| Kosten in Kanalpunkten     | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Wie viele Kanalpunkte die Belohnung kostet, mindestens 1.                                                                       |
-| Twitch-ID                  | [ID](../../../value-types.md#ID)            | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-| Hinweistext                | [Text](../../../value-types.md#STRING)      | Nein    | Der Text, den Zuschauer beim Einlösen sehen, oder worum sie gebeten werden.                                                     |
-| Aktiviert                  | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Ob Zuschauer die Belohnung einlösen können. Leer: Standard von Twitch.                                                          |
-| Hintergrundfarbe           | [Text](../../../value-types.md#STRING)      | Nein    | Die Farbe der Belohnung als Hex-Code wie #9146FF.                                                                               |
-| Text abfragen              | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Wahr lässt Zuschauer beim Einlösen einen Text eingeben.                                                                         |
-| Limit pro Stream           | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Wahr begrenzt, wie oft die Belohnung pro Stream eingelöst werden kann. Setze auch das Limit.                                    |
-| Einlösungen pro Stream     | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Die meisten Einlösungen in einem Stream, wenn das Limit an ist.                                                                 |
-| Limit pro Zuschauer        | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Wahr begrenzt, wie oft ein Zuschauer die Belohnung pro Stream einlösen kann. Setze auch das Limit.                              |
-| Einlösungen pro Zuschauer  | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Die meisten Einlösungen eines Zuschauers in einem Stream, wenn das Limit an ist.                                                |
-| Abklingzeit                | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Wahr lässt die Belohnung zwischen Einlösungen warten. Setze auch die Abklingzeit.                                               |
-| Abklingzeit in Sekunden    | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie lange die Belohnung zwischen Einlösungen wartet, in Sekunden, wenn die Abklingzeit an ist.                                  |
-| Warteschlange überspringen | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Wahr markiert Einlösungen sofort als erfüllt, statt auf dich zu warten.                                                         |
-
-**Ausgaben**
-
-| Name                          | Typ                                         | Details                                                                                                                                                                                                  |
-| ----------------------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                            | [ID](../../../value-types.md#ID)            | Die ID. Kann leer sein.                                                                                                                                                                                  |
-| Titel                         | [Text](../../../value-types.md#STRING)      | Der Titel. Kann leer sein.                                                                                                                                                                               |
-| Hinweistext                   | [Text](../../../value-types.md#STRING)      | Der Text, den Zuschauer beim Einlösen sehen. Kann leer sein.                                                                                                                                             |
-| Kosten in Kanalpunkten        | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Kanalpunkte die Belohnung kostet. Kann leer sein.                                                                                                                                              |
-| Hintergrundfarbe              | [Text](../../../value-types.md#STRING)      | Die Farbe der Belohnung als Hex-Code. Kann leer sein.                                                                                                                                                    |
-| Aktiviert                     | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob Zuschauer die Belohnung einlösen können. Kann leer sein.                                                                                                                                              |
-| Fragt Text ab                 | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob Zuschauer beim Einlösen einen Text eingeben. Kann leer sein.                                                                                                                                          |
-| Pausiert                      | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob die Belohnung pausiert ist. Kann leer sein.                                                                                                                                                           |
-| Überspringt die Warteschlange | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob Einlösungen sofort als erfüllt gelten. Kann leer sein.                                                                                                                                                |
-| Roh-JSON                      | [Text](../../../value-types.md#STRING)      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Twitch-Belohnung löschen {#twitch-delete-reward}
 
 Destruktiv: Löscht eine eigene Belohnung. Nur die App, die die Belohnung erstellt hat, kann sie löschen, und ihre noch offenen Einlösungen werden als erfüllt markiert. Eine leere Eingabe, die dich benennt (Kanal, Moderator, Absender), wird mit dem verbundenen Konto gefüllt, prüfe also, was du übergibst.
-
-**Eingaben**
-
-| Name          | Typ                                    | Pflicht | Details                                                                                                                         |
-| ------------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung    | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                          |
-| Belohnungs-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID der Belohnung, die gelöscht wird.                                                                                        |
-| Twitch-ID     | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                                          |
-| -------- | ------------------------------------------ | ---------------------------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob der Aufruf geklappt hat. Die Aktion schlägt fehl, wenn nicht. |
 
 ### Twitch-Belohnung aktualisieren {#twitch-update-reward}
 
 Destruktiv: Ändert eine eigene Belohnung, die diese App erstellt hat. Leere Eingaben bleiben unverändert. Eine leere Eingabe, die dich benennt (Kanal, Moderator, Absender), wird mit dem verbundenen Konto gefüllt, prüfe also, was du übergibst.
 
-**Eingaben**
-
-| Name                       | Typ                                         | Pflicht | Details                                                                                                                         |
-| -------------------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung                 | [Text](../../../value-types.md#STRING)      | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                          |
-| Belohnungs-ID              | [ID](../../../value-types.md#ID)            | Ja      | Die ID der Belohnung, die geändert wird.                                                                                        |
-| Twitch-ID                  | [ID](../../../value-types.md#ID)            | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-| Titel                      | [Text](../../../value-types.md#STRING)      | Nein    | Der Titel.                                                                                                                      |
-| Hinweistext                | [Text](../../../value-types.md#STRING)      | Nein    | Der Text, den Zuschauer beim Einlösen sehen, oder worum sie gebeten werden.                                                     |
-| Kosten in Kanalpunkten     | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Kanalpunkte die Belohnung kostet.                                                                                     |
-| Hintergrundfarbe           | [Text](../../../value-types.md#STRING)      | Nein    | Die Farbe der Belohnung als Hex-Code wie #9146FF.                                                                               |
-| Aktiviert                  | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Ob Zuschauer die Belohnung einlösen können. Leer: Standard von Twitch.                                                          |
-| Text abfragen              | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Wahr lässt Zuschauer beim Einlösen einen Text eingeben.                                                                         |
-| Limit pro Stream           | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Wahr begrenzt, wie oft die Belohnung pro Stream eingelöst werden kann. Setze auch das Limit.                                    |
-| Einlösungen pro Stream     | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Die meisten Einlösungen in einem Stream, wenn das Limit an ist.                                                                 |
-| Limit pro Zuschauer        | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Wahr begrenzt, wie oft ein Zuschauer die Belohnung pro Stream einlösen kann. Setze auch das Limit.                              |
-| Einlösungen pro Zuschauer  | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Die meisten Einlösungen eines Zuschauers in einem Stream, wenn das Limit an ist.                                                |
-| Abklingzeit                | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Wahr lässt die Belohnung zwischen Einlösungen warten. Setze auch die Abklingzeit.                                               |
-| Abklingzeit in Sekunden    | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie lange die Belohnung zwischen Einlösungen wartet, in Sekunden, wenn die Abklingzeit an ist.                                  |
-| Pausiert                   | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Wahr pausiert die Belohnung, sodass sie vorerst nicht eingelöst werden kann.                                                    |
-| Warteschlange überspringen | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Wahr markiert Einlösungen sofort als erfüllt, statt auf dich zu warten.                                                         |
-
-**Ausgaben**
-
-| Name                          | Typ                                         | Details                                                                                                                                                                                                  |
-| ----------------------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                            | [ID](../../../value-types.md#ID)            | Die ID. Kann leer sein.                                                                                                                                                                                  |
-| Titel                         | [Text](../../../value-types.md#STRING)      | Der Titel. Kann leer sein.                                                                                                                                                                               |
-| Hinweistext                   | [Text](../../../value-types.md#STRING)      | Der Text, den Zuschauer beim Einlösen sehen. Kann leer sein.                                                                                                                                             |
-| Kosten in Kanalpunkten        | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Kanalpunkte die Belohnung kostet. Kann leer sein.                                                                                                                                              |
-| Hintergrundfarbe              | [Text](../../../value-types.md#STRING)      | Die Farbe der Belohnung als Hex-Code. Kann leer sein.                                                                                                                                                    |
-| Aktiviert                     | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob Zuschauer die Belohnung einlösen können. Kann leer sein.                                                                                                                                              |
-| Fragt Text ab                 | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob Zuschauer beim Einlösen einen Text eingeben. Kann leer sein.                                                                                                                                          |
-| Pausiert                      | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob die Belohnung pausiert ist. Kann leer sein.                                                                                                                                                           |
-| Überspringt die Warteschlange | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob Einlösungen sofort als erfüllt gelten. Kann leer sein.                                                                                                                                                |
-| Roh-JSON                      | [Text](../../../value-types.md#STRING)      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Twitch-Einlösungen abrufen {#twitch-get-redemptions}
 
 Holt die Einlösungen einer eigenen Belohnung, die diese App erstellt hat. Fülle den Status, die Einlösungs-ID oder beides aus.
-
-**Eingaben**
-
-| Name          | Typ                                         | Pflicht | Details                                                                                                                                    |
-| ------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Verbindung    | [Text](../../../value-types.md#STRING)      | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                     |
-| Belohnungs-ID | [ID](../../../value-types.md#ID)            | Ja      | Die ID der eigenen Belohnung. Du bekommst sie mit "Twitch-Belohnungen abrufen".                                                            |
-| Twitch-ID     | [ID](../../../value-types.md#ID)            | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen.            |
-| Status        | [Text](../../../value-types.md#STRING)      | Nein    | CANCELED, FULFILLED oder UNFULFILLED. Nötig, außer du gibst eine Einlösungs-ID an. Erlaubte Werte: `CANCELED`, `FULFILLED`, `UNFULFILLED`. |
-| Einlösungs-ID | [Text](../../../value-types.md#STRING)      | Nein    | Die ID einer Einlösung. Fülle diese oder den Status aus. Maximale Länge: 500 Zeichen.                                                      |
-| Reihenfolge   | [Text](../../../value-types.md#STRING)      | Nein    | OLDEST oder NEWEST. Leer: OLDEST. Erlaubte Werte: `OLDEST`, `NEWEST`.                                                                      |
-| Seiten-Cursor | [Text](../../../value-types.md#STRING)      | Nein    | Die Ausgabe "Cursor der nächsten Seite" des vorigen Aufrufs. Leer: die erste Seite.                                                        |
-| Anzahl        | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele pro Seite geholt werden. Leer: der Standard von Twitch.                                                                          |
-
-**Ausgaben**
-
-| Name                      | Typ                                                                                 | Details                                                                                                                                                                                                  |
-| ------------------------- | ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Einlösungen               | Liste von [Twitch-Einlösung](../../../value-types.md#twitch-CustomRewardRedemption) | Die Einlösungen auf dieser Seite. Kann leer sein.                                                                                                                                                        |
-| Cursor der nächsten Seite | [Text](../../../value-types.md#STRING)                                              | Gib das beim nächsten Aufruf als Cursor an, um mehr zu holen. Leer auf der letzten Seite. Kann leer sein.                                                                                                |
-| Roh-JSON                  | [Text](../../../value-types.md#STRING)                                              | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Twitch-Einlösung beantworten {#twitch-update-redemption}
 
 Destruktiv: Markiert eine Einlösung als erfüllt oder bricht sie ab (Twitch erstattet dann die Kanalpunkte). Nur eine offene Einlösung einer Belohnung, die diese App erstellt hat, lässt sich ändern. Eine leere Eingabe, die dich benennt (Kanal, Moderator, Absender), wird mit dem verbundenen Konto gefüllt, prüfe also, was du übergibst.
 
-**Eingaben**
-
-| Name          | Typ                                    | Pflicht | Details                                                                                                                             |
-| ------------- | -------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung    | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                              |
-| Einlösungs-ID | [Text](../../../value-types.md#STRING) | Ja      | Die ID der Einlösung. Du bekommst sie mit "Twitch-Einlösungen abrufen". Maximale Länge: 500 Zeichen.                                |
-| Belohnungs-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID der eigenen Belohnung. Du bekommst sie mit "Twitch-Belohnungen abrufen".                                                     |
-| Status        | [Text](../../../value-types.md#STRING) | Ja      | FULFILLED markiert sie als erledigt, CANCELED bricht sie ab und erstattet die Kanalpunkte. Erlaubte Werte: `CANCELED`, `FULFILLED`. |
-| Twitch-ID     | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen.     |
-
-**Ausgaben**
-
-| Name                 | Typ                                                   | Details                                                                                                                                                                                                  |
-| -------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                   | [ID](../../../value-types.md#ID)                      | Die ID. Kann leer sein.                                                                                                                                                                                  |
-| Benutzer-ID          | [ID](../../../value-types.md#ID)                      | Die Twitch-ID des Benutzers. Kann leer sein.                                                                                                                                                             |
-| Anzeigename          | [Text](../../../value-types.md#STRING)                | Der Name, den Twitch für den Benutzer anzeigt. Kann leer sein.                                                                                                                                           |
-| Login-Name           | [Text](../../../value-types.md#STRING)                | Der Login-Name des Benutzers in Kleinbuchstaben. Kann leer sein.                                                                                                                                         |
-| Belohnungs-ID        | [ID](../../../value-types.md#ID)                      | Die ID der Belohnung. Kann leer sein.                                                                                                                                                                    |
-| Titel der Belohnung  | [Text](../../../value-types.md#STRING)                | Der Titel der Belohnung. Kann leer sein.                                                                                                                                                                 |
-| Kosten der Belohnung | [Ganzzahl](../../../value-types.md#INTEGER)           | Was die Belohnung in Kanalpunkten kostet. Kann leer sein.                                                                                                                                                |
-| Text des Zuschauers  | [Text](../../../value-types.md#STRING)                | Der Text, den der Zuschauer eingegeben hat. Leer, wenn keiner abgefragt wurde. Kann leer sein.                                                                                                           |
-| Status               | [Text](../../../value-types.md#STRING)                | Der Status. Kann leer sein.                                                                                                                                                                              |
-| Eingelöst am         | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann der Zuschauer die Belohnung eingelöst hat. Kann leer sein.                                                                                                                                          |
-| Roh-JSON             | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Twitch-Kanal aktualisieren {#twitch-update-channel}
 
 Destruktiv: Ändert Titel, Spiel, Sprache, Tags oder Inhaltskennzeichnungen des verbundenen Kanals. Das ändert sofort, was Zuschauer sehen. Leere Eingaben bleiben unverändert. Eine leere Eingabe, die dich benennt (Kanal, Moderator, Absender), wird mit dem verbundenen Konto gefüllt, prüfe also, was du übergibst.
-
-**Eingaben**
-
-| Name                           | Typ                                              | Pflicht | Details                                                                                                                                                                                                                              |
-| ------------------------------ | ------------------------------------------------ | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Verbindung                     | [Text](../../../value-types.md#STRING)           | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                                                               |
-| Twitch-ID                      | [ID](../../../value-types.md#ID)                 | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen.                                                                                                      |
-| Spiel-ID                       | [ID](../../../value-types.md#ID)                 | Nein    | Die ID des neuen Spiels oder der neuen Kategorie, 0 entfernt sie. Du bekommst die ID mit "Twitch-Kategorien suchen". Leer: unverändert.                                                                                              |
-| Sprache                        | [Text](../../../value-types.md#STRING)           | Nein    | Die Sprache des Kanals als Code wie en oder de. Leer: unverändert.                                                                                                                                                                   |
-| Titel                          | [Text](../../../value-types.md#STRING)           | Nein    | Der neue Titel des Streams. Leer: unverändert.                                                                                                                                                                                       |
-| Stream-Verzögerung in Sekunden | [Ganzzahl](../../../value-types.md#INTEGER)      | Nein    | Wie viele Sekunden der Stream gepuffert wird, bevor er live geht, höchstens 900. Das können nur Partner setzen. Leer: unverändert.                                                                                                   |
-| Tags                           | Liste von [Text](../../../value-types.md#STRING) | Nein    | Die neuen Tags des Kanals, höchstens 10. Die alten Tags werden ersetzt. Leer: unverändert. Diese Aktion kann nicht alle Tags entfernen, weil sie keine leere Liste senden kann. Maximale Länge: 500 Zeichen. Höchstens 100 Einträge. |
-| Inhaltskennzeichnungen         | [Beliebig](../../../value-types.md#ANY)          | Nein    | Die Inhaltskennzeichnungen als JSON-Liste aus Objekten, zum Beispiel [\{"id":"MatureGame","is_enabled":true\}]. Zum Löschen setze jede Kennzeichnung auf false. Leer: unverändert.                                                   |
-| Markeninhalt                   | [Ja/Nein](../../../value-types.md#BOOLEAN)       | Nein    | Wahr kennzeichnet den Stream als Markeninhalt. Leer: unverändert.                                                                                                                                                                    |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                                          |
-| -------- | ------------------------------------------ | ---------------------------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob der Aufruf geklappt hat. Die Aktion schlägt fehl, wenn nicht. |
 
 ### Twitch-Werbeplan abrufen {#twitch-get-ad-schedule}
 
 Liest, wann die nächste Werbepause läuft und wann die letzte lief. Die Werte stehen nur in der Ausgabe Roh-JSON, weil die Dokumentation ihr Format nicht klar beschreibt.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                                         |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                          |
-| Twitch-ID  | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-
-**Ausgaben**
-
-| Name     | Typ                                    | Details                                                                                                                                                                                                  |
-| -------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Roh-JSON | [Text](../../../value-types.md#STRING) | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Twitch-Werbung verschieben {#twitch-snooze-next-ad}
 
 Destruktiv: Verschiebt die nächste automatische Mid-Roll-Werbung um 5 Minuten, wenn Twitch es erlaubt. Das ändert, wann im Kanal Werbung läuft. Die Werte stehen in der Ausgabe Roh-JSON. Eine leere Eingabe, die dich benennt (Kanal, Moderator, Absender), wird mit dem verbundenen Konto gefüllt, prüfe also, was du übergibst.
-
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                                         |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                          |
-| Twitch-ID  | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-
-**Ausgaben**
-
-| Name     | Typ                                    | Details                                                                                                                                                                                                  |
-| -------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Roh-JSON | [Text](../../../value-types.md#STRING) | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Twitch-Werbung starten {#twitch-start-commercial}
 
 Destruktiv: Startet eine Werbung im verbundenen Kanal. Sie zeigt den Zuschauern Werbung und beeinflusst die Werbeeinnahmen. Nur der Broadcaster kann sie starten, nicht Editoren oder Moderatoren, und der Kanal muss live und Partner oder Affiliate sein. Eine leere Eingabe, die dich benennt (Kanal, Moderator, Absender), wird mit dem verbundenen Konto gefüllt, prüfe also, was du übergibst.
 
-**Eingaben**
-
-| Name              | Typ                                         | Pflicht | Details                                                                                                                         |
-| ----------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung        | [Text](../../../value-types.md#STRING)      | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                          |
-| Länge in Sekunden | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Wie lange die Werbung laufen soll, höchstens 180 Sekunden. Twitch kann eine kürzere oder längere ausspielen.                    |
-| Twitch-ID         | [ID](../../../value-types.md#ID)            | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-
-**Ausgaben**
-
-| Name                  | Typ                                         | Details                                                                                                                                                                                                  |
-| --------------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Länge in Sekunden     | [Ganzzahl](../../../value-types.md#INTEGER) | Wie lange die Werbung läuft, in Sekunden. Kann leer sein.                                                                                                                                                |
-| Nachricht             | [Text](../../../value-types.md#STRING)      | Eine Nachricht von Twitch zur Werbung. Kann leer sein.                                                                                                                                                   |
-| Wartezeit in Sekunden | [Ganzzahl](../../../value-types.md#INTEGER) | Wie lange gewartet werden muss, bis die nächste Werbung laufen kann, in Sekunden. Kann leer sein.                                                                                                        |
-| Roh-JSON              | [Text](../../../value-types.md#STRING)      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Twitch-Editoren abrufen {#twitch-get-channel-editors}
 
 Holt die Benutzer, die Editoren des verbundenen Kanals sind.
-
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                                         |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                          |
-| Twitch-ID  | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-
-**Ausgaben**
-
-| Name     | Typ                                                                     | Details                                                                                                                                                                                                  |
-| -------- | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Editoren | Liste von [Twitch-Editor](../../../value-types.md#twitch-ChannelEditor) | Die Editoren des Kanals. Kann leer sein.                                                                                                                                                                 |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                  | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Gefolgte Twitch-Kanäle abrufen {#twitch-get-followed-channels}
 
 Holt die Kanäle, denen das verbundene Konto folgt. Trage einen Kanal ein, um zu prüfen, ob das Konto diesem folgt.
 
-**Eingaben**
-
-| Name          | Typ                                         | Pflicht | Details                                                                                                                                                  |
-| ------------- | ------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung    | [Text](../../../value-types.md#STRING)      | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                   |
-| Benutzer-ID   | [ID](../../../value-types.md#ID)            | Nein    | Die Twitch-ID des Benutzers, dessen gefolgte Kanäle du willst. Es muss das verbundene Konto sein. Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-| Kanal-ID      | [ID](../../../value-types.md#ID)            | Nein    | Prüfe einen Kanal: Nur dieser Kanal wird geliefert, wenn das Konto ihm folgt. Leer: alle gefolgten Kanäle.                                               |
-| Anzahl        | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele pro Seite geholt werden. Leer: der Standard von Twitch.                                                                                        |
-| Seiten-Cursor | [Text](../../../value-types.md#STRING)      | Nein    | Die Ausgabe "Cursor der nächsten Seite" des vorigen Aufrufs. Leer: die erste Seite.                                                                      |
-
-**Ausgaben**
-
-| Name                      | Typ                                                                                        | Details                                                                                                                                                                                                  |
-| ------------------------- | ------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Kanäle                    | Liste von [Gefolgter Twitch-Kanal](../../../value-types.md#twitch-GetFollowedChannelsData) | Die gefolgten Kanäle. Kann leer sein.                                                                                                                                                                    |
-| Cursor der nächsten Seite | [Text](../../../value-types.md#STRING)                                                     | Gib das beim nächsten Aufruf als Cursor an, um mehr zu holen. Leer auf der letzten Seite. Kann leer sein.                                                                                                |
-| Gesamtzahl                | [Ganzzahl](../../../value-types.md#INTEGER)                                                | Wie viele es insgesamt gibt, nicht nur auf dieser Seite. Kann leer sein.                                                                                                                                 |
-| Roh-JSON                  | [Text](../../../value-types.md#STRING)                                                     | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Twitch-Follower abrufen {#twitch-get-channel-followers}
 
 Holt die Benutzer, die einem Kanal folgen, oder prüft, ob ein bestimmter Benutzer ihm folgt. Ohne die Berechtigung, die Follower dieses Kanals zu sehen, liefert Twitch nur die Gesamtzahl.
-
-**Eingaben**
-
-| Name          | Typ                                         | Pflicht | Details                                                                                                                         |
-| ------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung    | [Text](../../../value-types.md#STRING)      | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                          |
-| Twitch-ID     | [ID](../../../value-types.md#ID)            | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-| Benutzer-ID   | [ID](../../../value-types.md#ID)            | Nein    | Prüfe einen Benutzer: Nur dieser Benutzer wird geliefert, wenn er dem Kanal folgt. Leer: alle Follower.                         |
-| Anzahl        | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele pro Seite geholt werden. Leer: der Standard von Twitch.                                                               |
-| Seiten-Cursor | [Text](../../../value-types.md#STRING)      | Nein    | Die Ausgabe "Cursor der nächsten Seite" des vorigen Aufrufs. Leer: die erste Seite.                                             |
-
-**Ausgaben**
-
-| Name                      | Typ                                                                                 | Details                                                                                                                                                                                                  |
-| ------------------------- | ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Follower                  | Liste von [Twitch-Follower](../../../value-types.md#twitch-GetChannelFollowersData) | Die Follower auf dieser Seite. Kann leer sein.                                                                                                                                                           |
-| Cursor der nächsten Seite | [Text](../../../value-types.md#STRING)                                              | Gib das beim nächsten Aufruf als Cursor an, um mehr zu holen. Leer auf der letzten Seite. Kann leer sein.                                                                                                |
-| Gesamtzahl                | [Ganzzahl](../../../value-types.md#INTEGER)                                         | Wie viele es insgesamt gibt, nicht nur auf dieser Seite. Kann leer sein.                                                                                                                                 |
-| Roh-JSON                  | [Text](../../../value-types.md#STRING)                                              | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Twitch-VIPs abrufen {#twitch-get-vips}
 
 Holt die VIPs des verbundenen Kanals.
 
-**Eingaben**
-
-| Name          | Typ                                         | Pflicht | Details                                                                                                                         |
-| ------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung    | [Text](../../../value-types.md#STRING)      | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                          |
-| Twitch-ID     | [ID](../../../value-types.md#ID)            | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-| Benutzer-ID   | [Text](../../../value-types.md#STRING)      | Nein    | Prüfe einen Benutzer: Nur dieser Benutzer wird geliefert, wenn er VIP ist. Leer: alle VIPs. Maximale Länge: 500 Zeichen.        |
-| Anzahl        | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele pro Seite geholt werden. Leer: der Standard von Twitch.                                                               |
-| Seiten-Cursor | [Text](../../../value-types.md#STRING)      | Nein    | Die Ausgabe "Cursor der nächsten Seite" des vorigen Aufrufs. Leer: die erste Seite.                                             |
-
-**Ausgaben**
-
-| Name                      | Typ                                                            | Details                                                                                                                                                                                                  |
-| ------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| VIPs                      | Liste von [Twitch-VIP](../../../value-types.md#twitch-UserVip) | Die VIPs des Kanals. Kann leer sein.                                                                                                                                                                     |
-| Cursor der nächsten Seite | [Text](../../../value-types.md#STRING)                         | Gib das beim nächsten Aufruf als Cursor an, um mehr zu holen. Leer auf der letzten Seite. Kann leer sein.                                                                                                |
-| Roh-JSON                  | [Text](../../../value-types.md#STRING)                         | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Twitch-VIP hinzufügen {#twitch-add-vip}
 
 Destruktiv: Macht einen Benutzer zum VIP des verbundenen Kanals. Ein im Kanal blockierter Benutzer kann es nicht werden. Twitch erlaubt 10 neue VIPs innerhalb von 10 Sekunden. Eine leere Eingabe, die dich benennt (Kanal, Moderator, Absender), wird mit dem verbundenen Konto gefüllt, prüfe also, was du übergibst.
-
-**Eingaben**
-
-| Name        | Typ                                    | Pflicht | Details                                                                                                                         |
-| ----------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung  | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                          |
-| Benutzer-ID | [ID](../../../value-types.md#ID)       | Ja      | Die Twitch-ID des Benutzers, der VIP wird.                                                                                      |
-| Twitch-ID   | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                                          |
-| -------- | ------------------------------------------ | ---------------------------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob der Aufruf geklappt hat. Die Aktion schlägt fehl, wenn nicht. |
 
 ### Twitch-VIP entfernen {#twitch-remove-vip}
 
 Destruktiv: Nimmt einem Benutzer den VIP-Status im verbundenen Kanal weg. Eine leere Eingabe, die dich benennt (Kanal, Moderator, Absender), wird mit dem verbundenen Konto gefüllt, prüfe also, was du übergibst.
 
-**Eingaben**
-
-| Name        | Typ                                    | Pflicht | Details                                                                                                                         |
-| ----------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung  | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                          |
-| Benutzer-ID | [ID](../../../value-types.md#ID)       | Ja      | Die Twitch-ID des VIPs, der entfernt wird.                                                                                      |
-| Twitch-ID   | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                                          |
-| -------- | ------------------------------------------ | ---------------------------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob der Aufruf geklappt hat. Die Aktion schlägt fehl, wenn nicht. |
-
 ### Twitch-Spendenaktion abrufen {#twitch-get-charity-campaign}
 
 Liest die Spendenaktion, die der verbundene Kanal gerade durchführt. Ohne Aktion sind die Ausgaben leer.
-
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                                         |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                          |
-| Twitch-ID  | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-
-**Ausgaben**
-
-| Name                             | Typ                                         | Details                                                                                                                                                                                                  |
-| -------------------------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                               | [ID](../../../value-types.md#ID)            | Die ID. Kann leer sein.                                                                                                                                                                                  |
-| Name der Organisation            | [Text](../../../value-types.md#STRING)      | Der Name der Organisation. Kann leer sein.                                                                                                                                                               |
-| Beschreibung der Organisation    | [Text](../../../value-types.md#STRING)      | Ein kurzer Text über die Organisation. Kann leer sein.                                                                                                                                                   |
-| Logo der Organisation            | [Text](../../../value-types.md#STRING)      | Die Adresse des Logos der Organisation. Kann leer sein.                                                                                                                                                  |
-| Website der Organisation         | [Text](../../../value-types.md#STRING)      | Die Adresse der Website der Organisation. Kann leer sein.                                                                                                                                                |
-| Gesammelt                        | [Ganzzahl](../../../value-types.md#INTEGER) | Der bisher gesammelte Betrag, in der kleinsten Einheit der Währung (zum Beispiel Cent). Kann leer sein.                                                                                                  |
-| Nachkommastellen des Gesammelten | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Nachkommastellen der gesammelte Betrag hat. Kann leer sein.                                                                                                                                    |
-| Währung des Gesammelten          | [Text](../../../value-types.md#STRING)      | Der Währungscode des gesammelten Betrags, zum Beispiel USD. Kann leer sein.                                                                                                                              |
-| Ziel                             | [Ganzzahl](../../../value-types.md#INTEGER) | Der Betrag, den die Aktion sammeln will, in der kleinsten Einheit der Währung. Kann leer sein.                                                                                                           |
-| Nachkommastellen des Ziels       | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Nachkommastellen der Zielbetrag hat. Kann leer sein.                                                                                                                                           |
-| Währung des Ziels                | [Text](../../../value-types.md#STRING)      | Der Währungscode des Ziels, zum Beispiel USD. Kann leer sein.                                                                                                                                            |
-| Roh-JSON                         | [Text](../../../value-types.md#STRING)      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Twitch-Spenden abrufen {#twitch-get-charity-donations}
 
 Holt die Spenden für die Spendenaktion, die der verbundene Kanal gerade durchführt.
 
-**Eingaben**
-
-| Name          | Typ                                         | Pflicht | Details                                                                                                                         |
-| ------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung    | [Text](../../../value-types.md#STRING)      | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                          |
-| Twitch-ID     | [ID](../../../value-types.md#ID)            | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-| Anzahl        | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele pro Seite geholt werden. Leer: der Standard von Twitch.                                                               |
-| Seiten-Cursor | [Text](../../../value-types.md#STRING)      | Nein    | Die Ausgabe "Cursor der nächsten Seite" des vorigen Aufrufs. Leer: die erste Seite.                                             |
-
-**Ausgaben**
-
-| Name                      | Typ                                                                               | Details                                                                                                                                                                                                  |
-| ------------------------- | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spenden                   | Liste von [Twitch-Spende](../../../value-types.md#twitch-CharityCampaignDonation) | Die Spenden auf dieser Seite. Kann leer sein.                                                                                                                                                            |
-| Cursor der nächsten Seite | [Text](../../../value-types.md#STRING)                                            | Gib das beim nächsten Aufruf als Cursor an, um mehr zu holen. Leer auf der letzten Seite. Kann leer sein.                                                                                                |
-| Roh-JSON                  | [Text](../../../value-types.md#STRING)                                            | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Twitch-Ankündigung senden {#twitch-send-chat-announcement}
 
 Destruktiv: Sendet eine hervorgehobene Ankündigung in den Chat eines Kanals. Das verbundene Konto muss dort der Broadcaster oder ein Moderator sein, und Twitch erlaubt eine Ankündigung alle 2 Sekunden. Eine leere Eingabe, die dich benennt (Kanal, Moderator, Absender), wird mit dem verbundenen Konto gefüllt, prüfe also, was du übergibst.
-
-**Eingaben**
-
-| Name         | Typ                                    | Pflicht | Details                                                                                                                                                                                           |
-| ------------ | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung   | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                            |
-| Ankündigung  | [Text](../../../value-types.md#STRING) | Ja      | Die Ankündigung, höchstens 500 Zeichen. Längerer Text wird abgeschnitten.                                                                                                                         |
-| Twitch-ID    | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen.                                                                   |
-| Moderator-ID | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID des Moderators, der handelt. Es muss das verbundene Konto sein, das der Broadcaster oder ein Moderator des Kanals sein muss. Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-| Farbe        | [Text](../../../value-types.md#STRING) | Nein    | blue, green, orange, purple oder primary. Leer: primary, die Akzentfarbe des Kanals. Erlaubte Werte: `blue`, `green`, `orange`, `purple`, `primary`.                                              |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                                          |
-| -------- | ------------------------------------------ | ---------------------------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob der Aufruf geklappt hat. Die Aktion schlägt fehl, wenn nicht. |
 
 ### Twitch-Kanal-Abzeichen abrufen {#twitch-get-channel-chat-badges}
 
 Holt die eigenen Chat-Abzeichen eines Kanals. Die Versionen jedes Abzeichens stehen in der Ausgabe Roh-JSON.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------ |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Twitch-ID  | [ID](../../../value-types.md#ID)       | Ja      | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen".                               |
-
-**Ausgaben**
-
-| Name      | Typ                                                                        | Details                                                                                                                                                                                                  |
-| --------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Abzeichen | Liste von [Twitch-Abzeichen-Set](../../../value-types.md#twitch-ChatBadge) | Die Abzeichen-Sets des Kanals. Kann leer sein.                                                                                                                                                           |
-| Roh-JSON  | [Text](../../../value-types.md#STRING)                                     | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Globale Twitch-Abzeichen abrufen {#twitch-get-global-chat-badges}
 
 Holt die Chat-Abzeichen, die Twitch in jedem Kanal anbietet. Die Versionen jedes Abzeichens stehen in der Ausgabe Roh-JSON.
-
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------ |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-
-**Ausgaben**
-
-| Name      | Typ                                                                        | Details                                                                                                                                                                                                  |
-| --------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Abzeichen | Liste von [Twitch-Abzeichen-Set](../../../value-types.md#twitch-ChatBadge) | Die globalen Abzeichen-Sets. Kann leer sein.                                                                                                                                                             |
-| Roh-JSON  | [Text](../../../value-types.md#STRING)                                     | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Twitch-Chatter abrufen {#twitch-get-chatters}
 
 Holt die Benutzer, die gerade mit dem Chat eines Kanals verbunden sind. Das verbundene Konto muss dort der Broadcaster oder ein Moderator sein. Die Liste kann dem Betreten und Verlassen etwas hinterherhinken.
 
-**Eingaben**
-
-| Name          | Typ                                         | Pflicht | Details                                                                                                                                                                                           |
-| ------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung    | [Text](../../../value-types.md#STRING)      | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                            |
-| Twitch-ID     | [ID](../../../value-types.md#ID)            | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen.                                                                   |
-| Moderator-ID  | [ID](../../../value-types.md#ID)            | Nein    | Die Twitch-ID des Moderators, der handelt. Es muss das verbundene Konto sein, das der Broadcaster oder ein Moderator des Kanals sein muss. Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-| Anzahl        | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele pro Seite geholt werden. Leer: der Standard von Twitch.                                                                                                                                 |
-| Seiten-Cursor | [Text](../../../value-types.md#STRING)      | Nein    | Die Ausgabe "Cursor der nächsten Seite" des vorigen Aufrufs. Leer: die erste Seite.                                                                                                               |
-
-**Ausgaben**
-
-| Name                      | Typ                                                                | Details                                                                                                                                                                                                  |
-| ------------------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Chatter                   | Liste von [Twitch-Chatter](../../../value-types.md#twitch-Chatter) | Die Benutzer im Chat. Kann leer sein.                                                                                                                                                                    |
-| Cursor der nächsten Seite | [Text](../../../value-types.md#STRING)                             | Gib das beim nächsten Aufruf als Cursor an, um mehr zu holen. Leer auf der letzten Seite. Kann leer sein.                                                                                                |
-| Gesamtzahl                | [Ganzzahl](../../../value-types.md#INTEGER)                        | Wie viele es insgesamt gibt, nicht nur auf dieser Seite. Kann leer sein.                                                                                                                                 |
-| Roh-JSON                  | [Text](../../../value-types.md#STRING)                             | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Twitch-Chatfarbe abrufen {#twitch-get-user-chat-color}
 
 Holt die Farbe, die ein Benutzer für seinen Namen im Chat hat. Die Farbe ist leer, wenn der Benutzer nie eine gewählt hat.
-
-**Eingaben**
-
-| Name        | Typ                                    | Pflicht | Details                                                                                                |
-| ----------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------ |
-| Verbindung  | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Benutzer-ID | [Text](../../../value-types.md#STRING) | Ja      | Die Twitch-ID eines Benutzers. Maximale Länge: 500 Zeichen.                                            |
-
-**Ausgaben**
-
-| Name     | Typ                                                                        | Details                                                                                                                                                                                                  |
-| -------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Farben   | Liste von [Twitch-Chatfarbe](../../../value-types.md#twitch-UserChatColor) | Die Namensfarben der Benutzer. Kann leer sein.                                                                                                                                                           |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                     | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Twitch-Chatfarbe setzen {#twitch-update-user-chat-color}
 
 Ändert die Farbe des Namens des verbundenen Kontos im Chat. Farbnamen funktionieren für alle, Hex-Farben nur für Turbo- und Prime-Benutzer.
 
-**Eingaben**
-
-| Name        | Typ                                    | Pflicht | Details                                                                                                                            |
-| ----------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung  | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                             |
-| Farbe       | [Text](../../../value-types.md#STRING) | Ja      | Ein Farbname wie blue, coral oder hot_pink oder (nur Turbo und Prime) ein Hex-Code wie #9146FF.                                    |
-| Benutzer-ID | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID des Benutzers. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                                          |
-| -------- | ------------------------------------------ | ---------------------------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob der Aufruf geklappt hat. Die Aktion schlägt fehl, wenn nicht. |
-
 ### Twitch-Kanal-Emotes abrufen {#twitch-get-channel-emotes}
 
 Holt die eigenen Emotes eines Kanals.
-
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------ |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Twitch-ID  | [ID](../../../value-types.md#ID)       | Ja      | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen".                               |
-
-**Ausgaben**
-
-| Name                   | Typ                                                                         | Details                                                                                                                                                                                                  |
-| ---------------------- | --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Emotes                 | Liste von [Twitch-Kanal-Emote](../../../value-types.md#twitch-ChannelEmote) | Die Emotes des Kanals. Kann leer sein.                                                                                                                                                                   |
-| Vorlage für Bild-Links | [Text](../../../value-types.md#STRING)                                      | Eine Vorlage für die Adresse eines Emote-Bildes. Ersetze die Teile in geschweiften Klammern, um die Version zu wählen. Kann leer sein.                                                                   |
-| Roh-JSON               | [Text](../../../value-types.md#STRING)                                      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Globale Twitch-Emotes abrufen {#twitch-get-global-emotes}
 
 Holt die Emotes, die jeder Twitch-Benutzer nutzen kann.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------ |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-
-**Ausgaben**
-
-| Name                   | Typ                                                                           | Details                                                                                                                                                                                                  |
-| ---------------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Emotes                 | Liste von [Globales Twitch-Emote](../../../value-types.md#twitch-GlobalEmote) | Die globalen Emotes. Kann leer sein.                                                                                                                                                                     |
-| Vorlage für Bild-Links | [Text](../../../value-types.md#STRING)                                        | Eine Vorlage für die Adresse eines Emote-Bildes. Ersetze die Teile in geschweiften Klammern, um die Version zu wählen. Kann leer sein.                                                                   |
-| Roh-JSON               | [Text](../../../value-types.md#STRING)                                        | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Twitch-Emote-Sets abrufen {#twitch-get-emote-sets}
 
 Holt die Emotes eines Emote-Sets.
-
-**Eingaben**
-
-| Name         | Typ                                    | Pflicht | Details                                                                                                |
-| ------------ | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------ |
-| Verbindung   | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Emote-Set-ID | [Text](../../../value-types.md#STRING) | Ja      | Die ID eines Emote-Sets. Maximale Länge: 500 Zeichen.                                                  |
-
-**Ausgaben**
-
-| Name                   | Typ                                                            | Details                                                                                                                                                                                                  |
-| ---------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Emotes                 | Liste von [Twitch-Emote](../../../value-types.md#twitch-Emote) | Die Emotes des Sets. Kann leer sein.                                                                                                                                                                     |
-| Vorlage für Bild-Links | [Text](../../../value-types.md#STRING)                         | Eine Vorlage für die Adresse eines Emote-Bildes. Ersetze die Teile in geschweiften Klammern, um die Version zu wählen. Kann leer sein.                                                                   |
-| Roh-JSON               | [Text](../../../value-types.md#STRING)                         | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Twitch-Benutzer-Emotes abrufen {#twitch-get-user-emotes}
 
 Ruft die Emotes ab, die dem Benutzer in allen Kanälen zur Verfügung stehen.
 
-**Eingaben**
-
-| Name           | Typ                                    | Pflicht | Details                                                                                                                                                                                              |
-| -------------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung     | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                               |
-| Benutzer-ID    | [ID](../../../value-types.md#ID)       | Nein    | Die ID des Benutzers. Diese ID muss mit der Benutzer-ID im Benutzer-Zugriffstoken übereinstimmen.                                                                                                    |
-| Danach         | [Text](../../../value-types.md#STRING) | Nein    | Der Cursor, mit dem die nächste Ergebnisseite abgerufen wird. Das Pagination-Objekt in der Antwort enthält den Wert des Cursors.                                                                     |
-| Broadcaster-ID | [ID](../../../value-types.md#ID)       | Nein    | Die Benutzer-ID eines Broadcasters, dessen Follower-Emotes du abrufen möchtest. Mit diesem Abfrageparameter ist garantiert, dass die Follower-Emotes des Broadcasters im Antworttext enthalten sind. |
-
-**Ausgaben**
-
-| Name              | Typ                                                                                 | Details                                                                                                                                                                                                                                                             |
-| ----------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten             | Liste von [Twitch-Benutzer-Emote](../../../value-types.md#twitch-GetUserEmotesData) | Daten. Kann leer sein.                                                                                                                                                                                                                                              |
-| Vorlage           | [Text](../../../value-types.md#STRING)                                              | Eine Vorlagen-URL. Verwendet die Werte der Felder id, format, scale und theme_mode, um die gleichnamigen Platzhaltertexte in der Vorlagen-URL zu ersetzen und so eine CDN-URL (Content Delivery Network) zu erzeugen, mit der du das Emote abrufst. Kann leer sein. |
-| Pagination-Cursor | [Text](../../../value-types.md#STRING)                                              | Der Cursor, mit dem die nächste Ergebnisseite abgerufen wird. Verwende den Cursor, um den Abfrageparameter after der Anfrage zu setzen. Kann leer sein.                                                                                                             |
-| Roh-JSON          | [Text](../../../value-types.md#STRING)                                              | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein.                                                            |
-
 ### Angeheftete Twitch-Nachricht abrufen {#twitch-get-pinned-chat-message}
 
 Holt die Chatnachricht, die in einem Kanal angeheftet ist, falls es eine gibt.
-
-**Eingaben**
-
-| Name         | Typ                                    | Pflicht | Details                                                                                                                                                                                           |
-| ------------ | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung   | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                            |
-| Twitch-ID    | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen.                                                                   |
-| Moderator-ID | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID des Moderators, der handelt. Es muss das verbundene Konto sein, das der Broadcaster oder ein Moderator des Kanals sein muss. Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-
-**Ausgaben**
-
-| Name                     | Typ                                                   | Details                                                                                                                                                                                                  |
-| ------------------------ | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Nachrichten-ID           | [ID](../../../value-types.md#ID)                      | Die ID der Nachricht. Kann leer sein.                                                                                                                                                                    |
-| Login-Name des Absenders | [Text](../../../value-types.md#STRING)                | Der Login-Name des Benutzers, der die Nachricht geschrieben hat. Kann leer sein.                                                                                                                         |
-| Name des Absenders       | [Text](../../../value-types.md#STRING)                | Der Name, den Twitch für den Benutzer anzeigt, der die Nachricht geschrieben hat. Kann leer sein.                                                                                                        |
-| Angeheftet von           | [Text](../../../value-types.md#STRING)                | Der Login-Name des Benutzers, der die Nachricht angeheftet hat. Kann leer sein.                                                                                                                          |
-| Nachrichtentext          | [Text](../../../value-types.md#STRING)                | Der Text der Nachricht. Kann leer sein.                                                                                                                                                                  |
-| Angeheftet am            | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann die Nachricht angeheftet wurde. Kann leer sein.                                                                                                                                                     |
-| Angeheftet bis           | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann die Anheftung endet. Leer, wenn sie bis zum Streamende gilt. Kann leer sein.                                                                                                                        |
-| Roh-JSON                 | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Twitch-Chatnachricht anheften {#twitch-pin-chat-message}
 
 Heftet eine Chatnachricht oben im Chat eines Kanals an. Eine angeheftete Nachricht ersetzt die zuvor angeheftete.
 
-**Eingaben**
-
-| Name                    | Typ                                         | Pflicht | Details                                                                                                                                                                                           |
-| ----------------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung              | [Text](../../../value-types.md#STRING)      | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                            |
-| Nachrichten-ID          | [ID](../../../value-types.md#ID)            | Ja      | Die ID der Chatnachricht.                                                                                                                                                                         |
-| Twitch-ID               | [ID](../../../value-types.md#ID)            | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen.                                                                   |
-| Moderator-ID            | [ID](../../../value-types.md#ID)            | Nein    | Die Twitch-ID des Moderators, der handelt. Es muss das verbundene Konto sein, das der Broadcaster oder ein Moderator des Kanals sein muss. Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-| Anheftdauer in Sekunden | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie lange die Nachricht angeheftet bleibt, 30 bis 1800 Sekunden. Leer: bis der Stream endet.                                                                                                      |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                                          |
-| -------- | ------------------------------------------ | ---------------------------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob der Aufruf geklappt hat. Die Aktion schlägt fehl, wenn nicht. |
-
 ### Twitch-Chatnachricht lösen {#twitch-unpin-chat-message}
 
 Destruktiv: Entfernt die Anheftung einer Chatnachricht. Eine leere Eingabe, die dich benennt (Kanal, Moderator, Absender), wird mit dem verbundenen Konto gefüllt, prüfe also, was du übergibst.
-
-**Eingaben**
-
-| Name           | Typ                                    | Pflicht | Details                                                                                                                                                                                           |
-| -------------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung     | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                            |
-| Nachrichten-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID der Chatnachricht.                                                                                                                                                                         |
-| Twitch-ID      | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen.                                                                   |
-| Moderator-ID   | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID des Moderators, der handelt. Es muss das verbundene Konto sein, das der Broadcaster oder ein Moderator des Kanals sein muss. Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                                          |
-| -------- | ------------------------------------------ | ---------------------------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob der Aufruf geklappt hat. Die Aktion schlägt fehl, wenn nicht. |
 
 ### Twitch-Anheftdauer ändern {#twitch-update-pinned-chat-message}
 
 Ändert, wie lange eine angeheftete Chatnachricht angeheftet bleibt.
 
-**Eingaben**
-
-| Name                    | Typ                                         | Pflicht | Details                                                                                                                                                                                           |
-| ----------------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung              | [Text](../../../value-types.md#STRING)      | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                            |
-| Nachrichten-ID          | [ID](../../../value-types.md#ID)            | Ja      | Die ID der Chatnachricht.                                                                                                                                                                         |
-| Twitch-ID               | [ID](../../../value-types.md#ID)            | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen.                                                                   |
-| Moderator-ID            | [ID](../../../value-types.md#ID)            | Nein    | Die Twitch-ID des Moderators, der handelt. Es muss das verbundene Konto sein, das der Broadcaster oder ein Moderator des Kanals sein muss. Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-| Anheftdauer in Sekunden | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Die neue Anheftdauer, 30 bis 1800 Sekunden.                                                                                                                                                       |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                                          |
-| -------- | ------------------------------------------ | ---------------------------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob der Aufruf geklappt hat. Die Aktion schlägt fehl, wenn nicht. |
-
 ### Twitch-Chateinstellungen abrufen {#twitch-get-chat-settings}
 
 Liest die Chat-Modi eines Kanals: nur Emotes, nur Follower, Langsam-Modus, nur Abonnenten und eindeutiger Chat. Trage einen Moderator ein, um auch die Chat-Verzögerung zu erhalten.
-
-**Eingaben**
-
-| Name         | Typ                                    | Pflicht | Details                                                                                                         |
-| ------------ | -------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------- |
-| Verbindung   | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.          |
-| Twitch-ID    | [ID](../../../value-types.md#ID)       | Ja      | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen".                                        |
-| Moderator-ID | [ID](../../../value-types.md#ID)       | Nein    | Das verbundene Konto, wenn es Moderator des Kanals ist. Trage es ein, um auch die Chat-Verzögerung zu erhalten. |
-
-**Ausgaben**
-
-| Name                    | Typ                                         | Details                                                                                                                                                                                                  |
-| ----------------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Nur Emotes              | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob im Chat nur Emotes erlaubt sind. Kann leer sein.                                                                                                                                                      |
-| Nur Follower            | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob nur Follower chatten dürfen. Kann leer sein.                                                                                                                                                          |
-| Follow-Zeit in Minuten  | [Ganzzahl](../../../value-types.md#INTEGER) | Wie lange ein Benutzer folgen muss, bevor er chatten darf, in Minuten. Leer, wenn nur Follower aus ist. Kann leer sein.                                                                                  |
-| Chat-Verzögerung        | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob die Nachrichten aller außer der Moderatoren verzögert werden. Nur sichtbar, wenn ein Moderator angegeben wurde. Kann leer sein.                                                                       |
-| Verzögerung in Sekunden | [Ganzzahl](../../../value-types.md#INTEGER) | Die Verzögerung in Sekunden. Leer, wenn die Chat-Verzögerung aus ist. Kann leer sein.                                                                                                                    |
-| Langsam-Modus           | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob Benutzer zwischen Nachrichten warten müssen. Kann leer sein.                                                                                                                                          |
-| Wartezeit in Sekunden   | [Ganzzahl](../../../value-types.md#INTEGER) | Wie lange Benutzer zwischen Nachrichten warten, in Sekunden. Leer, wenn der Langsam-Modus aus ist. Kann leer sein.                                                                                       |
-| Nur Abonnenten          | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob nur Abonnenten chatten dürfen. Kann leer sein.                                                                                                                                                        |
-| Eindeutiger Chat        | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob wiederholte Nachrichten blockiert werden. Kann leer sein.                                                                                                                                             |
-| Roh-JSON                | [Text](../../../value-types.md#STRING)      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Twitch-Chateinstellungen aktualisieren {#twitch-update-chat-settings}
 
 Destruktiv: Ändert die Chat-Modi eines Kanals. Das gilt sofort für alle Zuschauer. Leere Eingaben bleiben unverändert. Eine leere Eingabe, die dich benennt (Kanal, Moderator, Absender), wird mit dem verbundenen Konto gefüllt, prüfe also, was du übergibst.
 
-**Eingaben**
-
-| Name                    | Typ                                         | Pflicht | Details                                                                                                                                                                                           |
-| ----------------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung              | [Text](../../../value-types.md#STRING)      | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                            |
-| Twitch-ID               | [ID](../../../value-types.md#ID)            | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen.                                                                   |
-| Moderator-ID            | [ID](../../../value-types.md#ID)            | Nein    | Die Twitch-ID des Moderators, der handelt. Es muss das verbundene Konto sein, das der Broadcaster oder ein Moderator des Kanals sein muss. Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-| Nur Emotes              | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Wahr erlaubt nur Emotes im Chat. Leer: unverändert.                                                                                                                                               |
-| Nur Follower            | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Wahr lässt nur Follower chatten. Leer: unverändert.                                                                                                                                               |
-| Follow-Zeit in Minuten  | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie lange ein Benutzer folgen muss, bevor er chatten darf, in Minuten, 0 bis 129600. Gilt, wenn nur Follower an ist.                                                                              |
-| Chat-Verzögerung        | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Wahr verzögert die Nachrichten aller außer der Moderatoren. Leer: unverändert.                                                                                                                    |
-| Verzögerung in Sekunden | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Die Verzögerung: 2, 4 oder 6 Sekunden. Gilt, wenn die Chat-Verzögerung an ist.                                                                                                                    |
-| Langsam-Modus           | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Wahr lässt Benutzer zwischen Nachrichten warten. Leer: unverändert.                                                                                                                               |
-| Wartezeit in Sekunden   | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie lange Benutzer zwischen Nachrichten warten, 3 bis 120 Sekunden. Gilt, wenn der Langsam-Modus an ist.                                                                                          |
-| Nur Abonnenten          | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Wahr lässt nur Abonnenten chatten. Leer: unverändert.                                                                                                                                             |
-| Eindeutiger Chat        | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Wahr blockiert Nachrichten, die sich wiederholen. Leer: unverändert.                                                                                                                              |
-
-**Ausgaben**
-
-| Name                    | Typ                                         | Details                                                                                                                                                                                                  |
-| ----------------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Nur Emotes              | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob im Chat nur Emotes erlaubt sind. Kann leer sein.                                                                                                                                                      |
-| Nur Follower            | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob nur Follower chatten dürfen. Kann leer sein.                                                                                                                                                          |
-| Follow-Zeit in Minuten  | [Ganzzahl](../../../value-types.md#INTEGER) | Wie lange ein Benutzer folgen muss, bevor er chatten darf, in Minuten. Leer, wenn nur Follower aus ist. Kann leer sein.                                                                                  |
-| Chat-Verzögerung        | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob die Nachrichten aller außer der Moderatoren verzögert werden. Nur sichtbar, wenn ein Moderator angegeben wurde. Kann leer sein.                                                                       |
-| Verzögerung in Sekunden | [Ganzzahl](../../../value-types.md#INTEGER) | Die Verzögerung in Sekunden. Leer, wenn die Chat-Verzögerung aus ist. Kann leer sein.                                                                                                                    |
-| Langsam-Modus           | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob Benutzer zwischen Nachrichten warten müssen. Kann leer sein.                                                                                                                                          |
-| Wartezeit in Sekunden   | [Ganzzahl](../../../value-types.md#INTEGER) | Wie lange Benutzer zwischen Nachrichten warten, in Sekunden. Leer, wenn der Langsam-Modus aus ist. Kann leer sein.                                                                                       |
-| Nur Abonnenten          | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob nur Abonnenten chatten dürfen. Kann leer sein.                                                                                                                                                        |
-| Eindeutiger Chat        | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob wiederholte Nachrichten blockiert werden. Kann leer sein.                                                                                                                                             |
-| Roh-JSON                | [Text](../../../value-types.md#STRING)      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Twitch-Shoutout senden {#twitch-send-shoutout}
 
 Gibt einem anderen Kanal in deinem Chat einen Shoutout. Der Kanal muss mit mindestens einem Zuschauer live sein. Twitch erlaubt einen Shoutout alle 2 Minuten und einen an denselben Kanal alle 60 Minuten.
-
-**Eingaben**
-
-| Name                  | Typ                                    | Pflicht | Details                                                                                                                                                                                           |
-| --------------------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung            | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                            |
-| ID des anderen Kanals | [ID](../../../value-types.md#ID)       | Ja      | Die Twitch-ID des Kanals, der es erhält.                                                                                                                                                          |
-| Eigene Kanal-ID       | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID des Kanals, der es sendet. Es muss das verbundene Konto sein. Leer lassen, um das verbundene Twitch-Konto zu nutzen.                                                                |
-| Moderator-ID          | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID des Moderators, der handelt. Es muss das verbundene Konto sein, das der Broadcaster oder ein Moderator des Kanals sein muss. Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                                          |
-| -------- | ------------------------------------------ | ---------------------------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob der Aufruf geklappt hat. Die Aktion schlägt fehl, wenn nicht. |
 
 ### Twitch-Clip-Download-Links abrufen {#twitch-get-clip-downloads}
 
 Stellt temporäre Links zum Herunterladen der Videodatei eines Clips bereit. Die Links laufen ab, und Twitch erlaubt 100 Anfragen pro Minute.
 
-**Eingaben**
-
-| Name           | Typ                                    | Pflicht | Details                                                                                                                                                                                                                                                      |
-| -------------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Verbindung     | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                                                                                       |
-| Clip-ID        | [Text](../../../value-types.md#STRING) | Ja      | Die ID des herunterzuladenden Clips. Maximale Länge: 500 Zeichen.                                                                                                                                                                                            |
-| Editor-ID      | [ID](../../../value-types.md#ID)       | Nein    | Die Benutzer-ID des Editors des Kanals, für den du einen Clip herunterladen möchtest. Wenn du das Auth-Token des Broadcasters verwendest, ist dies identisch mit 'broadcaster_id'. Diese ID muss mit der 'user_id' im Benutzer-Zugriffstoken übereinstimmen. |
-| Broadcaster-ID | [ID](../../../value-types.md#ID)       | Nein    | Die ID des Broadcasters, für den du Clips herunterladen möchtest.                                                                                                                                                                                            |
-
-**Ausgaben**
-
-| Name     | Typ                                                                                   | Details                                                                                                                                                                                                  |
-| -------- | ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten    | Liste von [Twitch-Clip-Download](../../../value-types.md#twitch-GetClipsDownloadData) | Liste der Clips und ihrer Download-URLs. Kann leer sein.                                                                                                                                                 |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Twitch-Inhaltskennzeichnungen abrufen {#twitch-get-content-labels}
 
 Ruft Informationen zu den Inhaltsklassifizierungs-Kennzeichnungen von Twitch ab.
-
-**Eingaben**
-
-| Name          | Typ                                    | Pflicht | Details                                                                                                                                                                                                                                                                                                                                      |
-| ------------- | -------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung    | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                                                                                                                                                                       |
-| Gebietsschema | [Text](../../../value-types.md#STRING) | Nein    | Gebietsschema für die Inhaltsklassifizierungs-Kennzeichnungen. Du kannst höchstens 1 Gebietsschema angeben. Standard: '"en-US"' Unterstützte Gebietsschemata: '"bg-BG", "cs-CZ", "da-DK", "da-DK", "de-DE", "el-GR", "en-GB", "en-US", "es-ES", "es-MX", "fi-FI", "fr-FR", "hu-HU", "it-IT", "ja-JP", "ko-KR", "nl-NL", "no-NO", "pl-PL",... |
-
-**Ausgaben**
-
-| Name     | Typ                                                                                                | Details                                                                                                                                                                                                  |
-| -------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten    | Liste von [Twitch-Inhaltskennzeichnung](../../../value-types.md#twitch-ContentClassificationLabel) | Eine Liste mit Informationen zu den verfügbaren Inhaltsklassifizierungs-Kennzeichnungen. Kann leer sein.                                                                                                 |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                                             | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Live-Kanäle einer Twitch-Erweiterung abrufen {#twitch-get-extension-live-channels}
 
 Ruft eine Liste von Broadcastern ab, die live streamen und die Erweiterung installiert oder aktiviert haben. Es kann einige Minuten dauern, bis Broadcaster, die gerade live gegangen sind oder ihre Übertragung beendet haben, in der Liste erscheinen oder daraus verschwinden.
 
-**Eingaben**
-
-| Name            | Typ                                         | Pflicht | Details                                                                                                                                                |
-| --------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Verbindung      | [Text](../../../value-types.md#STRING)      | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                 |
-| Erweiterungs-ID | [ID](../../../value-types.md#ID)            | Ja      | Die ID der abzurufenden Erweiterung. Gibt die Liste der Broadcaster zurück, die live sind und diese Erweiterung installiert oder aktiviert haben.      |
-| Erste           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Die konkrete maximale Anzahl an Einträgen pro Seite in der Antwort. Die tatsächlich zurückgegebene Anzahl kann unter diesem Limit liegen. Weiterlesen. |
-| Danach          | [Text](../../../value-types.md#STRING)      | Nein    | Der Cursor, mit dem die nächste Ergebnisseite abgerufen wird. Das Feld 'pagination' in der Antwort enthält den Wert des Cursors. Weiterlesen.          |
-
-**Ausgaben**
-
-| Name               | Typ                                                                                       | Details                                                                                                                                                                                                                                                                      |
-| ------------------ | ----------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten              | Liste von [Twitch-Erweiterungskanal](../../../value-types.md#twitch-ExtensionLiveChannel) | Die Liste der Broadcaster, die live streamen und die Erweiterung installiert oder aktiviert haben. Kann leer sein.                                                                                                                                                           |
-| Seitennummerierung | [Text](../../../value-types.md#STRING)                                                    | Dieses Feld enthält den Cursor zum Durchblättern der Ergebnisse. Das Feld ist leer, wenn keine weiteren Seiten vorhanden sind. Beachte, dass dieses Feld im Gegensatz zu anderen Endpunkten, die ein Pagination-Objekt verwenden, ein Text ist. Weiterlesen. Kann leer sein. |
-| Roh-JSON           | [Text](../../../value-types.md#STRING)                                                    | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein.                                                                     |
-
 ### Veröffentlichte Twitch-Erweiterung abrufen {#twitch-get-released-extension}
 
 Ruft Informationen zu einer veröffentlichten Erweiterung ab. Gibt die Erweiterung zurück, wenn ihr 'state' Released ist.
-
-**Eingaben**
-
-| Name                | Typ                                    | Pflicht | Details                                                                                                 |
-| ------------------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung          | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.  |
-| Erweiterungs-ID     | [ID](../../../value-types.md#ID)       | Ja      | Die ID der abzurufenden Erweiterung.                                                                    |
-| Erweiterungsversion | [Text](../../../value-types.md#STRING) | Nein    | Die Version der abzurufenden Erweiterung. Wenn nicht angegeben, wird die neueste Version zurückgegeben. |
-
-**Ausgaben**
-
-| Name     | Typ                                                                      | Details                                                                                                                                                                                                  |
-| -------- | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten    | Liste von [Twitch-Erweiterung](../../../value-types.md#twitch-Extension) | Eine Liste, die die angegebene Erweiterung enthält. Kann leer sein.                                                                                                                                      |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                   | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Twitch-Spiele abrufen {#twitch-get-games}
 
 Sucht Spiele über ihre Twitch-ID, ihren Namen oder ihre IGDB-ID. Fülle mindestens eines der drei Felder aus.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------ |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Spiel-ID   | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-ID des Spiels. Maximale Länge: 500 Zeichen.                                                 |
-| Spielname  | [Text](../../../value-types.md#STRING) | Nein    | Der genaue Name des Spiels. Maximale Länge: 500 Zeichen.                                               |
-| IGDB-ID    | [Text](../../../value-types.md#STRING) | Nein    | Die ID des Spiels in der IGDB-Datenbank. Maximale Länge: 500 Zeichen.                                  |
-
-**Ausgaben**
-
-| Name     | Typ                                                           | Details                                                                                                                                                                                                  |
-| -------- | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spiele   | Liste von [Twitch-Spiel](../../../value-types.md#twitch-Game) | Die gefundenen Spiele. Kann leer sein.                                                                                                                                                                   |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                        | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Beliebteste Twitch-Spiele abrufen {#twitch-get-top-games}
 
 Holt die Spiele und Kategorien, die gerade auf Twitch gestreamt werden.
-
-**Eingaben**
-
-| Name                     | Typ                                         | Pflicht | Details                                                                                                |
-| ------------------------ | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------ |
-| Verbindung               | [Text](../../../value-types.md#STRING)      | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Anzahl                   | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele pro Seite geholt werden. Leer: der Standard von Twitch.                                      |
-| Seiten-Cursor            | [Text](../../../value-types.md#STRING)      | Nein    | Die Ausgabe "Cursor der nächsten Seite" des vorigen Aufrufs. Leer: die erste Seite.                    |
-| Cursor der vorigen Seite | [Text](../../../value-types.md#STRING)      | Nein    | Ein Cursor, um eine Seite zurückzugehen. Nutze entweder diesen oder den Seiten-Cursor, nicht beide.    |
-
-**Ausgaben**
-
-| Name                      | Typ                                                           | Details                                                                                                                                                                                                  |
-| ------------------------- | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spiele                    | Liste von [Twitch-Spiel](../../../value-types.md#twitch-Game) | Die Spiele auf dieser Seite. Kann leer sein.                                                                                                                                                             |
-| Cursor der nächsten Seite | [Text](../../../value-types.md#STRING)                        | Gib das beim nächsten Aufruf als Cursor an, um mehr zu holen. Leer auf der letzten Seite. Kann leer sein.                                                                                                |
-| Roh-JSON                  | [Text](../../../value-types.md#STRING)                        | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Twitch-Ziele abrufen {#twitch-get-goals}
 
 Holt die Ziele des verbundenen Kanals, zum Beispiel ein Follower- oder Abo-Ziel.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                                         |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                          |
-| Twitch-ID  | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-
-**Ausgaben**
-
-| Name     | Typ                                                                 | Details                                                                                                                                                                                                  |
-| -------- | ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ziele    | Liste von [Twitch-Ziel](../../../value-types.md#twitch-CreatorGoal) | Die Ziele des Kanals. Kann leer sein.                                                                                                                                                                    |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                              | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Twitch-Guest-Star-Einstellungen abrufen {#twitch-get-guest-star-settings}
 
 Beta: Ruft die Kanaleinstellungen der Guest-Star-Funktion für einen Host ab. Die Einstellungen stehen nur in der Roh-JSON-Ausgabe, weil die Dokumentation ihre Struktur auf zwei verschiedene Arten beschreibt.
-
-**Eingaben**
-
-| Name           | Typ                                    | Pflicht | Details                                                                                                                                                                                          |
-| -------------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Verbindung     | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                           |
-| Broadcaster-ID | [ID](../../../value-types.md#ID)       | Nein    | Die ID des Broadcasters, dessen Guest-Star-Einstellungen du abrufen möchtest.                                                                                                                    |
-| Moderator-ID   | [ID](../../../value-types.md#ID)       | Nein    | Die ID des Broadcasters oder eines Benutzers, der die Berechtigung hat, den Chatraum des Broadcasters zu moderieren. Diese ID muss mit der Benutzer-ID im Benutzer-Zugriffstoken übereinstimmen. |
-
-**Ausgaben**
-
-| Name     | Typ                                    | Details                                                                                                                                                                                                  |
-| -------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Roh-JSON | [Text](../../../value-types.md#STRING) | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Twitch-Guest-Star-Einstellungen aktualisieren {#twitch-update-guest-star-settings}
 
 Beta: BETA Ändert die Kanaleinstellungen zur Konfiguration der Guest-Star-Funktion für einen bestimmten Host.
 
-**Eingaben**
-
-| Name                                      | Typ                                         | Pflicht | Details                                                                                                                                                                                                                                                                                                                         |
-| ----------------------------------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung                                | [Text](../../../value-types.md#STRING)      | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                                                                                                                                                          |
-| Broadcaster-ID                            | [ID](../../../value-types.md#ID)            | Nein    | Die ID des Broadcasters, dessen Guest-Star-Einstellungen du aktualisieren möchtest.                                                                                                                                                                                                                                             |
-| Ist Live-Senden für Moderatoren aktiviert | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Flag, das bestimmt, ob Guest-Star-Moderatoren steuern können, ob ein Gast live ist, sobald er einem Slot zugewiesen wurde.                                                                                                                                                                                                      |
-| Slot-Anzahl                               | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Anzahl der Slots, die die Guest-Star-Anrufoberfläche dem Host erlaubt, einem Anruf hinzuzufügen. Muss zwischen 1 und 6 liegen.                                                                                                                                                                                                  |
-| Ist Audio der Browserquelle aktiviert     | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Flag, das bestimmt, ob Browserquellen, die Sitzungen in diesem Kanal abonniert haben, Audio ausgeben sollen.                                                                                                                                                                                                                    |
-| Gruppenlayout                             | [Text](../../../value-types.md#STRING)      | Nein    | Diese Einstellung bestimmt, wie die Gäste innerhalb einer Sitzung in der Browserquelle angeordnet werden. Kann einer der folgenden Werte sein: 'TILED_LAYOUT': Alle Live-Gäste werden in der Browserquelle gleich groß gekachelt. Erlaubte Werte: `TILED_LAYOUT`, `SCREENSHARE_LAYOUT`, `HORIZONTAL_LAYOUT`, `VERTICAL_LAYOUT`. |
-| Browserquellen neu generieren             | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Flag, das bestimmt, ob Guest Star das Auth-Token neu generieren soll, das den Browserquellen des Kanals zugeordnet ist. Wenn du hier true angibst, werden sofort alle Browserquellen ungültig, die du zuvor in deiner Streaming-Software konfiguriert hast.                                                                     |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                                               |
-| -------- | ------------------------------------------ | --------------------------------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob der Aufruf durchgegangen ist. Die Aktion schlägt fehl, wenn nicht. |
-
 ### Twitch-Guest-Star-Einladungen abrufen {#twitch-get-guest-star-invites}
 
 Beta: BETA Liefert dem Aufrufer eine Liste ausstehender Einladungen zu einer Guest-Star-Sitzung, einschließlich des Bereitschaftsstatus des Eingeladenen beim Beitritt zum Wartezimmer.
-
-**Eingaben**
-
-| Name           | Typ                                    | Pflicht | Details                                                                                                                                                                                        |
-| -------------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung     | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                         |
-| Sitzungs-ID    | [ID](../../../value-types.md#ID)       | Ja      | Die Sitzungs-ID, für die der Einladungsstatus abgefragt werden soll.                                                                                                                           |
-| Broadcaster-ID | [ID](../../../value-types.md#ID)       | Nein    | Die ID des Broadcasters, der die Guest-Star-Sitzung leitet.                                                                                                                                    |
-| Moderator-ID   | [ID](../../../value-types.md#ID)       | Nein    | Die ID des Broadcasters oder eines Benutzers, der die Berechtigung hat, den Chatraum des Broadcasters zu moderieren. Diese ID muss mit der 'user_id' im Benutzer-Zugriffstoken übereinstimmen. |
-
-**Ausgaben**
-
-| Name     | Typ                                                                                     | Details                                                                                                                                                                                                  |
-| -------- | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten    | Liste von [Twitch-Guest-Star-Einladung](../../../value-types.md#twitch-GuestStarInvite) | Eine Liste von Einladungsobjekten, die den eingeladenen Benutzer sowie seinen Bereitschaftsstatus beschreiben. Kann leer sein.                                                                           |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                                  | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Twitch-Guest-Star-Einladung senden {#twitch-send-guest-star-invite}
 
 Beta: BETA Sendet im Namen des Broadcasters eine Einladung an einen bestimmten Gast für eine laufende Guest-Star-Sitzung.
 
-**Eingaben**
-
-| Name           | Typ                                    | Pflicht | Details                                                                                                                                                                                        |
-| -------------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung     | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                         |
-| Sitzungs-ID    | [ID](../../../value-types.md#ID)       | Ja      | Die Sitzungs-ID für die Einladung, die im Namen des Broadcasters gesendet werden soll.                                                                                                         |
-| Gast-ID        | [ID](../../../value-types.md#ID)       | Ja      | Twitch-Benutzer-ID des Gasts, der zur Guest-Star-Sitzung eingeladen werden soll.                                                                                                               |
-| Broadcaster-ID | [ID](../../../value-types.md#ID)       | Nein    | Die ID des Broadcasters, der die Guest-Star-Sitzung leitet.                                                                                                                                    |
-| Moderator-ID   | [ID](../../../value-types.md#ID)       | Nein    | Die ID des Broadcasters oder eines Benutzers, der die Berechtigung hat, den Chatraum des Broadcasters zu moderieren. Diese ID muss mit der 'user_id' im Benutzer-Zugriffstoken übereinstimmen. |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                                               |
-| -------- | ------------------------------------------ | --------------------------------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob der Aufruf durchgegangen ist. Die Aktion schlägt fehl, wenn nicht. |
-
 ### Twitch-Guest-Star-Einladung widerrufen {#twitch-delete-guest-star-invite}
 
 Beta: Destruktiv: BETA Widerruft eine zuvor gesendete Einladung zu einer Guest-Star-Sitzung.
-
-**Eingaben**
-
-| Name           | Typ                                    | Pflicht | Details                                                                                                                                                                                        |
-| -------------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung     | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                         |
-| Sitzungs-ID    | [ID](../../../value-types.md#ID)       | Ja      | Die ID der Sitzung für die Einladung, die im Namen des Broadcasters widerrufen werden soll.                                                                                                    |
-| Gast-ID        | [ID](../../../value-types.md#ID)       | Ja      | Twitch-Benutzer-ID des Gasts, dessen Einladung zur Guest-Star-Sitzung widerrufen werden soll.                                                                                                  |
-| Broadcaster-ID | [ID](../../../value-types.md#ID)       | Nein    | Die ID des Broadcasters, der die Guest-Star-Sitzung leitet.                                                                                                                                    |
-| Moderator-ID   | [ID](../../../value-types.md#ID)       | Nein    | Die ID des Broadcasters oder eines Benutzers, der die Berechtigung hat, den Chatraum des Broadcasters zu moderieren. Diese ID muss mit der 'user_id' im Benutzer-Zugriffstoken übereinstimmen. |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                                               |
-| -------- | ------------------------------------------ | --------------------------------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob der Aufruf durchgegangen ist. Die Aktion schlägt fehl, wenn nicht. |
 
 ### Twitch-Guest-Star-Sitzung abrufen {#twitch-get-guest-star-session}
 
 Beta: BETA Ruft Informationen zu einer laufenden Guest-Star-Sitzung für einen bestimmten Kanal ab.
 
-**Eingaben**
-
-| Name           | Typ                                    | Pflicht | Details                                                                                                                                                                                          |
-| -------------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Verbindung     | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                           |
-| Broadcaster-ID | [ID](../../../value-types.md#ID)       | Nein    | ID des Benutzers, der die Guest-Star-Sitzung hostet.                                                                                                                                             |
-| Moderator-ID   | [ID](../../../value-types.md#ID)       | Nein    | Die ID des Broadcasters oder eines Benutzers, der die Berechtigung hat, den Chatraum des Broadcasters zu moderieren. Diese ID muss mit der Benutzer-ID im Benutzer-Zugriffstoken übereinstimmen. |
-
-**Ausgaben**
-
-| Name     | Typ                                                                                    | Details                                                                                                                                                                                                  |
-| -------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten    | Liste von [Twitch-Guest-Star-Sitzung](../../../value-types.md#twitch-GuestStarSession) | Zusammenfassung der Sitzungsdetails. Kann leer sein.                                                                                                                                                     |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                                 | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Twitch-Guest-Star-Sitzung starten {#twitch-create-guest-star-session}
 
 Beta: BETA Erstellt programmatisch eine Guest-Star-Sitzung im Namen des Broadcasters. Erfordert, dass der Broadcaster in der Anrufoberfläche anwesend ist, sonst wird der Anruf automatisch beendet.
-
-**Eingaben**
-
-| Name           | Typ                                    | Pflicht | Details                                                                                                                                                              |
-| -------------- | -------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung     | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                               |
-| Broadcaster-ID | [ID](../../../value-types.md#ID)       | Nein    | Die ID des Broadcasters, für den du eine Guest-Star-Sitzung erstellen möchtest. Die angegebene 'broadcaster_id' muss mit der 'user_id' im Auth-Token übereinstimmen. |
-
-**Ausgaben**
-
-| Name     | Typ                                                                                    | Details                                                                                                                                                                                                  |
-| -------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten    | Liste von [Twitch-Guest-Star-Sitzung](../../../value-types.md#twitch-GuestStarSession) | Zusammenfassung der Sitzungsdetails. Kann leer sein.                                                                                                                                                     |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                                 | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Twitch-Guest-Star-Sitzung beenden {#twitch-end-guest-star-session}
 
 Beta: Destruktiv: BETA Beendet eine Guest-Star-Sitzung programmatisch im Namen des Streamers. Hat dieselbe Wirkung, als hätte der Host in der Guest-Star-Oberfläche auf die Schaltfläche "End Call" geklickt.
 
-**Eingaben**
-
-| Name           | Typ                                    | Pflicht | Details                                                                                                                                                            |
-| -------------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Verbindung     | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                             |
-| Sitzungs-ID    | [ID](../../../value-types.md#ID)       | Ja      | ID der Sitzung, die im Namen des Broadcasters beendet werden soll.                                                                                                 |
-| Broadcaster-ID | [ID](../../../value-types.md#ID)       | Nein    | Die ID des Broadcasters, für den du eine Guest-Star-Sitzung beenden möchtest. Die angegebene 'broadcaster_id' muss mit der 'user_id' im Auth-Token übereinstimmen. |
-
-**Ausgaben**
-
-| Name     | Typ                                                                                    | Details                                                                                                                                                                                                  |
-| -------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten    | Liste von [Twitch-Guest-Star-Sitzung](../../../value-types.md#twitch-GuestStarSession) | Zusammenfassung der Sitzungsdetails zum Zeitpunkt des Sitzungsendes. Kann leer sein.                                                                                                                     |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                                 | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Twitch-Guest-Star-Slot zuweisen {#twitch-assign-guest-star-slot}
 
 Beta: BETA Ermöglicht es, einem zuvor eingeladenen Benutzer einen Slot in der aktiven Guest-Star-Sitzung zuzuweisen, sobald der Gast angegeben hat, dass er bereit zum Beitritt ist.
-
-**Eingaben**
-
-| Name           | Typ                                    | Pflicht | Details                                                                                                                                                                                                                                                        |
-| -------------- | -------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung     | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                                                                                         |
-| Sitzungs-ID    | [ID](../../../value-types.md#ID)       | Ja      | Die ID der Guest-Star-Sitzung, in der der Slot zugewiesen werden soll.                                                                                                                                                                                         |
-| Gast-ID        | [ID](../../../value-types.md#ID)       | Ja      | Die Twitch-Benutzer-ID des Gasts, dem ein Slot in der Sitzung zugewiesen werden soll. Dieser Benutzer muss bereits eine Einladung zu dieser Sitzung haben und angegeben haben, dass er bereit zum Beitritt ist.                                                |
-| Slot-ID        | [ID](../../../value-types.md#ID)       | Ja      | Die Slot-Zuweisung für den Benutzer. Muss eine numerische Kennung zwischen "1" und "N" sein, wobei N die maximale Anzahl an Slots für die Sitzung ist. Die maximal erlaubte Anzahl an Slots für die Sitzung wird von Get Channel Guest Star Settings gemeldet. |
-| Broadcaster-ID | [ID](../../../value-types.md#ID)       | Nein    | Die ID des Broadcasters, der die Guest-Star-Sitzung leitet.                                                                                                                                                                                                    |
-| Moderator-ID   | [ID](../../../value-types.md#ID)       | Nein    | Die ID des Broadcasters oder eines Benutzers, der die Berechtigung hat, den Chatraum des Broadcasters zu moderieren. Diese ID muss mit der 'user_id' im Benutzer-Zugriffstoken übereinstimmen.                                                                 |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                                               |
-| -------- | ------------------------------------------ | --------------------------------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob der Aufruf durchgegangen ist. Die Aktion schlägt fehl, wenn nicht. |
 
 ### Twitch-Guest-Star-Slot entfernen {#twitch-delete-guest-star-slot}
 
 Beta: Destruktiv: BETA Entzieht einem Benutzer einer aktiven Guest-Star-Sitzung die Slot-Zuweisung. Das entzieht ihm sofort den Zugriff auf die Sitzung und verhindert, dass er Medien in der Sitzung veröffentlicht oder abonniert.
 
-**Eingaben**
-
-| Name                 | Typ                                    | Pflicht | Details                                                                                                                                                                                          |
-| -------------------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Verbindung           | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                           |
-| Sitzungs-ID          | [ID](../../../value-types.md#ID)       | Ja      | Die ID der Guest-Star-Sitzung, in der die Slot-Zuweisung entfernt werden soll.                                                                                                                   |
-| Gast-ID              | [ID](../../../value-types.md#ID)       | Ja      | Die Twitch-Benutzer-ID des Gasts, der aus der Sitzung entfernt werden soll.                                                                                                                      |
-| Slot-ID              | [ID](../../../value-types.md#ID)       | Ja      | Die Slot-ID der Slot-Zuweisung, die aus der Sitzung entfernt werden soll.                                                                                                                        |
-| Broadcaster-ID       | [ID](../../../value-types.md#ID)       | Nein    | Die ID des Broadcasters, der die Guest-Star-Sitzung leitet.                                                                                                                                      |
-| Moderator-ID         | [ID](../../../value-types.md#ID)       | Nein    | Die ID des Broadcasters oder eines Benutzers, der die Berechtigung hat, den Chatraum des Broadcasters zu moderieren. Diese ID muss mit der Benutzer-ID im Benutzer-Zugriffstoken übereinstimmen. |
-| Gast erneut einladen | [Text](../../../value-types.md#STRING) | Nein    | Flag, das signalisiert, dass der Gast erneut zur Sitzung eingeladen werden soll und damit zurück in die Einladungswarteschlange kommt.                                                           |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                                               |
-| -------- | ------------------------------------------ | --------------------------------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob der Aufruf durchgegangen ist. Die Aktion schlägt fehl, wenn nicht. |
-
 ### Twitch-Guest-Star-Slot verschieben {#twitch-update-guest-star-slot}
 
 Beta: BETA Ermöglicht es, den zugewiesenen Slot eines bestimmten Benutzers in der aktiven Guest-Star-Sitzung zu ändern.
-
-**Eingaben**
-
-| Name           | Typ                                    | Pflicht | Details                                                                                                                                                                                        |
-| -------------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung     | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                         |
-| Sitzungs-ID    | [ID](../../../value-types.md#ID)       | Ja      | Die ID der Guest-Star-Sitzung, in der die Slot-Einstellungen aktualisiert werden sollen.                                                                                                       |
-| Quell-Slot-ID  | [ID](../../../value-types.md#ID)       | Ja      | Die Slot-Zuweisung, die zuvor einem Benutzer zugewiesen wurde.                                                                                                                                 |
-| Broadcaster-ID | [ID](../../../value-types.md#ID)       | Nein    | Die ID des Broadcasters, der die Guest-Star-Sitzung leitet.                                                                                                                                    |
-| Moderator-ID   | [ID](../../../value-types.md#ID)       | Nein    | Die ID des Broadcasters oder eines Benutzers, der die Berechtigung hat, den Chatraum des Broadcasters zu moderieren. Diese ID muss mit der 'user_id' im Benutzer-Zugriffstoken übereinstimmen. |
-| Ziel-Slot-ID   | [ID](../../../value-types.md#ID)       | Nein    | Der Slot, in den diese Benutzerzuweisung verschoben werden soll. Wenn der Ziel-Slot belegt ist, wird der zugewiesene Benutzer in 'source_slot_id' getauscht.                                   |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                                               |
-| -------- | ------------------------------------------ | --------------------------------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob der Aufruf durchgegangen ist. Die Aktion schlägt fehl, wenn nicht. |
 
 ### Twitch-Guest-Star-Slot-Einstellungen aktualisieren {#twitch-update-guest-star-slot-settings}
 
 Beta: BETA Ermöglicht es, die Slot-Einstellungen für einen bestimmten Gast in einer Guest-Star-Sitzung zu aktualisieren, zum Beispiel dem Benutzer als Host zu erlauben, Audio oder Video im Anruf zu teilen. Diese Einstellungen werden an alle Abonnenten gesendet, die ihre Ansicht des Gasts in diesem Slot steuern. Eine oder mehr der...
 
-**Eingaben**
-
-| Name                | Typ                                         | Pflicht | Details                                                                                                                                                                                                                 |
-| ------------------- | ------------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung          | [Text](../../../value-types.md#STRING)      | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                                                  |
-| Sitzungs-ID         | [ID](../../../value-types.md#ID)            | Ja      | Die ID der Guest-Star-Sitzung, in der die Einstellungen eines Slots aktualisiert werden sollen.                                                                                                                         |
-| Slot-ID             | [ID](../../../value-types.md#ID)            | Ja      | Die Slot-Zuweisung, die einem Benutzer zuvor zugewiesen wurde.                                                                                                                                                          |
-| Broadcaster-ID      | [ID](../../../value-types.md#ID)            | Nein    | Die ID des Broadcasters, der die Guest-Star-Sitzung leitet.                                                                                                                                                             |
-| Moderator-ID        | [ID](../../../value-types.md#ID)            | Nein    | Die ID des Broadcasters oder eines Benutzers, der die Berechtigung hat, den Chatraum des Broadcasters zu moderieren. Diese ID muss mit der Benutzer-ID im Benutzer-Zugriffstoken übereinstimmen.                        |
-| Ist Audio aktiviert | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Flag, das angibt, ob der Slot sein Audio mit dem Rest der Sitzung teilen darf. Bei false wird der Slot in allen Ansichten, die den Slot enthalten, stummgeschaltet.                                                     |
-| Ist Video aktiviert | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Flag, das angibt, ob der Slot sein Video mit dem Rest der Sitzung teilen darf. Bei false wird in allen Ansichten, die den Slot enthalten, kein Video des Slots geteilt.                                                 |
-| Ist live            | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Flag, das angibt, ob der diesem Slot zugewiesene Benutzer in öffentlichen Abonnements sichtbar ist bzw. zu hören ist. In der Regel bestimmt dies, ob der Slot in Integrationen von Broadcasting-Software aktiviert ist. |
-| Lautstärke          | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wert von 0-100, der die Audiolautstärke für geteilte Ansichten steuert, die den Slot enthalten.                                                                                                                         |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                                               |
-| -------- | ------------------------------------------ | --------------------------------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob der Aufruf durchgegangen ist. Die Aktion schlägt fehl, wenn nicht. |
-
 ### Twitch-Hype-Train abrufen {#twitch-get-hype-train}
 
 Liest den Hype Train des verbundenen Kanals: den laufenden, falls es einen gibt, und die Rekorde aller Zeiten.
-
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                                         |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                          |
-| Twitch-ID  | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-
-**Ausgaben**
-
-| Name                         | Typ                                                   | Details                                                                                                                                                                                                  |
-| ---------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Hype-Train-ID                | [ID](../../../value-types.md#ID)                      | Die ID des laufenden Hype Trains. Leer, wenn keiner läuft. Kann leer sein.                                                                                                                               |
-| Stufe                        | [Ganzzahl](../../../value-types.md#INTEGER)           | Die Stufe des laufenden Hype Trains. Kann leer sein.                                                                                                                                                     |
-| Summe                        | [Ganzzahl](../../../value-types.md#INTEGER)           | Die bisher gesammelte Summe des laufenden Hype Trains. Kann leer sein.                                                                                                                                   |
-| Fortschritt                  | [Ganzzahl](../../../value-types.md#INTEGER)           | Der Fortschritt zur nächsten Stufe. Kann leer sein.                                                                                                                                                      |
-| Ziel                         | [Ganzzahl](../../../value-types.md#INTEGER)           | Was für die nächste Stufe nötig ist. Kann leer sein.                                                                                                                                                     |
-| Rekordstufe                  | [Ganzzahl](../../../value-types.md#INTEGER)           | Die höchste Stufe, die dieser Kanal je erreicht hat. Kann leer sein.                                                                                                                                     |
-| Rekordsumme                  | [Ganzzahl](../../../value-types.md#INTEGER)           | Das meiste, das dieser Kanal je in einem Hype Train gesammelt hat. Kann leer sein.                                                                                                                       |
-| Rekorddatum                  | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann der Rekord aufgestellt wurde. Kann leer sein.                                                                                                                                                       |
-| Rekordstufe gemeinsamer Züge | [Ganzzahl](../../../value-types.md#INTEGER)           | Die höchste Stufe eines gemeinsamen Hype Trains. Kann leer sein.                                                                                                                                         |
-| Rekordsumme gemeinsamer Züge | [Ganzzahl](../../../value-types.md#INTEGER)           | Das meiste, das in einem gemeinsamen Hype Train gesammelt wurde. Kann leer sein.                                                                                                                         |
-| Rekorddatum gemeinsamer Züge | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann der gemeinsame Rekord aufgestellt wurde. Kann leer sein.                                                                                                                                            |
-| Roh-JSON                     | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Zurückgehaltene Twitch-Nachricht entscheiden {#twitch-manage-held-automod-messages}
 
 Destruktiv: Lässt eine von AutoMod zurückgehaltene Nachricht durch oder lehnt sie ab. Eine leere Eingabe, die dich benennt (Kanal, Moderator, Absender), wird mit dem verbundenen Konto gefüllt, prüfe also, was du übergibst.
 
-**Eingaben**
-
-| Name           | Typ                                    | Pflicht | Details                                                                                                                                  |
-| -------------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung     | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                   |
-| Nachrichten-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID der Nachricht, die AutoMod zurückgehalten hat.                                                                                    |
-| Entscheidung   | [Text](../../../value-types.md#STRING) | Ja      | ALLOW lässt die Nachricht durch, DENY lehnt sie ab. Erlaubte Werte: `ALLOW`, `DENY`.                                                     |
-| Moderator-ID   | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID des Moderators, der entscheidet. Es muss das verbundene Konto sein. Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                                          |
-| -------- | ------------------------------------------ | ---------------------------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob der Aufruf geklappt hat. Die Aktion schlägt fehl, wenn nicht. |
-
 ### Twitch-AutoMod-Einstellungen abrufen {#twitch-get-automod-settings}
 
 Liest die AutoMod-Stufen eines Kanals. Die Gesamtstufe ist leer, wenn einzelne Kategorien gesetzt wurden.
-
-**Eingaben**
-
-| Name         | Typ                                    | Pflicht | Details                                                                                                                                                                                           |
-| ------------ | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung   | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                            |
-| Twitch-ID    | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen.                                                                   |
-| Moderator-ID | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID des Moderators, der handelt. Es muss das verbundene Konto sein, das der Broadcaster oder ein Moderator des Kanals sein muss. Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-
-**Ausgaben**
-
-| Name                       | Typ                                         | Details                                                                                                                                                                                                  |
-| -------------------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Gesamtstufe                | [Ganzzahl](../../../value-types.md#INTEGER) | Die Standard-AutoMod-Stufe des Kanals. Leer, wenn einzelne Kategorien gesetzt wurden. Kann leer sein.                                                                                                    |
-| Behinderung                | [Ganzzahl](../../../value-types.md#INTEGER) | Die AutoMod-Stufe für Diskriminierung wegen einer Behinderung. Kann leer sein.                                                                                                                           |
-| Aggression                 | [Ganzzahl](../../../value-types.md#INTEGER) | Die AutoMod-Stufe für Feindseligkeit mit Aggression. Kann leer sein.                                                                                                                                     |
-| Sexualität oder Geschlecht | [Ganzzahl](../../../value-types.md#INTEGER) | Die AutoMod-Stufe für Diskriminierung wegen Sexualität oder Geschlecht. Kann leer sein.                                                                                                                  |
-| Frauenfeindlichkeit        | [Ganzzahl](../../../value-types.md#INTEGER) | Die AutoMod-Stufe für Diskriminierung von Frauen. Kann leer sein.                                                                                                                                        |
-| Mobbing                    | [Ganzzahl](../../../value-types.md#INTEGER) | Die AutoMod-Stufe für Feindseligkeit mit Beschimpfungen oder Beleidigungen. Kann leer sein.                                                                                                              |
-| Schimpfwörter              | [Ganzzahl](../../../value-types.md#INTEGER) | Die AutoMod-Stufe für Schimpfwörter. Kann leer sein.                                                                                                                                                     |
-| Herkunft oder Religion     | [Ganzzahl](../../../value-types.md#INTEGER) | Die AutoMod-Stufe für rassistische Diskriminierung. Kann leer sein.                                                                                                                                      |
-| Sexuelle Begriffe          | [Ganzzahl](../../../value-types.md#INTEGER) | Die AutoMod-Stufe für sexuelle Inhalte. Kann leer sein.                                                                                                                                                  |
-| Roh-JSON                   | [Text](../../../value-types.md#STRING)      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Twitch-AutoMod-Einstellungen aktualisieren {#twitch-update-automod-settings}
 
 Destruktiv: Ändert die AutoMod-Stufen eines Kanals. Setze entweder die Gesamtstufe oder einzelne Kategorien, nicht beides. Twitch überschreibt die Einstellungen, fülle also jede Kategorie aus, die du behalten willst. Eine leere Eingabe, die dich benennt (Kanal, Moderator, Absender), wird mit dem verbundenen Konto gefüllt, prüfe also, was du übergibst.
 
-**Eingaben**
-
-| Name                       | Typ                                         | Pflicht | Details                                                                                                                                                                                           |
-| -------------------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung                 | [Text](../../../value-types.md#STRING)      | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                            |
-| Twitch-ID                  | [ID](../../../value-types.md#ID)            | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen.                                                                   |
-| Moderator-ID               | [ID](../../../value-types.md#ID)            | Nein    | Die Twitch-ID des Moderators, der handelt. Es muss das verbundene Konto sein, das der Broadcaster oder ein Moderator des Kanals sein muss. Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-| Aggression                 | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Die AutoMod-Stufe für Feindseligkeit mit Aggression.                                                                                                                                              |
-| Mobbing                    | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Die AutoMod-Stufe für Feindseligkeit mit Beschimpfungen oder Beleidigungen.                                                                                                                       |
-| Behinderung                | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Die AutoMod-Stufe für Diskriminierung wegen einer Behinderung.                                                                                                                                    |
-| Frauenfeindlichkeit        | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Die AutoMod-Stufe für Diskriminierung von Frauen.                                                                                                                                                 |
-| Gesamtstufe                | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Die Standard-AutoMod-Stufe des Kanals. Nutze diese oder die einzelnen Kategorien.                                                                                                                 |
-| Herkunft oder Religion     | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Die AutoMod-Stufe für rassistische Diskriminierung.                                                                                                                                               |
-| Sexuelle Begriffe          | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Die AutoMod-Stufe für sexuelle Inhalte.                                                                                                                                                           |
-| Sexualität oder Geschlecht | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Die AutoMod-Stufe für Diskriminierung wegen Sexualität oder Geschlecht.                                                                                                                           |
-| Schimpfwörter              | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Die AutoMod-Stufe für Schimpfwörter.                                                                                                                                                              |
-
-**Ausgaben**
-
-| Name                       | Typ                                         | Details                                                                                                                                                                                                  |
-| -------------------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Gesamtstufe                | [Ganzzahl](../../../value-types.md#INTEGER) | Die Standard-AutoMod-Stufe des Kanals. Leer, wenn einzelne Kategorien gesetzt wurden. Kann leer sein.                                                                                                    |
-| Behinderung                | [Ganzzahl](../../../value-types.md#INTEGER) | Die AutoMod-Stufe für Diskriminierung wegen einer Behinderung. Kann leer sein.                                                                                                                           |
-| Aggression                 | [Ganzzahl](../../../value-types.md#INTEGER) | Die AutoMod-Stufe für Feindseligkeit mit Aggression. Kann leer sein.                                                                                                                                     |
-| Sexualität oder Geschlecht | [Ganzzahl](../../../value-types.md#INTEGER) | Die AutoMod-Stufe für Diskriminierung wegen Sexualität oder Geschlecht. Kann leer sein.                                                                                                                  |
-| Frauenfeindlichkeit        | [Ganzzahl](../../../value-types.md#INTEGER) | Die AutoMod-Stufe für Diskriminierung von Frauen. Kann leer sein.                                                                                                                                        |
-| Mobbing                    | [Ganzzahl](../../../value-types.md#INTEGER) | Die AutoMod-Stufe für Feindseligkeit mit Beschimpfungen oder Beleidigungen. Kann leer sein.                                                                                                              |
-| Schimpfwörter              | [Ganzzahl](../../../value-types.md#INTEGER) | Die AutoMod-Stufe für Schimpfwörter. Kann leer sein.                                                                                                                                                     |
-| Herkunft oder Religion     | [Ganzzahl](../../../value-types.md#INTEGER) | Die AutoMod-Stufe für rassistische Diskriminierung. Kann leer sein.                                                                                                                                      |
-| Sexuelle Begriffe          | [Ganzzahl](../../../value-types.md#INTEGER) | Die AutoMod-Stufe für sexuelle Inhalte. Kann leer sein.                                                                                                                                                  |
-| Roh-JSON                   | [Text](../../../value-types.md#STRING)      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Gebannte Twitch-Benutzer abrufen {#twitch-get-banned-users}
 
 Holt die Benutzer, die in einem Kanal gebannt oder im Timeout sind. Das Ende des Timeouts ist bei einem dauerhaften Bann leer.
-
-**Eingaben**
-
-| Name                     | Typ                                         | Pflicht | Details                                                                                                                                    |
-| ------------------------ | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Verbindung               | [Text](../../../value-types.md#STRING)      | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                     |
-| Twitch-ID                | [ID](../../../value-types.md#ID)            | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen.            |
-| Benutzer-ID              | [Text](../../../value-types.md#STRING)      | Nein    | Prüfe einen Benutzer: Nur dieser Benutzer wird geliefert, wenn er gebannt ist. Leer: alle gebannten Benutzer. Maximale Länge: 500 Zeichen. |
-| Anzahl                   | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele pro Seite geholt werden. Leer: der Standard von Twitch.                                                                          |
-| Seiten-Cursor            | [Text](../../../value-types.md#STRING)      | Nein    | Die Ausgabe "Cursor der nächsten Seite" des vorigen Aufrufs. Leer: die erste Seite.                                                        |
-| Cursor der vorigen Seite | [Text](../../../value-types.md#STRING)      | Nein    | Ein Cursor, um eine Seite zurückzugehen. Nutze entweder diesen oder den Seiten-Cursor, nicht beide.                                        |
-
-**Ausgaben**
-
-| Name                      | Typ                                                                              | Details                                                                                                                                                                                                  |
-| ------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Gebannte Benutzer         | Liste von [Gebannter Twitch-Benutzer](../../../value-types.md#twitch-BannedUser) | Die gebannten Benutzer und Benutzer im Timeout. Kann leer sein.                                                                                                                                          |
-| Cursor der nächsten Seite | [Text](../../../value-types.md#STRING)                                           | Gib das beim nächsten Aufruf als Cursor an, um mehr zu holen. Leer auf der letzten Seite. Kann leer sein.                                                                                                |
-| Roh-JSON                  | [Text](../../../value-types.md#STRING)                                           | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Twitch-Benutzer bannen {#twitch-ban-user}
 
 Destruktiv: Bannt einen Benutzer aus dem Chat eines Kanals oder schickt ihn ins Timeout, wenn du eine Dauer angibst. Ein bereits gebannter Benutzer kann nicht ins Timeout geschickt werden. Eine leere Eingabe, die dich benennt (Kanal, Moderator, Absender), wird mit dem verbundenen Konto gefüllt, prüfe also, was du übergibst.
 
-**Eingaben**
-
-| Name                | Typ                                         | Pflicht | Details                                                                                                                                                                                           |
-| ------------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung          | [Text](../../../value-types.md#STRING)      | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                            |
-| Benutzer-ID         | [ID](../../../value-types.md#ID)            | Ja      | Die Twitch-ID des Benutzers, der gebannt wird.                                                                                                                                                    |
-| Twitch-ID           | [ID](../../../value-types.md#ID)            | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen.                                                                   |
-| Moderator-ID        | [ID](../../../value-types.md#ID)            | Nein    | Die Twitch-ID des Moderators, der handelt. Es muss das verbundene Konto sein, das der Broadcaster oder ein Moderator des Kanals sein muss. Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-| Timeout in Sekunden | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie lange das Timeout dauert, 1 bis 1209600 Sekunden (2 Wochen). Leer: ein Bann ohne Ende.                                                                                                        |
-| Grund               | [Text](../../../value-types.md#STRING)      | Nein    | Warum der Benutzer gebannt wird, höchstens 500 Zeichen.                                                                                                                                           |
-
-**Ausgaben**
-
-| Name             | Typ                                                   | Details                                                                                                                                                                                                  |
-| ---------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Benutzer-ID      | [ID](../../../value-types.md#ID)                      | Die Twitch-ID des Benutzers. Kann leer sein.                                                                                                                                                             |
-| Erstellt am      | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann es erstellt wurde. Kann leer sein.                                                                                                                                                                  |
-| Timeout endet am | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann das Timeout endet. Leer bei einem Bann. Kann leer sein.                                                                                                                                             |
-| Roh-JSON         | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Twitch-Benutzer entbannen {#twitch-unban-user}
 
 Destruktiv: Hebt einen Bann oder ein Timeout eines Benutzers im Chat eines Kanals auf. Eine leere Eingabe, die dich benennt (Kanal, Moderator, Absender), wird mit dem verbundenen Konto gefüllt, prüfe also, was du übergibst.
-
-**Eingaben**
-
-| Name         | Typ                                    | Pflicht | Details                                                                                                                                                                                           |
-| ------------ | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung   | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                            |
-| Benutzer-ID  | [ID](../../../value-types.md#ID)       | Ja      | Die Twitch-ID des Benutzers, der entbannt wird.                                                                                                                                                   |
-| Twitch-ID    | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen.                                                                   |
-| Moderator-ID | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID des Moderators, der handelt. Es muss das verbundene Konto sein, das der Broadcaster oder ein Moderator des Kanals sein muss. Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                                          |
-| -------- | ------------------------------------------ | ---------------------------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob der Aufruf geklappt hat. Die Aktion schlägt fehl, wenn nicht. |
 
 ### Twitch-Sperrbegriffe abrufen {#twitch-get-blocked-terms}
 
 Holt die Wörter und Wendungen, die im Chat eines Kanals gesperrt sind.
 
-**Eingaben**
-
-| Name          | Typ                                         | Pflicht | Details                                                                                                                                                                                           |
-| ------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung    | [Text](../../../value-types.md#STRING)      | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                            |
-| Twitch-ID     | [ID](../../../value-types.md#ID)            | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen.                                                                   |
-| Moderator-ID  | [ID](../../../value-types.md#ID)            | Nein    | Die Twitch-ID des Moderators, der handelt. Es muss das verbundene Konto sein, das der Broadcaster oder ein Moderator des Kanals sein muss. Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-| Anzahl        | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele pro Seite geholt werden. Leer: der Standard von Twitch.                                                                                                                                 |
-| Seiten-Cursor | [Text](../../../value-types.md#STRING)      | Nein    | Die Ausgabe "Cursor der nächsten Seite" des vorigen Aufrufs. Leer: die erste Seite.                                                                                                               |
-
-**Ausgaben**
-
-| Name                      | Typ                                                                         | Details                                                                                                                                                                                                  |
-| ------------------------- | --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Sperrbegriffe             | Liste von [Twitch-Sperrbegriff](../../../value-types.md#twitch-BlockedTerm) | Die gesperrten Wörter und Wendungen. Kann leer sein.                                                                                                                                                     |
-| Cursor der nächsten Seite | [Text](../../../value-types.md#STRING)                                      | Gib das beim nächsten Aufruf als Cursor an, um mehr zu holen. Leer auf der letzten Seite. Kann leer sein.                                                                                                |
-| Roh-JSON                  | [Text](../../../value-types.md#STRING)                                      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Twitch-Sperrbegriff hinzufügen {#twitch-add-blocked-term}
 
 Destruktiv: Sperrt ein Wort oder eine Wendung im Chat eines Kanals. Nachrichten damit werden von AutoMod zurückgehalten. Eine leere Eingabe, die dich benennt (Kanal, Moderator, Absender), wird mit dem verbundenen Konto gefüllt, prüfe also, was du übergibst.
-
-**Eingaben**
-
-| Name         | Typ                                    | Pflicht | Details                                                                                                                                                                                           |
-| ------------ | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung   | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                            |
-| Text         | [Text](../../../value-types.md#STRING) | Ja      | Das Wort oder die Wendung.                                                                                                                                                                        |
-| Twitch-ID    | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen.                                                                   |
-| Moderator-ID | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID des Moderators, der handelt. Es muss das verbundene Konto sein, das der Broadcaster oder ein Moderator des Kanals sein muss. Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-
-**Ausgaben**
-
-| Name            | Typ                                                   | Details                                                                                                                                                                                                  |
-| --------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID              | [ID](../../../value-types.md#ID)                      | Die ID. Kann leer sein.                                                                                                                                                                                  |
-| Text            | [Text](../../../value-types.md#STRING)                | Der Text. Kann leer sein.                                                                                                                                                                                |
-| Erstellt am     | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann es erstellt wurde. Kann leer sein.                                                                                                                                                                  |
-| Aktualisiert am | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann es zuletzt geändert wurde. Kann leer sein.                                                                                                                                                          |
-| Läuft ab am     | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann es endet. Leer, wenn es nicht endet. Kann leer sein.                                                                                                                                                |
-| Roh-JSON        | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Twitch-Sperrbegriff entfernen {#twitch-remove-blocked-term}
 
 Destruktiv: Hebt die Sperre eines Wortes oder einer Wendung im Chat eines Kanals auf. Eine leere Eingabe, die dich benennt (Kanal, Moderator, Absender), wird mit dem verbundenen Konto gefüllt, prüfe also, was du übergibst.
 
-**Eingaben**
-
-| Name         | Typ                                    | Pflicht | Details                                                                                                                                                                                           |
-| ------------ | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung   | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                            |
-| Begriffs-ID  | [ID](../../../value-types.md#ID)       | Ja      | Die ID des Sperrbegriffs. Du bekommst sie mit "Twitch-Sperrbegriffe abrufen".                                                                                                                     |
-| Twitch-ID    | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen.                                                                   |
-| Moderator-ID | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID des Moderators, der handelt. Es muss das verbundene Konto sein, das der Broadcaster oder ein Moderator des Kanals sein muss. Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                                          |
-| -------- | ------------------------------------------ | ---------------------------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob der Aufruf geklappt hat. Die Aktion schlägt fehl, wenn nicht. |
-
 ### Moderierte Twitch-Kanäle abrufen {#twitch-get-moderated-channels}
 
 Holt die Kanäle, in denen ein Benutzer Moderator ist.
-
-**Eingaben**
-
-| Name          | Typ                                         | Pflicht | Details                                                                                                                                                    |
-| ------------- | ------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung    | [Text](../../../value-types.md#STRING)      | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                     |
-| Benutzer-ID   | [ID](../../../value-types.md#ID)            | Nein    | Die Twitch-ID des Benutzers, dessen moderierte Kanäle du willst. Es muss das verbundene Konto sein. Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-| Seiten-Cursor | [Text](../../../value-types.md#STRING)      | Nein    | Die Ausgabe "Cursor der nächsten Seite" des vorigen Aufrufs. Leer: die erste Seite.                                                                        |
-| Anzahl        | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele pro Seite geholt werden. Leer: der Standard von Twitch.                                                                                          |
-
-**Ausgaben**
-
-| Name                      | Typ                                                                                           | Details                                                                                                                                                                                                  |
-| ------------------------- | --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Kanäle                    | Liste von [Moderierter Twitch-Kanal](../../../value-types.md#twitch-GetModeratedChannelsData) | Die Kanäle, die der Benutzer moderiert. Kann leer sein.                                                                                                                                                  |
-| Cursor der nächsten Seite | [Text](../../../value-types.md#STRING)                                                        | Gib das beim nächsten Aufruf als Cursor an, um mehr zu holen. Leer auf der letzten Seite. Kann leer sein.                                                                                                |
-| Roh-JSON                  | [Text](../../../value-types.md#STRING)                                                        | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Twitch-Chatnachrichten löschen {#twitch-delete-chat-messages}
 
 Destruktiv: Löscht eine Chatnachricht eines Kanals. Ohne Nachrichten-ID leert es den ganzen Chat für alle Zuschauer. Eine leere Eingabe, die dich benennt (Kanal, Moderator, Absender), wird mit dem verbundenen Konto gefüllt, prüfe also, was du übergibst.
 
-**Eingaben**
-
-| Name           | Typ                                    | Pflicht | Details                                                                                                                                                                                           |
-| -------------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung     | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                            |
-| Twitch-ID      | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen.                                                                   |
-| Moderator-ID   | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID des Moderators, der handelt. Es muss das verbundene Konto sein, das der Broadcaster oder ein Moderator des Kanals sein muss. Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-| Nachrichten-ID | [ID](../../../value-types.md#ID)       | Nein    | Die ID der Nachricht, die gelöscht wird. Die Nachricht muss jünger als 6 Stunden sein und darf nicht vom Broadcaster oder einem Moderator stammen. Leer: alle Nachrichten im Chat löschen.        |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                                          |
-| -------- | ------------------------------------------ | ---------------------------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob der Aufruf geklappt hat. Die Aktion schlägt fehl, wenn nicht. |
-
 ### Nachrichten mit Twitch-AutoMod prüfen {#twitch-check-automod-status}
 
 Prüft, ob AutoMod Nachrichten in einem Kanal zurückhalten würde, ohne sie zu senden. Die Nachrichten werden als JSON-Liste aus Objekten angegeben, zum Beispiel [\{"msg_id":"1","msg_text":"hallo"\}].
-
-**Eingaben**
-
-| Name        | Typ                                     | Pflicht | Details                                                                                                                         |
-| ----------- | --------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung  | [Text](../../../value-types.md#STRING)  | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                          |
-| Nachrichten | [Beliebig](../../../value-types.md#ANY) | Ja      | Die Nachrichten als JSON-Liste aus Objekten, zum Beispiel [\{"msg_id":"1","msg_text":"hallo"\}].                                |
-| Twitch-ID   | [ID](../../../value-types.md#ID)        | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-
-**Ausgaben**
-
-| Name       | Typ                                                                              | Details                                                                                                                                                                                                  |
-| ---------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ergebnisse | Liste von [Twitch-AutoMod-Prüfung](../../../value-types.md#twitch-AutoModStatus) | Ein Ergebnis pro Nachricht. Kann leer sein.                                                                                                                                                              |
-| Roh-JSON   | [Text](../../../value-types.md#STRING)                                           | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Twitch-Moderatoren abrufen {#twitch-get-moderators}
 
 Holt die Moderatoren des verbundenen Kanals.
 
-**Eingaben**
-
-| Name          | Typ                                         | Pflicht | Details                                                                                                                               |
-| ------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung    | [Text](../../../value-types.md#STRING)      | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                |
-| Twitch-ID     | [ID](../../../value-types.md#ID)            | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen.       |
-| Benutzer-ID   | [Text](../../../value-types.md#STRING)      | Nein    | Prüfe einen Benutzer: Nur dieser Benutzer wird geliefert, wenn er Moderator ist. Leer: alle Moderatoren. Maximale Länge: 500 Zeichen. |
-| Anzahl        | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele pro Seite geholt werden. Leer: der Standard von Twitch. Wert: 1 bis 100.                                                    |
-| Seiten-Cursor | [Text](../../../value-types.md#STRING)      | Nein    | Die Ausgabe "Cursor der nächsten Seite" des vorigen Aufrufs. Leer: die erste Seite.                                                   |
-
-**Ausgaben**
-
-| Name                      | Typ                                                                        | Details                                                                                                                                                                                                  |
-| ------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Moderatoren               | Liste von [Twitch-Moderator](../../../value-types.md#twitch-UserModerator) | Die Moderatoren des Kanals. Kann leer sein.                                                                                                                                                              |
-| Cursor der nächsten Seite | [Text](../../../value-types.md#STRING)                                     | Gib das beim nächsten Aufruf als Cursor an, um mehr zu holen. Leer auf der letzten Seite. Kann leer sein.                                                                                                |
-| Roh-JSON                  | [Text](../../../value-types.md#STRING)                                     | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Twitch-Moderator hinzufügen {#twitch-add-moderator}
 
 Destruktiv: Macht einen Benutzer zum Moderator des verbundenen Kanals. Ein im Kanal gebannter Benutzer kann es nicht werden. Twitch erlaubt 10 neue Moderatoren innerhalb von 10 Sekunden. Eine leere Eingabe, die dich benennt (Kanal, Moderator, Absender), wird mit dem verbundenen Konto gefüllt, prüfe also, was du übergibst.
-
-**Eingaben**
-
-| Name        | Typ                                    | Pflicht | Details                                                                                                                         |
-| ----------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung  | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                          |
-| Benutzer-ID | [ID](../../../value-types.md#ID)       | Ja      | Die Twitch-ID des Benutzers, der Moderator wird.                                                                                |
-| Twitch-ID   | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                                          |
-| -------- | ------------------------------------------ | ---------------------------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob der Aufruf geklappt hat. Die Aktion schlägt fehl, wenn nicht. |
 
 ### Twitch-Moderator entfernen {#twitch-remove-moderator}
 
 Destruktiv: Nimmt einem Benutzer die Moderatorrechte im verbundenen Kanal weg. Eine leere Eingabe, die dich benennt (Kanal, Moderator, Absender), wird mit dem verbundenen Konto gefüllt, prüfe also, was du übergibst.
 
-**Eingaben**
-
-| Name        | Typ                                    | Pflicht | Details                                                                                                                         |
-| ----------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung  | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                          |
-| Benutzer-ID | [ID](../../../value-types.md#ID)       | Ja      | Die Twitch-ID des Moderators, der entfernt wird.                                                                                |
-| Twitch-ID   | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                                          |
-| -------- | ------------------------------------------ | ---------------------------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob der Aufruf geklappt hat. Die Aktion schlägt fehl, wenn nicht. |
-
 ### Twitch-Schutzmodus abrufen {#twitch-get-shield-mode}
 
 Liest, ob der Schutzmodus eines Kanals eingeschaltet ist.
-
-**Eingaben**
-
-| Name         | Typ                                    | Pflicht | Details                                                                                                                                                                                           |
-| ------------ | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung   | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                            |
-| Twitch-ID    | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen.                                                                   |
-| Moderator-ID | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID des Moderators, der handelt. Es muss das verbundene Konto sein, das der Broadcaster oder ein Moderator des Kanals sein muss. Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-
-**Ausgaben**
-
-| Name                      | Typ                                        | Details                                                                                                                                                                                                  |
-| ------------------------- | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ist an                    | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob der Schutzmodus an ist. Kann leer sein.                                                                                                                                                               |
-| Login-Name des Moderators | [Text](../../../value-types.md#STRING)     | Der Login-Name des Moderators. Kann leer sein.                                                                                                                                                           |
-| Name des Moderators       | [Text](../../../value-types.md#STRING)     | Der Name, den Twitch für den Moderator anzeigt. Kann leer sein.                                                                                                                                          |
-| Zuletzt eingeschaltet     | [Text](../../../value-types.md#STRING)     | Wann der Schutzmodus zuletzt eingeschaltet wurde. Leer, wenn nie. Kann leer sein.                                                                                                                        |
-| Roh-JSON                  | [Text](../../../value-types.md#STRING)     | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Twitch-Schutzmodus umschalten {#twitch-update-shield-mode}
 
 Destruktiv: Schaltet den Schutzmodus eines Kanals ein oder aus. Er wendet die Sicherheitseinstellungen an, die der Broadcaster dafür gewählt hat, oder die Standardeinstellungen von Twitch, wenn keine gewählt wurden. Eine leere Eingabe, die dich benennt (Kanal, Moderator, Absender), wird mit dem verbundenen Konto gefüllt, prüfe also, was du übergibst.
 
-**Eingaben**
-
-| Name         | Typ                                        | Pflicht | Details                                                                                                                                                                                           |
-| ------------ | ------------------------------------------ | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung   | [Text](../../../value-types.md#STRING)     | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                            |
-| Einschalten  | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ja      | Wahr schaltet den Schutzmodus ein, falsch schaltet ihn aus.                                                                                                                                       |
-| Twitch-ID    | [ID](../../../value-types.md#ID)           | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen.                                                                   |
-| Moderator-ID | [ID](../../../value-types.md#ID)           | Nein    | Die Twitch-ID des Moderators, der handelt. Es muss das verbundene Konto sein, das der Broadcaster oder ein Moderator des Kanals sein muss. Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-
-**Ausgaben**
-
-| Name                      | Typ                                                   | Details                                                                                                                                                                                                  |
-| ------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ist an                    | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob der Schutzmodus an ist. Kann leer sein.                                                                                                                                                               |
-| Login-Name des Moderators | [Text](../../../value-types.md#STRING)                | Der Login-Name des Moderators. Kann leer sein.                                                                                                                                                           |
-| Name des Moderators       | [Text](../../../value-types.md#STRING)                | Der Name, den Twitch für den Moderator anzeigt. Kann leer sein.                                                                                                                                          |
-| Zuletzt eingeschaltet     | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann der Schutzmodus zuletzt eingeschaltet wurde. Leer, wenn nie. Kann leer sein.                                                                                                                        |
-| Roh-JSON                  | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Twitch-Benutzer als verdächtig markieren {#twitch-add-suspicious-user}
 
 Destruktiv: Markiert einen Chatter im Kanal des Streamers als verdächtigen Benutzer.
-
-**Eingaben**
-
-| Name           | Typ                                    | Pflicht | Details                                                                                                                               |
-| -------------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung     | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                |
-| Benutzer-ID    | [ID](../../../value-types.md#ID)       | Ja      | Die ID des Benutzers, dem der Verdächtig-Status zugewiesen wird.                                                                      |
-| Status         | [Text](../../../value-types.md#STRING) | Ja      | Der Typ des Verdächtig-Status. Mögliche Werte sind: ACTIVE_MONITORING, RESTRICTED. Erlaubte Werte: `ACTIVE_MONITORING`, `RESTRICTED`. |
-| Broadcaster-ID | [ID](../../../value-types.md#ID)       | Nein    | Die Benutzer-ID des Broadcasters, die den Kanal angibt, in dem der Status angewendet wird.                                            |
-| Moderator-ID   | [ID](../../../value-types.md#ID)       | Nein    | Die Benutzer-ID des Moderators, der den Status anwendet.                                                                              |
-
-**Ausgaben**
-
-| Name     | Typ                                                                                                                  | Details                                                                                                                                                                                                  |
-| -------- | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten    | Liste von [Twitch-Status für verdächtige Benutzer](../../../value-types.md#twitch-AddSuspiciousStatusToChatUserData) | Eine Liste mit einem Objekt, das Informationen zur Aktion für den verdächtigen Benutzer enthält. Kann leer sein.                                                                                         |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                                                               | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Verdächtigen Twitch-Benutzerstatus löschen {#twitch-remove-suspicious-user}
 
 Destruktiv: Entfernt die Markierung als verdächtiger Benutzer von einem Chatter im Kanal des Streamers.
 
-**Eingaben**
-
-| Name           | Typ                                    | Pflicht | Details                                                                                                |
-| -------------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------ |
-| Verbindung     | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Benutzer-ID    | [ID](../../../value-types.md#ID)       | Ja      | Die ID des Benutzers, dessen Verdächtig-Status entfernt wird.                                          |
-| Broadcaster-ID | [ID](../../../value-types.md#ID)       | Nein    | Die Benutzer-ID des Broadcasters, die den Kanal angibt, in dem der Status entfernt wird.               |
-| Moderator-ID   | [ID](../../../value-types.md#ID)       | Nein    | Die Benutzer-ID des Moderators, der den Status entfernt.                                               |
-
-**Ausgaben**
-
-| Name     | Typ                                                                                                                                 | Details                                                                                                                                                                                                  |
-| -------- | ----------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten    | Liste von [Twitch-Benutzer mit gelöschtem Verdächtig-Status](../../../value-types.md#twitch-RemoveSuspiciousStatusFromChatUserData) | Eine Liste mit einem Objekt, das Informationen zur Aktion für den verdächtigen Benutzer enthält. Kann leer sein.                                                                                         |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                                                                              | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Twitch-Entbannungsanträge abrufen {#twitch-get-unban-requests}
 
 Holt die Entbannungsanträge eines Kanals mit dem gewählten Status.
-
-**Eingaben**
-
-| Name          | Typ                                         | Pflicht | Details                                                                                                                                                                                           |
-| ------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung    | [Text](../../../value-types.md#STRING)      | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                            |
-| Status        | [Text](../../../value-types.md#STRING)      | Ja      | pending, approved, denied, acknowledged oder canceled. Erlaubte Werte: `pending`, `approved`, `denied`, `acknowledged`, `canceled`.                                                               |
-| Twitch-ID     | [ID](../../../value-types.md#ID)            | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen.                                                                   |
-| Moderator-ID  | [ID](../../../value-types.md#ID)            | Nein    | Die Twitch-ID des Moderators, der handelt. Es muss das verbundene Konto sein, das der Broadcaster oder ein Moderator des Kanals sein muss. Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-| Benutzer-ID   | [ID](../../../value-types.md#ID)            | Nein    | Die Twitch-ID des Benutzers. Du bekommst sie mit "Twitch-Benutzer abrufen".                                                                                                                       |
-| Seiten-Cursor | [Text](../../../value-types.md#STRING)      | Nein    | Die Ausgabe "Cursor der nächsten Seite" des vorigen Aufrufs. Leer: die erste Seite.                                                                                                               |
-| Anzahl        | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele pro Seite geholt werden. Leer: der Standard von Twitch.                                                                                                                                 |
-
-**Ausgaben**
-
-| Name                      | Typ                                                                                       | Details                                                                                                                                                                                                  |
-| ------------------------- | ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Anträge                   | Liste von [Twitch-Entbannungsantrag](../../../value-types.md#twitch-GetUnbanRequestsData) | Die Entbannungsanträge. Kann leer sein.                                                                                                                                                                  |
-| Cursor der nächsten Seite | [Text](../../../value-types.md#STRING)                                                    | Gib das beim nächsten Aufruf als Cursor an, um mehr zu holen. Leer auf der letzten Seite. Kann leer sein.                                                                                                |
-| Roh-JSON                  | [Text](../../../value-types.md#STRING)                                                    | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Twitch-Entbannungsantrag beantworten {#twitch-resolve-unban-request}
 
 Destruktiv: Genehmigt oder lehnt einen Entbannungsantrag ab. Eine leere Eingabe, die dich benennt (Kanal, Moderator, Absender), wird mit dem verbundenen Konto gefüllt, prüfe also, was du übergibst.
 
-**Eingaben**
-
-| Name         | Typ                                    | Pflicht | Details                                                                                                                                                                                           |
-| ------------ | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung   | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                            |
-| Antrags-ID   | [ID](../../../value-types.md#ID)       | Ja      | Die ID des Entbannungsantrags. Du bekommst sie mit "Twitch-Entbannungsanträge abrufen".                                                                                                           |
-| Entscheidung | [Text](../../../value-types.md#STRING) | Ja      | approved oder denied. Erlaubte Werte: `approved`, `denied`.                                                                                                                                       |
-| Twitch-ID    | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen.                                                                   |
-| Moderator-ID | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID des Moderators, der handelt. Es muss das verbundene Konto sein, das der Broadcaster oder ein Moderator des Kanals sein muss. Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-| Antworttext  | [Text](../../../value-types.md#STRING) | Nein    | Eine Nachricht an den Benutzer zur Entscheidung.                                                                                                                                                  |
-
-**Ausgaben**
-
-| Name                      | Typ                                                   | Details                                                                                                                                                                                                  |
-| ------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                        | [ID](../../../value-types.md#ID)                      | Die ID. Kann leer sein.                                                                                                                                                                                  |
-| Login-Name des Moderators | [Text](../../../value-types.md#STRING)                | Der Login-Name des Moderators. Kann leer sein.                                                                                                                                                           |
-| Benutzer-ID               | [ID](../../../value-types.md#ID)                      | Die Twitch-ID des Benutzers. Kann leer sein.                                                                                                                                                             |
-| Login-Name                | [Text](../../../value-types.md#STRING)                | Der Login-Name des Benutzers in Kleinbuchstaben. Kann leer sein.                                                                                                                                         |
-| Anzeigename               | [Text](../../../value-types.md#STRING)                | Der Name, den Twitch für den Benutzer anzeigt. Kann leer sein.                                                                                                                                           |
-| Text                      | [Text](../../../value-types.md#STRING)                | Der Text. Kann leer sein.                                                                                                                                                                                |
-| Status                    | [Text](../../../value-types.md#STRING)                | Der Status. Kann leer sein.                                                                                                                                                                              |
-| Erstellt am               | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann es erstellt wurde. Kann leer sein.                                                                                                                                                                  |
-| Beantwortet am            | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann der Antrag beantwortet wurde. Leer, solange er offen ist. Kann leer sein.                                                                                                                           |
-| Antworttext               | [Text](../../../value-types.md#STRING)                | Die Nachricht zur Entscheidung. Leer, wenn es keine gibt. Kann leer sein.                                                                                                                                |
-| Roh-JSON                  | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Twitch-Benutzer verwarnen {#twitch-warn-user}
 
 Destruktiv: Verwarnt einen Benutzer im Chat eines Kanals. Der Benutzer kann nicht chatten, bis er die Verwarnung bestätigt. Eine neue Verwarnung ersetzt eine ältere. Eine leere Eingabe, die dich benennt (Kanal, Moderator, Absender), wird mit dem verbundenen Konto gefüllt, prüfe also, was du übergibst.
-
-**Eingaben**
-
-| Name         | Typ                                    | Pflicht | Details                                                                                                                                                                                           |
-| ------------ | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung   | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                            |
-| Benutzer-ID  | [ID](../../../value-types.md#ID)       | Ja      | Die Twitch-ID des Benutzers, der verwarnt wird.                                                                                                                                                   |
-| Grund        | [Text](../../../value-types.md#STRING) | Ja      | Warum der Benutzer verwarnt wird, höchstens 500 Zeichen.                                                                                                                                          |
-| Twitch-ID    | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen.                                                                   |
-| Moderator-ID | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID des Moderators, der handelt. Es muss das verbundene Konto sein, das der Broadcaster oder ein Moderator des Kanals sein muss. Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-
-**Ausgaben**
-
-| Name        | Typ                                    | Details                                                                                                                                                                                                  |
-| ----------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Benutzer-ID | [ID](../../../value-types.md#ID)       | Die Twitch-ID des Benutzers. Kann leer sein.                                                                                                                                                             |
-| Grund       | [Text](../../../value-types.md#STRING) | Der Grund. Kann leer sein.                                                                                                                                                                               |
-| Roh-JSON    | [Text](../../../value-types.md#STRING) | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Twitch-Umfragen abrufen {#twitch-get-polls}
 
 Holt die Umfragen des verbundenen Kanals, die neueste zuerst. Umfragen werden 90 Tage aufbewahrt. Die Antworten jeder Umfrage stehen in der Ausgabe Roh-JSON.
 
-**Eingaben**
-
-| Name          | Typ                                         | Pflicht | Details                                                                                                                         |
-| ------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung    | [Text](../../../value-types.md#STRING)      | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                          |
-| Twitch-ID     | [ID](../../../value-types.md#ID)            | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-| Umfrage-ID    | [Text](../../../value-types.md#STRING)      | Nein    | Die ID einer Umfrage. Leer: alle Umfragen. Maximale Länge: 500 Zeichen.                                                         |
-| Anzahl        | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele pro Seite geholt werden. Leer: der Standard von Twitch. Wert: 1 bis 20.                                               |
-| Seiten-Cursor | [Text](../../../value-types.md#STRING)      | Nein    | Die Ausgabe "Cursor der nächsten Seite" des vorigen Aufrufs. Leer: die erste Seite.                                             |
-
-**Ausgaben**
-
-| Name                      | Typ                                                             | Details                                                                                                                                                                                                  |
-| ------------------------- | --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Umfragen                  | Liste von [Twitch-Umfrage](../../../value-types.md#twitch-Poll) | Die Umfragen auf dieser Seite. Kann leer sein.                                                                                                                                                           |
-| Cursor der nächsten Seite | [Text](../../../value-types.md#STRING)                          | Gib das beim nächsten Aufruf als Cursor an, um mehr zu holen. Leer auf der letzten Seite. Kann leer sein.                                                                                                |
-| Roh-JSON                  | [Text](../../../value-types.md#STRING)                          | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Twitch-Umfrage erstellen {#twitch-create-poll}
 
 Startet eine Umfrage im verbundenen Kanal. Die Antworten werden als JSON-Liste aus Objekten angegeben, zum Beispiel [\{"title":"Ja"\},\{"title":"Nein"\}], mit 2 bis 5 Antworten.
-
-**Eingaben**
-
-| Name                           | Typ                                         | Pflicht | Details                                                                                                                                             |
-| ------------------------------ | ------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung                     | [Text](../../../value-types.md#STRING)      | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                              |
-| Frage                          | [Text](../../../value-types.md#STRING)      | Ja      | Die Frage, über die Zuschauer abstimmen, höchstens 60 Zeichen.                                                                                      |
-| Antworten                      | [Beliebig](../../../value-types.md#ANY)     | Ja      | Die Antworten als JSON-Liste aus Objekten, zum Beispiel [\{"title":"Ja"\},\{"title":"Nein"\}]. 2 bis 5 Antworten, jeder Titel höchstens 25 Zeichen. |
-| Dauer in Sekunden              | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Wie lange die Umfrage läuft, 15 bis 1800 Sekunden.                                                                                                  |
-| Twitch-ID                      | [ID](../../../value-types.md#ID)            | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen.                     |
-| Mit Kanalpunkten abstimmen     | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Wahr lässt Zuschauer Kanalpunkte für zusätzliche Stimmen ausgeben.                                                                                  |
-| Punkte pro zusätzlicher Stimme | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Kanalpunkte eine zusätzliche Stimme kostet, wenn das an ist.                                                                              |
-
-**Ausgaben**
-
-| Name                           | Typ                                                   | Details                                                                                                                                                                                                  |
-| ------------------------------ | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                             | [ID](../../../value-types.md#ID)                      | Die ID. Kann leer sein.                                                                                                                                                                                  |
-| Titel                          | [Text](../../../value-types.md#STRING)                | Der Titel. Kann leer sein.                                                                                                                                                                               |
-| Abstimmung mit Kanalpunkten    | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob Zuschauer Kanalpunkte für zusätzliche Stimmen ausgeben können. Kann leer sein.                                                                                                                        |
-| Punkte pro zusätzlicher Stimme | [Ganzzahl](../../../value-types.md#INTEGER)           | Wie viele Kanalpunkte eine zusätzliche Stimme kostet. Kann leer sein.                                                                                                                                    |
-| Status                         | [Text](../../../value-types.md#STRING)                | ACTIVE, COMPLETED, TERMINATED, ARCHIVED, MODERATED oder INVALID. Kann leer sein.                                                                                                                         |
-| Dauer in Sekunden              | [Ganzzahl](../../../value-types.md#INTEGER)           | Wie lange die Umfrage läuft, in Sekunden. Kann leer sein.                                                                                                                                                |
-| Gestartet am                   | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann es begonnen hat. Kann leer sein.                                                                                                                                                                    |
-| Beendet am                     | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann es beendet wurde. Leer, solange es läuft. Kann leer sein.                                                                                                                                           |
-| Roh-JSON                       | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Twitch-Umfrage beenden {#twitch-end-poll}
 
 Destruktiv: Beendet eine laufende Umfrage. "Beendet" lässt das Ergebnis für Zuschauer sichtbar, "Archiviert" beendet sie und blendet sie sofort aus. Eine leere Eingabe, die dich benennt (Kanal, Moderator, Absender), wird mit dem verbundenen Konto gefüllt, prüfe also, was du übergibst.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                                                    |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                     |
-| Umfrage-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID der Umfrage, die beendet wird.                                                                                                      |
-| Beendigung | [Text](../../../value-types.md#STRING) | Ja      | TERMINATED beendet die Umfrage und lässt sie sichtbar, ARCHIVED beendet sie und blendet sie aus. Erlaubte Werte: `TERMINATED`, `ARCHIVED`. |
-| Twitch-ID  | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen.            |
-
-**Ausgaben**
-
-| Name                           | Typ                                                   | Details                                                                                                                                                                                                  |
-| ------------------------------ | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                             | [ID](../../../value-types.md#ID)                      | Die ID. Kann leer sein.                                                                                                                                                                                  |
-| Titel                          | [Text](../../../value-types.md#STRING)                | Der Titel. Kann leer sein.                                                                                                                                                                               |
-| Abstimmung mit Kanalpunkten    | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob Zuschauer Kanalpunkte für zusätzliche Stimmen ausgeben können. Kann leer sein.                                                                                                                        |
-| Punkte pro zusätzlicher Stimme | [Ganzzahl](../../../value-types.md#INTEGER)           | Wie viele Kanalpunkte eine zusätzliche Stimme kostet. Kann leer sein.                                                                                                                                    |
-| Status                         | [Text](../../../value-types.md#STRING)                | ACTIVE, COMPLETED, TERMINATED, ARCHIVED, MODERATED oder INVALID. Kann leer sein.                                                                                                                         |
-| Dauer in Sekunden              | [Ganzzahl](../../../value-types.md#INTEGER)           | Wie lange die Umfrage läuft, in Sekunden. Kann leer sein.                                                                                                                                                |
-| Gestartet am                   | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann es begonnen hat. Kann leer sein.                                                                                                                                                                    |
-| Beendet am                     | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann es beendet wurde. Leer, solange es läuft. Kann leer sein.                                                                                                                                           |
-| Roh-JSON                       | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Twitch-Vorhersagen abrufen {#twitch-get-predictions}
 
 Holt die Vorhersagen des verbundenen Kanals. Die Ergebnisse jeder Vorhersage stehen in der Ausgabe Roh-JSON.
-
-**Eingaben**
-
-| Name          | Typ                                         | Pflicht | Details                                                                                                                         |
-| ------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung    | [Text](../../../value-types.md#STRING)      | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                          |
-| Twitch-ID     | [ID](../../../value-types.md#ID)            | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-| Vorhersage-ID | [Text](../../../value-types.md#STRING)      | Nein    | Die ID einer Vorhersage. Leer: alle Vorhersagen. Maximale Länge: 500 Zeichen.                                                   |
-| Anzahl        | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele pro Seite geholt werden. Leer: der Standard von Twitch. Wert: 1 bis 25.                                               |
-| Seiten-Cursor | [Text](../../../value-types.md#STRING)      | Nein    | Die Ausgabe "Cursor der nächsten Seite" des vorigen Aufrufs. Leer: die erste Seite.                                             |
-
-**Ausgaben**
-
-| Name                      | Typ                                                                      | Details                                                                                                                                                                                                  |
-| ------------------------- | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Vorhersagen               | Liste von [Twitch-Vorhersage](../../../value-types.md#twitch-Prediction) | Die Vorhersagen auf dieser Seite. Kann leer sein.                                                                                                                                                        |
-| Cursor der nächsten Seite | [Text](../../../value-types.md#STRING)                                   | Gib das beim nächsten Aufruf als Cursor an, um mehr zu holen. Leer auf der letzten Seite. Kann leer sein.                                                                                                |
-| Roh-JSON                  | [Text](../../../value-types.md#STRING)                                   | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Twitch-Vorhersage erstellen {#twitch-create-prediction}
 
 Destruktiv: Startet eine Vorhersage im verbundenen Kanal. Ein Kanal kann nur eine Vorhersage gleichzeitig laufen lassen. Die Ergebnisse werden als JSON-Liste aus Objekten angegeben, zum Beispiel [\{"title":"Sieg"\},\{"title":"Niederlage"\}], mit 2 bis 10 Ergebnissen. Eine leere Eingabe, die dich benennt (Kanal, Moderator, Absender), wird mit dem verbundenen Konto gefüllt, prüfe also, was du übergibst.
 
-**Eingaben**
-
-| Name                        | Typ                                         | Pflicht | Details                                                                                                                         |
-| --------------------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung                  | [Text](../../../value-types.md#STRING)      | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                          |
-| Frage                       | [Text](../../../value-types.md#STRING)      | Ja      | Die Frage, die Zuschauer tippen, höchstens 45 Zeichen.                                                                          |
-| Ergebnisse                  | [Beliebig](../../../value-types.md#ANY)     | Ja      | Die Ergebnisse als JSON-Liste aus Objekten, zum Beispiel [\{"title":"Sieg"\},\{"title":"Niederlage"\}]. 2 bis 10 Ergebnisse.    |
-| Abstimmungszeit in Sekunden | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Wie lange Zuschauer tippen können, 30 bis 1800 Sekunden.                                                                        |
-| Twitch-ID                   | [ID](../../../value-types.md#ID)            | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-
-**Ausgaben**
-
-| Name                        | Typ                                                   | Details                                                                                                                                                                                                  |
-| --------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                          | [ID](../../../value-types.md#ID)                      | Die ID. Kann leer sein.                                                                                                                                                                                  |
-| Titel                       | [Text](../../../value-types.md#STRING)                | Der Titel. Kann leer sein.                                                                                                                                                                               |
-| ID des Gewinnerergebnisses  | [Text](../../../value-types.md#STRING)                | Die ID des Ergebnisses, das gewonnen hat. Leer, bis die Vorhersage aufgelöst ist. Kann leer sein.                                                                                                        |
-| Abstimmungszeit in Sekunden | [Ganzzahl](../../../value-types.md#INTEGER)           | Wie lange Zuschauer tippen konnten, in Sekunden. Kann leer sein.                                                                                                                                         |
-| Status                      | [Text](../../../value-types.md#STRING)                | ACTIVE, CANCELED, LOCKED oder RESOLVED. Kann leer sein.                                                                                                                                                  |
-| Erstellt am                 | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann es erstellt wurde. Kann leer sein.                                                                                                                                                                  |
-| Beendet am                  | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann es beendet wurde. Leer, solange es läuft. Kann leer sein.                                                                                                                                           |
-| Gesperrt am                 | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann es gesperrt wurde. Leer, wenn nicht. Kann leer sein.                                                                                                                                                |
-| Roh-JSON                    | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Twitch-Vorhersage beenden {#twitch-end-prediction}
 
 Destruktiv: Sperrt, löst auf oder bricht eine Vorhersage ab. Auflösen zahlt die Kanalpunkte an die Zuschauer aus, die das gewinnende Ergebnis gewählt haben, Abbrechen erstattet allen ihre Punkte. Eine leere Eingabe, die dich benennt (Kanal, Moderator, Absender), wird mit dem verbundenen Konto gefüllt, prüfe also, was du übergibst.
-
-**Eingaben**
-
-| Name                       | Typ                                    | Pflicht | Details                                                                                                                                                                   |
-| -------------------------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung                 | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                    |
-| Vorhersage-ID              | [ID](../../../value-types.md#ID)       | Ja      | Die ID der Vorhersage.                                                                                                                                                    |
-| Aktion                     | [Text](../../../value-types.md#STRING) | Ja      | RESOLVED zahlt die Kanalpunkte an die Gewinner aus, CANCELED erstattet allen die Punkte, LOCKED beendet die Abstimmung. Erlaubte Werte: `RESOLVED`, `CANCELED`, `LOCKED`. |
-| Twitch-ID                  | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen.                                           |
-| ID des Gewinnerergebnisses | [ID](../../../value-types.md#ID)       | Nein    | Die ID des Ergebnisses, das gewonnen hat. Nötig, um die Vorhersage aufzulösen.                                                                                            |
-
-**Ausgaben**
-
-| Name                        | Typ                                                   | Details                                                                                                                                                                                                  |
-| --------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                          | [ID](../../../value-types.md#ID)                      | Die ID. Kann leer sein.                                                                                                                                                                                  |
-| Titel                       | [Text](../../../value-types.md#STRING)                | Der Titel. Kann leer sein.                                                                                                                                                                               |
-| ID des Gewinnerergebnisses  | [Text](../../../value-types.md#STRING)                | Die ID des Ergebnisses, das gewonnen hat. Leer, bis die Vorhersage aufgelöst ist. Kann leer sein.                                                                                                        |
-| Abstimmungszeit in Sekunden | [Ganzzahl](../../../value-types.md#INTEGER)           | Wie lange Zuschauer tippen konnten, in Sekunden. Kann leer sein.                                                                                                                                         |
-| Status                      | [Text](../../../value-types.md#STRING)                | ACTIVE, CANCELED, LOCKED oder RESOLVED. Kann leer sein.                                                                                                                                                  |
-| Erstellt am                 | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann es erstellt wurde. Kann leer sein.                                                                                                                                                                  |
-| Beendet am                  | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann es beendet wurde. Leer, solange es läuft. Kann leer sein.                                                                                                                                           |
-| Gesperrt am                 | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann es gesperrt wurde. Leer, wenn nicht. Kann leer sein.                                                                                                                                                |
-| Roh-JSON                    | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Twitch-Raid starten {#twitch-start-raid}
 
 Destruktiv: Schickt die Zuschauer des verbundenen Kanals zu einem anderen Kanal. Der Raid startet nach einem Countdown von 90 Sekunden oder wenn der Broadcaster auf Twitch auf "Jetzt raiden" klickt. Twitch erlaubt 10 Raids innerhalb von 10 Minuten. Eine leere Eingabe, die dich benennt (Kanal, Moderator, Absender), wird mit dem verbundenen Konto gefüllt, prüfe also, was du übergibst.
 
-**Eingaben**
-
-| Name                  | Typ                                    | Pflicht | Details                                                                                                                            |
-| --------------------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung            | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                             |
-| ID des anderen Kanals | [ID](../../../value-types.md#ID)       | Ja      | Die Twitch-ID des Kanals, der es erhält.                                                                                           |
-| Eigene Kanal-ID       | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID des Kanals, der es sendet. Es muss das verbundene Konto sein. Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-
-**Ausgaben**
-
-| Name                | Typ                                                   | Details                                                                                                                                                                                                  |
-| ------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Erstellt am         | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann es erstellt wurde. Kann leer sein.                                                                                                                                                                  |
-| Ziel für Erwachsene | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob der geraidete Kanal für Erwachsene markiert ist. Kann leer sein.                                                                                                                                      |
-| Roh-JSON            | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Twitch-Raid abbrechen {#twitch-cancel-raid}
 
 Destruktiv: Bricht einen Raid ab, der noch nicht gestartet ist. Eine leere Eingabe, die dich benennt (Kanal, Moderator, Absender), wird mit dem verbundenen Konto gefüllt, prüfe also, was du übergibst.
-
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                                         |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                          |
-| Twitch-ID  | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                                          |
-| -------- | ------------------------------------------ | ---------------------------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob der Aufruf geklappt hat. Die Aktion schlägt fehl, wenn nicht. |
 
 ### Twitch-Sendeplan-Eintrag löschen {#twitch-delete-schedule-segment}
 
 Destruktiv: Entfernt eine geplante Sendung aus dem Sendeplan des verbundenen Kanals. Eine leere Eingabe, die dich benennt (Kanal, Moderator, Absender), wird mit dem verbundenen Konto gefüllt, prüfe also, was du übergibst.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                                         |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                          |
-| ID         | [ID](../../../value-types.md#ID)       | Ja      | Die gesuchte ID. Leer: alle.                                                                                                    |
-| Twitch-ID  | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                                          |
-| -------- | ------------------------------------------ | ---------------------------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob der Aufruf geklappt hat. Die Aktion schlägt fehl, wenn nicht. |
-
 ### Twitch-Sendeplan-Einstellungen ändern {#twitch-update-schedule-settings}
 
 Schaltet den Urlaubsmodus des Sendeplans ein oder aus und setzt, wann er beginnt und endet.
-
-**Eingaben**
-
-| Name          | Typ                                                   | Pflicht | Details                                                                                                                         |
-| ------------- | ----------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung    | [Text](../../../value-types.md#STRING)                | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                          |
-| Twitch-ID     | [ID](../../../value-types.md#ID)                      | Nein    | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen". Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-| Urlaubsmodus  | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Wahr schaltet den Urlaubsmodus ein, falsch schaltet ihn aus. Leer: unverändert.                                                 |
-| Urlaubsbeginn | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Nein    | Wann der Urlaub beginnt. Nötig, wenn du ihn einschaltest.                                                                       |
-| Urlaubsende   | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Nein    | Wann der Urlaub endet. Nötig, wenn du ihn einschaltest.                                                                         |
-| Zeitzone      | [Text](../../../value-types.md#STRING)                | Nein    | Die Zeitzone der Urlaubsdaten, zum Beispiel Europe/Berlin.                                                                      |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                                          |
-| -------- | ------------------------------------------ | ---------------------------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob der Aufruf geklappt hat. Die Aktion schlägt fehl, wenn nicht. |
 
 ### Twitch-Kategorien suchen {#twitch-search-categories}
 
 Findet Spiele und Kategorien, deren Name zu einem Suchtext passt.
 
-**Eingaben**
-
-| Name          | Typ                                         | Pflicht | Details                                                                                                |
-| ------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------ |
-| Verbindung    | [Text](../../../value-types.md#STRING)      | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Suchtext      | [Text](../../../value-types.md#STRING)      | Ja      | Der Text, nach dem gesucht wird.                                                                       |
-| Anzahl        | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele pro Seite geholt werden. Leer: der Standard von Twitch.                                      |
-| Seiten-Cursor | [Text](../../../value-types.md#STRING)      | Nein    | Die Ausgabe "Cursor der nächsten Seite" des vorigen Aufrufs. Leer: die erste Seite.                    |
-
-**Ausgaben**
-
-| Name                      | Typ                                                                   | Details                                                                                                                                                                                                  |
-| ------------------------- | --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Kategorien                | Liste von [Twitch-Kategorie](../../../value-types.md#twitch-Category) | Die passenden Kategorien. Kann leer sein.                                                                                                                                                                |
-| Cursor der nächsten Seite | [Text](../../../value-types.md#STRING)                                | Gib das beim nächsten Aufruf als Cursor an, um mehr zu holen. Leer auf der letzten Seite. Kann leer sein.                                                                                                |
-| Roh-JSON                  | [Text](../../../value-types.md#STRING)                                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Twitch-Kanäle suchen {#twitch-search-channels}
 
 Findet Kanäle, die in den letzten 6 Monaten gestreamt haben und deren Name mit dem Suchtext beginnt. Mit eingeschaltetem "Nur live" passt auch der Kategoriename.
-
-**Eingaben**
-
-| Name          | Typ                                         | Pflicht | Details                                                                                                |
-| ------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------ |
-| Verbindung    | [Text](../../../value-types.md#STRING)      | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Suchtext      | [Text](../../../value-types.md#STRING)      | Ja      | Der Text, nach dem gesucht wird.                                                                       |
-| Nur live      | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Wahr liefert nur Kanäle, die gerade live sind. Leer: alle passenden Kanäle.                            |
-| Anzahl        | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele pro Seite geholt werden. Leer: der Standard von Twitch.                                      |
-| Seiten-Cursor | [Text](../../../value-types.md#STRING)      | Nein    | Die Ausgabe "Cursor der nächsten Seite" des vorigen Aufrufs. Leer: die erste Seite.                    |
-
-**Ausgaben**
-
-| Name                      | Typ                                                                      | Details                                                                                                                                                                                                  |
-| ------------------------- | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Kanäle                    | Liste von [Twitch-Kanal-Treffer](../../../value-types.md#twitch-Channel) | Die passenden Kanäle. Kann leer sein.                                                                                                                                                                    |
-| Cursor der nächsten Seite | [Text](../../../value-types.md#STRING)                                   | Gib das beim nächsten Aufruf als Cursor an, um mehr zu holen. Leer auf der letzten Seite. Kann leer sein.                                                                                                |
-| Roh-JSON                  | [Text](../../../value-types.md#STRING)                                   | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Twitch-Shared-Chat-Sitzung abrufen {#twitch-get-shared-chat-session}
 
 Ruft die aktive Shared-Chat-Sitzung für einen Kanal ab.
 
-**Eingaben**
-
-| Name           | Typ                                    | Pflicht | Details                                                                                                |
-| -------------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------ |
-| Verbindung     | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Broadcaster-ID | [ID](../../../value-types.md#ID)       | Ja      | Die Benutzer-ID des Kanal-Broadcasters.                                                                |
-
-**Ausgaben**
-
-| Name     | Typ                                                                                             | Details                                                                                                                                                                                                  |
-| -------- | ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten    | Liste von [Twitch-Shared-Chat-Sitzung](../../../value-types.md#twitch-GetSharedChatSessionData) | Daten. Kann leer sein.                                                                                                                                                                                   |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                                          | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Gefolgte Twitch-Streams abrufen {#twitch-get-followed-streams}
 
 Holt die Kanäle, denen das verbundene Konto folgt und die gerade live sind.
-
-**Eingaben**
-
-| Name          | Typ                                         | Pflicht | Details                                                                                                                                                   |
-| ------------- | ------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung    | [Text](../../../value-types.md#STRING)      | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                    |
-| Benutzer-ID   | [ID](../../../value-types.md#ID)            | Nein    | Die Twitch-ID des Benutzers, dessen gefolgte Streams du willst. Es muss das verbundene Konto sein. Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-| Anzahl        | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele pro Seite geholt werden. Leer: der Standard von Twitch.                                                                                         |
-| Seiten-Cursor | [Text](../../../value-types.md#STRING)      | Nein    | Die Ausgabe "Cursor der nächsten Seite" des vorigen Aufrufs. Leer: die erste Seite.                                                                       |
-
-**Ausgaben**
-
-| Name                      | Typ                                                                  | Details                                                                                                                                                                                                  |
-| ------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Streams                   | Liste von [Twitch-Livestream](../../../value-types.md#twitch-Stream) | Die Livestreams. Kann leer sein.                                                                                                                                                                         |
-| Cursor der nächsten Seite | [Text](../../../value-types.md#STRING)                               | Gib das beim nächsten Aufruf als Cursor an, um mehr zu holen. Leer auf der letzten Seite. Kann leer sein.                                                                                                |
-| Roh-JSON                  | [Text](../../../value-types.md#STRING)                               | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Twitch-Stream-Markierungen abrufen {#twitch-get-stream-markers}
 
 Holt die Markierungen des letzten Streams eines Benutzers oder eines Videos. Fülle genau eines von Benutzer und Video aus: Twitch antwortet mit einem Fehler, wenn beides leer ist oder beides angegeben wird. Die Markierungen selbst stehen in der Ausgabe Roh-JSON.
 
-**Eingaben**
-
-| Name                     | Typ                                         | Pflicht | Details                                                                                                                  |
-| ------------------------ | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Verbindung               | [Text](../../../value-types.md#STRING)      | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                   |
-| Benutzer-ID              | [ID](../../../value-types.md#ID)            | Nein    | Die Twitch-ID des Benutzers, dessen Markierungen des letzten Streams du willst. Nutze dies oder das Video, nicht beides. |
-| Video-ID                 | [ID](../../../value-types.md#ID)            | Nein    | Die ID eines Videos, dessen Markierungen du willst. Nutze dies oder den Benutzer, nicht beides.                          |
-| Anzahl                   | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele pro Seite geholt werden. Leer: der Standard von Twitch. Wert: 1 bis 100.                                       |
-| Cursor der vorigen Seite | [Text](../../../value-types.md#STRING)      | Nein    | Ein Cursor, um eine Seite zurückzugehen. Nutze entweder diesen oder den Seiten-Cursor, nicht beide.                      |
-| Seiten-Cursor            | [Text](../../../value-types.md#STRING)      | Nein    | Die Ausgabe "Cursor der nächsten Seite" des vorigen Aufrufs. Leer: die erste Seite.                                      |
-
-**Ausgaben**
-
-| Name                      | Typ                                                                                     | Details                                                                                                                                                                                                  |
-| ------------------------- | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Videos                    | Liste von [Twitch-Video mit Markierungen](../../../value-types.md#twitch-StreamMarkers) | Die Videos mit Markierungen. Kann leer sein.                                                                                                                                                             |
-| Cursor der nächsten Seite | [Text](../../../value-types.md#STRING)                                                  | Gib das beim nächsten Aufruf als Cursor an, um mehr zu holen. Leer auf der letzten Seite. Kann leer sein.                                                                                                |
-| Roh-JSON                  | [Text](../../../value-types.md#STRING)                                                  | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Twitch-Stream-Markierung hinzufügen {#twitch-create-stream-marker}
 
 Setzt eine Markierung in den Livestream eines Kanals, damit sich ein Moment im Video wiederfinden lässt. Der Kanal muss live sein und vergangene Streams speichern.
-
-**Eingaben**
-
-| Name         | Typ                                    | Pflicht | Details                                                                                                                                                               |
-| ------------ | -------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung   | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                |
-| Kanal-ID     | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID des Kanals, der streamt. Es muss das verbundene Konto sein oder ein Kanal, dessen Editor es ist. Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-| Beschreibung | [Text](../../../value-types.md#STRING) | Nein    | Eine kurze Notiz zur Markierung. Leer: keine Notiz.                                                                                                                   |
-
-**Ausgaben**
-
-| Name                 | Typ                                                   | Details                                                                                                                                                                                                  |
-| -------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                   | [ID](../../../value-types.md#ID)                      | Die ID. Kann leer sein.                                                                                                                                                                                  |
-| Erstellt am          | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann es erstellt wurde. Kann leer sein.                                                                                                                                                                  |
-| Position in Sekunden | [Ganzzahl](../../../value-types.md#INTEGER)           | Wo im Video die Markierung liegt, in Sekunden ab dem Anfang. Kann leer sein.                                                                                                                             |
-| Beschreibung         | [Text](../../../value-types.md#STRING)                | Die Beschreibung. Kann leer sein.                                                                                                                                                                        |
-| Roh-JSON             | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Twitch-Abo prüfen {#twitch-check-user-subscription}
 
 Prüft, ob ein Benutzer einen Kanal abonniert hat. Ein Benutzer ohne Abo liefert leere Ausgaben.
 
-**Eingaben**
-
-| Name        | Typ                                    | Pflicht | Details                                                                                                                                  |
-| ----------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung  | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                   |
-| Kanal-ID    | [ID](../../../value-types.md#ID)       | Ja      | Die Twitch-ID des Kanals, den der Benutzer abonniert haben könnte.                                                                       |
-| Benutzer-ID | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID des Benutzers, der geprüft wird. Es muss das verbundene Konto sein. Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-
-**Ausgaben**
-
-| Name                     | Typ                                        | Details                                                                                                                                                                                                  |
-| ------------------------ | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Kanal-ID                 | [ID](../../../value-types.md#ID)           | Die Twitch-ID des Kanals. Kann leer sein.                                                                                                                                                                |
-| Login-Name des Kanals    | [Text](../../../value-types.md#STRING)     | Der Login-Name des Kanals. Kann leer sein.                                                                                                                                                               |
-| Kanalname                | [Text](../../../value-types.md#STRING)     | Der Name, den Twitch für den Kanal anzeigt. Kann leer sein.                                                                                                                                              |
-| Schenker-ID              | [Text](../../../value-types.md#STRING)     | Die Twitch-ID des Benutzers, der das Abo verschenkt hat. Leer, wenn es kein Geschenk war. Kann leer sein.                                                                                                |
-| Login-Name des Schenkers | [Text](../../../value-types.md#STRING)     | Der Login-Name des Schenkers. Leer, wenn es kein Geschenk war. Kann leer sein.                                                                                                                           |
-| Name des Schenkers       | [Text](../../../value-types.md#STRING)     | Der Name, den Twitch für den Schenker anzeigt. Leer, wenn es kein Geschenk war. Kann leer sein.                                                                                                          |
-| Ist ein Geschenk         | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob das Abo ein Geschenk war. Kann leer sein.                                                                                                                                                             |
-| Stufe                    | [Text](../../../value-types.md#STRING)     | Die Stufe: 1000, 2000 oder 3000. Kann leer sein.                                                                                                                                                         |
-| Roh-JSON                 | [Text](../../../value-types.md#STRING)     | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Twitch-Team abrufen {#twitch-get-teams}
 
 Holt Informationen zu einem Twitch-Team über seinen Namen oder seine ID. Fülle genau eines der beiden aus.
-
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------ |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Teamname   | [Text](../../../value-types.md#STRING) | Nein    | Der Name des Teams. Fülle diesen oder die ID aus.                                                      |
-| Team-ID    | [ID](../../../value-types.md#ID)       | Nein    | Die ID des Teams. Fülle diese oder den Namen aus.                                                      |
-
-**Ausgaben**
-
-| Name                  | Typ                                                   | Details                                                                                                                                                                                                  |
-| --------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Erstellt am           | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann es erstellt wurde. Kann leer sein.                                                                                                                                                                  |
-| Aktualisiert am       | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann es zuletzt geändert wurde. Kann leer sein.                                                                                                                                                          |
-| Info                  | [Text](../../../value-types.md#STRING)                | Die Beschreibung des Teams. Kann leer sein.                                                                                                                                                              |
-| Vorschaubild          | [Text](../../../value-types.md#STRING)                | Die Adresse des Vorschaubildes. Kann leer sein.                                                                                                                                                          |
-| Teamname              | [Text](../../../value-types.md#STRING)                | Der Name des Teams, wie er in seiner Adresse steht. Kann leer sein.                                                                                                                                      |
-| Anzeigename des Teams | [Text](../../../value-types.md#STRING)                | Der Name, den Twitch für das Team anzeigt. Kann leer sein.                                                                                                                                               |
-| ID                    | [ID](../../../value-types.md#ID)                      | Die ID. Kann leer sein.                                                                                                                                                                                  |
-| Roh-JSON              | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Teams eines Twitch-Kanals abrufen {#twitch-get-channel-teams}
 
 Holt die Teams, in denen ein Kanal Mitglied ist.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------ |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Twitch-ID  | [ID](../../../value-types.md#ID)       | Ja      | Die Twitch-ID des Kanals. Du bekommst sie mit "Twitch-Benutzer abrufen".                               |
-
-**Ausgaben**
-
-| Name     | Typ                                                                       | Details                                                                                                                                                                                                  |
-| -------- | ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Teams    | Liste von [Twitch-Kanal-Team](../../../value-types.md#twitch-ChannelTeam) | Die Teams des Kanals. Kann leer sein.                                                                                                                                                                    |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                    | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Twitch-Benutzerbeschreibung aktualisieren {#twitch-update-user}
 
 Destruktiv: Ändert die Beschreibung (Bio) des verbundenen Kontos. Bleibt die Eingabe leer, wird die Beschreibung nicht geändert, deshalb kann diese Aktion sie nicht leeren.
-
-**Eingaben**
-
-| Name         | Typ                                    | Pflicht | Details                                                                                                |
-| ------------ | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------ |
-| Verbindung   | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Beschreibung | [Text](../../../value-types.md#STRING) | Nein    | Die neue Beschreibung, höchstens 300 Zeichen.                                                          |
-
-**Ausgaben**
-
-| Name     | Typ                                                                    | Details                                                                                                                                                                                                  |
-| -------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten    | Liste von [Twitch-Benutzerprofil](../../../value-types.md#twitch-User) | Eine Liste, die den einzelnen aktualisierten Benutzer enthält. Kann leer sein.                                                                                                                           |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                 | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Blockierte Twitch-Benutzer abrufen {#twitch-get-blocked-users}
 
 Ruft die Liste der Benutzer ab, die der Broadcaster blockiert hat. Weiterlesen
 
-**Eingaben**
-
-| Name           | Typ                                         | Pflicht | Details                                                                                                                                                    |
-| -------------- | ------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung     | [Text](../../../value-types.md#STRING)      | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                     |
-| Broadcaster-ID | [ID](../../../value-types.md#ID)            | Nein    | Die ID des Broadcasters, dessen Liste blockierter Benutzer du abrufen möchtest.                                                                            |
-| Erste          | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Die maximale Anzahl an Einträgen pro Seite in der Antwort. Die minimale Seitengröße ist 1 Eintrag pro Seite und die maximale 100. Der Standardwert ist 20. |
-| Danach         | [Text](../../../value-types.md#STRING)      | Nein    | Der Cursor, mit dem die nächste Ergebnisseite abgerufen wird. Das Pagination-Objekt in der Antwort enthält den Wert des Cursors. Weiterlesen.              |
-
-**Ausgaben**
-
-| Name              | Typ                                                                                   | Details                                                                                                                                                                                                  |
-| ----------------- | ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten             | Liste von [Blockierter Twitch-Benutzer](../../../value-types.md#twitch-UserBlockList) | Die Liste der blockierten Benutzer. Die Liste ist absteigend danach sortiert, wann der Benutzer blockiert wurde. Kann leer sein.                                                                         |
-| Pagination-Cursor | [Text](../../../value-types.md#STRING)                                                | Der Cursor, mit dem die nächste Ergebnisseite abgerufen wird. Verwende den Cursor, um den Abfrageparameter after der Anfrage zu setzen. Kann leer sein.                                                  |
-| Roh-JSON          | [Text](../../../value-types.md#STRING)                                                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Twitch-Benutzer blockieren {#twitch-block-user}
 
 Destruktiv: Blockiert den angegebenen Benutzer, sodass er nicht mehr mit dem Streamer interagieren oder Kontakt aufnehmen kann. Die Benutzer-ID im OAuth-Token bestimmt den Streamer, der den Benutzer blockiert. Mehr zum Blockieren von Benutzern findest du unter Block Other Users on Twitch.
-
-**Eingaben**
-
-| Name             | Typ                                    | Pflicht | Details                                                                                                                                                                        |
-| ---------------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Verbindung       | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                         |
-| Ziel-Benutzer-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID des zu blockierenden Benutzers. Die API ignoriert die Anfrage, wenn der Broadcaster den Benutzer bereits blockiert hat.                                                 |
-| Quellkontext     | [Text](../../../value-types.md#STRING) | Nein    | Der Ort, an dem die Belästigung stattfand, die den Broadcaster dazu bringt, den Benutzer zu blockieren. Mögliche Werte sind: chat whisper . Erlaubte Werte: `chat`, `whisper`. |
-| Grund            | [Text](../../../value-types.md#STRING) | Nein    | Der Grund, aus dem der Broadcaster den Benutzer blockiert. Mögliche Werte sind: harassment spam other. Erlaubte Werte: `harassment`, `spam`, `other`.                          |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                                               |
-| -------- | ------------------------------------------ | --------------------------------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob der Aufruf durchgegangen ist. Die Aktion schlägt fehl, wenn nicht. |
 
 ### Blockierung eines Twitch-Benutzers aufheben {#twitch-unblock-user}
 
 Destruktiv: Entfernt den Benutzer aus der Liste der blockierten Benutzer des Streamers. Die Benutzer-ID im OAuth-Token bestimmt den Streamer, der die Blockierung aufhebt.
 
-**Eingaben**
-
-| Name             | Typ                                    | Pflicht | Details                                                                                                                                                                                   |
-| ---------------- | -------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung       | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                    |
-| Ziel-Benutzer-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID des Benutzers, der aus der Liste blockierter Benutzer des Broadcasters entfernt werden soll. Die API ignoriert die Anfrage, wenn der Broadcaster den Benutzer nicht blockiert hat. |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                                               |
-| -------- | ------------------------------------------ | --------------------------------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob der Aufruf durchgegangen ist. Die Aktion schlägt fehl, wenn nicht. |
-
 ### Aktive Twitch-Erweiterungen abrufen {#twitch-get-active-extensions}
 
 Ruft die aktiven Erweiterungen ab, die der Broadcaster für jede Konfiguration installiert hat. HINWEIS: Um Erweiterungen einzuschließen, die du gerade entwickelst, musst du ein Benutzer-Zugriffstoken angeben, das den Scope user:read:broadcast oder user:edit:broadcast enthält.
-
-**Eingaben**
-
-| Name        | Typ                                    | Pflicht | Details                                                                                                                                                                                                                                                                                                                                               |
-| ----------- | -------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung  | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                                                                                                                                                                                |
-| Benutzer-ID | [ID](../../../value-types.md#ID)       | Nein    | Die ID des Broadcasters, dessen aktive Erweiterungen du abrufen möchtest. Dieser Parameter ist erforderlich, wenn du ein App-Zugriffstoken angibst, und optional, wenn du ein Benutzer-Zugriffstoken angibst. Wenn du ein Benutzer-Zugriffstoken angibst und diesen Parameter nicht angibst, verwendet die API die Benutzer-ID aus dem Zugriffstoken. |
-
-**Ausgaben**
-
-| Name     | Typ                                    | Details                                                                                                                                                                                                  |
-| -------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Roh-JSON | [Text](../../../value-types.md#STRING) | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Aktive Twitch-Erweiterungen aktualisieren {#twitch-update-active-extensions}
 
 Aktualisiert die Informationen einer installierten Erweiterung. Du kannst den Aktivierungsstatus, die ID und die Versionsnummer der Erweiterung aktualisieren. Die Benutzer-ID im Zugriffstoken identifiziert den Broadcaster, dessen Erweiterungen du aktualisierst. HINWEIS: Wenn du versuchst, eine Erweiterung unter mehreren Erweiterungstypen zu aktivieren, die letzte...
 
-**Eingaben**
-
-| Name             | Typ                                     | Pflicht | Details                                                                                                |
-| ---------------- | --------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------ |
-| Verbindung       | [Text](../../../value-types.md#STRING)  | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Daten-Panel      | [Beliebig](../../../value-types.md#ANY) | Nein    | Daten-Panel.                                                                                           |
-| Daten-Overlay    | [Beliebig](../../../value-types.md#ANY) | Nein    | Daten-Overlay.                                                                                         |
-| Daten-Komponente | [Beliebig](../../../value-types.md#ANY) | Nein    | Daten-Komponente.                                                                                      |
-
-**Ausgaben**
-
-| Name     | Typ                                    | Details                                                                                                                                                                                                  |
-| -------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Roh-JSON | [Text](../../../value-types.md#STRING) | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Installierte Twitch-Erweiterungen abrufen {#twitch-get-installed-extensions}
 
 Ruft eine Liste aller Erweiterungen (aktiv und inaktiv) ab, die der Broadcaster installiert hat. Die Benutzer-ID im Zugriffstoken identifiziert den Broadcaster.
-
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------ |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-
-**Ausgaben**
-
-| Name     | Typ                                                                                       | Details                                                                                                                                                                                                  |
-| -------- | ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten    | Liste von [Installierte Twitch-Erweiterung](../../../value-types.md#twitch-UserExtension) | Die Liste der Erweiterungen, die der Benutzer installiert hat. Kann leer sein.                                                                                                                           |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                                    | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Twitch-Videos abrufen {#twitch-get-videos}
 
 Holt veröffentlichte Videos (vergangene Streams, Highlights und Uploads) über ihre ID, von einem Kanal oder zu einem Spiel. Fülle genau eines von Video-ID, Kanal und Spiel aus.
 
-**Eingaben**
-
-| Name                     | Typ                                         | Pflicht | Details                                                                                                                       |
-| ------------------------ | ------------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung               | [Text](../../../value-types.md#STRING)      | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                        |
-| Video-ID                 | [Text](../../../value-types.md#STRING)      | Nein    | Die ID eines Videos. Maximale Länge: 500 Zeichen.                                                                             |
-| Kanal-ID                 | [ID](../../../value-types.md#ID)            | Nein    | Die Twitch-ID des Kanals, dessen Videos du willst.                                                                            |
-| Spiel-ID                 | [ID](../../../value-types.md#ID)            | Nein    | Die Twitch-ID des Spiels oder der Kategorie. Du bekommst sie mit "Twitch-Kategorien suchen".                                  |
-| Sprache                  | [Text](../../../value-types.md#STRING)      | Nein    | Ein Sprachcode wie en oder de. Leer: alle Sprachen.                                                                           |
-| Zeitraum                 | [Text](../../../value-types.md#STRING)      | Nein    | Der Zeitrahmen: all, day, week oder month. Leer: all. Erlaubte Werte: `all`, `day`, `month`, `week`.                          |
-| Reihenfolge              | [Text](../../../value-types.md#STRING)      | Nein    | Die Reihenfolge: time, trending oder views. Leer: time. Erlaubte Werte: `time`, `trending`, `views`.                          |
-| Art                      | [Text](../../../value-types.md#STRING)      | Nein    | all, archive (vergangene Streams), highlight oder upload. Leer: all. Erlaubte Werte: `all`, `archive`, `highlight`, `upload`. |
-| Anzahl                   | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele pro Seite geholt werden. Leer: der Standard von Twitch. Wert: 1 bis 100.                                            |
-| Seiten-Cursor            | [Text](../../../value-types.md#STRING)      | Nein    | Die Ausgabe "Cursor der nächsten Seite" des vorigen Aufrufs. Leer: die erste Seite.                                           |
-| Cursor der vorigen Seite | [Text](../../../value-types.md#STRING)      | Nein    | Ein Cursor, um eine Seite zurückzugehen. Nutze entweder diesen oder den Seiten-Cursor, nicht beide.                           |
-
-**Ausgaben**
-
-| Name                      | Typ                                                            | Details                                                                                                                                                                                                  |
-| ------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Videos                    | Liste von [Twitch-Video](../../../value-types.md#twitch-Video) | Die Videos in der gewählten Reihenfolge. Kann leer sein.                                                                                                                                                 |
-| Cursor der nächsten Seite | [Text](../../../value-types.md#STRING)                         | Gib das beim nächsten Aufruf als Cursor an, um mehr zu holen. Leer auf der letzten Seite. Kann leer sein.                                                                                                |
-| Roh-JSON                  | [Text](../../../value-types.md#STRING)                         | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Twitch-Video löschen {#twitch-delete-videos}
 
 Destruktiv: Löscht ein Video des verbundenen Kanals: eine vergangene Übertragung, ein Highlight oder einen Upload. Twitch ignoriert eine ungültige Video-ID.
-
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------ |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Video-ID   | [Text](../../../value-types.md#STRING) | Ja      | Die ID des zu löschenden Videos. Maximale Länge: 500 Zeichen.                                          |
-
-**Ausgaben**
-
-| Name     | Typ                                              | Details                                                                                                                                                                                                  |
-| -------- | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten    | Liste von [Text](../../../value-types.md#STRING) | Die Liste der IDs der Videos, die gelöscht wurden. Kann leer sein.                                                                                                                                       |
-| Roh-JSON | [Text](../../../value-types.md#STRING)           | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Twitch-Clip aus Video erstellen {#twitch-create-clip-from-video}
 
 Erstellt einen Clip aus dem VOD eines Broadcasters im Namen des Broadcasters oder eines Editors des Kanals. Da ein Livestream aktiv ein VOD erstellt, kann dieser Endpunkt auch verwendet werden, um einen Clip aus einem früheren Teil des aktuellen Streams zu erstellen. Die Dauer eines Clips kann zwischen 5 Sekunden und 60 Sekunden in...
 
-**Eingaben**
-
-| Name           | Typ                                          | Pflicht | Details                                                                                                                                                                                                                                              |
-| -------------- | -------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung     | [Text](../../../value-types.md#STRING)       | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                                                                               |
-| VOD-ID         | [ID](../../../value-types.md#ID)             | Ja      | ID des VODs, aus dem der Benutzer einen Clip erstellen möchte.                                                                                                                                                                                       |
-| VOD-Offset     | [Ganzzahl](../../../value-types.md#INTEGER)  | Ja      | Der nullbasierte Offset in Sekunden bis zu der Stelle im Video (VOD), an der der Clip enden soll. Weitere Informationen zur Verwendung dieses Parameters findest du in der Beschreibung dieses Endpunkts.                                            |
-| Titel          | [Text](../../../value-types.md#STRING)       | Ja      | Der Titel des Clips.                                                                                                                                                                                                                                 |
-| Editor-ID      | [ID](../../../value-types.md#ID)             | Nein    | Die Benutzer-ID des Editors des Kanals, für den du einen Clip erstellen möchtest. Wenn du das Auth-Token des Broadcasters verwendest, ist dies identisch mit broadcaster_id. Diese ID muss mit der user_id im Benutzer-Zugriffstoken übereinstimmen. |
-| Broadcaster-ID | [ID](../../../value-types.md#ID)             | Nein    | Die Benutzer-ID des Kanals, für den du einen Clip erstellen möchtest.                                                                                                                                                                                |
-| Dauer          | [Dezimalzahl](../../../value-types.md#FLOAT) | Nein    | Die Länge des Clips in Sekunden. Die Genauigkeit beträgt 0.1. Standard ist 30. Min: 5 Sekunden, Max: 60 Sekunden.                                                                                                                                    |
-
-**Ausgaben**
-
-| Name     | Typ                                                                                     | Details                                                                                                                                                                                                  |
-| -------- | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten    | Liste von [Twitch-Clip aus Video](../../../value-types.md#twitch-CreateClipFromVodData) | Eine Liste, die den erstellten Clip enthält. Kann leer sein.                                                                                                                                             |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                                  | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Twitch-Flüsternachricht senden {#twitch-send-whisper}
 
 Destruktiv: Sendet eine private Nachricht vom verbundenen Konto an einen Benutzer. Das Konto braucht eine verifizierte Telefonnummer und kann pro Tag 40 verschiedenen Benutzern flüstern. Twitch kann Flüsternachrichten, die es für regelwidrig hält, stillschweigend verwerfen und trotzdem so antworten, als wären sie gesendet worden. Eine leere Eingabe, die dich benennt (Kanal, Moderator, Absender), wird mit dem verbundenen Konto gefüllt, prüfe also, was du übergibst.
-
-**Eingaben**
-
-| Name         | Typ                                    | Pflicht | Details                                                                                                                |
-| ------------ | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Verbindung   | [Text](../../../value-types.md#STRING) | Nein    | Die Twitch-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                 |
-| Empfänger-ID | [ID](../../../value-types.md#ID)       | Ja      | Die Twitch-ID des Benutzers, der die Nachricht erhält.                                                                 |
-| Nachricht    | [Text](../../../value-types.md#STRING) | Ja      | Der Text, der gesendet wird.                                                                                           |
-| Absender-ID  | [ID](../../../value-types.md#ID)       | Nein    | Die Twitch-ID des Absenders. Es muss das verbundene Konto sein. Leer lassen, um das verbundene Twitch-Konto zu nutzen. |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                                          |
-| -------- | ------------------------------------------ | ---------------------------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob der Aufruf geklappt hat. Die Aktion schlägt fehl, wenn nicht. |

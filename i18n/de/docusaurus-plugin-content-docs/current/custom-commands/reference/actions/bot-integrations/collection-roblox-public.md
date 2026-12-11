@@ -13,2972 +13,570 @@ Schlage Roblox-Benutzer über den Namen nach, ihre Gruppen und Ränge, Freunde, 
 
 Listet die Roblox-Gruppen, in denen ein Benutzer ist, mit Rolle und Rang in jeder. Suche eine Gruppe in der Liste, um einen Rang zu prüfen.
 
-**Eingaben**
-
-| Name               | Typ                              | Pflicht | Details                                             |
-| ------------------ | -------------------------------- | ------- | --------------------------------------------------- |
-| Roblox-Benutzer-ID | [ID](../../../value-types.md#ID) | Ja      | Die Zahl in der Roblox-Profiladresse des Benutzers. |
-
-**Ausgaben**
-
-| Name    | Typ                                                                                       | Details                                           |
-| ------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------- |
-| Gruppen | Liste von [Roblox-Gruppenmitgliedschaft](../../../value-types.md#roblox-public-GroupRole) | Die Gruppen mit der Rolle des Benutzers in jeder. |
-
 ### Avatarbild abrufen {#roblox-public-get-avatar}
 
 Holt das Kopfbild des Avatars eines Roblox-Benutzers.
-
-**Eingaben**
-
-| Name               | Typ                              | Pflicht | Details                                             |
-| ------------------ | -------------------------------- | ------- | --------------------------------------------------- |
-| Roblox-Benutzer-ID | [ID](../../../value-types.md#ID) | Ja      | Die Zahl in der Roblox-Profiladresse des Benutzers. |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                                      |
-| -------- | ------------------------------------------ | ------------------------------------------------------------ |
-| Gefunden | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob das Bild fertig ist. Wenn nicht, ist das Bild leer.       |
-| Bild     | [URL](../../../value-types.md#URL)         | Das Kopfbild des Avatars, 420 mal 420 Pixel. Kann leer sein. |
 
 ### Universum-ID abrufen {#roblox-public-get-universe-id}
 
 Wandelt eine Orts-ID (die Zahl in der Adresse eines Spiels) in die Universum-ID um, die Erlebnis-Aktionen brauchen.
 
-**Eingaben**
-
-| Name    | Typ                              | Pflicht | Details                                    |
-| ------- | -------------------------------- | ------- | ------------------------------------------ |
-| Orts-ID | [ID](../../../value-types.md#ID) | Ja      | Die Zahl in der Roblox-Adresse des Spiels. |
-
-**Ausgaben**
-
-| Name         | Typ                                        | Details                                                      |
-| ------------ | ------------------------------------------ | ------------------------------------------------------------ |
-| Gefunden     | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob der Ort existiert. Wenn nicht, ist die Universum-ID leer. |
-| Universum-ID | [ID](../../../value-types.md#ID)           | Die Universum-ID des Erlebnisses. Kann leer sein.            |
-
 ### Erlebnis-Statistik abrufen {#roblox-public-get-game-stats}
 
 Liest, wie viele Leute ein Erlebnis gerade spielen, seine Besuche und Favoriten.
-
-**Eingaben**
-
-| Name         | Typ                              | Pflicht | Details                                                                       |
-| ------------ | -------------------------------- | ------- | ----------------------------------------------------------------------------- |
-| Universum-ID | [ID](../../../value-types.md#ID) | Ja      | Die Universum-ID des Erlebnisses. Du bekommst sie mit „Universum-ID abrufen“. |
-
-**Ausgaben**
-
-| Name               | Typ                                                   | Details                                                           |
-| ------------------ | ----------------------------------------------------- | ----------------------------------------------------------------- |
-| Gefunden           | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob das Erlebnis existiert. Wenn nicht, ist alles andere leer.     |
-| Name               | [Text](../../../value-types.md#STRING)                | Der Name des Erlebnisses. Kann leer sein.                         |
-| Spielen gerade     | [Ganzzahl](../../../value-types.md#INTEGER)           | Wie viele Leute gerade spielen. Kann leer sein.                   |
-| Besuche            | [Ganzzahl](../../../value-types.md#INTEGER)           | Alle Besuche insgesamt. Kann leer sein.                           |
-| Favoriten          | [Ganzzahl](../../../value-types.md#INTEGER)           | Wie viele Leute es als Favorit markiert haben. Kann leer sein.    |
-| Spieler pro Server | [Ganzzahl](../../../value-types.md#INTEGER)           | Wie viele Spieler auf einen Server passen. Kann leer sein.        |
-| Ersteller          | [Text](../../../value-types.md#STRING)                | Der Benutzer oder die Gruppe, die es gemacht hat. Kann leer sein. |
-| Startort-ID        | [ID](../../../value-types.md#ID)                      | Der Ort, den Spieler zuerst betreten. Kann leer sein.             |
-| Aktualisiert am    | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann das Erlebnis zuletzt geändert wurde. Kann leer sein.         |
 
 ### Benutzer über den Benutzernamen finden {#roblox-public-find-user-by-username}
 
 Schlägt einen Roblox-Benutzer über den Benutzernamen nach und liefert die Benutzer-ID, die die meisten anderen Roblox-Aktionen brauchen. Findet auch über einen alten Benutzernamen.
 
-**Eingaben**
-
-| Name                         | Typ                                        | Pflicht | Details                                                                     |
-| ---------------------------- | ------------------------------------------ | ------- | --------------------------------------------------------------------------- |
-| Benutzername                 | [Text](../../../value-types.md#STRING)     | Ja      | Der Roblox-Benutzername, nicht der Anzeigename. Maximale Länge: 50 Zeichen. |
-| Gesperrte Benutzer auslassen | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob gesperrte Benutzer nicht gefunden werden. Leer: Sie werden gefunden.     |
-
-**Ausgaben**
-
-| Name                  | Typ                                        | Details                                                                                |
-| --------------------- | ------------------------------------------ | -------------------------------------------------------------------------------------- |
-| Gefunden              | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob es einen Benutzer mit diesem Benutzernamen gibt. Wenn nicht, ist alles andere leer. |
-| Roblox-Benutzer-ID    | [ID](../../../value-types.md#ID)           | Die Roblox-Benutzer-ID. Kann leer sein.                                                |
-| Benutzername          | [Text](../../../value-types.md#STRING)     | Der aktuelle Benutzername. Kann leer sein.                                             |
-| Anzeigename           | [Text](../../../value-types.md#STRING)     | Der Name, den Roblox anzeigt. Kann leer sein.                                          |
-| Verifiziert-Abzeichen | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob der Benutzer das Verifiziert-Abzeichen hat. Kann leer sein.                         |
-
 ### Prüfen, ob ein Benutzer einen Gegenstand besitzt {#roblox-public-check-item-owned}
 
 Sagt, ob ein Benutzer ein Asset, einen Game Pass, ein Abzeichen oder ein Bundle besitzt. Funktioniert für jeden Benutzer mit öffentlichem Inventar.
-
-**Eingaben**
-
-| Name               | Typ                                         | Pflicht | Details                                                                                       |
-| ------------------ | ------------------------------------------- | ------- | --------------------------------------------------------------------------------------------- |
-| Roblox-Benutzer-ID | [ID](../../../value-types.md#ID)            | Ja      | Die Zahl in der Roblox-Profiladresse des Benutzers.                                           |
-| Gegenstandsart     | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | 0 für ein Asset, 1 für einen Game Pass, 2 für ein Abzeichen, 3 für ein Bundle. Wert: 0 bis 4. |
-| Gegenstands-ID     | [ID](../../../value-types.md#ID)            | Ja      | Die ID des Assets, Game Passes, Abzeichens oder Bundles.                                      |
-
-**Ausgaben**
-
-| Name       | Typ                                        | Details                                 |
-| ---------- | ------------------------------------------ | --------------------------------------- |
-| Besitzt es | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob der Benutzer den Gegenstand besitzt. |
 
 ### Asset-Bilder abrufen {#roblox-public-get-asset-thumbnails}
 
 Holt die Bilder von einem oder mehreren Assets (Kleidung, Modelle, Bilder und mehr).
 
-**Eingaben**
-
-| Name                   | Typ                                        | Pflicht | Details                                                                                                                                                                                                                                                                                                                                                                                |
-| ---------------------- | ------------------------------------------ | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Asset-IDs              | [Text](../../../value-types.md#STRING)     | Ja      | Die IDs der Assets, zum Beispiel ein Hemd, ein Modell oder ein Bild. Trenne mehrere IDs mit Kommas. Maximale Länge: 500 Zeichen.                                                                                                                                                                                                                                                       |
-| Wenn es kein Bild gibt | [Text](../../../value-types.md#STRING)     | Nein    | Was geliefert wird, wenn das Erlebnis kein eigenes Bild hat: ein Platzhalter oder ein automatisch erstelltes Bild. Leer: PlaceHolder. Erlaubte Werte: `PlaceHolder`, `ForcePlaceHolder`, `AutoGenerated`, `ForceAutoGenerated`.                                                                                                                                                        |
-| Größe                  | [Text](../../../value-types.md#STRING)     | Nein    | Die Bildgröße in Pixeln. Leer: 30x30. Erlaubte Werte: `30x30`, `42x42`, `50x50`, `60x62`, `75x75`, `110x110`, `140x140`, `150x150`, `160x100`, `160x600`, `250x250`, `256x144`, `300x250`, `304x166`, `384x216`, `396x216`, `420x420`, `480x270`, `512x512`, `576x324`, `700x700`, `728x90`, `768x432`, `1200x80`, `330x110`, `660x220`, `1320x440`, `720x228`, `1440x456`, `930x480`. |
-| Format                 | [Text](../../../value-types.md#STRING)     | Nein    | Das Dateiformat des Bildes. Leer: Png. Erlaubte Werte: `Png`, `Jpeg`, `Webp`.                                                                                                                                                                                                                                                                                                          |
-| Rundes Bild            | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob das Bild rund zugeschnitten wird. Leer: nein.                                                                                                                                                                                                                                                                                                                                       |
-
-**Ausgaben**
-
-| Name   | Typ                                                                      | Details                                                                                                                            |
-| ------ | ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
-| Bilder | Liste von [Roblox-Bild](../../../value-types.md#roblox-public-Thumbnail) | Ein Eintrag pro ID. Ein Bild, das noch nicht fertig ist, hat den Status Pending und keine Adresse; frage etwas später noch einmal. |
-
 ### Ganzkörper-Avatarbilder abrufen {#roblox-public-get-user-avatar-pictures}
 
 Holt das Ganzkörperbild des Avatars von einem oder mehreren Benutzern.
-
-**Eingaben**
-
-| Name                     | Typ                                        | Pflicht | Details                                                                                                                                                                                                 |
-| ------------------------ | ------------------------------------------ | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Roblox-Benutzer-IDs      | [Text](../../../value-types.md#STRING)     | Ja      | Die Roblox-Benutzer-IDs. Trenne mehrere IDs mit Kommas. Maximale Länge: 500 Zeichen.                                                                                                                    |
-| Hintergrund einschließen | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob das Bild einen Hintergrund hat. Leer: nein.                                                                                                                                                          |
-| Größe                    | [Text](../../../value-types.md#STRING)     | Nein    | Die Bildgröße in Pixeln. Leer: 30x30. Erlaubte Werte: `30x30`, `48x48`, `60x60`, `75x75`, `100x100`, `110x110`, `140x140`, `150x150`, `150x200`, `180x180`, `250x250`, `352x352`, `420x420`, `720x720`. |
-| Format                   | [Text](../../../value-types.md#STRING)     | Nein    | Das Dateiformat des Bildes. Leer: Png. Erlaubte Werte: `Png`, `Jpeg`, `Webp`.                                                                                                                           |
-| Rundes Bild              | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob das Bild rund zugeschnitten wird. Leer: nein.                                                                                                                                                        |
-
-**Ausgaben**
-
-| Name   | Typ                                                                      | Details                                                                                                                            |
-| ------ | ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
-| Bilder | Liste von [Roblox-Bild](../../../value-types.md#roblox-public-Thumbnail) | Ein Eintrag pro ID. Ein Bild, das noch nicht fertig ist, hat den Status Pending und keine Adresse; frage etwas später noch einmal. |
 
 ### Avatar-Brustbilder abrufen {#roblox-public-get-user-avatar-busts}
 
 Holt das Brustbild (Kopf und Schultern) des Avatars von einem oder mehreren Benutzern.
 
-**Eingaben**
-
-| Name                     | Typ                                        | Pflicht | Details                                                                                                                                          |
-| ------------------------ | ------------------------------------------ | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Roblox-Benutzer-IDs      | [Text](../../../value-types.md#STRING)     | Ja      | Die Roblox-Benutzer-IDs. Trenne mehrere IDs mit Kommas. Maximale Länge: 500 Zeichen.                                                             |
-| Hintergrund einschließen | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob das Bild einen Hintergrund hat. Leer: nein.                                                                                                   |
-| Größe                    | [Text](../../../value-types.md#STRING)     | Nein    | Die Bildgröße in Pixeln. Leer: 48x48. Erlaubte Werte: `48x48`, `50x50`, `60x60`, `75x75`, `100x100`, `150x150`, `180x180`, `352x352`, `420x420`. |
-| Format                   | [Text](../../../value-types.md#STRING)     | Nein    | Das Dateiformat des Bildes. Leer: Png. Erlaubte Werte: `Png`, `Webp`.                                                                            |
-| Rundes Bild              | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob das Bild rund zugeschnitten wird. Leer: nein.                                                                                                 |
-
-**Ausgaben**
-
-| Name   | Typ                                                                      | Details                                                                                                                            |
-| ------ | ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
-| Bilder | Liste von [Roblox-Bild](../../../value-types.md#roblox-public-Thumbnail) | Ein Eintrag pro ID. Ein Bild, das noch nicht fertig ist, hat den Status Pending und keine Adresse; frage etwas später noch einmal. |
-
 ### Abzeichen-Symbole abrufen {#roblox-public-get-badge-icons}
 
 Holt die Symbolbilder von einem oder mehreren Abzeichen.
-
-**Eingaben**
-
-| Name          | Typ                                        | Pflicht | Details                                                                            |
-| ------------- | ------------------------------------------ | ------- | ---------------------------------------------------------------------------------- |
-| Abzeichen-IDs | [Text](../../../value-types.md#STRING)     | Ja      | Die IDs der Abzeichen. Trenne mehrere IDs mit Kommas. Maximale Länge: 500 Zeichen. |
-| Größe         | [Text](../../../value-types.md#STRING)     | Nein    | Die Bildgröße in Pixeln. Leer: 150x150. Erlaubte Werte: `150x150`.                 |
-| Format        | [Text](../../../value-types.md#STRING)     | Nein    | Das Dateiformat des Bildes. Leer: Png. Erlaubte Werte: `Png`, `Webp`.              |
-| Rundes Bild   | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob das Bild rund zugeschnitten wird. Leer: nein.                                   |
-
-**Ausgaben**
-
-| Name   | Typ                                                                      | Details                                                                                                                            |
-| ------ | ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
-| Bilder | Liste von [Roblox-Bild](../../../value-types.md#roblox-public-Thumbnail) | Ein Eintrag pro ID. Ein Bild, das noch nicht fertig ist, hat den Status Pending und keine Adresse; frage etwas später noch einmal. |
 
 ### Erlebnis-Symbole abrufen {#roblox-public-get-game-icons}
 
 Holt die Symbolbilder von einem oder mehreren Erlebnissen.
 
-**Eingaben**
-
-| Name                   | Typ                                        | Pflicht | Details                                                                                                                                                                                                                         |
-| ---------------------- | ------------------------------------------ | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Universum-IDs          | [Text](../../../value-types.md#STRING)     | Ja      | Die Universum-IDs der Erlebnisse. Trenne mehrere IDs mit Kommas. Maximale Länge: 500 Zeichen.                                                                                                                                   |
-| Wenn es kein Bild gibt | [Text](../../../value-types.md#STRING)     | Nein    | Was geliefert wird, wenn das Erlebnis kein eigenes Bild hat: ein Platzhalter oder ein automatisch erstelltes Bild. Leer: PlaceHolder. Erlaubte Werte: `PlaceHolder`, `ForcePlaceHolder`, `AutoGenerated`, `ForceAutoGenerated`. |
-| Größe                  | [Text](../../../value-types.md#STRING)     | Nein    | Die Bildgröße in Pixeln. Leer: 50x50. Erlaubte Werte: `50x50`, `128x128`, `150x150`, `256x256`, `420x420`, `512x512`.                                                                                                           |
-| Format                 | [Text](../../../value-types.md#STRING)     | Nein    | Das Dateiformat des Bildes. Leer: Png. Erlaubte Werte: `Png`, `Jpeg`, `Webp`, `Ico`, `Icns`.                                                                                                                                    |
-| Rundes Bild            | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob das Bild rund zugeschnitten wird. Leer: nein.                                                                                                                                                                                |
-
-**Ausgaben**
-
-| Name   | Typ                                                                      | Details                                                                                                                            |
-| ------ | ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
-| Bilder | Liste von [Roblox-Bild](../../../value-types.md#roblox-public-Thumbnail) | Ein Eintrag pro ID. Ein Bild, das noch nicht fertig ist, hat den Status Pending und keine Adresse; frage etwas später noch einmal. |
-
 ### Gruppen-Symbole abrufen {#roblox-public-get-group-icons}
 
 Holt die Symbolbilder von einer oder mehreren Gruppen.
-
-**Eingaben**
-
-| Name        | Typ                                        | Pflicht | Details                                                                          |
-| ----------- | ------------------------------------------ | ------- | -------------------------------------------------------------------------------- |
-| Gruppen-IDs | [Text](../../../value-types.md#STRING)     | Ja      | Die IDs der Gruppen. Trenne mehrere IDs mit Kommas. Maximale Länge: 500 Zeichen. |
-| Größe       | [Text](../../../value-types.md#STRING)     | Nein    | Die Bildgröße in Pixeln. Leer: 150x150. Erlaubte Werte: `150x150`, `420x420`.    |
-| Format      | [Text](../../../value-types.md#STRING)     | Nein    | Das Dateiformat des Bildes. Leer: Png. Erlaubte Werte: `Png`, `Webp`.            |
-| Rundes Bild | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob das Bild rund zugeschnitten wird. Leer: nein.                                 |
-
-**Ausgaben**
-
-| Name   | Typ                                                                      | Details                                                                                                                            |
-| ------ | ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
-| Bilder | Liste von [Roblox-Bild](../../../value-types.md#roblox-public-Thumbnail) | Ein Eintrag pro ID. Ein Bild, das noch nicht fertig ist, hat den Status Pending und keine Adresse; frage etwas später noch einmal. |
 
 ### Animiertes Asset-Thumbnail abrufen {#roblox-public-get-asset-thumbnail-animated}
 
 Animierte Thumbnails des Assets.
 
-**Eingaben**
-
-| Name            | Typ                              | Pflicht | Details                       |
-| --------------- | -------------------------------- | ------- | ----------------------------- |
-| Asset-ID        | [ID](../../../value-types.md#ID) | Ja      | Die Asset-ID.                 |
-| Roblox-Place-ID | [ID](../../../value-types.md#ID) | Nein    | (optional) Place-ID (placeid) |
-
-**Ausgaben**
-
-| Name     | Typ                                    | Details                                                                                                                                                                                                  |
-| -------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Roh-JSON | [Text](../../../value-types.md#STRING) | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Ruft die Abstimmungsinformationen der angegebenen Assets ab {#roblox-public-get-assets-voting}
 
 Bitte verwende den Toolbox-Dienst, um Abstimmungsinformationen zu Assets abzurufen.
-
-**Eingaben**
-
-| Name      | Typ                                    | Pflicht | Details                                                                                                             |
-| --------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------- |
-| Asset-IDs | [Text](../../../value-types.md#STRING) | Ja      | Die IDs der Roblox.Platform.Assets.IAsset. Mehrere Werte werden durch Kommas getrennt. Maximale Länge: 500 Zeichen. |
-
-**Ausgaben**
-
-| Name     | Typ                                                                                                                                                           | Details                                                                                                                                                                                                  |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten    | Liste von [Roblox-API Develop-Modelle Antwort: Asset-Abstimmungsmodell](../../../value-types.md#roblox-public-RobloxApiDevelopModelsResponseAssetVotingModel) | Daten. Kann leer sein.                                                                                                                                                                                   |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                                                                                                        | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Asset-Bundles auflisten {#roblox-public-list-asset-bundles}
 
 Listet die Bundles auf, zu denen ein bestimmtes Asset gehört. Verwende die ID des letzten Bundles in der Antwort, um die nächste Seite abzurufen.
 
-**Eingaben**
-
-| Name               | Typ                                         | Pflicht | Details                                                                                                 |
-| ------------------ | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Asset-ID           | [ID](../../../value-types.md#ID)            | Ja      | Asset-ID.                                                                                               |
-| Limit              | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Die Anzahl der Ergebnisse pro Anfrage. Standard: `10`.                                                  |
-| Cursor             | [Text](../../../value-types.md#STRING)      | Nein    | Der Cursor für die vorherige oder nächste Seite.                                                        |
-| Sortierreihenfolge | [Text](../../../value-types.md#STRING)      | Nein    | Die Reihenfolge, in der die Ergebnisse sortiert werden. Erlaubte Werte: `Asc`, `Desc`. Standard: `Asc`. |
-
-**Ausgaben**
-
-| Name                        | Typ                                                                                                                           | Details                                                                                                                                                                                                  |
-| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Cursor der vorherigen Seite | [Text](../../../value-types.md#STRING)                                                                                        | Cursor der vorherigen Seite. Kann leer sein.                                                                                                                                                             |
-| Cursor der nächsten Seite   | [Text](../../../value-types.md#STRING)                                                                                        | Cursor der nächsten Seite. Kann leer sein.                                                                                                                                                               |
-| Daten                       | Liste von [Roblox-Katalog-API: Bundle-Detailmodell](../../../value-types.md#roblox-public-RobloxCatalogApiBundleDetailsModel) | Daten. Kann leer sein.                                                                                                                                                                                   |
-| Roh-JSON                    | [Text](../../../value-types.md#STRING)                                                                                        | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Zielsprachen der Übersetzung auflisten {#roblox-public-list-translation-language-target-languages}
 
 Prüft, ob die angeforderten Zielsprachen für die automatische Übersetzung anhand der Ausgangssprache erlaubt sind. Wenn keine Zielsprachen angefordert werden, werden alle erlaubten Zielsprachen für die Ausgangssprache zurückgegeben.
-
-**Eingaben**
-
-| Name         | Typ                                    | Pflicht | Details                                                                                                                                                                             |
-| ------------ | -------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Sprachcode   | [Text](../../../value-types.md#STRING) | Ja      | Die Ausgangssprache.                                                                                                                                                                |
-| Zielsprachen | [Text](../../../value-types.md#STRING) | Nein    | Optionale Zielsprachen. Wenn sie nicht übergeben werden, werden alle erlaubten Zielsprachen für die Ausgangssprache zurückgegeben. Gib einen Wert ein. Maximale Länge: 500 Zeichen. |
-| Spiel-ID     | [ID](../../../value-types.md#ID)       | Nein    | Optionale gameId. Wenn sie nicht übergeben wird, geben wir die Standardliste der erlaubten Sprachen zurück.                                                                         |
-
-**Ausgaben**
-
-| Name            | Typ                                                                                                                                                                                                                        | Details                                                                                                                                                                                                    |
-| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ausgangssprache | [Text](../../../value-types.md#STRING)                                                                                                                                                                                     | Die Ausgangssprache. Kann leer sein.                                                                                                                                                                       |
-| Zielsprachen    | Liste von [Roblox-Spiel-Internationalisierungs-API: Zielsprache des Status der automatischen Übersetzung](../../../value-types.md#roblox-public-RobloxGameInternationalizationApiAutomaticTranslationStatusTargetLanguage) | Die Zielsprachen mit dem Status, ob die automatische Übersetzung erlaubt ist. Der Status gibt an, ob die automatische Übersetzung für die Ausgangs- und Zielsprache aktiviert werden kann. Kann leer sein. |
-| Roh-JSON        | [Text](../../../value-types.md#STRING)                                                                                                                                                                                     | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein.   |
 
 ### Avatar-Regeln auflisten {#roblox-public-list-avatar-rules}
 
 BodyColorsPalette ist eine Liste gültiger brickColors, die du für deinen Avatar wählen kannst. WearableAssetTypes enthält eine Liste von Asset-Typen mit Namen, IDs und der maximalen Anzahl, die du gleichzeitig tragen kannst. Enthält keine Pakete, da sie nicht direkt an deinem Avatar getragen werden können. PlayerAvatarTypes...
 
-**Eingaben**
-
-| Name            | Typ                              | Pflicht | Details          |
-| --------------- | -------------------------------- | ------- | ---------------- |
-| Roblox-Place-ID | [ID](../../../value-types.md#ID) | Nein    | Roblox-Place-ID. |
-
-**Ausgaben**
-
-| Name                                              | Typ                                                                                                                                          | Details                                                                                                                                                                                                  |
-| ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spieler-Avatar-Typen                              | Liste von [Ganzzahl](../../../value-types.md#INTEGER)                                                                                        | Der Avatar-Typ. Kann leer sein.                                                                                                                                                                          |
-| Tragbare Asset-Typen                              | Liste von [Roblox-Avatar-API-Modelle: Asset-Typ-Regelmodell](../../../value-types.md#roblox-public-RobloxApiAvatarModelsAssetTypeRulesModel) | Die Assets, die der Charakter trägt. Kann leer sein.                                                                                                                                                     |
-| Accessoire-Verfeinerungstypen                     | Liste von [Ganzzahl](../../../value-types.md#INTEGER)                                                                                        | Die Liste der Asset-Typ-IDs für die Accessoire-Verfeinerung. Kann leer sein.                                                                                                                             |
-| Körperfarbpalette                                 | Liste von [Roblox-Avatar-API-Modelle: Körperfarbenmodell](../../../value-types.md#roblox-public-RobloxApiAvatarModelsBodyColorModel)         | Der vollständige Satz nutzbarer Körperfarben. Kann leer sein.                                                                                                                                            |
-| Einfache Körperfarbpalette                        | Liste von [Roblox-Avatar-API-Modelle: Körperfarbenmodell](../../../value-types.md#roblox-public-RobloxApiAvatarModelsBodyColorModel)         | Der einfache Satz an Körperfarben. Kann leer sein.                                                                                                                                                       |
-| Minimaler Delta-E-Unterschied der Körperfarben    | [Dezimalzahl](../../../value-types.md#FLOAT)                                                                                                 | Der minimale Delta-E-Unterschied bei Körperfarben, ab dem die Standardkleidung nicht angewendet wird. Kann leer sein.                                                                                    |
-| Proportionen und Körpertyp für Benutzer aktiviert | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                                                                   | Ob der authentifizierte Benutzer die Skalierungen für Proportionen und bodyType festlegen darf. Kann leer sein.                                                                                          |
-| Standardkleidung: Asset-IDs der Standard-Shirts   | Liste von [ID](../../../value-types.md#ID)                                                                                                   | Liste der Asset-IDs, mit denen Shirts als Standardkleidung ausgerüstet werden, wenn der Avatar nackt erscheint. Kann leer sein.                                                                          |
-| Standardkleidung: Asset-IDs der Standard-Hosen    | Liste von [ID](../../../value-types.md#ID)                                                                                                   | Liste der Asset-IDs, mit denen Hosen als Standardkleidung ausgerüstet werden, wenn der Avatar nackt erscheint. Kann leer sein.                                                                           |
-| Bundles für Benutzer aktiviert                    | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                                                                   | Ob Bundles für den jeweiligen Benutzer aktiviert sind. Kann leer sein.                                                                                                                                   |
-| Emotes für Benutzer aktiviert                     | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                                                                   | Ob Emotes aktiviert sind. Kann leer sein.                                                                                                                                                                |
-| Roh-JSON                                          | [Text](../../../value-types.md#STRING)                                                                                                       | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Avatar-Metadaten abrufen {#roblox-public-get-avatar-metadata}
 
 Gibt Metadaten zurück, die von der Avatar-Seite der Website verwendet werden.
-
-**Ausgaben**
-
-| Name                                                        | Typ                                          | Details                                                                                                                                                                                                  |
-| ----------------------------------------------------------- | -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Standardkleidung-Hinweis aktivieren                         | [Ja/Nein](../../../value-types.md#BOOLEAN)   | Ob der Hinweis zur Standardkleidung angezeigt werden soll. Kann leer sein.                                                                                                                               |
-| Avatar-Skalierung im Tab eingebettet                        | [Ja/Nein](../../../value-types.md#BOOLEAN)   | Ob die Skalierungen im Tab eingebettet sind. Kann leer sein.                                                                                                                                             |
-| Körpertyp-Skalierung außerhalb des Tabs                     | [Ja/Nein](../../../value-types.md#BOOLEAN)   | Ob die Körpertyp-Skalierung im Tab eingebettet ist. Kann leer sein.                                                                                                                                      |
-| Schrittweite der Höhenskalierung                            | [Dezimalzahl](../../../value-types.md#FLOAT) | Um wie viel der Höhenregler pro Schritt erhöht wird. Kann leer sein.                                                                                                                                     |
-| Schrittweite der Breitenskalierung                          | [Dezimalzahl](../../../value-types.md#FLOAT) | Um wie viel der Breitenregler pro Schritt erhöht wird. Kann leer sein.                                                                                                                                   |
-| Schrittweite der Kopfskalierung                             | [Dezimalzahl](../../../value-types.md#FLOAT) | Um wie viel der Kopfregler pro Schritt erhöht wird. Kann leer sein.                                                                                                                                      |
-| Schrittweite der Proportionsskalierung                      | [Dezimalzahl](../../../value-types.md#FLOAT) | Um wie viel der Proportionsregler pro Schritt erhöht wird. Kann leer sein.                                                                                                                               |
-| Schrittweite der Körpertyp-Skalierung                       | [Dezimalzahl](../../../value-types.md#FLOAT) | Um wie viel der Körpertyp-Regler pro Schritt erhöht wird. Kann leer sein.                                                                                                                                |
-| Proportionen und Körpertyp unterstützen                     | [Ja/Nein](../../../value-types.md#BOOLEAN)   | Ob Proportionen und Körpertyp unterstützt werden sollen. Kann leer sein.                                                                                                                                 |
-| Standardkleidung-Hinweis beim Laden der Seite anzeigen      | [Ja/Nein](../../../value-types.md#BOOLEAN)   | Ob der Hinweis zur Standardkleidung beim Laden der Seite angezeigt werden soll. Kann leer sein.                                                                                                          |
-| 3D-Thumbnails aktiviert                                     | [Ja/Nein](../../../value-types.md#BOOLEAN)   | Ob 3D-Thumbnails angezeigt werden. Kann leer sein.                                                                                                                                                       |
-| Sperren der Avatar-Tragen-API-Aufrufe im Frontend aktiviert | [Ja/Nein](../../../value-types.md#BOOLEAN)   | Sperrt das Frontend die Eingaben im Avatar-Editor, bis der Tragen-Aufruf zurückkehrt. Kann leer sein.                                                                                                    |
-| Outfit-Verarbeitung im Frontend aktiviert                   | [Ja/Nein](../../../value-types.md#BOOLEAN)   | Sperrt das Frontend die Eingaben im Avatar-Editor, bis der Tragen-Aufruf zurückkehrt. Kann leer sein.                                                                                                    |
-| Justin-UI-Änderungen aktiviert                              | [Ja/Nein](../../../value-types.md#BOOLEAN)   | Legt fest, ob eine Reihe von UI-Verbesserungen veröffentlicht ist. Kann leer sein.                                                                                                                       |
-| Kategorie-Umstrukturierung aktiviert                        | [Ja/Nein](../../../value-types.md#BOOLEAN)   | Legt fest, ob die Kategorie-Umstrukturierung veröffentlicht ist. Kann leer sein.                                                                                                                         |
-| LC im Editor und Katalog aktiviert                          | [Ja/Nein](../../../value-types.md#BOOLEAN)   | Flag für Web-UI und App; der Name ist wegen gemeinsamer Nutzung fest, nicht ändern. Kann leer sein.                                                                                                      |
-| LC vollständig aktiviert                                    | [Ja/Nein](../../../value-types.md#BOOLEAN)   | Nützlich für die Zeit zwischen der Aktivierung von Jacken für die meisten Benutzer und allen LC-Typen für alle, während Soothsayers jederzeit alle Typen brauchen. Kann leer sein.                       |
-| Roh-JSON                                                    | [Text](../../../value-types.md#STRING)       | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Abzeichen-Grenzen abrufen {#roblox-public-get-badge-limits}
 
 Liest, was ein Abzeichen in der Erstellung kostet und wie lang sein Name und seine Beschreibung sein dürfen.
 
-**Ausgaben**
-
-| Name                           | Typ                                         | Details                                                                                                                                                                                                  |
-| ------------------------------ | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Preis eines Abzeichens         | [Ganzzahl](../../../value-types.md#INTEGER) | Was die Erstellung eines Abzeichens kostet, in Robux. Kann leer sein.                                                                                                                                    |
-| Längster Abzeichen-Name        | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Zeichen ein Abzeichen-Name haben darf. Kann leer sein.                                                                                                                                         |
-| Längste Abzeichen-Beschreibung | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Zeichen eine Abzeichen-Beschreibung haben darf. Kann leer sein.                                                                                                                                |
-| Standard-Abzeichen-Symbol      | [ID](../../../value-types.md#ID)            | Die Asset-ID des Symbols, das ein Abzeichen bekommt, wenn du keines setzt. Kann leer sein.                                                                                                               |
-| Roh-JSON                       | [Text](../../../value-types.md#STRING)      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Abzeichen abrufen {#roblox-public-get-badge}
 
 Liest ein Abzeichen: seinen Namen, wie oft es vergeben wurde und das Erlebnis, das es vergibt.
-
-**Eingaben**
-
-| Name         | Typ                              | Pflicht | Details                                                        |
-| ------------ | -------------------------------- | ------- | -------------------------------------------------------------- |
-| Abzeichen-ID | [ID](../../../value-types.md#ID) | Ja      | Die ID des Abzeichens, die Zahl in der Adresse des Abzeichens. |
-
-**Ausgaben**
-
-| Name                                    | Typ                                                   | Details                                                                                                                                                                                                  |
-| --------------------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                                      | [ID](../../../value-types.md#ID)                      | Die ID des Abzeichens. Kann leer sein.                                                                                                                                                                   |
-| Name                                    | [Text](../../../value-types.md#STRING)                | Der Name des Abzeichens. Kann leer sein.                                                                                                                                                                 |
-| Beschreibung                            | [Text](../../../value-types.md#STRING)                | Die Beschreibung des Abzeichens. Kann leer sein.                                                                                                                                                         |
-| Aktiv                                   | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob das Abzeichen verdient werden kann. Kann leer sein.                                                                                                                                                   |
-| Erstellt am                             | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann es erstellt wurde. Kann leer sein.                                                                                                                                                                  |
-| Aktualisiert am                         | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann es zuletzt geändert wurde. Kann leer sein.                                                                                                                                                          |
-| Anzahl Vergaben                         | [Ganzzahl](../../../value-types.md#INTEGER)           | Wie oft das Abzeichen insgesamt vergeben wurde. Kann leer sein.                                                                                                                                          |
-| Vergaben der letzten 24 Stunden         | [Ganzzahl](../../../value-types.md#INTEGER)           | Wie oft das Abzeichen in den letzten 24 Stunden vergeben wurde. Kann leer sein.                                                                                                                          |
-| Gewinnrate                              | [Dezimalzahl](../../../value-types.md#FLOAT)          | Der Anteil der Spieler, die dem Erlebnis beitreten und das Abzeichen verdienen, als Anteil: 0,01 sind 1 Prozent. Kann leer sein.                                                                         |
-| ID des vergebenden Erlebnisses          | [ID](../../../value-types.md#ID)                      | Die Universum-ID des Erlebnisses, das das Abzeichen vergibt. Kann leer sein.                                                                                                                             |
-| Vergebendes Erlebnis                    | [Text](../../../value-types.md#STRING)                | Der Name des Erlebnisses, das das Abzeichen vergibt. Kann leer sein.                                                                                                                                     |
-| Startort-ID des vergebenden Erlebnisses | [ID](../../../value-types.md#ID)                      | Der Startort des Erlebnisses, das das Abzeichen vergibt. Kann leer sein.                                                                                                                                 |
-| Roh-JSON                                | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Details mehrerer Bundles auflisten {#roblox-public-list-bundles-details}
 
 Gibt Details zu den angegebenen bundleIds zurück.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                              |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------ |
-| Bundle-IDs | [Text](../../../value-types.md#STRING) | Ja      | Bundle-IDs. Mehrere Werte werden durch Kommas getrennt. Maximale Länge: 500 Zeichen. |
-
-**Ausgaben**
-
-| Name     | Typ                                                                                                                                 | Details                                                                                                                                                                                                  |
-| -------- | ----------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Einträge | Liste von [Roblox-Katalog-API: Bundle-Detailmodell](../../../value-types.md#roblox-public-RobloxCatalogApiBundleDetailsModel025293) | Einträge.                                                                                                                                                                                                |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                                                                              | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Bundle-Bilder abrufen {#roblox-public-get-bundle-pictures}
 
 Holt die Bilder von einem oder mehreren Avatar-Bundles. Die Bilder kommen im Roh-JSON als Liste namens data.
-
-**Eingaben**
-
-| Name        | Typ                                        | Pflicht | Details                                                                                                                                                  |
-| ----------- | ------------------------------------------ | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bundle-IDs  | [Text](../../../value-types.md#STRING)     | Ja      | Die IDs der Bundles. Trenne mehrere IDs mit Kommas. Maximale Länge: 500 Zeichen.                                                                         |
-| Größe       | [Text](../../../value-types.md#STRING)     | Nein    | Die Bildgröße in Pixeln, zum Beispiel 150x150. Leer: die kleinste Größe, die Roblox anbietet. Erlaubte Werte: `150x150`, `420x420`. Standard: `150x150`. |
-| Format      | [Text](../../../value-types.md#STRING)     | Nein    | Das Dateiformat des Bildes, zum Beispiel Png oder Webp. Leer: Png. Erlaubte Werte: `Png`, `Webp`. Standard: `Png`.                                       |
-| Rundes Bild | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob das Bild rund zugeschnitten wird. Leer: nein.                                                                                                         |
-
-**Ausgaben**
-
-| Name     | Typ                                    | Details                                                                                                                                                                                                  |
-| -------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Roh-JSON | [Text](../../../value-types.md#STRING) | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Bundle-Details auflisten {#roblox-public-list-bundle-details}
 
 Gibt Details zur angegebenen bundleId zurück.
 
-**Eingaben**
-
-| Name      | Typ                              | Pflicht | Details    |
-| --------- | -------------------------------- | ------- | ---------- |
-| Bundle-ID | [ID](../../../value-types.md#ID) | Ja      | Bundle-ID. |
-
-**Ausgaben**
-
-| Name                                                  | Typ                                                   | Details                                                                                                                                                                                                  |
-| ----------------------------------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                                                    | [ID](../../../value-types.md#ID)                      | ID. Kann leer sein.                                                                                                                                                                                      |
-| Name                                                  | [Text](../../../value-types.md#STRING)                | Name. Kann leer sein.                                                                                                                                                                                    |
-| Beschreibung                                          | [Text](../../../value-types.md#STRING)                | Beschreibung. Kann leer sein.                                                                                                                                                                            |
-| Bundle-Typ                                            | [Text](../../../value-types.md#STRING)                | Bundle-Typ. Kann leer sein.                                                                                                                                                                              |
-| Umfärbbar                                             | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ist umfärbbar. Kann leer sein.                                                                                                                                                                           |
-| Ersteller-ID                                          | [ID](../../../value-types.md#ID)                      | Ersteller-ID. Kann leer sein.                                                                                                                                                                            |
-| Erstellername                                         | [Text](../../../value-types.md#STRING)                | Erstellername. Kann leer sein.                                                                                                                                                                           |
-| Erstellertyp                                          | [Text](../../../value-types.md#STRING)                | Erstellertyp. Kann leer sein.                                                                                                                                                                            |
-| Ersteller hat verifiziertes Abzeichen                 | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ersteller hat verifiziertes Abzeichen. Kann leer sein.                                                                                                                                                   |
-| Produkt-ID                                            | [ID](../../../value-types.md#ID)                      | Produkt-ID. Kann leer sein.                                                                                                                                                                              |
-| Produkttyp                                            | [Text](../../../value-types.md#STRING)                | Produkttyp. Kann leer sein.                                                                                                                                                                              |
-| Produkt ist gemeinfrei                                | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Produkt ist gemeinfrei. Kann leer sein.                                                                                                                                                                  |
-| Produkt ist zum Verkauf                               | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Produkt ist zum Verkauf. Kann leer sein.                                                                                                                                                                 |
-| Produktpreis in Robux                                 | [Ganzzahl](../../../value-types.md#INTEGER)           | Produktpreis in Robux. Kann leer sein.                                                                                                                                                                   |
-| Produkt ist kostenlos                                 | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Produkt ist kostenlos. Kann leer sein.                                                                                                                                                                   |
-| Text für fehlenden Produktpreis                       | [Text](../../../value-types.md#STRING)                | Text für fehlenden Produktpreis. Kann leer sein.                                                                                                                                                         |
-| Artikelbeschränkungen                                 | Liste von [Ganzzahl](../../../value-types.md#INTEGER) | Artikelbeschränkungen. Kann leer sein.                                                                                                                                                                   |
-| Sammlerstück-Details: Sammlerstück-ID                 | [Text](../../../value-types.md#STRING)                | Sammlerstück-Details: Sammlerstück-ID. Kann leer sein.                                                                                                                                                   |
-| Sammlerstück-Details: Sammlerprodukt-ID               | [Text](../../../value-types.md#STRING)                | Sammlerstück-Details: Sammlerprodukt-ID. Kann leer sein.                                                                                                                                                 |
-| Sammlerstück-Details: Preis                           | [Ganzzahl](../../../value-types.md#INTEGER)           | Sammlerstück-Details: Preis. Kann leer sein.                                                                                                                                                             |
-| Sammlerstück-Details: niedrigster Preis               | [Ganzzahl](../../../value-types.md#INTEGER)           | Sammlerstück-Details: niedrigster Preis. Kann leer sein.                                                                                                                                                 |
-| Sammlerstück-Details: niedrigster Wiederverkaufspreis | [Ganzzahl](../../../value-types.md#INTEGER)           | Sammlerstück-Details: niedrigster Wiederverkaufspreis. Kann leer sein.                                                                                                                                   |
-| Sammlerstück-Details: Gesamtmenge                     | [Ganzzahl](../../../value-types.md#INTEGER)           | Sammlerstück-Details: Gesamtmenge. Kann leer sein.                                                                                                                                                       |
-| Sammlerstück-Details: verfügbare Einheiten            | [Ganzzahl](../../../value-types.md#INTEGER)           | Sammlerstück-Details: verfügbare Einheiten. Kann leer sein.                                                                                                                                              |
-| Roh-JSON                                              | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Bundle-Empfehlungen auflisten {#roblox-public-list-bundle-recommendations}
 
 Ruft Empfehlungen für ein bestimmtes Bundle ab, eine bundleId von 0 liefert zufällige Bundles - akzeptiert sowohl öffentliche als auch authentifizierte Benutzer.
-
-**Eingaben**
-
-| Name                | Typ                                         | Pflicht | Details                                                               |
-| ------------------- | ------------------------------------------- | ------- | --------------------------------------------------------------------- |
-| Bundle-ID           | [ID](../../../value-types.md#ID)            | Ja      | Bundle-ID.                                                            |
-| Anzahl der Einträge | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Die Anzahl der zurückzugebenden empfohlenen Einträge. Standard: `20`. |
-
-**Ausgaben**
-
-| Name     | Typ                                                                                                                                 | Details                                                                                                                                                                                                  |
-| -------- | ----------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten    | Liste von [Roblox-Katalog-API: Bundle-Detailmodell](../../../value-types.md#roblox-public-RobloxCatalogApiBundleDetailsModel025293) | Daten. Kann leer sein.                                                                                                                                                                                   |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                                                                              | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Katalog-Kategorien auflisten {#roblox-public-list-catalog-categories}
 
 Listet die Kategorien des Roblox-Katalogs mit ihren Asset-Arten auf.
 
-**Ausgaben**
-
-| Name     | Typ                                                                                                | Details                                                                                                                                                                                                  |
-| -------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Einträge | Liste von [Katalog-Kategorie](../../../value-types.md#roblox-public-RobloxCatalogApiCategoryModel) | Die Einträge dieser Seite.                                                                                                                                                                               |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                                             | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Aktuelle Version des Roblox-Clients abrufen (v1) {#roblox-public-get-client-version-v1}
 
 Der ältere Aufruf für die aktuelle Version eines Roblox-Programms, zum Beispiel WindowsPlayer oder WindowsStudio.
-
-**Eingaben**
-
-| Name     | Typ                                    | Pflicht | Details                                                                            |
-| -------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------------- |
-| Programm | [Text](../../../value-types.md#STRING) | Ja      | Das Programm, zum Beispiel WindowsPlayer, WindowsStudio, MacPlayer oder MacStudio. |
-
-**Ausgaben**
-
-| Name                   | Typ                                        | Details                                                                                                                                                                                                  |
-| ---------------------- | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Version                | [Text](../../../value-types.md#STRING)     | Die aktuelle Version, zum Beispiel version-0123456789abcdef. Kann leer sein.                                                                                                                             |
-| Versionsnummer         | [Text](../../../value-types.md#STRING)     | Die Version als Zahlen, zum Beispiel 0.600.0.6000123. Kann leer sein.                                                                                                                                    |
-| Installer-Version      | [Text](../../../value-types.md#STRING)     | Die Version des Installers. Kann leer sein.                                                                                                                                                              |
-| Nächste Versionsnummer | [Text](../../../value-types.md#STRING)     | Die Version, die als Nächstes ausgerollt wird. Leer, wenn keine. Kann leer sein.                                                                                                                         |
-| Nächste Version        | [Text](../../../value-types.md#STRING)     | Die Version, die als Nächstes ausgerollt wird. Leer, wenn keine. Kann leer sein.                                                                                                                         |
-| Update erforderlich    | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob Roblox alle zum Update zwingt. Kann leer sein.                                                                                                                                                        |
-| Roh-JSON               | [Text](../../../value-types.md#STRING)     | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Liste der Länder und Regionen nach lokalisiertem Namen sortiert abrufen {#roblox-public-list-country-regions}
 
 Liste der Länder und Regionen nach lokalisiertem Namen sortiert abrufen
 
-**Eingaben**
-
-| Name          | Typ                                    | Pflicht | Details        |
-| ------------- | -------------------------------------- | ------- | -------------- |
-| Gebietsschema | [Text](../../../value-types.md#STRING) | Nein    | Gebietsschema. |
-
-**Ausgaben**
-
-| Name                          | Typ                                                                                                            | Details                                                                                                                                                                                                  |
-| ----------------------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Liste der Länder und Regionen | Liste von [Roblox-Locale-API: Land/Region](../../../value-types.md#roblox-public-RobloxLocaleApiCountryRegion) | Liste der unterstützten Länder und Regionen. Bei einem Fehler ist sie leer. Kann leer sein.                                                                                                              |
-| Roh-JSON                      | [Text](../../../value-types.md#STRING)                                                                         | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Entwicklerprodukt-Symbole abrufen {#roblox-public-get-developer-product-icons}
 
 Holt die Symbolbilder von einem oder mehreren Entwicklerprodukten. Die Bilder kommen im Roh-JSON als Liste namens data.
-
-**Eingaben**
-
-| Name                  | Typ                                        | Pflicht | Details                                                                                                                                                  |
-| --------------------- | ------------------------------------------ | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Entwicklerprodukt-IDs | [Text](../../../value-types.md#STRING)     | Ja      | Die IDs der Entwicklerprodukte. Trenne mehrere IDs mit Kommas. Maximale Länge: 500 Zeichen.                                                              |
-| Größe                 | [Text](../../../value-types.md#STRING)     | Nein    | Die Bildgröße in Pixeln, zum Beispiel 150x150. Leer: die kleinste Größe, die Roblox anbietet. Erlaubte Werte: `150x150`, `420x420`. Standard: `150x150`. |
-| Format                | [Text](../../../value-types.md#STRING)     | Nein    | Das Dateiformat des Bildes, zum Beispiel Png oder Webp. Leer: Png. Erlaubte Werte: `Png`, `Webp`. Standard: `Png`.                                       |
-| Rundes Bild           | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob das Bild rund zugeschnitten wird. Leer: nein.                                                                                                         |
-
-**Ausgaben**
-
-| Name     | Typ                                    | Details                                                                                                                                                                                                  |
-| -------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Roh-JSON | [Text](../../../value-types.md#STRING) | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Anzeigenamen-Validierung abrufen {#roblox-public-get-display-names-validate}
 
 Validiert einen Anzeigenamen für einen neuen Benutzer.
 
-**Eingaben**
-
-| Name         | Typ                                                   | Pflicht | Details                               |
-| ------------ | ----------------------------------------------------- | ------- | ------------------------------------- |
-| Anzeigename  | [Text](../../../value-types.md#STRING)                | Ja      | Der Anzeigename.                      |
-| Geburtsdatum | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Ja      | Das Geburtsdatum des neuen Benutzers. |
-
-**Ausgaben**
-
-| Name     | Typ                                    | Details                                                                                                                                                                                                  |
-| -------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Roh-JSON | [Text](../../../value-types.md#STRING) | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Favorisierte Assets eines Benutzers auflisten {#roblox-public-list-favorites-user-favorite-assets}
 
 Listet die Marketplace-Assets auf, die ein bestimmter Benutzer mit der angegebenen assetTypeId favorisiert hat.
-
-**Eingaben**
-
-| Name               | Typ                                         | Pflicht | Details                                                                                                  |
-| ------------------ | ------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------- |
-| Benutzer-ID        | [ID](../../../value-types.md#ID)            | Ja      | Benutzer-ID.                                                                                             |
-| Asset-Typ-ID       | [ID](../../../value-types.md#ID)            | Ja      | Asset-Typ-ID.                                                                                            |
-| Limit              | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Die Anzahl der Ergebnisse pro Anfrage. Standard: `10`.                                                   |
-| Cursor             | [Text](../../../value-types.md#STRING)      | Nein    | Der Cursor für die vorherige oder nächste Seite.                                                         |
-| Sortierreihenfolge | [Text](../../../value-types.md#STRING)      | Nein    | Die Reihenfolge, in der die Ergebnisse sortiert werden. Erlaubte Werte: `Asc`, `Desc`. Standard: `Desc`. |
-
-**Ausgaben**
-
-| Name                        | Typ                                                                                                                                                                   | Details                                                                                                                                                                                                  |
-| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Cursor der vorherigen Seite | [Text](../../../value-types.md#STRING)                                                                                                                                | Cursor der vorherigen Seite. Kann leer sein.                                                                                                                                                             |
-| Cursor der nächsten Seite   | [Text](../../../value-types.md#STRING)                                                                                                                                | Cursor der nächsten Seite. Kann leer sein.                                                                                                                                                               |
-| Daten                       | Liste von [Roblox-Katalog-API: Eintrag der detaillierten Katalogsuchantwort](../../../value-types.md#roblox-public-RobloxCatalogApiCatalogSearchDetailedResponseItem) | Daten. Kann leer sein.                                                                                                                                                                                   |
-| Roh-JSON                    | [Text](../../../value-types.md#STRING)                                                                                                                                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Ruft das hervorgehobene Event einer Gruppe ab {#roblox-public-get-featured-content-event}
 
 Ruft das hervorgehobene Event einer Gruppe ab
 
-**Eingaben**
-
-| Name       | Typ                              | Pflicht | Details         |
-| ---------- | -------------------------------- | ------- | --------------- |
-| Gruppen-ID | [ID](../../../value-types.md#ID) | Ja      | Die Gruppen-ID. |
-
-**Ausgaben**
-
-| Name       | Typ                                    | Details                                                                                                                                                                                                  |
-| ---------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Gruppen-ID | [ID](../../../value-types.md#ID)       | Gruppen-ID. Kann leer sein.                                                                                                                                                                              |
-| Inhaltstyp | [Text](../../../value-types.md#STRING) | Inhaltstyp. Kann leer sein.                                                                                                                                                                              |
-| Inhalts-ID | [Text](../../../value-types.md#STRING) | Inhalts-ID. Kann leer sein.                                                                                                                                                                              |
-| Roh-JSON   | [Text](../../../value-types.md#STRING) | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Game-Pass-Symbole abrufen {#roblox-public-get-game-pass-icons}
 
 Holt die Symbolbilder von einem oder mehreren Game Passes. Die Bilder kommen im Roh-JSON als Liste namens data.
-
-**Eingaben**
-
-| Name          | Typ                                        | Pflicht | Details                                                                                                                                       |
-| ------------- | ------------------------------------------ | ------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Game-Pass-IDs | [Text](../../../value-types.md#STRING)     | Ja      | Die IDs der Game Passes. Trenne mehrere IDs mit Kommas. Maximale Länge: 500 Zeichen.                                                          |
-| Größe         | [Text](../../../value-types.md#STRING)     | Nein    | Die Bildgröße in Pixeln, zum Beispiel 150x150. Leer: die kleinste Größe, die Roblox anbietet. Erlaubte Werte: `150x150`. Standard: `150x150`. |
-| Format        | [Text](../../../value-types.md#STRING)     | Nein    | Das Dateiformat des Bildes, zum Beispiel Png oder Webp. Leer: Png. Erlaubte Werte: `Png`, `Webp`. Standard: `Png`.                            |
-| Rundes Bild   | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob das Bild rund zugeschnitten wird. Leer: nein.                                                                                              |
-
-**Ausgaben**
-
-| Name     | Typ                                    | Details                                                                                                                                                                                                  |
-| -------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Roh-JSON | [Text](../../../value-types.md#STRING) | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Spielstart-Informationen abrufen {#roblox-public-get-game-start-info}
 
 Der Server ruft dies beim Start des Spielservers auf, um allgemeine Informationen über das Universe anzufordern. Dies ist Version 1.1 und gibt einen Eintrag aus der Auswahl UniverseAvatarType zurück. Im gemischten Modus kann dies unzuverlässige Ergebnisse liefern.
 
-**Eingaben**
-
-| Name            | Typ                              | Pflicht | Details          |
-| --------------- | -------------------------------- | ------- | ---------------- |
-| Universe-ID     | [ID](../../../value-types.md#ID) | Ja      | Universe-ID.     |
-| Roblox-Place-ID | [ID](../../../value-types.md#ID) | Nein    | Roblox-Place-ID. |
-
-**Ausgaben**
-
-| Name                                                | Typ                                                                                                                                                                                                | Details                                                                                                                                                                                                  |
-| --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spiel-Avatar-Typ                                    | [Text](../../../value-types.md#STRING)                                                                                                                                                             | Avatar-Typ. Kann leer sein.                                                                                                                                                                              |
-| Eigene Animationen erlauben                         | [Text](../../../value-types.md#STRING)                                                                                                                                                             | Eigene Animationen aktiviert. Kann leer sein.                                                                                                                                                            |
-| Kollisionstyp des Universe-Avatars                  | [Text](../../../value-types.md#STRING)                                                                                                                                                             | Kollisionstyp für das Universe. Kann leer sein.                                                                                                                                                          |
-| Körpertyp des Universe-Avatars                      | [Text](../../../value-types.md#STRING)                                                                                                                                                             | Körpertyp für das Universe. Kann leer sein.                                                                                                                                                              |
-| Gelenkpositionierungstyp                            | [Text](../../../value-types.md#STRING)                                                                                                                                                             | Gelenkpositionierungstyp. Kann leer sein.                                                                                                                                                                |
-| Nachricht                                           | [Text](../../../value-types.md#STRING)                                                                                                                                                             | Nachricht. Kann leer sein.                                                                                                                                                                               |
-| Minimale Höhenskalierung des Universe-Avatars       | [Dezimalzahl](../../../value-types.md#FLOAT)                                                                                                                                                       | Minimale Höhenskalierung des Universe-Avatars. Kann leer sein.                                                                                                                                           |
-| Minimale Breitenskalierung des Universe-Avatars     | [Dezimalzahl](../../../value-types.md#FLOAT)                                                                                                                                                       | Minimale Breitenskalierung des Universe-Avatars. Kann leer sein.                                                                                                                                         |
-| Minimale Kopfskalierung des Universe-Avatars        | [Dezimalzahl](../../../value-types.md#FLOAT)                                                                                                                                                       | Minimale Kopfskalierung des Universe-Avatars. Kann leer sein.                                                                                                                                            |
-| Minimale Tiefenskalierung des Universe-Avatars      | [Dezimalzahl](../../../value-types.md#FLOAT)                                                                                                                                                       | Minimale Tiefenskalierung des Universe-Avatars. Kann leer sein.                                                                                                                                          |
-| Minimale Proportionsskalierung des Universe-Avatars | [Dezimalzahl](../../../value-types.md#FLOAT)                                                                                                                                                       | Minimale Proportionsskalierung des Universe-Avatars. Kann leer sein.                                                                                                                                     |
-| Minimale Körpertyp-Skalierung des Universe-Avatars  | [Dezimalzahl](../../../value-types.md#FLOAT)                                                                                                                                                       | Minimale Körpertyp-Skalierung des Universe-Avatars. Kann leer sein.                                                                                                                                      |
-| Maximale Höhenskalierung des Universe-Avatars       | [Dezimalzahl](../../../value-types.md#FLOAT)                                                                                                                                                       | Maximale Höhenskalierung des Universe-Avatars. Kann leer sein.                                                                                                                                           |
-| Maximale Breitenskalierung des Universe-Avatars     | [Dezimalzahl](../../../value-types.md#FLOAT)                                                                                                                                                       | Maximale Breitenskalierung des Universe-Avatars. Kann leer sein.                                                                                                                                         |
-| Maximale Kopfskalierung des Universe-Avatars        | [Dezimalzahl](../../../value-types.md#FLOAT)                                                                                                                                                       | Maximale Kopfskalierung des Universe-Avatars. Kann leer sein.                                                                                                                                            |
-| Maximale Tiefenskalierung des Universe-Avatars      | [Dezimalzahl](../../../value-types.md#FLOAT)                                                                                                                                                       | Maximale Tiefenskalierung des Universe-Avatars. Kann leer sein.                                                                                                                                          |
-| Maximale Proportionsskalierung des Universe-Avatars | [Dezimalzahl](../../../value-types.md#FLOAT)                                                                                                                                                       | Maximale Proportionsskalierung des Universe-Avatars. Kann leer sein.                                                                                                                                     |
-| Maximale Körpertyp-Skalierung des Universe-Avatars  | [Dezimalzahl](../../../value-types.md#FLOAT)                                                                                                                                                       | Maximale Körpertyp-Skalierung des Universe-Avatars. Kann leer sein.                                                                                                                                      |
-| Asset-Überschreibungen des Universe-Avatars         | Liste von [Roblox-Avatar-API-Modelle: Antwortmodell zur Universe-Avatar-Asset-Überschreibung](../../../value-types.md#roblox-public-RobloxApiAvatarModelsUniverseAvatarAssetOverrideResponseModel) | Asset-Überschreibungen für das Universe. Kann leer sein.                                                                                                                                                 |
-| Moderationsstatus                                   | [Text](../../../value-types.md#STRING)                                                                                                                                                             | Moderationsstatus. Kann leer sein.                                                                                                                                                                       |
-| Roh-JSON                                            | [Text](../../../value-types.md#STRING)                                                                                                                                                             | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Spiel-Thumbnails und Spielbilder auflisten {#roblox-public-list-game-thumbnails-game-images}
 
 Ruft die IDs der lokalisierten Bilder in allen Sprachen für ein Spiel ab.
-
-**Eingaben**
-
-| Name     | Typ                                         | Pflicht | Details                      |
-| -------- | ------------------------------------------- | ------- | ---------------------------- |
-| Spiel-ID | [ID](../../../value-types.md#ID)            | Ja      | Die Spiel-Kennung.           |
-| Breite   | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Die Breite. Standard: `768`. |
-| Höhe     | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Die Höhe. Standard: `432`.   |
-
-**Ausgaben**
-
-| Name     | Typ                                                                                                                                                                                         | Details                                                                                                                                                                                                  |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten    | Liste von [Roblox-Spiel-Internationalisierungs-API: Antwort auf Spiel-Thumbnails abrufen](../../../value-types.md#roblox-public-RobloxGameInternationalizationApiGetGameThumbnailsResponse) | Daten. Kann leer sein.                                                                                                                                                                                   |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                                                                                                                                      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Ruft eine Liste mit Produktinformationen von Spielen ab, die zum Kauf eines Spiels verwendet werden {#roblox-public-get-games-games-product-info}
 
 Ruft eine Liste mit Produktinformationen von Spielen ab, die zum Kauf eines Spiels verwendet werden
 
-**Eingaben**
-
-| Name         | Typ                                    | Pflicht | Details                                                                                                                             |
-| ------------ | -------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Universe-IDs | [Text](../../../value-types.md#STRING) | Ja      | Eine Liste von Universe-IDs. Maximal 100 IDs sind erlaubt. Mehrere Werte werden durch Kommas getrennt. Maximale Länge: 500 Zeichen. |
-
-**Ausgaben**
-
-| Name     | Typ                                                                                                                                                       | Details                                                                                                                                                                                                  |
-| -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten    | Liste von [Roblox-Games-API-Modelle Antwort: Spielprodukt-Antwort](../../../value-types.md#roblox-public-RobloxGamesApiModelsResponseGameProductResponse) | Daten. Kann leer sein.                                                                                                                                                                                   |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                                                                                                    | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Prüfen, ob Erlebnisse spielbar sind {#roblox-public-check-experience-playability}
 
 Sagt für ein oder mehrere Erlebnisse, ob der Eigentümer des Schlüssels sie spielen könnte und warum nicht, wenn es nicht geht.
-
-**Eingaben**
-
-| Name          | Typ                                    | Pflicht | Details                                                                                       |
-| ------------- | -------------------------------------- | ------- | --------------------------------------------------------------------------------------------- |
-| Universum-IDs | [Text](../../../value-types.md#STRING) | Ja      | Die Universum-IDs der Erlebnisse. Trenne mehrere IDs mit Kommas. Maximale Länge: 500 Zeichen. |
-
-**Ausgaben**
-
-| Name     | Typ                                                                                                                   | Details                                                                                                                                                                                                  |
-| -------- | --------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Einträge | Liste von [Spielbarkeit](../../../value-types.md#roblox-public-RobloxGamesApiModelsResponsePlayabilityStatusResponse) | Die Einträge dieser Seite.                                                                                                                                                                               |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                                                                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Thumbnails mehrerer Spiele auflisten {#roblox-public-list-games-multiget-thumbnails}
 
 Ruft Thumbnail-URLs von Spielen für eine Liste von Universe-IDs ab.
 
-**Eingaben**
-
-| Name                | Typ                                         | Pflicht | Details                                                                                                                                |
-| ------------------- | ------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Universe-IDs        | [Text](../../../value-types.md#STRING)      | Ja      | Kommagetrennte Liste von Universe-IDs. Mehrere Werte werden durch Kommas getrennt. Maximale Länge: 500 Zeichen.                        |
-| Anzahl pro Universe | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Maximale Anzahl der Thumbnails, die pro Universe zurückgegeben werden. Standard: `1`.                                                  |
-| Standardwerte       | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | true, wenn Standardwerte (falls vorhanden) zurückgegeben werden sollen, wenn keine Medien existieren. Standard: Ja.                    |
-| Größe               | [Text](../../../value-types.md#STRING)      | Nein    | Die Thumbnail-Größe im Format BreitexHöhe. Erlaubte Werte: `768x432`, `576x324`, `480x270`, `384x216`, `256x144`. Standard: `768x432`. |
-| Format              | [Text](../../../value-types.md#STRING)      | Nein    | Das Thumbnail-Format. Erlaubte Werte: `Png`, `Jpeg`, `Webp`. Standard: `Png`.                                                          |
-| Ist kreisförmig     | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Der Ausgabeparameter für kreisförmige Thumbnails, true oder false.                                                                     |
-
-**Ausgaben**
-
-| Name     | Typ                                    | Details                                                                                                                                                                                                  |
-| -------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Roh-JSON | [Text](../../../value-types.md#STRING) | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Spiel-Empfehlungen basierend auf einem bestimmten Universe abrufen {#roblox-public-get-games-recommendations-game}
 
 Spiel-Empfehlungen basierend auf einem bestimmten Universe abrufen
-
-**Eingaben**
-
-| Name                          | Typ                                         | Pflicht | Details                                                                                                                                                                                       |
-| ----------------------------- | ------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Universe-ID                   | [ID](../../../value-types.md#ID)            | Ja      | Das Universe, auf dem die Empfehlungen basieren.                                                                                                                                              |
-| Paginierungsschlüssel         | [Text](../../../value-types.md#STRING)      | Ja      | Der Schlüssel einer Seite, der den Startzeilenindex und alle weiteren zur Datenabfrage nötigen Informationen enthält. Dieser Parameter wird für die erste Seite normalerweise nicht benötigt. |
-| Maximale Zeilenanzahl         | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die angeforderte Anzahl an Zeilen.                                                                                                                                                            |
-| Gekürzte Ergebnisse aktiviert | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ja      | Gekürzte Ergebnisse.                                                                                                                                                                          |
-
-**Ausgaben**
-
-| Name                           | Typ                                                                                                                                                   | Details                                                                                                                                                                                                  |
-| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spiele                         | Liste von [Roblox-Games-API-Modelle Antwort: Spielantwortmodell](../../../value-types.md#roblox-public-RobloxGamesApiModelsResponseGameResponseModel) | Die empfohlenen Spiele. Kann leer sein.                                                                                                                                                                  |
-| Nächster Paginierungsschlüssel | [Text](../../../value-types.md#STRING)                                                                                                                | Der Paginierungsschlüssel für die Abfrage der nächsten Seite. Er ist leer, wenn es keine weiteren Daten gibt. Kann leer sein.                                                                            |
-| Roh-JSON                       | [Text](../../../value-types.md#STRING)                                                                                                                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Server eines Ortes auflisten {#roblox-public-list-public-servers}
 
 Listet die laufenden Server eines Ortes mit Spielerzahl und Ping auf. Nutze 0 für öffentliche Server. Roblox sagt nicht, wie oft sich diese Liste aktualisiert.
 
-**Eingaben**
-
-| Name                    | Typ                                         | Pflicht | Details                                                                       |
-| ----------------------- | ------------------------------------------- | ------- | ----------------------------------------------------------------------------- |
-| Orts-ID                 | [ID](../../../value-types.md#ID)            | Ja      | Die ID des Ortes, die Zahl in der Adresse des Spiels.                         |
-| Server-Art              | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Art des Servers. Nutze 0 für öffentliche Server.                          |
-| Sortierung              | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | 1 für die kleinsten Server zuerst, 2 für die vollsten zuerst. Leer: 2.        |
-| Anzahl                  | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse pro Seite. Roblox erlaubt 10, 25, 50 oder 100. Leer: 10. |
-| Nächste Seite           | [Text](../../../value-types.md#STRING)      | Nein    | Die Ausgabe Nächste Seite des vorigen Aufrufs. Leer: die erste Seite.         |
-| Volle Server ausblenden | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Ob Server ohne freien Platz ausgelassen werden. Leer: nein. Standard: Nein.   |
-
-**Ausgaben**
-
-| Name            | Typ                                                                                                    | Details                                                                                                                                                                                                  |
-| --------------- | ------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Vorherige Seite | [Text](../../../value-types.md#STRING)                                                                 | Gib das an den nächsten Aufruf weiter, um eine Seite zurückzugehen. Leer auf der ersten Seite. Kann leer sein.                                                                                           |
-| Nächste Seite   | [Text](../../../value-types.md#STRING)                                                                 | Gib das an den nächsten Aufruf weiter, um die nächste Seite zu bekommen. Leer auf der letzten Seite. Kann leer sein.                                                                                     |
-| Ergebnisse      | Liste von [Server](../../../value-types.md#roblox-public-PublicServerBrowserServiceGameServerResponse) | Die Ergebnisse dieser Seite. Kann leer sein.                                                                                                                                                             |
-| Roh-JSON        | [Text](../../../value-types.md#STRING)                                                                 | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Favoritenzahl eines Erlebnisses abrufen {#roblox-public-get-experience-favorite-count}
 
 Liest, wie viele Spieler ein Erlebnis zum Favoriten gemacht haben.
-
-**Eingaben**
-
-| Name         | Typ                              | Pflicht | Details                                                                                     |
-| ------------ | -------------------------------- | ------- | ------------------------------------------------------------------------------------------- |
-| Universum-ID | [ID](../../../value-types.md#ID) | Ja      | Die Universum-ID des Erlebnisses. Du bekommst sie aus der Orts-ID mit Universum-ID abrufen. |
-
-**Ausgaben**
-
-| Name      | Typ                                         | Details                                                                                                                                                                                                  |
-| --------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Favoriten | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Spieler es zum Favoriten gemacht haben. Kann leer sein.                                                                                                                                        |
-| Roh-JSON  | [Text](../../../value-types.md#STRING)      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Spielmedien abrufen {#roblox-public-get-game-media}
 
 Verwende stattdessen https://games.roblox.com/v2/games/\{universeId\}/media
 
-**Eingaben**
-
-| Name        | Typ                              | Pflicht | Details                                                        |
-| ----------- | -------------------------------- | ------- | -------------------------------------------------------------- |
-| Universe-ID | [ID](../../../value-types.md#ID) | Ja      | Die ID des Universe, von dem die Mediendaten abgerufen werden. |
-
-**Ausgaben**
-
-| Name     | Typ                                                                                                                                               | Details                                                                                                                                                                                                  |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten    | Liste von [Roblox-Games-API-Modelle Antwort: Spielmedieneintrag](../../../value-types.md#roblox-public-RobloxGamesApiModelsResponseGameMediaItem) | Daten. Kann leer sein.                                                                                                                                                                                   |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                                                                                            | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Erlebnis-Screenshots abrufen {#roblox-public-get-experience-thumbnails}
 
 Holt die Screenshots eines Erlebnisses über ihre Vorschaubild-IDs. Die Bilder kommen im Roh-JSON als Liste namens data.
-
-**Eingaben**
-
-| Name             | Typ                                        | Pflicht | Details                                                                                                                                                                                   |
-| ---------------- | ------------------------------------------ | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Universum-ID     | [ID](../../../value-types.md#ID)           | Ja      | Die Universum-ID des Erlebnisses. Du bekommst sie aus der Orts-ID mit Universum-ID abrufen.                                                                                               |
-| Vorschaubild-IDs | [Text](../../../value-types.md#STRING)     | Ja      | Die IDs der Screenshots. Trenne mehrere IDs mit Kommas. Maximale Länge: 500 Zeichen.                                                                                                      |
-| Größe            | [Text](../../../value-types.md#STRING)     | Nein    | Die Bildgröße in Pixeln, zum Beispiel 150x150. Leer: die kleinste Größe, die Roblox anbietet. Erlaubte Werte: `768x432`, `576x324`, `480x270`, `384x216`, `256x144`. Standard: `768x432`. |
-| Format           | [Text](../../../value-types.md#STRING)     | Nein    | Das Dateiformat des Bildes, zum Beispiel Png oder Webp. Leer: Png. Erlaubte Werte: `Png`, `Jpeg`, `Webp`. Standard: `Png`.                                                                |
-| Rundes Bild      | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob das Bild rund zugeschnitten wird. Leer: nein.                                                                                                                                          |
-
-**Ausgaben**
-
-| Name     | Typ                                    | Details                                                                                                                                                                                                  |
-| -------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Roh-JSON | [Text](../../../value-types.md#STRING) | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Spielvorlagen auflisten {#roblox-public-list-gametemplates}
 
 Vorlagen können sich ohne Vorankündigung ändern. Die Sortierreihenfolge der Vorlagen wird von Roblox festgelegt.
 
-**Ausgaben**
-
-| Name     | Typ                                                                                                                                        | Details                                                                                                                                                                                                  |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten    | Liste von [Roblox-API Develop-Modelle: Spielvorlagenmodell](../../../value-types.md#roblox-public-RobloxApiDevelopModelsGameTemplateModel) | Daten. Kann leer sein.                                                                                                                                                                                   |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                                                                                     | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Ruft kontextbezogene Informationen zur Gruppenkonfiguration ab {#roblox-public-get-groups-configuration-metadata}
 
 Ruft kontextbezogene Informationen zur Gruppenkonfiguration ab
-
-**Ausgaben**
-
-| Name                                                                               | Typ                                         | Details                                                                                                                                                                                                  |
-| ---------------------------------------------------------------------------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Gruppenkonfiguration: maximale Länge des Namens                                    | [Ganzzahl](../../../value-types.md#INTEGER) | Die maximale Länge eines Gruppennamens. Kann leer sein.                                                                                                                                                  |
-| Gruppenkonfiguration: maximale Länge der Beschreibung                              | [Ganzzahl](../../../value-types.md#INTEGER) | Die maximale Länge einer Gruppenbeschreibung. Kann leer sein.                                                                                                                                            |
-| Gruppenkonfiguration: maximale Dateigröße des Icons in MB                          | [Ganzzahl](../../../value-types.md#INTEGER) | Die maximale Dateigröße des Gruppen-Icons in Megabyte. Kann leer sein.                                                                                                                                   |
-| Gruppenkonfiguration: maximale Dateigröße des Titelbilds in MB                     | [Ganzzahl](../../../value-types.md#INTEGER) | Die maximale Dateigröße des Gruppen-Titelbilds in Megabyte. Kann leer sein.                                                                                                                              |
-| Gruppenkonfiguration: gültige Abmessungen des Titelbilds                           | [Text](../../../value-types.md#STRING)      | Die gültigen Abmessungen des Gruppen-Titelbilds im CSV-Format. Kann leer sein.                                                                                                                           |
-| Gruppenkonfiguration: Kosten                                                       | [Ganzzahl](../../../value-types.md#INTEGER) | Die Kosten für den Kauf einer Gruppe. Kann leer sein.                                                                                                                                                    |
-| Gruppenkonfiguration: verwendet Zwei-Schritt-Webview-Komponente                    | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob das Frontend die 2sv-Webview-Komponente verwenden soll (statt des eingebauten 2sv-Popups) Kann leer sein.                                                                                             |
-| Konfiguration wiederkehrender Auszahlungen: maximale Anzahl an Auszahlungspartnern | [Ganzzahl](../../../value-types.md#INTEGER) | Die maximale Anzahl an Partnern für wiederkehrende Auszahlungen. Kann leer sein.                                                                                                                         |
-| Rollenkonfiguration: maximale Länge des Namens                                     | [Ganzzahl](../../../value-types.md#INTEGER) | Die maximale Länge eines Rollennamens. Kann leer sein.                                                                                                                                                   |
-| Rollenkonfiguration: maximale Länge der Beschreibung                               | [Ganzzahl](../../../value-types.md#INTEGER) | Die maximale Länge einer Rollenbeschreibung. Kann leer sein.                                                                                                                                             |
-| Rollenkonfiguration: Limit                                                         | [Ganzzahl](../../../value-types.md#INTEGER) | Die maximale Anzahl an Rollen in einer Gruppe. Kann leer sein.                                                                                                                                           |
-| Rollenkonfiguration: Kosten                                                        | [Ganzzahl](../../../value-types.md#INTEGER) | Die Kosten für den Kauf einer Rolle. Kann leer sein.                                                                                                                                                     |
-| Rollenkonfiguration: minimaler Rang                                                | [Ganzzahl](../../../value-types.md#INTEGER) | Der minimale Rang, den eine Rolle haben kann. Kann leer sein.                                                                                                                                            |
-| Rollenkonfiguration: maximaler Rang                                                | [Ganzzahl](../../../value-types.md#INTEGER) | Der maximale Rang, den eine Rolle haben kann. Kann leer sein.                                                                                                                                            |
-| Konfiguration der Gruppenumbenennung: Kosten                                       | [Ganzzahl](../../../value-types.md#INTEGER) | Die Kosten für die Umbenennung einer Gruppe. Kann leer sein.                                                                                                                                             |
-| Konfiguration der Gruppenumbenennung: Wartezeit in Tagen                           | [Ganzzahl](../../../value-types.md#INTEGER) | Die Wartezeit für Gruppenumbenennungen in Tagen. Kann leer sein.                                                                                                                                         |
-| Konfiguration der Gruppenumbenennung: Wartezeit nach Eigentümerwechsel in Tagen    | [Ganzzahl](../../../value-types.md#INTEGER) | Die Wartezeit nach einem Eigentümerwechsel für Gruppenumbenennungen in Tagen. Kann leer sein.                                                                                                            |
-| Premium-Auszahlungen aktiviert                                                     | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Die Konfiguration der Premium-Auszahlungen wird auf der Seite Gruppen-Umsatzübersicht angezeigt. Kann leer sein.                                                                                         |
-| Richtlinie für Standardemblem aktiviert                                            | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Wenn true, sind die von GUAC verwalteten Richtlinien für Standard-Gruppenembleme aktiviert. Wenn false, sind sie nicht aktiviert. Kann leer sein.                                                        |
-| Roh-JSON                                                                           | [Text](../../../value-types.md#STRING)      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Gruppen-Metadaten abrufen {#roblox-public-get-groups-metadata}
 
 Ruft kontextbezogene Informationen zu Gruppen ab: maximale Anzahl an Gruppen, in denen ein Benutzer Mitglied sein kann, aktuelle Anzahl der Gruppen, in denen ein Benutzer Mitglied ist, und ob bestimmte Funktionen je nach Gerätetyp ein- oder ausgeblendet werden.
 
-**Ausgaben**
-
-| Name                                      | Typ                                         | Details                                                                                                                                                                                                  |
-| ----------------------------------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Gruppenlimit                              | [Ganzzahl](../../../value-types.md#INTEGER) | Das Gruppenlimit des Benutzers durch seine Builders-Club-Mitgliedschaft. Kann leer sein.                                                                                                                 |
-| Aktuelle Gruppenanzahl                    | [Ganzzahl](../../../value-types.md#INTEGER) | Die aktuelle Anzahl der Gruppenmitgliedschaften des Benutzers. Kann leer sein.                                                                                                                           |
-| Maximale Länge des Gruppenstatus          | [Ganzzahl](../../../value-types.md#INTEGER) | Die maximale Länge eines Gruppenstatus. Kann leer sein.                                                                                                                                                  |
-| Profilgruppen ausgeblendet                | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Wenn true, wird die Gruppenvitrine nicht in Benutzerprofilen angezeigt. Wenn false, wird die Gruppenvitrine in Benutzerprofilen angezeigt. Kann leer sein.                                               |
-| Richtlinie für Gruppendetails aktiviert   | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Wenn true, beachten die Gruppendetails die GUAC-Richtlinien für Gruppendetails. Wenn false, beachten sie die GUAC-Richtlinien nicht. Kann leer sein.                                                     |
-| Frühere Gruppennamen anzeigen             | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob frühere Namen dieser Gruppe angezeigt werden sollen. Kann leer sein.                                                                                                                                  |
-| Gruppensperren aktiviert                  | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob Gruppensperren aktiviert sind. Kann leer sein.                                                                                                                                                        |
-| Kann Gruppenbenachrichtigungen aktivieren | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob Gruppenbenachrichtigungen aktiviert werden können. Kann leer sein.                                                                                                                                    |
-| Roh-JSON                                  | [Text](../../../value-types.md#STRING)      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Gruppen suchen {#roblox-public-search-groups}
 
 Sucht öffentliche Gruppen über ein Stichwort und liefert Mitgliederzahl und Eigentümer jeder Gruppe.
-
-**Eingaben**
-
-| Name                          | Typ                                         | Pflicht | Details                                                                                       |
-| ----------------------------- | ------------------------------------------- | ------- | --------------------------------------------------------------------------------------------- |
-| Stichwort                     | [Text](../../../value-types.md#STRING)      | Ja      | Der Text, nach dem gesucht wird.                                                              |
-| Genaue Übereinstimmung zuerst | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Ob eine Gruppe mit genau diesem Namen zuerst kommt. Leer: nein. Standard: Nein.               |
-| Anzahl                        | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse pro Seite. Roblox erlaubt 10, 25, 50 oder 100. Leer: 10. Standard: `10`. |
-| Nächste Seite                 | [Text](../../../value-types.md#STRING)      | Nein    | Die Ausgabe Nächste Seite des vorigen Aufrufs. Leer: die erste Seite.                         |
-
-**Ausgaben**
-
-| Name              | Typ                                                                                                       | Details                                                                                                                                                                                                  |
-| ----------------- | --------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Stichwort         | [Text](../../../value-types.md#STRING)                                                                    | Das Stichwort, nach dem gesucht wurde. Kann leer sein.                                                                                                                                                   |
-| Treffer insgesamt | [Ganzzahl](../../../value-types.md#INTEGER)                                                               | Wie viele Gruppen insgesamt gepasst haben. Kann leer sein.                                                                                                                                               |
-| Vorherige Seite   | [Text](../../../value-types.md#STRING)                                                                    | Gib das an den nächsten Aufruf weiter, um eine Seite zurückzugehen. Leer auf der ersten Seite. Kann leer sein.                                                                                           |
-| Nächste Seite     | [Text](../../../value-types.md#STRING)                                                                    | Gib das an den nächsten Aufruf weiter, um die nächste Seite zu bekommen. Leer auf der letzten Seite. Kann leer sein.                                                                                     |
-| Ergebnisse        | Liste von [Gruppen-Treffer](../../../value-types.md#roblox-public-RobloxGroupsApiGroupSearchResponseItem) | Die Ergebnisse dieser Seite. Kann leer sein.                                                                                                                                                             |
-| Roh-JSON          | [Text](../../../value-types.md#STRING)                                                                    | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Gruppen über den Namen finden {#roblox-public-find-groups-by-name}
 
 Schlägt Gruppen über ihren Namen nach. Eine genaue Übereinstimmung kommt zuerst.
 
-**Eingaben**
-
-| Name        | Typ                                    | Pflicht | Details                            |
-| ----------- | -------------------------------------- | ------- | ---------------------------------- |
-| Gruppenname | [Text](../../../value-types.md#STRING) | Ja      | Der Name, der nachgeschlagen wird. |
-
-**Ausgaben**
-
-| Name       | Typ                                                                                                  | Details                                                                                                                                                                                                  |
-| ---------- | ---------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ergebnisse | Liste von [Gruppe](../../../value-types.md#roblox-public-RobloxWebResponsesGroupsGroupBasicResponse) | Die Ergebnisse dieser Seite. Kann leer sein.                                                                                                                                                             |
-| Roh-JSON   | [Text](../../../value-types.md#STRING)                                                               | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Gruppen-Suchvorschläge abrufen {#roblox-public-get-group-search-suggestions}
 
 Liest die vorgeschlagenen Suchbegriffe, die Roblox auf der Gruppensuche zeigt.
-
-**Ausgaben**
-
-| Name                       | Typ                                              | Details                                                                                                                                                                                                  |
-| -------------------------- | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Vorgeschlagene Stichwörter | Liste von [Text](../../../value-types.md#STRING) | Die Suchbegriffe, die Roblox vorschlägt. Kann leer sein.                                                                                                                                                 |
-| Roh-JSON                   | [Text](../../../value-types.md#STRING)           | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Gruppe abrufen {#roblox-public-get-group}
 
 Liest eine Gruppe: Name, Beschreibung, Eigentümer, Gruppenmitteilung, Mitgliederzahl und ob jeder beitreten kann.
 
-**Eingaben**
-
-| Name       | Typ                              | Pflicht | Details                                                       |
-| ---------- | -------------------------------- | ------- | ------------------------------------------------------------- |
-| Gruppen-ID | [ID](../../../value-types.md#ID) | Ja      | Die ID der Roblox-Gruppe, die Zahl in der Adresse der Gruppe. |
-
-**Ausgaben**
-
-| Name                         | Typ                                                   | Details                                                                                                                                                                                                  |
-| ---------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                           | [ID](../../../value-types.md#ID)                      | Die ID der Gruppe. Kann leer sein.                                                                                                                                                                       |
-| Name                         | [Text](../../../value-types.md#STRING)                | Der Name der Gruppe. Kann leer sein.                                                                                                                                                                     |
-| Beschreibung                 | [Text](../../../value-types.md#STRING)                | Die Beschreibung der Gruppe. Kann leer sein.                                                                                                                                                             |
-| Benutzer-ID des Eigentümers  | [ID](../../../value-types.md#ID)                      | Die Roblox-Benutzer-ID des Eigentümers. Kann leer sein.                                                                                                                                                  |
-| Benutzername des Eigentümers | [Text](../../../value-types.md#STRING)                | Der Benutzername des Eigentümers. Kann leer sein.                                                                                                                                                        |
-| Anzeigename des Eigentümers  | [Text](../../../value-types.md#STRING)                | Der Anzeigename des Eigentümers. Kann leer sein.                                                                                                                                                         |
-| Mitteilung                   | [Text](../../../value-types.md#STRING)                | Der Text der Gruppenmitteilung. Leer ohne Mitteilung. Kann leer sein.                                                                                                                                    |
-| Mitteilung geschrieben am    | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann die Mitteilung geschrieben wurde. Kann leer sein.                                                                                                                                                   |
-| Mitteilung geändert am       | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann die Mitteilung zuletzt geändert wurde. Kann leer sein.                                                                                                                                              |
-| Mitglieder                   | [Ganzzahl](../../../value-types.md#INTEGER)           | Wie viele Mitglieder es gibt. Kann leer sein.                                                                                                                                                            |
-| Jeder kann beitreten         | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob jeder ohne Anfrage beitreten kann. Kann leer sein.                                                                                                                                                    |
-| Gesperrt                     | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob Roblox es gesperrt hat. Kann leer sein.                                                                                                                                                               |
-| Deaktiviert                  | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob es deaktiviert ist. Kann leer sein.                                                                                                                                                                   |
-| Verifiziert-Abzeichen        | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob es das Verifiziert-Abzeichen hat. Kann leer sein.                                                                                                                                                     |
-| Nur Builders Club            | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob nur Builders-Club-Mitglieder beitreten können. Kann leer sein.                                                                                                                                        |
-| Roh-JSON                     | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Einfrierungen der Community-Funktionen einer Gruppe auflisten {#roblox-public-list-group-community-feature-freezes}
 
 Ruft den Einfrierungsstatus der Community-Funktionen einer Gruppe ab.
-
-**Eingaben**
-
-| Name       | Typ                              | Pflicht | Details     |
-| ---------- | -------------------------------- | ------- | ----------- |
-| Gruppen-ID | [ID](../../../value-types.md#ID) | Ja      | Gruppen-ID. |
-
-**Ausgaben**
-
-| Name       | Typ                                                                                                                                                           | Details                                                                                                                                                                                                  |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Funktionen | Liste von [Roblox-Groups-API: Einfrierungsstatus einer Community-Funktion](../../../value-types.md#roblox-public-RobloxGroupsApiCommunityFeatureFreezeStatus) | Der Einfrierungsstatus jeder Community-Funktion. Kann leer sein.                                                                                                                                         |
-| Roh-JSON   | [Text](../../../value-types.md#STRING)                                                                                                                        | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Ruft Informationen zur Gruppenkonfiguration ab {#roblox-public-get-group-configuration}
 
 Ruft Informationen zur Gruppenkonfiguration ab
 
-**Eingaben**
-
-| Name       | Typ                              | Pflicht | Details         |
-| ---------- | -------------------------------- | ------- | --------------- |
-| Gruppen-ID | [ID](../../../value-types.md#ID) | Ja      | Die Gruppen-ID. |
-
-**Ausgaben**
-
-| Name         | Typ                                    | Details                                                                                                                                                                                                  |
-| ------------ | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Gruppen-ID   | [ID](../../../value-types.md#ID)       | Die Gruppen-ID. Kann leer sein.                                                                                                                                                                          |
-| Emblem-ID    | [ID](../../../value-types.md#ID)       | Die ID des Gruppenemblems. Kann leer sein.                                                                                                                                                               |
-| Titelbild-ID | [ID](../../../value-types.md#ID)       | Die ID des Gruppen-Titelbilds. Kann leer sein.                                                                                                                                                           |
-| Roh-JSON     | [Text](../../../value-types.md#STRING) | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Gruppenfunktionen auflisten {#roblox-public-list-group-features}
 
 Ruft den Einfrierungsstatus aller Funktionen und den Sperrstatus einer Gruppe ab.
-
-**Eingaben**
-
-| Name       | Typ                              | Pflicht | Details     |
-| ---------- | -------------------------------- | ------- | ----------- |
-| Gruppen-ID | [ID](../../../value-types.md#ID) | Ja      | Gruppen-ID. |
-
-**Ausgaben**
-
-| Name         | Typ                                                                                                                                | Details                                                                                                                                                                                                  |
-| ------------ | ---------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ist gesperrt | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                                                         | Ob die Gruppe aktuell gesperrt ist. Kann leer sein.                                                                                                                                                      |
-| Funktionen   | Liste von [Roblox-Groups-API: Gruppenfunktions-Antwort](../../../value-types.md#roblox-public-RobloxGroupsApiGroupFeatureResponse) | Der Einfrierungsstatus jeder Funktion für die Gruppe. Kann leer sein.                                                                                                                                    |
-| Roh-JSON     | [Text](../../../value-types.md#STRING)                                                                                             | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Status der Gruppenfunktionen auflisten {#roblox-public-list-group-features-status}
 
 Prüft, ob in einer Gruppe eine Funktion deaktiviert ist (einschließlich Funktionseinfrierungen und Gruppensperre). Wird verwendet, um im Creator Hub oder Studio einen Banner anzuzeigen, der Gruppenmitglieder darüber informiert, dass einige Funktionen eventuell nicht verfügbar sind.
 
-**Eingaben**
-
-| Name       | Typ                              | Pflicht | Details     |
-| ---------- | -------------------------------- | ------- | ----------- |
-| Gruppen-ID | [ID](../../../value-types.md#ID) | Ja      | Gruppen-ID. |
-
-**Ausgaben**
-
-| Name                      | Typ                                        | Details                                                                                                                                                                                                  |
-| ------------------------- | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Hat blockierte Funktionen | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob die Gruppe aktive Funktionseinfrierungen hat. Kann leer sein.                                                                                                                                         |
-| Roh-JSON                  | [Text](../../../value-types.md#STRING)     | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Namensverlauf einer Gruppe auflisten {#roblox-public-list-group-name-history}
 
 Listet die Namen auf, die eine Gruppe früher hatte.
-
-**Eingaben**
-
-| Name          | Typ                                         | Pflicht | Details                                                                                                                               |
-| ------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Gruppen-ID    | [ID](../../../value-types.md#ID)            | Ja      | Die ID der Roblox-Gruppe, die Zahl in der Adresse der Gruppe.                                                                         |
-| Anzahl        | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse pro Seite. Roblox erlaubt 10, 25, 50 oder 100. Leer: 10. Standard: `10`.                                         |
-| Nächste Seite | [Text](../../../value-types.md#STRING)      | Nein    | Die Ausgabe Nächste Seite des vorigen Aufrufs. Leer: die erste Seite.                                                                 |
-| Sortierung    | [Text](../../../value-types.md#STRING)      | Nein    | Asc für älteste oder kleinste zuerst, Desc für neueste oder größte zuerst. Leer: Asc. Erlaubte Werte: `Asc`, `Desc`. Standard: `Asc`. |
-
-**Ausgaben**
-
-| Name            | Typ                                                                                                                               | Details                                                                                                                                                                                                  |
-| --------------- | --------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Vorherige Seite | [Text](../../../value-types.md#STRING)                                                                                            | Gib das an den nächsten Aufruf weiter, um eine Seite zurückzugehen. Leer auf der ersten Seite. Kann leer sein.                                                                                           |
-| Nächste Seite   | [Text](../../../value-types.md#STRING)                                                                                            | Gib das an den nächsten Aufruf weiter, um die nächste Seite zu bekommen. Leer auf der letzten Seite. Kann leer sein.                                                                                     |
-| Ergebnisse      | Liste von [Früherer Gruppenname](../../../value-types.md#roblox-public-RobloxGroupsApiModelsResponseGroupNameHistoryResponseItem) | Die Ergebnisse dieser Seite. Kann leer sein.                                                                                                                                                             |
-| Roh-JSON        | [Text](../../../value-types.md#STRING)                                                                                            | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Letzte Auszahlungen einer Gruppe abrufen {#roblox-public-get-group-payouts-latest}
 
 Liest die letzten einmaligen Robux-Auszahlungen einer Gruppe an ihre Mitglieder. Nur wer die Gruppenfinanzen sehen darf, bekommt eine Antwort.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                                |
-| ---------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Gruppen-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID der Roblox-Gruppe, die Zahl in der Adresse der Gruppe.                                                          |
-| Benutzer   | [Text](../../../value-types.md#STRING) | Nein    | Nur Auszahlungen an diese Roblox-Benutzer-IDs. Trenne mehrere IDs mit Kommas. Leer: alle. Maximale Länge: 500 Zeichen. |
-
-**Ausgaben**
-
-| Name         | Typ                                                                                            | Details                                                                                                                                                                                                  |
-| ------------ | ---------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Auszahlungen | Liste von [Auszahlung](../../../value-types.md#roblox-public-PublicOneTimePayoutResponseModel) | Die Auszahlungen dieses Aufrufs. Kann leer sein.                                                                                                                                                         |
-| Roh-JSON     | [Text](../../../value-types.md#STRING)                                                         | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Vorgeschlagene Auszahlungen einer Gruppe abrufen {#roblox-public-get-group-payouts-suggested}
 
 Liest die Auszahlungen, die Roblox für eine Gruppe vorschlägt. Nur wer die Gruppenfinanzen sehen darf, bekommt eine Antwort.
-
-**Eingaben**
-
-| Name       | Typ                              | Pflicht | Details                                                       |
-| ---------- | -------------------------------- | ------- | ------------------------------------------------------------- |
-| Gruppen-ID | [ID](../../../value-types.md#ID) | Ja      | Die ID der Roblox-Gruppe, die Zahl in der Adresse der Gruppe. |
-
-**Ausgaben**
-
-| Name         | Typ                                                                                            | Details                                                                                                                                                                                                  |
-| ------------ | ---------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Auszahlungen | Liste von [Auszahlung](../../../value-types.md#roblox-public-PublicOneTimePayoutResponseModel) | Die Auszahlungen dieses Aufrufs. Kann leer sein.                                                                                                                                                         |
-| Roh-JSON     | [Text](../../../value-types.md#STRING)                                                         | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Auszahlungsanteile der Gruppen-Erlebnisse auflisten {#roblox-public-list-group-payout-shares}
 
 Listet auf, wie die Einnahmen der Gruppen-Erlebnisse aufgeteilt werden, in Prozent pro Erlebnis.
 
-**Eingaben**
-
-| Name          | Typ                                         | Pflicht | Details                                                                       |
-| ------------- | ------------------------------------------- | ------- | ----------------------------------------------------------------------------- |
-| Gruppen-ID    | [ID](../../../value-types.md#ID)            | Ja      | Die ID der Roblox-Gruppe, die Zahl in der Adresse der Gruppe.                 |
-| Anzahl        | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse pro Seite. Roblox erlaubt 10, 25, 50 oder 100. Leer: 10. |
-| Nächste Seite | [Text](../../../value-types.md#STRING)      | Nein    | Die Ausgabe Nächste Seite des vorigen Aufrufs. Leer: die erste Seite.         |
-
-**Ausgaben**
-
-| Name            | Typ                                                                                           | Details                                                                                                                                                                                                  |
-| --------------- | --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ergebnisse      | Liste von [Auszahlungsanteil](../../../value-types.md#roblox-public-PublicUserUniversePayout) | Die Ergebnisse dieser Seite. Kann leer sein.                                                                                                                                                             |
-| Nächste Seite   | [Text](../../../value-types.md#STRING)                                                        | Gib das an den nächsten Aufruf weiter, um die nächste Seite zu bekommen. Leer auf der letzten Seite. Kann leer sein.                                                                                     |
-| Vorherige Seite | [Text](../../../value-types.md#STRING)                                                        | Gib das an den nächsten Aufruf weiter, um eine Seite zurückzugehen. Leer auf der ersten Seite. Kann leer sein.                                                                                           |
-| Roh-JSON        | [Text](../../../value-types.md#STRING)                                                        | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Verbündete oder Feinde einer Gruppe auflisten {#roblox-public-list-group-relationships}
 
 Listet die Gruppen auf, mit denen eine Gruppe verbündet oder verfeindet ist.
-
-**Eingaben**
-
-| Name         | Typ                                         | Pflicht | Details                                                       |
-| ------------ | ------------------------------------------- | ------- | ------------------------------------------------------------- |
-| Gruppen-ID   | [ID](../../../value-types.md#ID)            | Ja      | Die ID der Roblox-Gruppe, die Zahl in der Adresse der Gruppe. |
-| Art          | [Text](../../../value-types.md#STRING)      | Ja      | Allies für verbündete Gruppen, Enemies für verfeindete.       |
-| Beginnen bei | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Nummer der ersten Gruppe, die aufgelistet wird, ab 0.     |
-| Anzahl       | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Wie viele Gruppen aufgelistet werden, 1 bis 100.              |
-
-**Ausgaben**
-
-| Name              | Typ                                                                                          | Details                                                                                                                                                                                                  |
-| ----------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Gruppen-ID        | [ID](../../../value-types.md#ID)                                                             | Die ID der Roblox-Gruppe, die Zahl in der Adresse der Gruppe. Kann leer sein.                                                                                                                            |
-| Art               | [Ganzzahl](../../../value-types.md#INTEGER)                                                  | Allies oder Enemies. Kann leer sein.                                                                                                                                                                     |
-| Gruppen insgesamt | [Ganzzahl](../../../value-types.md#INTEGER)                                                  | Wie viele Gruppen es insgesamt gibt. Kann leer sein.                                                                                                                                                     |
-| Gruppen           | Liste von [Gruppe](../../../value-types.md#roblox-public-RobloxGroupsApiGroupDetailResponse) | Die Gruppen dieser Seite. Kann leer sein.                                                                                                                                                                |
-| Nächster Start    | [Ganzzahl](../../../value-types.md#INTEGER)                                                  | Gib das als Beginnen bei an, um die nächste Seite zu bekommen. Leer auf der letzten Seite. Kann leer sein.                                                                                               |
-| Roh-JSON          | [Text](../../../value-types.md#STRING)                                                       | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Gruppenrollen auflisten {#roblox-public-list-group-roles}
 
 Listet die Rollen einer Gruppe mit IDs, Rängen und Mitgliederzahlen auf. Die Rollen-IDs hier sind die, die die anderen Gruppen-Aktionen dieser Sammlung nutzen.
 
-**Eingaben**
-
-| Name                        | Typ                                        | Pflicht | Details                                                                                                        |
-| --------------------------- | ------------------------------------------ | ------- | -------------------------------------------------------------------------------------------------------------- |
-| Gruppen-ID                  | [ID](../../../value-types.md#ID)           | Ja      | Die ID der Roblox-Gruppe, die Zahl in der Adresse der Gruppe.                                                  |
-| Private Rollen einschließen | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob private Rollen auch aufgelistet werden. Roblox zeigt sie nur Mitgliedern, die sie sehen dürfen. Leer: nein. |
-
-**Ausgaben**
-
-| Name       | Typ                                                                                              | Details                                                                                                                                                                                                  |
-| ---------- | ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Gruppen-ID | [ID](../../../value-types.md#ID)                                                                 | Die ID der Roblox-Gruppe, die Zahl in der Adresse der Gruppe. Kann leer sein.                                                                                                                            |
-| Rollen     | Liste von [Gruppenrolle](../../../value-types.md#roblox-public-RobloxGroupsApiGroupRoleResponse) | Alle Rollen des Mitglieds als Roblox-Pfade wie groups/123/roles/456. Kann leer sein.                                                                                                                     |
-| Roh-JSON   | [Text](../../../value-types.md#STRING)                                                           | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Gastberechtigungen der Gruppenrollen auflisten {#roblox-public-list-group-roles-guest-permissions}
 
 Ruft die Berechtigungen des Gast-Rollensets einer Gruppe ab. Diese können von allen Benutzern (Mitgliedern und Gästen) eingesehen werden.
-
-**Eingaben**
-
-| Name       | Typ                              | Pflicht | Details         |
-| ---------- | -------------------------------- | ------- | --------------- |
-| Gruppen-ID | [ID](../../../value-types.md#ID) | Ja      | Die Gruppen-ID. |
-
-**Ausgaben**
-
-| Name                        | Typ                                         | Details                                                                                                                                                                                                                                                                                |
-| --------------------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Gruppen-ID                  | [ID](../../../value-types.md#ID)            | Die Gruppen-ID. Kann leer sein.                                                                                                                                                                                                                                                        |
-| Rollen-ID                   | [ID](../../../value-types.md#ID)            | Die Rollen-ID. Kann leer sein.                                                                                                                                                                                                                                                         |
-| Rollenname                  | [Text](../../../value-types.md#STRING)      | Der Rollenname. Kann leer sein.                                                                                                                                                                                                                                                        |
-| Rollenbeschreibung          | [Text](../../../value-types.md#STRING)      | Die Rollenbeschreibung. Kann leer sein.                                                                                                                                                                                                                                                |
-| Rollenrang                  | [Ganzzahl](../../../value-types.md#INTEGER) | Der Rollenrang. Kann leer sein.                                                                                                                                                                                                                                                        |
-| Anzahl der Rollenmitglieder | [Ganzzahl](../../../value-types.md#INTEGER) | Die Anzahl der Mitglieder in der Rolle. Kann leer sein.                                                                                                                                                                                                                                |
-| Rolle ist Basisrolle        | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob die Rolle die Basisrolle der Gruppe ist. Kann leer sein.                                                                                                                                                                                                                            |
-| Rollenfarbe                 | [Ganzzahl](../../../value-types.md#INTEGER) | Die Rollenfarbe. ['Invalid' = 0, 'Blue' = 1, 'Green' = 2, 'Purple' = 3, 'Yellow' = 4, 'Orange' = 5, 'Red' = 6, 'Magenta' = 7, 'Teal' = 8, 'Turquoise' = 9, 'Rust' = 10, 'Pistachio' = 11, 'Midnight' = 12, 'Lavender' = 13, 'Pink' = 14, 'Crimson' = 15, 'Plum' = 16]. Kann leer sein. |
-| Rolle ist privat            | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob die Rolle privat ist (nur für Mitglieder mit Berechtigung sichtbar). Wird in der Antwort weggelassen, wenn false. Kann leer sein.                                                                                                                                                   |
-| Roh-JSON                    | [Text](../../../value-types.md#STRING)      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein.                                                                               |
 
 ### Mitglieder einer Rolle auflisten {#roblox-public-list-role-members}
 
 Listet die Benutzer auf, die eine bestimmte Rolle einer Gruppe haben, mit Seitenwechsel.
 
-**Eingaben**
-
-| Name          | Typ                                         | Pflicht | Details                                                                                                                               |
-| ------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Gruppen-ID    | [ID](../../../value-types.md#ID)            | Ja      | Die ID der Roblox-Gruppe, die Zahl in der Adresse der Gruppe.                                                                         |
-| Rollen-ID     | [ID](../../../value-types.md#ID)            | Ja      | Die ID der Rolle. Du bekommst sie mit Gruppenrollen auflisten.                                                                        |
-| Anzahl        | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse pro Seite. Roblox erlaubt 10, 25, 50 oder 100. Leer: 10. Standard: `10`.                                         |
-| Nächste Seite | [Text](../../../value-types.md#STRING)      | Nein    | Die Ausgabe Nächste Seite des vorigen Aufrufs. Leer: die erste Seite.                                                                 |
-| Sortierung    | [Text](../../../value-types.md#STRING)      | Nein    | Asc für älteste oder kleinste zuerst, Desc für neueste oder größte zuerst. Leer: Asc. Erlaubte Werte: `Asc`, `Desc`. Standard: `Asc`. |
-
-**Ausgaben**
-
-| Name            | Typ                                                                                                | Details                                                                                                                                                                                                  |
-| --------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Vorherige Seite | [Text](../../../value-types.md#STRING)                                                             | Gib das an den nächsten Aufruf weiter, um eine Seite zurückzugehen. Leer auf der ersten Seite. Kann leer sein.                                                                                           |
-| Nächste Seite   | [Text](../../../value-types.md#STRING)                                                             | Gib das an den nächsten Aufruf weiter, um die nächste Seite zu bekommen. Leer auf der letzten Seite. Kann leer sein.                                                                                     |
-| Ergebnisse      | Liste von [Benutzer](../../../value-types.md#roblox-public-RobloxGroupsApiModelsResponseUserModel) | Die Ergebnisse dieser Seite. Kann leer sein.                                                                                                                                                             |
-| Roh-JSON        | [Text](../../../value-types.md#STRING)                                                             | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Erlebnisse einer Gruppe auflisten {#roblox-public-list-group-experiences}
 
 Listet die Erlebnisse auf, die einer Gruppe gehören.
-
-**Eingaben**
-
-| Name          | Typ                                         | Pflicht | Details                                                                                                                               |
-| ------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Gruppen-ID    | [ID](../../../value-types.md#ID)            | Ja      | Die ID der Roblox-Gruppe, die Zahl in der Adresse der Gruppe.                                                                         |
-| Archiviert    | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Ob stattdessen archivierte Erlebnisse aufgelistet werden. Leer: nein. Standard: Nein.                                                 |
-| Anzahl        | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse pro Seite. Roblox erlaubt 10, 25, 50 oder 100. Leer: 10. Standard: `10`.                                         |
-| Nächste Seite | [Text](../../../value-types.md#STRING)      | Nein    | Die Ausgabe Nächste Seite des vorigen Aufrufs. Leer: die erste Seite.                                                                 |
-| Sortierung    | [Text](../../../value-types.md#STRING)      | Nein    | Asc für älteste oder kleinste zuerst, Desc für neueste oder größte zuerst. Leer: Asc. Erlaubte Werte: `Asc`, `Desc`. Standard: `Asc`. |
-
-**Ausgaben**
-
-| Name            | Typ                                                                                             | Details                                                                                                                                                                                                  |
-| --------------- | ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Vorherige Seite | [Text](../../../value-types.md#STRING)                                                          | Gib das an den nächsten Aufruf weiter, um eine Seite zurückzugehen. Leer auf der ersten Seite. Kann leer sein.                                                                                           |
-| Nächste Seite   | [Text](../../../value-types.md#STRING)                                                          | Gib das an den nächsten Aufruf weiter, um die nächste Seite zu bekommen. Leer auf der letzten Seite. Kann leer sein.                                                                                     |
-| Ergebnisse      | Liste von [Erlebnis](../../../value-types.md#roblox-public-RobloxApiDevelopModelsUniverseModel) | Die Ergebnisse dieser Seite. Kann leer sein.                                                                                                                                                             |
-| Roh-JSON        | [Text](../../../value-types.md#STRING)                                                          | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Gruppenmitglieder auflisten {#roblox-public-list-group-members}
 
 Listet die Mitglieder einer Gruppe mit ihrer Rolle auf, mit Seitenwechsel. Eine große Gruppe hat viele Seiten, nutze für einen Rang also lieber Mitglieder einer Rolle auflisten.
 
-**Eingaben**
-
-| Name          | Typ                                         | Pflicht | Details                                                                                                                               |
-| ------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Gruppen-ID    | [ID](../../../value-types.md#ID)            | Ja      | Die ID der Roblox-Gruppe, die Zahl in der Adresse der Gruppe.                                                                         |
-| Anzahl        | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse pro Seite. Roblox erlaubt 10, 25, 50 oder 100. Leer: 10. Standard: `10`.                                         |
-| Nächste Seite | [Text](../../../value-types.md#STRING)      | Nein    | Die Ausgabe Nächste Seite des vorigen Aufrufs. Leer: die erste Seite.                                                                 |
-| Sortierung    | [Text](../../../value-types.md#STRING)      | Nein    | Asc für älteste oder kleinste zuerst, Desc für neueste oder größte zuerst. Leer: Asc. Erlaubte Werte: `Asc`, `Desc`. Standard: `Asc`. |
-
-**Ausgaben**
-
-| Name            | Typ                                                                                                        | Details                                                                                                                                                                                                  |
-| --------------- | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Vorherige Seite | [Text](../../../value-types.md#STRING)                                                                     | Gib das an den nächsten Aufruf weiter, um eine Seite zurückzugehen. Leer auf der ersten Seite. Kann leer sein.                                                                                           |
-| Nächste Seite   | [Text](../../../value-types.md#STRING)                                                                     | Gib das an den nächsten Aufruf weiter, um die nächste Seite zu bekommen. Leer auf der letzten Seite. Kann leer sein.                                                                                     |
-| Ergebnisse      | Liste von [Mitglied mit Rolle](../../../value-types.md#roblox-public-RobloxGroupsApiUserGroupRoleResponse) | Die Ergebnisse dieser Seite. Kann leer sein.                                                                                                                                                             |
-| Roh-JSON        | [Text](../../../value-types.md#STRING)                                                                     | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Benutzerberechtigungen in einer Gruppe auflisten {#roblox-public-list-group-user-permissions}
 
 Ruft die Berechtigungen ab, die ein Benutzer in einer Gruppe hat. Nur für den Gruppeneigentümer und RCC verfügbar
-
-**Eingaben**
-
-| Name        | Typ                              | Pflicht | Details          |
-| ----------- | -------------------------------- | ------- | ---------------- |
-| Gruppen-ID  | [ID](../../../value-types.md#ID) | Ja      | Die Gruppen-ID.  |
-| Benutzer-ID | [ID](../../../value-types.md#ID) | Ja      | Die Benutzer-ID. |
-
-**Ausgaben**
-
-| Name                        | Typ                                         | Details                                                                                                                                                                                                                                                                                |
-| --------------------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Gruppen-ID                  | [ID](../../../value-types.md#ID)            | Die Gruppen-ID. Kann leer sein.                                                                                                                                                                                                                                                        |
-| Rollen-ID                   | [ID](../../../value-types.md#ID)            | Die Rollen-ID. Kann leer sein.                                                                                                                                                                                                                                                         |
-| Rollenname                  | [Text](../../../value-types.md#STRING)      | Der Rollenname. Kann leer sein.                                                                                                                                                                                                                                                        |
-| Rollenbeschreibung          | [Text](../../../value-types.md#STRING)      | Die Rollenbeschreibung. Kann leer sein.                                                                                                                                                                                                                                                |
-| Rollenrang                  | [Ganzzahl](../../../value-types.md#INTEGER) | Der Rollenrang. Kann leer sein.                                                                                                                                                                                                                                                        |
-| Anzahl der Rollenmitglieder | [Ganzzahl](../../../value-types.md#INTEGER) | Die Anzahl der Mitglieder in der Rolle. Kann leer sein.                                                                                                                                                                                                                                |
-| Rolle ist Basisrolle        | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob die Rolle die Basisrolle der Gruppe ist. Kann leer sein.                                                                                                                                                                                                                            |
-| Rollenfarbe                 | [Ganzzahl](../../../value-types.md#INTEGER) | Die Rollenfarbe. ['Invalid' = 0, 'Blue' = 1, 'Green' = 2, 'Purple' = 3, 'Yellow' = 4, 'Orange' = 5, 'Red' = 6, 'Magenta' = 7, 'Teal' = 8, 'Turquoise' = 9, 'Rust' = 10, 'Pistachio' = 11, 'Midnight' = 12, 'Lavender' = 13, 'Pink' = 14, 'Crimson' = 15, 'Plum' = 16]. Kann leer sein. |
-| Rolle ist privat            | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob die Rolle privat ist (nur für Mitglieder mit Berechtigung sichtbar). Wird in der Antwort weggelassen, wenn false. Kann leer sein.                                                                                                                                                   |
-| Roh-JSON                    | [Text](../../../value-types.md#STRING)      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein.                                                                               |
 
 ### Installer-CDNs auflisten {#roblox-public-list-installer-cdns}
 
 Ruft Informationen darüber ab, welche CDNs für die Installation verwendet werden sollen.
 
-**Ausgaben**
-
-| Name     | Typ                                    | Details                                                                                                                                                                                                  |
-| -------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Roh-JSON | [Text](../../../value-types.md#STRING) | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Gebietsschemas auflisten {#roblox-public-list-locales}
 
 Ruft die Liste der unterstützten Gebietsschemas mit Informationen zum Locus des Benutzers ab.
-
-**Eingaben**
-
-| Name                      | Typ                                    | Pflicht | Details                    |
-| ------------------------- | -------------------------------------- | ------- | -------------------------- |
-| Anzeigewert-Gebietsschema | [Text](../../../value-types.md#STRING) | Nein    | Anzeigewert-Gebietsschema. |
-
-**Ausgaben**
-
-| Name     | Typ                                                                                                                                              | Details                                                                                                                                                                                                  |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten    | Liste von [Roblox-Locale-API: Locus des unterstützten Gebietsschemas](../../../value-types.md#roblox-public-RobloxLocaleApiSupportedLocaleLocus) | Daten. Kann leer sein.                                                                                                                                                                                   |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                                                                                           | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Unterstützte Gebietsschemas auflisten {#roblox-public-list-locales-supported-locales}
 
 Ruft die Liste der unterstützten Gebietsschemas ab, sortiert nach dem Attribut Native Name.
 
-**Ausgaben**
-
-| Name                        | Typ                                                                                                                              | Details                                                                                                                                                                                                  |
-| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Unterstützte Gebietsschemas | Liste von [Roblox-Locale-API: unterstütztes Gebietsschema](../../../value-types.md#roblox-public-RobloxLocaleApiSupportedLocale) | Liste der unterstützten Gebietsschemas. Bei einem Fehler ist sie leer. Kann leer sein.                                                                                                                   |
-| Roh-JSON                    | [Text](../../../value-types.md#STRING)                                                                                           | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Unterstützte Gebietsschemas für Ersteller abrufen (v1) {#roblox-public-list-locales-supported-locales-for-creators}
 
 Unterstützte Gebietsschemas für Ersteller abrufen (v1)
-
-**Eingaben**
-
-| Name                      | Typ                                    | Pflicht | Details                    |
-| ------------------------- | -------------------------------------- | ------- | -------------------------- |
-| Anzeigewert-Gebietsschema | [Text](../../../value-types.md#STRING) | Nein    | Anzeigewert-Gebietsschema. |
-
-**Ausgaben**
-
-| Name     | Typ                                                                                                                                              | Details                                                                                                                                                                                                  |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten    | Liste von [Roblox-Locale-API: Locus des unterstützten Gebietsschemas](../../../value-types.md#roblox-public-RobloxLocaleApiSupportedLocaleLocus) | Daten. Kann leer sein.                                                                                                                                                                                   |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                                                                                           | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Unterstützte Gebietsschemas für eine Funktion abrufen {#roblox-public-get-locales-supported-locales-for-feature}
 
 Ruft die Liste der unterstützten Gebietsschemas für eine bestimmte Funktion ab.
 
-**Eingaben**
-
-| Name          | Typ                                    | Pflicht | Details        |
-| ------------- | -------------------------------------- | ------- | -------------- |
-| Funktionsname | [Text](../../../value-types.md#STRING) | Ja      | Funktionsname. |
-
-**Ausgaben**
-
-| Name                        | Typ                                                                                                                              | Details                                                                                                                                                                                                  |
-| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Unterstützte Gebietsschemas | Liste von [Roblox-Locale-API: unterstütztes Gebietsschema](../../../value-types.md#roblox-public-RobloxLocaleApiSupportedLocale) | Liste der unterstützten Gebietsschemas. Bei einem Fehler ist sie leer. Kann leer sein.                                                                                                                   |
-| Roh-JSON                    | [Text](../../../value-types.md#STRING)                                                                                           | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Gebietsschema des Benutzers abrufen {#roblox-public-get-locales-user-locale}
 
 Ruft das Gebietsschema des Benutzers ab. Ist kein Benutzer vorhanden, wird das Gebietsschema aus dem HTTP-Anfrageobjekt zurückgegeben.
-
-**Ausgaben**
-
-| Name                                                     | Typ                                        | Details                                                                                                                                                                                                  |
-| -------------------------------------------------------- | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID des unterstützten Gebietsschemas                      | [ID](../../../value-types.md#ID)           | ID des unterstützten Gebietsschemas. Kann leer sein.                                                                                                                                                     |
-| Gebietsschema des unterstützten Gebietsschemas           | [Text](../../../value-types.md#STRING)     | Gebietsschema des unterstützten Gebietsschemas. Beispiel "en-us" Kann leer sein.                                                                                                                         |
-| Name des unterstützten Gebietsschemas                    | [Text](../../../value-types.md#STRING)     | Name des unterstützten Gebietsschemas. Kann leer sein.                                                                                                                                                   |
-| Muttersprachlicher Name des unterstützten Gebietsschemas | [Text](../../../value-types.md#STRING)     | Name des unterstützten Gebietsschemas in der Muttersprache. Beispiel "English" Kann leer sein.                                                                                                           |
-| ID der Muttersprache                                     | [ID](../../../value-types.md#ID)           | ID der Sprache. Kann leer sein.                                                                                                                                                                          |
-| Name der Muttersprache                                   | [Text](../../../value-types.md#STRING)     | Name der Sprache. Kann leer sein.                                                                                                                                                                        |
-| Muttersprachlicher Name der Muttersprache                | [Text](../../../value-types.md#STRING)     | Muttersprachlicher Name der Sprache. Kann leer sein.                                                                                                                                                     |
-| Sprachcode der Muttersprache                             | [Text](../../../value-types.md#STRING)     | Sprachcode der Sprache. Kann leer sein.                                                                                                                                                                  |
-| Muttersprache wird von rechts nach links gelesen         | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob die Sprache von rechts nach links gelesen wird. Kann leer sein.                                                                                                                                       |
-| Roh-JSON                                                 | [Text](../../../value-types.md#STRING)     | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Unterstützte Gebietsschemas pro Lokalisierungs-Locus eines Benutzers auflisten {#roblox-public-list-user-localization-locus-supported-locales}
 
 Ruft für jeden Lokalisierungs-Locus eines Benutzers die unterstützten Gebietsschemas ab. Ein unterstütztes Gebietsschema eines Lokalisierungs-Locus ist eine Seite (oder Gruppe von Seiten), die vom International-Team definiert wurde und eine eigene Gebietsschema-Unterstützung braucht. Wenn der Benutzer leer ist, versuchen wir, die passenden Gebietsschemas für die...
 
-**Ausgaben**
-
-| Name                                                    | Typ                                        | Details                                                                                                                                                                                                  |
-| ------------------------------------------------------- | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID für Registrierung und Anmeldung                      | [ID](../../../value-types.md#ID)           | ID des unterstützten Gebietsschemas. Kann leer sein.                                                                                                                                                     |
-| Gebietsschema für Registrierung und Anmeldung           | [Text](../../../value-types.md#STRING)     | Gebietsschema des unterstützten Gebietsschemas. Beispiel "en-us" Kann leer sein.                                                                                                                         |
-| Name für Registrierung und Anmeldung                    | [Text](../../../value-types.md#STRING)     | Name des unterstützten Gebietsschemas. Kann leer sein.                                                                                                                                                   |
-| Muttersprachlicher Name für Registrierung und Anmeldung | [Text](../../../value-types.md#STRING)     | Name des unterstützten Gebietsschemas in der Muttersprache. Beispiel "English" Kann leer sein.                                                                                                           |
-| ID für allgemeine Erlebnisse                            | [ID](../../../value-types.md#ID)           | ID des unterstützten Gebietsschemas. Kann leer sein.                                                                                                                                                     |
-| Gebietsschema für allgemeine Erlebnisse                 | [Text](../../../value-types.md#STRING)     | Gebietsschema des unterstützten Gebietsschemas. Beispiel "en-us" Kann leer sein.                                                                                                                         |
-| Name für allgemeine Erlebnisse                          | [Text](../../../value-types.md#STRING)     | Name des unterstützten Gebietsschemas. Kann leer sein.                                                                                                                                                   |
-| Muttersprachlicher Name für allgemeine Erlebnisse       | [Text](../../../value-types.md#STRING)     | Name des unterstützten Gebietsschemas in der Muttersprache. Beispiel "English" Kann leer sein.                                                                                                           |
-| UGC-ID                                                  | [ID](../../../value-types.md#ID)           | ID des unterstützten Gebietsschemas. Kann leer sein.                                                                                                                                                     |
-| UGC-Gebietsschema                                       | [Text](../../../value-types.md#STRING)     | Gebietsschema des unterstützten Gebietsschemas. Beispiel "en-us" Kann leer sein.                                                                                                                         |
-| UGC-Name                                                | [Text](../../../value-types.md#STRING)     | Name des unterstützten Gebietsschemas. Kann leer sein.                                                                                                                                                   |
-| Muttersprachlicher UGC-Name                             | [Text](../../../value-types.md#STRING)     | Name des unterstützten Gebietsschemas in der Muttersprache. Beispiel "English" Kann leer sein.                                                                                                           |
-| Roblox-Übersetzungen anzeigen                           | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob von Roblox vorgeschlagene Übersetzungen für den Benutzer angezeigt werden sollen. Kann leer sein.                                                                                                     |
-| Roh-JSON                                                | [Text](../../../value-types.md#STRING)     | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Metadaten für die Lokalisierungs-UI abrufen {#roblox-public-get-localization-table-metadata}
 
 Metadaten für die Lokalisierungs-UI abrufen
-
-**Ausgaben**
-
-| Name                                               | Typ                                        | Details                                                                                                                                                                                                  |
-| -------------------------------------------------- | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Massen-Upload-Funktion aktiviert                   | [Ja/Nein](../../../value-types.md#BOOLEAN) | Massen-Upload-Funktion aktiviert. Kann leer sein.                                                                                                                                                        |
-| CSV-Download aktiviert                             | [Ja/Nein](../../../value-types.md#BOOLEAN) | CSV-Download-Funktion aktiviert. Kann leer sein.                                                                                                                                                         |
-| Zugriff auf Übersetzungs-Metadaten aktiviert       | [Ja/Nein](../../../value-types.md#BOOLEAN) | Funktion für den Zugriff auf Übersetzungs-Metadaten aktiviert. Kann leer sein.                                                                                                                           |
-| Weiterleitung zur Übersetzungsverwaltung aktiviert | [Ja/Nein](../../../value-types.md#BOOLEAN) | Funktion für den Zugriff auf Übersetzungs-Metadaten aktiviert. Kann leer sein.                                                                                                                           |
-| Filter für unübersetzte Texte aktiviert            | [Ja/Nein](../../../value-types.md#BOOLEAN) | Filter für unübersetzte Texte in der UI aktiviert. Kann leer sein.                                                                                                                                       |
-| Filter für automatische Übersetzungen aktiviert    | [Ja/Nein](../../../value-types.md#BOOLEAN) | Filter für automatische Übersetzungen in der UI aktiviert. Kann leer sein.                                                                                                                               |
-| Roh-JSON                                           | [Text](../../../value-types.md#STRING)     | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Ruft die Metadaten ab {#roblox-public-get-metadata}
 
 Ruft die Metadaten ab
 
-**Ausgaben**
-
-| Name                                                 | Typ                                         | Details                                                                                                                                                                                                  |
-| ---------------------------------------------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Endpunkt für erlaubte Benachrichtigungen deaktiviert | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Schalter für den Endpunkt account/settings/allowed-notification-destinations. Kann leer sein.                                                                                                            |
-| Richtlinie für Kontoeinstellungen aktiviert          | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Die Einstellung, ob die Richtlinie für Kontoeinstellungen aktiviert ist. Kann leer sein.                                                                                                                 |
-| Telefonnummer aktiviert                              | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Schalter für die Telefon-Endpunkte. Kann leer sein.                                                                                                                                                      |
-| Maximale Länge der Benutzerbeschreibung              | [Ganzzahl](../../../value-types.md#INTEGER) | Das Limit für die Länge der Beschreibung. Kann leer sein.                                                                                                                                                |
-| Benutzerbeschreibung aktiviert                       | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Schalter, der bestimmt, ob die Benutzerbeschreibung aktiviert ist. Kann leer sein.                                                                                                                       |
-| Endpunkte zum Blockieren von Benutzern aktualisiert  | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Schalter, der bestimmt, welche Endpunkte zum Blockieren für den Benutzer verwendet werden. Kann leer sein.                                                                                               |
-| Persona für ID-Verifizierung verwenden               | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob Persona für die ID-Verifizierung verwendet werden soll. Kann leer sein.                                                                                                                               |
-| Sitzungsverwaltung anzeigen                          | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob die Sitzungsverwaltung angezeigt werden soll. Kann leer sein.                                                                                                                                         |
-| Passwort für Herabsetzen des Alters erforderlich     | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Schalter, ob ein Passwort erforderlich ist, um das Alter unter 13 zu ändern. Kann leer sein.                                                                                                             |
-| Roh-JSON                                             | [Text](../../../value-types.md#STRING)      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### V1-Metadaten von friends.roblox.com abrufen {#roblox-public-get-metadata-v1}
 
 V1-Metadaten von friends.roblox.com abrufen
-
-**Eingaben**
-
-| Name             | Typ                              | Pflicht | Details                          |
-| ---------------- | -------------------------------- | ------- | -------------------------------- |
-| Ziel-Benutzer-ID | [ID](../../../value-types.md#ID) | Nein    | Ziel-Benutzer-ID. Standard: `0`. |
-
-**Ausgaben**
-
-| Name                                            | Typ                                         | Details                                                                                                                                                                                                  |
-| ----------------------------------------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Freunde-Filterleiste aktiviert                  | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Freunde-Filterleiste aktiviert. Kann leer sein.                                                                                                                                                          |
-| Sortierexperiment der Freundesseite aktiviert   | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Sortierexperiment der Freundesseite aktiviert. Kann leer sein.                                                                                                                                           |
-| Datenspeicher-Cache für Freundesdaten aktiviert | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Datenspeicher-Cache für Freundesdaten aktiviert. Kann leer sein.                                                                                                                                         |
-| Rollout der Sortierung nach häufigen Freunden   | [Ganzzahl](../../../value-types.md#INTEGER) | Rollout der Sortierung nach häufigen Freunden. Kann leer sein.                                                                                                                                           |
-| Benutzername                                    | [Text](../../../value-types.md#STRING)      | Benutzername. Kann leer sein.                                                                                                                                                                            |
-| Anzeigename                                     | [Text](../../../value-types.md#STRING)      | Anzeigename. Kann leer sein.                                                                                                                                                                             |
-| Roh-JSON                                        | [Text](../../../value-types.md#STRING)      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Aktive Version der Roblox-App abrufen {#roblox-public-get-mobile-client-version}
 
 Sagt, welche Version der Roblox-App für eine App-Version aktiv ist und ob ein Update ansteht.
 
-**Eingaben**
-
-| Name        | Typ                                    | Pflicht | Details                                         |
-| ----------- | -------------------------------------- | ------- | ----------------------------------------------- |
-| App-Version | [Text](../../../value-types.md#STRING) | Ja      | Die Version der Roblox-App, nach der du fragst. |
-
-**Ausgaben**
-
-| Name           | Typ                                    | Details                                                                                                                                                                                                  |
-| -------------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Aktive Version | [Text](../../../value-types.md#STRING) | Die Version, die Roblox als aktuelle ansieht. Kann leer sein.                                                                                                                                            |
-| Update-Quelle  | [Text](../../../value-types.md#STRING) | Woher das Update kommt. Kann leer sein.                                                                                                                                                                  |
-| Prüfsumme      | [Text](../../../value-types.md#STRING) | Die MD5-Prüfsumme der App-Datei. Kann leer sein.                                                                                                                                                         |
-| Update-Aktion  | [Text](../../../value-types.md#STRING) | Was die App tun soll: zum Beispiel nichts, ein Update vorschlagen oder erzwingen. Kann leer sein.                                                                                                        |
-| Roh-JSON       | [Text](../../../value-types.md#STRING) | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Ruft Name und Beschreibung eines Spiels in allen unterstützten Sprachen ab {#roblox-public-get-name-description-game}
 
 Ruft Name und Beschreibung eines Spiels in allen unterstützten Sprachen ab
-
-**Eingaben**
-
-| Name     | Typ                              | Pflicht | Details            |
-| -------- | -------------------------------- | ------- | ------------------ |
-| Spiel-ID | [ID](../../../value-types.md#ID) | Ja      | Die ID des Spiels. |
-
-**Ausgaben**
-
-| Name     | Typ                                                                                                                                                                | Details                                                                                                                                                                                                  |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten    | Liste von [Roblox-Spiel-Internationalisierungs-API: Name und Beschreibung](../../../value-types.md#roblox-public-RobloxGameInternationalizationApiNameDescription) | Daten. Kann leer sein.                                                                                                                                                                                   |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                                                                                                             | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Outfit-Details auflisten {#roblox-public-list-outfit-details}
 
 Bitte verwende GET v4/outfits/\{outfitId\}/details
 
-**Eingaben**
-
-| Name               | Typ                              | Pflicht | Details                 |
-| ------------------ | -------------------------------- | ------- | ----------------------- |
-| Benutzer-Outfit-ID | [ID](../../../value-types.md#ID) | Ja      | Die Benutzer-Outfit-ID. |
-| Roblox-Place-ID    | [ID](../../../value-types.md#ID) | Nein    | Roblox-Place-ID.        |
-
-**Ausgaben**
-
-| Name                                         | Typ                                                                                                                             | Details                                                                                                                                                                                                  |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                                           | [ID](../../../value-types.md#ID)                                                                                                | Die ID. Kann leer sein.                                                                                                                                                                                  |
-| Universe-ID                                  | [ID](../../../value-types.md#ID)                                                                                                | Die Universe-ID des Outfits, leer, wenn das Outfit nicht im Erlebnis erstellt wurde. Kann leer sein.                                                                                                     |
-| Name                                         | [Text](../../../value-types.md#STRING)                                                                                          | Der Name. Kann leer sein.                                                                                                                                                                                |
-| Assets                                       | Liste von [Roblox-Avatar-API-Modelle: Asset-Modell v2](../../../value-types.md#roblox-public-RobloxApiAvatarModelsAssetModelV2) | Eine Liste von assetIds. Kann leer sein.                                                                                                                                                                 |
-| Körperfarben: ID der Kopffarbe               | [ID](../../../value-types.md#ID)                                                                                                | Die BrickColor-ID der Kopffarbe. Kann leer sein.                                                                                                                                                         |
-| Körperfarben: ID der Torsofarbe              | [ID](../../../value-types.md#ID)                                                                                                | Die BrickColor-ID der Torsofarbe. Kann leer sein.                                                                                                                                                        |
-| Körperfarben: ID der Farbe des rechten Arms  | [ID](../../../value-types.md#ID)                                                                                                | Die BrickColor-ID der Farbe des rechten Arms. Kann leer sein.                                                                                                                                            |
-| Körperfarben: ID der Farbe des linken Arms   | [ID](../../../value-types.md#ID)                                                                                                | Die BrickColor-ID der Farbe des linken Arms. Kann leer sein.                                                                                                                                             |
-| Körperfarben: ID der Farbe des rechten Beins | [ID](../../../value-types.md#ID)                                                                                                | Die BrickColor-ID der Farbe des rechten Beins. Kann leer sein.                                                                                                                                           |
-| Körperfarben: ID der Farbe des linken Beins  | [ID](../../../value-types.md#ID)                                                                                                | Die BrickColor-ID der Farbe des linken Beins. Kann leer sein.                                                                                                                                            |
-| Höhenskalierung                              | [Dezimalzahl](../../../value-types.md#FLOAT)                                                                                    | Höhenskalierung. Kann leer sein.                                                                                                                                                                         |
-| Breitenskalierung                            | [Dezimalzahl](../../../value-types.md#FLOAT)                                                                                    | Breitenskalierung. Kann leer sein.                                                                                                                                                                       |
-| Kopfskalierung                               | [Dezimalzahl](../../../value-types.md#FLOAT)                                                                                    | Kopfskalierung. Kann leer sein.                                                                                                                                                                          |
-| Tiefenskalierung                             | [Dezimalzahl](../../../value-types.md#FLOAT)                                                                                    | Tiefenskalierung. Kann leer sein.                                                                                                                                                                        |
-| Proportionsskalierung                        | [Dezimalzahl](../../../value-types.md#FLOAT)                                                                                    | Proportionsskalierung. Kann leer sein.                                                                                                                                                                   |
-| Körpertyp-Skalierung                         | [Dezimalzahl](../../../value-types.md#FLOAT)                                                                                    | Körpertyp-Skalierung. Kann leer sein.                                                                                                                                                                    |
-| Spieler-Avatar-Typ                           | [Text](../../../value-types.md#STRING)                                                                                          | Der Spieler-Avatar-Typ - dies kann R6 oder R15 sein. Kann leer sein.                                                                                                                                     |
-| Outfit-Typ                                   | [Text](../../../value-types.md#STRING)                                                                                          | Der Outfit-Typ des Outfits. Kann leer sein.                                                                                                                                                              |
-| Ist bearbeitbar                              | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                                                      | Ob das Outfit vom Benutzer bearbeitet werden kann. Kann leer sein.                                                                                                                                       |
-| Moderationsstatus                            | [Text](../../../value-types.md#STRING)                                                                                          | Der Moderationsstatus des Outfits, nicht anwendbar, wenn das Outfit außerhalb eines Erlebnisses erstellt wurde. Kann leer sein.                                                                          |
-| Roh-JSON                                     | [Text](../../../value-types.md#STRING)                                                                                          | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Ort-Symbole abrufen {#roblox-public-get-place-icons}
 
 Holt die Symbolbilder von einem oder mehreren Orten. Die Bilder kommen im Roh-JSON als Liste namens data.
-
-**Eingaben**
-
-| Name                   | Typ                                        | Pflicht | Details                                                                                                                                                                                                                                                         |
-| ---------------------- | ------------------------------------------ | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Orts-IDs               | [Text](../../../value-types.md#STRING)     | Ja      | Die IDs der Orte. Trenne mehrere IDs mit Kommas. Maximale Länge: 500 Zeichen.                                                                                                                                                                                   |
-| Wenn es kein Bild gibt | [Text](../../../value-types.md#STRING)     | Nein    | Was geliefert wird, wenn es kein eigenes Bild gibt: PlaceHolder, ForcePlaceHolder, AutoGenerated oder ForceAutoGenerated. Leer: PlaceHolder. Erlaubte Werte: `PlaceHolder`, `ForcePlaceHolder`, `AutoGenerated`, `ForceAutoGenerated`. Standard: `PlaceHolder`. |
-| Größe                  | [Text](../../../value-types.md#STRING)     | Nein    | Die Bildgröße in Pixeln, zum Beispiel 150x150. Leer: die kleinste Größe, die Roblox anbietet. Erlaubte Werte: `50x50`, `128x128`, `150x150`, `256x256`, `420x420`, `512x512`. Standard: `50x50`.                                                                |
-| Format                 | [Text](../../../value-types.md#STRING)     | Nein    | Das Dateiformat des Bildes, zum Beispiel Png oder Webp. Leer: Png. Erlaubte Werte: `Png`, `Jpeg`, `Webp`, `Ico`, `Icns`. Standard: `Png`.                                                                                                                       |
-| Rundes Bild            | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob das Bild rund zugeschnitten wird. Leer: nein.                                                                                                                                                                                                                |
-
-**Ausgaben**
-
-| Name     | Typ                                    | Details                                                                                                                                                                                                  |
-| -------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Roh-JSON | [Text](../../../value-types.md#STRING) | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Plugins auflisten {#roblox-public-list-plugins}
 
 Ruft Plugin-Details anhand von IDs ab.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                  |
-| ---------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------- |
-| Plugin-IDs | [Text](../../../value-types.md#STRING) | Ja      | Die Plugin-IDs. Mehrere Werte werden durch Kommas getrennt. Maximale Länge: 500 Zeichen. |
-
-**Ausgaben**
-
-| Name     | Typ                                                                                                                                     | Details                                                                                                                                                                                                  |
-| -------- | --------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten    | Liste von [Roblox-Web-Antworten Plugins: Plugin-Antwort](../../../value-types.md#roblox-public-RobloxWebResponsesPluginsPluginResponse) | Daten. Kann leer sein.                                                                                                                                                                                   |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                                                                                  | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Prüfen, ob ein Erlebnis private Server hat {#roblox-public-check-private-servers-enabled}
 
 Sagt, ob private Server für ein Erlebnis eingeschaltet sind.
-
-**Eingaben**
-
-| Name         | Typ                              | Pflicht | Details                                                                                     |
-| ------------ | -------------------------------- | ------- | ------------------------------------------------------------------------------------------- |
-| Universum-ID | [ID](../../../value-types.md#ID) | Ja      | Die Universum-ID des Erlebnisses. Du bekommst sie aus der Orts-ID mit Universum-ID abrufen. |
-
-**Ausgaben**
-
-| Name              | Typ                                        | Details                                                                                                                                                                                                  |
-| ----------------- | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Private Server an | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob das Erlebnis private Server hat. Kann leer sein.                                                                                                                                                      |
-| Roh-JSON          | [Text](../../../value-types.md#STRING)     | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Serverliste der Spielinstanzen abrufen {#roblox-public-get-public-server-browser-service-game-server}
 
 Serverliste der Spielinstanzen abrufen
 
-**Eingaben**
-
-| Name                      | Typ                                         | Pflicht | Details                                    |
-| ------------------------- | ------------------------------------------- | ------- | ------------------------------------------ |
-| Place-ID                  | [ID](../../../value-types.md#ID)            | Ja      | Place-ID.                                  |
-| Servertyp                 | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Servertyp.                                 |
-| Sortierreihenfolge        | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Sortierreihenfolge.                        |
-| Limit                     | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Limit.                                     |
-| Cursor                    | [Text](../../../value-types.md#STRING)      | Nein    | Cursor.                                    |
-| Volle Spiele ausschließen | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Volle Spiele ausschließen. Standard: Nein. |
-
-**Ausgaben**
-
-| Name                        | Typ                                                                                                    | Details                                                                                                                                                                                                  |
-| --------------------------- | ------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Cursor der vorherigen Seite | [Text](../../../value-types.md#STRING)                                                                 | Cursor der vorherigen Seite. Kann leer sein.                                                                                                                                                             |
-| Cursor der nächsten Seite   | [Text](../../../value-types.md#STRING)                                                                 | Cursor der nächsten Seite. Kann leer sein.                                                                                                                                                               |
-| Daten                       | Liste von [Server](../../../value-types.md#roblox-public-PublicServerBrowserServiceGameServerResponse) | Daten. Kann leer sein.                                                                                                                                                                                   |
-| Roh-JSON                    | [Text](../../../value-types.md#STRING)                                                                 | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Rollen über IDs abrufen {#roblox-public-get-roles-by-ids}
 
 Liest mehrere Gruppenrollen über ihre Rollen-IDs in einem Aufruf.
-
-**Eingaben**
-
-| Name                        | Typ                                        | Pflicht | Details                                                                     |
-| --------------------------- | ------------------------------------------ | ------- | --------------------------------------------------------------------------- |
-| Rollen-IDs                  | [Text](../../../value-types.md#STRING)     | Ja      | Die Rollen-IDs. Trenne mehrere IDs mit Kommas. Maximale Länge: 500 Zeichen. |
-| Private Rollen einschließen | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob private Rollen eingeschlossen werden. Leer: nein.                        |
-
-**Ausgaben**
-
-| Name       | Typ                                                                                                    | Details                                                                                                                                                                                                  |
-| ---------- | ------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ergebnisse | Liste von [Gruppenrolle](../../../value-types.md#roblox-public-RobloxGroupsApiGroupRoleDetailResponse) | Die Ergebnisse dieser Seite. Kann leer sein.                                                                                                                                                             |
-| Roh-JSON   | [Text](../../../value-types.md#STRING)                                                                 | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Ausgangssprache eines Spiels abrufen {#roblox-public-get-source-language-game}
 
 Ruft die Ausgangssprache eines Spiels ab
 
-**Eingaben**
-
-| Name     | Typ                              | Pflicht | Details   |
-| -------- | -------------------------------- | ------- | --------- |
-| Spiel-ID | [ID](../../../value-types.md#ID) | Ja      | Spiel-ID. |
-
-**Ausgaben**
-
-| Name                    | Typ                                    | Details                                                                                                                                                                                                  |
-| ----------------------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Name                    | [Text](../../../value-types.md#STRING) | Name. Kann leer sein.                                                                                                                                                                                    |
-| Muttersprachlicher Name | [Text](../../../value-types.md#STRING) | Muttersprachlicher Name. Kann leer sein.                                                                                                                                                                 |
-| Sprachcode              | [Text](../../../value-types.md#STRING) | Sprachcode. Kann leer sein.                                                                                                                                                                              |
-| Roh-JSON                | [Text](../../../value-types.md#STRING) | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Ausgangssprache eines Spiels mit Gebietsschemas auflisten {#roblox-public-list-source-language-game-language-with-locales}
 
 Ruft die Ausgangssprache eines Spiels ab
-
-**Eingaben**
-
-| Name     | Typ                              | Pflicht | Details   |
-| -------- | -------------------------------- | ------- | --------- |
-| Spiel-ID | [ID](../../../value-types.md#ID) | Ja      | Spiel-ID. |
-
-**Ausgaben**
-
-| Name                                                | Typ                                                                                                                                                  | Details                                                                                                                                                                                                  |
-| --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Name der Sprachfamilie                              | [Text](../../../value-types.md#STRING)                                                                                                               | Name der Sprachfamilie. Kann leer sein.                                                                                                                                                                  |
-| Muttersprachlicher Name der Sprachfamilie           | [Text](../../../value-types.md#STRING)                                                                                                               | Muttersprachlicher Name der Sprachfamilie. Kann leer sein.                                                                                                                                               |
-| Sprachcode der Sprachfamilie                        | [Text](../../../value-types.md#STRING)                                                                                                               | Sprachcode der Sprachfamilie. Kann leer sein.                                                                                                                                                            |
-| ID des Standard-Gebietsschemas                      | [ID](../../../value-types.md#ID)                                                                                                                     | ID des Standard-Gebietsschemas. Kann leer sein.                                                                                                                                                          |
-| Gebietsschema des Standard-Gebietsschemas           | [Text](../../../value-types.md#STRING)                                                                                                               | Gebietsschema des Standard-Gebietsschemas. Kann leer sein.                                                                                                                                               |
-| Gebietsschema-Code des Standard-Gebietsschemas      | [Text](../../../value-types.md#STRING)                                                                                                               | Gebietsschema-Code des Standard-Gebietsschemas. Kann leer sein.                                                                                                                                          |
-| Name des Standard-Gebietsschemas                    | [Text](../../../value-types.md#STRING)                                                                                                               | Name des Standard-Gebietsschemas. Kann leer sein.                                                                                                                                                        |
-| Muttersprachlicher Name des Standard-Gebietsschemas | [Text](../../../value-types.md#STRING)                                                                                                               | Muttersprachlicher Name des Standard-Gebietsschemas. Kann leer sein.                                                                                                                                     |
-| Untergeordnete Gebietsschemas                       | Liste von [Roblox-Lokalisierungs-Client: unterstütztes Gebietsschema](../../../value-types.md#roblox-public-RobloxLocalizationClientSupportedLocale) | Untergeordnete Gebietsschemas. Kann leer sein.                                                                                                                                                           |
-| Roh-JSON                                            | [Text](../../../value-types.md#STRING)                                                                                                               | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Unterstützte Sprachen eines Spiels abrufen {#roblox-public-get-supported-languages-game}
 
 Ruft die unterstützten Sprachen eines Spiels ab.
 
-**Eingaben**
-
-| Name     | Typ                              | Pflicht | Details            |
-| -------- | -------------------------------- | ------- | ------------------ |
-| Spiel-ID | [ID](../../../value-types.md#ID) | Ja      | Die ID des Spiels. |
-
-**Ausgaben**
-
-| Name     | Typ                                                                                                                                                                      | Details                                                                                                                                                                                                  |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten    | Liste von [Roblox-Spiel-Internationalisierungs-API: Sprache oder Gebietsschema](../../../value-types.md#roblox-public-RobloxGameInternationalizationApiLanguageOrLocale) | Daten. Kann leer sein.                                                                                                                                                                                   |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                                                                                                                   | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Theme-Typen auflisten {#roblox-public-list-themes-types}
 
 Gibt alle aktivierten Theme-Typen zurück.
-
-**Ausgaben**
-
-| Name     | Typ                                              | Details                                                                                                                                                                                                  |
-| -------- | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten    | Liste von [Text](../../../value-types.md#STRING) | Daten. Kann leer sein.                                                                                                                                                                                   |
-| Roh-JSON | [Text](../../../value-types.md#STRING)           | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Details mehrerer Erlebnisse abrufen {#roblox-public-get-experiences-details}
 
 Liest mehrere Erlebnisse in einem Aufruf.
 
-**Eingaben**
-
-| Name          | Typ                                    | Pflicht | Details                                                                        |
-| ------------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------ |
-| Universum-IDs | [Text](../../../value-types.md#STRING) | Ja      | Die Universum-IDs. Trenne mehrere IDs mit Kommas. Maximale Länge: 500 Zeichen. |
-
-**Ausgaben**
-
-| Name       | Typ                                                                                             | Details                                                                                                                                                                                                  |
-| ---------- | ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ergebnisse | Liste von [Erlebnis](../../../value-types.md#roblox-public-RobloxApiDevelopModelsUniverseModel) | Die Ergebnisse dieser Seite. Kann leer sein.                                                                                                                                                             |
-| Roh-JSON   | [Text](../../../value-types.md#STRING)                                                          | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Erlebnis-Details abrufen {#roblox-public-get-experience-details}
 
 Liest ein Erlebnis aus Sicht des Erstellers: Name, Eigentümer, Startort, ob es öffentlich und aktiv ist.
-
-**Eingaben**
-
-| Name         | Typ                              | Pflicht | Details                                                                                     |
-| ------------ | -------------------------------- | ------- | ------------------------------------------------------------------------------------------- |
-| Universum-ID | [ID](../../../value-types.md#ID) | Ja      | Die Universum-ID des Erlebnisses. Du bekommst sie aus der Orts-ID mit Universum-ID abrufen. |
-
-**Ausgaben**
-
-| Name            | Typ                                                   | Details                                                                                                                                                                                                  |
-| --------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID              | [ID](../../../value-types.md#ID)                      | Die ID des Erlebnisses. Kann leer sein.                                                                                                                                                                  |
-| Name            | [Text](../../../value-types.md#STRING)                | Der Name des Erlebnisses. Kann leer sein.                                                                                                                                                                |
-| Beschreibung    | [Text](../../../value-types.md#STRING)                | Die Beschreibung des Erlebnisses. Kann leer sein.                                                                                                                                                        |
-| Archiviert      | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob das Erlebnis archiviert ist. Kann leer sein.                                                                                                                                                          |
-| Startort-ID     | [ID](../../../value-types.md#ID)                      | Der Startort des Erlebnisses. Kann leer sein.                                                                                                                                                            |
-| Aktiv           | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob das Erlebnis aktiv ist. Kann leer sein.                                                                                                                                                               |
-| Sichtbarkeit    | [Text](../../../value-types.md#STRING)                | Public oder Private. Kann leer sein.                                                                                                                                                                     |
-| Erstellerart    | [Text](../../../value-types.md#STRING)                | User oder Group. Kann leer sein.                                                                                                                                                                         |
-| Ersteller-ID    | [ID](../../../value-types.md#ID)                      | Die ID des Benutzers oder der Gruppe, der es erstellt hat. Kann leer sein.                                                                                                                               |
-| Ersteller       | [Text](../../../value-types.md#STRING)                | Der Name des Benutzers oder der Gruppe, der es erstellt hat. Kann leer sein.                                                                                                                             |
-| Erstellt am     | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann es erstellt wurde. Kann leer sein.                                                                                                                                                                  |
-| Aktualisiert am | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann es zuletzt geändert wurde. Kann leer sein.                                                                                                                                                          |
-| Zielgruppen     | Liste von [Ganzzahl](../../../value-types.md#INTEGER) | Die Zielgruppen, für die das Erlebnis offen ist. Kann leer sein.                                                                                                                                         |
-| Roh-JSON        | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Abzeichen eines Erlebnisses auflisten {#roblox-public-list-experience-badges}
 
 Listet die Abzeichen auf, die ein Erlebnis vergibt.
 
-**Eingaben**
-
-| Name           | Typ                                         | Pflicht | Details                                                                                                                                              |
-| -------------- | ------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Universum-ID   | [ID](../../../value-types.md#ID)            | Ja      | Die Universum-ID des Erlebnisses. Du bekommst sie aus der Orts-ID mit Universum-ID abrufen.                                                          |
-| Sortieren nach | [Text](../../../value-types.md#STRING)      | Nein    | Rank sortiert danach, wie oft ein Abzeichen vergeben wird, DateCreated nach dem Erstellungsdatum. Leer: Rank. Erlaubte Werte: `Rank`, `DateCreated`. |
-| Anzahl         | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse pro Seite. Roblox erlaubt 10, 25, 50 oder 100. Leer: 10. Standard: `10`.                                                        |
-| Nächste Seite  | [Text](../../../value-types.md#STRING)      | Nein    | Die Ausgabe Nächste Seite des vorigen Aufrufs. Leer: die erste Seite.                                                                                |
-| Sortierung     | [Text](../../../value-types.md#STRING)      | Nein    | Asc für älteste oder kleinste zuerst, Desc für neueste oder größte zuerst. Leer: Asc. Erlaubte Werte: `Asc`, `Desc`. Standard: `Asc`.                |
-
-**Ausgaben**
-
-| Name            | Typ                                                                                       | Details                                                                                                                                                                                                  |
-| --------------- | ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Vorherige Seite | [Text](../../../value-types.md#STRING)                                                    | Gib das an den nächsten Aufruf weiter, um eine Seite zurückzugehen. Leer auf der ersten Seite. Kann leer sein.                                                                                           |
-| Nächste Seite   | [Text](../../../value-types.md#STRING)                                                    | Gib das an den nächsten Aufruf weiter, um die nächste Seite zu bekommen. Leer auf der letzten Seite. Kann leer sein.                                                                                     |
-| Ergebnisse      | Liste von [Abzeichen](../../../value-types.md#roblox-public-RobloxBadgesApiBadgeResponse) | Die Ergebnisse dieser Seite. Kann leer sein.                                                                                                                                                             |
-| Roh-JSON        | [Text](../../../value-types.md#STRING)                                                    | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Places eines Universe auflisten {#roblox-public-list-universe-places}
 
 Ruft eine Liste der Places eines Universe ab.
-
-**Eingaben**
-
-| Name                    | Typ                                         | Pflicht | Details                                                                |
-| ----------------------- | ------------------------------------------- | ------- | ---------------------------------------------------------------------- |
-| Universe-ID             | [ID](../../../value-types.md#ID)            | Ja      | Die Asset-ID.                                                          |
-| Ist Universe-Erstellung | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Ist Universe-Erstellung. Standard: Nein.                               |
-| Limit                   | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Die Anzahl der Ergebnisse pro Anfrage. Standard: `10`.                 |
-| Cursor                  | [Text](../../../value-types.md#STRING)      | Nein    | Der Cursor für die vorherige oder nächste Seite.                       |
-| Sortierreihenfolge      | [Text](../../../value-types.md#STRING)      | Nein    | Nach placeId sortiert. Erlaubte Werte: `Asc`, `Desc`. Standard: `Asc`. |
-
-**Ausgaben**
-
-| Name                        | Typ                                    | Details                                                                                                                                                                                                  |
-| --------------------------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Cursor der vorherigen Seite | [Text](../../../value-types.md#STRING) | Cursor der vorherigen Seite. Kann leer sein.                                                                                                                                                             |
-| Cursor der nächsten Seite   | [Text](../../../value-types.md#STRING) | Cursor der nächsten Seite. Kann leer sein.                                                                                                                                                               |
-| Roh-JSON                    | [Text](../../../value-types.md#STRING) | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Benutzer über IDs abrufen {#roblox-public-get-users-by-ids}
 
 Schlägt Name und Anzeigename von bis zu 200 Benutzern über ihre Benutzer-IDs in einem Aufruf nach.
 
-**Eingaben**
-
-| Name                         | Typ                                        | Pflicht | Details                                                                                   |
-| ---------------------------- | ------------------------------------------ | ------- | ----------------------------------------------------------------------------------------- |
-| Benutzer-IDs                 | Liste von [ID](../../../value-types.md#ID) | Ja      | Die Roblox-Benutzer-IDs, bis zu 100. Maximale Länge: 500 Zeichen. Höchstens 100 Einträge. |
-| Gesperrte Benutzer auslassen | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob gesperrte Benutzer ausgelassen werden. Leer: Sie werden eingeschlossen.                |
-
-**Ausgaben**
-
-| Name       | Typ                                                                                            | Details                                                                                                                                                                                                  |
-| ---------- | ---------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ergebnisse | Liste von [Benutzer](../../../value-types.md#roblox-public-RobloxUsersApiMultiGetUserResponse) | Die Ergebnisse dieser Seite. Kann leer sein.                                                                                                                                                             |
-| Roh-JSON   | [Text](../../../value-types.md#STRING)                                                         | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Ruft Outfits für die angegebene CSV-Liste von userOutfitIds ab {#roblox-public-list-users-outfits}
 
 Ruft Outfits für die angegebene CSV-Liste von userOutfitIds ab
-
-**Eingaben**
-
-| Name                    | Typ                                        | Pflicht | Details                                                                                                                                         |
-| ----------------------- | ------------------------------------------ | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Benutzer-Outfit-IDs     | [Text](../../../value-types.md#STRING)     | Ja      | CSV der userOutfitIds, deren Benutzer-Outfits abgerufen werden sollen. Mehrere Werte werden durch Kommas getrennt. Maximale Länge: 500 Zeichen. |
-| Hintergrund einbeziehen | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob ein Hintergrund im Thumbnail enthalten sein soll (Standard ist false) Standard: Nein.                                                        |
-| Größe                   | [Text](../../../value-types.md#STRING)     | Nein    | Die Thumbnail-Größe im Format BreitexHöhe. Erlaubte Werte: `150x150`, `420x420`. Standard: `150x150`.                                           |
-| Format                  | [Text](../../../value-types.md#STRING)     | Nein    | Das Thumbnail-Format. Erlaubte Werte: `Png`, `Webp`. Standard: `Png`.                                                                           |
-| Ist kreisförmig         | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Der Ausgabeparameter für kreisförmige Thumbnails, true oder false.                                                                              |
-
-**Ausgaben**
-
-| Name     | Typ                                    | Details                                                                                                                                                                                                  |
-| -------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Roh-JSON | [Text](../../../value-types.md#STRING) | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Benutzer suchen {#roblox-public-search-users}
 
 Sucht Roblox-Benutzer über ein Stichwort. Die Suche ist unscharf; nutze Benutzer über den Benutzernamen finden für einen genauen Namen.
 
-**Eingaben**
-
-| Name          | Typ                                         | Pflicht | Details                                                                                       |
-| ------------- | ------------------------------------------- | ------- | --------------------------------------------------------------------------------------------- |
-| Stichwort     | [Text](../../../value-types.md#STRING)      | Ja      | Der Text, nach dem gesucht wird.                                                              |
-| Sitzungs-ID   | [Text](../../../value-types.md#STRING)      | Nein    | Lass das Feld leer. Roblox nutzt es, um Suchen zusammenzuführen.                              |
-| Anzahl        | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse pro Seite. Roblox erlaubt 10, 25, 50 oder 100. Leer: 10. Standard: `10`. |
-| Nächste Seite | [Text](../../../value-types.md#STRING)      | Nein    | Die Ausgabe Nächste Seite des vorigen Aufrufs. Leer: die erste Seite.                         |
-
-**Ausgaben**
-
-| Name            | Typ                                                                                                     | Details                                                                                                                                                                                                  |
-| --------------- | ------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Vorherige Seite | [Text](../../../value-types.md#STRING)                                                                  | Gib das an den nächsten Aufruf weiter, um eine Seite zurückzugehen. Leer auf der ersten Seite. Kann leer sein.                                                                                           |
-| Nächste Seite   | [Text](../../../value-types.md#STRING)                                                                  | Gib das an den nächsten Aufruf weiter, um die nächste Seite zu bekommen. Leer auf der letzten Seite. Kann leer sein.                                                                                     |
-| Ergebnisse      | Liste von [Benutzer-Treffer](../../../value-types.md#roblox-public-RobloxUsersApiSearchGetUserResponse) | Die Ergebnisse dieser Seite. Kann leer sein.                                                                                                                                                             |
-| Roh-JSON        | [Text](../../../value-types.md#STRING)                                                                  | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Followerzahl eines Benutzers abrufen {#roblox-public-get-follower-count}
 
 Liest, wie viele Follower ein Benutzer hat.
-
-**Eingaben**
-
-| Name               | Typ                              | Pflicht | Details                                       |
-| ------------------ | -------------------------------- | ------- | --------------------------------------------- |
-| Roblox-Benutzer-ID | [ID](../../../value-types.md#ID) | Ja      | Der Benutzer, dessen Follower gezählt werden. |
-
-**Ausgaben**
-
-| Name     | Typ                                         | Details                                                                                                                                                                                                  |
-| -------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Anzahl   | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Einträge gelesen werden. Leer: 1. Kann leer sein.                                                                                                                                              |
-| Roh-JSON | [Text](../../../value-types.md#STRING)      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Anzahl der gefolgten Benutzer abrufen {#roblox-public-get-following-count}
 
 Liest, wie vielen Benutzern ein Benutzer folgt.
 
-**Eingaben**
-
-| Name               | Typ                              | Pflicht | Details                          |
-| ------------------ | -------------------------------- | ------- | -------------------------------- |
-| Roblox-Benutzer-ID | [ID](../../../value-types.md#ID) | Ja      | Der Benutzer, der anderen folgt. |
-
-**Ausgaben**
-
-| Name     | Typ                                         | Details                                                                                                                                                                                                  |
-| -------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Anzahl   | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Einträge gelesen werden. Leer: 1. Kann leer sein.                                                                                                                                              |
-| Roh-JSON | [Text](../../../value-types.md#STRING)      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Benutzer abrufen {#roblox-public-get-user}
 
 Liest das öffentliche Profil eines Benutzers: Name, Anzeigename, Profiltext, Erstellungsdatum des Kontos und ob das Konto gesperrt ist.
-
-**Eingaben**
-
-| Name               | Typ                              | Pflicht | Details                                                   |
-| ------------------ | -------------------------------- | ------- | --------------------------------------------------------- |
-| Roblox-Benutzer-ID | [ID](../../../value-types.md#ID) | Ja      | Die Zahl in der Adresse des Roblox-Profils des Benutzers. |
-
-**Ausgaben**
-
-| Name                  | Typ                                                   | Details                                                                                                                                                                                                  |
-| --------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Beschreibung          | [Text](../../../value-types.md#STRING)                | Die Beschreibung des Benutzers. Kann leer sein.                                                                                                                                                          |
-| Erstellt am           | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann es erstellt wurde. Kann leer sein.                                                                                                                                                                  |
-| Gesperrt              | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob Roblox das Konto gesperrt hat. Kann leer sein.                                                                                                                                                        |
-| Name in externer App  | [Text](../../../value-types.md#STRING)                | Der Name, der in einer mit Roblox verknüpften App angezeigt wird. Meist leer. Kann leer sein.                                                                                                            |
-| Verifiziert-Abzeichen | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob es das Verifiziert-Abzeichen hat. Kann leer sein.                                                                                                                                                     |
-| ID                    | [ID](../../../value-types.md#ID)                      | Die ID des Benutzers. Kann leer sein.                                                                                                                                                                    |
-| Benutzername          | [Text](../../../value-types.md#STRING)                | Der Benutzername des Benutzers. Kann leer sein.                                                                                                                                                          |
-| Anzeigename           | [Text](../../../value-types.md#STRING)                | Der Name, den Roblox für den Benutzer anzeigt. Kann leer sein.                                                                                                                                           |
-| Roh-JSON              | [Text](../../../value-types.md#STRING)                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Sammlerstücke eines Benutzers auflisten {#roblox-public-list-user-collectibles}
 
 Listet die limitierten Gegenstände auf, die ein Benutzer besitzt, mit Seriennummer und aktuellem Preis, wenn das Inventar öffentlich ist.
 
-**Eingaben**
-
-| Name               | Typ                                         | Pflicht | Details                                                                                                                               |
-| ------------------ | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Roblox-Benutzer-ID | [ID](../../../value-types.md#ID)            | Ja      | Die Zahl in der Adresse des Roblox-Profils des Benutzers.                                                                             |
-| Asset-Art          | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Nur diese Art von Asset, als Zahl. Leer: alle.                                                                                        |
-| Anzahl             | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse pro Seite. Roblox erlaubt 10, 25, 50 oder 100. Leer: 10. Standard: `10`.                                         |
-| Nächste Seite      | [Text](../../../value-types.md#STRING)      | Nein    | Die Ausgabe Nächste Seite des vorigen Aufrufs. Leer: die erste Seite.                                                                 |
-| Sortierung         | [Text](../../../value-types.md#STRING)      | Nein    | Asc für älteste oder kleinste zuerst, Desc für neueste oder größte zuerst. Leer: Asc. Erlaubte Werte: `Asc`, `Desc`. Standard: `Asc`. |
-
-**Ausgaben**
-
-| Name            | Typ                                                                                                               | Details                                                                                                                                                                                                  |
-| --------------- | ----------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Vorherige Seite | [Text](../../../value-types.md#STRING)                                                                            | Gib das an den nächsten Aufruf weiter, um eine Seite zurückzugehen. Leer auf der ersten Seite. Kann leer sein.                                                                                           |
-| Nächste Seite   | [Text](../../../value-types.md#STRING)                                                                            | Gib das an den nächsten Aufruf weiter, um die nächste Seite zu bekommen. Leer auf der letzten Seite. Kann leer sein.                                                                                     |
-| Ergebnisse      | Liste von [Sammlerstück](../../../value-types.md#roblox-public-RobloxInventoryApiModelsCollectibleUserAssetModel) | Die Ergebnisse dieser Seite. Kann leer sein.                                                                                                                                                             |
-| Roh-JSON        | [Text](../../../value-types.md#STRING)                                                                            | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Benutzer-Avatar abrufen {#roblox-public-get-user-avatar}
 
 Enthält Assets, bodycolors und playerAvatarType. Bitte verwende GET v4/avatar/users/\{userId\}
-
-**Eingaben**
-
-| Name            | Typ                              | Pflicht | Details          |
-| --------------- | -------------------------------- | ------- | ---------------- |
-| Benutzer-ID     | [ID](../../../value-types.md#ID) | Ja      | Benutzer-ID.     |
-| Roblox-Place-ID | [ID](../../../value-types.md#ID) | Nein    | Roblox-Place-ID. |
-
-**Ausgaben**
-
-| Name                                         | Typ                                                                                                                                   | Details                                                                                                                                                                                                  |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Höhenskalierung                              | [Dezimalzahl](../../../value-types.md#FLOAT)                                                                                          | Höhenskalierung. Kann leer sein.                                                                                                                                                                         |
-| Breitenskalierung                            | [Dezimalzahl](../../../value-types.md#FLOAT)                                                                                          | Breitenskalierung. Kann leer sein.                                                                                                                                                                       |
-| Kopfskalierung                               | [Dezimalzahl](../../../value-types.md#FLOAT)                                                                                          | Kopfskalierung. Kann leer sein.                                                                                                                                                                          |
-| Tiefenskalierung                             | [Dezimalzahl](../../../value-types.md#FLOAT)                                                                                          | Tiefenskalierung. Kann leer sein.                                                                                                                                                                        |
-| Proportionsskalierung                        | [Dezimalzahl](../../../value-types.md#FLOAT)                                                                                          | Proportionsskalierung. Kann leer sein.                                                                                                                                                                   |
-| Körpertyp-Skalierung                         | [Dezimalzahl](../../../value-types.md#FLOAT)                                                                                          | Körpertyp-Skalierung. Kann leer sein.                                                                                                                                                                    |
-| Spieler-Avatar-Typ                           | [Ganzzahl](../../../value-types.md#INTEGER)                                                                                           | Der Avatar-Typ. Kann leer sein.                                                                                                                                                                          |
-| Körperfarben: ID der Kopffarbe               | [ID](../../../value-types.md#ID)                                                                                                      | Die BrickColor-ID der Kopffarbe. Kann leer sein.                                                                                                                                                         |
-| Körperfarben: ID der Torsofarbe              | [ID](../../../value-types.md#ID)                                                                                                      | Die BrickColor-ID der Torsofarbe. Kann leer sein.                                                                                                                                                        |
-| Körperfarben: ID der Farbe des rechten Arms  | [ID](../../../value-types.md#ID)                                                                                                      | Die BrickColor-ID der Farbe des rechten Arms. Kann leer sein.                                                                                                                                            |
-| Körperfarben: ID der Farbe des linken Arms   | [ID](../../../value-types.md#ID)                                                                                                      | Die BrickColor-ID der Farbe des linken Arms. Kann leer sein.                                                                                                                                             |
-| Körperfarben: ID der Farbe des rechten Beins | [ID](../../../value-types.md#ID)                                                                                                      | Die BrickColor-ID der Farbe des rechten Beins. Kann leer sein.                                                                                                                                           |
-| Körperfarben: ID der Farbe des linken Beins  | [ID](../../../value-types.md#ID)                                                                                                      | Die BrickColor-ID der Farbe des linken Beins. Kann leer sein.                                                                                                                                            |
-| Assets                                       | Liste von [Roblox-Avatar-API-Modelle: Asset-Modell v2](../../../value-types.md#roblox-public-RobloxApiAvatarModelsAssetModelV2e75c41) | Die Assets, die der Charakter trägt. Kann leer sein.                                                                                                                                                     |
-| Standard-Shirt angewendet                    | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                                                            | Ob Standardkleidung auf diesen Avatar angewendet wurde. Kann leer sein.                                                                                                                                  |
-| Standard-Hose angewendet                     | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                                                            | Ob Standardkleidung auf diesen Avatar angewendet wurde. Kann leer sein.                                                                                                                                  |
-| Roh-JSON                                     | [Text](../../../value-types.md#STRING)                                                                                                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Bundles eines Benutzers auflisten {#roblox-public-list-user-bundles}
 
 Listet die Avatar-Bundles auf, die ein Benutzer besitzt.
 
-**Eingaben**
-
-| Name               | Typ                                         | Pflicht | Details                                                                                              |
-| ------------------ | ------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------- |
-| Roblox-Benutzer-ID | [ID](../../../value-types.md#ID)            | Ja      | Die Zahl in der Adresse des Roblox-Profils des Benutzers.                                            |
-| Nächste Seite      | [Text](../../../value-types.md#STRING)      | Nein    | Die Ausgabe Nächste Seite des vorigen Aufrufs. Leer: die erste Seite.                                |
-| Anzahl             | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse pro Seite. Roblox erlaubt 10, 25, 50 oder 100. Leer: 10. Standard: `10`.        |
-| Sortierung         | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Asc für älteste oder kleinste zuerst, Desc für neueste oder größte zuerst. Leer: Asc. Standard: `2`. |
-
-**Ausgaben**
-
-| Name            | Typ                                                                                                   | Details                                                                                                                                                                                                  |
-| --------------- | ----------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Vorherige Seite | [Text](../../../value-types.md#STRING)                                                                | Gib das an den nächsten Aufruf weiter, um eine Seite zurückzugehen. Leer auf der ersten Seite. Kann leer sein.                                                                                           |
-| Nächste Seite   | [Text](../../../value-types.md#STRING)                                                                | Gib das an den nächsten Aufruf weiter, um die nächste Seite zu bekommen. Leer auf der letzten Seite. Kann leer sein.                                                                                     |
-| Ergebnisse      | Liste von [Besessenes Bundle](../../../value-types.md#roblox-public-RobloxCatalogApiOwnedBundleModel) | Die Ergebnisse dieser Seite. Kann leer sein.                                                                                                                                                             |
-| Roh-JSON        | [Text](../../../value-types.md#STRING)                                                                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Bundles eines Benutzers nach Bundle-Typ abrufen (v1) {#roblox-public-get-user-bundle}
 
 Bundles eines Benutzers nach Bundle-Typ abrufen (v1)
-
-**Eingaben**
-
-| Name               | Typ                                         | Pflicht | Details                                                                    |
-| ------------------ | ------------------------------------------- | ------- | -------------------------------------------------------------------------- |
-| Benutzer-ID        | [ID](../../../value-types.md#ID)            | Ja      | Benutzer-ID.                                                               |
-| Bundle-Typ         | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | ['BodyParts' = 1, 'AvatarAnimations' = 2, 'Shoes' = 3, 'DynamicHead' = 4]. |
-| Cursor             | [Text](../../../value-types.md#STRING)      | Ja      | Cursor.                                                                    |
-| Limit              | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Limit. Standard: `10`.                                                     |
-| Sortierreihenfolge | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | ['Asc' = 1, 'Desc' = 2]. Standard: `2`.                                    |
-
-**Ausgaben**
-
-| Name                        | Typ                                                                                                   | Details                                                                                                                                                                                                  |
-| --------------------------- | ----------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Cursor der vorherigen Seite | [Text](../../../value-types.md#STRING)                                                                | Cursor der vorherigen Seite. Kann leer sein.                                                                                                                                                             |
-| Cursor der nächsten Seite   | [Text](../../../value-types.md#STRING)                                                                | Cursor der nächsten Seite. Kann leer sein.                                                                                                                                                               |
-| Daten                       | Liste von [Besessenes Bundle](../../../value-types.md#roblox-public-RobloxCatalogApiOwnedBundleModel) | Daten. Kann leer sein.                                                                                                                                                                                   |
-| Roh-JSON                    | [Text](../../../value-types.md#STRING)                                                                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Prüfen, ob ein Inventar öffentlich ist {#roblox-public-can-view-inventory}
 
 Sagt, ob das Inventar eines Benutzers angesehen werden kann. Wenn nicht, funktionieren Besitzprüfungen für diesen Benutzer nicht.
 
-**Eingaben**
-
-| Name               | Typ                              | Pflicht | Details                                                   |
-| ------------------ | -------------------------------- | ------- | --------------------------------------------------------- |
-| Roblox-Benutzer-ID | [ID](../../../value-types.md#ID) | Ja      | Die Zahl in der Adresse des Roblox-Profils des Benutzers. |
-
-**Ausgaben**
-
-| Name      | Typ                                        | Details                                                                                                                                                                                                  |
-| --------- | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Einsehbar | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob das Inventar eingesehen werden kann. Kann leer sein.                                                                                                                                                  |
-| Roh-JSON  | [Text](../../../value-types.md#STRING)     | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Inventar-Kategorien eines Benutzers auflisten {#roblox-public-list-inventory-categories}
 
 Listet die Inventar-Kategorien auf, in denen ein Benutzer Gegenstände hat.
-
-**Eingaben**
-
-| Name               | Typ                              | Pflicht | Details                                                   |
-| ------------------ | -------------------------------- | ------- | --------------------------------------------------------- |
-| Roblox-Benutzer-ID | [ID](../../../value-types.md#ID) | Ja      | Die Zahl in der Adresse des Roblox-Profils des Benutzers. |
-
-**Ausgaben**
-
-| Name       | Typ                                                                                                                       | Details                                                                                                                                                                                                  |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Kategorien | Liste von [Inventar-Kategorie](../../../value-types.md#roblox-public-RobloxInventoryApiModelsAssetsExplorerCategoryModel) | Die Kategorien. Kann leer sein.                                                                                                                                                                          |
-| Roh-JSON   | [Text](../../../value-types.md#STRING)                                                                                    | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Favoriten-Kategorien eines Benutzers auflisten {#roblox-public-list-favorite-categories}
 
 Listet die Favoriten-Kategorien eines Benutzers auf.
 
-**Eingaben**
-
-| Name               | Typ                              | Pflicht | Details                                                   |
-| ------------------ | -------------------------------- | ------- | --------------------------------------------------------- |
-| Roblox-Benutzer-ID | [ID](../../../value-types.md#ID) | Ja      | Die Zahl in der Adresse des Roblox-Profils des Benutzers. |
-
-**Ausgaben**
-
-| Name       | Typ                                                                                                                       | Details                                                                                                                                                                                                  |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Kategorien | Liste von [Inventar-Kategorie](../../../value-types.md#roblox-public-RobloxInventoryApiModelsAssetsExplorerCategoryModel) | Die Kategorien. Kann leer sein.                                                                                                                                                                          |
-| Roh-JSON   | [Text](../../../value-types.md#STRING)                                                                                    | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Getragene Assets eines Benutzers abrufen {#roblox-public-get-worn-assets}
 
 Listet die IDs der Assets auf, die der Avatar eines Benutzers gerade trägt.
-
-**Eingaben**
-
-| Name               | Typ                              | Pflicht | Details                                                     |
-| ------------------ | -------------------------------- | ------- | ----------------------------------------------------------- |
-| Roblox-Benutzer-ID | [ID](../../../value-types.md#ID) | Ja      | Die Zahl in der Adresse des Roblox-Profils des Benutzers.   |
-| Orts-ID            | [ID](../../../value-types.md#ID) | Nein    | Lass das Feld leer. Roblox nutzt es für die eigenen Seiten. |
-
-**Ausgaben**
-
-| Name      | Typ                                        | Details                                                                                                                                                                                                  |
-| --------- | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Asset-IDs | Liste von [ID](../../../value-types.md#ID) | Die IDs der Assets. Kann leer sein.                                                                                                                                                                      |
-| Roh-JSON  | [Text](../../../value-types.md#STRING)     | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Freunde eines Benutzers auflisten {#roblox-public-list-friends}
 
 Listet alle Freunde eines Benutzers auf.
 
-**Eingaben**
-
-| Name               | Typ                                         | Pflicht | Details                                                                               |
-| ------------------ | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------- |
-| Roblox-Benutzer-ID | [ID](../../../value-types.md#ID)            | Ja      | Die Zahl in der Adresse des Roblox-Profils des Benutzers.                             |
-| Sortierung         | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | 0 sortiert danach, wann die Freundschaft begann, 1 nach Status, 2 nach Name. Leer: 0. |
-
-**Ausgaben**
-
-| Name       | Typ                                                                                                  | Details                                                                                                                                                                                                  |
-| ---------- | ---------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ergebnisse | Liste von [Freund](../../../value-types.md#roblox-public-RobloxFriendsApiModelsResponseUserResponse) | Die Ergebnisse dieser Seite. Kann leer sein.                                                                                                                                                             |
-| Roh-JSON   | [Text](../../../value-types.md#STRING)                                                               | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Freundeszahl eines Benutzers abrufen {#roblox-public-get-friend-count}
 
 Liest, wie viele Freunde ein Benutzer hat.
-
-**Eingaben**
-
-| Name               | Typ                              | Pflicht | Details                                                   |
-| ------------------ | -------------------------------- | ------- | --------------------------------------------------------- |
-| Roblox-Benutzer-ID | [ID](../../../value-types.md#ID) | Ja      | Die Zahl in der Adresse des Roblox-Profils des Benutzers. |
-
-**Ausgaben**
-
-| Name     | Typ                                         | Details                                                                                                                                                                                                  |
-| -------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Anzahl   | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Einträge gelesen werden. Leer: 1. Kann leer sein.                                                                                                                                              |
-| Roh-JSON | [Text](../../../value-types.md#STRING)      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Freunde eines Benutzers finden (seitenweise) {#roblox-public-find-friends}
 
 Listet die Freunde eines Benutzers seitenweise auf, mit dem Beginn jeder Freundschaft.
 
-**Eingaben**
-
-| Name               | Typ                                         | Pflicht | Details                                                                                              |
-| ------------------ | ------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------- |
-| Roblox-Benutzer-ID | [ID](../../../value-types.md#ID)            | Ja      | Die Zahl in der Adresse des Roblox-Profils des Benutzers.                                            |
-| Sortierung         | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | 0 sortiert danach, wann die Freundschaft begann, 1 nach Status, 2 nach Name. Leer: 0. Standard: `2`. |
-| Nächste Seite      | [Text](../../../value-types.md#STRING)      | Nein    | Die Ausgabe Nächste Seite des vorigen Aufrufs. Leer: die erste Seite.                                |
-| Anzahl             | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse pro Seite. Roblox erlaubt 10, 25, 50 oder 100. Leer: 10. Standard: `50`.        |
-| Art der Freunde    | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | 0 für alle Freunde, 1 für Freunde, die online sind. Leer: 0. Standard: `0`.                          |
-
-**Ausgaben**
-
-| Name            | Typ                                                                                                    | Details                                                                                                                                                                                                  |
-| --------------- | ------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Vorherige Seite | [Text](../../../value-types.md#STRING)                                                                 | Gib das an den nächsten Aufruf weiter, um eine Seite zurückzugehen. Leer auf der ersten Seite. Kann leer sein.                                                                                           |
-| Ergebnisse      | Liste von [Freund](../../../value-types.md#roblox-public-RobloxFriendsApiModelsResponseFriendResponse) | Die Ergebnisse dieser Seite. Kann leer sein.                                                                                                                                                             |
-| Nächste Seite   | [Text](../../../value-types.md#STRING)                                                                 | Gib das an den nächsten Aufruf weiter, um die nächste Seite zu bekommen. Leer auf der letzten Seite. Kann leer sein.                                                                                     |
-| Weitere Seiten  | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                             | Ob es weitere Seiten gibt. Kann leer sein.                                                                                                                                                               |
-| Roh-JSON        | [Text](../../../value-types.md#STRING)                                                                 | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Gruppen der Freunde eines Benutzers auflisten {#roblox-public-list-friends-groups}
 
 Listet die Gruppen auf, in denen die Freunde eines Benutzers sind, mit ihren Rollen.
-
-**Eingaben**
-
-| Name               | Typ                              | Pflicht | Details                                                   |
-| ------------------ | -------------------------------- | ------- | --------------------------------------------------------- |
-| Roblox-Benutzer-ID | [ID](../../../value-types.md#ID) | Ja      | Die Zahl in der Adresse des Roblox-Profils des Benutzers. |
-
-**Ausgaben**
-
-| Name       | Typ                                                                                                                 | Details                                                                                                                                                                                                  |
-| ---------- | ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ergebnisse | Liste von [Gruppe eines Freundes](../../../value-types.md#roblox-public-RobloxGroupsApiUserGroupMembershipResponse) | Die Ergebnisse dieser Seite. Kann leer sein.                                                                                                                                                             |
-| Roh-JSON   | [Text](../../../value-types.md#STRING)                                                                              | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Freundschaft mit Benutzern prüfen {#roblox-public-get-friend-statuses}
 
 Sagt für einen oder mehrere Benutzer, ob sie mit einem Benutzer befreundet sind, eine offene Anfrage haben oder Fremde sind.
 
-**Eingaben**
-
-| Name               | Typ                                    | Pflicht | Details                                                                                                                      |
-| ------------------ | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Roblox-Benutzer-ID | [ID](../../../value-types.md#ID)       | Ja      | Die Zahl in der Adresse des Roblox-Profils des Benutzers.                                                                    |
-| Andere Benutzer    | [Text](../../../value-types.md#STRING) | Ja      | Die Roblox-Benutzer-IDs, die mit dem Benutzer verglichen werden. Trenne mehrere IDs mit Kommas. Maximale Länge: 500 Zeichen. |
-
-**Ausgaben**
-
-| Name       | Typ                                                                                                         | Details                                                                                                                                                                                                  |
-| ---------- | ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ergebnisse | Liste von [Freundschaftsstatus](../../../value-types.md#roblox-public-RobloxFriendsApiFriendStatusResponse) | Die Ergebnisse dieser Seite. Kann leer sein.                                                                                                                                                             |
-| Roh-JSON   | [Text](../../../value-types.md#STRING)                                                                      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Hauptgruppe eines Benutzers abrufen {#roblox-public-get-primary-group}
 
 Liest die Gruppe, die ein Benutzer in seinem Profil zeigt, und seine Rolle darin. Leer, wenn der Benutzer keine Hauptgruppe hat.
-
-**Eingaben**
-
-| Name               | Typ                              | Pflicht | Details                                                   |
-| ------------------ | -------------------------------- | ------- | --------------------------------------------------------- |
-| Roblox-Benutzer-ID | [ID](../../../value-types.md#ID) | Ja      | Die Zahl in der Adresse des Roblox-Profils des Benutzers. |
-
-**Ausgaben**
-
-| Name                 | Typ                                         | Details                                                                                                                                                                                                  |
-| -------------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Gruppen-ID           | [ID](../../../value-types.md#ID)            | Die ID der Gruppe. Kann leer sein.                                                                                                                                                                       |
-| Gruppenname          | [Text](../../../value-types.md#STRING)      | Der Name der Gruppe. Kann leer sein.                                                                                                                                                                     |
-| Gruppenmitglieder    | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Mitglieder die Gruppe hat. Kann leer sein.                                                                                                                                                     |
-| Jeder kann beitreten | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob jeder ohne Anfrage beitreten kann. Kann leer sein.                                                                                                                                                    |
-| Rollen-ID            | [ID](../../../value-types.md#ID)            | Die ID der Rolle. Kann leer sein.                                                                                                                                                                        |
-| Rollenname           | [Text](../../../value-types.md#STRING)      | Der Name der Rolle. Kann leer sein.                                                                                                                                                                      |
-| Rang                 | [Ganzzahl](../../../value-types.md#INTEGER) | Die Rangnummer der Rolle, 0 bis 255. Kann leer sein.                                                                                                                                                     |
-| Hauptgruppe          | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob das die Gruppe ist, die im Profil gezeigt wird. Kann leer sein.                                                                                                                                       |
-| Roh-JSON             | [Text](../../../value-types.md#STRING)      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Gruppen und Rollen eines Benutzers auflisten (v1) {#roblox-public-list-user-group-roles}
 
 Listet alle Gruppen auf, in denen ein Benutzer ist, mit seiner Rolle in jeder. Das ist die ältere Version von Gruppen und Ränge eines Benutzers abrufen und zeigt auf Wunsch auch gesperrte Gruppen.
 
-**Eingaben**
-
-| Name                                        | Typ                                         | Pflicht | Details                                                                                   |
-| ------------------------------------------- | ------------------------------------------- | ------- | ----------------------------------------------------------------------------------------- |
-| Roblox-Benutzer-ID                          | [ID](../../../value-types.md#ID)            | Ja      | Die Zahl in der Adresse des Roblox-Profils des Benutzers.                                 |
-| Gesperrte Gruppen einschließen              | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Ob von Roblox gesperrte Gruppen auch aufgelistet werden. Leer: nein.                      |
-| Benachrichtigungseinstellungen einschließen | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Ob die Benachrichtigungseinstellung jeder Gruppe hinzugefügt wird. Leer: nein.            |
-| Entdeckungsart                              | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Lass das Feld leer, außer du weißt, was es bewirkt. Roblox nutzt es für die eigene Seite. |
-
-**Ausgaben**
-
-| Name       | Typ                                                                                                              | Details                                                                                                                                                                                                  |
-| ---------- | ---------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ergebnisse | Liste von [Gruppe und Rolle](../../../value-types.md#roblox-public-RobloxGroupsApiGroupMembershipDetailResponse) | Die Ergebnisse dieser Seite. Kann leer sein.                                                                                                                                                             |
-| Roh-JSON   | [Text](../../../value-types.md#STRING)                                                                           | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Gegenstände auflisten, die ein Benutzer besitzt {#roblox-public-list-owned-items}
 
 Listet die Gegenstände einer Art auf, die ein Benutzer besitzt, wenn das Inventar öffentlich ist. Gegenstandsart 0 ist ein Asset, 1 ein Game Pass, 2 ein Abzeichen, 3 ein Bundle.
-
-**Eingaben**
-
-| Name               | Typ                                         | Pflicht | Details                                                                        |
-| ------------------ | ------------------------------------------- | ------- | ------------------------------------------------------------------------------ |
-| Roblox-Benutzer-ID | [ID](../../../value-types.md#ID)            | Ja      | Die Zahl in der Adresse des Roblox-Profils des Benutzers.                      |
-| Gegenstandsart     | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | 0 für ein Asset, 1 für einen Game Pass, 2 für ein Abzeichen, 3 für ein Bundle. |
-| Gegenstands-ID     | [ID](../../../value-types.md#ID)            | Ja      | Die ID des Assets, Game Passes, Abzeichens oder Bundles.                       |
-
-**Ausgaben**
-
-| Name            | Typ                                                                                                         | Details                                                                                                                                                                                                  |
-| --------------- | ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Vorherige Seite | [Text](../../../value-types.md#STRING)                                                                      | Gib das an den nächsten Aufruf weiter, um eine Seite zurückzugehen. Leer auf der ersten Seite. Kann leer sein.                                                                                           |
-| Nächste Seite   | [Text](../../../value-types.md#STRING)                                                                      | Gib das an den nächsten Aufruf weiter, um die nächste Seite zu bekommen. Leer auf der letzten Seite. Kann leer sein.                                                                                     |
-| Ergebnisse      | Liste von [Besessener Gegenstand](../../../value-types.md#roblox-public-RobloxInventoryApiModelsIItemModel) | Die Ergebnisse dieser Seite. Kann leer sein.                                                                                                                                                             |
-| Roh-JSON        | [Text](../../../value-types.md#STRING)                                                                      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Benutzer-Outfits auflisten {#roblox-public-list-user-outfits}
 
 Bitte verwende GET v2/avatar/users/\{userId\}/outfits
 
-**Eingaben**
-
-| Name               | Typ                                         | Pflicht | Details                                                                          |
-| ------------------ | ------------------------------------------- | ------- | -------------------------------------------------------------------------------- |
-| Benutzer-ID        | [ID](../../../value-types.md#ID)            | Ja      | Die Benutzer-ID.                                                                 |
-| Outfit-Typ         | [Text](../../../value-types.md#STRING)      | Nein    | Der gesuchte Outfit-Typ, bei leerem Wert werden alle outfitTypes zurückgegeben.  |
-| Seite              | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Die Seitennummer der aktuellen Anfrageseite, Standard ist 1. Standard: `1`.      |
-| Einträge pro Seite | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Die maximale Anzahl an Outfits, die zurückgegeben werden können. Standard: `25`. |
-| Ist bearbeitbar    | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Ob die Outfits bearbeitbar sind. Ein leerer Wert führt zu keiner Filterung.      |
-| Roblox-Place-ID    | [ID](../../../value-types.md#ID)            | Nein    | Die placeId des Aufrufers, muss nicht übergeben werden.                          |
-
-**Ausgaben**
-
-| Name              | Typ                                                                                                                          | Details                                                                                                                                                                                                  |
-| ----------------- | ---------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Gefilterte Anzahl | [Ganzzahl](../../../value-types.md#INTEGER)                                                                                  | Anzahl der gefilterten !:TPagedObject. Kann leer sein.                                                                                                                                                   |
-| Daten             | Liste von [Roblox-Avatar-API-Modelle: Outfit-Modell](../../../value-types.md#roblox-public-RobloxApiAvatarModelsOutfitModel) | Daten. Kann leer sein.                                                                                                                                                                                   |
-| Gesamt            | [Ganzzahl](../../../value-types.md#INTEGER)                                                                                  | Gesamt. Kann leer sein.                                                                                                                                                                                  |
-| Roh-JSON          | [Text](../../../value-types.md#STRING)                                                                                       | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Ruft das Inventar an erstellten Places, MyGames oder OtherGames eines Benutzers ab {#roblox-public-get-user-places-inventory}
 
 Ruft das Inventar an erstellten Places, MyGames oder OtherGames eines Benutzers ab
-
-**Eingaben**
-
-| Name               | Typ                                         | Pflicht | Details             |
-| ------------------ | ------------------------------------------- | ------- | ------------------- |
-| Benutzer-ID        | [ID](../../../value-types.md#ID)            | Ja      | Benutzer-ID.        |
-| Places-Tab         | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Places-Tab.         |
-| Einträge pro Seite | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Einträge pro Seite. |
-| Cursor             | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Cursor.             |
-
-**Ausgaben**
-
-| Name                        | Typ                                                                                                                             | Details                                                                                                                                                                                                  |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Cursor der vorherigen Seite | [Text](../../../value-types.md#STRING)                                                                                          | Cursor der vorherigen Seite. Kann leer sein.                                                                                                                                                             |
-| Cursor der nächsten Seite   | [Text](../../../value-types.md#STRING)                                                                                          | Cursor der nächsten Seite. Kann leer sein.                                                                                                                                                               |
-| Daten                       | Liste von [Roblox-Inventar-API-Modelle: Place-Modell](../../../value-types.md#roblox-public-RobloxInventoryApiModelsPlaceModel) | Daten. Kann leer sein.                                                                                                                                                                                   |
-| Roh-JSON                    | [Text](../../../value-types.md#STRING)                                                                                          | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Ruft die Promotion-Kanäle für eine bestimmte Benutzer-ID ab {#roblox-public-list-user-promotion-channels}
 
 Ruft die Promotion-Kanäle für eine bestimmte Benutzer-ID ab
 
-**Eingaben**
-
-| Name                   | Typ                                        | Pflicht | Details                                                                                               |
-| ---------------------- | ------------------------------------------ | ------- | ----------------------------------------------------------------------------------------------------- |
-| Benutzer-ID            | [ID](../../../value-types.md#ID)           | Ja      | Die ID des Benutzers, dessen Promotion-Kanäle abgerufen werden sollen.                                |
-| Immer URLs zurückgeben | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob alle Links der Promotion-Kanäle als vollständige URLs zurückgegeben werden sollen. Standard: Nein. |
-| Link filtern           | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob alle Links der Promotion-Kanäle gefiltert werden sollen. Standard: Nein.                           |
-
-**Ausgaben**
-
-| Name     | Typ                                    | Details                                                                                                                                                                                                  |
-| -------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Facebook | [Text](../../../value-types.md#STRING) | Der Facebook-Kanal. Kann leer sein.                                                                                                                                                                      |
-| Twitter  | [Text](../../../value-types.md#STRING) | Der Twitter-Kanal. Kann leer sein.                                                                                                                                                                       |
-| YouTube  | [Text](../../../value-types.md#STRING) | Der YouTube-Kanal. Kann leer sein.                                                                                                                                                                       |
-| Twitch   | [Text](../../../value-types.md#STRING) | Der Twitch-Kanal. Kann leer sein.                                                                                                                                                                        |
-| Roh-JSON | [Text](../../../value-types.md#STRING) | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Roblox-Abzeichen eines Benutzers auflisten {#roblox-public-list-user-roblox-badges}
 
 Gibt eine Liste der Roblox-Abzeichen zurück, die einem Benutzer gehören.
-
-**Eingaben**
-
-| Name        | Typ                              | Pflicht | Details      |
-| ----------- | -------------------------------- | ------- | ------------ |
-| Benutzer-ID | [ID](../../../value-types.md#ID) | Ja      | Benutzer-ID. |
-
-**Ausgaben**
-
-| Name     | Typ                                                                                                                                                      | Details                                                                                                                                                                                                  |
-| -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Einträge | Liste von [Roblox-Kontoinformations-API: Roblox-Abzeichen-Antwort](../../../value-types.md#roblox-public-RobloxAccountInformationApiRobloxBadgeResponse) | Einträge.                                                                                                                                                                                                |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                                                                                                   | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Benutzernamen-Verlauf abrufen {#roblox-public-get-username-history}
 
 Listet die Benutzernamen auf, die ein Benutzer früher hatte, den neuesten zuerst.
 
-**Eingaben**
-
-| Name               | Typ                                         | Pflicht | Details                                                                                                                               |
-| ------------------ | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Roblox-Benutzer-ID | [ID](../../../value-types.md#ID)            | Ja      | Die Zahl in der Adresse des Roblox-Profils des Benutzers.                                                                             |
-| Anzahl             | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse pro Seite. Roblox erlaubt 10, 25, 50 oder 100. Leer: 10. Standard: `10`.                                         |
-| Nächste Seite      | [Text](../../../value-types.md#STRING)      | Nein    | Die Ausgabe Nächste Seite des vorigen Aufrufs. Leer: die erste Seite.                                                                 |
-| Sortierung         | [Text](../../../value-types.md#STRING)      | Nein    | Asc für älteste oder kleinste zuerst, Desc für neueste oder größte zuerst. Leer: Asc. Erlaubte Werte: `Asc`, `Desc`. Standard: `Asc`. |
-
-**Ausgaben**
-
-| Name            | Typ                                                                                                            | Details                                                                                                                                                                                                  |
-| --------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Vorherige Seite | [Text](../../../value-types.md#STRING)                                                                         | Gib das an den nächsten Aufruf weiter, um eine Seite zurückzugehen. Leer auf der ersten Seite. Kann leer sein.                                                                                           |
-| Nächste Seite   | [Text](../../../value-types.md#STRING)                                                                         | Gib das an den nächsten Aufruf weiter, um die nächste Seite zu bekommen. Leer auf der letzten Seite. Kann leer sein.                                                                                     |
-| Ergebnisse      | Liste von [Früherer Benutzername](../../../value-types.md#roblox-public-RobloxUsersApiUsernameHistoryResponse) | Die Ergebnisse dieser Seite. Kann leer sein.                                                                                                                                                             |
-| Roh-JSON        | [Text](../../../value-types.md#STRING)                                                                         | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Android-Binary-Kanal abrufen {#roblox-public-get-android-binary-channel}
 
 Ruft die Android-Binary-Informationen für eine bestimmte Version und einen Kanalnamen ab.
-
-**Eingaben**
-
-| Name      | Typ                                    | Pflicht | Details                                          |
-| --------- | -------------------------------------- | ------- | ------------------------------------------------ |
-| Version   | [Text](../../../value-types.md#STRING) | Ja      | Der Versionstext der Anwendung, d. h. 2.660.392. |
-| Kanalname | [Text](../../../value-types.md#STRING) | Ja      | Der Name des Kanals. Z. B. ZFlag, ZIntegration.  |
-
-**Ausgaben**
-
-| Name                         | Typ                                        | Details                                                                                                                                                                                                  |
-| ---------------------------- | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Modulname                    | [Text](../../../value-types.md#STRING)     | Der Name des Android-Binary-Moduls. Kann leer sein.                                                                                                                                                      |
-| Engine-Bibliotheksnamen      | [Text](../../../value-types.md#STRING)     | Name der Engine-Bibliothek. Kann leer sein.                                                                                                                                                              |
-| Unterstützt Android-Binaries | [Ja/Nein](../../../value-types.md#BOOLEAN) | True, wenn der Kanal Android-Binaries unterstützt. Sonst false. Kann leer sein.                                                                                                                          |
-| Roh-JSON                     | [Text](../../../value-types.md#STRING)     | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Asset-Bundles auflisten (v2) {#roblox-public-list-asset-bundles-v2}
 
 Listet Bundles auf, die das angegebene Asset enthalten (angereicherte Suchdetail-Form für den Marketplace).
 
-**Eingaben**
-
-| Name               | Typ                                         | Pflicht | Details                                                                                                 |
-| ------------------ | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Asset-ID           | [ID](../../../value-types.md#ID)            | Ja      | Asset-ID.                                                                                               |
-| Roblox-Place-ID    | [ID](../../../value-types.md#ID)            | Ja      | Roblox-Place-Id-Header.                                                                                 |
-| Roblox-Spiel-ID    | [Text](../../../value-types.md#STRING)      | Ja      | Roblox-Game-Id-Header.                                                                                  |
-| Limit              | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Die Anzahl der Ergebnisse pro Anfrage. Standard: `10`.                                                  |
-| Cursor             | [Text](../../../value-types.md#STRING)      | Nein    | Der Cursor für die vorherige oder nächste Seite.                                                        |
-| Sortierreihenfolge | [Text](../../../value-types.md#STRING)      | Nein    | Die Reihenfolge, in der die Ergebnisse sortiert werden. Erlaubte Werte: `Asc`, `Desc`. Standard: `Asc`. |
-
-**Ausgaben**
-
-| Name                        | Typ                                                                                                                                                                   | Details                                                                                                                                                                                                  |
-| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Cursor der vorherigen Seite | [Text](../../../value-types.md#STRING)                                                                                                                                | Cursor der vorherigen Seite. Kann leer sein.                                                                                                                                                             |
-| Cursor der nächsten Seite   | [Text](../../../value-types.md#STRING)                                                                                                                                | Cursor der nächsten Seite. Kann leer sein.                                                                                                                                                               |
-| Daten                       | Liste von [Roblox-Katalog-API: Eintrag der detaillierten Katalogsuchantwort](../../../value-types.md#roblox-public-RobloxCatalogApiCatalogSearchDetailedResponseItem) | Daten. Kann leer sein.                                                                                                                                                                                   |
-| Roh-JSON                    | [Text](../../../value-types.md#STRING)                                                                                                                                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Eigentümer eines Assets auflisten {#roblox-public-list-asset-owners}
 
 Listet die Benutzer auf, die ein Asset besitzen, zum Beispiel einen limitierten Gegenstand. Roblox erlaubt das nur für Assets, die du erstellt hast.
-
-**Eingaben**
-
-| Name          | Typ                                         | Pflicht | Details                                                                                                                               |
-| ------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Asset-ID      | [ID](../../../value-types.md#ID)            | Ja      | Die ID des Assets, die Zahl in seiner Creator-Store- oder Studio-Adresse.                                                             |
-| Anzahl        | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse pro Seite. Roblox erlaubt 10, 25, 50 oder 100. Leer: 10. Standard: `10`.                                         |
-| Nächste Seite | [Text](../../../value-types.md#STRING)      | Nein    | Die Ausgabe Nächste Seite des vorigen Aufrufs. Leer: die erste Seite.                                                                 |
-| Sortierung    | [Text](../../../value-types.md#STRING)      | Nein    | Asc für älteste oder kleinste zuerst, Desc für neueste oder größte zuerst. Leer: Asc. Erlaubte Werte: `Asc`, `Desc`. Standard: `Asc`. |
-
-**Ausgaben**
-
-| Name            | Typ                                                                                                        | Details                                                                                                                                                                                                  |
-| --------------- | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Vorherige Seite | [Text](../../../value-types.md#STRING)                                                                     | Gib das an den nächsten Aufruf weiter, um eine Seite zurückzugehen. Leer auf der ersten Seite. Kann leer sein.                                                                                           |
-| Nächste Seite   | [Text](../../../value-types.md#STRING)                                                                     | Gib das an den nächsten Aufruf weiter, um die nächste Seite zu bekommen. Leer auf der letzten Seite. Kann leer sein.                                                                                     |
-| Ergebnisse      | Liste von [Asset-Eigentümer](../../../value-types.md#roblox-public-RobloxInventoryApiV2AssetOwnerResponse) | Die Ergebnisse dieser Seite. Kann leer sein.                                                                                                                                                             |
-| Roh-JSON        | [Text](../../../value-types.md#STRING)                                                                     | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Asset-Versionen auflisten {#roblox-public-list-asset-versions}
 
 Verwende stattdessen die OpenCloud Assets API.
 
-**Eingaben**
-
-| Name               | Typ                                         | Pflicht | Details                                                                                            |
-| ------------------ | ------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------- |
-| ID                 | [ID](../../../value-types.md#ID)            | Ja      | Die ID von asset.Roblox.Platform.Assets.IAsset.                                                    |
-| Roblox-Place-ID    | [ID](../../../value-types.md#ID)            | Ja      | Die ID von place.Roblox.Platform.Assets.IPlace.                                                    |
-| Limit              | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Die Anzahl der Ergebnisse pro Anfrage. Standard: `10`.                                             |
-| Cursor             | [Text](../../../value-types.md#STRING)      | Nein    | Der Cursor für die vorherige oder nächste Seite.                                                   |
-| Sortierreihenfolge | [Text](../../../value-types.md#STRING)      | Nein    | Nach Versionsnummer sortieren, Standard ist desc. Erlaubte Werte: `Asc`, `Desc`. Standard: `Desc`. |
-
-**Ausgaben**
-
-| Name                        | Typ                                                                                                               | Details                                                                                                                                                                                                  |
-| --------------------------- | ----------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Cursor der vorherigen Seite | [Text](../../../value-types.md#STRING)                                                                            | Cursor der vorherigen Seite. Kann leer sein.                                                                                                                                                             |
-| Cursor der nächsten Seite   | [Text](../../../value-types.md#STRING)                                                                            | Cursor der nächsten Seite. Kann leer sein.                                                                                                                                                               |
-| Daten                       | Liste von [Roblox-API Develop: Asset-Version](../../../value-types.md#roblox-public-RobloxApiDevelopAssetVersion) | Daten. Kann leer sein.                                                                                                                                                                                   |
-| Roh-JSON                    | [Text](../../../value-types.md#STRING)                                                                            | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Avatar eines Benutzers abrufen (v2) {#roblox-public-get-avatar-user-avatar}
 
 Enthält Assets, bodycolors und playerAvatarType. Bitte verwende GET v4/avatar/users/\{userId\}
-
-**Eingaben**
-
-| Name                       | Typ                                        | Pflicht | Details                                                                         |
-| -------------------------- | ------------------------------------------ | ------- | ------------------------------------------------------------------------------- |
-| Benutzer-ID                | [ID](../../../value-types.md#ID)           | Ja      | Benutzer-ID.                                                                    |
-| Roblox-Place-ID            | [ID](../../../value-types.md#ID)           | Nein    | Roblox-Place-ID.                                                                |
-| Asset-Verfügbarkeit prüfen | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob Assets mit Verfügbarkeitsstatus zurückgegeben werden sollen. Standard: Nein. |
-
-**Ausgaben**
-
-| Name                                         | Typ                                                                                                                                   | Details                                                                                                                                                                                                  |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Höhenskalierung                              | [Dezimalzahl](../../../value-types.md#FLOAT)                                                                                          | Höhenskalierung. Kann leer sein.                                                                                                                                                                         |
-| Breitenskalierung                            | [Dezimalzahl](../../../value-types.md#FLOAT)                                                                                          | Breitenskalierung. Kann leer sein.                                                                                                                                                                       |
-| Kopfskalierung                               | [Dezimalzahl](../../../value-types.md#FLOAT)                                                                                          | Kopfskalierung. Kann leer sein.                                                                                                                                                                          |
-| Tiefenskalierung                             | [Dezimalzahl](../../../value-types.md#FLOAT)                                                                                          | Tiefenskalierung. Kann leer sein.                                                                                                                                                                        |
-| Proportionsskalierung                        | [Dezimalzahl](../../../value-types.md#FLOAT)                                                                                          | Proportionsskalierung. Kann leer sein.                                                                                                                                                                   |
-| Körpertyp-Skalierung                         | [Dezimalzahl](../../../value-types.md#FLOAT)                                                                                          | Körpertyp-Skalierung. Kann leer sein.                                                                                                                                                                    |
-| Spieler-Avatar-Typ                           | [Ganzzahl](../../../value-types.md#INTEGER)                                                                                           | Der Avatar-Typ. Kann leer sein.                                                                                                                                                                          |
-| Color3-Körperfarben: Kopffarbe               | [Text](../../../value-types.md#STRING)                                                                                                | Die RGB-Hexfarbe für die Kopffarbe, z. B. #FFFFFF. Kann leer sein.                                                                                                                                       |
-| Color3-Körperfarben: Torsofarbe              | [Text](../../../value-types.md#STRING)                                                                                                | Die RGB-Hexfarbe für die Torsofarbe, z. B. #FFFFFF. Kann leer sein.                                                                                                                                      |
-| Color3-Körperfarben: Farbe des rechten Arms  | [Text](../../../value-types.md#STRING)                                                                                                | Die RGB-Hexfarbe für die Farbe des rechten Arms, z. B. #FFFFFF. Kann leer sein.                                                                                                                          |
-| Color3-Körperfarben: Farbe des linken Arms   | [Text](../../../value-types.md#STRING)                                                                                                | Die RGB-Hexfarbe für die Farbe des linken Arms, z. B. #FFFFFF. Kann leer sein.                                                                                                                           |
-| Color3-Körperfarben: Farbe des rechten Beins | [Text](../../../value-types.md#STRING)                                                                                                | Die RGB-Hexfarbe für die Farbe des rechten Beins, z. B. #FFFFFF. Kann leer sein.                                                                                                                         |
-| Color3-Körperfarben: Farbe des linken Beins  | [Text](../../../value-types.md#STRING)                                                                                                | Die RGB-Hexfarbe für die Farbe des linken Beins, z. B. #FFFFFF. Kann leer sein.                                                                                                                          |
-| Assets                                       | Liste von [Roblox-Avatar-API-Modelle: Asset-Modell v2](../../../value-types.md#roblox-public-RobloxApiAvatarModelsAssetModelV2e75c41) | Die Assets, die der Charakter trägt. Kann leer sein.                                                                                                                                                     |
-| Standard-Shirt angewendet                    | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                                                            | Ob Standardkleidung auf diesen Avatar angewendet wurde. Kann leer sein.                                                                                                                                  |
-| Standard-Hose angewendet                     | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                                                            | Ob Standardkleidung auf diesen Avatar angewendet wurde. Kann leer sein.                                                                                                                                  |
-| Roh-JSON                                     | [Text](../../../value-types.md#STRING)                                                                                                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Avatar-Outfits eines Benutzers auflisten {#roblox-public-list-avatar-user-outfits}
 
 Ruft eine Liste der Outfits für den angegebenen Benutzer ab.
 
-**Eingaben**
-
-| Name               | Typ                                         | Pflicht | Details                                                                                                                                                                                    |
-| ------------------ | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Benutzer-ID        | [ID](../../../value-types.md#ID)            | Ja      | Die Benutzer-ID.                                                                                                                                                                           |
-| Paginierungs-Token | [Text](../../../value-types.md#STRING)      | Nein    | Das Token aus der Antwort, um die nächste Seite abzurufen. Bei der ersten Anfrage sollte dieser Wert leer sein. Hinweis: Wenn kein Wert gesendet wird, wird die erste Seite zurückgegeben. |
-| Outfit-Typ         | [Text](../../../value-types.md#STRING)      | Nein    | Der gesuchte Outfit-Typ, bei leerem Wert werden alle outfitTypes zurückgegeben.                                                                                                            |
-| Seite              | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Die Seitennummer der aktuellen Anfrageseite, Standard ist 1. Standard: `1`.                                                                                                                |
-| Einträge pro Seite | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Die maximale Anzahl an Outfits, die zurückgegeben werden können. Standard: `25`.                                                                                                           |
-| Ist bearbeitbar    | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Ob die Outfits bearbeitbar sind. Ein leerer Wert führt zu keiner Filterung.                                                                                                                |
-| Roblox-Place-ID    | [ID](../../../value-types.md#ID)            | Nein    | Die placeId des Aufrufers, muss nicht übergeben werden.                                                                                                                                    |
-
-**Ausgaben**
-
-| Name               | Typ                                                                                                                          | Details                                                                                                                                                                                                  |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten              | Liste von [Roblox-Avatar-API-Modelle: Outfit-Modell](../../../value-types.md#roblox-public-RobloxApiAvatarModelsOutfitModel) | Die Daten. Kann leer sein.                                                                                                                                                                               |
-| Paginierungs-Token | [Text](../../../value-types.md#STRING)                                                                                       | Ein nicht leerer Text zeigt an, dass mehr Daten verfügbar sind, als diese Antwort enthält. Ein leerer Text zeigt die letzte Seite an. Kann leer sein.                                                    |
-| Roh-JSON           | [Text](../../../value-types.md#STRING)                                                                                       | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Aktuelle Version des Roblox-Clients abrufen {#roblox-public-get-client-version}
 
 Liest die aktuelle Version eines Roblox-Programms, zum Beispiel WindowsPlayer oder WindowsStudio.
-
-**Eingaben**
-
-| Name     | Typ                                    | Pflicht | Details                                                                            |
-| -------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------------- |
-| Programm | [Text](../../../value-types.md#STRING) | Ja      | Das Programm, zum Beispiel WindowsPlayer, WindowsStudio, MacPlayer oder MacStudio. |
-
-**Ausgaben**
-
-| Name                   | Typ                                        | Details                                                                                                                                                                                                  |
-| ---------------------- | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Version                | [Text](../../../value-types.md#STRING)     | Die aktuelle Version, zum Beispiel version-0123456789abcdef. Kann leer sein.                                                                                                                             |
-| Versionsnummer         | [Text](../../../value-types.md#STRING)     | Die Version als Zahlen, zum Beispiel 0.600.0.6000123. Kann leer sein.                                                                                                                                    |
-| Installer-Version      | [Text](../../../value-types.md#STRING)     | Die Version des Installers. Kann leer sein.                                                                                                                                                              |
-| Nächste Versionsnummer | [Text](../../../value-types.md#STRING)     | Die Version, die als Nächstes ausgerollt wird. Leer, wenn keine. Kann leer sein.                                                                                                                         |
-| Nächste Version        | [Text](../../../value-types.md#STRING)     | Die Version, die als Nächstes ausgerollt wird. Leer, wenn keine. Kann leer sein.                                                                                                                         |
-| Update erforderlich    | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob Roblox alle zum Update zwingt. Kann leer sein.                                                                                                                                                        |
-| Roh-JSON               | [Text](../../../value-types.md#STRING)     | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Version des Roblox-Clients eines Kanals abrufen {#roblox-public-get-client-version-channel}
 
 Liest die aktuelle Version eines Roblox-Programms in einem Release-Kanal, zum Beispiel production.
 
-**Eingaben**
-
-| Name     | Typ                                    | Pflicht | Details                                                       |
-| -------- | -------------------------------------- | ------- | ------------------------------------------------------------- |
-| Programm | [Text](../../../value-types.md#STRING) | Ja      | Das Programm, zum Beispiel WindowsPlayer oder WindowsStudio.  |
-| Kanal    | [Text](../../../value-types.md#STRING) | Ja      | Der Release-Kanal, zum Beispiel production oder zintegration. |
-
-**Ausgaben**
-
-| Name                   | Typ                                        | Details                                                                                                                                                                                                  |
-| ---------------------- | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Version                | [Text](../../../value-types.md#STRING)     | Die aktuelle Version, zum Beispiel version-0123456789abcdef. Kann leer sein.                                                                                                                             |
-| Versionsnummer         | [Text](../../../value-types.md#STRING)     | Die Version als Zahlen, zum Beispiel 0.600.0.6000123. Kann leer sein.                                                                                                                                    |
-| Installer-Version      | [Text](../../../value-types.md#STRING)     | Die Version des Installers. Kann leer sein.                                                                                                                                                              |
-| Nächste Versionsnummer | [Text](../../../value-types.md#STRING)     | Die Version, die als Nächstes ausgerollt wird. Leer, wenn keine. Kann leer sein.                                                                                                                         |
-| Nächste Version        | [Text](../../../value-types.md#STRING)     | Die Version, die als Nächstes ausgerollt wird. Leer, wenn keine. Kann leer sein.                                                                                                                         |
-| Update erforderlich    | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob Roblox alle zum Update zwingt. Kann leer sein.                                                                                                                                                        |
-| Roh-JSON               | [Text](../../../value-types.md#STRING)     | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Komprimierungswörterbücher auflisten {#roblox-public-list-compression-dictionaries}
 
 Gibt eine Liste aller bekannten Komprimierungswörterbücher zurück, einschließlich ihres SHA256 und Erstellungsdatums. Sie ist nach Erstellungsdatum sortiert, die neuesten Wörterbücher zuerst.
-
-**Ausgaben**
-
-| Name     | Typ                                    | Details                                                                                                                                                                                                  |
-| -------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Roh-JSON | [Text](../../../value-types.md#STRING) | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Komprimierungswörterbuch abrufen {#roblox-public-get-compression-dictionary}
 
 Gibt das angegebene Komprimierungswörterbuch als Dateidownload zurück.
 
-**Eingaben**
-
-| Name                   | Typ                                    | Pflicht | Details                                                      |
-| ---------------------- | -------------------------------------- | ------- | ------------------------------------------------------------ |
-| SHA256 des Wörterbuchs | [Text](../../../value-types.md#STRING) | Ja      | Der SHA256 des Wörterbuchs, das heruntergeladen werden soll. |
-
-**Ausgaben**
-
-| Name     | Typ                                    | Details                                                                                                                                                                                                  |
-| -------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Roh-JSON | [Text](../../../value-types.md#STRING) | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Server eines Ortes auflisten (v2) {#roblox-public-list-servers-of-place}
 
 Listet die laufenden Server eines Ortes mit Spielerzahl und Ping auf. Nutze 0 für öffentliche Server.
-
-**Eingaben**
-
-| Name                    | Typ                                         | Pflicht | Details                                                                       |
-| ----------------------- | ------------------------------------------- | ------- | ----------------------------------------------------------------------------- |
-| Orts-ID                 | [ID](../../../value-types.md#ID)            | Ja      | Die ID des Ortes, die Zahl in der Adresse des Spiels.                         |
-| Server-Art              | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Art des Servers. Nutze 0 für öffentliche Server.                          |
-| Sortierung              | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | 1 für die kleinsten Server zuerst, 2 für die vollsten zuerst. Leer: 2.        |
-| Anzahl                  | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse pro Seite. Roblox erlaubt 10, 25, 50 oder 100. Leer: 10. |
-| Nächste Seite           | [Text](../../../value-types.md#STRING)      | Nein    | Die Ausgabe Nächste Seite des vorigen Aufrufs. Leer: die erste Seite.         |
-| Volle Server ausblenden | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Ob Server ohne freien Platz ausgelassen werden. Leer: nein. Standard: Nein.   |
-
-**Ausgaben**
-
-| Name            | Typ                                                                                                    | Details                                                                                                                                                                                                  |
-| --------------- | ------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Vorherige Seite | [Text](../../../value-types.md#STRING)                                                                 | Gib das an den nächsten Aufruf weiter, um eine Seite zurückzugehen. Leer auf der ersten Seite. Kann leer sein.                                                                                           |
-| Nächste Seite   | [Text](../../../value-types.md#STRING)                                                                 | Gib das an den nächsten Aufruf weiter, um die nächste Seite zu bekommen. Leer auf der letzten Seite. Kann leer sein.                                                                                     |
-| Ergebnisse      | Liste von [Server](../../../value-types.md#roblox-public-PublicServerBrowserServiceGameServerResponse) | Die Ergebnisse dieser Seite. Kann leer sein.                                                                                                                                                             |
-| Roh-JSON        | [Text](../../../value-types.md#STRING)                                                                 | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Spielmedien abrufen (v2) {#roblox-public-get-game-media-v2}
 
 Ruft die Mediendaten eines Spiels ab
 
-**Eingaben**
-
-| Name                                        | Typ                                        | Pflicht | Details                                                                                             |
-| ------------------------------------------- | ------------------------------------------ | ------- | --------------------------------------------------------------------------------------------------- |
-| Universe-ID                                 | [ID](../../../value-types.md#ID)           | Ja      | Die ID des Universe, von dem die Mediendaten abgerufen werden.                                      |
-| Alle zum Erlebnis gehörenden Medien abrufen | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Gibt an, ob die API-Abfrage alle zu diesem Erlebnis gehörenden Medien abrufen soll. Standard: Nein. |
-
-**Ausgaben**
-
-| Name     | Typ                                                                                                                                                          | Details                                                                                                                                                                                                  |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten    | Liste von [Roblox-Web-Antworten Spiele: Spielmedieneintrag-Antwort v2](../../../value-types.md#roblox-public-RobloxWebResponsesGamesGameMediaItemResponseV2) | Daten. Kann leer sein.                                                                                                                                                                                   |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                                                                                                       | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Gruppen über IDs abrufen {#roblox-public-get-groups-by-ids}
 
 Liest Name, Eigentümer und Mitgliederzahl einer oder mehrerer Gruppen in einem Aufruf.
-
-**Eingaben**
-
-| Name        | Typ                                    | Pflicht | Details                                                                      |
-| ----------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------- |
-| Gruppen-IDs | [Text](../../../value-types.md#STRING) | Ja      | Die Gruppen-IDs. Trenne mehrere IDs mit Kommas. Maximale Länge: 500 Zeichen. |
-
-**Ausgaben**
-
-| Name       | Typ                                                                                               | Details                                                                                                                                                                                                  |
-| ---------- | ------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ergebnisse | Liste von [Gruppe](../../../value-types.md#roblox-public-RobloxWebResponsesGroupsGroupResponseV2) | Die Ergebnisse dieser Seite. Kann leer sein.                                                                                                                                                             |
-| Roh-JSON   | [Text](../../../value-types.md#STRING)                                                            | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Spiele einer Gruppe auflisten {#roblox-public-list-group-games}
 
 Listet die Erlebnisse einer Gruppe mit ihren Besuchen auf.
 
-**Eingaben**
-
-| Name              | Typ                                         | Pflicht | Details                                                                                                                               |
-| ----------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Gruppen-ID        | [ID](../../../value-types.md#ID)            | Ja      | Die ID der Roblox-Gruppe, die Zahl in der Adresse der Gruppe.                                                                         |
-| Wer es sehen kann | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | 1 für Erlebnisse, die jeder sehen kann, 2 für private, 4 für alle. Leer: jeder kann es sehen. Standard: `1`.                          |
-| Anzahl            | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse pro Seite. Roblox erlaubt 10, 25, 50 oder 100. Leer: 10. Standard: `10`.                                         |
-| Nächste Seite     | [Text](../../../value-types.md#STRING)      | Nein    | Die Ausgabe Nächste Seite des vorigen Aufrufs. Leer: die erste Seite.                                                                 |
-| Sortierung        | [Text](../../../value-types.md#STRING)      | Nein    | Asc für älteste oder kleinste zuerst, Desc für neueste oder größte zuerst. Leer: Asc. Erlaubte Werte: `Asc`, `Desc`. Standard: `Asc`. |
-
-**Ausgaben**
-
-| Name            | Typ                                                                                                              | Details                                                                                                                                                                                                  |
-| --------------- | ---------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Vorherige Seite | [Text](../../../value-types.md#STRING)                                                                           | Gib das an den nächsten Aufruf weiter, um eine Seite zurückzugehen. Leer auf der ersten Seite. Kann leer sein.                                                                                           |
-| Nächste Seite   | [Text](../../../value-types.md#STRING)                                                                           | Gib das an den nächsten Aufruf weiter, um die nächste Seite zu bekommen. Leer auf der letzten Seite. Kann leer sein.                                                                                     |
-| Ergebnisse      | Liste von [Erlebnis](../../../value-types.md#roblox-public-RobloxGroupsApiModelsResponseGroupExperienceResponse) | Die Ergebnisse dieser Seite. Kann leer sein.                                                                                                                                                             |
-| Roh-JSON        | [Text](../../../value-types.md#STRING)                                                                           | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Spiele einer Gruppe abrufen (v2) {#roblox-public-get-group-games-v2}
 
 Ruft die Erlebnisse ab, die von der angegebenen Gruppen-ID erstellt wurden.
-
-**Eingaben**
-
-| Name               | Typ                                         | Pflicht | Details                                                                                                 |
-| ------------------ | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Gruppen-ID         | [ID](../../../value-types.md#ID)            | Ja      | Die Gruppen-ID.                                                                                         |
-| Zugriffsfilter     | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Der Zugriffstyp der Erlebnisse. Standard: `1`.                                                          |
-| Limit              | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Die Anzahl der Ergebnisse pro Anfrage. Standard: `10`.                                                  |
-| Cursor             | [Text](../../../value-types.md#STRING)      | Nein    | Der Cursor für die vorherige oder nächste Seite.                                                        |
-| Sortierreihenfolge | [Text](../../../value-types.md#STRING)      | Nein    | Die Reihenfolge, in der die Ergebnisse sortiert werden. Erlaubte Werte: `Asc`, `Desc`. Standard: `Asc`. |
-
-**Ausgaben**
-
-| Name                        | Typ                                                                                                              | Details                                                                                                                                                                                                  |
-| --------------------------- | ---------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Cursor der vorherigen Seite | [Text](../../../value-types.md#STRING)                                                                           | Cursor der vorherigen Seite. Kann leer sein.                                                                                                                                                             |
-| Cursor der nächsten Seite   | [Text](../../../value-types.md#STRING)                                                                           | Cursor der nächsten Seite. Kann leer sein.                                                                                                                                                               |
-| Daten                       | Liste von [Erlebnis](../../../value-types.md#roblox-public-RobloxGroupsApiModelsResponseGroupExperienceResponse) | Daten. Kann leer sein.                                                                                                                                                                                   |
-| Roh-JSON                    | [Text](../../../value-types.md#STRING)                                                                           | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### OTA-Version abrufen {#roblox-public-get-ota-version}
 
 Ruft OTA-Informationen für einen bestimmten Binary-Typ mit einer bestimmten Version in einem Kanal ab. Wenn ein benannter Kanal keine OTA-Konfiguration für diese Version hat, wird die Version ignoriert und die Konfiguration des Kanals zurückgegeben. Gibt eine leere Liste zurück, wenn keine Updates gefunden werden oder der Kanal bzw. die Anwendung mit der angegebenen Version nicht...
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                    |
-| ---------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------- |
-| Binary-Typ | [Text](../../../value-types.md#STRING) | Ja      | Binary-Typ der Anwendung, für die Informationen abgerufen werden sollen.                                   |
-| Kanal      | [Text](../../../value-types.md#STRING) | Nein    | Kanalname. Wenn nicht angegeben, wird die Produktivumgebung angenommen.                                    |
-| Version    | [Text](../../../value-types.md#STRING) | Nein    | Anwendungsversion. Optional, wenn ein benannter Kanal gesetzt ist. Für die Produktivumgebung erforderlich. |
-| Tag        | [Text](../../../value-types.md#STRING) | Nein    | Tag, nach dem die Ergebnisse gefiltert werden. Nur für Nicht-Studio-Anwendungstypen anwendbar.             |
-| Name       | [Text](../../../value-types.md#STRING) | Nein    | Name, nach dem die Ergebnisse gefiltert werden. Nur für Nicht-Studio-Anwendungstypen anwendbar.            |
-
-**Ausgaben**
-
-| Name     | Typ                                                                                                                                                                             | Details                                                                                                                                                                                                  |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Einträge | Liste von [Roblox-Client-Einstellungen-API-Modelle Antwort: OTA-Versionsantwort](../../../value-types.md#roblox-public-RobloxClientSettingsApiModelsResponseOtaVersionResponse) | Einträge.                                                                                                                                                                                                |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                                                                                                                          | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Details von Sucheinträgen auflisten {#roblox-public-list-search-items-details}
 
 Dieser Endpunkt dient der Suche nach Eintragstyp-IDs.
-
-**Eingaben**
-
-| Name                             | Typ                                         | Pflicht | Details                                                                                                                                                                                                                                                           |
-| -------------------------------- | ------------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Taxonomie                        | [Text](../../../value-types.md#STRING)      | Nein    | Taxonomie.                                                                                                                                                                                                                                                        |
-| Asset-Typ-IDs                    | [Text](../../../value-types.md#STRING)      | Nein    | Asset-Typ-IDs. Gib einen Wert ein. Maximale Länge: 500 Zeichen.                                                                                                                                                                                                   |
-| Bundle-Typ-IDs                   | [Text](../../../value-types.md#STRING)      | Nein    | Bundle-Typ-IDs. Gib einen Wert ein. Maximale Länge: 500 Zeichen.                                                                                                                                                                                                  |
-| Kategoriefilter                  | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Die Kategoriefiltertypen, die allgemeine Sammlungen von Katalogeinträgen darstellen, die der Client anfordert. ['None' = 0, 'Featured' = 1, 'Collectibles' = 2, 'CommunityCreations' = 3, 'Landing' = 4, 'Premium' = 5, 'Recommended' = 6, 'HighDefinition' = 7]. |
-| Sortieraggregation               | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | ['Past12Hours' = 0, 'PastDay' = 1, 'Past3Days' = 2, 'PastWeek' = 3, 'PastMonth' = 4, 'AllTime' = 5].                                                                                                                                                              |
-| Sortiertyp                       | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Preiswerte sollen nach dem Rollout auf der API-Seite zusammengeführt werden. ['Relevance' = 0, 'Favorited' = 1, 'Sales' = 2, 'Created' = 3, 'Updated' = 3, 'PriceAsc' = 4, 'PriceDesc' = 5].                                                                      |
-| Erstellertyp                     | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | ['All' = 0, 'User' = 1, 'Group' = 2].                                                                                                                                                                                                                             |
-| Ziel-ID des Erstellers           | [ID](../../../value-types.md#ID)            | Nein    | Ziel-ID des Erstellers.                                                                                                                                                                                                                                           |
-| Erstellername                    | [Text](../../../value-types.md#STRING)      | Nein    | Erstellername.                                                                                                                                                                                                                                                    |
-| Maximaler Preis                  | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Maximaler Preis.                                                                                                                                                                                                                                                  |
-| Minimaler Preis                  | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Minimaler Preis.                                                                                                                                                                                                                                                  |
-| Stichwort                        | [Text](../../../value-types.md#STRING)      | Nein    | Stichwort.                                                                                                                                                                                                                                                        |
-| Nicht verkäufliche einbeziehen   | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Nicht verkäufliche einbeziehen.                                                                                                                                                                                                                                   |
-| Durch Themenentdeckung ausgelöst | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Durch Themenentdeckung ausgelöst.                                                                                                                                                                                                                                 |
-| Verkaufstypfilter                | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Die Filteroptionen für den Verkaufstyp bei der Suche. ['Unknown' = 0, 'All' = 1, 'Collectibles' = 2, 'Premium' = 3, 'TimedOptions' = 4].                                                                                                                          |
-| Themen                           | [Text](../../../value-types.md#STRING)      | Nein    | Das Eingabeformat der Themen wird durch "," getrennt. Z. B. "topics=cat,hat,red".                                                                                                                                                                                 |
-| Limit                            | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Die Anzahl der Ergebnisse pro Anfrage. Standard: `10`.                                                                                                                                                                                                            |
-| Cursor                           | [Text](../../../value-types.md#STRING)      | Nein    | Der Cursor für die vorherige oder nächste Seite.                                                                                                                                                                                                                  |
-| Sortierreihenfolge               | [Text](../../../value-types.md#STRING)      | Nein    | Die Reihenfolge, in der die Ergebnisse sortiert werden. Erlaubte Werte: `Desc`. Standard: `Desc`.                                                                                                                                                                 |
-
-**Ausgaben**
-
-| Name                                                               | Typ                                                                                                                                                                        | Details                                                                                                                                                                                                  |
-| ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Stichwort                                                          | [Text](../../../value-types.md#STRING)                                                                                                                                     | Stichwort für die Suchanfrage. Kann leer sein.                                                                                                                                                           |
-| Elasticsearch-Debuginfo: Elasticsearch-Abfrage                     | [Text](../../../value-types.md#STRING)                                                                                                                                     | Ruft die Nest-Abfrage ab oder legt sie fest, die sich aus dem Vorgang ergeben hat. Kann leer sein.                                                                                                       |
-| Elasticsearch-Debuginfo: stammt aus dem Cache                      | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                                                                                                 | Ruft ab oder legt fest, ob die Ergebnisse aus dem Cache zurückgegeben wurden. Kann leer sein.                                                                                                            |
-| Elasticsearch-Debuginfo: Indexname                                 | [Text](../../../value-types.md#STRING)                                                                                                                                     | Ruft den Indexnamen ab oder legt ihn fest. Kann leer sein.                                                                                                                                               |
-| Elasticsearch-Debuginfo: vorzeitig beendet                         | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                                                                                                 | Ruft ab oder legt fest, ob die Abfrage vorzeitig beendet wurde. Kann leer sein.                                                                                                                          |
-| Elasticsearch-Debuginfo: erzwungenes Beenden per Anfrage aktiviert | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                                                                                                 | Ruft ab oder legt fest, ob das erzwungene Beenden in der Anfrage aktiviert war. Kann leer sein.                                                                                                          |
-| Elasticsearch-Debuginfo: Datenquelle des Suchergebnisses           | [Text](../../../value-types.md#STRING)                                                                                                                                     | Ruft die Datenquelle des Suchergebnisses ab oder legt sie fest. Kann leer sein.                                                                                                                          |
-| Elasticsearch-Debuginfo: Relevanzwert des Suchergebnisses          | [Text](../../../value-types.md#STRING)                                                                                                                                     | Ruft den Relevanzwert des Suchergebnisses ab oder legt ihn fest. Kann leer sein.                                                                                                                         |
-| Elasticsearch-Debuginfo: Engagement-Wert des Suchergebnisses       | [Text](../../../value-types.md#STRING)                                                                                                                                     | Ruft den Engagement-Wert des Suchergebnisses ab oder legt ihn fest. Kann leer sein.                                                                                                                      |
-| Cursor der vorherigen Seite                                        | [Text](../../../value-types.md#STRING)                                                                                                                                     | Cursor der vorherigen Seite. Kann leer sein.                                                                                                                                                             |
-| Cursor der nächsten Seite                                          | [Text](../../../value-types.md#STRING)                                                                                                                                     | Cursor der nächsten Seite. Kann leer sein.                                                                                                                                                               |
-| Daten                                                              | Liste von [Roblox-Katalog-API: Eintrag der detaillierten Katalogsuchantwort v2](../../../value-types.md#roblox-public-RobloxCatalogApiCatalogSearchDetailedResponseItemV2) | Daten. Kann leer sein.                                                                                                                                                                                   |
-| Roh-JSON                                                           | [Text](../../../value-types.md#STRING)                                                                                                                                     | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Unterstützte Sprachen eines Spiels abrufen (v2) {#roblox-public-get-supported-languages-game-v2}
 
 Ruft die unterstützten Sprachen eines Spiels ab.
 
-**Eingaben**
-
-| Name     | Typ                              | Pflicht | Details            |
-| -------- | -------------------------------- | ------- | ------------------ |
-| Spiel-ID | [ID](../../../value-types.md#ID) | Ja      | Die ID des Spiels. |
-
-**Ausgaben**
-
-| Name     | Typ                                                                                                                                                                         | Details                                                                                                                                                                                                  |
-| -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten    | Liste von [Roblox-Spiel-Internationalisierungs-API: Sprache mit Gebietsschemas](../../../value-types.md#roblox-public-RobloxGameInternationalizationApiLanguageWithLocales) | Daten. Kann leer sein.                                                                                                                                                                                   |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                                                                                                                      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Kanalnamen für den aktuell angemeldeten Benutzer abrufen {#roblox-public-get-user-channel}
 
 Ruft den Kanalnamen des aktuell angemeldeten Benutzers ab. Als Geheimnis behandeln: nicht in einem Kanal posten.
-
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details     |
-| ---------- | -------------------------------------- | ------- | ----------- |
-| Binary-Typ | [Text](../../../value-types.md#STRING) | Nein    | Binary-Typ. |
-
-**Ausgaben**
-
-| Name               | Typ                                         | Details                                                                                                                                                                                                                                                                                                               |
-| ------------------ | ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Kanalname          | [Text](../../../value-types.md#STRING)      | Name des Kanals. Kann leer sein.                                                                                                                                                                                                                                                                                      |
-| Kanalzuweisungstyp | [Ganzzahl](../../../value-types.md#INTEGER) | Wie der Benutzer an den Kanal gebunden wurde. Wenn der Benutzer keinem Kanal zugewiesen ist, wird dies weggelassen. ['None' = 0, 'PerMille' = 1, 'BoundToPrivateChannel' = 2, 'BoundToPublicChannel' = 3, 'OptedInToBetaProgramWithPrivateChannel' = 4, 'OptedInToBetaProgramWithPublicChannel' = 5]. Kann leer sein. |
-| Token              | [Text](../../../value-types.md#STRING)      | JWT-Token. Wenn der Kanal nicht privat ist, wird dies weggelassen. Kann leer sein.                                                                                                                                                                                                                                    |
-| Programmname       | [Text](../../../value-types.md#STRING)      | Der Anzeigename des Beta-Programms. Kann leer sein.                                                                                                                                                                                                                                                                   |
-| Programm-ID        | [Text](../../../value-types.md#STRING)      | Die ID des Beta-Programms. Kann leer sein.                                                                                                                                                                                                                                                                            |
-| Nur Flags          | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob der Kanal nur Flags verwendet. Ein reiner Flag-Kanal nutzt Produktions-Binaries. Wenn der Kanal nicht nur Flags verwendet, wird dies weggelassen. Kann leer sein.                                                                                                                                                  |
-| Roh-JSON           | [Text](../../../value-types.md#STRING)      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein.                                                                                                              |
 
 ### Favorisierte Spiele eines Benutzers auflisten {#roblox-public-list-user-favorite-games}
 
 Ruft die favorisierten Spiele eines Benutzers ab.
 
-**Eingaben**
-
-| Name               | Typ                                         | Pflicht | Details                                                                                                  |
-| ------------------ | ------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------- |
-| Benutzer-ID        | [ID](../../../value-types.md#ID)            | Ja      | Die Benutzer-ID.                                                                                         |
-| Zugriffsfilter     | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Filteroption nach Zugriffsstufe. Standard: `2`.                                                          |
-| Limit              | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Die Anzahl der Ergebnisse pro Anfrage. Standard: `10`.                                                   |
-| Cursor             | [Text](../../../value-types.md#STRING)      | Nein    | Der Cursor für die vorherige oder nächste Seite.                                                         |
-| Sortierreihenfolge | [Text](../../../value-types.md#STRING)      | Nein    | Die Reihenfolge, in der die Ergebnisse sortiert werden. Erlaubte Werte: `Asc`, `Desc`. Standard: `Desc`. |
-
-**Ausgaben**
-
-| Name                        | Typ                                                                                                                                                                    | Details                                                                                                                                                                                                  |
-| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Cursor der vorherigen Seite | [Text](../../../value-types.md#STRING)                                                                                                                                 | Cursor der vorherigen Seite. Kann leer sein.                                                                                                                                                             |
-| Cursor der nächsten Seite   | [Text](../../../value-types.md#STRING)                                                                                                                                 | Cursor der nächsten Seite. Kann leer sein.                                                                                                                                                               |
-| Daten                       | Liste von [Roblox-Web-Antworten Spiele: Antwortmodell für favorisierte Spiele](../../../value-types.md#roblox-public-RobloxWebResponsesGamesGameFavoriteResponseModel) | Daten. Kann leer sein.                                                                                                                                                                                   |
-| Roh-JSON                    | [Text](../../../value-types.md#STRING)                                                                                                                                 | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Erlebnisse eines Benutzers auflisten {#roblox-public-list-user-experiences}
 
 Listet die Erlebnisse auf, die ein Benutzer erstellt hat.
-
-**Eingaben**
-
-| Name               | Typ                                         | Pflicht | Details                                                                                                                               |
-| ------------------ | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Roblox-Benutzer-ID | [ID](../../../value-types.md#ID)            | Ja      | Die Zahl in der Adresse des Roblox-Profils des Benutzers.                                                                             |
-| Wer es sehen kann  | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | 1 für Erlebnisse, die jeder sehen kann, 2 für private, 4 für alle. Leer: jeder kann es sehen. Standard: `2`.                          |
-| Anzahl             | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse pro Seite. Roblox erlaubt 10, 25, 50 oder 100. Leer: 10. Standard: `10`.                                         |
-| Nächste Seite      | [Text](../../../value-types.md#STRING)      | Nein    | Die Ausgabe Nächste Seite des vorigen Aufrufs. Leer: die erste Seite.                                                                 |
-| Sortierung         | [Text](../../../value-types.md#STRING)      | Nein    | Asc für älteste oder kleinste zuerst, Desc für neueste oder größte zuerst. Leer: Asc. Erlaubte Werte: `Asc`, `Desc`. Standard: `Asc`. |
-
-**Ausgaben**
-
-| Name            | Typ                                                                                               | Details                                                                                                                                                                                                  |
-| --------------- | ------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Vorherige Seite | [Text](../../../value-types.md#STRING)                                                            | Gib das an den nächsten Aufruf weiter, um eine Seite zurückzugehen. Leer auf der ersten Seite. Kann leer sein.                                                                                           |
-| Nächste Seite   | [Text](../../../value-types.md#STRING)                                                            | Gib das an den nächsten Aufruf weiter, um die nächste Seite zu bekommen. Leer auf der letzten Seite. Kann leer sein.                                                                                     |
-| Ergebnisse      | Liste von [Erlebnis](../../../value-types.md#roblox-public-RobloxWebResponsesGamesGameResponseV2) | Die Ergebnisse dieser Seite. Kann leer sein.                                                                                                                                                             |
-| Roh-JSON        | [Text](../../../value-types.md#STRING)                                                            | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Inventar eines Benutzers auflisten {#roblox-public-list-user-inventory}
 
 Listet die Assets der genannten Arten auf, die ein Benutzer besitzt, wenn das Inventar öffentlich ist.
 
-**Eingaben**
-
-| Name                         | Typ                                         | Pflicht | Details                                                                                                                               |
-| ---------------------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Roblox-Benutzer-ID           | [ID](../../../value-types.md#ID)            | Ja      | Die Zahl in der Adresse des Roblox-Profils des Benutzers.                                                                             |
-| Asset-Arten                  | [Text](../../../value-types.md#STRING)      | Ja      | Die Arten von Assets als Namen, durch Kommas getrennt, zum Beispiel Hat,Shirt,Pants. Maximale Länge: 500 Zeichen.                     |
-| Abgelehnte Assets ausblenden | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Ob von Roblox abgelehnte Assets ausgelassen werden. Leer: nein. Standard: Nein.                                                       |
-| Nur freigegebene             | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Ob nur freigegebene Assets aufgelistet werden. Leer: nein. Standard: Nein.                                                            |
-| Anzahl                       | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse pro Seite. Roblox erlaubt 10, 25, 50 oder 100. Leer: 10. Standard: `10`.                                         |
-| Nächste Seite                | [Text](../../../value-types.md#STRING)      | Nein    | Die Ausgabe Nächste Seite des vorigen Aufrufs. Leer: die erste Seite.                                                                 |
-| Sortierung                   | [Text](../../../value-types.md#STRING)      | Nein    | Asc für älteste oder kleinste zuerst, Desc für neueste oder größte zuerst. Leer: Asc. Erlaubte Werte: `Asc`, `Desc`. Standard: `Asc`. |
-
-**Ausgaben**
-
-| Name            | Typ                                                                                                          | Details                                                                                                                                                                                                  |
-| --------------- | ------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Vorherige Seite | [Text](../../../value-types.md#STRING)                                                                       | Gib das an den nächsten Aufruf weiter, um eine Seite zurückzugehen. Leer auf der ersten Seite. Kann leer sein.                                                                                           |
-| Nächste Seite   | [Text](../../../value-types.md#STRING)                                                                       | Gib das an den nächsten Aufruf weiter, um die nächste Seite zu bekommen. Leer auf der letzten Seite. Kann leer sein.                                                                                     |
-| Ergebnisse      | Liste von [Besessenes Asset](../../../value-types.md#roblox-public-RobloxInventoryApiV2UserAssetItemModelV2) | Die Ergebnisse dieser Seite. Kann leer sein.                                                                                                                                                             |
-| Roh-JSON        | [Text](../../../value-types.md#STRING)                                                                       | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Inventar eines Benutzers nach Asset-Art auflisten {#roblox-public-list-user-inventory-by-type}
 
 Listet die Assets einer Art auf, die ein Benutzer besitzt, mit Kopie und Seriennummer, wenn das Inventar öffentlich ist.
-
-**Eingaben**
-
-| Name               | Typ                                         | Pflicht | Details                                                                                                                               |
-| ------------------ | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Roblox-Benutzer-ID | [ID](../../../value-types.md#ID)            | Ja      | Die Zahl in der Adresse des Roblox-Profils des Benutzers.                                                                             |
-| Asset-Art          | [ID](../../../value-types.md#ID)            | Ja      | Die Art des Assets als Zahl, zum Beispiel 8 für Hüte oder 11 für Hemden.                                                              |
-| Anzahl             | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse pro Seite. Roblox erlaubt 10, 25, 50 oder 100. Leer: 10. Standard: `10`.                                         |
-| Nächste Seite      | [Text](../../../value-types.md#STRING)      | Nein    | Die Ausgabe Nächste Seite des vorigen Aufrufs. Leer: die erste Seite.                                                                 |
-| Sortierung         | [Text](../../../value-types.md#STRING)      | Nein    | Asc für älteste oder kleinste zuerst, Desc für neueste oder größte zuerst. Leer: Asc. Erlaubte Werte: `Asc`, `Desc`. Standard: `Asc`. |
-
-**Ausgaben**
-
-| Name            | Typ                                                                                                                 | Details                                                                                                                                                                                                  |
-| --------------- | ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Vorherige Seite | [Text](../../../value-types.md#STRING)                                                                              | Gib das an den nächsten Aufruf weiter, um eine Seite zurückzugehen. Leer auf der ersten Seite. Kann leer sein.                                                                                           |
-| Nächste Seite   | [Text](../../../value-types.md#STRING)                                                                              | Gib das an den nächsten Aufruf weiter, um die nächste Seite zu bekommen. Leer auf der letzten Seite. Kann leer sein.                                                                                     |
-| Ergebnisse      | Liste von [Besessene Asset-Kopie](../../../value-types.md#roblox-public-RobloxInventoryApiModelsInventoryItemModel) | Die Ergebnisse dieser Seite. Kann leer sein.                                                                                                                                                             |
-| Roh-JSON        | [Text](../../../value-types.md#STRING)                                                                              | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Outfit-Details auflisten (v3) {#roblox-public-list-outfit-details-v3}
 
 Bitte verwende GET v4/outfits/\{outfitId\}/details
 
-**Eingaben**
-
-| Name                       | Typ                                        | Pflicht | Details                                                                         |
-| -------------------------- | ------------------------------------------ | ------- | ------------------------------------------------------------------------------- |
-| Benutzer-Outfit-ID         | [ID](../../../value-types.md#ID)           | Ja      | Die Benutzer-Outfit-ID.                                                         |
-| Roblox-Place-ID            | [ID](../../../value-types.md#ID)           | Nein    | Roblox-Place-ID.                                                                |
-| Asset-Verfügbarkeit prüfen | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob Assets mit Verfügbarkeitsstatus zurückgegeben werden sollen. Standard: Nein. |
-
-**Ausgaben**
-
-| Name                                         | Typ                                                                                                                                   | Details                                                                                                                                                                                                  |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                                           | [ID](../../../value-types.md#ID)                                                                                                      | Die ID. Kann leer sein.                                                                                                                                                                                  |
-| Name                                         | [Text](../../../value-types.md#STRING)                                                                                                | Der Name. Kann leer sein.                                                                                                                                                                                |
-| Assets                                       | Liste von [Roblox-Avatar-API-Modelle: Asset-Modell v2](../../../value-types.md#roblox-public-RobloxApiAvatarModelsAssetModelV282067d) | Eine Liste von assetIds. Kann leer sein.                                                                                                                                                                 |
-| Color3-Körperfarben: Kopffarbe               | [Text](../../../value-types.md#STRING)                                                                                                | Die RGB-Hexfarbe für die Kopffarbe, z. B. #FFFFFF. Kann leer sein.                                                                                                                                       |
-| Color3-Körperfarben: Torsofarbe              | [Text](../../../value-types.md#STRING)                                                                                                | Die RGB-Hexfarbe für die Torsofarbe, z. B. #FFFFFF. Kann leer sein.                                                                                                                                      |
-| Color3-Körperfarben: Farbe des rechten Arms  | [Text](../../../value-types.md#STRING)                                                                                                | Die RGB-Hexfarbe für die Farbe des rechten Arms, z. B. #FFFFFF. Kann leer sein.                                                                                                                          |
-| Color3-Körperfarben: Farbe des linken Arms   | [Text](../../../value-types.md#STRING)                                                                                                | Die RGB-Hexfarbe für die Farbe des linken Arms, z. B. #FFFFFF. Kann leer sein.                                                                                                                           |
-| Color3-Körperfarben: Farbe des rechten Beins | [Text](../../../value-types.md#STRING)                                                                                                | Die RGB-Hexfarbe für die Farbe des rechten Beins, z. B. #FFFFFF. Kann leer sein.                                                                                                                         |
-| Color3-Körperfarben: Farbe des linken Beins  | [Text](../../../value-types.md#STRING)                                                                                                | Die RGB-Hexfarbe für die Farbe des linken Beins, z. B. #FFFFFF. Kann leer sein.                                                                                                                          |
-| Höhenskalierung                              | [Dezimalzahl](../../../value-types.md#FLOAT)                                                                                          | Höhenskalierung. Kann leer sein.                                                                                                                                                                         |
-| Breitenskalierung                            | [Dezimalzahl](../../../value-types.md#FLOAT)                                                                                          | Breitenskalierung. Kann leer sein.                                                                                                                                                                       |
-| Kopfskalierung                               | [Dezimalzahl](../../../value-types.md#FLOAT)                                                                                          | Kopfskalierung. Kann leer sein.                                                                                                                                                                          |
-| Tiefenskalierung                             | [Dezimalzahl](../../../value-types.md#FLOAT)                                                                                          | Tiefenskalierung. Kann leer sein.                                                                                                                                                                        |
-| Proportionsskalierung                        | [Dezimalzahl](../../../value-types.md#FLOAT)                                                                                          | Proportionsskalierung. Kann leer sein.                                                                                                                                                                   |
-| Körpertyp-Skalierung                         | [Dezimalzahl](../../../value-types.md#FLOAT)                                                                                          | Körpertyp-Skalierung. Kann leer sein.                                                                                                                                                                    |
-| Spieler-Avatar-Typ                           | [Text](../../../value-types.md#STRING)                                                                                                | Der Spieler-Avatar-Typ - dies kann R6 oder R15 sein. Kann leer sein.                                                                                                                                     |
-| Outfit-Typ                                   | [Text](../../../value-types.md#STRING)                                                                                                | Der Outfit-Typ des Outfits. Kann leer sein.                                                                                                                                                              |
-| Ist bearbeitbar                              | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                                                            | Ob das Outfit vom Benutzer bearbeitet werden kann. Kann leer sein.                                                                                                                                       |
-| Universe-ID                                  | [ID](../../../value-types.md#ID)                                                                                                      | Die Universe-ID des Outfits, leer, wenn das Outfit nicht im Erlebnis erstellt wurde. Kann leer sein.                                                                                                     |
-| Moderationsstatus                            | [Text](../../../value-types.md#STRING)                                                                                                | Der Moderationsstatus des Outfits, nicht anwendbar, wenn das Outfit außerhalb eines Erlebnisses erstellt wurde. Kann leer sein.                                                                          |
-| Bundle-ID                                    | [ID](../../../value-types.md#ID)                                                                                                      | Die Bundle-ID, derzeit nur für im Erlebnis erstellte Outfits zurückgegeben. Kann leer sein.                                                                                                              |
-| Inventartyp                                  | [Text](../../../value-types.md#STRING)                                                                                                | Der Inventartyp des Outfits. Kann leer sein.                                                                                                                                                             |
-| Roh-JSON                                     | [Text](../../../value-types.md#STRING)                                                                                                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Avatar eines Benutzers abrufen {#roblox-public-get-avatar-user}
 
 Gibt eine Roblox.Api.Avatar.Models.V4.AvatarDefinition zurück, die ein Roblox.Api.Avatar.Models.V4.AvatarModelV4 und Roblox.Api.Avatar.Models.V4.AvatarConfigurations enthält. Das Verhalten entspricht dem Endpunkt V2 GET v2/avatar/users/\{userId\}/avatar.
 
-**Eingaben**
-
-| Name            | Typ                                    | Pflicht | Details                                                                                              |
-| --------------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------- |
-| Benutzer-ID     | [ID](../../../value-types.md#ID)       | Ja      | Die Ziel-Benutzer-ID.                                                                                |
-| Auswahltypen    | [Text](../../../value-types.md#STRING) | Ja      | Auswahltypen für die zurückzugebenden Avatar-Daten. Gib einen Wert ein. Maximale Länge: 500 Zeichen. |
-| Roblox-Place-ID | [ID](../../../value-types.md#ID)       | Nein    | Roblox-Place-ID.                                                                                     |
-
-**Ausgaben**
-
-| Name                              | Typ                                         | Details                                                                                                                                                                                                  |
-| --------------------------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Avatar-Modell: Spieler-Avatar-Typ | [Ganzzahl](../../../value-types.md#INTEGER) | Der Avatar-Typ. Kann leer sein.                                                                                                                                                                          |
-| Roh-JSON                          | [Text](../../../value-types.md#STRING)      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Outfit-Details auflisten (v4) {#roblox-public-list-outfit-details-v4}
 
 Gibt eine Roblox.Api.Avatar.Models.V4.OutfitDefinition zurück, die ein Roblox.Api.Avatar.Models.V4.OutfitModelV4 und den Hintergrund Roblox.Api.Avatar.Models.V4.OutfitConfigurations enthält. Das Verhalten entspricht den Endpunkten V1/V3 GET v\{1|3\}/outfits/\{userOutfitId\}/details (Authentifizierung optional).
-
-**Eingaben**
-
-| Name                       | Typ                                        | Pflicht | Details                                                                                              |
-| -------------------------- | ------------------------------------------ | ------- | ---------------------------------------------------------------------------------------------------- |
-| Outfit-ID                  | [Text](../../../value-types.md#STRING)     | Ja      | Die Outfit-ID.                                                                                       |
-| Auswahltypen               | [Text](../../../value-types.md#STRING)     | Nein    | Auswahltypen für die zurückzugebenden Outfit-Daten. Gib einen Wert ein. Maximale Länge: 500 Zeichen. |
-| Asset-Verfügbarkeit prüfen | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Ob Assets mit Verfügbarkeitsstatus zurückgegeben werden sollen. Standard: Nein.                      |
-| Roblox-Place-ID            | [ID](../../../value-types.md#ID)           | Nein    | Roblox-Place-ID.                                                                                     |
-
-**Ausgaben**
-
-| Name                              | Typ                                         | Details                                                                                                                                                                                                  |
-| --------------------------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Moderationsstatus                 | [Text](../../../value-types.md#STRING)      | Der Moderationsstatus des Outfits, nicht anwendbar, wenn das Outfit außerhalb eines Erlebnisses erstellt wurde. Kann leer sein.                                                                          |
-| Bundle-ID                         | [ID](../../../value-types.md#ID)            | Die Bundle-ID, derzeit nur für im Erlebnis erstellte Outfits zurückgegeben. Kann leer sein.                                                                                                              |
-| Outfit-Modell: Universe-ID        | [ID](../../../value-types.md#ID)            | Die Universe-ID des Outfits, leer, wenn das Outfit nicht im Erlebnis erstellt wurde. Kann leer sein.                                                                                                     |
-| Outfit-Modell: Inventartyp        | [Text](../../../value-types.md#STRING)      | Der Inventartyp des Outfits. Kann leer sein.                                                                                                                                                             |
-| Outfit-Modell: ID                 | [Text](../../../value-types.md#STRING)      | Die Outfit-ID. Kann leer sein.                                                                                                                                                                           |
-| Outfit-Modell: Name               | [Text](../../../value-types.md#STRING)      | Der Outfit-Name. Kann leer sein.                                                                                                                                                                         |
-| Outfit-Modell: ist bearbeitbar    | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob das Outfit vom Benutzer geändert werden kann. Kann leer sein.                                                                                                                                         |
-| Outfit-Modell: Outfit-Typ         | [Ganzzahl](../../../value-types.md#INTEGER) | Der Typ des Outfits. Kann leer sein.                                                                                                                                                                     |
-| Outfit-Modell: Spieler-Avatar-Typ | [Ganzzahl](../../../value-types.md#INTEGER) | Der Spieler-Avatar-Typ. Kann leer sein.                                                                                                                                                                  |
-| Roh-JSON                          | [Text](../../../value-types.md#STRING)      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |

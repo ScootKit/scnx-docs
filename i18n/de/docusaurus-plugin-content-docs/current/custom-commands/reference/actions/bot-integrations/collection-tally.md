@@ -13,783 +13,150 @@ Aktionen in der Kategorie "Tally".
 
 Liest den Tally-Benutzer, zu dem der API-Key gehört. Nutze es, um die Verbindung zu prüfen und die Organisations-ID zu finden, die die Organisationsaktionen brauchen.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                               |
-| ---------- | -------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Tally-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-
-**Ausgaben**
-
-| Name             | Typ                                    | Details                                             |
-| ---------------- | -------------------------------------- | --------------------------------------------------- |
-| ID               | [ID](../../../value-types.md#ID)       | Die ID des Benutzers.                               |
-| Name             | [Text](../../../value-types.md#STRING) | Der vollständige Name. Kann leer sein.              |
-| E-Mail           | [Text](../../../value-types.md#STRING) | Die E-Mail-Adresse.                                 |
-| Avatar           | [URL](../../../value-types.md#URL)     | Das Profilbild, wenn es eines gibt. Kann leer sein. |
-| Organisations-ID | [ID](../../../value-types.md#ID)       | Die Organisation des Benutzers. Kann leer sein.     |
-| Tarif            | [Text](../../../value-types.md#STRING) | FREE, PRO oder BUSINESS. Kann leer sein.            |
-
 ### Formulare auflisten {#tally-list-forms}
 
 Listet die Formulare auf, die der Key sehen kann, Seite für Seite. Filtere nach Workspace und nutze dann die ID eines Formulars in den anderen Aktionen.
-
-**Eingaben**
-
-| Name         | Typ                                         | Pflicht | Details                                                                                               |
-| ------------ | ------------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
-| Verbindung   | [Text](../../../value-types.md#STRING)      | Nein    | Die Tally-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Seite        | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Liste, ab 1. Leer: 1. Minimum: 1. Standard: `1`.                                     |
-| Anzahl       | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele pro Seite geholt werden, 1 bis 500. Leer: 50. Wert: 1 bis 500. Standard: `50`.              |
-| Workspace-ID | [ID](../../../value-types.md#ID)            | Nein    | Nur Formulare dieses Workspaces. Leer: alle Workspaces. Maximale Länge: 100 Zeichen.                  |
-
-**Ausgaben**
-
-| Name        | Typ                                                            | Details                                         |
-| ----------- | -------------------------------------------------------------- | ----------------------------------------------- |
-| Formulare   | Liste von [Tally-Formular](../../../value-types.md#tally-Form) | Die Formulare dieser Seite.                     |
-| Seite       | [Ganzzahl](../../../value-types.md#INTEGER)                    | Die Seitennummer dieser Antwort.                |
-| Hat weitere | [Ja/Nein](../../../value-types.md#BOOLEAN)                     | Ob es nach dieser Seite noch eine weitere gibt. |
-| Gesamt      | [Ganzzahl](../../../value-types.md#INTEGER)                    | Wie viele Formulare es insgesamt gibt.          |
 
 ### Formular erstellen {#tally-create-form}
 
 Erstellt ein Formular aus Blöcken, wahlweise aus einer Vorlage oder in einem Workspace oder Ordner. Setze DRAFT, um es erst zu prüfen, oder PUBLISHED, um es zu veröffentlichen. Ordner brauchen einen bezahlten Tally-Tarif.
 
-**Eingaben**
-
-| Name          | Typ                                     | Pflicht | Details                                                                                                           |
-| ------------- | --------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------- |
-| Verbindung    | [Text](../../../value-types.md#STRING)  | Nein    | Die Tally-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.             |
-| Status        | [Text](../../../value-types.md#STRING)  | Nein    | BLANK, DRAFT oder PUBLISHED. Leer: DRAFT. Erlaubte Werte: `BLANK`, `DRAFT`, `PUBLISHED`. Standard: `DRAFT`.       |
-| Blöcke        | [Beliebig](../../../value-types.md#ANY) | Ja      | Die Blöcke des Formulars als Liste, im Format der Tally-API. Nutze eine leere Liste für ein Formular ohne Inhalt. |
-| Workspace-ID  | [ID](../../../value-types.md#ID)        | Nein    | Der Workspace für das Formular. Leer: dein Standard-Workspace. Maximale Länge: 100 Zeichen.                       |
-| Vorlagen-ID   | [ID](../../../value-types.md#ID)        | Nein    | Die Vorlage, mit der gestartet wird. Leer: keine. Maximale Länge: 100 Zeichen.                                    |
-| Ordner-ID     | [ID](../../../value-types.md#ID)        | Nein    | Der Ordner für das Formular, im selben Workspace. Leer: keiner. Maximale Länge: 100 Zeichen.                      |
-| Einstellungen | [Beliebig](../../../value-types.md#ANY) | Nein    | Die Einstellungen des Formulars als Objekt, im Format der Tally-API. Leer: die Standardwerte.                     |
-
-**Ausgaben**
-
-| Name            | Typ                                                   | Details                                   |
-| --------------- | ----------------------------------------------------- | ----------------------------------------- |
-| ID              | [ID](../../../value-types.md#ID)                      | Die ID des Formulars.                     |
-| Name            | [Text](../../../value-types.md#STRING)                | Der Name des Formulars.                   |
-| Workspace-ID    | [ID](../../../value-types.md#ID)                      | Der Workspace, in dem das Formular liegt. |
-| Status          | [Text](../../../value-types.md#STRING)                | BLANK, DRAFT oder PUBLISHED.              |
-| Erstellt am     | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann das Formular erstellt wurde.         |
-| Aktualisiert am | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann das Formular zuletzt geändert wurde. |
-
 ### Formular abrufen {#tally-get-form}
 
 Liest ein Formular: Name, Status, Anzahl der Einsendungen und wie viele Blöcke es hat. Ein Formular, das es nicht gibt, setzt Gefunden auf falsch.
-
-**Eingaben**
-
-| Name        | Typ                                    | Pflicht | Details                                                                                                                          |
-| ----------- | -------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung  | [Text](../../../value-types.md#STRING) | Nein    | Die Tally-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                            |
-| Formular-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID des Formulars, zum Beispiel qnGe3Z. Sie ist der letzte Teil des Formular-Links auf tally.so. Maximale Länge: 100 Zeichen. |
-
-**Ausgaben**
-
-| Name            | Typ                                                   | Details                                                                                                                                                                                                    |
-| --------------- | ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Gefunden        | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob das Formular existiert. Wenn nicht, ist alles andere leer.                                                                                                                                              |
-| ID              | [ID](../../../value-types.md#ID)                      | Die ID des Formulars. Kann leer sein.                                                                                                                                                                      |
-| Name            | [Text](../../../value-types.md#STRING)                | Der Name des Formulars. Kann leer sein.                                                                                                                                                                    |
-| Workspace-ID    | [ID](../../../value-types.md#ID)                      | Der Workspace, in dem das Formular liegt. Kann leer sein.                                                                                                                                                  |
-| Status          | [Text](../../../value-types.md#STRING)                | BLANK, DRAFT oder PUBLISHED. Kann leer sein.                                                                                                                                                               |
-| Einsendungen    | [Ganzzahl](../../../value-types.md#INTEGER)           | Wie viele Einsendungen das Formular hat. Kann leer sein.                                                                                                                                                   |
-| Geschlossen     | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob das Formular keine Einsendungen mehr annimmt. Kann leer sein.                                                                                                                                           |
-| Erstellt am     | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann das Formular erstellt wurde. Kann leer sein.                                                                                                                                                          |
-| Aktualisiert am | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann das Formular zuletzt geändert wurde. Kann leer sein.                                                                                                                                                  |
-| Blöcke          | [Ganzzahl](../../../value-types.md#INTEGER)           | Wie viele Blöcke das Formular hat. Kann leer sein.                                                                                                                                                         |
-| Roh-JSON        | [Text](../../../value-types.md#STRING)                | Das ganze Formular mit Blöcken und Einstellungen als JSON-Text, bei 60000 Zeichen mit einer Markierung gekürzt. Werte ihn aus, um an das zu kommen, was die anderen Ausgaben nicht zeigen. Kann leer sein. |
 
 ### Formular ändern {#tally-update-form}
 
 Ändert Name, Status, Blöcke oder Einstellungen eines Formulars. Nur was du ausfüllst, ändert sich, aber Blöcke ersetzt die ganze Blockliste. Veröffentlichen ohne Blöcke veröffentlicht den gespeicherten Entwurf.
 
-**Eingaben**
-
-| Name          | Typ                                     | Pflicht | Details                                                                                                                                                        |
-| ------------- | --------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung    | [Text](../../../value-types.md#STRING)  | Nein    | Die Tally-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                          |
-| Formular-ID   | [ID](../../../value-types.md#ID)        | Ja      | Die ID des Formulars, zum Beispiel qnGe3Z. Sie ist der letzte Teil des Formular-Links auf tally.so. Maximale Länge: 100 Zeichen.                               |
-| Name          | [Text](../../../value-types.md#STRING)  | Nein    | Der neue Name. Leer: unverändert. Maximale Länge: 200 Zeichen.                                                                                                 |
-| Status        | [Text](../../../value-types.md#STRING)  | Nein    | BLANK, DRAFT oder PUBLISHED. Leer: unverändert. PUBLISHED ohne Blöcke veröffentlicht den gespeicherten Entwurf. Erlaubte Werte: `BLANK`, `DRAFT`, `PUBLISHED`. |
-| Blöcke        | [Beliebig](../../../value-types.md#ANY) | Nein    | Die Blöcke des Formulars als Liste, im Format der Tally-API. Nutze eine leere Liste für ein Formular ohne Inhalt.                                              |
-| Einstellungen | [Beliebig](../../../value-types.md#ANY) | Nein    | Neue Einstellungen des Formulars als Objekt, im Format der Tally-API. Leer: unverändert.                                                                       |
-
-**Ausgaben**
-
-| Name            | Typ                                                   | Details                                   |
-| --------------- | ----------------------------------------------------- | ----------------------------------------- |
-| ID              | [ID](../../../value-types.md#ID)                      | Die ID des Formulars.                     |
-| Name            | [Text](../../../value-types.md#STRING)                | Der Name des Formulars.                   |
-| Workspace-ID    | [ID](../../../value-types.md#ID)                      | Der Workspace, in dem das Formular liegt. |
-| Status          | [Text](../../../value-types.md#STRING)                | BLANK, DRAFT oder PUBLISHED.              |
-| Erstellt am     | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann das Formular erstellt wurde.         |
-| Aktualisiert am | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann das Formular zuletzt geändert wurde. |
-
 ### Formular löschen {#tally-delete-form}
 
 Destruktiv: Verschiebt ein Formular in den Papierkorb. Du kannst es in Tally wiederherstellen, aber nicht aus einem Flow.
-
-**Eingaben**
-
-| Name        | Typ                                    | Pflicht | Details                                                                                                                          |
-| ----------- | -------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung  | [Text](../../../value-types.md#STRING) | Nein    | Die Tally-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                            |
-| Formular-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID des Formulars, zum Beispiel qnGe3Z. Sie ist der letzte Teil des Formular-Links auf tally.so. Maximale Länge: 100 Zeichen. |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                      |
-| -------- | ------------------------------------------ | -------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Wahr, wenn Tally die Anfrage angenommen hat. |
 
 ### Fragen auflisten {#tally-list-questions}
 
 Listet die Fragen eines Formulars mit IDs und Typen auf. Die IDs passen zur Fragen-ID der Antworten in den Einsendungen.
 
-**Eingaben**
-
-| Name        | Typ                                    | Pflicht | Details                                                                                                                          |
-| ----------- | -------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung  | [Text](../../../value-types.md#STRING) | Nein    | Die Tally-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                            |
-| Formular-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID des Formulars, zum Beispiel qnGe3Z. Sie ist der letzte Teil des Formular-Links auf tally.so. Maximale Länge: 100 Zeichen. |
-
-**Ausgaben**
-
-| Name          | Typ                                                             | Details                                           |
-| ------------- | --------------------------------------------------------------- | ------------------------------------------------- |
-| Fragen        | Liste von [Tally-Frage](../../../value-types.md#tally-Question) | Die Fragen des Formulars.                         |
-| Hat Antworten | [Ja/Nein](../../../value-types.md#BOOLEAN)                      | Ob das Formular Einsendungen hat. Kann leer sein. |
-
 ### Frage umbenennen {#tally-rename-question}
 
 Ändert den Text einer Frage.
-
-**Eingaben**
-
-| Name        | Typ                                    | Pflicht | Details                                                                                                                          |
-| ----------- | -------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung  | [Text](../../../value-types.md#STRING) | Nein    | Die Tally-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                            |
-| Formular-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID des Formulars, zum Beispiel qnGe3Z. Sie ist der letzte Teil des Formular-Links auf tally.so. Maximale Länge: 100 Zeichen. |
-| Fragen-ID   | [ID](../../../value-types.md#ID)       | Ja      | Die ID der Frage. Du bekommst sie mit Fragen auflisten. Maximale Länge: 100 Zeichen.                                             |
-| Neuer Text  | [Text](../../../value-types.md#STRING) | Ja      | Der neue Text der Frage. Maximale Länge: 1000 Zeichen.                                                                           |
-
-**Ausgaben**
-
-| Name  | Typ                                    | Details                  |
-| ----- | -------------------------------------- | ------------------------ |
-| ID    | [ID](../../../value-types.md#ID)       | Die ID der Frage.        |
-| Frage | [Text](../../../value-types.md#STRING) | Der neue Text der Frage. |
 
 ### Formularblöcke abrufen {#tally-get-form-blocks}
 
 Listet die Blöcke eines Formulars mit ihren Typen auf.
 
-**Eingaben**
-
-| Name        | Typ                                    | Pflicht | Details                                                                                                                          |
-| ----------- | -------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung  | [Text](../../../value-types.md#STRING) | Nein    | Die Tally-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                            |
-| Formular-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID des Formulars, zum Beispiel qnGe3Z. Sie ist der letzte Teil des Formular-Links auf tally.so. Maximale Länge: 100 Zeichen. |
-
-**Ausgaben**
-
-| Name          | Typ                                                          | Details                                                                                                                                    |
-| ------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Formularname  | [Text](../../../value-types.md#STRING)                       | Der Name des Formulars. Kann leer sein.                                                                                                    |
-| Blöcke        | Liste von [Tally-Block](../../../value-types.md#tally-Block) | Die Blöcke des Formulars. Kann leer sein.                                                                                                  |
-| Anzahl Blöcke | [Ganzzahl](../../../value-types.md#INTEGER)                  | Wie viele Blöcke das Formular hat. Kann leer sein.                                                                                         |
-| Roh-JSON      | [Text](../../../value-types.md#STRING)                       | Die Blöcke als JSON-Text, bei 60000 Zeichen mit einer Markierung gekürzt. Werte ihn aus, um an die Blockinhalte zu kommen. Kann leer sein. |
-
 ### Formularblöcke ersetzen {#tally-replace-form-blocks}
 
 Ersetzt die ganze Blockliste eines Formulars und wahlweise seine Einstellungen. Alles, was nicht in der neuen Liste steht, wird aus dem Formular entfernt.
-
-**Eingaben**
-
-| Name          | Typ                                     | Pflicht | Details                                                                                                                          |
-| ------------- | --------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung    | [Text](../../../value-types.md#STRING)  | Nein    | Die Tally-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                            |
-| Formular-ID   | [ID](../../../value-types.md#ID)        | Ja      | Die ID des Formulars, zum Beispiel qnGe3Z. Sie ist der letzte Teil des Formular-Links auf tally.so. Maximale Länge: 100 Zeichen. |
-| Blöcke        | [Beliebig](../../../value-types.md#ANY) | Ja      | Die Blöcke des Formulars als Liste, im Format der Tally-API. Nutze eine leere Liste für ein Formular ohne Inhalt.                |
-| Einstellungen | [Beliebig](../../../value-types.md#ANY) | Nein    | Neue Einstellungen des Formulars als Objekt. Leer: unverändert.                                                                  |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                      |
-| -------- | ------------------------------------------ | -------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Wahr, wenn Tally die Anfrage angenommen hat. |
 
 ### Einsendungen auflisten {#tally-list-submissions}
 
 Listet die Einsendungen eines Formulars auf, Seite für Seite, mit jeder Antwort als Text. Auswahlantworten können Options-IDs zeigen, weil Tally die Optionstexte hier nicht mitsendet. Um nur neue zu holen, gib die ID der letzten bearbeiteten Einsendung oder ein Startdatum an. Halte die Anzahl bei Formularen mit vielen Fragen klein: Die Antwort ist auf 1 MB begrenzt.
 
-**Eingaben**
-
-| Name        | Typ                                                   | Pflicht | Details                                                                                                                          |
-| ----------- | ----------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung  | [Text](../../../value-types.md#STRING)                | Nein    | Die Tally-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                            |
-| Formular-ID | [ID](../../../value-types.md#ID)                      | Ja      | Die ID des Formulars, zum Beispiel qnGe3Z. Sie ist der letzte Teil des Formular-Links auf tally.so. Maximale Länge: 100 Zeichen. |
-| Seite       | [Ganzzahl](../../../value-types.md#INTEGER)           | Nein    | Welche Seite der Liste, ab 1. Leer: 1. Minimum: 1. Standard: `1`.                                                                |
-| Anzahl      | [Ganzzahl](../../../value-types.md#INTEGER)           | Nein    | Wie viele pro Seite geholt werden, 1 bis 100. Leer: 25. Wert: 1 bis 100. Standard: `25`.                                         |
-| Filter      | [Text](../../../value-types.md#STRING)                | Nein    | all, completed oder partial. Leer: alle. Erlaubte Werte: `all`, `completed`, `partial`.                                          |
-| Ab          | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Nein    | Nur Einsendungen ab diesem Zeitpunkt. Leer: kein Start.                                                                          |
-| Bis         | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Nein    | Nur Einsendungen bis zu diesem Zeitpunkt. Leer: kein Ende.                                                                       |
-| Nach ID     | [ID](../../../value-types.md#ID)                      | Nein    | Nur Einsendungen nach dieser Einsendungs-ID. Leer: von Anfang an. Maximale Länge: 100 Zeichen.                                   |
-
-**Ausgaben**
-
-| Name                 | Typ                                                                    | Details                                                            |
-| -------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| Einsendungen         | Liste von [Tally-Einsendung](../../../value-types.md#tally-Submission) | Die Einsendungen dieser Seite, jede mit ihren Antworten.           |
-| Seite                | [Ganzzahl](../../../value-types.md#INTEGER)                            | Die Seitennummer dieser Antwort.                                   |
-| Hat weitere          | [Ja/Nein](../../../value-types.md#BOOLEAN)                             | Ob es nach dieser Seite noch eine weitere gibt.                    |
-| Gesamt               | [Ganzzahl](../../../value-types.md#INTEGER)                            | Wie viele Einsendungen das Formular insgesamt hat. Kann leer sein. |
-| Gesamt abgeschlossen | [Ganzzahl](../../../value-types.md#INTEGER)                            | Wie viele Einsendungen abgeschlossen sind. Kann leer sein.         |
-| Gesamt teilweise     | [Ganzzahl](../../../value-types.md#INTEGER)                            | Wie viele Einsendungen teilweise sind. Kann leer sein.             |
-
 ### Einsendung abrufen {#tally-get-submission}
 
 Liest eine Einsendung mit allen Antworten als Text. Auswahlantworten können Options-IDs zeigen, weil Tally die Optionstexte hier nicht mitsendet. Nutze es mit der Formular-ID und Einsendungs-ID aus dem Auslöser Formular abgesendet. Eine Einsendung, die es nicht gibt, setzt Gefunden auf falsch.
-
-**Eingaben**
-
-| Name           | Typ                                    | Pflicht | Details                                                                                                                          |
-| -------------- | -------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung     | [Text](../../../value-types.md#STRING) | Nein    | Die Tally-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                            |
-| Formular-ID    | [ID](../../../value-types.md#ID)       | Ja      | Die ID des Formulars, zum Beispiel qnGe3Z. Sie ist der letzte Teil des Formular-Links auf tally.so. Maximale Länge: 100 Zeichen. |
-| Einsendungs-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID der Einsendung, zum Beispiel GG6z5L. Maximale Länge: 100 Zeichen.                                                         |
-
-**Ausgaben**
-
-| Name           | Typ                                                             | Details                                                                                                                                          |
-| -------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Gefunden       | [Ja/Nein](../../../value-types.md#BOOLEAN)                      | Ob die Einsendung existiert. Wenn nicht, ist alles andere leer.                                                                                  |
-| ID             | [ID](../../../value-types.md#ID)                                | Die ID der Einsendung. Kann leer sein.                                                                                                           |
-| Formular-ID    | [ID](../../../value-types.md#ID)                                | Das Formular, zu dem die Einsendung gehört. Kann leer sein.                                                                                      |
-| Abgeschlossen  | [Ja/Nein](../../../value-types.md#BOOLEAN)                      | Falsch bei einer Teil-Einsendung, die nicht abgeschickt wurde. Kann leer sein.                                                                   |
-| Eingesendet am | [Datum und Uhrzeit](../../../value-types.md#DATETIME)           | Wann die Einsendung abgeschickt wurde. Kann leer sein.                                                                                           |
-| Sprache        | [Text](../../../value-types.md#STRING)                          | Die Sprache des Formulars, die die Person genutzt hat, zum Beispiel de. Kann leer sein.                                                          |
-| Vorschau-Link  | [URL](../../../value-types.md#URL)                              | Ein Link zur Ansicht der Einsendung. Jeder mit dem Link kann sie lesen. Kann leer sein.                                                          |
-| PDF-Link       | [URL](../../../value-types.md#URL)                              | Ein Link zur Einsendung als PDF. Jeder mit dem Link kann sie lesen. Kann leer sein.                                                              |
-| Teilnehmer-ID  | [ID](../../../value-types.md#ID)                                | Die ID, die Tally der einsendenden Person gibt. Kann leer sein.                                                                                  |
-| Antworten      | Liste von [Tally-Antwort](../../../value-types.md#tally-Answer) | Die Antworten, ein Eintrag pro Frage, in der Reihenfolge des Formulars. Fragen ohne Antwort stehen mit leerem Text in der Liste. Kann leer sein. |
 
 ### Einsendung löschen {#tally-delete-submission}
 
 Destruktiv: Löscht eine Einsendung endgültig. Tally hat keinen Papierkorb für Einsendungen.
 
-**Eingaben**
-
-| Name           | Typ                                    | Pflicht | Details                                                                                                                          |
-| -------------- | -------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung     | [Text](../../../value-types.md#STRING) | Nein    | Die Tally-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                            |
-| Formular-ID    | [ID](../../../value-types.md#ID)       | Ja      | Die ID des Formulars, zum Beispiel qnGe3Z. Sie ist der letzte Teil des Formular-Links auf tally.so. Maximale Länge: 100 Zeichen. |
-| Einsendungs-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID der Einsendung, zum Beispiel GG6z5L. Maximale Länge: 100 Zeichen.                                                         |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                      |
-| -------- | ------------------------------------------ | -------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Wahr, wenn Tally die Anfrage angenommen hat. |
-
 ### Formularkennzahlen abrufen {#tally-get-form-metrics}
 
 Liest Besuche, Starts, Abschlüsse und Quoten eines Formulars für einen Zeitraum.
-
-**Eingaben**
-
-| Name        | Typ                                    | Pflicht | Details                                                                                                                                                                             |
-| ----------- | -------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung  | [Text](../../../value-types.md#STRING) | Nein    | Die Tally-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                               |
-| Formular-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID des Formulars, zum Beispiel qnGe3Z. Sie ist der letzte Teil des Formular-Links auf tally.so. Maximale Länge: 100 Zeichen.                                                    |
-| Zeitraum    | [Text](../../../value-types.md#STRING) | Nein    | Der Zeitraum: today, yesterday, 24h, 7d, 30d, 3m, 6m, 12m oder all. Leer: 30d. Erlaubte Werte: `today`, `yesterday`, `24h`, `7d`, `30d`, `3m`, `6m`, `12m`, `all`. Standard: `30d`. |
-
-**Ausgaben**
-
-| Name                  | Typ                                          | Details                                                                      |
-| --------------------- | -------------------------------------------- | ---------------------------------------------------------------------------- |
-| Besuche               | [Ganzzahl](../../../value-types.md#INTEGER)  | Wie viele Besuche.                                                           |
-| Besuchsdauer          | [Dezimalzahl](../../../value-types.md#FLOAT) | Die durchschnittliche Besuchsdauer in Sekunden. Kann leer sein.              |
-| Einsendungen          | [Ganzzahl](../../../value-types.md#INTEGER)  | Wie viele Einsendungen.                                                      |
-| Eindeutige Teilnehmer | [Ganzzahl](../../../value-types.md#INTEGER)  | Wie viele verschiedene Personen eingesendet haben.                           |
-| Aufrufe               | [Ganzzahl](../../../value-types.md#INTEGER)  | Wie oft das Formular aufgerufen wurde.                                       |
-| Begonnen              | [Ganzzahl](../../../value-types.md#INTEGER)  | Wie viele Personen das Formular begonnen haben.                              |
-| Abschlüsse            | [Ganzzahl](../../../value-types.md#INTEGER)  | Wie viele Personen das Formular abgeschlossen haben.                         |
-| Ausfülldauer          | [Dezimalzahl](../../../value-types.md#FLOAT) | Die durchschnittliche Zeit bis zum Abschluss in Sekunden. Kann leer sein.    |
-| Abschlussquote        | [Dezimalzahl](../../../value-types.md#FLOAT) | Der Anteil der Starts, die abgeschlossen wurden, in Prozent. Kann leer sein. |
 
 ### Formularbesuche im Zeitverlauf abrufen {#tally-get-form-visits}
 
 Liest die Besuche eines Formulars pro Zeitabschnitt.
 
-**Eingaben**
-
-| Name        | Typ                                    | Pflicht | Details                                                                                                                                                                             |
-| ----------- | -------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung  | [Text](../../../value-types.md#STRING) | Nein    | Die Tally-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                               |
-| Formular-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID des Formulars, zum Beispiel qnGe3Z. Sie ist der letzte Teil des Formular-Links auf tally.so. Maximale Länge: 100 Zeichen.                                                    |
-| Zeitraum    | [Text](../../../value-types.md#STRING) | Nein    | Der Zeitraum: today, yesterday, 24h, 7d, 30d, 3m, 6m, 12m oder all. Leer: 30d. Erlaubte Werte: `today`, `yesterday`, `24h`, `7d`, `30d`, `3m`, `6m`, `12m`, `all`. Standard: `30d`. |
-
-**Ausgaben**
-
-| Name      | Typ                                                                      | Details                                                                     |
-| --------- | ------------------------------------------------------------------------ | --------------------------------------------------------------------------- |
-| Besuche   | Liste von [Tally-Besuchspunkt](../../../value-types.md#tally-VisitPoint) | Die Besuche pro Zeitabschnitt, in der Reihenfolge, in der Tally sie sendet. |
-| Intervall | [Dezimalzahl](../../../value-types.md#FLOAT)                             | Die Länge eines Zeitabschnitts, wie Tally sie angibt. Kann leer sein.       |
-
 ### Formulareinsendungen im Zeitverlauf abrufen {#tally-get-form-submission-stats}
 
 Liest abgeschlossene und teilweise Einsendungen pro Zeitabschnitt.
-
-**Eingaben**
-
-| Name        | Typ                                    | Pflicht | Details                                                                                                                                                                             |
-| ----------- | -------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung  | [Text](../../../value-types.md#STRING) | Nein    | Die Tally-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                               |
-| Formular-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID des Formulars, zum Beispiel qnGe3Z. Sie ist der letzte Teil des Formular-Links auf tally.so. Maximale Länge: 100 Zeichen.                                                    |
-| Zeitraum    | [Text](../../../value-types.md#STRING) | Nein    | Der Zeitraum: today, yesterday, 24h, 7d, 30d, 3m, 6m, 12m oder all. Leer: 30d. Erlaubte Werte: `today`, `yesterday`, `24h`, `7d`, `30d`, `3m`, `6m`, `12m`, `all`. Standard: `30d`. |
-
-**Ausgaben**
-
-| Name         | Typ                                                                               | Details                                                                          |
-| ------------ | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| Einsendungen | Liste von [Tally-Einsendungspunkt](../../../value-types.md#tally-SubmissionPoint) | Die Einsendungen pro Zeitabschnitt, in der Reihenfolge, in der Tally sie sendet. |
-| Intervall    | [Dezimalzahl](../../../value-types.md#FLOAT)                                      | Die Länge eines Zeitabschnitts, wie Tally sie angibt. Kann leer sein.            |
 
 ### Besucheraufteilung eines Formulars abrufen {#tally-get-form-dimensions}
 
 Liest, woher Besucher kommen und was sie nutzen, jeweils nach Besuchen sortiert.
 
-**Eingaben**
-
-| Name        | Typ                                    | Pflicht | Details                                                                                                                                                                             |
-| ----------- | -------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung  | [Text](../../../value-types.md#STRING) | Nein    | Die Tally-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                               |
-| Formular-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID des Formulars, zum Beispiel qnGe3Z. Sie ist der letzte Teil des Formular-Links auf tally.so. Maximale Länge: 100 Zeichen.                                                    |
-| Zeitraum    | [Text](../../../value-types.md#STRING) | Nein    | Der Zeitraum: today, yesterday, 24h, 7d, 30d, 3m, 6m, 12m oder all. Leer: 30d. Erlaubte Werte: `today`, `yesterday`, `24h`, `7d`, `30d`, `3m`, `6m`, `12m`, `all`. Standard: `30d`. |
-
-**Ausgaben**
-
-| Name            | Typ                                                           | Details                                                 |
-| --------------- | ------------------------------------------------------------- | ------------------------------------------------------- |
-| Quellen         | Liste von [Tally-Anzahl](../../../value-types.md#tally-Count) | Quellen mit ihren Besuchen, die meisten zuerst.         |
-| Browser         | Liste von [Tally-Anzahl](../../../value-types.md#tally-Count) | Browser mit ihren Besuchen, die meisten zuerst.         |
-| Betriebssysteme | Liste von [Tally-Anzahl](../../../value-types.md#tally-Count) | Betriebssysteme mit ihren Besuchen, die meisten zuerst. |
-| Geräte          | Liste von [Tally-Anzahl](../../../value-types.md#tally-Count) | Geräte mit ihren Besuchen, die meisten zuerst.          |
-| Länder          | Liste von [Tally-Anzahl](../../../value-types.md#tally-Count) | Länder mit ihren Besuchen, die meisten zuerst.          |
-| Städte          | Liste von [Tally-Anzahl](../../../value-types.md#tally-Count) | Städte mit ihren Besuchen, die meisten zuerst.          |
-| Sprachen        | Liste von [Tally-Anzahl](../../../value-types.md#tally-Count) | Sprachen mit ihren Besuchen, die meisten zuerst.        |
-
 ### Formularabbrüche abrufen {#tally-get-form-drop-off}
 
 Liest, wo Personen ein Formular verlassen, Frage für Frage. Leer, bis Tally Daten hat.
-
-**Eingaben**
-
-| Name        | Typ                                    | Pflicht | Details                                                                                                                                                                             |
-| ----------- | -------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung  | [Text](../../../value-types.md#STRING) | Nein    | Die Tally-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                               |
-| Formular-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID des Formulars, zum Beispiel qnGe3Z. Sie ist der letzte Teil des Formular-Links auf tally.so. Maximale Länge: 100 Zeichen.                                                    |
-| Zeitraum    | [Text](../../../value-types.md#STRING) | Nein    | Der Zeitraum: today, yesterday, 24h, 7d, 30d, 3m, 6m, 12m oder all. Leer: 30d. Erlaubte Werte: `today`, `yesterday`, `24h`, `7d`, `30d`, `3m`, `6m`, `12m`, `all`. Standard: `30d`. |
-
-**Ausgaben**
-
-| Name           | Typ                                                                      | Details                                                                                  |
-| -------------- | ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
-| Hat Daten      | [Ja/Nein](../../../value-types.md#BOOLEAN)                               | Ob Tally Abbruchdaten für dieses Formular und diesen Zeitraum hat.                       |
-| Besucher       | [Ganzzahl](../../../value-types.md#INTEGER)                              | Wie viele Personen zu Besuch waren. Kann leer sein.                                      |
-| Begonnen       | [Ganzzahl](../../../value-types.md#INTEGER)                              | Wie viele Personen das Formular begonnen haben. Kann leer sein.                          |
-| Abschlüsse     | [Ganzzahl](../../../value-types.md#INTEGER)                              | Wie viele Personen das Formular abgeschlossen haben. Kann leer sein.                     |
-| Abschlussquote | [Dezimalzahl](../../../value-types.md#FLOAT)                             | Der Anteil der Starts, die abgeschlossen wurden, in Prozent. Kann leer sein.             |
-| Ausfüllzeit    | [Dezimalzahl](../../../value-types.md#FLOAT)                             | Die durchschnittliche Zeit bis zum Abschluss in Sekunden. Kann leer sein.                |
-| Besuchsdauer   | [Dezimalzahl](../../../value-types.md#FLOAT)                             | Die durchschnittliche Besuchsdauer in Sekunden. Kann leer sein.                          |
-| Daten seit     | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                    | Der Zeitpunkt, ab dem Tally Abbruchdaten hat. Kann leer sein.                            |
-| Hat Logik      | [Ja/Nein](../../../value-types.md#BOOLEAN)                               | Ob das Formular bedingte Logik nutzt, was die Deutung der Zahlen ändert. Kann leer sein. |
-| Fragen         | Liste von [Tally-Abbruchzeile](../../../value-types.md#tally-DropOffRow) | Eine Zeile pro Frage. Kann leer sein.                                                    |
 
 ### Workspaces auflisten {#tally-list-workspaces}
 
 Listet die Workspaces des Keys mit Mitgliedern und Ordnern auf.
 
-**Eingaben**
-
-| Name       | Typ                                         | Pflicht | Details                                                                                               |
-| ---------- | ------------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING)      | Nein    | Die Tally-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Seite      | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Liste, ab 1. Leer: 1. Minimum: 1. Standard: `1`.                                     |
-
-**Ausgaben**
-
-| Name        | Typ                                                                  | Details                                         |
-| ----------- | -------------------------------------------------------------------- | ----------------------------------------------- |
-| Workspaces  | Liste von [Tally-Workspace](../../../value-types.md#tally-Workspace) | Die Workspaces dieser Seite.                    |
-| Seite       | [Ganzzahl](../../../value-types.md#INTEGER)                          | Die Seitennummer dieser Antwort.                |
-| Hat weitere | [Ja/Nein](../../../value-types.md#BOOLEAN)                           | Ob es nach dieser Seite noch eine weitere gibt. |
-| Gesamt      | [Ganzzahl](../../../value-types.md#INTEGER)                          | Wie viele Workspaces es insgesamt gibt.         |
-
 ### Workspace erstellen {#tally-create-workspace}
 
 Erstellt einen Workspace. Braucht einen bezahlten Tally-Tarif.
-
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                               |
-| ---------- | -------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Tally-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Name       | [Text](../../../value-types.md#STRING) | Ja      | Der Name des neuen Workspaces. Maximale Länge: 200 Zeichen.                                           |
-
-**Ausgaben**
-
-| Name | Typ                                    | Details                  |
-| ---- | -------------------------------------- | ------------------------ |
-| ID   | [ID](../../../value-types.md#ID)       | Die ID des Workspaces.   |
-| Name | [Text](../../../value-types.md#STRING) | Der Name des Workspaces. |
 
 ### Workspace abrufen {#tally-get-workspace}
 
 Liest einen Workspace mit Mitgliedern und Ordnern.
 
-**Eingaben**
-
-| Name         | Typ                                    | Pflicht | Details                                                                                               |
-| ------------ | -------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
-| Verbindung   | [Text](../../../value-types.md#STRING) | Nein    | Die Tally-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Workspace-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID des Workspaces. Maximale Länge: 100 Zeichen.                                                   |
-
-**Ausgaben**
-
-| Name       | Typ                                                            | Details                                    |
-| ---------- | -------------------------------------------------------------- | ------------------------------------------ |
-| ID         | [ID](../../../value-types.md#ID)                               | Die ID des Workspaces.                     |
-| Name       | [Text](../../../value-types.md#STRING)                         | Der Name des Workspaces.                   |
-| Mitglieder | Liste von [Tally-Benutzer](../../../value-types.md#tally-User) | Die Benutzer im Workspace. Kann leer sein. |
-| Ordner     | Liste von [Tally-Ordner](../../../value-types.md#tally-Folder) | Die Ordner des Workspaces. Kann leer sein. |
-
 ### Workspace umbenennen {#tally-rename-workspace}
 
 Ändert den Namen eines Workspaces.
-
-**Eingaben**
-
-| Name         | Typ                                    | Pflicht | Details                                                                                               |
-| ------------ | -------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
-| Verbindung   | [Text](../../../value-types.md#STRING) | Nein    | Die Tally-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Workspace-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID des Workspaces. Maximale Länge: 100 Zeichen.                                                   |
-| Name         | [Text](../../../value-types.md#STRING) | Ja      | Der neue Name des Workspaces. Maximale Länge: 200 Zeichen.                                            |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                      |
-| -------- | ------------------------------------------ | -------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Wahr, wenn Tally die Anfrage angenommen hat. |
 
 ### Workspace löschen {#tally-delete-workspace}
 
 Destruktiv: Verschiebt einen Workspace und alle seine Formulare in den Papierkorb. Tally kann das je nach Rolle und Tarif ablehnen.
 
-**Eingaben**
-
-| Name         | Typ                                    | Pflicht | Details                                                                                               |
-| ------------ | -------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
-| Verbindung   | [Text](../../../value-types.md#STRING) | Nein    | Die Tally-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Workspace-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID des Workspaces. Maximale Länge: 100 Zeichen.                                                   |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                      |
-| -------- | ------------------------------------------ | -------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Wahr, wenn Tally die Anfrage angenommen hat. |
-
 ### Ordner auflisten {#tally-list-folders}
 
 Listet die Ordner eines Workspaces auf. Braucht einen bezahlten Tally-Tarif.
-
-**Eingaben**
-
-| Name         | Typ                                    | Pflicht | Details                                                                                               |
-| ------------ | -------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
-| Verbindung   | [Text](../../../value-types.md#STRING) | Nein    | Die Tally-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Workspace-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID des Workspaces. Maximale Länge: 100 Zeichen.                                                   |
-
-**Ausgaben**
-
-| Name   | Typ                                                            | Details                    |
-| ------ | -------------------------------------------------------------- | -------------------------- |
-| Ordner | Liste von [Tally-Ordner](../../../value-types.md#tally-Folder) | Die Ordner des Workspaces. |
 
 ### Ordner erstellen {#tally-create-folder}
 
 Erstellt einen Ordner in einem Workspace. Braucht einen bezahlten Tally-Tarif.
 
-**Eingaben**
-
-| Name                    | Typ                                    | Pflicht | Details                                                                                               |
-| ----------------------- | -------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
-| Verbindung              | [Text](../../../value-types.md#STRING) | Nein    | Die Tally-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Workspace-ID            | [ID](../../../value-types.md#ID)       | Ja      | Die ID des Workspaces. Maximale Länge: 100 Zeichen.                                                   |
-| Name                    | [Text](../../../value-types.md#STRING) | Ja      | Der Name des Ordners. Maximale Länge: 200 Zeichen.                                                    |
-| Übergeordnete Ordner-ID | [ID](../../../value-types.md#ID)       | Nein    | Der Ordner, in dem er erstellt wird. Leer: oberste Ebene. Maximale Länge: 100 Zeichen.                |
-
-**Ausgaben**
-
-| Name                    | Typ                                    | Details                                                                   |
-| ----------------------- | -------------------------------------- | ------------------------------------------------------------------------- |
-| ID                      | [ID](../../../value-types.md#ID)       | Die ID des Ordners.                                                       |
-| Name                    | [Text](../../../value-types.md#STRING) | Der Name des Ordners.                                                     |
-| Übergeordnete Ordner-ID | [ID](../../../value-types.md#ID)       | Der Ordner, in dem dieser liegt. Leer auf oberster Ebene. Kann leer sein. |
-
 ### Ordner umbenennen {#tally-rename-folder}
 
 Ändert den Namen eines Ordners. Braucht einen bezahlten Tally-Tarif.
-
-**Eingaben**
-
-| Name         | Typ                                    | Pflicht | Details                                                                                               |
-| ------------ | -------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
-| Verbindung   | [Text](../../../value-types.md#STRING) | Nein    | Die Tally-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Workspace-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID des Workspaces. Maximale Länge: 100 Zeichen.                                                   |
-| Ordner-ID    | [ID](../../../value-types.md#ID)       | Ja      | Die ID des Ordners. Maximale Länge: 100 Zeichen.                                                      |
-| Name         | [Text](../../../value-types.md#STRING) | Ja      | Der neue Name des Ordners. Maximale Länge: 200 Zeichen.                                               |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                      |
-| -------- | ------------------------------------------ | -------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Wahr, wenn Tally die Anfrage angenommen hat. |
 
 ### Ordner löschen {#tally-delete-folder}
 
 Destruktiv: Löscht einen Ordner und die Ordner darin. Seine Formulare kommen in den Papierkorb. Braucht einen bezahlten Tally-Tarif.
 
-**Eingaben**
-
-| Name         | Typ                                    | Pflicht | Details                                                                                               |
-| ------------ | -------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
-| Verbindung   | [Text](../../../value-types.md#STRING) | Nein    | Die Tally-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Workspace-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID des Workspaces. Maximale Länge: 100 Zeichen.                                                   |
-| Ordner-ID    | [ID](../../../value-types.md#ID)       | Ja      | Die ID des Ordners. Maximale Länge: 100 Zeichen.                                                      |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                      |
-| -------- | ------------------------------------------ | -------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Wahr, wenn Tally die Anfrage angenommen hat. |
-
 ### Organisationsbenutzer auflisten {#tally-list-organization-users}
 
 Listet die Benutzer einer Organisation auf.
-
-**Eingaben**
-
-| Name             | Typ                                    | Pflicht | Details                                                                                               |
-| ---------------- | -------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
-| Verbindung       | [Text](../../../value-types.md#STRING) | Nein    | Die Tally-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Organisations-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID der Organisation. Du bekommst sie mit Aktuellen Benutzer abrufen. Maximale Länge: 100 Zeichen. |
-
-**Ausgaben**
-
-| Name     | Typ                                                            | Details                        |
-| -------- | -------------------------------------------------------------- | ------------------------------ |
-| Benutzer | Liste von [Tally-Benutzer](../../../value-types.md#tally-User) | Die Benutzer der Organisation. |
 
 ### Organisationsbenutzer entfernen {#tally-remove-organization-user}
 
 Destruktiv: Entfernt einen Benutzer aus einer Organisation. Nur der Ersteller der Organisation kann andere entfernen.
 
-**Eingaben**
-
-| Name             | Typ                                    | Pflicht | Details                                                                                               |
-| ---------------- | -------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
-| Verbindung       | [Text](../../../value-types.md#STRING) | Nein    | Die Tally-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Organisations-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID der Organisation. Du bekommst sie mit Aktuellen Benutzer abrufen. Maximale Länge: 100 Zeichen. |
-| Benutzer-ID      | [ID](../../../value-types.md#ID)       | Ja      | Die ID des Benutzers, der entfernt wird. Maximale Länge: 100 Zeichen.                                 |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                      |
-| -------- | ------------------------------------------ | -------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Wahr, wenn Tally die Anfrage angenommen hat. |
-
 ### Organisationseinladungen auflisten {#tally-list-organization-invites}
 
 Listet die offenen Einladungen einer Organisation auf.
-
-**Eingaben**
-
-| Name             | Typ                                    | Pflicht | Details                                                                                               |
-| ---------------- | -------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
-| Verbindung       | [Text](../../../value-types.md#STRING) | Nein    | Die Tally-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Organisations-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID der Organisation. Du bekommst sie mit Aktuellen Benutzer abrufen. Maximale Länge: 100 Zeichen. |
-
-**Ausgaben**
-
-| Name        | Typ                                                               | Details                  |
-| ----------- | ----------------------------------------------------------------- | ------------------------ |
-| Einladungen | Liste von [Tally-Einladung](../../../value-types.md#tally-Invite) | Die offenen Einladungen. |
 
 ### Benutzer einladen {#tally-invite-users}
 
 Lädt Personen per E-Mail in Workspaces ein. Tally sendet ihnen eine E-Mail. Braucht einen bezahlten Tally-Tarif.
 
-**Eingaben**
-
-| Name             | Typ                                        | Pflicht | Details                                                                                               |
-| ---------------- | ------------------------------------------ | ------- | ----------------------------------------------------------------------------------------------------- |
-| Verbindung       | [Text](../../../value-types.md#STRING)     | Nein    | Die Tally-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Organisations-ID | [ID](../../../value-types.md#ID)           | Ja      | Die ID der Organisation. Du bekommst sie mit Aktuellen Benutzer abrufen. Maximale Länge: 100 Zeichen. |
-| Workspace-IDs    | Liste von [ID](../../../value-types.md#ID) | Ja      | Die Workspaces, in die sie eingeladen werden. Maximale Länge: 100 Zeichen. Höchstens 20 Einträge.     |
-| E-Mail-Adressen  | [Text](../../../value-types.md#STRING)     | Ja      | Die E-Mail-Adressen, getrennt durch Kommas oder Semikolons. Maximale Länge: 2000 Zeichen.             |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                      |
-| -------- | ------------------------------------------ | -------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Wahr, wenn Tally die Anfrage angenommen hat. |
-
 ### Einladung zurückziehen {#tally-cancel-invite}
 
 Destruktiv: Zieht eine offene Einladung zurück. Nur die Person, die sie gesendet hat, kann sie zurückziehen.
-
-**Eingaben**
-
-| Name             | Typ                                    | Pflicht | Details                                                                                               |
-| ---------------- | -------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
-| Verbindung       | [Text](../../../value-types.md#STRING) | Nein    | Die Tally-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Organisations-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID der Organisation. Du bekommst sie mit Aktuellen Benutzer abrufen. Maximale Länge: 100 Zeichen. |
-| Einladungs-ID    | [ID](../../../value-types.md#ID)       | Ja      | Die ID der Einladung. Maximale Länge: 100 Zeichen.                                                    |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                      |
-| -------- | ------------------------------------------ | -------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Wahr, wenn Tally die Anfrage angenommen hat. |
 
 ### Webhooks auflisten {#tally-list-webhooks}
 
 Listet die Webhooks aller Formulare auf, die der Key sehen kann. Signing-Secret und eigene Header werden nicht zurückgegeben.
 
-**Eingaben**
-
-| Name       | Typ                                         | Pflicht | Details                                                                                               |
-| ---------- | ------------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING)      | Nein    | Die Tally-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Seite      | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Liste, ab 1. Leer: 1. Minimum: 1. Standard: `1`.                                     |
-| Anzahl     | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele pro Seite geholt werden, 1 bis 100. Leer: 25. Wert: 1 bis 100. Standard: `25`.              |
-
-**Ausgaben**
-
-| Name        | Typ                                                              | Details                                               |
-| ----------- | ---------------------------------------------------------------- | ----------------------------------------------------- |
-| Webhooks    | Liste von [Tally-Webhook](../../../value-types.md#tally-Webhook) | Die Webhooks dieser Seite.                            |
-| Seite       | [Ganzzahl](../../../value-types.md#INTEGER)                      | Die Seitennummer dieser Antwort.                      |
-| Hat weitere | [Ja/Nein](../../../value-types.md#BOOLEAN)                       | Ob es nach dieser Seite noch eine weitere gibt.       |
-| Gesamt      | [Ganzzahl](../../../value-types.md#INTEGER)                      | Wie viele Webhooks es insgesamt gibt. Kann leer sein. |
-
 ### Tally-Webhook erstellen {#tally-create-webhook}
 
 Registriert einen Webhook, damit Tally jede neue Einsendung eines Formulars an eine URL sendet, zum Beispiel die URL des Auslösers Formular abgesendet. Veröffentliche das Formular zuerst. Setze ein Signing-Secret und trage dasselbe Secret in SCNX ein, damit Zustellungen geprüft werden können.
-
-**Eingaben**
-
-| Name           | Typ                                     | Pflicht | Details                                                                                                                                           |
-| -------------- | --------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung     | [Text](../../../value-types.md#STRING)  | Nein    | Die Tally-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                             |
-| Formular-ID    | [ID](../../../value-types.md#ID)        | Ja      | Das Formular, dessen Einsendungen gesendet werden. Maximale Länge: 100 Zeichen.                                                                   |
-| URL            | [Text](../../../value-types.md#STRING)  | Ja      | Die Adresse, an die Tally die Ereignisse sendet. Sie muss innerhalb von 10 Sekunden mit einem 2xx-Status antworten. Maximale Länge: 2000 Zeichen. |
-| Signing-Secret | [Text](../../../value-types.md#STRING)  | Nein    | Ein Secret, das du wählst. Tally signiert damit jede Zustellung. Leer: Zustellungen werden nicht signiert. Maximale Länge: 500 Zeichen.           |
-| Eigene Header  | [Beliebig](../../../value-types.md#ANY) | Nein    | Zusätzliche Header, die Tally mit jeder Zustellung sendet, als Liste von Objekten mit name und value. Leer: keine.                                |
-
-**Ausgaben**
-
-| Name        | Typ                                                   | Details                                          |
-| ----------- | ----------------------------------------------------- | ------------------------------------------------ |
-| ID          | [ID](../../../value-types.md#ID)                      | Die ID des neuen Webhooks.                       |
-| URL         | [Text](../../../value-types.md#STRING)                | Die Adresse, an die Tally die Ereignisse sendet. |
-| Aktiv       | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Ob der Webhook eingeschaltet ist.                |
-| Erstellt am | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Wann der Webhook erstellt wurde.                 |
 
 ### Tally-Webhook ändern {#tally-update-webhook}
 
 Ändert die URL eines Webhooks oder schaltet ihn ein oder aus. Tally ersetzt den Webhook, daher sind URL und Aktiv immer nötig. Leere Felder bleiben unverändert, soweit Tally das erlaubt; zum Löschen von Secret oder Headern nutze die Entfernen-Optionen.
 
-**Eingaben**
-
-| Name                     | Typ                                        | Pflicht | Details                                                                                                                                |
-| ------------------------ | ------------------------------------------ | ------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung               | [Text](../../../value-types.md#STRING)     | Nein    | Die Tally-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                  |
-| Webhook-ID               | [ID](../../../value-types.md#ID)           | Ja      | Die ID des Webhooks. Du bekommst sie mit Webhooks auflisten oder Tally-Webhook erstellen. Maximale Länge: 100 Zeichen.                 |
-| URL                      | [Text](../../../value-types.md#STRING)     | Ja      | Die Adresse, an die Tally die Ereignisse sendet. Maximale Länge: 2000 Zeichen.                                                         |
-| Aktiv                    | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ja      | Ob der Webhook eingeschaltet ist.                                                                                                      |
-| Signing-Secret           | [Text](../../../value-types.md#STRING)     | Nein    | Ein neues Secret. Leer: wird nicht gesendet, Tally behält das aktuelle, soweit es das erlaubt. Maximale Länge: 500 Zeichen.            |
-| Signing-Secret entfernen | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Wahr entfernt das Secret, sodass Zustellungen nicht mehr signiert werden. Nicht mit einem neuen Secret kombinieren.                    |
-| Eigene Header            | [Beliebig](../../../value-types.md#ANY)    | Nein    | Neue Header als Liste von Objekten mit name und value. Leer: werden nicht gesendet, Tally behält die aktuellen, soweit es das erlaubt. |
-| Eigene Header entfernen  | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Wahr entfernt alle eigenen Header. Nicht mit neuen Headern kombinieren.                                                                |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                      |
-| -------- | ------------------------------------------ | -------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Wahr, wenn Tally die Anfrage angenommen hat. |
-
 ### Tally-Webhook löschen {#tally-delete-webhook}
 
 Destruktiv: Löscht einen Webhook, sodass Tally keine Einsendungen mehr an ihn sendet. Webhooks, die eine andere Integration erstellt hat, lassen sich eventuell nur dort entfernen.
-
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                                |
-| ---------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Tally-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                  |
-| Webhook-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID des Webhooks. Du bekommst sie mit Webhooks auflisten oder Tally-Webhook erstellen. Maximale Länge: 100 Zeichen. |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                      |
-| -------- | ------------------------------------------ | -------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Wahr, wenn Tally die Anfrage angenommen hat. |
 
 ### Webhook-Zustellungen auflisten {#tally-list-webhook-events}
 
 Listet das Zustellungsprotokoll eines Webhooks auf, 25 pro Seite, mit den Antworten jeder Zustellung. Nutze es, um fehlgeschlagene Zustellungen zu finden und sie dann zu wiederholen.
 
-**Eingaben**
-
-| Name       | Typ                                         | Pflicht | Details                                                                                                                |
-| ---------- | ------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING)      | Nein    | Die Tally-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                  |
-| Webhook-ID | [ID](../../../value-types.md#ID)            | Ja      | Die ID des Webhooks. Du bekommst sie mit Webhooks auflisten oder Tally-Webhook erstellen. Maximale Länge: 100 Zeichen. |
-| Seite      | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Liste, ab 1. Leer: 1. Minimum: 1. Standard: `1`.                                                      |
-
-**Ausgaben**
-
-| Name         | Typ                                                                              | Details                                                   |
-| ------------ | -------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| Zustellungen | Liste von [Tally-Webhook-Zustellung](../../../value-types.md#tally-WebhookEvent) | Die Zustellungen dieser Seite.                            |
-| Seite        | [Ganzzahl](../../../value-types.md#INTEGER)                                      | Die Seitennummer dieser Antwort.                          |
-| Hat weitere  | [Ja/Nein](../../../value-types.md#BOOLEAN)                                       | Ob es nach dieser Seite noch eine weitere gibt.           |
-| Gesamt       | [Ganzzahl](../../../value-types.md#INTEGER)                                      | Wie viele Zustellungen es insgesamt gibt. Kann leer sein. |
-
 ### Webhook-Zustellung wiederholen {#tally-retry-webhook-event}
 
 Sendet eine fehlgeschlagene Zustellung erneut. Dein Endpunkt kann dasselbe Ereignis zweimal erhalten, überspringe Wiederholungen daher anhand der Ereignis-ID.
-
-**Eingaben**
-
-| Name           | Typ                                    | Pflicht | Details                                                                                                                |
-| -------------- | -------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Verbindung     | [Text](../../../value-types.md#STRING) | Nein    | Die Tally-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                  |
-| Webhook-ID     | [ID](../../../value-types.md#ID)       | Ja      | Die ID des Webhooks. Du bekommst sie mit Webhooks auflisten oder Tally-Webhook erstellen. Maximale Länge: 100 Zeichen. |
-| Zustellungs-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID der Zustellung. Du bekommst sie mit Webhook-Zustellungen auflisten. Maximale Länge: 100 Zeichen.                |
-
-**Ausgaben**
-
-| Name     | Typ                                        | Details                                      |
-| -------- | ------------------------------------------ | -------------------------------------------- |
-| Erledigt | [Ja/Nein](../../../value-types.md#BOOLEAN) | Wahr, wenn Tally die Anfrage angenommen hat. |

@@ -13,242 +13,50 @@ Aktionen in der Kategorie "ER:LC".
 
 Liest Servername, Eigentümer, Co-Owner, Spielerzahl, maximale Spielerzahl, Beitrittscode und Kontoverifizierung und auf Wunsch im selben Aufruf mehr: Spieler, Serverteam, Beitritts-, Abschuss- und Befehlsprotokoll, Moderatorenrufe, die Warteschlange, Notrufe und Fahrzeuge. Schalte nur ein, was du brauchst, denn jeder zusätzliche Teil macht die Antwort größer. Ein Teil, den du nicht angefragt hast, ist leer, ein angefragter Teil ohne Inhalt ist eine leere Liste. Roh-JSON enthält die ganze Antwort. ER:LC dokumentiert die Reihenfolge der Einträge nicht.
 
-**Eingaben**
-
-| Name                           | Typ                                        | Pflicht | Details                                                                                               |
-| ------------------------------ | ------------------------------------------ | ------- | ----------------------------------------------------------------------------------------------------- |
-| Verbindung                     | [Text](../../../value-types.md#STRING)     | Nein    | Die ER:LC-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Spieler einbeziehen            | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Fügt die Spieler mit Team, Rufzeichen, Position und Fahndungssternen hinzu. Leer: nicht enthalten.    |
-| Serverteam einbeziehen         | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Fügt die Admins, Moderatoren und Helfer mit ihren Roblox-Namen hinzu. Leer: nicht enthalten.          |
-| Beitrittsprotokoll einbeziehen | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Fügt das Protokoll hinzu, wer beigetreten ist und verlassen hat. Leer: nicht enthalten.               |
-| Warteschlange einbeziehen      | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Fügt die Roblox-IDs der Spieler hinzu, die auf den Beitritt warten. Leer: nicht enthalten.            |
-| Abschussprotokoll einbeziehen  | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Fügt das Abschussprotokoll hinzu. Leer: nicht enthalten.                                              |
-| Befehlsprotokoll einbeziehen   | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Fügt das Protokoll der Befehle hinzu, die Spieler im Spiel ausgeführt haben. Leer: nicht enthalten.   |
-| Moderatorenrufe einbeziehen    | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Fügt das Protokoll der Rufe nach einem Moderator hinzu. Leer: nicht enthalten.                        |
-| Notrufe einbeziehen            | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Fügt die Notrufe mit Team, Anrufer, Position und Beschreibung hinzu. Leer: nicht enthalten.           |
-| Fahrzeuge einbeziehen          | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Fügt die gespawnten Fahrzeuge mit Eigentümer, Kennzeichen und Farbe hinzu. Leer: nicht enthalten.     |
-
-**Ausgaben**
-
-| Name                      | Typ                                                                       | Details                                                                                                                                                                                                                        |
-| ------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Servername                | [Text](../../../value-types.md#STRING)                                    | Der Name des privaten Servers. Kann leer sein.                                                                                                                                                                                 |
-| Roblox-ID des Eigentümers | [ID](../../../value-types.md#ID)                                          | Die Roblox-Benutzer-ID des Servereigentümers. Kann leer sein.                                                                                                                                                                  |
-| Roblox-IDs der Co-Owner   | Liste von [ID](../../../value-types.md#ID)                                | Die Roblox-Benutzer-IDs der Co-Owner. Kann leer sein.                                                                                                                                                                          |
-| Spieler jetzt             | [Ganzzahl](../../../value-types.md#INTEGER)                               | Wie viele Spieler im Server sind. Kann leer sein.                                                                                                                                                                              |
-| Maximale Spielerzahl      | [Ganzzahl](../../../value-types.md#INTEGER)                               | Wie viele Spieler maximal in den Server passen. Kann leer sein.                                                                                                                                                                |
-| Beitrittscode             | [Text](../../../value-types.md#STRING)                                    | Der Code, den Spieler eingeben, um dem Server beizutreten. Kann leer sein.                                                                                                                                                     |
-| Kontoverifizierung        | [Text](../../../value-types.md#STRING)                                    | Was Konten zum Beitritt brauchen: Disabled, Email oder Phone/ID. Kann leer sein.                                                                                                                                               |
-| Teamausgleich             | [Ja/Nein](../../../value-types.md#BOOLEAN)                                | Ob der Teamausgleich eingeschaltet ist. Kann leer sein.                                                                                                                                                                        |
-| Spieler                   | Liste von [ER:LC-Spieler](../../../value-types.md#erlc-Player)            | Die Spieler im Server. Kann leer sein.                                                                                                                                                                                         |
-| Serverteam                | Liste von [ER:LC-Teammitglied](../../../value-types.md#erlc-StaffMember)  | Das Serverteam, ein Eintrag pro Person mit Rolle. Kann leer sein.                                                                                                                                                              |
-| Beitrittsprotokoll        | Liste von [ER:LC-Beitrittseintrag](../../../value-types.md#erlc-JoinLog)  | Wer beigetreten ist und verlassen hat, mit Zeit. Kann leer sein.                                                                                                                                                               |
-| Warteschlange             | Liste von [ID](../../../value-types.md#ID)                                | Die Roblox-Benutzer-IDs der Spieler, die auf den Beitritt warten. Kann leer sein.                                                                                                                                              |
-| Abschussprotokoll         | Liste von [ER:LC-Abschusseintrag](../../../value-types.md#erlc-KillLog)   | Wer wen abgeschossen hat, mit Zeit. Kann leer sein.                                                                                                                                                                            |
-| Befehlsprotokoll          | Liste von [ER:LC-Befehlseintrag](../../../value-types.md#erlc-CommandLog) | Die Befehle, die Spieler im Spiel ausgeführt haben, mit Zeit. Kann leer sein.                                                                                                                                                  |
-| Moderatorenrufe           | Liste von [ER:LC-Moderatorenruf](../../../value-types.md#erlc-ModCall)    | Die Rufe nach einem Moderator, mit Zeit. Kann leer sein.                                                                                                                                                                       |
-| Notrufe                   | Liste von [ER:LC-Notruf](../../../value-types.md#erlc-EmergencyCall)      | Die Notrufe mit Team, Anrufer, Position und Beschreibung. Kann leer sein.                                                                                                                                                      |
-| Fahrzeuge                 | Liste von [ER:LC-Fahrzeug](../../../value-types.md#erlc-Vehicle)          | Die im Server gespawnten Fahrzeuge. Kann leer sein.                                                                                                                                                                            |
-| Roh-JSON                  | [Text](../../../value-types.md#STRING)                                    | Die ganze Antwort als JSON-Text, bei 60000 Zeichen mit einer Markierung gekürzt (ein gekürzter Wert ist kein gültiges JSON mehr). Werte ihn aus, um an alles zu kommen, was die anderen Ausgaben nicht zeigen. Kann leer sein. |
-
 ### ER:LC-Serverstatus abrufen {#erlc-get-server-status}
 
 Liest die Grunddaten des Servers: Name, Eigentümer, Co-Owner, Spielerzahl, maximale Spielerzahl, Beitrittscode und Kontoverifizierung. Das ist der ältere v1-Aufruf; die Aktion ER:LC-Serverdetails abrufen liefert dasselbe und kann Spieler, Serverteam und Protokolle im selben Aufruf hinzufügen.
-
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                               |
-| ---------- | -------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die ER:LC-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-
-**Ausgaben**
-
-| Name                      | Typ                                         | Details                                                                          |
-| ------------------------- | ------------------------------------------- | -------------------------------------------------------------------------------- |
-| Servername                | [Text](../../../value-types.md#STRING)      | Der Name des privaten Servers. Kann leer sein.                                   |
-| Roblox-ID des Eigentümers | [ID](../../../value-types.md#ID)            | Die Roblox-Benutzer-ID des Servereigentümers. Kann leer sein.                    |
-| Roblox-IDs der Co-Owner   | Liste von [ID](../../../value-types.md#ID)  | Die Roblox-Benutzer-IDs der Co-Owner. Kann leer sein.                            |
-| Spieler jetzt             | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Spieler im Server sind. Kann leer sein.                                |
-| Maximale Spielerzahl      | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Spieler maximal in den Server passen. Kann leer sein.                  |
-| Beitrittscode             | [Text](../../../value-types.md#STRING)      | Der Code, den Spieler eingeben, um dem Server beizutreten. Kann leer sein.       |
-| Kontoverifizierung        | [Text](../../../value-types.md#STRING)      | Was Konten zum Beitritt brauchen: Disabled, Email oder Phone/ID. Kann leer sein. |
-| Teamausgleich             | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob der Teamausgleich eingeschaltet ist. Kann leer sein.                          |
 
 ### ER:LC-Spieler auflisten {#erlc-list-players}
 
 Listet die Spieler im Server mit Team, Berechtigung und Rufzeichen auf. Das ist der ältere v1-Aufruf und hat keine Position und keine Fahndungssterne; die Aktion ER:LC-Serverdetails abrufen liefert sie, wenn du Spieler einbeziehen einschaltest.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                               |
-| ---------- | -------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die ER:LC-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-
-**Ausgaben**
-
-| Name    | Typ                                                            | Details                |
-| ------- | -------------------------------------------------------------- | ---------------------- |
-| Spieler | Liste von [ER:LC-Spieler](../../../value-types.md#erlc-Player) | Die Spieler im Server. |
-
 ### ER:LC-Serverteam auflisten {#erlc-list-staff}
 
 Listet das Serverteam auf: Co-Owner (nur mit ihrer Roblox-ID), Admins und Moderatoren. ER:LC markiert diesen Aufruf als veraltet; die Aktion ER:LC-Serverdetails abrufen liefert mit eingeschaltetem Serverteam einbeziehen die Admins und Moderatoren und zusätzlich die Helfer.
-
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                               |
-| ---------- | -------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die ER:LC-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-
-**Ausgaben**
-
-| Name       | Typ                                                                      | Details                                           |
-| ---------- | ------------------------------------------------------------------------ | ------------------------------------------------- |
-| Serverteam | Liste von [ER:LC-Teammitglied](../../../value-types.md#erlc-StaffMember) | Das Serverteam, ein Eintrag pro Person mit Rolle. |
 
 ### ER:LC-Warteschlange auflisten {#erlc-list-queue}
 
 Listet die Roblox-Benutzer-IDs der Spieler auf, die in der Warteschlange auf den Beitritt zum Server warten.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                               |
-| ---------- | -------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die ER:LC-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-
-**Ausgaben**
-
-| Name          | Typ                                        | Details                                                           |
-| ------------- | ------------------------------------------ | ----------------------------------------------------------------- |
-| Warteschlange | Liste von [ID](../../../value-types.md#ID) | Die Roblox-Benutzer-IDs der Spieler, die auf den Beitritt warten. |
-
 ### ER:LC-Beitrittsprotokoll auflisten {#erlc-list-join-logs}
 
 Listet auf, wer dem Server beigetreten ist und ihn verlassen hat, mit Zeit. Beigetreten ist wahr bei einem Beitritt und falsch bei einem Verlassen.
-
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                               |
-| ---------- | -------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die ER:LC-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-
-**Ausgaben**
-
-| Name               | Typ                                                                      | Details                                          |
-| ------------------ | ------------------------------------------------------------------------ | ------------------------------------------------ |
-| Beitrittsprotokoll | Liste von [ER:LC-Beitrittseintrag](../../../value-types.md#erlc-JoinLog) | Wer beigetreten ist und verlassen hat, mit Zeit. |
 
 ### ER:LC-Abschussprotokoll auflisten {#erlc-list-kill-logs}
 
 Listet auf, wer im Server wen abgeschossen hat, mit Zeit.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                               |
-| ---------- | -------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die ER:LC-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-
-**Ausgaben**
-
-| Name              | Typ                                                                     | Details                             |
-| ----------------- | ----------------------------------------------------------------------- | ----------------------------------- |
-| Abschussprotokoll | Liste von [ER:LC-Abschusseintrag](../../../value-types.md#erlc-KillLog) | Wer wen abgeschossen hat, mit Zeit. |
-
 ### ER:LC-Befehlsprotokoll auflisten {#erlc-list-command-logs}
 
 Listet die Befehle auf, die Spieler im Spiel ausgeführt haben, mit Spieler und Zeit.
-
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                               |
-| ---------- | -------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die ER:LC-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-
-**Ausgaben**
-
-| Name             | Typ                                                                       | Details                                                       |
-| ---------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| Befehlsprotokoll | Liste von [ER:LC-Befehlseintrag](../../../value-types.md#erlc-CommandLog) | Die Befehle, die Spieler im Spiel ausgeführt haben, mit Zeit. |
 
 ### ER:LC-Moderatorenrufe auflisten {#erlc-list-mod-calls}
 
 Listet die Rufe nach einem Moderator auf, mit Zeit. Der Moderator bleibt leer, bis ein Moderator auf den Ruf geantwortet hat.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                               |
-| ---------- | -------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die ER:LC-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-
-**Ausgaben**
-
-| Name            | Typ                                                                    | Details                                  |
-| --------------- | ---------------------------------------------------------------------- | ---------------------------------------- |
-| Moderatorenrufe | Liste von [ER:LC-Moderatorenruf](../../../value-types.md#erlc-ModCall) | Die Rufe nach einem Moderator, mit Zeit. |
-
 ### ER:LC-Fahrzeuge auflisten {#erlc-list-vehicles}
 
 Listet die im Server gespawnten Fahrzeuge mit Lackierung und Eigentümer auf. Das ist der ältere v1-Aufruf und hat kein Kennzeichen und keine Farbe; die Aktion ER:LC-Serverdetails abrufen liefert sie, wenn du Fahrzeuge einbeziehen einschaltest.
-
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                               |
-| ---------- | -------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die ER:LC-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-
-**Ausgaben**
-
-| Name      | Typ                                                              | Details                             |
-| --------- | ---------------------------------------------------------------- | ----------------------------------- |
-| Fahrzeuge | Liste von [ER:LC-Fahrzeug](../../../value-types.md#erlc-Vehicle) | Die im Server gespawnten Fahrzeuge. |
 
 ### ER:LC-Bans auflisten {#erlc-list-bans}
 
 Listet die vom Server gebannten Spieler auf. ER:LC hat keinen neueren Aufruf für Bans. Das Antwortformat ist nur teilweise dokumentiert: Es wird als Paare aus Roblox-ID und Name gelesen, und Roh-JSON enthält die genaue Antwort, falls die Liste falsch aussieht.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                               |
-| ---------- | -------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die ER:LC-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-
-**Ausgaben**
-
-| Name     | Typ                                                     | Details                                                                                                                                                                                                                        |
-| -------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Sperren  | Liste von [ER:LC-Ban](../../../value-types.md#erlc-Ban) | Die gebannten Spieler.                                                                                                                                                                                                         |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                  | Die ganze Antwort als JSON-Text, bei 60000 Zeichen mit einer Markierung gekürzt (ein gekürzter Wert ist kein gültiges JSON mehr). Werte ihn aus, um an alles zu kommen, was die anderen Ausgaben nicht zeigen. Kann leer sein. |
-
 ### ER:LC-Befehl ausführen {#erlc-run-command}
 
 Führt einen Befehl im Spiel als virtuelle Serververwaltung aus, zum Beispiel zeigt ":h Hey everyone!" allen Spielern einen Hinweis. Der Key der Verbindung hat Co-Owner-Rechte, ein Befehl kann also alles, was ein Co-Owner kann, zum Beispiel Spieler kicken oder bannen, und ER:LC hält im Spiel nicht fest, wer ihn gesendet hat. Befehle, die ER:LC einschränkt, antworten mit Fehler 4002 und Nachrichten, die es verbietet, mit Fehler 4003. ER:LC erlaubt einen Befehl alle 5 Sekunden, und ein Server ohne Spieler antwortet, dass er offline ist. Ein 403 kann auch einen ungültigen oder neu erzeugten Key bedeuten; die ER:LC-Meldung im Fehler sagt, welcher Fall es ist. Führe nur Befehle aus, die dein Flow aus vertrauenswürdigem Text baut.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                              |
-| ---------- | -------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die ER:LC-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                |
-| Befehl     | [Text](../../../value-types.md#STRING) | Ja      | Der Befehl genau so, wie du ihn im Spiel tippen würdest, mit Doppelpunkt am Anfang, zum Beispiel ":h Hey everyone!". |
-
-**Ausgaben**
-
-| Name    | Typ                                    | Details                                                           |
-| ------- | -------------------------------------- | ----------------------------------------------------------------- |
-| Antwort | [Text](../../../value-types.md#STRING) | Was ER:LC geantwortet hat, normalerweise Success. Kann leer sein. |
-
 ### ER:LC-Befehl ausführen (ältere API) {#erlc-run-command-v1}
 
 Macht dasselbe wie die Aktion ER:LC-Befehl ausführen, nur über die ältere v1-API. Nutze lieber ER:LC-Befehl ausführen. Der Key der Verbindung hat Co-Owner-Rechte, ein Befehl kann also alles, was ein Co-Owner kann, zum Beispiel Spieler kicken oder bannen, und ER:LC hält im Spiel nicht fest, wer ihn gesendet hat. Befehle, die ER:LC einschränkt, antworten mit Fehler 4002 und Nachrichten, die es verbietet, mit Fehler 4003. ER:LC erlaubt einen Befehl alle 5 Sekunden, und ein Server ohne Spieler antwortet, dass er offline ist. Ein 403 kann auch einen ungültigen oder neu erzeugten Key bedeuten; die ER:LC-Meldung im Fehler sagt, welcher Fall es ist. Führe nur Befehle aus, die dein Flow aus vertrauenswürdigem Text baut.
-
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                              |
-| ---------- | -------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die ER:LC-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                |
-| Befehl     | [Text](../../../value-types.md#STRING) | Ja      | Der Befehl genau so, wie du ihn im Spiel tippen würdest, mit Doppelpunkt am Anfang, zum Beispiel ":h Hey everyone!". |
-
-**Ausgaben**
-
-| Name    | Typ                                    | Details                                                           |
-| ------- | -------------------------------------- | ----------------------------------------------------------------- |
-| Antwort | [Text](../../../value-types.md#STRING) | Was ER:LC geantwortet hat, normalerweise Success. Kann leer sein. |

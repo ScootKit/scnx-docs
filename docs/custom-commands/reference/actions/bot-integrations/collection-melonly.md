@@ -13,1528 +13,238 @@ Read the members, roles, logs, shifts, leaves of absence, applications, departme
 
 Reads the Melonly server the token belongs to: name, owner, linked Discord server and join code. Use it to check the connection and to get the server ID. Found is false when Melonly has no such entry, and everything else is then empty.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                 |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-
-**Outputs**
-
-| Name              | Type                                            | Details                                                                                                                                                                                                    |
-| ----------------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Found             | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether Melonly has this entry. When not, everything else is empty.                                                                                                                                        |
-| ID                | [ID](../../../value-types.md#ID)                | The ID of the server. May be empty.                                                                                                                                                                        |
-| Name              | [Text](../../../value-types.md#STRING)          | The name of the server. May be empty.                                                                                                                                                                      |
-| Owner ID          | [ID](../../../value-types.md#ID)                | The Melonly user ID of the owner. May be empty.                                                                                                                                                            |
-| Created at        | [Whole number](../../../value-types.md#INTEGER) | When the server was created. A Unix timestamp. Melonly does not say whether it counts seconds or milliseconds. May be empty.                                                                               |
-| Discord server ID | [Discord ID](../../../value-types.md#SNOWFLAKE) | The Discord server linked to this Melonly server. May be empty.                                                                                                                                            |
-| Join code         | [Text](../../../value-types.md#STRING)          | The code people use to join the server. May be empty.                                                                                                                                                      |
-| Raw JSON          | [Text](../../../value-types.md#STRING)          | The whole answer as JSON text, so you can read the roles of the server. Cut at 60000 characters with a marker; a cut value is no longer valid JSON. Very large numbers may be shown rounded. May be empty. |
-
 ### List Melonly members {#melonly-list-members}
 
 Lists the members of the Melonly server, one page at a time. The member ID is what the shift, leave and log actions use.
-
-**Inputs**
-
-| Name           | Type                                            | Required | Details                                                                                                                                                           |
-| -------------- | ----------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection     | [Text](../../../value-types.md#STRING)          | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                           |
-| Page           | [Whole number](../../../value-types.md#INTEGER) | No       | Which page of the list to get. Melonly does not document where counting starts or the default. Empty: nothing is sent.                                            |
-| Page size      | [Whole number](../../../value-types.md#INTEGER) | No       | How many entries one page holds. Melonly does not document the default or the largest size. Keep it small for applications and responses. Empty: nothing is sent. |
-| Limit          | [Whole number](../../../value-types.md#INTEGER) | No       | A limit on how many entries to get. Melonly lists it next to Page size but does not document how the two differ. Empty: nothing is sent.                          |
-| Order by       | [Text](../../../value-types.md#STRING)          | No       | The field to sort by. Melonly does not document the allowed field names. Empty: nothing is sent.                                                                  |
-| Sort direction | [Text](../../../value-types.md#STRING)          | No       | The sort direction. Melonly does not document the allowed values. Empty: nothing is sent.                                                                         |
-
-**Outputs**
-
-| Name        | Type                                                             | Details                                                                                        |
-| ----------- | ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| Members     | List of [Melonly member](../../../value-types.md#melonly-Member) | The entries of this page. Fields without a documented shape are in the Raw JSON of each entry. |
-| Page        | [Whole number](../../../value-types.md#INTEGER)                  | The page number of this answer. May be empty.                                                  |
-| Page size   | [Whole number](../../../value-types.md#INTEGER)                  | How many entries a page holds. May be empty.                                                   |
-| Total       | [Whole number](../../../value-types.md#INTEGER)                  | How many entries there are in all. May be empty.                                               |
-| Total pages | [Whole number](../../../value-types.md#INTEGER)                  | How many pages there are in all. May be empty.                                                 |
 
 ### Get Melonly member {#melonly-get-member}
 
 Reads one member of the Melonly server by the Melonly member ID. Found is false when Melonly has no such entry, and everything else is then empty.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                 |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Member ID  | [ID](../../../value-types.md#ID)       | Yes      | The Melonly member ID, not the Discord ID. Get it from List Melonly members.                            |
-
-**Outputs**
-
-| Name       | Type                                            | Details                                                                                                                                                                                                    |
-| ---------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Found      | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether Melonly has this entry. When not, everything else is empty.                                                                                                                                        |
-| ID         | [ID](../../../value-types.md#ID)                | The ID of the member. May be empty.                                                                                                                                                                        |
-| Server ID  | [ID](../../../value-types.md#ID)                | The Melonly server it belongs to. May be empty.                                                                                                                                                            |
-| Created at | [Whole number](../../../value-types.md#INTEGER) | When the member was created. A Unix timestamp. Melonly does not say whether it counts seconds or milliseconds. May be empty.                                                                               |
-| Raw JSON   | [Text](../../../value-types.md#STRING)          | The whole answer as JSON text, so you can read the roles of the member. Cut at 60000 characters with a marker; a cut value is no longer valid JSON. Very large numbers may be shown rounded. May be empty. |
-
 ### Get Melonly member by Discord ID {#melonly-get-member-by-discord}
 
 Reads the member of the Melonly server that is linked to a Discord user. Use it to turn a Discord user into the Melonly member ID. Found is false when Melonly has no such entry, and everything else is then empty.
-
-**Inputs**
-
-| Name       | Type                                            | Required | Details                                                                                                 |
-| ---------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING)          | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Discord ID | [Discord ID](../../../value-types.md#SNOWFLAKE) | Yes      | The Discord ID of the person.                                                                           |
-
-**Outputs**
-
-| Name       | Type                                            | Details                                                                                                                                                                                                    |
-| ---------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Found      | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether Melonly has this entry. When not, everything else is empty.                                                                                                                                        |
-| ID         | [ID](../../../value-types.md#ID)                | The ID of the member. May be empty.                                                                                                                                                                        |
-| Server ID  | [ID](../../../value-types.md#ID)                | The Melonly server it belongs to. May be empty.                                                                                                                                                            |
-| Created at | [Whole number](../../../value-types.md#INTEGER) | When the member was created. A Unix timestamp. Melonly does not say whether it counts seconds or milliseconds. May be empty.                                                                               |
-| Raw JSON   | [Text](../../../value-types.md#STRING)          | The whole answer as JSON text, so you can read the roles of the member. Cut at 60000 characters with a marker; a cut value is no longer valid JSON. Very large numbers may be shown rounded. May be empty. |
 
 ### Get Melonly member Discord ID {#melonly-get-member-discord-id}
 
 Reads the Discord ID that belongs to a Melonly member ID. Found is false when Melonly has no such entry, and everything else is then empty.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                 |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Member ID  | [ID](../../../value-types.md#ID)       | Yes      | The Melonly member ID, not the Discord ID. Get it from List Melonly members.                            |
-
-**Outputs**
-
-| Name       | Type                                            | Details                                                             |
-| ---------- | ----------------------------------------------- | ------------------------------------------------------------------- |
-| Found      | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether Melonly has this entry. When not, everything else is empty. |
-| Discord ID | [Discord ID](../../../value-types.md#SNOWFLAKE) | The Discord ID of the person. May be empty.                         |
-
 ### List Melonly roles {#melonly-list-roles}
 
 Lists the roles of the Melonly server with their permissions and linked Discord roles.
-
-**Inputs**
-
-| Name           | Type                                            | Required | Details                                                                                                                                                           |
-| -------------- | ----------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection     | [Text](../../../value-types.md#STRING)          | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                           |
-| Page           | [Whole number](../../../value-types.md#INTEGER) | No       | Which page of the list to get. Melonly does not document where counting starts or the default. Empty: nothing is sent.                                            |
-| Page size      | [Whole number](../../../value-types.md#INTEGER) | No       | How many entries one page holds. Melonly does not document the default or the largest size. Keep it small for applications and responses. Empty: nothing is sent. |
-| Limit          | [Whole number](../../../value-types.md#INTEGER) | No       | A limit on how many entries to get. Melonly lists it next to Page size but does not document how the two differ. Empty: nothing is sent.                          |
-| Order by       | [Text](../../../value-types.md#STRING)          | No       | The field to sort by. Melonly does not document the allowed field names. Empty: nothing is sent.                                                                  |
-| Sort direction | [Text](../../../value-types.md#STRING)          | No       | The sort direction. Melonly does not document the allowed values. Empty: nothing is sent.                                                                         |
-
-**Outputs**
-
-| Name        | Type                                                         | Details                                                                                        |
-| ----------- | ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
-| Roles       | List of [Melonly role](../../../value-types.md#melonly-Role) | The entries of this page. Fields without a documented shape are in the Raw JSON of each entry. |
-| Page        | [Whole number](../../../value-types.md#INTEGER)              | The page number of this answer. May be empty.                                                  |
-| Page size   | [Whole number](../../../value-types.md#INTEGER)              | How many entries a page holds. May be empty.                                                   |
-| Total       | [Whole number](../../../value-types.md#INTEGER)              | How many entries there are in all. May be empty.                                               |
-| Total pages | [Whole number](../../../value-types.md#INTEGER)              | How many pages there are in all. May be empty.                                                 |
 
 ### Get Melonly role {#melonly-get-role}
 
 Reads one role of the Melonly server. Found is false when Melonly has no such entry, and everything else is then empty.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                 |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Role ID    | [ID](../../../value-types.md#ID)       | Yes      | The ID of the role. Get it from List Melonly roles.                                                     |
-
-**Outputs**
-
-| Name            | Type                                            | Details                                                                                                                                                                                                  |
-| --------------- | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Found           | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether Melonly has this entry. When not, everything else is empty.                                                                                                                                      |
-| ID              | [ID](../../../value-types.md#ID)                | The ID of the role. May be empty.                                                                                                                                                                        |
-| Server ID       | [ID](../../../value-types.md#ID)                | The Melonly server it belongs to. May be empty.                                                                                                                                                          |
-| Name            | [Text](../../../value-types.md#STRING)          | The name of the role. May be empty.                                                                                                                                                                      |
-| Permissions     | [Text](../../../value-types.md#STRING)          | The permissions of the role, as Melonly sends them (text). May be empty.                                                                                                                                 |
-| Colour          | [Text](../../../value-types.md#STRING)          | The colour, as Melonly stores it. May be empty.                                                                                                                                                          |
-| Discord role ID | [Discord ID](../../../value-types.md#SNOWFLAKE) | The Discord role linked to it. May be empty.                                                                                                                                                             |
-| Created at      | [Whole number](../../../value-types.md#INTEGER) | When the role was created. A Unix timestamp. Melonly does not say whether it counts seconds or milliseconds. May be empty.                                                                               |
-| Raw JSON        | [Text](../../../value-types.md#STRING)          | The whole answer as JSON text, so you can read the extra permissions. Cut at 60000 characters with a marker; a cut value is no longer valid JSON. Very large numbers may be shown rounded. May be empty. |
-
 ### List Melonly logs {#melonly-list-logs}
 
 Lists the moderation logs of the Melonly server, one page at a time. A log says who did what to which player. The type is a number code that Melonly does not explain.
-
-**Inputs**
-
-| Name           | Type                                            | Required | Details                                                                                                                                                           |
-| -------------- | ----------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection     | [Text](../../../value-types.md#STRING)          | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                           |
-| Page           | [Whole number](../../../value-types.md#INTEGER) | No       | Which page of the list to get. Melonly does not document where counting starts or the default. Empty: nothing is sent.                                            |
-| Page size      | [Whole number](../../../value-types.md#INTEGER) | No       | How many entries one page holds. Melonly does not document the default or the largest size. Keep it small for applications and responses. Empty: nothing is sent. |
-| Limit          | [Whole number](../../../value-types.md#INTEGER) | No       | A limit on how many entries to get. Melonly lists it next to Page size but does not document how the two differ. Empty: nothing is sent.                          |
-| Order by       | [Text](../../../value-types.md#STRING)          | No       | The field to sort by. Melonly does not document the allowed field names. Empty: nothing is sent.                                                                  |
-| Sort direction | [Text](../../../value-types.md#STRING)          | No       | The sort direction. Melonly does not document the allowed values. Empty: nothing is sent.                                                                         |
-
-**Outputs**
-
-| Name        | Type                                                       | Details                                                                                        |
-| ----------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| Logs        | List of [Melonly log](../../../value-types.md#melonly-Log) | The entries of this page. Fields without a documented shape are in the Raw JSON of each entry. |
-| Page        | [Whole number](../../../value-types.md#INTEGER)            | The page number of this answer. May be empty.                                                  |
-| Page size   | [Whole number](../../../value-types.md#INTEGER)            | How many entries a page holds. May be empty.                                                   |
-| Total       | [Whole number](../../../value-types.md#INTEGER)            | How many entries there are in all. May be empty.                                               |
-| Total pages | [Whole number](../../../value-types.md#INTEGER)            | How many pages there are in all. May be empty.                                                 |
 
 ### Get Melonly log {#melonly-get-log}
 
 Reads one moderation log of the Melonly server. Found is false when Melonly has no such entry, and everything else is then empty.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                 |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Log ID     | [ID](../../../value-types.md#ID)       | Yes      | The ID of the log. Get it from List Melonly logs.                                                       |
-
-**Outputs**
-
-| Name          | Type                                            | Details                                                                                                                                                                                                               |
-| ------------- | ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Found         | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether Melonly has this entry. When not, everything else is empty.                                                                                                                                                   |
-| ID            | [ID](../../../value-types.md#ID)                | The ID of the log. May be empty.                                                                                                                                                                                      |
-| Server ID     | [ID](../../../value-types.md#ID)                | The Melonly server it belongs to. May be empty.                                                                                                                                                                       |
-| Created by    | [ID](../../../value-types.md#ID)                | The ID of the staff member who wrote the log. May be empty.                                                                                                                                                           |
-| Username      | [Text](../../../value-types.md#STRING)          | The name of the player the log is about. May be empty.                                                                                                                                                                |
-| Text          | [Text](../../../value-types.md#STRING)          | The text of the log. May be empty.                                                                                                                                                                                    |
-| Type          | [Whole number](../../../value-types.md#INTEGER) | The type of the log. A number code. Melonly does not document what the numbers mean. May be empty.                                                                                                                    |
-| Created at    | [Whole number](../../../value-types.md#INTEGER) | When the log was created. A Unix timestamp. Melonly does not say whether it counts seconds or milliseconds. May be empty.                                                                                             |
-| Description   | [Text](../../../value-types.md#STRING)          | An extra description, when there is one. May be empty.                                                                                                                                                                |
-| Roblox ID     | [ID](../../../value-types.md#ID)                | The Roblox user ID of the player, when known. May be empty.                                                                                                                                                           |
-| Type ID       | [ID](../../../value-types.md#ID)                | The ID of the log type, when there is one. May be empty.                                                                                                                                                              |
-| Temporary ban | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether the log is a temporary ban. May be empty.                                                                                                                                                                     |
-| Unban at      | [Whole number](../../../value-types.md#INTEGER) | When a temporary ban ends. A Unix timestamp. Melonly does not say whether it counts seconds or milliseconds. May be empty.                                                                                            |
-| Expired       | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether the log has expired. May be empty.                                                                                                                                                                            |
-| Expired at    | [Whole number](../../../value-types.md#INTEGER) | When the log expired. A Unix timestamp. Melonly does not say whether it counts seconds or milliseconds. May be empty.                                                                                                 |
-| Expired by    | [ID](../../../value-types.md#ID)                | Who made the log expire. May be empty.                                                                                                                                                                                |
-| Hidden        | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether the log is hidden. May be empty.                                                                                                                                                                              |
-| Hidden by     | [ID](../../../value-types.md#ID)                | Who hid the log. May be empty.                                                                                                                                                                                        |
-| Completed by  | [ID](../../../value-types.md#ID)                | Who completed the log. May be empty.                                                                                                                                                                                  |
-| Denied by     | [ID](../../../value-types.md#ID)                | Who denied the log. May be empty.                                                                                                                                                                                     |
-| Raw JSON      | [Text](../../../value-types.md#STRING)          | The whole answer as JSON text, so you can read the proof and the edit information. Cut at 60000 characters with a marker; a cut value is no longer valid JSON. Very large numbers may be shown rounded. May be empty. |
-
 ### List Melonly logs by staff member {#melonly-list-logs-by-staff}
 
 Lists the logs written by one staff member of the Melonly server, one page at a time.
-
-**Inputs**
-
-| Name            | Type                                            | Required | Details                                                                                                                                                           |
-| --------------- | ----------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection      | [Text](../../../value-types.md#STRING)          | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                           |
-| Staff member ID | [ID](../../../value-types.md#ID)                | Yes      | The ID of the staff member, the Created by value of a log.                                                                                                        |
-| Page            | [Whole number](../../../value-types.md#INTEGER) | No       | Which page of the list to get. Melonly does not document where counting starts or the default. Empty: nothing is sent.                                            |
-| Page size       | [Whole number](../../../value-types.md#INTEGER) | No       | How many entries one page holds. Melonly does not document the default or the largest size. Keep it small for applications and responses. Empty: nothing is sent. |
-| Limit           | [Whole number](../../../value-types.md#INTEGER) | No       | A limit on how many entries to get. Melonly lists it next to Page size but does not document how the two differ. Empty: nothing is sent.                          |
-| Order by        | [Text](../../../value-types.md#STRING)          | No       | The field to sort by. Melonly does not document the allowed field names. Empty: nothing is sent.                                                                  |
-| Sort direction  | [Text](../../../value-types.md#STRING)          | No       | The sort direction. Melonly does not document the allowed values. Empty: nothing is sent.                                                                         |
-
-**Outputs**
-
-| Name        | Type                                                       | Details                                                                                        |
-| ----------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| Logs        | List of [Melonly log](../../../value-types.md#melonly-Log) | The entries of this page. Fields without a documented shape are in the Raw JSON of each entry. |
-| Page        | [Whole number](../../../value-types.md#INTEGER)            | The page number of this answer. May be empty.                                                  |
-| Page size   | [Whole number](../../../value-types.md#INTEGER)            | How many entries a page holds. May be empty.                                                   |
-| Total       | [Whole number](../../../value-types.md#INTEGER)            | How many entries there are in all. May be empty.                                               |
-| Total pages | [Whole number](../../../value-types.md#INTEGER)            | How many pages there are in all. May be empty.                                                 |
 
 ### List Melonly logs by username {#melonly-list-logs-by-username}
 
 Lists the logs about one player of the Melonly server by the name stored in the log, one page at a time. Use it to see the history of a player.
 
-**Inputs**
-
-| Name           | Type                                            | Required | Details                                                                                                                                                           |
-| -------------- | ----------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection     | [Text](../../../value-types.md#STRING)          | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                           |
-| Username       | [Text](../../../value-types.md#STRING)          | Yes      | The name of the player the logs are about, for example the Roblox name.                                                                                           |
-| Page           | [Whole number](../../../value-types.md#INTEGER) | No       | Which page of the list to get. Melonly does not document where counting starts or the default. Empty: nothing is sent.                                            |
-| Page size      | [Whole number](../../../value-types.md#INTEGER) | No       | How many entries one page holds. Melonly does not document the default or the largest size. Keep it small for applications and responses. Empty: nothing is sent. |
-| Limit          | [Whole number](../../../value-types.md#INTEGER) | No       | A limit on how many entries to get. Melonly lists it next to Page size but does not document how the two differ. Empty: nothing is sent.                          |
-| Order by       | [Text](../../../value-types.md#STRING)          | No       | The field to sort by. Melonly does not document the allowed field names. Empty: nothing is sent.                                                                  |
-| Sort direction | [Text](../../../value-types.md#STRING)          | No       | The sort direction. Melonly does not document the allowed values. Empty: nothing is sent.                                                                         |
-
-**Outputs**
-
-| Name        | Type                                                       | Details                                                                                        |
-| ----------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| Logs        | List of [Melonly log](../../../value-types.md#melonly-Log) | The entries of this page. Fields without a documented shape are in the Raw JSON of each entry. |
-| Page        | [Whole number](../../../value-types.md#INTEGER)            | The page number of this answer. May be empty.                                                  |
-| Page size   | [Whole number](../../../value-types.md#INTEGER)            | How many entries a page holds. May be empty.                                                   |
-| Total       | [Whole number](../../../value-types.md#INTEGER)            | How many entries there are in all. May be empty.                                               |
-| Total pages | [Whole number](../../../value-types.md#INTEGER)            | How many pages there are in all. May be empty.                                                 |
-
 ### List Melonly shifts {#melonly-list-shifts}
 
 Lists the shifts of the Melonly server, one page at a time. A shift without an end time is still running.
-
-**Inputs**
-
-| Name           | Type                                            | Required | Details                                                                                                                                                           |
-| -------------- | ----------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection     | [Text](../../../value-types.md#STRING)          | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                           |
-| Page           | [Whole number](../../../value-types.md#INTEGER) | No       | Which page of the list to get. Melonly does not document where counting starts or the default. Empty: nothing is sent.                                            |
-| Page size      | [Whole number](../../../value-types.md#INTEGER) | No       | How many entries one page holds. Melonly does not document the default or the largest size. Keep it small for applications and responses. Empty: nothing is sent. |
-| Limit          | [Whole number](../../../value-types.md#INTEGER) | No       | A limit on how many entries to get. Melonly lists it next to Page size but does not document how the two differ. Empty: nothing is sent.                          |
-| Order by       | [Text](../../../value-types.md#STRING)          | No       | The field to sort by. Melonly does not document the allowed field names. Empty: nothing is sent.                                                                  |
-| Sort direction | [Text](../../../value-types.md#STRING)          | No       | The sort direction. Melonly does not document the allowed values. Empty: nothing is sent.                                                                         |
-
-**Outputs**
-
-| Name        | Type                                                           | Details                                                                                        |
-| ----------- | -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| Shifts      | List of [Melonly shift](../../../value-types.md#melonly-Shift) | The entries of this page. Fields without a documented shape are in the Raw JSON of each entry. |
-| Page        | [Whole number](../../../value-types.md#INTEGER)                | The page number of this answer. May be empty.                                                  |
-| Page size   | [Whole number](../../../value-types.md#INTEGER)                | How many entries a page holds. May be empty.                                                   |
-| Total       | [Whole number](../../../value-types.md#INTEGER)                | How many entries there are in all. May be empty.                                               |
-| Total pages | [Whole number](../../../value-types.md#INTEGER)                | How many pages there are in all. May be empty.                                                 |
 
 ### Get Melonly shift {#melonly-get-shift}
 
 Reads one shift of the Melonly server. Found is false when Melonly has no such entry, and everything else is then empty.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                 |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Shift ID   | [ID](../../../value-types.md#ID)       | Yes      | The ID of the shift. Get it from List Melonly shifts.                                                   |
-
-**Outputs**
-
-| Name                | Type                                            | Details                                                                                                                                                                                            |
-| ------------------- | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Found               | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether Melonly has this entry. When not, everything else is empty.                                                                                                                                |
-| ID                  | [ID](../../../value-types.md#ID)                | The ID of the shift. May be empty.                                                                                                                                                                 |
-| Server ID           | [ID](../../../value-types.md#ID)                | The Melonly server it belongs to. May be empty.                                                                                                                                                    |
-| Member ID           | [ID](../../../value-types.md#ID)                | The member who worked the shift. May be empty.                                                                                                                                                     |
-| Wave                | [Whole number](../../../value-types.md#INTEGER) | The wave of the shift, a number. May be empty.                                                                                                                                                     |
-| Created at          | [Whole number](../../../value-types.md#INTEGER) | When the shift was created. A Unix timestamp. Melonly does not say whether it counts seconds or milliseconds. May be empty.                                                                        |
-| Ended at            | [Whole number](../../../value-types.md#INTEGER) | When the shift ended. Empty while it runs. A Unix timestamp. Melonly does not say whether it counts seconds or milliseconds. May be empty.                                                         |
-| Ended by            | [ID](../../../value-types.md#ID)                | Who ended the shift. May be empty.                                                                                                                                                                 |
-| Type                | [Text](../../../value-types.md#STRING)          | The type of the shift. May be empty.                                                                                                                                                               |
-| Ended automatically | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether the shift is ended automatically. May be empty.                                                                                                                                            |
-| Raw JSON            | [Text](../../../value-types.md#STRING)          | The whole answer as JSON text, so you can read the break times. Cut at 60000 characters with a marker; a cut value is no longer valid JSON. Very large numbers may be shown rounded. May be empty. |
-
 ### List Melonly shifts of a member {#melonly-list-member-shifts}
 
 Lists the shifts of one member of the Melonly server, one page at a time.
-
-**Inputs**
-
-| Name           | Type                                            | Required | Details                                                                                                                                                           |
-| -------------- | ----------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection     | [Text](../../../value-types.md#STRING)          | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                           |
-| Member ID      | [ID](../../../value-types.md#ID)                | Yes      | The Melonly member ID, not the Discord ID. Get it from List Melonly members.                                                                                      |
-| Page           | [Whole number](../../../value-types.md#INTEGER) | No       | Which page of the list to get. Melonly does not document where counting starts or the default. Empty: nothing is sent.                                            |
-| Page size      | [Whole number](../../../value-types.md#INTEGER) | No       | How many entries one page holds. Melonly does not document the default or the largest size. Keep it small for applications and responses. Empty: nothing is sent. |
-| Limit          | [Whole number](../../../value-types.md#INTEGER) | No       | A limit on how many entries to get. Melonly lists it next to Page size but does not document how the two differ. Empty: nothing is sent.                          |
-| Order by       | [Text](../../../value-types.md#STRING)          | No       | The field to sort by. Melonly does not document the allowed field names. Empty: nothing is sent.                                                                  |
-| Sort direction | [Text](../../../value-types.md#STRING)          | No       | The sort direction. Melonly does not document the allowed values. Empty: nothing is sent.                                                                         |
-
-**Outputs**
-
-| Name        | Type                                                           | Details                                                                                        |
-| ----------- | -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| Shifts      | List of [Melonly shift](../../../value-types.md#melonly-Shift) | The entries of this page. Fields without a documented shape are in the Raw JSON of each entry. |
-| Page        | [Whole number](../../../value-types.md#INTEGER)                | The page number of this answer. May be empty.                                                  |
-| Page size   | [Whole number](../../../value-types.md#INTEGER)                | How many entries a page holds. May be empty.                                                   |
-| Total       | [Whole number](../../../value-types.md#INTEGER)                | How many entries there are in all. May be empty.                                               |
-| Total pages | [Whole number](../../../value-types.md#INTEGER)                | How many pages there are in all. May be empty.                                                 |
 
 ### List Melonly leaves of absence {#melonly-list-loas}
 
 Lists the leaves of absence of the Melonly server, one page at a time. The status is a number code that Melonly does not explain.
 
-**Inputs**
-
-| Name           | Type                                            | Required | Details                                                                                                                                                           |
-| -------------- | ----------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection     | [Text](../../../value-types.md#STRING)          | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                           |
-| Page           | [Whole number](../../../value-types.md#INTEGER) | No       | Which page of the list to get. Melonly does not document where counting starts or the default. Empty: nothing is sent.                                            |
-| Page size      | [Whole number](../../../value-types.md#INTEGER) | No       | How many entries one page holds. Melonly does not document the default or the largest size. Keep it small for applications and responses. Empty: nothing is sent. |
-| Limit          | [Whole number](../../../value-types.md#INTEGER) | No       | A limit on how many entries to get. Melonly lists it next to Page size but does not document how the two differ. Empty: nothing is sent.                          |
-| Order by       | [Text](../../../value-types.md#STRING)          | No       | The field to sort by. Melonly does not document the allowed field names. Empty: nothing is sent.                                                                  |
-| Sort direction | [Text](../../../value-types.md#STRING)          | No       | The sort direction. Melonly does not document the allowed values. Empty: nothing is sent.                                                                         |
-
-**Outputs**
-
-| Name              | Type                                                                    | Details                                                                                        |
-| ----------------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| Leaves of absence | List of [Melonly leave of absence](../../../value-types.md#melonly-Loa) | The entries of this page. Fields without a documented shape are in the Raw JSON of each entry. |
-| Page              | [Whole number](../../../value-types.md#INTEGER)                         | The page number of this answer. May be empty.                                                  |
-| Page size         | [Whole number](../../../value-types.md#INTEGER)                         | How many entries a page holds. May be empty.                                                   |
-| Total             | [Whole number](../../../value-types.md#INTEGER)                         | How many entries there are in all. May be empty.                                               |
-| Total pages       | [Whole number](../../../value-types.md#INTEGER)                         | How many pages there are in all. May be empty.                                                 |
-
 ### Get Melonly leave of absence {#melonly-get-loa}
 
 Reads one leave of absence of the Melonly server. Found is false when Melonly has no such entry, and everything else is then empty.
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                 |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Leave ID   | [ID](../../../value-types.md#ID)       | Yes      | The ID of the leave of absence. Get it from List Melonly leaves of absence.                             |
-
-**Outputs**
-
-| Name          | Type                                            | Details                                                                                                                                                                                                                          |
-| ------------- | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Found         | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether Melonly has this entry. When not, everything else is empty.                                                                                                                                                              |
-| ID            | [ID](../../../value-types.md#ID)                | The ID of the leave of absence. May be empty.                                                                                                                                                                                    |
-| Server ID     | [ID](../../../value-types.md#ID)                | The Melonly server it belongs to. May be empty.                                                                                                                                                                                  |
-| Member ID     | [ID](../../../value-types.md#ID)                | The member who asked for the leave. May be empty.                                                                                                                                                                                |
-| Status        | [Whole number](../../../value-types.md#INTEGER) | The status of the leave. A number code. Melonly does not document what the numbers mean. May be empty.                                                                                                                           |
-| Start type    | [Whole number](../../../value-types.md#INTEGER) | How the leave starts. A number code. Melonly does not document what the numbers mean. May be empty.                                                                                                                              |
-| Created at    | [Whole number](../../../value-types.md#INTEGER) | When the request was created. A Unix timestamp. Melonly does not say whether it counts seconds or milliseconds. May be empty.                                                                                                    |
-| Reason        | [Text](../../../value-types.md#STRING)          | The reason for the leave. May be empty.                                                                                                                                                                                          |
-| Start at      | [Whole number](../../../value-types.md#INTEGER) | When the leave is planned to start. A Unix timestamp. Melonly does not say whether it counts seconds or milliseconds. May be empty.                                                                                              |
-| End at        | [Whole number](../../../value-types.md#INTEGER) | When the leave is planned to end. A Unix timestamp. Melonly does not say whether it counts seconds or milliseconds. May be empty.                                                                                                |
-| Started at    | [Whole number](../../../value-types.md#INTEGER) | When the leave actually started. A Unix timestamp. Melonly does not say whether it counts seconds or milliseconds. May be empty.                                                                                                 |
-| Ended at      | [Whole number](../../../value-types.md#INTEGER) | When the leave actually ended. A Unix timestamp. Melonly does not say whether it counts seconds or milliseconds. May be empty.                                                                                                   |
-| Ended by      | [ID](../../../value-types.md#ID)                | Who ended the leave. May be empty.                                                                                                                                                                                               |
-| Expired at    | [Whole number](../../../value-types.md#INTEGER) | When the leave expired. A Unix timestamp. Melonly does not say whether it counts seconds or milliseconds. May be empty.                                                                                                          |
-| Cancelled at  | [Whole number](../../../value-types.md#INTEGER) | When the leave was cancelled. A Unix timestamp. Melonly does not say whether it counts seconds or milliseconds. May be empty.                                                                                                    |
-| Reviewed at   | [Whole number](../../../value-types.md#INTEGER) | When the request was reviewed. A Unix timestamp. Melonly does not say whether it counts seconds or milliseconds. May be empty.                                                                                                   |
-| Reviewed by   | [ID](../../../value-types.md#ID)                | Who reviewed the request. May be empty.                                                                                                                                                                                          |
-| Denial reason | [Text](../../../value-types.md#STRING)          | Why the request was denied. May be empty.                                                                                                                                                                                        |
-| Raw JSON      | [Text](../../../value-types.md#STRING)          | The whole answer as JSON text, so you can read the extension requests and the reason history. Cut at 60000 characters with a marker; a cut value is no longer valid JSON. Very large numbers may be shown rounded. May be empty. |
 
 ### List Melonly leaves of absence of a member {#melonly-list-member-loas}
 
 Lists the leaves of absence of one member of the Melonly server, one page at a time.
 
-**Inputs**
-
-| Name           | Type                                            | Required | Details                                                                                                                                                           |
-| -------------- | ----------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection     | [Text](../../../value-types.md#STRING)          | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                           |
-| Member ID      | [ID](../../../value-types.md#ID)                | Yes      | The Melonly member ID, not the Discord ID. Get it from List Melonly members.                                                                                      |
-| Page           | [Whole number](../../../value-types.md#INTEGER) | No       | Which page of the list to get. Melonly does not document where counting starts or the default. Empty: nothing is sent.                                            |
-| Page size      | [Whole number](../../../value-types.md#INTEGER) | No       | How many entries one page holds. Melonly does not document the default or the largest size. Keep it small for applications and responses. Empty: nothing is sent. |
-| Limit          | [Whole number](../../../value-types.md#INTEGER) | No       | A limit on how many entries to get. Melonly lists it next to Page size but does not document how the two differ. Empty: nothing is sent.                          |
-| Order by       | [Text](../../../value-types.md#STRING)          | No       | The field to sort by. Melonly does not document the allowed field names. Empty: nothing is sent.                                                                  |
-| Sort direction | [Text](../../../value-types.md#STRING)          | No       | The sort direction. Melonly does not document the allowed values. Empty: nothing is sent.                                                                         |
-
-**Outputs**
-
-| Name              | Type                                                                    | Details                                                                                        |
-| ----------------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| Leaves of absence | List of [Melonly leave of absence](../../../value-types.md#melonly-Loa) | The entries of this page. Fields without a documented shape are in the Raw JSON of each entry. |
-| Page              | [Whole number](../../../value-types.md#INTEGER)                         | The page number of this answer. May be empty.                                                  |
-| Page size         | [Whole number](../../../value-types.md#INTEGER)                         | How many entries a page holds. May be empty.                                                   |
-| Total             | [Whole number](../../../value-types.md#INTEGER)                         | How many entries there are in all. May be empty.                                               |
-| Total pages       | [Whole number](../../../value-types.md#INTEGER)                         | How many pages there are in all. May be empty.                                                 |
-
 ### List Melonly join requests {#melonly-list-join-requests}
 
 Lists the requests to join the Melonly server, one page at a time.
-
-**Inputs**
-
-| Name           | Type                                            | Required | Details                                                                                                                                                           |
-| -------------- | ----------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection     | [Text](../../../value-types.md#STRING)          | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                           |
-| Page           | [Whole number](../../../value-types.md#INTEGER) | No       | Which page of the list to get. Melonly does not document where counting starts or the default. Empty: nothing is sent.                                            |
-| Page size      | [Whole number](../../../value-types.md#INTEGER) | No       | How many entries one page holds. Melonly does not document the default or the largest size. Keep it small for applications and responses. Empty: nothing is sent. |
-| Limit          | [Whole number](../../../value-types.md#INTEGER) | No       | A limit on how many entries to get. Melonly lists it next to Page size but does not document how the two differ. Empty: nothing is sent.                          |
-| Order by       | [Text](../../../value-types.md#STRING)          | No       | The field to sort by. Melonly does not document the allowed field names. Empty: nothing is sent.                                                                  |
-| Sort direction | [Text](../../../value-types.md#STRING)          | No       | The sort direction. Melonly does not document the allowed values. Empty: nothing is sent.                                                                         |
-
-**Outputs**
-
-| Name          | Type                                                                        | Details                                                                                        |
-| ------------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| Join requests | List of [Melonly join request](../../../value-types.md#melonly-JoinRequest) | The entries of this page. Fields without a documented shape are in the Raw JSON of each entry. |
-| Page          | [Whole number](../../../value-types.md#INTEGER)                             | The page number of this answer. May be empty.                                                  |
-| Page size     | [Whole number](../../../value-types.md#INTEGER)                             | How many entries a page holds. May be empty.                                                   |
-| Total         | [Whole number](../../../value-types.md#INTEGER)                             | How many entries there are in all. May be empty.                                               |
-| Total pages   | [Whole number](../../../value-types.md#INTEGER)                             | How many pages there are in all. May be empty.                                                 |
 
 ### Get Melonly join request {#melonly-get-join-request}
 
 Reads the request of one user to join the Melonly server. Found is false when Melonly has no such entry, and everything else is then empty.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                 |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| User ID    | [ID](../../../value-types.md#ID)       | Yes      | The Melonly user ID. Melonly does not say whether it is the same as the Discord ID.                     |
-
-**Outputs**
-
-| Name       | Type                                            | Details                                                                                                                       |
-| ---------- | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| Found      | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether Melonly has this entry. When not, everything else is empty.                                                           |
-| Server ID  | [ID](../../../value-types.md#ID)                | The Melonly server the person wants to join. May be empty.                                                                    |
-| User ID    | [ID](../../../value-types.md#ID)                | The Melonly user ID of the person. May be empty.                                                                              |
-| Join code  | [Text](../../../value-types.md#STRING)          | The join code the person used. May be empty.                                                                                  |
-| Created at | [Whole number](../../../value-types.md#INTEGER) | When the request was created. A Unix timestamp. Melonly does not say whether it counts seconds or milliseconds. May be empty. |
-
 ### List Melonly audit events {#melonly-list-audit-logs}
 
 Lists the events of the audit log of the Melonly server, one page at a time.
-
-**Inputs**
-
-| Name           | Type                                            | Required | Details                                                                                                                                                           |
-| -------------- | ----------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection     | [Text](../../../value-types.md#STRING)          | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                           |
-| Page           | [Whole number](../../../value-types.md#INTEGER) | No       | Which page of the list to get. Melonly does not document where counting starts or the default. Empty: nothing is sent.                                            |
-| Page size      | [Whole number](../../../value-types.md#INTEGER) | No       | How many entries one page holds. Melonly does not document the default or the largest size. Keep it small for applications and responses. Empty: nothing is sent. |
-| Limit          | [Whole number](../../../value-types.md#INTEGER) | No       | A limit on how many entries to get. Melonly lists it next to Page size but does not document how the two differ. Empty: nothing is sent.                          |
-| Order by       | [Text](../../../value-types.md#STRING)          | No       | The field to sort by. Melonly does not document the allowed field names. Empty: nothing is sent.                                                                  |
-| Sort direction | [Text](../../../value-types.md#STRING)          | No       | The sort direction. Melonly does not document the allowed values. Empty: nothing is sent.                                                                         |
-
-**Outputs**
-
-| Name         | Type                                                                         | Details                                                                                        |
-| ------------ | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| Audit events | List of [Melonly audit event](../../../value-types.md#melonly-AuditLogEvent) | The entries of this page. Fields without a documented shape are in the Raw JSON of each entry. |
-| Page         | [Whole number](../../../value-types.md#INTEGER)                              | The page number of this answer. May be empty.                                                  |
-| Page size    | [Whole number](../../../value-types.md#INTEGER)                              | How many entries a page holds. May be empty.                                                   |
-| Total        | [Whole number](../../../value-types.md#INTEGER)                              | How many entries there are in all. May be empty.                                               |
-| Total pages  | [Whole number](../../../value-types.md#INTEGER)                              | How many pages there are in all. May be empty.                                                 |
 
 ### List Melonly applications {#melonly-list-applications}
 
 Lists the application forms of the Melonly server, including ban appeals, one page at a time. The entries are large because of their questions: keep the page size small.
 
-**Inputs**
-
-| Name           | Type                                            | Required | Details                                                                                                                                                           |
-| -------------- | ----------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection     | [Text](../../../value-types.md#STRING)          | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                           |
-| Page           | [Whole number](../../../value-types.md#INTEGER) | No       | Which page of the list to get. Melonly does not document where counting starts or the default. Empty: nothing is sent.                                            |
-| Page size      | [Whole number](../../../value-types.md#INTEGER) | No       | How many entries one page holds. Melonly does not document the default or the largest size. Keep it small for applications and responses. Empty: nothing is sent. |
-| Limit          | [Whole number](../../../value-types.md#INTEGER) | No       | A limit on how many entries to get. Melonly lists it next to Page size but does not document how the two differ. Empty: nothing is sent.                          |
-| Order by       | [Text](../../../value-types.md#STRING)          | No       | The field to sort by. Melonly does not document the allowed field names. Empty: nothing is sent.                                                                  |
-| Sort direction | [Text](../../../value-types.md#STRING)          | No       | The sort direction. Melonly does not document the allowed values. Empty: nothing is sent.                                                                         |
-
-**Outputs**
-
-| Name         | Type                                                                       | Details                                                                                        |
-| ------------ | -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| Applications | List of [Melonly application](../../../value-types.md#melonly-Application) | The entries of this page. Fields without a documented shape are in the Raw JSON of each entry. |
-| Page         | [Whole number](../../../value-types.md#INTEGER)                            | The page number of this answer. May be empty.                                                  |
-| Page size    | [Whole number](../../../value-types.md#INTEGER)                            | How many entries a page holds. May be empty.                                                   |
-| Total        | [Whole number](../../../value-types.md#INTEGER)                            | How many entries there are in all. May be empty.                                               |
-| Total pages  | [Whole number](../../../value-types.md#INTEGER)                            | How many pages there are in all. May be empty.                                                 |
-
 ### Get Melonly application {#melonly-get-application}
 
 Reads one application form of the Melonly server. The questions and the sections are in the Raw JSON. Found is false when Melonly has no such entry, and everything else is then empty.
-
-**Inputs**
-
-| Name           | Type                                   | Required | Details                                                                                                 |
-| -------------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------- |
-| Connection     | [Text](../../../value-types.md#STRING) | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Application ID | [ID](../../../value-types.md#ID)       | Yes      | The ID of the application. Get it from List Melonly applications.                                       |
-
-**Outputs**
-
-| Name                       | Type                                            | Details                                                                                                                                                                                                                               |
-| -------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Found                      | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether Melonly has this entry. When not, everything else is empty.                                                                                                                                                                   |
-| ID                         | [ID](../../../value-types.md#ID)                | The ID of the application. May be empty.                                                                                                                                                                                              |
-| Server ID                  | [ID](../../../value-types.md#ID)                | The Melonly server it belongs to. May be empty.                                                                                                                                                                                       |
-| Title                      | [Text](../../../value-types.md#STRING)          | The title of the application. May be empty.                                                                                                                                                                                           |
-| Description                | [Text](../../../value-types.md#STRING)          | The description of the application. May be empty.                                                                                                                                                                                     |
-| Ban appeal                 | [Whole number](../../../value-types.md#INTEGER) | Whether and how the application is a ban appeal. A number code. Melonly does not document what the numbers mean. May be empty.                                                                                                        |
-| Ban appeal note            | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether the ban appeal note is shown. May be empty.                                                                                                                                                                                   |
-| Accepting responses        | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether people can still apply. May be empty.                                                                                                                                                                                         |
-| Created at                 | [Whole number](../../../value-types.md#INTEGER) | When the application was created. A Unix timestamp. Melonly does not say whether it counts seconds or milliseconds. May be empty.                                                                                                     |
-| Last updated               | [Whole number](../../../value-types.md#INTEGER) | When the application was last changed. A Unix timestamp. Melonly does not say whether it counts seconds or milliseconds. May be empty.                                                                                                |
-| Type                       | [Whole number](../../../value-types.md#INTEGER) | The type of the application. A number code. Melonly does not document what the numbers mean. May be empty.                                                                                                                            |
-| Slug                       | [Text](../../../value-types.md#STRING)          | The short name used in the link. May be empty.                                                                                                                                                                                        |
-| Colour                     | [Text](../../../value-types.md#STRING)          | The colour of the application. May be empty.                                                                                                                                                                                          |
-| Cooldown                   | [Whole number](../../../value-types.md#INTEGER) | The wait before applying again. Melonly does not document the unit. May be empty.                                                                                                                                                     |
-| Allows several submissions | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether one person can apply more than once. May be empty.                                                                                                                                                                            |
-| Quiz                       | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether the application is a quiz. May be empty.                                                                                                                                                                                      |
-| Results channel ID         | [ID](../../../value-types.md#ID)                | The Discord channel for the results. May be empty.                                                                                                                                                                                    |
-| Events channel ID          | [ID](../../../value-types.md#ID)                | The Discord channel for events. May be empty.                                                                                                                                                                                         |
-| Roblox group ID            | [ID](../../../value-types.md#ID)                | The Roblox group linked to the application. May be empty.                                                                                                                                                                             |
-| Closed message             | [Text](../../../value-types.md#STRING)          | The message shown when the application is closed. May be empty.                                                                                                                                                                       |
-| Submission message         | [Text](../../../value-types.md#STRING)          | The message shown after sending. May be empty.                                                                                                                                                                                        |
-| Raw JSON                   | [Text](../../../value-types.md#STRING)          | The whole answer as JSON text, so you can read the questions, the sections and the other settings. Cut at 60000 characters with a marker; a cut value is no longer valid JSON. Very large numbers may be shown rounded. May be empty. |
 
 ### List Melonly application responses {#melonly-list-application-responses}
 
 Lists the answers people sent to one application, one page at a time. The answers themselves are in the Raw JSON of each entry.
 
-**Inputs**
-
-| Name           | Type                                            | Required | Details                                                                                                                                                           |
-| -------------- | ----------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection     | [Text](../../../value-types.md#STRING)          | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                           |
-| Application ID | [ID](../../../value-types.md#ID)                | Yes      | The ID of the application. Get it from List Melonly applications.                                                                                                 |
-| Page           | [Whole number](../../../value-types.md#INTEGER) | No       | Which page of the list to get. Melonly does not document where counting starts or the default. Empty: nothing is sent.                                            |
-| Page size      | [Whole number](../../../value-types.md#INTEGER) | No       | How many entries one page holds. Melonly does not document the default or the largest size. Keep it small for applications and responses. Empty: nothing is sent. |
-| Limit          | [Whole number](../../../value-types.md#INTEGER) | No       | A limit on how many entries to get. Melonly lists it next to Page size but does not document how the two differ. Empty: nothing is sent.                          |
-| Order by       | [Text](../../../value-types.md#STRING)          | No       | The field to sort by. Melonly does not document the allowed field names. Empty: nothing is sent.                                                                  |
-| Sort direction | [Text](../../../value-types.md#STRING)          | No       | The sort direction. Melonly does not document the allowed values. Empty: nothing is sent.                                                                         |
-
-**Outputs**
-
-| Name        | Type                                                                                        | Details                                                                                        |
-| ----------- | ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| Responses   | List of [Melonly application response](../../../value-types.md#melonly-ApplicationResponse) | The entries of this page. Fields without a documented shape are in the Raw JSON of each entry. |
-| Page        | [Whole number](../../../value-types.md#INTEGER)                                             | The page number of this answer. May be empty.                                                  |
-| Page size   | [Whole number](../../../value-types.md#INTEGER)                                             | How many entries a page holds. May be empty.                                                   |
-| Total       | [Whole number](../../../value-types.md#INTEGER)                                             | How many entries there are in all. May be empty.                                               |
-| Total pages | [Whole number](../../../value-types.md#INTEGER)                                             | How many pages there are in all. May be empty.                                                 |
-
 ### List Melonly application responses of a user {#melonly-list-user-application-responses}
 
 Lists all the application answers one user sent, one page at a time.
-
-**Inputs**
-
-| Name           | Type                                            | Required | Details                                                                                                                                                           |
-| -------------- | ----------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection     | [Text](../../../value-types.md#STRING)          | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                           |
-| User ID        | [ID](../../../value-types.md#ID)                | Yes      | The Melonly user ID. Melonly does not say whether it is the same as the Discord ID.                                                                               |
-| Page           | [Whole number](../../../value-types.md#INTEGER) | No       | Which page of the list to get. Melonly does not document where counting starts or the default. Empty: nothing is sent.                                            |
-| Page size      | [Whole number](../../../value-types.md#INTEGER) | No       | How many entries one page holds. Melonly does not document the default or the largest size. Keep it small for applications and responses. Empty: nothing is sent. |
-| Limit          | [Whole number](../../../value-types.md#INTEGER) | No       | A limit on how many entries to get. Melonly lists it next to Page size but does not document how the two differ. Empty: nothing is sent.                          |
-| Order by       | [Text](../../../value-types.md#STRING)          | No       | The field to sort by. Melonly does not document the allowed field names. Empty: nothing is sent.                                                                  |
-| Sort direction | [Text](../../../value-types.md#STRING)          | No       | The sort direction. Melonly does not document the allowed values. Empty: nothing is sent.                                                                         |
-
-**Outputs**
-
-| Name        | Type                                                                                        | Details                                                                                        |
-| ----------- | ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| Responses   | List of [Melonly application response](../../../value-types.md#melonly-ApplicationResponse) | The entries of this page. Fields without a documented shape are in the Raw JSON of each entry. |
-| Page        | [Whole number](../../../value-types.md#INTEGER)                                             | The page number of this answer. May be empty.                                                  |
-| Page size   | [Whole number](../../../value-types.md#INTEGER)                                             | How many entries a page holds. May be empty.                                                   |
-| Total       | [Whole number](../../../value-types.md#INTEGER)                                             | How many entries there are in all. May be empty.                                               |
-| Total pages | [Whole number](../../../value-types.md#INTEGER)                                             | How many pages there are in all. May be empty.                                                 |
 
 ### List Melonly departments {#melonly-list-departments}
 
 Lists the departments of the Melonly server. The API answers 404 when the department feature is not available for the server, which is an error here.
 
-**Inputs**
-
-| Name           | Type                                            | Required | Details                                                                                                                                                           |
-| -------------- | ----------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection     | [Text](../../../value-types.md#STRING)          | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                           |
-| Page           | [Whole number](../../../value-types.md#INTEGER) | No       | Which page of the list to get. Melonly does not document where counting starts or the default. Empty: nothing is sent.                                            |
-| Page size      | [Whole number](../../../value-types.md#INTEGER) | No       | How many entries one page holds. Melonly does not document the default or the largest size. Keep it small for applications and responses. Empty: nothing is sent. |
-| Limit          | [Whole number](../../../value-types.md#INTEGER) | No       | A limit on how many entries to get. Melonly lists it next to Page size but does not document how the two differ. Empty: nothing is sent.                          |
-| Order by       | [Text](../../../value-types.md#STRING)          | No       | The field to sort by. Melonly does not document the allowed field names. Empty: nothing is sent.                                                                  |
-| Sort direction | [Text](../../../value-types.md#STRING)          | No       | The sort direction. Melonly does not document the allowed values. Empty: nothing is sent.                                                                         |
-
-**Outputs**
-
-| Name        | Type                                                                     | Details                                                                                        |
-| ----------- | ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
-| Departments | List of [Melonly department](../../../value-types.md#melonly-Department) | The entries of this page. Fields without a documented shape are in the Raw JSON of each entry. |
-| Page        | [Whole number](../../../value-types.md#INTEGER)                          | The page number of this answer. May be empty.                                                  |
-| Page size   | [Whole number](../../../value-types.md#INTEGER)                          | How many entries a page holds. May be empty.                                                   |
-| Total       | [Whole number](../../../value-types.md#INTEGER)                          | How many entries there are in all. May be empty.                                               |
-| Total pages | [Whole number](../../../value-types.md#INTEGER)                          | How many pages there are in all. May be empty.                                                 |
-
 ### Get Melonly department {#melonly-get-department}
 
 Reads one department of the Melonly server. Found is false when Melonly has no such entry, and everything else is then empty.
-
-**Inputs**
-
-| Name          | Type                                   | Required | Details                                                                                                 |
-| ------------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------- |
-| Connection    | [Text](../../../value-types.md#STRING) | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Department ID | [ID](../../../value-types.md#ID)       | Yes      | The ID of the department. Get it from List Melonly departments.                                         |
-
-**Outputs**
-
-| Name              | Type                                            | Details                                                                                                   |
-| ----------------- | ----------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| Found             | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether Melonly has this entry. When not, everything else is empty.                                       |
-| ID                | [ID](../../../value-types.md#ID)                | The ID of the department. May be empty.                                                                   |
-| Server ID         | [ID](../../../value-types.md#ID)                | The Melonly server it belongs to. May be empty.                                                           |
-| Name              | [Text](../../../value-types.md#STRING)          | The name of the department. May be empty.                                                                 |
-| Icon              | [Text](../../../value-types.md#STRING)          | The icon of the department. May be empty.                                                                 |
-| Activated         | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether the department is switched on. May be empty.                                                      |
-| Discord server ID | [Discord ID](../../../value-types.md#SNOWFLAKE) | The Discord server of the department. May be empty.                                                       |
-| Join code         | [Text](../../../value-types.md#STRING)          | The code people use to join the department. May be empty.                                                 |
-| Type              | [Whole number](../../../value-types.md#INTEGER) | The type of the department. A number code. Melonly does not document what the numbers mean. May be empty. |
 
 ### List Melonly department audit events {#melonly-list-department-audit-logs}
 
 Lists the audit events of one department, one page at a time.
 
-**Inputs**
-
-| Name           | Type                                            | Required | Details                                                                                                                                                           |
-| -------------- | ----------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection     | [Text](../../../value-types.md#STRING)          | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                           |
-| Department ID  | [ID](../../../value-types.md#ID)                | Yes      | The ID of the department. Get it from List Melonly departments.                                                                                                   |
-| Page           | [Whole number](../../../value-types.md#INTEGER) | No       | Which page of the list to get. Melonly does not document where counting starts or the default. Empty: nothing is sent.                                            |
-| Page size      | [Whole number](../../../value-types.md#INTEGER) | No       | How many entries one page holds. Melonly does not document the default or the largest size. Keep it small for applications and responses. Empty: nothing is sent. |
-| Limit          | [Whole number](../../../value-types.md#INTEGER) | No       | A limit on how many entries to get. Melonly lists it next to Page size but does not document how the two differ. Empty: nothing is sent.                          |
-| Order by       | [Text](../../../value-types.md#STRING)          | No       | The field to sort by. Melonly does not document the allowed field names. Empty: nothing is sent.                                                                  |
-| Sort direction | [Text](../../../value-types.md#STRING)          | No       | The sort direction. Melonly does not document the allowed values. Empty: nothing is sent.                                                                         |
-
-**Outputs**
-
-| Name         | Type                                                                         | Details                                                                                        |
-| ------------ | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| Audit events | List of [Melonly audit event](../../../value-types.md#melonly-AuditLogEvent) | The entries of this page. Fields without a documented shape are in the Raw JSON of each entry. |
-| Page         | [Whole number](../../../value-types.md#INTEGER)                              | The page number of this answer. May be empty.                                                  |
-| Page size    | [Whole number](../../../value-types.md#INTEGER)                              | How many entries a page holds. May be empty.                                                   |
-| Total        | [Whole number](../../../value-types.md#INTEGER)                              | How many entries there are in all. May be empty.                                               |
-| Total pages  | [Whole number](../../../value-types.md#INTEGER)                              | How many pages there are in all. May be empty.                                                 |
-
 ### List Melonly department join requests {#melonly-list-department-join-requests}
 
 Lists the requests to join one department, one page at a time.
-
-**Inputs**
-
-| Name           | Type                                            | Required | Details                                                                                                                                                           |
-| -------------- | ----------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection     | [Text](../../../value-types.md#STRING)          | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                           |
-| Department ID  | [ID](../../../value-types.md#ID)                | Yes      | The ID of the department. Get it from List Melonly departments.                                                                                                   |
-| Page           | [Whole number](../../../value-types.md#INTEGER) | No       | Which page of the list to get. Melonly does not document where counting starts or the default. Empty: nothing is sent.                                            |
-| Page size      | [Whole number](../../../value-types.md#INTEGER) | No       | How many entries one page holds. Melonly does not document the default or the largest size. Keep it small for applications and responses. Empty: nothing is sent. |
-| Limit          | [Whole number](../../../value-types.md#INTEGER) | No       | A limit on how many entries to get. Melonly lists it next to Page size but does not document how the two differ. Empty: nothing is sent.                          |
-| Order by       | [Text](../../../value-types.md#STRING)          | No       | The field to sort by. Melonly does not document the allowed field names. Empty: nothing is sent.                                                                  |
-| Sort direction | [Text](../../../value-types.md#STRING)          | No       | The sort direction. Melonly does not document the allowed values. Empty: nothing is sent.                                                                         |
-
-**Outputs**
-
-| Name          | Type                                                                        | Details                                                                                        |
-| ------------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| Join requests | List of [Melonly join request](../../../value-types.md#melonly-JoinRequest) | The entries of this page. Fields without a documented shape are in the Raw JSON of each entry. |
-| Page          | [Whole number](../../../value-types.md#INTEGER)                             | The page number of this answer. May be empty.                                                  |
-| Page size     | [Whole number](../../../value-types.md#INTEGER)                             | How many entries a page holds. May be empty.                                                   |
-| Total         | [Whole number](../../../value-types.md#INTEGER)                             | How many entries there are in all. May be empty.                                               |
-| Total pages   | [Whole number](../../../value-types.md#INTEGER)                             | How many pages there are in all. May be empty.                                                 |
 
 ### Get Melonly department join request {#melonly-get-department-join-request}
 
 Reads the request of one user to join a department. Found is false when Melonly has no such entry, and everything else is then empty.
 
-**Inputs**
-
-| Name          | Type                                   | Required | Details                                                                                                 |
-| ------------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------- |
-| Connection    | [Text](../../../value-types.md#STRING) | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Department ID | [ID](../../../value-types.md#ID)       | Yes      | The ID of the department. Get it from List Melonly departments.                                         |
-| User ID       | [ID](../../../value-types.md#ID)       | Yes      | The Melonly user ID. Melonly does not say whether it is the same as the Discord ID.                     |
-
-**Outputs**
-
-| Name       | Type                                            | Details                                                                                                                       |
-| ---------- | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| Found      | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether Melonly has this entry. When not, everything else is empty.                                                           |
-| Server ID  | [ID](../../../value-types.md#ID)                | The Melonly server the person wants to join. May be empty.                                                                    |
-| User ID    | [ID](../../../value-types.md#ID)                | The Melonly user ID of the person. May be empty.                                                                              |
-| Join code  | [Text](../../../value-types.md#STRING)          | The join code the person used. May be empty.                                                                                  |
-| Created at | [Whole number](../../../value-types.md#INTEGER) | When the request was created. A Unix timestamp. Melonly does not say whether it counts seconds or milliseconds. May be empty. |
-
 ### List Melonly department leaves of absence {#melonly-list-department-loas}
 
 Lists the leaves of absence of one department, one page at a time.
-
-**Inputs**
-
-| Name           | Type                                            | Required | Details                                                                                                                                                           |
-| -------------- | ----------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection     | [Text](../../../value-types.md#STRING)          | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                           |
-| Department ID  | [ID](../../../value-types.md#ID)                | Yes      | The ID of the department. Get it from List Melonly departments.                                                                                                   |
-| Page           | [Whole number](../../../value-types.md#INTEGER) | No       | Which page of the list to get. Melonly does not document where counting starts or the default. Empty: nothing is sent.                                            |
-| Page size      | [Whole number](../../../value-types.md#INTEGER) | No       | How many entries one page holds. Melonly does not document the default or the largest size. Keep it small for applications and responses. Empty: nothing is sent. |
-| Limit          | [Whole number](../../../value-types.md#INTEGER) | No       | A limit on how many entries to get. Melonly lists it next to Page size but does not document how the two differ. Empty: nothing is sent.                          |
-| Order by       | [Text](../../../value-types.md#STRING)          | No       | The field to sort by. Melonly does not document the allowed field names. Empty: nothing is sent.                                                                  |
-| Sort direction | [Text](../../../value-types.md#STRING)          | No       | The sort direction. Melonly does not document the allowed values. Empty: nothing is sent.                                                                         |
-
-**Outputs**
-
-| Name              | Type                                                                    | Details                                                                                        |
-| ----------------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| Leaves of absence | List of [Melonly leave of absence](../../../value-types.md#melonly-Loa) | The entries of this page. Fields without a documented shape are in the Raw JSON of each entry. |
-| Page              | [Whole number](../../../value-types.md#INTEGER)                         | The page number of this answer. May be empty.                                                  |
-| Page size         | [Whole number](../../../value-types.md#INTEGER)                         | How many entries a page holds. May be empty.                                                   |
-| Total             | [Whole number](../../../value-types.md#INTEGER)                         | How many entries there are in all. May be empty.                                               |
-| Total pages       | [Whole number](../../../value-types.md#INTEGER)                         | How many pages there are in all. May be empty.                                                 |
 
 ### Get Melonly department leave of absence {#melonly-get-department-loa}
 
 Reads one leave of absence of a department. Found is false when Melonly has no such entry, and everything else is then empty.
 
-**Inputs**
-
-| Name          | Type                                   | Required | Details                                                                                                 |
-| ------------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------- |
-| Connection    | [Text](../../../value-types.md#STRING) | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Department ID | [ID](../../../value-types.md#ID)       | Yes      | The ID of the department. Get it from List Melonly departments.                                         |
-| Leave ID      | [ID](../../../value-types.md#ID)       | Yes      | The ID of the leave of absence. Get it from List Melonly leaves of absence.                             |
-
-**Outputs**
-
-| Name          | Type                                            | Details                                                                                                                                                                                                                          |
-| ------------- | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Found         | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether Melonly has this entry. When not, everything else is empty.                                                                                                                                                              |
-| ID            | [ID](../../../value-types.md#ID)                | The ID of the leave of absence. May be empty.                                                                                                                                                                                    |
-| Server ID     | [ID](../../../value-types.md#ID)                | The Melonly server it belongs to. May be empty.                                                                                                                                                                                  |
-| Member ID     | [ID](../../../value-types.md#ID)                | The member who asked for the leave. May be empty.                                                                                                                                                                                |
-| Status        | [Whole number](../../../value-types.md#INTEGER) | The status of the leave. A number code. Melonly does not document what the numbers mean. May be empty.                                                                                                                           |
-| Start type    | [Whole number](../../../value-types.md#INTEGER) | How the leave starts. A number code. Melonly does not document what the numbers mean. May be empty.                                                                                                                              |
-| Created at    | [Whole number](../../../value-types.md#INTEGER) | When the request was created. A Unix timestamp. Melonly does not say whether it counts seconds or milliseconds. May be empty.                                                                                                    |
-| Reason        | [Text](../../../value-types.md#STRING)          | The reason for the leave. May be empty.                                                                                                                                                                                          |
-| Start at      | [Whole number](../../../value-types.md#INTEGER) | When the leave is planned to start. A Unix timestamp. Melonly does not say whether it counts seconds or milliseconds. May be empty.                                                                                              |
-| End at        | [Whole number](../../../value-types.md#INTEGER) | When the leave is planned to end. A Unix timestamp. Melonly does not say whether it counts seconds or milliseconds. May be empty.                                                                                                |
-| Started at    | [Whole number](../../../value-types.md#INTEGER) | When the leave actually started. A Unix timestamp. Melonly does not say whether it counts seconds or milliseconds. May be empty.                                                                                                 |
-| Ended at      | [Whole number](../../../value-types.md#INTEGER) | When the leave actually ended. A Unix timestamp. Melonly does not say whether it counts seconds or milliseconds. May be empty.                                                                                                   |
-| Ended by      | [ID](../../../value-types.md#ID)                | Who ended the leave. May be empty.                                                                                                                                                                                               |
-| Expired at    | [Whole number](../../../value-types.md#INTEGER) | When the leave expired. A Unix timestamp. Melonly does not say whether it counts seconds or milliseconds. May be empty.                                                                                                          |
-| Cancelled at  | [Whole number](../../../value-types.md#INTEGER) | When the leave was cancelled. A Unix timestamp. Melonly does not say whether it counts seconds or milliseconds. May be empty.                                                                                                    |
-| Reviewed at   | [Whole number](../../../value-types.md#INTEGER) | When the request was reviewed. A Unix timestamp. Melonly does not say whether it counts seconds or milliseconds. May be empty.                                                                                                   |
-| Reviewed by   | [ID](../../../value-types.md#ID)                | Who reviewed the request. May be empty.                                                                                                                                                                                          |
-| Denial reason | [Text](../../../value-types.md#STRING)          | Why the request was denied. May be empty.                                                                                                                                                                                        |
-| Raw JSON      | [Text](../../../value-types.md#STRING)          | The whole answer as JSON text, so you can read the extension requests and the reason history. Cut at 60000 characters with a marker; a cut value is no longer valid JSON. Very large numbers may be shown rounded. May be empty. |
-
 ### List Melonly department leaves of absence of a member {#melonly-list-department-member-loas}
 
 Lists the leaves of absence of one member of a department, one page at a time.
-
-**Inputs**
-
-| Name           | Type                                            | Required | Details                                                                                                                                                           |
-| -------------- | ----------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection     | [Text](../../../value-types.md#STRING)          | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                           |
-| Department ID  | [ID](../../../value-types.md#ID)                | Yes      | The ID of the department. Get it from List Melonly departments.                                                                                                   |
-| Member ID      | [ID](../../../value-types.md#ID)                | Yes      | The Melonly member ID, not the Discord ID. Get it from List Melonly members.                                                                                      |
-| Page           | [Whole number](../../../value-types.md#INTEGER) | No       | Which page of the list to get. Melonly does not document where counting starts or the default. Empty: nothing is sent.                                            |
-| Page size      | [Whole number](../../../value-types.md#INTEGER) | No       | How many entries one page holds. Melonly does not document the default or the largest size. Keep it small for applications and responses. Empty: nothing is sent. |
-| Limit          | [Whole number](../../../value-types.md#INTEGER) | No       | A limit on how many entries to get. Melonly lists it next to Page size but does not document how the two differ. Empty: nothing is sent.                          |
-| Order by       | [Text](../../../value-types.md#STRING)          | No       | The field to sort by. Melonly does not document the allowed field names. Empty: nothing is sent.                                                                  |
-| Sort direction | [Text](../../../value-types.md#STRING)          | No       | The sort direction. Melonly does not document the allowed values. Empty: nothing is sent.                                                                         |
-
-**Outputs**
-
-| Name              | Type                                                                    | Details                                                                                        |
-| ----------------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| Leaves of absence | List of [Melonly leave of absence](../../../value-types.md#melonly-Loa) | The entries of this page. Fields without a documented shape are in the Raw JSON of each entry. |
-| Page              | [Whole number](../../../value-types.md#INTEGER)                         | The page number of this answer. May be empty.                                                  |
-| Page size         | [Whole number](../../../value-types.md#INTEGER)                         | How many entries a page holds. May be empty.                                                   |
-| Total             | [Whole number](../../../value-types.md#INTEGER)                         | How many entries there are in all. May be empty.                                               |
-| Total pages       | [Whole number](../../../value-types.md#INTEGER)                         | How many pages there are in all. May be empty.                                                 |
 
 ### List Melonly department members {#melonly-list-department-members}
 
 Lists the members of one department with their ranks, one page at a time.
 
-**Inputs**
-
-| Name           | Type                                            | Required | Details                                                                                                                                                           |
-| -------------- | ----------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection     | [Text](../../../value-types.md#STRING)          | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                           |
-| Department ID  | [ID](../../../value-types.md#ID)                | Yes      | The ID of the department. Get it from List Melonly departments.                                                                                                   |
-| Page           | [Whole number](../../../value-types.md#INTEGER) | No       | Which page of the list to get. Melonly does not document where counting starts or the default. Empty: nothing is sent.                                            |
-| Page size      | [Whole number](../../../value-types.md#INTEGER) | No       | How many entries one page holds. Melonly does not document the default or the largest size. Keep it small for applications and responses. Empty: nothing is sent. |
-| Limit          | [Whole number](../../../value-types.md#INTEGER) | No       | A limit on how many entries to get. Melonly lists it next to Page size but does not document how the two differ. Empty: nothing is sent.                          |
-| Order by       | [Text](../../../value-types.md#STRING)          | No       | The field to sort by. Melonly does not document the allowed field names. Empty: nothing is sent.                                                                  |
-| Sort direction | [Text](../../../value-types.md#STRING)          | No       | The sort direction. Melonly does not document the allowed values. Empty: nothing is sent.                                                                         |
-
-**Outputs**
-
-| Name        | Type                                                                                  | Details                                                                                        |
-| ----------- | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| Members     | List of [Melonly department member](../../../value-types.md#melonly-DepartmentMember) | The entries of this page. Fields without a documented shape are in the Raw JSON of each entry. |
-| Page        | [Whole number](../../../value-types.md#INTEGER)                                       | The page number of this answer. May be empty.                                                  |
-| Page size   | [Whole number](../../../value-types.md#INTEGER)                                       | How many entries a page holds. May be empty.                                                   |
-| Total       | [Whole number](../../../value-types.md#INTEGER)                                       | How many entries there are in all. May be empty.                                               |
-| Total pages | [Whole number](../../../value-types.md#INTEGER)                                       | How many pages there are in all. May be empty.                                                 |
-
 ### Get Melonly department member {#melonly-get-department-member}
 
 Reads one member of a department by the Melonly member ID. Found is false when Melonly has no such entry, and everything else is then empty.
-
-**Inputs**
-
-| Name          | Type                                   | Required | Details                                                                                                 |
-| ------------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------- |
-| Connection    | [Text](../../../value-types.md#STRING) | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Department ID | [ID](../../../value-types.md#ID)       | Yes      | The ID of the department. Get it from List Melonly departments.                                         |
-| Member ID     | [ID](../../../value-types.md#ID)       | Yes      | The Melonly member ID, not the Discord ID. Get it from List Melonly members.                            |
-
-**Outputs**
-
-| Name                       | Type                                            | Details                                                                                                                                                                                                                                      |
-| -------------------------- | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Found                      | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether Melonly has this entry. When not, everything else is empty.                                                                                                                                                                          |
-| ID                         | [ID](../../../value-types.md#ID)                | The ID of the department member. May be empty.                                                                                                                                                                                               |
-| Department ID              | [ID](../../../value-types.md#ID)                | The department it belongs to. May be empty.                                                                                                                                                                                                  |
-| Rank ID                    | [ID](../../../value-types.md#ID)                | The rank of the member in the department. May be empty.                                                                                                                                                                                      |
-| Rank position              | [Whole number](../../../value-types.md#INTEGER) | The position of the rank, a number. May be empty.                                                                                                                                                                                            |
-| Created at                 | [Whole number](../../../value-types.md#INTEGER) | When the member was created. A Unix timestamp. Melonly does not say whether it counts seconds or milliseconds. May be empty.                                                                                                                 |
-| Inactive                   | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether the member is inactive. May be empty.                                                                                                                                                                                                |
-| Inactive since             | [Whole number](../../../value-types.md#INTEGER) | Since when the member is inactive. A Unix timestamp. Melonly does not say whether it counts seconds or milliseconds. May be empty.                                                                                                           |
-| Last shift before inactive | [Whole number](../../../value-types.md#INTEGER) | The last shift before the member became inactive. A Unix timestamp. Melonly does not say whether it counts seconds or milliseconds. May be empty.                                                                                            |
-| Raw JSON                   | [Text](../../../value-types.md#STRING)          | The whole answer as JSON text, so you can read the roles, the custom column values and the support flags. Cut at 60000 characters with a marker; a cut value is no longer valid JSON. Very large numbers may be shown rounded. May be empty. |
 
 ### Get Melonly department member by Discord ID {#melonly-get-department-member-by-discord}
 
 Reads the member of a department that is linked to a Discord user. Found is false when Melonly has no such entry, and everything else is then empty.
 
-**Inputs**
-
-| Name          | Type                                            | Required | Details                                                                                                 |
-| ------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------- |
-| Connection    | [Text](../../../value-types.md#STRING)          | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Department ID | [ID](../../../value-types.md#ID)                | Yes      | The ID of the department. Get it from List Melonly departments.                                         |
-| Discord ID    | [Discord ID](../../../value-types.md#SNOWFLAKE) | Yes      | The Discord ID of the person.                                                                           |
-
-**Outputs**
-
-| Name                       | Type                                            | Details                                                                                                                                                                                                                                      |
-| -------------------------- | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Found                      | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether Melonly has this entry. When not, everything else is empty.                                                                                                                                                                          |
-| ID                         | [ID](../../../value-types.md#ID)                | The ID of the department member. May be empty.                                                                                                                                                                                               |
-| Department ID              | [ID](../../../value-types.md#ID)                | The department it belongs to. May be empty.                                                                                                                                                                                                  |
-| Rank ID                    | [ID](../../../value-types.md#ID)                | The rank of the member in the department. May be empty.                                                                                                                                                                                      |
-| Rank position              | [Whole number](../../../value-types.md#INTEGER) | The position of the rank, a number. May be empty.                                                                                                                                                                                            |
-| Created at                 | [Whole number](../../../value-types.md#INTEGER) | When the member was created. A Unix timestamp. Melonly does not say whether it counts seconds or milliseconds. May be empty.                                                                                                                 |
-| Inactive                   | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether the member is inactive. May be empty.                                                                                                                                                                                                |
-| Inactive since             | [Whole number](../../../value-types.md#INTEGER) | Since when the member is inactive. A Unix timestamp. Melonly does not say whether it counts seconds or milliseconds. May be empty.                                                                                                           |
-| Last shift before inactive | [Whole number](../../../value-types.md#INTEGER) | The last shift before the member became inactive. A Unix timestamp. Melonly does not say whether it counts seconds or milliseconds. May be empty.                                                                                            |
-| Raw JSON                   | [Text](../../../value-types.md#STRING)          | The whole answer as JSON text, so you can read the roles, the custom column values and the support flags. Cut at 60000 characters with a marker; a cut value is no longer valid JSON. Very large numbers may be shown rounded. May be empty. |
-
 ### Get Melonly department member Discord ID {#melonly-get-department-member-discord-id}
 
 Reads the Discord ID of a member of a department. Found is false when Melonly has no such entry, and everything else is then empty.
-
-**Inputs**
-
-| Name          | Type                                   | Required | Details                                                                                                 |
-| ------------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------- |
-| Connection    | [Text](../../../value-types.md#STRING) | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Department ID | [ID](../../../value-types.md#ID)       | Yes      | The ID of the department. Get it from List Melonly departments.                                         |
-| Member ID     | [ID](../../../value-types.md#ID)       | Yes      | The Melonly member ID, not the Discord ID. Get it from List Melonly members.                            |
-
-**Outputs**
-
-| Name       | Type                                            | Details                                                             |
-| ---------- | ----------------------------------------------- | ------------------------------------------------------------------- |
-| Found      | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether Melonly has this entry. When not, everything else is empty. |
-| Discord ID | [Discord ID](../../../value-types.md#SNOWFLAKE) | The Discord ID of the person. May be empty.                         |
 
 ### List Melonly department ranks {#melonly-list-department-ranks}
 
 Lists the ranks of one department, one page at a time.
 
-**Inputs**
-
-| Name           | Type                                            | Required | Details                                                                                                                                                           |
-| -------------- | ----------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection     | [Text](../../../value-types.md#STRING)          | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                           |
-| Department ID  | [ID](../../../value-types.md#ID)                | Yes      | The ID of the department. Get it from List Melonly departments.                                                                                                   |
-| Page           | [Whole number](../../../value-types.md#INTEGER) | No       | Which page of the list to get. Melonly does not document where counting starts or the default. Empty: nothing is sent.                                            |
-| Page size      | [Whole number](../../../value-types.md#INTEGER) | No       | How many entries one page holds. Melonly does not document the default or the largest size. Keep it small for applications and responses. Empty: nothing is sent. |
-| Limit          | [Whole number](../../../value-types.md#INTEGER) | No       | A limit on how many entries to get. Melonly lists it next to Page size but does not document how the two differ. Empty: nothing is sent.                          |
-| Order by       | [Text](../../../value-types.md#STRING)          | No       | The field to sort by. Melonly does not document the allowed field names. Empty: nothing is sent.                                                                  |
-| Sort direction | [Text](../../../value-types.md#STRING)          | No       | The sort direction. Melonly does not document the allowed values. Empty: nothing is sent.                                                                         |
-
-**Outputs**
-
-| Name        | Type                                                                              | Details                                                                                        |
-| ----------- | --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| Ranks       | List of [Melonly department rank](../../../value-types.md#melonly-DepartmentRank) | The entries of this page. Fields without a documented shape are in the Raw JSON of each entry. |
-| Page        | [Whole number](../../../value-types.md#INTEGER)                                   | The page number of this answer. May be empty.                                                  |
-| Page size   | [Whole number](../../../value-types.md#INTEGER)                                   | How many entries a page holds. May be empty.                                                   |
-| Total       | [Whole number](../../../value-types.md#INTEGER)                                   | How many entries there are in all. May be empty.                                               |
-| Total pages | [Whole number](../../../value-types.md#INTEGER)                                   | How many pages there are in all. May be empty.                                                 |
-
 ### Get Melonly department rank {#melonly-get-department-rank}
 
 Reads one rank of a department. Found is false when Melonly has no such entry, and everything else is then empty.
-
-**Inputs**
-
-| Name          | Type                                   | Required | Details                                                                                                 |
-| ------------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------- |
-| Connection    | [Text](../../../value-types.md#STRING) | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Department ID | [ID](../../../value-types.md#ID)       | Yes      | The ID of the department. Get it from List Melonly departments.                                         |
-| Rank ID       | [ID](../../../value-types.md#ID)       | Yes      | The ID of the rank. Get it from List Melonly department ranks.                                          |
-
-**Outputs**
-
-| Name            | Type                                            | Details                                                                  |
-| --------------- | ----------------------------------------------- | ------------------------------------------------------------------------ |
-| Found           | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether Melonly has this entry. When not, everything else is empty.      |
-| ID              | [ID](../../../value-types.md#ID)                | The ID of the rank. May be empty.                                        |
-| Department ID   | [ID](../../../value-types.md#ID)                | The department it belongs to. May be empty.                              |
-| Name            | [Text](../../../value-types.md#STRING)          | The name of the rank. May be empty.                                      |
-| Permissions     | [Text](../../../value-types.md#STRING)          | The permissions of the rank, as Melonly sends them (text). May be empty. |
-| Position        | [Whole number](../../../value-types.md#INTEGER) | The position of the rank, a number. May be empty.                        |
-| Colour          | [Text](../../../value-types.md#STRING)          | The colour, as Melonly stores it. May be empty.                          |
-| Discord role ID | [Discord ID](../../../value-types.md#SNOWFLAKE) | The Discord role linked to it. May be empty.                             |
 
 ### List Melonly department shifts {#melonly-list-department-shifts}
 
 Lists the shifts of one department, one page at a time.
 
-**Inputs**
-
-| Name           | Type                                            | Required | Details                                                                                                                                                           |
-| -------------- | ----------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection     | [Text](../../../value-types.md#STRING)          | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                           |
-| Department ID  | [ID](../../../value-types.md#ID)                | Yes      | The ID of the department. Get it from List Melonly departments.                                                                                                   |
-| Page           | [Whole number](../../../value-types.md#INTEGER) | No       | Which page of the list to get. Melonly does not document where counting starts or the default. Empty: nothing is sent.                                            |
-| Page size      | [Whole number](../../../value-types.md#INTEGER) | No       | How many entries one page holds. Melonly does not document the default or the largest size. Keep it small for applications and responses. Empty: nothing is sent. |
-| Limit          | [Whole number](../../../value-types.md#INTEGER) | No       | A limit on how many entries to get. Melonly lists it next to Page size but does not document how the two differ. Empty: nothing is sent.                          |
-| Order by       | [Text](../../../value-types.md#STRING)          | No       | The field to sort by. Melonly does not document the allowed field names. Empty: nothing is sent.                                                                  |
-| Sort direction | [Text](../../../value-types.md#STRING)          | No       | The sort direction. Melonly does not document the allowed values. Empty: nothing is sent.                                                                         |
-
-**Outputs**
-
-| Name        | Type                                                           | Details                                                                                        |
-| ----------- | -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| Shifts      | List of [Melonly shift](../../../value-types.md#melonly-Shift) | The entries of this page. Fields without a documented shape are in the Raw JSON of each entry. |
-| Page        | [Whole number](../../../value-types.md#INTEGER)                | The page number of this answer. May be empty.                                                  |
-| Page size   | [Whole number](../../../value-types.md#INTEGER)                | How many entries a page holds. May be empty.                                                   |
-| Total       | [Whole number](../../../value-types.md#INTEGER)                | How many entries there are in all. May be empty.                                               |
-| Total pages | [Whole number](../../../value-types.md#INTEGER)                | How many pages there are in all. May be empty.                                                 |
-
 ### Get Melonly department shift {#melonly-get-department-shift}
 
 Reads one shift of a department. Found is false when Melonly has no such entry, and everything else is then empty.
-
-**Inputs**
-
-| Name          | Type                                   | Required | Details                                                                                                 |
-| ------------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------- |
-| Connection    | [Text](../../../value-types.md#STRING) | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Department ID | [ID](../../../value-types.md#ID)       | Yes      | The ID of the department. Get it from List Melonly departments.                                         |
-| Shift ID      | [ID](../../../value-types.md#ID)       | Yes      | The ID of the shift. Get it from List Melonly shifts.                                                   |
-
-**Outputs**
-
-| Name                | Type                                            | Details                                                                                                                                                                                            |
-| ------------------- | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Found               | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether Melonly has this entry. When not, everything else is empty.                                                                                                                                |
-| ID                  | [ID](../../../value-types.md#ID)                | The ID of the shift. May be empty.                                                                                                                                                                 |
-| Server ID           | [ID](../../../value-types.md#ID)                | The Melonly server it belongs to. May be empty.                                                                                                                                                    |
-| Member ID           | [ID](../../../value-types.md#ID)                | The member who worked the shift. May be empty.                                                                                                                                                     |
-| Wave                | [Whole number](../../../value-types.md#INTEGER) | The wave of the shift, a number. May be empty.                                                                                                                                                     |
-| Created at          | [Whole number](../../../value-types.md#INTEGER) | When the shift was created. A Unix timestamp. Melonly does not say whether it counts seconds or milliseconds. May be empty.                                                                        |
-| Ended at            | [Whole number](../../../value-types.md#INTEGER) | When the shift ended. Empty while it runs. A Unix timestamp. Melonly does not say whether it counts seconds or milliseconds. May be empty.                                                         |
-| Ended by            | [ID](../../../value-types.md#ID)                | Who ended the shift. May be empty.                                                                                                                                                                 |
-| Type                | [Text](../../../value-types.md#STRING)          | The type of the shift. May be empty.                                                                                                                                                               |
-| Ended automatically | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether the shift is ended automatically. May be empty.                                                                                                                                            |
-| Raw JSON            | [Text](../../../value-types.md#STRING)          | The whole answer as JSON text, so you can read the break times. Cut at 60000 characters with a marker; a cut value is no longer valid JSON. Very large numbers may be shown rounded. May be empty. |
 
 ### List Melonly department shifts of a member {#melonly-list-department-member-shifts}
 
 Lists the shifts of one member of a department, one page at a time.
 
-**Inputs**
-
-| Name           | Type                                            | Required | Details                                                                                                                                                           |
-| -------------- | ----------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection     | [Text](../../../value-types.md#STRING)          | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                           |
-| Department ID  | [ID](../../../value-types.md#ID)                | Yes      | The ID of the department. Get it from List Melonly departments.                                                                                                   |
-| Member ID      | [ID](../../../value-types.md#ID)                | Yes      | The Melonly member ID, not the Discord ID. Get it from List Melonly members.                                                                                      |
-| Page           | [Whole number](../../../value-types.md#INTEGER) | No       | Which page of the list to get. Melonly does not document where counting starts or the default. Empty: nothing is sent.                                            |
-| Page size      | [Whole number](../../../value-types.md#INTEGER) | No       | How many entries one page holds. Melonly does not document the default or the largest size. Keep it small for applications and responses. Empty: nothing is sent. |
-| Limit          | [Whole number](../../../value-types.md#INTEGER) | No       | A limit on how many entries to get. Melonly lists it next to Page size but does not document how the two differ. Empty: nothing is sent.                          |
-| Order by       | [Text](../../../value-types.md#STRING)          | No       | The field to sort by. Melonly does not document the allowed field names. Empty: nothing is sent.                                                                  |
-| Sort direction | [Text](../../../value-types.md#STRING)          | No       | The sort direction. Melonly does not document the allowed values. Empty: nothing is sent.                                                                         |
-
-**Outputs**
-
-| Name        | Type                                                           | Details                                                                                        |
-| ----------- | -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| Shifts      | List of [Melonly shift](../../../value-types.md#melonly-Shift) | The entries of this page. Fields without a documented shape are in the Raw JSON of each entry. |
-| Page        | [Whole number](../../../value-types.md#INTEGER)                | The page number of this answer. May be empty.                                                  |
-| Page size   | [Whole number](../../../value-types.md#INTEGER)                | How many entries a page holds. May be empty.                                                   |
-| Total       | [Whole number](../../../value-types.md#INTEGER)                | How many entries there are in all. May be empty.                                               |
-| Total pages | [Whole number](../../../value-types.md#INTEGER)                | How many pages there are in all. May be empty.                                                 |
-
 ### List Melonly CAD calls {#melonly-list-cad-calls}
 
 Lists the calls of the dispatch system (CAD), one page at a time. Answers with an error when the server has no CAD.
-
-**Inputs**
-
-| Name           | Type                                            | Required | Details                                                                                                                                                           |
-| -------------- | ----------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection     | [Text](../../../value-types.md#STRING)          | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                           |
-| Page           | [Whole number](../../../value-types.md#INTEGER) | No       | Which page of the list to get. Melonly does not document where counting starts or the default. Empty: nothing is sent.                                            |
-| Page size      | [Whole number](../../../value-types.md#INTEGER) | No       | How many entries one page holds. Melonly does not document the default or the largest size. Keep it small for applications and responses. Empty: nothing is sent. |
-| Limit          | [Whole number](../../../value-types.md#INTEGER) | No       | A limit on how many entries to get. Melonly lists it next to Page size but does not document how the two differ. Empty: nothing is sent.                          |
-| Order by       | [Text](../../../value-types.md#STRING)          | No       | The field to sort by. Melonly does not document the allowed field names. Empty: nothing is sent.                                                                  |
-| Sort direction | [Text](../../../value-types.md#STRING)          | No       | The sort direction. Melonly does not document the allowed values. Empty: nothing is sent.                                                                         |
-
-**Outputs**
-
-| Name        | Type                                                                | Details                                                                                        |
-| ----------- | ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| Calls       | List of [Melonly CAD call](../../../value-types.md#melonly-CadCall) | The entries of this page. Fields without a documented shape are in the Raw JSON of each entry. |
-| Page        | [Whole number](../../../value-types.md#INTEGER)                     | The page number of this answer. May be empty.                                                  |
-| Page size   | [Whole number](../../../value-types.md#INTEGER)                     | How many entries a page holds. May be empty.                                                   |
-| Total       | [Whole number](../../../value-types.md#INTEGER)                     | How many entries there are in all. May be empty.                                               |
-| Total pages | [Whole number](../../../value-types.md#INTEGER)                     | How many pages there are in all. May be empty.                                                 |
 
 ### Get Melonly CAD call {#melonly-get-cad-call}
 
 Reads one call of the dispatch system. Found is also false when the server has no CAD. Found is false when Melonly has no such entry, and everything else is then empty.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                 |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Call ID    | [ID](../../../value-types.md#ID)       | Yes      | The ID of the CAD call. Get it from List Melonly CAD calls.                                             |
-
-**Outputs**
-
-| Name        | Type                                            | Details                                                                                                                                                                                                                                           |
-| ----------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Found       | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether Melonly has this entry. When not, everything else is empty.                                                                                                                                                                               |
-| ID          | [ID](../../../value-types.md#ID)                | The ID of the call. May be empty.                                                                                                                                                                                                                 |
-| Server ID   | [ID](../../../value-types.md#ID)                | The Melonly server it belongs to. May be empty.                                                                                                                                                                                                   |
-| Title       | [Text](../../../value-types.md#STRING)          | The title of the call. May be empty.                                                                                                                                                                                                              |
-| Description | [Text](../../../value-types.md#STRING)          | The description of the call. May be empty.                                                                                                                                                                                                        |
-| Type        | [Whole number](../../../value-types.md#INTEGER) | The type of the call. A number code. Melonly does not document what the numbers mean. May be empty.                                                                                                                                               |
-| Status      | [Whole number](../../../value-types.md#INTEGER) | The status of the call. A number code. Melonly does not document what the numbers mean. May be empty.                                                                                                                                             |
-| Created at  | [Whole number](../../../value-types.md#INTEGER) | When the call was created. A Unix timestamp. Melonly does not say whether it counts seconds or milliseconds. May be empty.                                                                                                                        |
-| Created by  | [ID](../../../value-types.md#ID)                | The user who created the call. May be empty.                                                                                                                                                                                                      |
-| Address     | [Text](../../../value-types.md#STRING)          | The address of the call. May be empty.                                                                                                                                                                                                            |
-| API ID      | [Text](../../../value-types.md#STRING)          | The ID the call has in the game, when there is one. May be empty.                                                                                                                                                                                 |
-| Closed at   | [Whole number](../../../value-types.md#INTEGER) | When the call was closed. Empty while it is open. A Unix timestamp. Melonly does not say whether it counts seconds or milliseconds. May be empty.                                                                                                 |
-| Code        | [Text](../../../value-types.md#STRING)          | The call code. May be empty.                                                                                                                                                                                                                      |
-| Origin      | [Text](../../../value-types.md#STRING)          | Where the call came from. May be empty.                                                                                                                                                                                                           |
-| Postal      | [Text](../../../value-types.md#STRING)          | The postal of the call location. May be empty.                                                                                                                                                                                                    |
-| Priority    | [Text](../../../value-types.md#STRING)          | The priority of the call. May be empty.                                                                                                                                                                                                           |
-| Raw JSON    | [Text](../../../value-types.md#STRING)          | The whole answer as JSON text, so you can read the panels, the linked entries, the units and the unit history. Cut at 60000 characters with a marker; a cut value is no longer valid JSON. Very large numbers may be shown rounded. May be empty. |
-
 ### List Melonly CAD call notes {#melonly-list-cad-call-notes}
 
 Lists the notes of one CAD call, one page at a time.
-
-**Inputs**
-
-| Name           | Type                                            | Required | Details                                                                                                                                                           |
-| -------------- | ----------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection     | [Text](../../../value-types.md#STRING)          | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                           |
-| Call ID        | [ID](../../../value-types.md#ID)                | Yes      | The ID of the CAD call. Get it from List Melonly CAD calls.                                                                                                       |
-| Page           | [Whole number](../../../value-types.md#INTEGER) | No       | Which page of the list to get. Melonly does not document where counting starts or the default. Empty: nothing is sent.                                            |
-| Page size      | [Whole number](../../../value-types.md#INTEGER) | No       | How many entries one page holds. Melonly does not document the default or the largest size. Keep it small for applications and responses. Empty: nothing is sent. |
-| Limit          | [Whole number](../../../value-types.md#INTEGER) | No       | A limit on how many entries to get. Melonly lists it next to Page size but does not document how the two differ. Empty: nothing is sent.                          |
-| Order by       | [Text](../../../value-types.md#STRING)          | No       | The field to sort by. Melonly does not document the allowed field names. Empty: nothing is sent.                                                                  |
-| Sort direction | [Text](../../../value-types.md#STRING)          | No       | The sort direction. Melonly does not document the allowed values. Empty: nothing is sent.                                                                         |
-
-**Outputs**
-
-| Name        | Type                                                                         | Details                                                                                        |
-| ----------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| Notes       | List of [Melonly CAD call note](../../../value-types.md#melonly-CadCallNote) | The entries of this page. Fields without a documented shape are in the Raw JSON of each entry. |
-| Page        | [Whole number](../../../value-types.md#INTEGER)                              | The page number of this answer. May be empty.                                                  |
-| Page size   | [Whole number](../../../value-types.md#INTEGER)                              | How many entries a page holds. May be empty.                                                   |
-| Total       | [Whole number](../../../value-types.md#INTEGER)                              | How many entries there are in all. May be empty.                                               |
-| Total pages | [Whole number](../../../value-types.md#INTEGER)                              | How many pages there are in all. May be empty.                                                 |
 
 ### Get Melonly CAD call note {#melonly-get-cad-call-note}
 
 Reads one note of a CAD call. Found is false when Melonly has no such entry, and everything else is then empty.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                 |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Call ID    | [ID](../../../value-types.md#ID)       | Yes      | The ID of the CAD call. Get it from List Melonly CAD calls.                                             |
-| Note ID    | [ID](../../../value-types.md#ID)       | Yes      | The ID of the note. Get it from List Melonly CAD call notes.                                            |
-
-**Outputs**
-
-| Name        | Type                                            | Details                                                                                                                                                                                                              |
-| ----------- | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Found       | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether Melonly has this entry. When not, everything else is empty.                                                                                                                                                  |
-| ID          | [ID](../../../value-types.md#ID)                | The ID of the note. May be empty.                                                                                                                                                                                    |
-| Call ID     | [ID](../../../value-types.md#ID)                | The call the note belongs to. May be empty.                                                                                                                                                                          |
-| Server ID   | [ID](../../../value-types.md#ID)                | The Melonly server it belongs to. May be empty.                                                                                                                                                                      |
-| Type        | [Whole number](../../../value-types.md#INTEGER) | The type of the note. A number code. Melonly does not document what the numbers mean. May be empty.                                                                                                                  |
-| Created at  | [Whole number](../../../value-types.md#INTEGER) | When the note was created. A Unix timestamp. Melonly does not say whether it counts seconds or milliseconds. May be empty.                                                                                           |
-| Created by  | [ID](../../../value-types.md#ID)                | The user who wrote the note. May be empty.                                                                                                                                                                           |
-| Merged from | [ID](../../../value-types.md#ID)                | The call the note was merged from. May be empty.                                                                                                                                                                     |
-| Raw JSON    | [Text](../../../value-types.md#STRING)          | The whole answer as JSON text, so you can read the content and the creating unit. Cut at 60000 characters with a marker; a cut value is no longer valid JSON. Very large numbers may be shown rounded. May be empty. |
-
 ### List Melonly CAD court hearings {#melonly-list-cad-court-hearings}
 
 Lists the court hearings of the dispatch system, one page at a time.
-
-**Inputs**
-
-| Name           | Type                                            | Required | Details                                                                                                                                                           |
-| -------------- | ----------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection     | [Text](../../../value-types.md#STRING)          | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                           |
-| Page           | [Whole number](../../../value-types.md#INTEGER) | No       | Which page of the list to get. Melonly does not document where counting starts or the default. Empty: nothing is sent.                                            |
-| Page size      | [Whole number](../../../value-types.md#INTEGER) | No       | How many entries one page holds. Melonly does not document the default or the largest size. Keep it small for applications and responses. Empty: nothing is sent. |
-| Limit          | [Whole number](../../../value-types.md#INTEGER) | No       | A limit on how many entries to get. Melonly lists it next to Page size but does not document how the two differ. Empty: nothing is sent.                          |
-| Order by       | [Text](../../../value-types.md#STRING)          | No       | The field to sort by. Melonly does not document the allowed field names. Empty: nothing is sent.                                                                  |
-| Sort direction | [Text](../../../value-types.md#STRING)          | No       | The sort direction. Melonly does not document the allowed values. Empty: nothing is sent.                                                                         |
-
-**Outputs**
-
-| Name           | Type                                                                                 | Details                                                                                        |
-| -------------- | ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
-| Court hearings | List of [Melonly CAD court hearing](../../../value-types.md#melonly-CadCourtHearing) | The entries of this page. Fields without a documented shape are in the Raw JSON of each entry. |
-| Page           | [Whole number](../../../value-types.md#INTEGER)                                      | The page number of this answer. May be empty.                                                  |
-| Page size      | [Whole number](../../../value-types.md#INTEGER)                                      | How many entries a page holds. May be empty.                                                   |
-| Total          | [Whole number](../../../value-types.md#INTEGER)                                      | How many entries there are in all. May be empty.                                               |
-| Total pages    | [Whole number](../../../value-types.md#INTEGER)                                      | How many pages there are in all. May be empty.                                                 |
 
 ### Get Melonly CAD court hearing {#melonly-get-cad-court-hearing}
 
 Reads one court hearing of the dispatch system. Found is false when Melonly has no such entry, and everything else is then empty.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                 |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Hearing ID | [ID](../../../value-types.md#ID)       | Yes      | The ID of the court hearing. Get it from List Melonly CAD court hearings.                               |
-
-**Outputs**
-
-| Name         | Type                                            | Details                                                                                                                       |
-| ------------ | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| Found        | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether Melonly has this entry. When not, everything else is empty.                                                           |
-| ID           | [ID](../../../value-types.md#ID)                | The ID of the hearing. May be empty.                                                                                          |
-| Server ID    | [ID](../../../value-types.md#ID)                | The Melonly server it belongs to. May be empty.                                                                               |
-| Civilian ID  | [ID](../../../value-types.md#ID)                | The civilian of the hearing. Melonly does not document more. May be empty.                                                    |
-| CAD entry ID | [ID](../../../value-types.md#ID)                | The CAD entry the hearing is about. May be empty.                                                                             |
-| Status       | [Whole number](../../../value-types.md#INTEGER) | The status of the hearing. A number code. Melonly does not document what the numbers mean. May be empty.                      |
-| Type         | [Whole number](../../../value-types.md#INTEGER) | The type of the hearing. A number code. Melonly does not document what the numbers mean. May be empty.                        |
-| Created at   | [Whole number](../../../value-types.md#INTEGER) | When the hearing was created. A Unix timestamp. Melonly does not say whether it counts seconds or milliseconds. May be empty. |
-| Closed at    | [Whole number](../../../value-types.md#INTEGER) | When the hearing was closed. A Unix timestamp. Melonly does not say whether it counts seconds or milliseconds. May be empty.  |
-| Processed by | [ID](../../../value-types.md#ID)                | Who processed the hearing. May be empty.                                                                                      |
-
 ### List Melonly CAD entries {#melonly-list-cad-records}
 
 Lists the entries of the dispatch system, such as tickets and warrants, one page at a time.
-
-**Inputs**
-
-| Name           | Type                                            | Required | Details                                                                                                                                                           |
-| -------------- | ----------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection     | [Text](../../../value-types.md#STRING)          | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                           |
-| Page           | [Whole number](../../../value-types.md#INTEGER) | No       | Which page of the list to get. Melonly does not document where counting starts or the default. Empty: nothing is sent.                                            |
-| Page size      | [Whole number](../../../value-types.md#INTEGER) | No       | How many entries one page holds. Melonly does not document the default or the largest size. Keep it small for applications and responses. Empty: nothing is sent. |
-| Limit          | [Whole number](../../../value-types.md#INTEGER) | No       | A limit on how many entries to get. Melonly lists it next to Page size but does not document how the two differ. Empty: nothing is sent.                          |
-| Order by       | [Text](../../../value-types.md#STRING)          | No       | The field to sort by. Melonly does not document the allowed field names. Empty: nothing is sent.                                                                  |
-| Sort direction | [Text](../../../value-types.md#STRING)          | No       | The sort direction. Melonly does not document the allowed values. Empty: nothing is sent.                                                                         |
-
-**Outputs**
-
-| Name        | Type                                                                   | Details                                                                                        |
-| ----------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| CAD entries | List of [Melonly CAD entry](../../../value-types.md#melonly-CadRecord) | The entries of this page. Fields without a documented shape are in the Raw JSON of each entry. |
-| Page        | [Whole number](../../../value-types.md#INTEGER)                        | The page number of this answer. May be empty.                                                  |
-| Page size   | [Whole number](../../../value-types.md#INTEGER)                        | How many entries a page holds. May be empty.                                                   |
-| Total       | [Whole number](../../../value-types.md#INTEGER)                        | How many entries there are in all. May be empty.                                               |
-| Total pages | [Whole number](../../../value-types.md#INTEGER)                        | How many pages there are in all. May be empty.                                                 |
 
 ### Get Melonly CAD entry {#melonly-get-cad-record}
 
 Reads one entry of the dispatch system, such as a ticket or a warrant. Found is false when Melonly has no such entry, and everything else is then empty.
 
-**Inputs**
-
-| Name         | Type                                   | Required | Details                                                                                                 |
-| ------------ | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------- |
-| Connection   | [Text](../../../value-types.md#STRING) | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| CAD entry ID | [ID](../../../value-types.md#ID)       | Yes      | The ID of the CAD entry, such as a ticket or a warrant. Get it from List Melonly CAD entries.           |
-
-**Outputs**
-
-| Name        | Type                                            | Details                                                                                                                                                                                                                                  |
-| ----------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Found       | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether Melonly has this entry. When not, everything else is empty.                                                                                                                                                                      |
-| ID          | [ID](../../../value-types.md#ID)                | The ID of the CAD entry. May be empty.                                                                                                                                                                                                   |
-| Server ID   | [ID](../../../value-types.md#ID)                | The Melonly server it belongs to. May be empty.                                                                                                                                                                                          |
-| Label       | [Text](../../../value-types.md#STRING)          | The label of the entry. May be empty.                                                                                                                                                                                                    |
-| Type        | [Whole number](../../../value-types.md#INTEGER) | The type of the entry. A number code. Melonly does not document what the numbers mean. May be empty.                                                                                                                                     |
-| Status      | [Whole number](../../../value-types.md#INTEGER) | The status of the entry. A number code. Melonly does not document what the numbers mean. May be empty.                                                                                                                                   |
-| Template ID | [Whole number](../../../value-types.md#INTEGER) | The template of the entry, a number. May be empty.                                                                                                                                                                                       |
-| Created at  | [Whole number](../../../value-types.md#INTEGER) | When the entry was created. A Unix timestamp. Melonly does not say whether it counts seconds or milliseconds. May be empty.                                                                                                              |
-| Created by  | [ID](../../../value-types.md#ID)                | The user who created the entry. May be empty.                                                                                                                                                                                            |
-| No charge   | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether the entry carries no charge. May be empty.                                                                                                                                                                                       |
-| Raw JSON    | [Text](../../../value-types.md#STRING)          | The whole answer as JSON text, so you can read the data, the flags, the objects and the preview data. Cut at 60000 characters with a marker; a cut value is no longer valid JSON. Very large numbers may be shown rounded. May be empty. |
-
 ### List Melonly CAD unit groups {#melonly-list-cad-unit-groups}
 
 Lists the unit groups of the dispatch system, one page at a time.
-
-**Inputs**
-
-| Name           | Type                                            | Required | Details                                                                                                                                                           |
-| -------------- | ----------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection     | [Text](../../../value-types.md#STRING)          | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                           |
-| Page           | [Whole number](../../../value-types.md#INTEGER) | No       | Which page of the list to get. Melonly does not document where counting starts or the default. Empty: nothing is sent.                                            |
-| Page size      | [Whole number](../../../value-types.md#INTEGER) | No       | How many entries one page holds. Melonly does not document the default or the largest size. Keep it small for applications and responses. Empty: nothing is sent. |
-| Limit          | [Whole number](../../../value-types.md#INTEGER) | No       | A limit on how many entries to get. Melonly lists it next to Page size but does not document how the two differ. Empty: nothing is sent.                          |
-| Order by       | [Text](../../../value-types.md#STRING)          | No       | The field to sort by. Melonly does not document the allowed field names. Empty: nothing is sent.                                                                  |
-| Sort direction | [Text](../../../value-types.md#STRING)          | No       | The sort direction. Melonly does not document the allowed values. Empty: nothing is sent.                                                                         |
-
-**Outputs**
-
-| Name        | Type                                                                           | Details                                                                                        |
-| ----------- | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
-| Unit groups | List of [Melonly CAD unit group](../../../value-types.md#melonly-CadUnitGroup) | The entries of this page. Fields without a documented shape are in the Raw JSON of each entry. |
-| Page        | [Whole number](../../../value-types.md#INTEGER)                                | The page number of this answer. May be empty.                                                  |
-| Page size   | [Whole number](../../../value-types.md#INTEGER)                                | How many entries a page holds. May be empty.                                                   |
-| Total       | [Whole number](../../../value-types.md#INTEGER)                                | How many entries there are in all. May be empty.                                               |
-| Total pages | [Whole number](../../../value-types.md#INTEGER)                                | How many pages there are in all. May be empty.                                                 |
 
 ### Get Melonly CAD unit group {#melonly-get-cad-unit-group}
 
 Reads one unit group of the dispatch system. Found is false when Melonly has no such entry, and everything else is then empty.
 
-**Inputs**
-
-| Name          | Type                                            | Required | Details                                                                                                 |
-| ------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------- |
-| Connection    | [Text](../../../value-types.md#STRING)          | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Unit group ID | [Whole number](../../../value-types.md#INTEGER) | Yes      | The ID of the unit group, a number. Get it from List Melonly CAD unit groups.                           |
-
-**Outputs**
-
-| Name                 | Type                                            | Details                                                                                                                                                                                                   |
-| -------------------- | ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Found                | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether Melonly has this entry. When not, everything else is empty.                                                                                                                                       |
-| ID                   | [Whole number](../../../value-types.md#INTEGER) | The ID of the unit group, a number. May be empty.                                                                                                                                                         |
-| Server ID            | [ID](../../../value-types.md#ID)                | The Melonly server it belongs to. May be empty.                                                                                                                                                           |
-| Name                 | [Text](../../../value-types.md#STRING)          | The name of the group. May be empty.                                                                                                                                                                      |
-| Panic                | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether the group has a panic active. May be empty.                                                                                                                                                       |
-| Premade              | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether the group is a premade group. May be empty.                                                                                                                                                       |
-| Status               | [Whole number](../../../value-types.md#INTEGER) | The status of the group. A number code. Melonly does not document what the numbers mean. May be empty.                                                                                                    |
-| Maximum units        | [Whole number](../../../value-types.md#INTEGER) | How many units the group can hold. May be empty.                                                                                                                                                          |
-| Restricted to agency | [Text](../../../value-types.md#STRING)          | The agency the group is limited to. May be empty.                                                                                                                                                         |
-| Custom status ID     | [Text](../../../value-types.md#STRING)          | The custom status of the group. May be empty.                                                                                                                                                             |
-| Raw JSON             | [Text](../../../value-types.md#STRING)          | The whole answer as JSON text, so you can read the units of the group. Cut at 60000 characters with a marker; a cut value is no longer valid JSON. Very large numbers may be shown rounded. May be empty. |
-
 ### List Melonly CAD units {#melonly-list-cad-units}
 
 Lists the units of the dispatch system, one page at a time.
-
-**Inputs**
-
-| Name           | Type                                            | Required | Details                                                                                                                                                           |
-| -------------- | ----------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection     | [Text](../../../value-types.md#STRING)          | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                           |
-| Page           | [Whole number](../../../value-types.md#INTEGER) | No       | Which page of the list to get. Melonly does not document where counting starts or the default. Empty: nothing is sent.                                            |
-| Page size      | [Whole number](../../../value-types.md#INTEGER) | No       | How many entries one page holds. Melonly does not document the default or the largest size. Keep it small for applications and responses. Empty: nothing is sent. |
-| Limit          | [Whole number](../../../value-types.md#INTEGER) | No       | A limit on how many entries to get. Melonly lists it next to Page size but does not document how the two differ. Empty: nothing is sent.                          |
-| Order by       | [Text](../../../value-types.md#STRING)          | No       | The field to sort by. Melonly does not document the allowed field names. Empty: nothing is sent.                                                                  |
-| Sort direction | [Text](../../../value-types.md#STRING)          | No       | The sort direction. Melonly does not document the allowed values. Empty: nothing is sent.                                                                         |
-
-**Outputs**
-
-| Name        | Type                                                                | Details                                                                                        |
-| ----------- | ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| Units       | List of [Melonly CAD unit](../../../value-types.md#melonly-CadUnit) | The entries of this page. Fields without a documented shape are in the Raw JSON of each entry. |
-| Page        | [Whole number](../../../value-types.md#INTEGER)                     | The page number of this answer. May be empty.                                                  |
-| Page size   | [Whole number](../../../value-types.md#INTEGER)                     | How many entries a page holds. May be empty.                                                   |
-| Total       | [Whole number](../../../value-types.md#INTEGER)                     | How many entries there are in all. May be empty.                                               |
-| Total pages | [Whole number](../../../value-types.md#INTEGER)                     | How many pages there are in all. May be empty.                                                 |
 
 ### Get Melonly CAD unit {#melonly-get-cad-unit}
 
 Reads one unit of the dispatch system. Found is false when Melonly has no such entry, and everything else is then empty.
 
-**Inputs**
-
-| Name       | Type                                            | Required | Details                                                                                                 |
-| ---------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING)          | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Unit ID    | [Whole number](../../../value-types.md#INTEGER) | Yes      | The ID of the unit, a number. Get it from List Melonly CAD units.                                       |
-
-**Outputs**
-
-| Name             | Type                                            | Details                                                                                                                                                                                                            |
-| ---------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Found            | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether Melonly has this entry. When not, everything else is empty.                                                                                                                                                |
-| ID               | [Whole number](../../../value-types.md#INTEGER) | The ID of the unit, a number. May be empty.                                                                                                                                                                        |
-| Server ID        | [ID](../../../value-types.md#ID)                | The Melonly server it belongs to. May be empty.                                                                                                                                                                    |
-| User ID          | [ID](../../../value-types.md#ID)                | The user who plays the unit. May be empty.                                                                                                                                                                         |
-| Agency           | [Text](../../../value-types.md#STRING)          | The agency of the unit. May be empty.                                                                                                                                                                              |
-| Callsign         | [Text](../../../value-types.md#STRING)          | The number or callsign of the unit. May be empty.                                                                                                                                                                  |
-| Panic            | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether the unit has a panic active. May be empty.                                                                                                                                                                 |
-| Status           | [Whole number](../../../value-types.md#INTEGER) | The status of the unit. A number code. Melonly does not document what the numbers mean. May be empty.                                                                                                              |
-| Name             | [Text](../../../value-types.md#STRING)          | The name of the unit. May be empty.                                                                                                                                                                                |
-| Rank             | [Text](../../../value-types.md#STRING)          | The rank of the unit. May be empty.                                                                                                                                                                                |
-| Subdivision      | [Text](../../../value-types.md#STRING)          | The subdivision of the unit. May be empty.                                                                                                                                                                         |
-| Location         | [Text](../../../value-types.md#STRING)          | The location of the unit as text. May be empty.                                                                                                                                                                    |
-| Custom status ID | [Text](../../../value-types.md#STRING)          | The custom status of the unit. May be empty.                                                                                                                                                                       |
-| Raw JSON         | [Text](../../../value-types.md#STRING)          | The whole answer as JSON text, so you can read the items and the position data. Cut at 60000 characters with a marker; a cut value is no longer valid JSON. Very large numbers may be shown rounded. May be empty. |
-
 ### Get Roblox account of a Discord user {#melonly-get-roblox-by-discord}
 
 Reads the Roblox account that a Discord user linked in Melonly. Use it to find out who a Discord member is in the game. Found is false when Melonly has no such entry, and everything else is then empty.
-
-**Inputs**
-
-| Name       | Type                                            | Required | Details                                                                                                 |
-| ---------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING)          | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Discord ID | [Discord ID](../../../value-types.md#SNOWFLAKE) | Yes      | The Discord ID of the person.                                                                           |
-
-**Outputs**
-
-| Name                      | Type                                            | Details                                                                                                                              |
-| ------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| Found                     | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether Melonly has this entry. When not, everything else is empty.                                                                  |
-| User ID                   | [ID](../../../value-types.md#ID)                | The Melonly user ID of the person. May be empty.                                                                                     |
-| Roblox ID                 | [ID](../../../value-types.md#ID)                | The Roblox user ID of the linked account. May be empty.                                                                              |
-| Created at                | [Whole number](../../../value-types.md#INTEGER) | When the link was created. A Unix timestamp. Melonly does not say whether it counts seconds or milliseconds. May be empty.           |
-| Last updated at           | [Whole number](../../../value-types.md#INTEGER) | When the link was last refreshed. A Unix timestamp. Melonly does not say whether it counts seconds or milliseconds. May be empty.    |
-| Roblox name               | [Text](../../../value-types.md#STRING)          | The Roblox username. May be empty.                                                                                                   |
-| Nickname                  | [Text](../../../value-types.md#STRING)          | The nickname of the account. May be empty.                                                                                           |
-| Preferred username        | [Text](../../../value-types.md#STRING)          | The preferred username of the account. May be empty.                                                                                 |
-| Profile link              | [Text](../../../value-types.md#STRING)          | The link to the Roblox profile. May be empty.                                                                                        |
-| Headshot image            | [Text](../../../value-types.md#STRING)          | The link to the headshot image. May be empty.                                                                                        |
-| Roblox account created at | [Whole number](../../../value-types.md#INTEGER) | When the Roblox account was created. A Unix timestamp. Melonly does not say whether it counts seconds or milliseconds. May be empty. |
 
 ### Get Discord account of a Roblox user {#melonly-get-discord-by-roblox}
 
 Reads the Discord account linked to a Roblox user in Melonly. Use it to find the Discord member behind a player. Found is false when Melonly has no such entry, and everything else is then empty.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                 |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Roblox ID  | [ID](../../../value-types.md#ID)       | Yes      | The Roblox user ID, the number in the link of the Roblox profile.                                       |
-
-**Outputs**
-
-| Name       | Type                                            | Details                                                             |
-| ---------- | ----------------------------------------------- | ------------------------------------------------------------------- |
-| Found      | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether Melonly has this entry. When not, everything else is empty. |
-| Discord ID | [Discord ID](../../../value-types.md#SNOWFLAKE) | The Discord ID linked to the Roblox account. May be empty.          |
-| User ID    | [ID](../../../value-types.md#ID)                | The Melonly user ID, when Melonly has one. May be empty.            |
-
 ### List Melonly tokens {#melonly-list-tokens}
 
 Lists the API tokens of the Melonly server with name, status and expiry. The token secrets are never returned by this action.
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                 |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-
-**Outputs**
-
-| Name   | Type                                                               | Details                   |
-| ------ | ------------------------------------------------------------------ | ------------------------- |
-| Tokens | List of [Melonly API token](../../../value-types.md#melonly-Token) | All tokens of the server. |
 
 ### Create Melonly token {#melonly-create-token}
 
 Creates a new API token for the Melonly server and returns its secret once. This acts on the API tokens of your server: anyone with the new token can read your server data and manage tokens. Give it a short expiry when you can.
 
-**Inputs**
-
-| Name            | Type                                            | Required | Details                                                                                                                                               |
-| --------------- | ----------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection      | [Text](../../../value-types.md#STRING)          | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters.                                               |
-| Name            | [Text](../../../value-types.md#STRING)          | Yes      | The name of the new token, so you can recognize it in Melonly.                                                                                        |
-| Expires in days | [Whole number](../../../value-types.md#INTEGER) | No       | After how many days the token stops working. The spec marks it optional; Melonly does not document what an empty value means. Empty: nothing is sent. |
-
-**Outputs**
-
-| Name       | Type                                            | Details                                                                                                                     |
-| ---------- | ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| ID         | [ID](../../../value-types.md#ID)                | The ID of the token.                                                                                                        |
-| Server ID  | [ID](../../../value-types.md#ID)                | The Melonly server it belongs to.                                                                                           |
-| Name       | [Text](../../../value-types.md#STRING)          | The name of the token.                                                                                                      |
-| Token      | [Text](../../../value-types.md#STRING)          | The new token. Melonly shows it only once, so store it right away and treat it like a password: never post it in a channel. |
-| Active     | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether the token still works.                                                                                              |
-| Created at | [Whole number](../../../value-types.md#INTEGER) | When the token was created. A Unix timestamp. Melonly does not say whether it counts seconds or milliseconds.               |
-| Expires at | [Whole number](../../../value-types.md#INTEGER) | When the token expires. A Unix timestamp. Melonly does not say whether it counts seconds or milliseconds. May be empty.     |
-| Message    | [Text](../../../value-types.md#STRING)          | What Melonly answered.                                                                                                      |
-
 ### Get current Melonly token {#melonly-get-current-token}
 
 Reads which server and token the connection uses. It is a cheap way to test the connection.
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                 |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-
-**Outputs**
-
-| Name       | Type                                   | Details                                  |
-| ---------- | -------------------------------------- | ---------------------------------------- |
-| Server ID  | [ID](../../../value-types.md#ID)       | The Melonly server of the token.         |
-| Token ID   | [ID](../../../value-types.md#ID)       | The ID of the token the connection uses. |
-| Token name | [Text](../../../value-types.md#STRING) | The name of the token.                   |
 
 ### Deactivate Melonly token {#melonly-deactivate-token}
 
 Destructive: Deactivates one API token of the Melonly server, so it stops working. This acts on the API tokens of your server: deactivating the token this connection uses locks the connection out.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                 |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Token ID   | [ID](../../../value-types.md#ID)       | Yes      | The ID of the token. Get it from List Melonly tokens.                                                   |
-
-**Outputs**
-
-| Name    | Type                                   | Details                |
-| ------- | -------------------------------------- | ---------------------- |
-| Message | [Text](../../../value-types.md#STRING) | What Melonly answered. |
-
 ### Get Melonly request limit {#melonly-get-rate-limit}
 
 Reads how many of the monthly API requests the Melonly server has used. The Free plan allows 100 per month, Melonly Plus is unlimited. Use the server ID from Get Melonly server info.
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                 |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Melonly connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Server ID  | [ID](../../../value-types.md#ID)       | Yes      | The ID of the Melonly server. Get it from Get Melonly server info.                                      |
-
-**Outputs**
-
-| Name                | Type                                            | Details                                        |
-| ------------------- | ----------------------------------------------- | ---------------------------------------------- |
-| Server ID           | [ID](../../../value-types.md#ID)                | The Melonly server.                            |
-| Used                | [Whole number](../../../value-types.md#INTEGER) | How many requests were used this month.        |
-| Limit               | [Whole number](../../../value-types.md#INTEGER) | How many requests the plan allows per month.   |
-| Remaining           | [Whole number](../../../value-types.md#INTEGER) | How many requests are left this month.         |
-| Hours until reset   | [Decimal number](../../../value-types.md#FLOAT) | How many hours until the count starts again.   |
-| Minutes until reset | [Whole number](../../../value-types.md#INTEGER) | How many minutes until the count starts again. |

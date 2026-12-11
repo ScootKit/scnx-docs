@@ -13,2672 +13,486 @@ Read and manage Twitch: users, streams, channels, clips, chat, moderation, chann
 
 Looks up a Twitch account by its login name or its Twitch ID. With neither, it reads the connected account.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                        |
-| ---------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.         |
-| Login name | [Text](../../../value-types.md#STRING) | No       | The name in the channel address, for example twitchdev for twitch.tv/twitchdev. Maximum length: 25 characters. |
-| Twitch ID  | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of the account. Use this or the login name, not both.                                            |
-
-**Outputs**
-
-| Name            | Type                                              | Details                                                                 |
-| --------------- | ------------------------------------------------- | ----------------------------------------------------------------------- |
-| Found           | [Yes/No](../../../value-types.md#BOOLEAN)         | Whether the account exists. When it does not, everything else is empty. |
-| Twitch ID       | [ID](../../../value-types.md#ID)                  | The Twitch ID of the account. May be empty.                             |
-| Login name      | [Text](../../../value-types.md#STRING)            | The login name in lowercase. May be empty.                              |
-| Display name    | [Text](../../../value-types.md#STRING)            | The name Twitch shows. May be empty.                                    |
-| About           | [Text](../../../value-types.md#STRING)            | The channel description. May be empty.                                  |
-| Profile picture | [URL](../../../value-types.md#URL)                | The profile picture of the account. May be empty.                       |
-| Partner status  | [Text](../../../value-types.md#STRING)            | partner, affiliate, or empty text for other channels. May be empty.     |
-| Created at      | [Date and time](../../../value-types.md#DATETIME) | When the account was created. May be empty.                             |
-
 ### Get stream {#twitch-get-stream}
 
 Checks whether a channel is live and reads its stream. Fill in exactly one of the login name, the Twitch ID or a game ID. With a game ID it reads the live stream with the most viewers in that game. When there is no live stream, everything but "Is live" is empty.
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------ |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Login name | [Text](../../../value-types.md#STRING) | No       | The login name of the channel, for example twitchdev. Maximum length: 25 characters.                   |
-| Twitch ID  | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of the channel. Use this instead of the login name.                                      |
-| Game ID    | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of a game or category. Get it with "Search Twitch categories".                           |
-
-**Outputs**
-
-| Name       | Type                                              | Details                                                   |
-| ---------- | ------------------------------------------------- | --------------------------------------------------------- |
-| Is live    | [Yes/No](../../../value-types.md#BOOLEAN)         | Whether the channel is live right now.                    |
-| Title      | [Text](../../../value-types.md#STRING)            | The title of the stream. May be empty.                    |
-| Game       | [Text](../../../value-types.md#STRING)            | The game or category being streamed. May be empty.        |
-| Viewers    | [Whole number](../../../value-types.md#INTEGER)   | How many people are watching. May be empty.               |
-| Live since | [Date and time](../../../value-types.md#DATETIME) | When the stream started. May be empty.                    |
-| Language   | [Text](../../../value-types.md#STRING)            | The language of the stream, for example en. May be empty. |
-| Twitch ID  | [ID](../../../value-types.md#ID)                  | The Twitch ID of the channel that is live. May be empty.  |
-| Login name | [Text](../../../value-types.md#STRING)            | The login name of the channel that is live. May be empty. |
 
 ### Get channel info {#twitch-get-channel-info}
 
 Reads the title, game and tags of a channel by its Twitch ID.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                       |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.        |
-| Twitch ID  | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account. |
-
-**Outputs**
-
-| Name         | Type                                           | Details                                                                 |
-| ------------ | ---------------------------------------------- | ----------------------------------------------------------------------- |
-| Found        | [Yes/No](../../../value-types.md#BOOLEAN)      | Whether the channel exists. When it does not, everything else is empty. |
-| Display name | [Text](../../../value-types.md#STRING)         | The name Twitch shows. May be empty.                                    |
-| Login name   | [Text](../../../value-types.md#STRING)         | The login name of the channel. May be empty.                            |
-| Language     | [Text](../../../value-types.md#STRING)         | The language of the channel, for example en. May be empty.              |
-| Game         | [Text](../../../value-types.md#STRING)         | The game or category of the current or last stream. May be empty.       |
-| Title        | [Text](../../../value-types.md#STRING)         | The title of the current or last stream. May be empty.                  |
-| Tags         | List of [Text](../../../value-types.md#STRING) | The tags of the channel. May be empty.                                  |
-
 ### Get latest clips {#twitch-get-latest-clips}
 
 Gets the clips of a channel or of a game made in the week after a time, most viewed first, or one clip by its ID. Fill in exactly one of the channel, the game ID and the clip ID; when all three are empty, it reads the connected Twitch account. Set the time to 7 days ago for this week's clips.
-
-**Inputs**
-
-| Name             | Type                                              | Required | Details                                                                                                                |
-| ---------------- | ------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Connection       | [Text](../../../value-types.md#STRING)            | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                 |
-| Twitch ID        | [ID](../../../value-types.md#ID)                  | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account.          |
-| Made after       | [Date and time](../../../value-types.md#DATETIME) | No       | Start of the week to read clips from. Empty: the most viewed clips of all time.                                        |
-| How many         | [Whole number](../../../value-types.md#INTEGER)   | No       | How many clips to get, 1 to 100. Value: 1 to 100. Default: `5`.                                                        |
-| Made before      | [Date and time](../../../value-types.md#DATETIME) | No       | End of the time window. Empty: one week after the start.                                                               |
-| Next page cursor | [Text](../../../value-types.md#STRING)            | No       | The "Next page cursor" output of the previous call. Empty: the first page. Maximum length: 500 characters.             |
-| Game ID          | [ID](../../../value-types.md#ID)                  | No       | The Twitch ID of a game or category, to get its clips instead of a channel's. Get it with "Search Twitch categories".  |
-| Clip ID          | [ID](../../../value-types.md#ID)                  | No       | The ID of one clip, for example the "Clip ID" that "Create Twitch clip" returns. Leave the time and page inputs empty. |
-
-**Outputs**
-
-| Name             | Type                                                       | Details                                                                                     |
-| ---------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| Clips            | List of [Twitch clip](../../../value-types.md#twitch-Clip) | The clips, most viewed first.                                                               |
-| Next page cursor | [Text](../../../value-types.md#STRING)                     | Pass this as the cursor of the next call to get more. Empty on the last page. May be empty. |
 
 ### Get subscriber count {#twitch-get-subscriber-count}
 
 Reads how many people subscribe to your channel. Only works for the channel whose Twitch account is connected.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------ |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Twitch ID  | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of your channel. Leave empty to use the connected Twitch account.                        |
-
-**Outputs**
-
-| Name              | Type                                            | Details                                                                           |
-| ----------------- | ----------------------------------------------- | --------------------------------------------------------------------------------- |
-| Subscribers       | [Whole number](../../../value-types.md#INTEGER) | How many people subscribe.                                                        |
-| Subscriber points | [Whole number](../../../value-types.md#INTEGER) | Points from all subscriptions: tier 1 counts 1, tier 2 counts 2, tier 3 counts 6. |
-
 ### Get Twitch schedule {#twitch-get-stream-schedule}
 
 Reads the planned broadcasts of a channel, with the start, end, title and category of each. A channel without a schedule gives empty outputs.
-
-**Inputs**
-
-| Name             | Type                                              | Required | Details                                                                                                       |
-| ---------------- | ------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------- |
-| Connection       | [Text](../../../value-types.md#STRING)            | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.        |
-| Twitch ID        | [ID](../../../value-types.md#ID)                  | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account. |
-| Segment ID       | [ID](../../../value-types.md#ID)                  | No       | The ID of one segment to get. Empty: all upcoming segments.                                                   |
-| Starting from    | [Date and time](../../../value-types.md#DATETIME) | No       | Only segments from this time on. Empty: from now.                                                             |
-| How many         | [Whole number](../../../value-types.md#INTEGER)   | No       | How many segments to get, 1 to 25. Value: 1 to 25.                                                            |
-| Next page cursor | [Text](../../../value-types.md#STRING)            | No       | The "Next page cursor" output of the previous call. Empty: the first page. Maximum length: 500 characters.    |
-
-**Outputs**
-
-| Name             | Type                                                                              | Details                                                                                     |
-| ---------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| Channel name     | [Text](../../../value-types.md#STRING)                                            | The name Twitch shows for the channel. May be empty.                                        |
-| Segments         | List of [Twitch schedule segment](../../../value-types.md#twitch-ScheduleSegment) | The planned broadcasts, soonest first. May be empty.                                        |
-| Vacation start   | [Date and time](../../../value-types.md#DATETIME)                                 | When the vacation starts. Empty without a vacation. May be empty.                           |
-| Vacation end     | [Date and time](../../../value-types.md#DATETIME)                                 | When the vacation ends. Empty without a vacation. May be empty.                             |
-| Next page cursor | [Text](../../../value-types.md#STRING)                                            | Pass this as the cursor of the next call to get more. Empty on the last page. May be empty. |
 
 ### Add Twitch schedule segment {#twitch-create-schedule-segment}
 
 Adds a planned broadcast to the schedule of the connected channel. Only partners and affiliates may add a single broadcast that does not repeat.
 
-**Inputs**
-
-| Name              | Type                                              | Required | Details                                                                                                                                 |
-| ----------------- | ------------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection        | [Text](../../../value-types.md#STRING)            | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                  |
-| Twitch ID         | [ID](../../../value-types.md#ID)                  | No       | The Twitch ID of the channel that owns the schedule. It must be the connected account. Leave empty to use the connected Twitch account. |
-| Start             | [Date and time](../../../value-types.md#DATETIME) | Yes      | When the broadcast starts.                                                                                                              |
-| Time zone         | [Text](../../../value-types.md#STRING)            | Yes      | The time zone of the start time, for example America/New_York. Use a name from the IANA list. Maximum length: 64 characters.            |
-| Length in minutes | [Text](../../../value-types.md#STRING)            | Yes      | How long the broadcast runs, in whole minutes from 30 to 1380. Maximum length: 4 characters.                                            |
-| Repeats weekly    | [Yes/No](../../../value-types.md#BOOLEAN)         | No       | True repeats the broadcast every week. Empty: Twitch decides.                                                                           |
-| Category ID       | [ID](../../../value-types.md#ID)                  | No       | The ID of the game or category. Get it with "Search Twitch categories".                                                                 |
-| Title             | [Text](../../../value-types.md#STRING)            | No       | The title of the broadcast, at most 140 characters. Maximum length: 140 characters.                                                     |
-
-**Outputs**
-
-| Name       | Type                                              | Details                                       |
-| ---------- | ------------------------------------------------- | --------------------------------------------- |
-| Segment ID | [ID](../../../value-types.md#ID)                  | The ID of the schedule segment. May be empty. |
-| Start      | [Date and time](../../../value-types.md#DATETIME) | When the segment starts. May be empty.        |
-| End        | [Date and time](../../../value-types.md#DATETIME) | When the segment ends. May be empty.          |
-| Title      | [Text](../../../value-types.md#STRING)            | The title of the segment. May be empty.       |
-
 ### Change Twitch schedule segment {#twitch-update-schedule-segment}
 
 Changes a planned broadcast of the connected channel. Empty inputs stay as they are. Setting "Canceled" to true cancels this occurrence.
-
-**Inputs**
-
-| Name              | Type                                              | Required | Details                                                                                                                                 |
-| ----------------- | ------------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection        | [Text](../../../value-types.md#STRING)            | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                  |
-| Twitch ID         | [ID](../../../value-types.md#ID)                  | No       | The Twitch ID of the channel that owns the schedule. It must be the connected account. Leave empty to use the connected Twitch account. |
-| Segment ID        | [ID](../../../value-types.md#ID)                  | Yes      | The ID of the schedule segment. Get it with "Get Twitch schedule".                                                                      |
-| Start             | [Date and time](../../../value-types.md#DATETIME) | No       | The new start. Empty: unchanged.                                                                                                        |
-| Length in minutes | [Text](../../../value-types.md#STRING)            | No       | The new length in whole minutes from 30 to 1380. Empty: unchanged. Maximum length: 4 characters.                                        |
-| Category ID       | [ID](../../../value-types.md#ID)                  | No       | The ID of the new game or category. Empty: unchanged.                                                                                   |
-| Title             | [Text](../../../value-types.md#STRING)            | No       | The new title, at most 140 characters. Empty: unchanged. Maximum length: 140 characters.                                                |
-| Canceled          | [Yes/No](../../../value-types.md#BOOLEAN)         | No       | True cancels this broadcast, false brings it back. Empty: unchanged.                                                                    |
-| Time zone         | [Text](../../../value-types.md#STRING)            | No       | The new time zone, for example Europe/Berlin. Empty: unchanged. Maximum length: 64 characters.                                          |
-
-**Outputs**
-
-| Name       | Type                                              | Details                                       |
-| ---------- | ------------------------------------------------- | --------------------------------------------- |
-| Segment ID | [ID](../../../value-types.md#ID)                  | The ID of the schedule segment. May be empty. |
-| Start      | [Date and time](../../../value-types.md#DATETIME) | When the segment starts. May be empty.        |
-| End        | [Date and time](../../../value-types.md#DATETIME) | When the segment ends. May be empty.          |
-| Title      | [Text](../../../value-types.md#STRING)            | The title of the segment. May be empty.       |
 
 ### Create Twitch clip {#twitch-create-clip}
 
 Makes a clip of a live stream. By default Twitch publishes up to the last 30 seconds. The clip is made in the background: it can take a short time to exist, and Twitch counts the call as failed when the clip is still missing after 60 seconds. To check that it exists, use "Get latest clips" with the Clip ID.
 
-**Inputs**
-
-| Name              | Type                                            | Required | Details                                                                                                       |
-| ----------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------- |
-| Connection        | [Text](../../../value-types.md#STRING)          | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.        |
-| Twitch ID         | [ID](../../../value-types.md#ID)                | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account. |
-| Title             | [Text](../../../value-types.md#STRING)          | No       | The title of the clip. Empty: Twitch picks one. Maximum length: 140 characters.                               |
-| Length in seconds | [Whole number](../../../value-types.md#INTEGER) | No       | How long the clip is, 5 to 60 seconds. Empty: 30. Value: 5 to 60.                                             |
-
-**Outputs**
-
-| Name      | Type                               | Details                                                                                            |
-| --------- | ---------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Clip ID   | [ID](../../../value-types.md#ID)   | The ID of the new clip. The address is https://clips.twitch.tv/ followed by this ID. May be empty. |
-| Edit link | [URL](../../../value-types.md#URL) | The address where the creator can change the clip. May be empty.                                   |
-
 ### Send Twitch chat message {#twitch-send-chat-message}
 
 Sends a message to the chat of a channel as the connected account. Twitch can accept the call and still hold the message back (for example for AutoMod): check "Was sent".
-
-**Inputs**
-
-| Name                | Type                                      | Required | Details                                                                                                                                                                                        |
-| ------------------- | ----------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection          | [Text](../../../value-types.md#STRING)    | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                         |
-| Twitch ID           | [ID](../../../value-types.md#ID)          | No       | The Twitch ID of the channel whose chat gets the message. Leave empty to use the connected Twitch account.                                                                                     |
-| Sender ID           | [ID](../../../value-types.md#ID)          | No       | The Twitch ID of the sender. It must be the connected account. Leave empty to use the connected Twitch account.                                                                                |
-| Message             | [Text](../../../value-types.md#STRING)    | Yes      | The message, at most 500 characters. Write an emote by its name. Maximum length: 500 characters.                                                                                               |
-| Pin message         | [Yes/No](../../../value-types.md#BOOLEAN) | No       | True pins the message right after it is sent. It also needs the permission to manage chat messages, the sender must be the broadcaster or a moderator, and it cannot be combined with a reply. |
-| Reply to message ID | [ID](../../../value-types.md#ID)          | No       | The ID of the chat message to reply to. Empty: a normal message.                                                                                                                               |
-
-**Outputs**
-
-| Name                    | Type                                      | Details                                                                               |
-| ----------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------- |
-| Message ID              | [ID](../../../value-types.md#ID)          | The ID of the message. May be empty.                                                  |
-| Was sent                | [Yes/No](../../../value-types.md#BOOLEAN) | Whether the message went into the chat. False when Twitch held it back. May be empty. |
-| Reason it was held back | [Text](../../../value-types.md#STRING)    | Why Twitch did not send the message. Empty when it was sent. May be empty.            |
 
 ### Get Twitch extension analytics {#twitch-get-extension-analytics}
 
 Gets an analytics report for one or more extensions. The response contains the URLs used to download the reports (CSV files). Learn More
 
-**Inputs**
-
-| Name         | Type                                              | Required | Details                                                                                                                                                                                                                                                                        |
-| ------------ | ------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Connection   | [Text](../../../value-types.md#STRING)            | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                                                                                                         |
-| Extension id | [ID](../../../value-types.md#ID)                  | No       | The extension's client ID. If specified, the response contains a report for the specified extension. If not specified, the response includes a report for each extension that the authenticated user owns.                                                                     |
-| Type         | [Text](../../../value-types.md#STRING)            | No       | The type of analytics report to get. Possible values are: overview_v2. Allowed values: `overview_v2`.                                                                                                                                                                          |
-| Started at   | [Date and time](../../../value-types.md#DATETIME) | No       | The reporting window's start date, in RFC3339 format. Set the time portion to zeroes (for example, 2021-10-22T00:00:00Z). The start date must be on or after January 31, 2018. If you specify an earlier date, the API ignores it and uses January 31, 2018.                   |
-| Ended at     | [Date and time](../../../value-types.md#DATETIME) | No       | The reporting window's end date, in RFC3339 format. Set the time portion to zeroes (for example, 2021-10-27T00:00:00Z). The report is inclusive of the end date. Specify an end date only if you provide a start date.                                                         |
-| First        | [Whole number](../../../value-types.md#INTEGER)   | No       | The maximum number of report URLs to return per page in the response. The minimum page size is 1 URL per page and the maximum is 100 URLs per page. The default is 20. NOTE: While you may specify a maximum value of 100, the response will contain at most 20 URLs per page. |
-| After        | [Text](../../../value-types.md#STRING)            | No       | The cursor used to get the next page of results. The Pagination object in the response contains the cursor's value. Read More This parameter is ignored if the extension_id parameter is set.                                                                                  |
-
-**Outputs**
-
-| Name              | Type                                                                                 | Details                                                                                                                                                                                                                                                                                                             |
-| ----------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Data              | List of [Twitch extension report](../../../value-types.md#twitch-ExtensionAnalytics) | A list of reports. The reports are returned in no particular order; however, the data within each report is in ascending order by date (newest first). The report contains one row of data per day of the reporting window; the report contains rows for only those days that the extension was used. May be empty. |
-| Pagination cursor | [Text](../../../value-types.md#STRING)                                               | The cursor used to get the next page of results. Use the cursor to set the request's after query parameter. May be empty.                                                                                                                                                                                           |
-| Raw JSON          | [Text](../../../value-types.md#STRING)                                               | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty.                                                                                                                                                          |
-
 ### Get Twitch game analytics {#twitch-get-game-analytics}
 
 Gets an analytics report for one or more games. The response contains the URLs used to download the reports (CSV files). Learn more
-
-**Inputs**
-
-| Name       | Type                                              | Required | Details                                                                                                                                                                                                                                                                        |
-| ---------- | ------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Connection | [Text](../../../value-types.md#STRING)            | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                                                                                                         |
-| Game id    | [ID](../../../value-types.md#ID)                  | No       | The game's client ID. If specified, the response contains a report for the specified game. If not specified, the response includes a report for each of the authenticated user's games.                                                                                        |
-| Type       | [Text](../../../value-types.md#STRING)            | No       | The type of analytics report to get. Possible values are: overview_v2. Allowed values: `overview_v2`.                                                                                                                                                                          |
-| Started at | [Date and time](../../../value-types.md#DATETIME) | No       | The reporting window's start date, in RFC3339 format. Set the time portion to zeroes (for example, 2021-10-22T00:00:00Z). If you specify a start date, you must specify an end date. The start date must be within one year of today's date.                                   |
-| Ended at   | [Date and time](../../../value-types.md#DATETIME) | No       | The reporting window's end date, in RFC3339 format. Set the time portion to zeroes (for example, 2021-10-22T00:00:00Z). The report is inclusive of the end date. Specify an end date only if you provide a start date.                                                         |
-| First      | [Whole number](../../../value-types.md#INTEGER)   | No       | The maximum number of report URLs to return per page in the response. The minimum page size is 1 URL per page and the maximum is 100 URLs per page. The default is 20. NOTE: While you may specify a maximum value of 100, the response will contain at most 20 URLs per page. |
-| After      | [Text](../../../value-types.md#STRING)            | No       | The cursor used to get the next page of results. The Pagination object in the response contains the cursor's value. Read More This parameter is ignored if game_id parameter is set.                                                                                           |
-
-**Outputs**
-
-| Name              | Type                                                                       | Details                                                                                                                                                                                                                                                                                                        |
-| ----------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Data              | List of [Twitch game report](../../../value-types.md#twitch-GameAnalytics) | A list of reports. The reports are returned in no particular order; however, the data within each report is in ascending order by date (newest first). The report contains one row of data per day of the reporting window; the report contains rows for only those days that the game was used. May be empty. |
-| Pagination cursor | [Text](../../../value-types.md#STRING)                                     | The cursor used to get the next page of results. Use the cursor to set the request's after query parameter. May be empty.                                                                                                                                                                                      |
-| Raw JSON          | [Text](../../../value-types.md#STRING)                                     | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty.                                                                                                                                                     |
 
 ### Get Twitch cheermotes {#twitch-get-cheermotes}
 
 Gets a list of Cheermotes that users can use to cheer Bits in any Bits-enabled channel's chat room. Cheermotes are animated emotes that viewers can assign Bits to.
 
-**Inputs**
-
-| Name           | Type                                   | Required | Details                                                                                                                                                                                                                                                                       |
-| -------------- | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection     | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                                                                                                        |
-| Broadcaster id | [ID](../../../value-types.md#ID)       | No       | The ID of the broadcaster whose custom Cheermotes you want to get. Specify the broadcaster's ID if you want to include the broadcaster's Cheermotes in the response (not all broadcasters upload Cheermotes). If not specified, the response contains only global Cheermotes. |
-
-**Outputs**
-
-| Name     | Type                                                                 | Details                                                                                                                                                    |
-| -------- | -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Data     | List of [Twitch cheermote](../../../value-types.md#twitch-Cheermote) | The list of Cheermotes. The list is in ascending order by the 'order' field's value. May be empty.                                                         |
-| Raw JSON | [Text](../../../value-types.md#STRING)                               | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Get Twitch custom Power-ups {#twitch-get-custom-power-ups}
 
 Gets the custom Power-ups that a channel created. A channel may offer a maximum of 50 custom Power-ups, enabled and disabled together.
-
-**Inputs**
-
-| Name           | Type                                   | Required | Details                                                                                                                    |
-| -------------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------- |
-| Connection     | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                     |
-| Broadcaster id | [ID](../../../value-types.md#ID)       | No       | The ID of the broadcaster whose custom Power-ups you want to get. This ID must match the user ID found in the OAuth token. |
-| Power-up ID    | [Text](../../../value-types.md#STRING) | No       | The ID of one Power-up to get. Empty: all. Maximum length: 500 characters.                                                 |
-
-**Outputs**
-
-| Name     | Type                                                                                  | Details                                                                                                                                                    |
-| -------- | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Data     | List of [Twitch custom power-up](../../../value-types.md#twitch-GetCustomPowerUpData) | A list of custom Power-ups. The list is in ascending order by 'id'. If the broadcaster hasn't created custom Power-ups, the list is empty. May be empty.   |
-| Raw JSON | [Text](../../../value-types.md#STRING)                                                | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Get Twitch bits leaderboard {#twitch-get-bits-leaderboard}
 
 Gets the users who cheered the most Bits in the connected channel, best first.
 
-**Inputs**
-
-| Name         | Type                                              | Required | Details                                                                                                      |
-| ------------ | ------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------ |
-| Connection   | [Text](../../../value-types.md#STRING)            | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.       |
-| How many     | [Whole number](../../../value-types.md#INTEGER)   | No       | How many to get per page. Empty: the Twitch default.                                                         |
-| Period       | [Text](../../../value-types.md#STRING)            | No       | day, week, month, year or all. Empty: Twitch default. Allowed values: `day`, `week`, `month`, `year`, `all`. |
-| Period start | [Date and time](../../../value-types.md#DATETIME) | No       | The start of the period. Only together with a period.                                                        |
-| User ID      | [ID](../../../value-types.md#ID)                  | No       | A user to find in the leaderboard. Empty: the top leaders.                                                   |
-
-**Outputs**
-
-| Name         | Type                                                                               | Details                                                                                                                                                    |
-| ------------ | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Leaders      | List of [Twitch leaderboard entry](../../../value-types.md#twitch-BitsLeaderboard) | The users in rank order. May be empty.                                                                                                                     |
-| Period start | [Text](../../../value-types.md#STRING)                                             | The start of the reporting period. Empty when no start was given. May be empty.                                                                            |
-| Period end   | [Text](../../../value-types.md#STRING)                                             | The end of the reporting period. Empty when no start was given. May be empty.                                                                              |
-| Total        | [Whole number](../../../value-types.md#INTEGER)                                    | How many there are in all, not only on this page. May be empty.                                                                                            |
-| Raw JSON     | [Text](../../../value-types.md#STRING)                                             | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Get Twitch rewards {#twitch-get-rewards}
 
 Gets the custom rewards of the connected channel. Switch on "Only rewards this app made" to leave out the rest.
-
-**Inputs**
-
-| Name                       | Type                                      | Required | Details                                                                                                       |
-| -------------------------- | ----------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------- |
-| Connection                 | [Text](../../../value-types.md#STRING)    | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.        |
-| Twitch ID                  | [ID](../../../value-types.md#ID)          | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account. |
-| Reward ID                  | [Text](../../../value-types.md#STRING)    | No       | The ID of one reward. Empty: all rewards. Maximum length: 500 characters.                                     |
-| Only rewards this app made | [Yes/No](../../../value-types.md#BOOLEAN) | No       | True returns only the rewards that this app created and can change. Empty: all rewards.                       |
-
-**Outputs**
-
-| Name     | Type                                                                 | Details                                                                                                                                                    |
-| -------- | -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Rewards  | List of [Twitch reward](../../../value-types.md#twitch-CustomReward) | The custom rewards. May be empty.                                                                                                                          |
-| Raw JSON | [Text](../../../value-types.md#STRING)                               | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Create Twitch reward {#twitch-create-reward}
 
 Creates a custom reward that viewers can redeem with channel points in the connected channel. A channel can have up to 50 custom rewards.
 
-**Inputs**
-
-| Name                   | Type                                            | Required | Details                                                                                                       |
-| ---------------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------- |
-| Connection             | [Text](../../../value-types.md#STRING)          | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.        |
-| Title                  | [Text](../../../value-types.md#STRING)          | Yes      | The title of the reward, at most 45 characters. It must be unique among the rewards of the channel.           |
-| Cost in channel points | [Whole number](../../../value-types.md#INTEGER) | Yes      | How many channel points the reward costs, at least 1.                                                         |
-| Twitch ID              | [ID](../../../value-types.md#ID)                | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account. |
-| Prompt                 | [Text](../../../value-types.md#STRING)          | No       | The text viewers see when they redeem the reward, or ask them to fill in.                                     |
-| Enabled                | [Yes/No](../../../value-types.md#BOOLEAN)       | No       | Whether viewers can redeem the reward. Empty: Twitch default.                                                 |
-| Background color       | [Text](../../../value-types.md#STRING)          | No       | The color of the reward as a hex code such as #9146FF.                                                        |
-| Ask for text           | [Yes/No](../../../value-types.md#BOOLEAN)       | No       | True makes viewers type a text when they redeem the reward.                                                   |
-| Limit per stream       | [Yes/No](../../../value-types.md#BOOLEAN)       | No       | True limits how often the reward can be redeemed per stream. Set the limit too.                               |
-| Redemptions per stream | [Whole number](../../../value-types.md#INTEGER) | No       | The most redemptions in one stream, when the limit is on.                                                     |
-| Limit per viewer       | [Yes/No](../../../value-types.md#BOOLEAN)       | No       | True limits how often one viewer can redeem the reward per stream. Set the limit too.                         |
-| Redemptions per viewer | [Whole number](../../../value-types.md#INTEGER) | No       | The most redemptions of one viewer in one stream, when the limit is on.                                       |
-| Cooldown               | [Yes/No](../../../value-types.md#BOOLEAN)       | No       | True makes the reward wait between redemptions. Set the cooldown too.                                         |
-| Cooldown in seconds    | [Whole number](../../../value-types.md#INTEGER) | No       | How long the reward waits between redemptions, in seconds, when the cooldown is on.                           |
-| Skip the queue         | [Yes/No](../../../value-types.md#BOOLEAN)       | No       | True marks redemptions as fulfilled right away instead of waiting for you.                                    |
-
-**Outputs**
-
-| Name                   | Type                                            | Details                                                                                                                                                    |
-| ---------------------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                     | [ID](../../../value-types.md#ID)                | The ID. May be empty.                                                                                                                                      |
-| Title                  | [Text](../../../value-types.md#STRING)          | The title. May be empty.                                                                                                                                   |
-| Prompt                 | [Text](../../../value-types.md#STRING)          | The text viewers see when they redeem the reward. May be empty.                                                                                            |
-| Cost in channel points | [Whole number](../../../value-types.md#INTEGER) | How many channel points the reward costs. May be empty.                                                                                                    |
-| Background color       | [Text](../../../value-types.md#STRING)          | The color of the reward as a hex code. May be empty.                                                                                                       |
-| Enabled                | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether viewers can redeem the reward. May be empty.                                                                                                       |
-| Asks for text          | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether viewers type a text when they redeem the reward. May be empty.                                                                                     |
-| Paused                 | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether the reward is paused. May be empty.                                                                                                                |
-| Skips the queue        | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether redemptions count as fulfilled right away. May be empty.                                                                                           |
-| Raw JSON               | [Text](../../../value-types.md#STRING)          | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Delete Twitch reward {#twitch-delete-reward}
 
 Destructive: Deletes a custom reward. Only the app that created the reward can delete it, and its redemptions that are still open are marked as fulfilled. An empty input that names you (channel, moderator, sender) is filled with the connected account, so check what you pass in.
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                       |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.        |
-| Reward ID  | [ID](../../../value-types.md#ID)       | Yes      | The ID of the reward to delete.                                                                               |
-| Twitch ID  | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account. |
-
-**Outputs**
-
-| Name | Type                                      | Details                                                           |
-| ---- | ----------------------------------------- | ----------------------------------------------------------------- |
-| Done | [Yes/No](../../../value-types.md#BOOLEAN) | Whether the call went through. The action fails when it does not. |
 
 ### Update Twitch reward {#twitch-update-reward}
 
 Destructive: Changes a custom reward that this app created. Empty inputs stay as they are. An empty input that names you (channel, moderator, sender) is filled with the connected account, so check what you pass in.
 
-**Inputs**
-
-| Name                   | Type                                            | Required | Details                                                                                                       |
-| ---------------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------- |
-| Connection             | [Text](../../../value-types.md#STRING)          | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.        |
-| Reward ID              | [ID](../../../value-types.md#ID)                | Yes      | The ID of the reward to change.                                                                               |
-| Twitch ID              | [ID](../../../value-types.md#ID)                | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account. |
-| Title                  | [Text](../../../value-types.md#STRING)          | No       | The title.                                                                                                    |
-| Prompt                 | [Text](../../../value-types.md#STRING)          | No       | The text viewers see when they redeem the reward, or ask them to fill in.                                     |
-| Cost in channel points | [Whole number](../../../value-types.md#INTEGER) | No       | How many channel points the reward costs.                                                                     |
-| Background color       | [Text](../../../value-types.md#STRING)          | No       | The color of the reward as a hex code such as #9146FF.                                                        |
-| Enabled                | [Yes/No](../../../value-types.md#BOOLEAN)       | No       | Whether viewers can redeem the reward. Empty: Twitch default.                                                 |
-| Ask for text           | [Yes/No](../../../value-types.md#BOOLEAN)       | No       | True makes viewers type a text when they redeem the reward.                                                   |
-| Limit per stream       | [Yes/No](../../../value-types.md#BOOLEAN)       | No       | True limits how often the reward can be redeemed per stream. Set the limit too.                               |
-| Redemptions per stream | [Whole number](../../../value-types.md#INTEGER) | No       | The most redemptions in one stream, when the limit is on.                                                     |
-| Limit per viewer       | [Yes/No](../../../value-types.md#BOOLEAN)       | No       | True limits how often one viewer can redeem the reward per stream. Set the limit too.                         |
-| Redemptions per viewer | [Whole number](../../../value-types.md#INTEGER) | No       | The most redemptions of one viewer in one stream, when the limit is on.                                       |
-| Cooldown               | [Yes/No](../../../value-types.md#BOOLEAN)       | No       | True makes the reward wait between redemptions. Set the cooldown too.                                         |
-| Cooldown in seconds    | [Whole number](../../../value-types.md#INTEGER) | No       | How long the reward waits between redemptions, in seconds, when the cooldown is on.                           |
-| Paused                 | [Yes/No](../../../value-types.md#BOOLEAN)       | No       | True pauses the reward so it cannot be redeemed for now.                                                      |
-| Skip the queue         | [Yes/No](../../../value-types.md#BOOLEAN)       | No       | True marks redemptions as fulfilled right away instead of waiting for you.                                    |
-
-**Outputs**
-
-| Name                   | Type                                            | Details                                                                                                                                                    |
-| ---------------------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                     | [ID](../../../value-types.md#ID)                | The ID. May be empty.                                                                                                                                      |
-| Title                  | [Text](../../../value-types.md#STRING)          | The title. May be empty.                                                                                                                                   |
-| Prompt                 | [Text](../../../value-types.md#STRING)          | The text viewers see when they redeem the reward. May be empty.                                                                                            |
-| Cost in channel points | [Whole number](../../../value-types.md#INTEGER) | How many channel points the reward costs. May be empty.                                                                                                    |
-| Background color       | [Text](../../../value-types.md#STRING)          | The color of the reward as a hex code. May be empty.                                                                                                       |
-| Enabled                | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether viewers can redeem the reward. May be empty.                                                                                                       |
-| Asks for text          | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether viewers type a text when they redeem the reward. May be empty.                                                                                     |
-| Paused                 | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether the reward is paused. May be empty.                                                                                                                |
-| Skips the queue        | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether redemptions count as fulfilled right away. May be empty.                                                                                           |
-| Raw JSON               | [Text](../../../value-types.md#STRING)          | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Get Twitch redemptions {#twitch-get-redemptions}
 
 Gets the redemptions of a custom reward that this app created. Fill in the status, the redemption ID, or both.
-
-**Inputs**
-
-| Name          | Type                                            | Required | Details                                                                                                                             |
-| ------------- | ----------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Connection    | [Text](../../../value-types.md#STRING)          | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                              |
-| Reward ID     | [ID](../../../value-types.md#ID)                | Yes      | The ID of the custom reward. Get it with "Get Twitch rewards".                                                                      |
-| Twitch ID     | [ID](../../../value-types.md#ID)                | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account.                       |
-| Status        | [Text](../../../value-types.md#STRING)          | No       | CANCELED, FULFILLED or UNFULFILLED. Needed unless you give a redemption ID. Allowed values: `CANCELED`, `FULFILLED`, `UNFULFILLED`. |
-| Redemption ID | [Text](../../../value-types.md#STRING)          | No       | The ID of one redemption. Fill in this or the status. Maximum length: 500 characters.                                               |
-| Order         | [Text](../../../value-types.md#STRING)          | No       | OLDEST or NEWEST. Empty: OLDEST. Allowed values: `OLDEST`, `NEWEST`.                                                                |
-| Page cursor   | [Text](../../../value-types.md#STRING)          | No       | The "Next page cursor" output of the previous call. Empty: the first page.                                                          |
-| How many      | [Whole number](../../../value-types.md#INTEGER) | No       | How many to get per page. Empty: the Twitch default.                                                                                |
-
-**Outputs**
-
-| Name             | Type                                                                               | Details                                                                                                                                                    |
-| ---------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Redemptions      | List of [Twitch redemption](../../../value-types.md#twitch-CustomRewardRedemption) | The redemptions on this page. May be empty.                                                                                                                |
-| Next page cursor | [Text](../../../value-types.md#STRING)                                             | Pass this as the cursor of the next call to get more. Empty on the last page. May be empty.                                                                |
-| Raw JSON         | [Text](../../../value-types.md#STRING)                                             | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Answer Twitch redemption {#twitch-update-redemption}
 
 Destructive: Marks a redemption as fulfilled, or cancels it (Twitch then refunds the channel points). Only an open redemption of a reward that this app created can be changed. An empty input that names you (channel, moderator, sender) is filled with the connected account, so check what you pass in.
 
-**Inputs**
-
-| Name          | Type                                   | Required | Details                                                                                                                  |
-| ------------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Connection    | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                   |
-| Redemption ID | [Text](../../../value-types.md#STRING) | Yes      | The ID of the redemption. Get it with "Get Twitch redemptions". Maximum length: 500 characters.                          |
-| Reward ID     | [ID](../../../value-types.md#ID)       | Yes      | The ID of the custom reward. Get it with "Get Twitch rewards".                                                           |
-| Status        | [Text](../../../value-types.md#STRING) | Yes      | FULFILLED marks it as done, CANCELED cancels it and refunds the channel points. Allowed values: `CANCELED`, `FULFILLED`. |
-| Twitch ID     | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account.            |
-
-**Outputs**
-
-| Name         | Type                                              | Details                                                                                                                                                    |
-| ------------ | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID           | [ID](../../../value-types.md#ID)                  | The ID. May be empty.                                                                                                                                      |
-| User ID      | [ID](../../../value-types.md#ID)                  | The Twitch ID of the user. May be empty.                                                                                                                   |
-| Display name | [Text](../../../value-types.md#STRING)            | The name Twitch shows for the user. May be empty.                                                                                                          |
-| Login name   | [Text](../../../value-types.md#STRING)            | The login name of the user, in lowercase. May be empty.                                                                                                    |
-| Reward ID    | [ID](../../../value-types.md#ID)                  | The ID of the reward. May be empty.                                                                                                                        |
-| Reward title | [Text](../../../value-types.md#STRING)            | The title of the reward. May be empty.                                                                                                                     |
-| Reward cost  | [Whole number](../../../value-types.md#INTEGER)   | What the reward costs in channel points. May be empty.                                                                                                     |
-| Viewer text  | [Text](../../../value-types.md#STRING)            | The text the viewer typed. Empty when none was asked for. May be empty.                                                                                    |
-| Status       | [Text](../../../value-types.md#STRING)            | The status. May be empty.                                                                                                                                  |
-| Redeemed at  | [Date and time](../../../value-types.md#DATETIME) | When the viewer redeemed the reward. May be empty.                                                                                                         |
-| Raw JSON     | [Text](../../../value-types.md#STRING)            | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Update Twitch channel {#twitch-update-channel}
 
 Destructive: Changes the title, game, language, tags or content labels of the connected channel. It changes what viewers see right away. Empty inputs stay as they are. An empty input that names you (channel, moderator, sender) is filled with the connected account, so check what you pass in.
-
-**Inputs**
-
-| Name                    | Type                                            | Required | Details                                                                                                                                                                                                             |
-| ----------------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection              | [Text](../../../value-types.md#STRING)          | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                                              |
-| Twitch ID               | [ID](../../../value-types.md#ID)                | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account.                                                                                                       |
-| Game ID                 | [ID](../../../value-types.md#ID)                | No       | The ID of the new game or category, 0 removes it. Get the ID with "Search Twitch categories". Empty: unchanged.                                                                                                     |
-| Language                | [Text](../../../value-types.md#STRING)          | No       | The language of the channel as a code such as en or de. Empty: unchanged.                                                                                                                                           |
-| Title                   | [Text](../../../value-types.md#STRING)          | No       | The new title of the stream. Empty: unchanged.                                                                                                                                                                      |
-| Stream delay in seconds | [Whole number](../../../value-types.md#INTEGER) | No       | How many seconds the stream is buffered before it goes live, at most 900. Only partners can set it. Empty: unchanged.                                                                                               |
-| Tags                    | List of [Text](../../../value-types.md#STRING)  | No       | The new tags of the channel, at most 10. The old tags are replaced. Empty: unchanged. This action cannot remove all tags, because it cannot send an empty list. Maximum length: 500 characters. Maximum items: 100. |
-| Content labels          | [Any](../../../value-types.md#ANY)              | No       | The content labels as a JSON list of objects, for example [\{"id":"MatureGame","is_enabled":true\}]. To clear them, set every label to false. Empty: unchanged.                                                     |
-| Branded content         | [Yes/No](../../../value-types.md#BOOLEAN)       | No       | True marks the stream as branded content. Empty: unchanged.                                                                                                                                                         |
-
-**Outputs**
-
-| Name | Type                                      | Details                                                           |
-| ---- | ----------------------------------------- | ----------------------------------------------------------------- |
-| Done | [Yes/No](../../../value-types.md#BOOLEAN) | Whether the call went through. The action fails when it does not. |
 
 ### Get Twitch ad schedule {#twitch-get-ad-schedule}
 
 Reads when the next ad break runs and when the last one ran. The values are only in the Raw JSON output, because the documentation is not clear about their format.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                       |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.        |
-| Twitch ID  | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account. |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                    |
-| -------- | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Snooze Twitch ad {#twitch-snooze-next-ad}
 
 Destructive: Pushes the next automatic mid-roll ad back by 5 minutes, if Twitch allows it. It changes when ads run in the channel. The values are in the Raw JSON output. An empty input that names you (channel, moderator, sender) is filled with the connected account, so check what you pass in.
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                       |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.        |
-| Twitch ID  | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account. |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                    |
-| -------- | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Start Twitch commercial {#twitch-start-commercial}
 
 Destructive: Runs a commercial in the connected channel. It shows ads to the viewers and affects the ad revenue. Only the broadcaster can start it, not editors or moderators, and the channel must be live and a partner or affiliate. An empty input that names you (channel, moderator, sender) is filled with the connected account, so check what you pass in.
 
-**Inputs**
-
-| Name              | Type                                            | Required | Details                                                                                                       |
-| ----------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------- |
-| Connection        | [Text](../../../value-types.md#STRING)          | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.        |
-| Length in seconds | [Whole number](../../../value-types.md#INTEGER) | Yes      | How long the commercial should run, at most 180 seconds. Twitch may serve one that is shorter or longer.      |
-| Twitch ID         | [ID](../../../value-types.md#ID)                | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account. |
-
-**Outputs**
-
-| Name                 | Type                                            | Details                                                                                                                                                    |
-| -------------------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Length in seconds    | [Whole number](../../../value-types.md#INTEGER) | How long the commercial runs, in seconds. May be empty.                                                                                                    |
-| Message              | [Text](../../../value-types.md#STRING)          | A message from Twitch about the commercial. May be empty.                                                                                                  |
-| Wait time in seconds | [Whole number](../../../value-types.md#INTEGER) | How long to wait before the next commercial can run, in seconds. May be empty.                                                                             |
-| Raw JSON             | [Text](../../../value-types.md#STRING)          | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Get Twitch editors {#twitch-get-channel-editors}
 
 Gets the users who are editors of the connected channel.
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                       |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.        |
-| Twitch ID  | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account. |
-
-**Outputs**
-
-| Name     | Type                                                                  | Details                                                                                                                                                    |
-| -------- | --------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Editors  | List of [Twitch editor](../../../value-types.md#twitch-ChannelEditor) | The editors of the channel. May be empty.                                                                                                                  |
-| Raw JSON | [Text](../../../value-types.md#STRING)                                | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Get followed Twitch channels {#twitch-get-followed-channels}
 
 Gets the channels that the connected account follows. Fill in a channel to check whether the account follows that one.
 
-**Inputs**
-
-| Name        | Type                                            | Required | Details                                                                                                                                        |
-| ----------- | ----------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection  | [Text](../../../value-types.md#STRING)          | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                         |
-| User ID     | [ID](../../../value-types.md#ID)                | No       | The Twitch ID of the user whose followed channels you want. It must be the connected account. Leave empty to use the connected Twitch account. |
-| Channel ID  | [ID](../../../value-types.md#ID)                | No       | Check one channel: only this channel is returned, if the account follows it. Empty: all followed channels.                                     |
-| How many    | [Whole number](../../../value-types.md#INTEGER) | No       | How many to get per page. Empty: the Twitch default.                                                                                           |
-| Page cursor | [Text](../../../value-types.md#STRING)          | No       | The "Next page cursor" output of the previous call. Empty: the first page.                                                                     |
-
-**Outputs**
-
-| Name             | Type                                                                                      | Details                                                                                                                                                    |
-| ---------------- | ----------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Channels         | List of [Followed Twitch channel](../../../value-types.md#twitch-GetFollowedChannelsData) | The followed channels. May be empty.                                                                                                                       |
-| Next page cursor | [Text](../../../value-types.md#STRING)                                                    | Pass this as the cursor of the next call to get more. Empty on the last page. May be empty.                                                                |
-| Total            | [Whole number](../../../value-types.md#INTEGER)                                           | How many there are in all, not only on this page. May be empty.                                                                                            |
-| Raw JSON         | [Text](../../../value-types.md#STRING)                                                    | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Get Twitch followers {#twitch-get-channel-followers}
 
 Gets the users who follow a channel, or checks whether one given user follows it. Without the permission to see the followers of that channel, Twitch only returns the total.
-
-**Inputs**
-
-| Name        | Type                                            | Required | Details                                                                                                       |
-| ----------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------- |
-| Connection  | [Text](../../../value-types.md#STRING)          | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.        |
-| Twitch ID   | [ID](../../../value-types.md#ID)                | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account. |
-| User ID     | [ID](../../../value-types.md#ID)                | No       | Check one user: only this user is returned, if they follow the channel. Empty: all followers.                 |
-| How many    | [Whole number](../../../value-types.md#INTEGER) | No       | How many to get per page. Empty: the Twitch default.                                                          |
-| Page cursor | [Text](../../../value-types.md#STRING)          | No       | The "Next page cursor" output of the previous call. Empty: the first page.                                    |
-
-**Outputs**
-
-| Name             | Type                                                                              | Details                                                                                                                                                    |
-| ---------------- | --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Followers        | List of [Twitch follower](../../../value-types.md#twitch-GetChannelFollowersData) | The followers on this page. May be empty.                                                                                                                  |
-| Next page cursor | [Text](../../../value-types.md#STRING)                                            | Pass this as the cursor of the next call to get more. Empty on the last page. May be empty.                                                                |
-| Total            | [Whole number](../../../value-types.md#INTEGER)                                   | How many there are in all, not only on this page. May be empty.                                                                                            |
-| Raw JSON         | [Text](../../../value-types.md#STRING)                                            | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Get Twitch VIPs {#twitch-get-vips}
 
 Gets the VIPs of the connected channel.
 
-**Inputs**
-
-| Name        | Type                                            | Required | Details                                                                                                         |
-| ----------- | ----------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------- |
-| Connection  | [Text](../../../value-types.md#STRING)          | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.          |
-| Twitch ID   | [ID](../../../value-types.md#ID)                | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account.   |
-| User ID     | [Text](../../../value-types.md#STRING)          | No       | Check one user: only this user is returned, if they are a VIP. Empty: all VIPs. Maximum length: 500 characters. |
-| How many    | [Whole number](../../../value-types.md#INTEGER) | No       | How many to get per page. Empty: the Twitch default.                                                            |
-| Page cursor | [Text](../../../value-types.md#STRING)          | No       | The "Next page cursor" output of the previous call. Empty: the first page.                                      |
-
-**Outputs**
-
-| Name             | Type                                                         | Details                                                                                                                                                    |
-| ---------------- | ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| VIPs             | List of [Twitch VIP](../../../value-types.md#twitch-UserVip) | The VIPs of the channel. May be empty.                                                                                                                     |
-| Next page cursor | [Text](../../../value-types.md#STRING)                       | Pass this as the cursor of the next call to get more. Empty on the last page. May be empty.                                                                |
-| Raw JSON         | [Text](../../../value-types.md#STRING)                       | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Add Twitch VIP {#twitch-add-vip}
 
 Destructive: Makes a user a VIP of the connected channel. A user who is blocked from the channel cannot become one. Twitch allows 10 new VIPs within 10 seconds. An empty input that names you (channel, moderator, sender) is filled with the connected account, so check what you pass in.
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                       |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.        |
-| User ID    | [ID](../../../value-types.md#ID)       | Yes      | The Twitch ID of the user who becomes a VIP.                                                                  |
-| Twitch ID  | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account. |
-
-**Outputs**
-
-| Name | Type                                      | Details                                                           |
-| ---- | ----------------------------------------- | ----------------------------------------------------------------- |
-| Done | [Yes/No](../../../value-types.md#BOOLEAN) | Whether the call went through. The action fails when it does not. |
 
 ### Remove Twitch VIP {#twitch-remove-vip}
 
 Destructive: Takes the VIP status of a user in the connected channel away. An empty input that names you (channel, moderator, sender) is filled with the connected account, so check what you pass in.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                       |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.        |
-| User ID    | [ID](../../../value-types.md#ID)       | Yes      | The Twitch ID of the VIP to remove.                                                                           |
-| Twitch ID  | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account. |
-
-**Outputs**
-
-| Name | Type                                      | Details                                                           |
-| ---- | ----------------------------------------- | ----------------------------------------------------------------- |
-| Done | [Yes/No](../../../value-types.md#BOOLEAN) | Whether the call went through. The action fails when it does not. |
-
 ### Get Twitch charity campaign {#twitch-get-charity-campaign}
 
 Reads the charity campaign that the connected channel runs right now. Without a campaign the outputs are empty.
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                       |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.        |
-| Twitch ID  | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account. |
-
-**Outputs**
-
-| Name                     | Type                                            | Details                                                                                                                                                    |
-| ------------------------ | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                       | [ID](../../../value-types.md#ID)                | The ID. May be empty.                                                                                                                                      |
-| Charity name             | [Text](../../../value-types.md#STRING)          | The name of the charity. May be empty.                                                                                                                     |
-| Charity description      | [Text](../../../value-types.md#STRING)          | A short text about the charity. May be empty.                                                                                                              |
-| Charity logo             | [Text](../../../value-types.md#STRING)          | The address of the charity logo. May be empty.                                                                                                             |
-| Charity website          | [Text](../../../value-types.md#STRING)          | The address of the charity website. May be empty.                                                                                                          |
-| Collected                | [Whole number](../../../value-types.md#INTEGER) | The amount collected so far, in the smallest unit of the currency (for example cents). May be empty.                                                       |
-| Collected decimal places | [Whole number](../../../value-types.md#INTEGER) | How many decimal places the collected amount has. May be empty.                                                                                            |
-| Collected currency       | [Text](../../../value-types.md#STRING)          | The currency code of the collected amount, for example USD. May be empty.                                                                                  |
-| Goal                     | [Whole number](../../../value-types.md#INTEGER) | The amount the campaign wants to collect, in the smallest unit of the currency. May be empty.                                                              |
-| Goal decimal places      | [Whole number](../../../value-types.md#INTEGER) | How many decimal places the goal amount has. May be empty.                                                                                                 |
-| Goal currency            | [Text](../../../value-types.md#STRING)          | The currency code of the goal, for example USD. May be empty.                                                                                              |
-| Raw JSON                 | [Text](../../../value-types.md#STRING)          | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Get Twitch charity donations {#twitch-get-charity-donations}
 
 Gets the donations to the charity campaign that the connected channel runs right now.
 
-**Inputs**
-
-| Name        | Type                                            | Required | Details                                                                                                       |
-| ----------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------- |
-| Connection  | [Text](../../../value-types.md#STRING)          | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.        |
-| Twitch ID   | [ID](../../../value-types.md#ID)                | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account. |
-| How many    | [Whole number](../../../value-types.md#INTEGER) | No       | How many to get per page. Empty: the Twitch default.                                                          |
-| Page cursor | [Text](../../../value-types.md#STRING)          | No       | The "Next page cursor" output of the previous call. Empty: the first page.                                    |
-
-**Outputs**
-
-| Name             | Type                                                                                      | Details                                                                                                                                                    |
-| ---------------- | ----------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Donations        | List of [Twitch charity donation](../../../value-types.md#twitch-CharityCampaignDonation) | The donations on this page. May be empty.                                                                                                                  |
-| Next page cursor | [Text](../../../value-types.md#STRING)                                                    | Pass this as the cursor of the next call to get more. Empty on the last page. May be empty.                                                                |
-| Raw JSON         | [Text](../../../value-types.md#STRING)                                                    | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Send Twitch announcement {#twitch-send-chat-announcement}
 
 Destructive: Sends a highlighted announcement to the chat of a channel. The connected account must be the broadcaster or a moderator there, and Twitch allows one announcement every 2 seconds. An empty input that names you (channel, moderator, sender) is filled with the connected account, so check what you pass in.
-
-**Inputs**
-
-| Name         | Type                                   | Required | Details                                                                                                                                                                                    |
-| ------------ | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Connection   | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                     |
-| Announcement | [Text](../../../value-types.md#STRING) | Yes      | The announcement, at most 500 characters. Longer text is cut off.                                                                                                                          |
-| Twitch ID    | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account.                                                                              |
-| Moderator ID | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of the moderator who acts. It must be the connected account, which has to be the broadcaster or a moderator of the channel. Leave empty to use the connected Twitch account. |
-| Color        | [Text](../../../value-types.md#STRING) | No       | blue, green, orange, purple or primary. Empty: primary, the accent color of the channel. Allowed values: `blue`, `green`, `orange`, `purple`, `primary`.                                   |
-
-**Outputs**
-
-| Name | Type                                      | Details                                                           |
-| ---- | ----------------------------------------- | ----------------------------------------------------------------- |
-| Done | [Yes/No](../../../value-types.md#BOOLEAN) | Whether the call went through. The action fails when it does not. |
 
 ### Get Twitch channel badges {#twitch-get-channel-chat-badges}
 
 Gets the custom chat badges of a channel. The versions of each badge are in the Raw JSON output.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------ |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Twitch ID  | [ID](../../../value-types.md#ID)       | Yes      | The Twitch ID of the channel. Get it with "Get Twitch user".                                           |
-
-**Outputs**
-
-| Name     | Type                                                                 | Details                                                                                                                                                    |
-| -------- | -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Badges   | List of [Twitch badge set](../../../value-types.md#twitch-ChatBadge) | The badge sets of the channel. May be empty.                                                                                                               |
-| Raw JSON | [Text](../../../value-types.md#STRING)                               | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Get global Twitch badges {#twitch-get-global-chat-badges}
 
 Gets the chat badges that Twitch offers in every channel. The versions of each badge are in the Raw JSON output.
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------ |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-
-**Outputs**
-
-| Name     | Type                                                                 | Details                                                                                                                                                    |
-| -------- | -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Badges   | List of [Twitch badge set](../../../value-types.md#twitch-ChatBadge) | The global badge sets. May be empty.                                                                                                                       |
-| Raw JSON | [Text](../../../value-types.md#STRING)                               | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Get Twitch chatters {#twitch-get-chatters}
 
 Gets the users who are connected to the chat of a channel right now. The connected account must be the broadcaster or a moderator there. The list can lag a little behind who joined or left.
 
-**Inputs**
-
-| Name         | Type                                            | Required | Details                                                                                                                                                                                    |
-| ------------ | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Connection   | [Text](../../../value-types.md#STRING)          | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                     |
-| Twitch ID    | [ID](../../../value-types.md#ID)                | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account.                                                                              |
-| Moderator ID | [ID](../../../value-types.md#ID)                | No       | The Twitch ID of the moderator who acts. It must be the connected account, which has to be the broadcaster or a moderator of the channel. Leave empty to use the connected Twitch account. |
-| How many     | [Whole number](../../../value-types.md#INTEGER) | No       | How many to get per page. Empty: the Twitch default.                                                                                                                                       |
-| Page cursor  | [Text](../../../value-types.md#STRING)          | No       | The "Next page cursor" output of the previous call. Empty: the first page.                                                                                                                 |
-
-**Outputs**
-
-| Name             | Type                                                             | Details                                                                                                                                                    |
-| ---------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Chatters         | List of [Twitch chatter](../../../value-types.md#twitch-Chatter) | The users in the chat. May be empty.                                                                                                                       |
-| Next page cursor | [Text](../../../value-types.md#STRING)                           | Pass this as the cursor of the next call to get more. Empty on the last page. May be empty.                                                                |
-| Total            | [Whole number](../../../value-types.md#INTEGER)                  | How many there are in all, not only on this page. May be empty.                                                                                            |
-| Raw JSON         | [Text](../../../value-types.md#STRING)                           | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Get Twitch chat color {#twitch-get-user-chat-color}
 
 Gets the color a user has for their name in chat. The color is empty when the user never chose one.
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------ |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| User ID    | [Text](../../../value-types.md#STRING) | Yes      | The Twitch ID of one user. Maximum length: 500 characters.                                             |
-
-**Outputs**
-
-| Name     | Type                                                                      | Details                                                                                                                                                    |
-| -------- | ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Colors   | List of [Twitch chat color](../../../value-types.md#twitch-UserChatColor) | The name colors of the users. May be empty.                                                                                                                |
-| Raw JSON | [Text](../../../value-types.md#STRING)                                    | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Set Twitch chat color {#twitch-update-user-chat-color}
 
 Changes the color of the name of the connected account in chat. Named colors work for everyone, hex colors only for Turbo and Prime users.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                    |
-| ---------- | -------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.     |
-| Color      | [Text](../../../value-types.md#STRING) | Yes      | A color name such as blue, coral or hot_pink, or (Turbo and Prime only) a hex code like #9146FF.           |
-| User ID    | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of the user. Get it with "Get Twitch user". Leave empty to use the connected Twitch account. |
-
-**Outputs**
-
-| Name | Type                                      | Details                                                           |
-| ---- | ----------------------------------------- | ----------------------------------------------------------------- |
-| Done | [Yes/No](../../../value-types.md#BOOLEAN) | Whether the call went through. The action fails when it does not. |
-
 ### Get Twitch channel emotes {#twitch-get-channel-emotes}
 
 Gets the custom emotes of a channel.
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------ |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Twitch ID  | [ID](../../../value-types.md#ID)       | Yes      | The Twitch ID of the channel. Get it with "Get Twitch user".                                           |
-
-**Outputs**
-
-| Name                | Type                                                                        | Details                                                                                                                                                    |
-| ------------------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Emotes              | List of [Twitch channel emote](../../../value-types.md#twitch-ChannelEmote) | The emotes of the channel. May be empty.                                                                                                                   |
-| Image link template | [Text](../../../value-types.md#STRING)                                      | A template for the address of an emote image. Replace the parts in curly braces to pick the version. May be empty.                                         |
-| Raw JSON            | [Text](../../../value-types.md#STRING)                                      | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Get global Twitch emotes {#twitch-get-global-emotes}
 
 Gets the emotes that every Twitch user can use.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------ |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-
-**Outputs**
-
-| Name                | Type                                                                      | Details                                                                                                                                                    |
-| ------------------- | ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Emotes              | List of [Global Twitch emote](../../../value-types.md#twitch-GlobalEmote) | The global emotes. May be empty.                                                                                                                           |
-| Image link template | [Text](../../../value-types.md#STRING)                                    | A template for the address of an emote image. Replace the parts in curly braces to pick the version. May be empty.                                         |
-| Raw JSON            | [Text](../../../value-types.md#STRING)                                    | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Get Twitch emote sets {#twitch-get-emote-sets}
 
 Gets the emotes of an emote set.
-
-**Inputs**
-
-| Name         | Type                                   | Required | Details                                                                                                |
-| ------------ | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------ |
-| Connection   | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Emote set ID | [Text](../../../value-types.md#STRING) | Yes      | The ID of an emote set. Maximum length: 500 characters.                                                |
-
-**Outputs**
-
-| Name                | Type                                                         | Details                                                                                                                                                    |
-| ------------------- | ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Emotes              | List of [Twitch emote](../../../value-types.md#twitch-Emote) | The emotes of the set. May be empty.                                                                                                                       |
-| Image link template | [Text](../../../value-types.md#STRING)                       | A template for the address of an emote image. Replace the parts in curly braces to pick the version. May be empty.                                         |
-| Raw JSON            | [Text](../../../value-types.md#STRING)                       | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Get Twitch user emotes {#twitch-get-user-emotes}
 
 Retrieves emotes available to the user across all channels.
 
-**Inputs**
-
-| Name           | Type                                   | Required | Details                                                                                                                                                                         |
-| -------------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection     | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                          |
-| User id        | [ID](../../../value-types.md#ID)       | No       | The ID of the user. This ID must match the user ID in the user access token.                                                                                                    |
-| After          | [Text](../../../value-types.md#STRING) | No       | The cursor used to get the next page of results. The Pagination object in the response contains the cursor's value.                                                             |
-| Broadcaster id | [ID](../../../value-types.md#ID)       | No       | The User ID of a broadcaster you wish to get follower emotes of. Using this query parameter will guarantee inclusion of the broadcaster's follower emotes in the response body. |
-
-**Outputs**
-
-| Name              | Type                                                                          | Details                                                                                                                                                                                                                                           |
-| ----------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Data              | List of [Twitch user emote](../../../value-types.md#twitch-GetUserEmotesData) | Data. May be empty.                                                                                                                                                                                                                               |
-| Template          | [Text](../../../value-types.md#STRING)                                        | A templated URL. Uses the values from the id, format, scale, and theme_mode fields to replace the like-named placeholder texts in the templated URL to create a CDN (content delivery network) URL that you use to fetch the emote. May be empty. |
-| Pagination cursor | [Text](../../../value-types.md#STRING)                                        | The cursor used to get the next page of results. Use the cursor to set the request's after query parameter. May be empty.                                                                                                                         |
-| Raw JSON          | [Text](../../../value-types.md#STRING)                                        | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty.                                                                                        |
-
 ### Get pinned Twitch message {#twitch-get-pinned-chat-message}
 
 Gets the chat message that is pinned in a channel, if there is one.
-
-**Inputs**
-
-| Name         | Type                                   | Required | Details                                                                                                                                                                                    |
-| ------------ | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Connection   | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                     |
-| Twitch ID    | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account.                                                                              |
-| Moderator ID | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of the moderator who acts. It must be the connected account, which has to be the broadcaster or a moderator of the channel. Leave empty to use the connected Twitch account. |
-
-**Outputs**
-
-| Name              | Type                                              | Details                                                                                                                                                    |
-| ----------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Message ID        | [ID](../../../value-types.md#ID)                  | The ID of the message. May be empty.                                                                                                                       |
-| Sender login name | [Text](../../../value-types.md#STRING)            | The login name of the user who wrote the message. May be empty.                                                                                            |
-| Sender name       | [Text](../../../value-types.md#STRING)            | The name Twitch shows for the user who wrote the message. May be empty.                                                                                    |
-| Pinned by         | [Text](../../../value-types.md#STRING)            | The login name of the user who pinned the message. May be empty.                                                                                           |
-| Message text      | [Text](../../../value-types.md#STRING)            | The text of the message. May be empty.                                                                                                                     |
-| Pinned at         | [Date and time](../../../value-types.md#DATETIME) | When the message was pinned. May be empty.                                                                                                                 |
-| Pinned until      | [Date and time](../../../value-types.md#DATETIME) | When the pin ends. Empty when it lasts until the stream ends. May be empty.                                                                                |
-| Raw JSON          | [Text](../../../value-types.md#STRING)            | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Pin Twitch chat message {#twitch-pin-chat-message}
 
 Pins a chat message to the top of the chat of a channel. A pinned message replaces the one that was pinned before.
 
-**Inputs**
-
-| Name                | Type                                            | Required | Details                                                                                                                                                                                    |
-| ------------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Connection          | [Text](../../../value-types.md#STRING)          | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                     |
-| Message ID          | [ID](../../../value-types.md#ID)                | Yes      | The ID of the chat message.                                                                                                                                                                |
-| Twitch ID           | [ID](../../../value-types.md#ID)                | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account.                                                                              |
-| Moderator ID        | [ID](../../../value-types.md#ID)                | No       | The Twitch ID of the moderator who acts. It must be the connected account, which has to be the broadcaster or a moderator of the channel. Leave empty to use the connected Twitch account. |
-| Pin time in seconds | [Whole number](../../../value-types.md#INTEGER) | No       | How long the message stays pinned, 30 to 1800 seconds. Empty: until the stream ends.                                                                                                       |
-
-**Outputs**
-
-| Name | Type                                      | Details                                                           |
-| ---- | ----------------------------------------- | ----------------------------------------------------------------- |
-| Done | [Yes/No](../../../value-types.md#BOOLEAN) | Whether the call went through. The action fails when it does not. |
-
 ### Unpin Twitch chat message {#twitch-unpin-chat-message}
 
 Destructive: Removes the pin from a chat message. An empty input that names you (channel, moderator, sender) is filled with the connected account, so check what you pass in.
-
-**Inputs**
-
-| Name         | Type                                   | Required | Details                                                                                                                                                                                    |
-| ------------ | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Connection   | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                     |
-| Message ID   | [ID](../../../value-types.md#ID)       | Yes      | The ID of the chat message.                                                                                                                                                                |
-| Twitch ID    | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account.                                                                              |
-| Moderator ID | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of the moderator who acts. It must be the connected account, which has to be the broadcaster or a moderator of the channel. Leave empty to use the connected Twitch account. |
-
-**Outputs**
-
-| Name | Type                                      | Details                                                           |
-| ---- | ----------------------------------------- | ----------------------------------------------------------------- |
-| Done | [Yes/No](../../../value-types.md#BOOLEAN) | Whether the call went through. The action fails when it does not. |
 
 ### Change Twitch pin time {#twitch-update-pinned-chat-message}
 
 Changes how long a pinned chat message stays pinned.
 
-**Inputs**
-
-| Name                | Type                                            | Required | Details                                                                                                                                                                                    |
-| ------------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Connection          | [Text](../../../value-types.md#STRING)          | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                     |
-| Message ID          | [ID](../../../value-types.md#ID)                | Yes      | The ID of the chat message.                                                                                                                                                                |
-| Twitch ID           | [ID](../../../value-types.md#ID)                | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account.                                                                              |
-| Moderator ID        | [ID](../../../value-types.md#ID)                | No       | The Twitch ID of the moderator who acts. It must be the connected account, which has to be the broadcaster or a moderator of the channel. Leave empty to use the connected Twitch account. |
-| Pin time in seconds | [Whole number](../../../value-types.md#INTEGER) | No       | The new pin time, 30 to 1800 seconds.                                                                                                                                                      |
-
-**Outputs**
-
-| Name | Type                                      | Details                                                           |
-| ---- | ----------------------------------------- | ----------------------------------------------------------------- |
-| Done | [Yes/No](../../../value-types.md#BOOLEAN) | Whether the call went through. The action fails when it does not. |
-
 ### Get Twitch chat settings {#twitch-get-chat-settings}
 
 Reads the chat modes of a channel: emote only, followers only, slow mode, subscribers only and unique chat. Fill in a moderator to also get the chat delay.
-
-**Inputs**
-
-| Name         | Type                                   | Required | Details                                                                                                |
-| ------------ | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------ |
-| Connection   | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Twitch ID    | [ID](../../../value-types.md#ID)       | Yes      | The Twitch ID of the channel. Get it with "Get Twitch user".                                           |
-| Moderator ID | [ID](../../../value-types.md#ID)       | No       | The connected account, if it is a moderator of the channel. Fill it in to also get the chat delay.     |
-
-**Outputs**
-
-| Name                   | Type                                            | Details                                                                                                                                                    |
-| ---------------------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Emote only             | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether only emotes are allowed in chat. May be empty.                                                                                                     |
-| Followers only         | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether only followers can chat. May be empty.                                                                                                             |
-| Follow time in minutes | [Whole number](../../../value-types.md#INTEGER) | How long a user must follow before chatting, in minutes. Empty when followers only is off. May be empty.                                                   |
-| Chat delay             | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether messages of everyone but moderators are delayed. Only shown when a moderator was given. May be empty.                                              |
-| Delay in seconds       | [Whole number](../../../value-types.md#INTEGER) | The delay in seconds. Empty when the chat delay is off. May be empty.                                                                                      |
-| Slow mode              | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether users must wait between messages. May be empty.                                                                                                    |
-| Wait time in seconds   | [Whole number](../../../value-types.md#INTEGER) | How long users wait between messages, in seconds. Empty when slow mode is off. May be empty.                                                               |
-| Subscribers only       | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether only subscribers can chat. May be empty.                                                                                                           |
-| Unique chat            | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether repeated messages are blocked. May be empty.                                                                                                       |
-| Raw JSON               | [Text](../../../value-types.md#STRING)          | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Update Twitch chat settings {#twitch-update-chat-settings}
 
 Destructive: Changes the chat modes of a channel. It takes effect for all viewers right away. Empty inputs stay as they are. An empty input that names you (channel, moderator, sender) is filled with the connected account, so check what you pass in.
 
-**Inputs**
-
-| Name                   | Type                                            | Required | Details                                                                                                                                                                                    |
-| ---------------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Connection             | [Text](../../../value-types.md#STRING)          | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                     |
-| Twitch ID              | [ID](../../../value-types.md#ID)                | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account.                                                                              |
-| Moderator ID           | [ID](../../../value-types.md#ID)                | No       | The Twitch ID of the moderator who acts. It must be the connected account, which has to be the broadcaster or a moderator of the channel. Leave empty to use the connected Twitch account. |
-| Emote only             | [Yes/No](../../../value-types.md#BOOLEAN)       | No       | True allows only emotes in chat. Empty: unchanged.                                                                                                                                         |
-| Followers only         | [Yes/No](../../../value-types.md#BOOLEAN)       | No       | True lets only followers chat. Empty: unchanged.                                                                                                                                           |
-| Follow time in minutes | [Whole number](../../../value-types.md#INTEGER) | No       | How long a user must follow before chatting, in minutes, 0 to 129600. Used when followers only is on.                                                                                      |
-| Chat delay             | [Yes/No](../../../value-types.md#BOOLEAN)       | No       | True delays messages of everyone but moderators. Empty: unchanged.                                                                                                                         |
-| Delay in seconds       | [Whole number](../../../value-types.md#INTEGER) | No       | The delay: 2, 4 or 6 seconds. Used when the chat delay is on.                                                                                                                              |
-| Slow mode              | [Yes/No](../../../value-types.md#BOOLEAN)       | No       | True makes users wait between messages. Empty: unchanged.                                                                                                                                  |
-| Wait time in seconds   | [Whole number](../../../value-types.md#INTEGER) | No       | How long users wait between messages, 3 to 120 seconds. Used when slow mode is on.                                                                                                         |
-| Subscribers only       | [Yes/No](../../../value-types.md#BOOLEAN)       | No       | True lets only subscribers chat. Empty: unchanged.                                                                                                                                         |
-| Unique chat            | [Yes/No](../../../value-types.md#BOOLEAN)       | No       | True blocks messages that repeat. Empty: unchanged.                                                                                                                                        |
-
-**Outputs**
-
-| Name                   | Type                                            | Details                                                                                                                                                    |
-| ---------------------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Emote only             | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether only emotes are allowed in chat. May be empty.                                                                                                     |
-| Followers only         | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether only followers can chat. May be empty.                                                                                                             |
-| Follow time in minutes | [Whole number](../../../value-types.md#INTEGER) | How long a user must follow before chatting, in minutes. Empty when followers only is off. May be empty.                                                   |
-| Chat delay             | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether messages of everyone but moderators are delayed. Only shown when a moderator was given. May be empty.                                              |
-| Delay in seconds       | [Whole number](../../../value-types.md#INTEGER) | The delay in seconds. Empty when the chat delay is off. May be empty.                                                                                      |
-| Slow mode              | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether users must wait between messages. May be empty.                                                                                                    |
-| Wait time in seconds   | [Whole number](../../../value-types.md#INTEGER) | How long users wait between messages, in seconds. Empty when slow mode is off. May be empty.                                                               |
-| Subscribers only       | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether only subscribers can chat. May be empty.                                                                                                           |
-| Unique chat            | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether repeated messages are blocked. May be empty.                                                                                                       |
-| Raw JSON               | [Text](../../../value-types.md#STRING)          | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Send Twitch shoutout {#twitch-send-shoutout}
 
 Gives another channel a shoutout in your chat. The channel must be live with at least one viewer. Twitch allows one shoutout every 2 minutes, and one to the same channel every 60 minutes.
-
-**Inputs**
-
-| Name             | Type                                   | Required | Details                                                                                                                                                                                    |
-| ---------------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Connection       | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                     |
-| Other channel ID | [ID](../../../value-types.md#ID)       | Yes      | The Twitch ID of the channel that receives it.                                                                                                                                             |
-| Own channel ID   | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of the channel that sends it. It must be the connected account. Leave empty to use the connected Twitch account.                                                             |
-| Moderator ID     | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of the moderator who acts. It must be the connected account, which has to be the broadcaster or a moderator of the channel. Leave empty to use the connected Twitch account. |
-
-**Outputs**
-
-| Name | Type                                      | Details                                                           |
-| ---- | ----------------------------------------- | ----------------------------------------------------------------- |
-| Done | [Yes/No](../../../value-types.md#BOOLEAN) | Whether the call went through. The action fails when it does not. |
 
 ### Get Twitch clip download links {#twitch-get-clip-downloads}
 
 Provides temporary links to download the video file of a clip. The links expire, and Twitch allows 100 requests per minute.
 
-**Inputs**
-
-| Name           | Type                                   | Required | Details                                                                                                                                                                                                         |
-| -------------- | -------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection     | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                                          |
-| Clip ID        | [Text](../../../value-types.md#STRING) | Yes      | The ID of the clip to download. Maximum length: 500 characters.                                                                                                                                                 |
-| Editor id      | [ID](../../../value-types.md#ID)       | No       | The User ID of the editor for the channel you want to download a clip for. If using the broadcaster's auth token, this is the same as 'broadcaster_id'. This must match the 'user_id' in the user access token. |
-| Broadcaster id | [ID](../../../value-types.md#ID)       | No       | The ID of the broadcaster you want to download clips for.                                                                                                                                                       |
-
-**Outputs**
-
-| Name     | Type                                                                                | Details                                                                                                                                                    |
-| -------- | ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Data     | List of [Twitch clip download](../../../value-types.md#twitch-GetClipsDownloadData) | List of clips and their download URLs. May be empty.                                                                                                       |
-| Raw JSON | [Text](../../../value-types.md#STRING)                                              | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Get Twitch content labels {#twitch-get-content-labels}
 
 Gets information about Twitch content classification labels.
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                                                                                                                                                                                                                   |
-| ---------- | -------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                                                                                                                                    |
-| Locale     | [Text](../../../value-types.md#STRING) | No       | Locale for the Content Classification Labels. You may specify a maximum of 1 locale. Default: '"en-US"' Supported locales: '"bg-BG", "cs-CZ", "da-DK", "da-DK", "de-DE", "el-GR", "en-GB", "en-US", "es-ES", "es-MX", "fi-FI", "fr-FR", "hu-HU", "it-IT", "ja-JP", "ko-KR", "nl-NL", "no-NO", "pl-PL",... |
-
-**Outputs**
-
-| Name     | Type                                                                                      | Details                                                                                                                                                    |
-| -------- | ----------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Data     | List of [Twitch content label](../../../value-types.md#twitch-ContentClassificationLabel) | A list that contains information about the available content classification labels. May be empty.                                                          |
-| Raw JSON | [Text](../../../value-types.md#STRING)                                                    | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Get live channels of Twitch extension {#twitch-get-extension-live-channels}
 
 Gets a list of broadcasters that are streaming live and have installed or activated the extension. It may take a few minutes for the list to include or remove broadcasters that have recently gone live or stopped broadcasting.
 
-**Inputs**
-
-| Name         | Type                                            | Required | Details                                                                                                                             |
-| ------------ | ----------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Connection   | [Text](../../../value-types.md#STRING)          | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                              |
-| Extension id | [ID](../../../value-types.md#ID)                | Yes      | The ID of the extension to get. Returns the list of broadcasters that are live and that have installed or activated this extension. |
-| First        | [Whole number](../../../value-types.md#INTEGER) | No       | The specific maximum number of items per page in the response. The actual number returned may be less than this limit. Read More.   |
-| After        | [Text](../../../value-types.md#STRING)          | No       | The cursor used to get the next page of results. The 'pagination' field in the response contains the cursor's value. Read More.     |
-
-**Outputs**
-
-| Name       | Type                                                                                    | Details                                                                                                                                                                                                                                                |
-| ---------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Data       | List of [Twitch extension channel](../../../value-types.md#twitch-ExtensionLiveChannel) | The list of broadcasters that are streaming live and that have installed or activated the extension. May be empty.                                                                                                                                     |
-| Pagination | [Text](../../../value-types.md#STRING)                                                  | This field contains the cursor used to page through the results. The field is empty if there are no more pages left to page through. Note that this field is a text compared to other endpoints that use a Pagination object. Read More. May be empty. |
-| Raw JSON   | [Text](../../../value-types.md#STRING)                                                  | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty.                                                                                             |
-
 ### Get released Twitch extension {#twitch-get-released-extension}
 
 Gets information about a released extension. Returns the extension if its 'state' is Released.
-
-**Inputs**
-
-| Name              | Type                                   | Required | Details                                                                                                |
-| ----------------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------ |
-| Connection        | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Extension id      | [ID](../../../value-types.md#ID)       | Yes      | The ID of the extension to get.                                                                        |
-| Extension version | [Text](../../../value-types.md#STRING) | No       | The version of the extension to get. If not specified, it returns the latest version.                  |
-
-**Outputs**
-
-| Name     | Type                                                                 | Details                                                                                                                                                    |
-| -------- | -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Data     | List of [Twitch extension](../../../value-types.md#twitch-Extension) | A list that contains the specified extension. May be empty.                                                                                                |
-| Raw JSON | [Text](../../../value-types.md#STRING)                               | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Get Twitch games {#twitch-get-games}
 
 Looks up games by their Twitch ID, their name or their IGDB ID. Fill in at least one of the three.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------ |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Game ID    | [Text](../../../value-types.md#STRING) | No       | The Twitch ID of the game. Maximum length: 500 characters.                                             |
-| Game name  | [Text](../../../value-types.md#STRING) | No       | The exact name of the game. Maximum length: 500 characters.                                            |
-| IGDB ID    | [Text](../../../value-types.md#STRING) | No       | The ID of the game in the IGDB database. Maximum length: 500 characters.                               |
-
-**Outputs**
-
-| Name     | Type                                                       | Details                                                                                                                                                    |
-| -------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Games    | List of [Twitch game](../../../value-types.md#twitch-Game) | The games that were found. May be empty.                                                                                                                   |
-| Raw JSON | [Text](../../../value-types.md#STRING)                     | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Get top Twitch games {#twitch-get-top-games}
 
 Gets the games and categories that are streamed on Twitch right now.
-
-**Inputs**
-
-| Name                 | Type                                            | Required | Details                                                                                                |
-| -------------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------ |
-| Connection           | [Text](../../../value-types.md#STRING)          | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| How many             | [Whole number](../../../value-types.md#INTEGER) | No       | How many to get per page. Empty: the Twitch default.                                                   |
-| Page cursor          | [Text](../../../value-types.md#STRING)          | No       | The "Next page cursor" output of the previous call. Empty: the first page.                             |
-| Previous page cursor | [Text](../../../value-types.md#STRING)          | No       | A cursor to go back one page. Use either this or the page cursor, not both.                            |
-
-**Outputs**
-
-| Name             | Type                                                       | Details                                                                                                                                                    |
-| ---------------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Games            | List of [Twitch game](../../../value-types.md#twitch-Game) | The games on this page. May be empty.                                                                                                                      |
-| Next page cursor | [Text](../../../value-types.md#STRING)                     | Pass this as the cursor of the next call to get more. Empty on the last page. May be empty.                                                                |
-| Raw JSON         | [Text](../../../value-types.md#STRING)                     | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Get Twitch goals {#twitch-get-goals}
 
 Gets the goals of the connected channel, such as a follower or subscriber goal.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                       |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.        |
-| Twitch ID  | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account. |
-
-**Outputs**
-
-| Name     | Type                                                              | Details                                                                                                                                                    |
-| -------- | ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Goals    | List of [Twitch goal](../../../value-types.md#twitch-CreatorGoal) | The goals of the channel. May be empty.                                                                                                                    |
-| Raw JSON | [Text](../../../value-types.md#STRING)                            | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Get Twitch guest star settings {#twitch-get-guest-star-settings}
 
 Beta: Gets the channel settings of the Guest Star feature for a host. The settings are only in the Raw JSON output, because the documentation describes their shape in two different ways.
-
-**Inputs**
-
-| Name           | Type                                   | Required | Details                                                                                                                                                   |
-| -------------- | -------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection     | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                    |
-| Broadcaster id | [ID](../../../value-types.md#ID)       | No       | The ID of the broadcaster you want to get guest star settings for.                                                                                        |
-| Moderator id   | [ID](../../../value-types.md#ID)       | No       | The ID of the broadcaster or a user that has permission to moderate the broadcaster's chat room. This ID must match the user ID in the user access token. |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                    |
-| -------- | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Update Twitch guest star settings {#twitch-update-guest-star-settings}
 
 Beta: BETA Mutates the channel settings for configuration of the Guest Star feature for a particular host.
 
-**Inputs**
-
-| Name                            | Type                                            | Required | Details                                                                                                                                                                                                                                                                                                                         |
-| ------------------------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection                      | [Text](../../../value-types.md#STRING)          | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                                                                                                                                                          |
-| Broadcaster id                  | [ID](../../../value-types.md#ID)                | No       | The ID of the broadcaster you want to update Guest Star settings for.                                                                                                                                                                                                                                                           |
-| Is moderator send live enabled  | [Yes/No](../../../value-types.md#BOOLEAN)       | No       | Flag determining if Guest Star moderators have access to control whether a guest is live once assigned to a slot.                                                                                                                                                                                                               |
-| Slot count                      | [Whole number](../../../value-types.md#INTEGER) | No       | Number of slots the Guest Star call interface will allow the host to add to a call. Required to be between 1 and 6.                                                                                                                                                                                                             |
-| Is browser source audio enabled | [Yes/No](../../../value-types.md#BOOLEAN)       | No       | Flag determining if Browser Sources subscribed to sessions on this channel should output audio.                                                                                                                                                                                                                                 |
-| Group layout                    | [Text](../../../value-types.md#STRING)          | No       | This setting determines how the guests within a session should be laid out within the browser source. Can be one of the following values: 'TILED_LAYOUT': All live guests are tiled within the browser source with the same size. Allowed values: `TILED_LAYOUT`, `SCREENSHARE_LAYOUT`, `HORIZONTAL_LAYOUT`, `VERTICAL_LAYOUT`. |
-| Regenerate browser sources      | [Yes/No](../../../value-types.md#BOOLEAN)       | No       | Flag determining if Guest Star should regenerate the auth token associated with the channel's browser sources. Providing a true value for this will immediately invalidate all browser sources previously configured in your streaming software.                                                                                |
-
-**Outputs**
-
-| Name | Type                                      | Details                                                           |
-| ---- | ----------------------------------------- | ----------------------------------------------------------------- |
-| Done | [Yes/No](../../../value-types.md#BOOLEAN) | Whether the call went through. The action fails when it does not. |
-
 ### Get Twitch guest star invites {#twitch-get-guest-star-invites}
 
 Beta: BETA Provides the caller with a list of pending invites to a Guest Star session, including the invitee's ready status while joining the waiting room.
-
-**Inputs**
-
-| Name           | Type                                   | Required | Details                                                                                                                                                     |
-| -------------- | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection     | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                      |
-| Session id     | [ID](../../../value-types.md#ID)       | Yes      | The session ID to query for invite status.                                                                                                                  |
-| Broadcaster id | [ID](../../../value-types.md#ID)       | No       | The ID of the broadcaster running the Guest Star session.                                                                                                   |
-| Moderator id   | [ID](../../../value-types.md#ID)       | No       | The ID of the broadcaster or a user that has permission to moderate the broadcaster's chat room. This ID must match the 'user_id' in the user access token. |
-
-**Outputs**
-
-| Name     | Type                                                                               | Details                                                                                                                                                    |
-| -------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Data     | List of [Twitch guest star invite](../../../value-types.md#twitch-GuestStarInvite) | A list of invite objects describing the invited user as well as their ready status. May be empty.                                                          |
-| Raw JSON | [Text](../../../value-types.md#STRING)                                             | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Send Twitch guest star invite {#twitch-send-guest-star-invite}
 
 Beta: BETA Sends an invite to a specified guest on behalf of the broadcaster for a Guest Star session in progress.
 
-**Inputs**
-
-| Name           | Type                                   | Required | Details                                                                                                                                                     |
-| -------------- | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection     | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                      |
-| Session id     | [ID](../../../value-types.md#ID)       | Yes      | The session ID for the invite to be sent on behalf of the broadcaster.                                                                                      |
-| Guest id       | [ID](../../../value-types.md#ID)       | Yes      | Twitch User ID for the guest to invite to the Guest Star session.                                                                                           |
-| Broadcaster id | [ID](../../../value-types.md#ID)       | No       | The ID of the broadcaster running the Guest Star session.                                                                                                   |
-| Moderator id   | [ID](../../../value-types.md#ID)       | No       | The ID of the broadcaster or a user that has permission to moderate the broadcaster's chat room. This ID must match the 'user_id' in the user access token. |
-
-**Outputs**
-
-| Name | Type                                      | Details                                                           |
-| ---- | ----------------------------------------- | ----------------------------------------------------------------- |
-| Done | [Yes/No](../../../value-types.md#BOOLEAN) | Whether the call went through. The action fails when it does not. |
-
 ### Revoke Twitch guest star invite {#twitch-delete-guest-star-invite}
 
 Beta: Destructive: BETA Revokes a previously sent invite for a Guest Star session.
-
-**Inputs**
-
-| Name           | Type                                   | Required | Details                                                                                                                                                     |
-| -------------- | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection     | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                      |
-| Session id     | [ID](../../../value-types.md#ID)       | Yes      | The ID of the session for the invite to be revoked on behalf of the broadcaster.                                                                            |
-| Guest id       | [ID](../../../value-types.md#ID)       | Yes      | Twitch User ID for the guest to revoke the Guest Star session invite from.                                                                                  |
-| Broadcaster id | [ID](../../../value-types.md#ID)       | No       | The ID of the broadcaster running the Guest Star session.                                                                                                   |
-| Moderator id   | [ID](../../../value-types.md#ID)       | No       | The ID of the broadcaster or a user that has permission to moderate the broadcaster's chat room. This ID must match the 'user_id' in the user access token. |
-
-**Outputs**
-
-| Name | Type                                      | Details                                                           |
-| ---- | ----------------------------------------- | ----------------------------------------------------------------- |
-| Done | [Yes/No](../../../value-types.md#BOOLEAN) | Whether the call went through. The action fails when it does not. |
 
 ### Get Twitch guest star session {#twitch-get-guest-star-session}
 
 Beta: BETA Gets information about an ongoing Guest Star session for a particular channel.
 
-**Inputs**
-
-| Name           | Type                                   | Required | Details                                                                                                                                                   |
-| -------------- | -------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection     | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                    |
-| Broadcaster id | [ID](../../../value-types.md#ID)       | No       | ID for the user hosting the Guest Star session.                                                                                                           |
-| Moderator id   | [ID](../../../value-types.md#ID)       | No       | The ID of the broadcaster or a user that has permission to moderate the broadcaster's chat room. This ID must match the user ID in the user access token. |
-
-**Outputs**
-
-| Name     | Type                                                                                 | Details                                                                                                                                                    |
-| -------- | ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Data     | List of [Twitch guest star session](../../../value-types.md#twitch-GuestStarSession) | Summary of the session details. May be empty.                                                                                                              |
-| Raw JSON | [Text](../../../value-types.md#STRING)                                               | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Start Twitch guest star session {#twitch-create-guest-star-session}
 
 Beta: BETA Programmatically creates a Guest Star session on behalf of the broadcaster. Requires the broadcaster to be present in the call interface, or the call will be ended automatically.
-
-**Inputs**
-
-| Name           | Type                                   | Required | Details                                                                                                                                      |
-| -------------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection     | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                       |
-| Broadcaster id | [ID](../../../value-types.md#ID)       | No       | The ID of the broadcaster you want to create a Guest Star session for. Provided 'broadcaster_id' must match the 'user_id' in the auth token. |
-
-**Outputs**
-
-| Name     | Type                                                                                 | Details                                                                                                                                                    |
-| -------- | ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Data     | List of [Twitch guest star session](../../../value-types.md#twitch-GuestStarSession) | Summary of the session details. May be empty.                                                                                                              |
-| Raw JSON | [Text](../../../value-types.md#STRING)                                               | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### End Twitch guest star session {#twitch-end-guest-star-session}
 
 Beta: Destructive: BETA Programmatically ends a Guest Star session on behalf of the broadcaster. Performs the same action as if the host clicked the "End Call" button in the Guest Star UI.
 
-**Inputs**
-
-| Name           | Type                                   | Required | Details                                                                                                                                   |
-| -------------- | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection     | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                    |
-| Session id     | [ID](../../../value-types.md#ID)       | Yes      | ID for the session to end on behalf of the broadcaster.                                                                                   |
-| Broadcaster id | [ID](../../../value-types.md#ID)       | No       | The ID of the broadcaster you want to end a Guest Star session for. Provided 'broadcaster_id' must match the 'user_id' in the auth token. |
-
-**Outputs**
-
-| Name     | Type                                                                                 | Details                                                                                                                                                    |
-| -------- | ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Data     | List of [Twitch guest star session](../../../value-types.md#twitch-GuestStarSession) | Summary of the session details when the session was ended. May be empty.                                                                                   |
-| Raw JSON | [Text](../../../value-types.md#STRING)                                               | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Assign Twitch guest star slot {#twitch-assign-guest-star-slot}
 
 Beta: BETA Allows a previously invited user to be assigned a slot within the active Guest Star session, once that guest has indicated they are ready to join.
-
-**Inputs**
-
-| Name           | Type                                   | Required | Details                                                                                                                                                                                                                                   |
-| -------------- | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection     | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                                                                    |
-| Session id     | [ID](../../../value-types.md#ID)       | Yes      | The ID of the Guest Star session in which to assign the slot.                                                                                                                                                                             |
-| Guest id       | [ID](../../../value-types.md#ID)       | Yes      | The Twitch User ID corresponding to the guest to assign a slot in the session. This user must already have an invite to this session, and have indicated that they are ready to join.                                                     |
-| Slot id        | [ID](../../../value-types.md#ID)       | Yes      | The slot assignment to give to the user. Must be a numeric identifier between "1" and "N" where N is the max number of slots for the session. Max number of slots allowed for the session is reported by Get Channel Guest Star Settings. |
-| Broadcaster id | [ID](../../../value-types.md#ID)       | No       | The ID of the broadcaster running the Guest Star session.                                                                                                                                                                                 |
-| Moderator id   | [ID](../../../value-types.md#ID)       | No       | The ID of the broadcaster or a user that has permission to moderate the broadcaster's chat room. This ID must match the 'user_id' in the user access token.                                                                               |
-
-**Outputs**
-
-| Name | Type                                      | Details                                                           |
-| ---- | ----------------------------------------- | ----------------------------------------------------------------- |
-| Done | [Yes/No](../../../value-types.md#BOOLEAN) | Whether the call went through. The action fails when it does not. |
 
 ### Remove Twitch guest star slot {#twitch-delete-guest-star-slot}
 
 Beta: Destructive: BETA Allows a caller to remove a slot assignment from a user participating in an active Guest Star session. This revokes their access to the session immediately and disables their access to publish or subscribe to media within the session.
 
-**Inputs**
-
-| Name                  | Type                                   | Required | Details                                                                                                                                                   |
-| --------------------- | -------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection            | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                    |
-| Session id            | [ID](../../../value-types.md#ID)       | Yes      | The ID of the Guest Star session in which to remove the slot assignment.                                                                                  |
-| Guest id              | [ID](../../../value-types.md#ID)       | Yes      | The Twitch User ID corresponding to the guest to remove from the session.                                                                                 |
-| Slot id               | [ID](../../../value-types.md#ID)       | Yes      | The slot ID representing the slot assignment to remove from the session.                                                                                  |
-| Broadcaster id        | [ID](../../../value-types.md#ID)       | No       | The ID of the broadcaster running the Guest Star session.                                                                                                 |
-| Moderator id          | [ID](../../../value-types.md#ID)       | No       | The ID of the broadcaster or a user that has permission to moderate the broadcaster's chat room. This ID must match the user ID in the user access token. |
-| Should reinvite guest | [Text](../../../value-types.md#STRING) | No       | Flag signaling that the guest should be reinvited to the session, sending them back to the invite queue.                                                  |
-
-**Outputs**
-
-| Name | Type                                      | Details                                                           |
-| ---- | ----------------------------------------- | ----------------------------------------------------------------- |
-| Done | [Yes/No](../../../value-types.md#BOOLEAN) | Whether the call went through. The action fails when it does not. |
-
 ### Move Twitch guest star slot {#twitch-update-guest-star-slot}
 
 Beta: BETA Allows a user to update the assigned slot for a particular user within the active Guest Star session.
-
-**Inputs**
-
-| Name                | Type                                   | Required | Details                                                                                                                                                     |
-| ------------------- | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection          | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                      |
-| Session id          | [ID](../../../value-types.md#ID)       | Yes      | The ID of the Guest Star session in which to update slot settings.                                                                                          |
-| Source slot id      | [ID](../../../value-types.md#ID)       | Yes      | The slot assignment previously assigned to a user.                                                                                                          |
-| Broadcaster id      | [ID](../../../value-types.md#ID)       | No       | The ID of the broadcaster running the Guest Star session.                                                                                                   |
-| Moderator id        | [ID](../../../value-types.md#ID)       | No       | The ID of the broadcaster or a user that has permission to moderate the broadcaster's chat room. This ID must match the 'user_id' in the user access token. |
-| Destination slot id | [ID](../../../value-types.md#ID)       | No       | The slot to move this user assignment to. If the destination slot is occupied, the user assigned will be swapped into 'source_slot_id'.                     |
-
-**Outputs**
-
-| Name | Type                                      | Details                                                           |
-| ---- | ----------------------------------------- | ----------------------------------------------------------------- |
-| Done | [Yes/No](../../../value-types.md#BOOLEAN) | Whether the call went through. The action fails when it does not. |
 
 ### Update Twitch guest star slot settings {#twitch-update-guest-star-slot-settings}
 
 Beta: BETA Allows a user to update slot settings for a particular guest within a Guest Star session, such as allowing the user to share audio or video within the call as a host. These settings will be broadcasted to all subscribers which control their view of the guest in that slot. One or more of the...
 
-**Inputs**
-
-| Name             | Type                                            | Required | Details                                                                                                                                                                                                                |
-| ---------------- | ----------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection       | [Text](../../../value-types.md#STRING)          | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                                                 |
-| Session id       | [ID](../../../value-types.md#ID)                | Yes      | The ID of the Guest Star session in which to update a slot's settings.                                                                                                                                                 |
-| Slot id          | [ID](../../../value-types.md#ID)                | Yes      | The slot assignment that has previously been assigned to a user.                                                                                                                                                       |
-| Broadcaster id   | [ID](../../../value-types.md#ID)                | No       | The ID of the broadcaster running the Guest Star session.                                                                                                                                                              |
-| Moderator id     | [ID](../../../value-types.md#ID)                | No       | The ID of the broadcaster or a user that has permission to moderate the broadcaster's chat room. This ID must match the user ID in the user access token.                                                              |
-| Is audio enabled | [Yes/No](../../../value-types.md#BOOLEAN)       | No       | Flag indicating whether the slot is allowed to share their audio with the rest of the session. If false, the slot will be muted in any views containing the slot.                                                      |
-| Is video enabled | [Yes/No](../../../value-types.md#BOOLEAN)       | No       | Flag indicating whether the slot is allowed to share their video with the rest of the session. If false, the slot will have no video shared in any views containing the slot.                                          |
-| Is live          | [Yes/No](../../../value-types.md#BOOLEAN)       | No       | Flag indicating whether the user assigned to this slot is visible/can be heard from any public subscriptions. Generally, this determines whether or not the slot is enabled in any broadcasting software integrations. |
-| Volume           | [Whole number](../../../value-types.md#INTEGER) | No       | Value from 0-100 that controls the audio volume for shared views containing the slot.                                                                                                                                  |
-
-**Outputs**
-
-| Name | Type                                      | Details                                                           |
-| ---- | ----------------------------------------- | ----------------------------------------------------------------- |
-| Done | [Yes/No](../../../value-types.md#BOOLEAN) | Whether the call went through. The action fails when it does not. |
-
 ### Get Twitch hype train {#twitch-get-hype-train}
 
 Reads the Hype Train of the connected channel: the running one, if there is one, and the all-time entries.
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                       |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.        |
-| Twitch ID  | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account. |
-
-**Outputs**
-
-| Name               | Type                                              | Details                                                                                                                                                    |
-| ------------------ | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Hype Train ID      | [ID](../../../value-types.md#ID)                  | The ID of the running Hype Train. Empty when none runs. May be empty.                                                                                      |
-| Level              | [Whole number](../../../value-types.md#INTEGER)   | The level of the running Hype Train. May be empty.                                                                                                         |
-| Total              | [Whole number](../../../value-types.md#INTEGER)   | The total collected by the running Hype Train. May be empty.                                                                                               |
-| Progress           | [Whole number](../../../value-types.md#INTEGER)   | The progress towards the next level. May be empty.                                                                                                         |
-| Goal               | [Whole number](../../../value-types.md#INTEGER)   | What is needed for the next level. May be empty.                                                                                                           |
-| Entry level        | [Whole number](../../../value-types.md#INTEGER)   | The highest level this channel ever reached. May be empty.                                                                                                 |
-| Entry total        | [Whole number](../../../value-types.md#INTEGER)   | The most this channel ever collected in one Hype Train. May be empty.                                                                                      |
-| Entry date         | [Date and time](../../../value-types.md#DATETIME) | When the entry was set. May be empty.                                                                                                                      |
-| Shared entry level | [Whole number](../../../value-types.md#INTEGER)   | The highest level of a shared Hype Train. May be empty.                                                                                                    |
-| Shared entry total | [Whole number](../../../value-types.md#INTEGER)   | The most collected in a shared Hype Train. May be empty.                                                                                                   |
-| Shared entry date  | [Date and time](../../../value-types.md#DATETIME) | When the shared entry was set. May be empty.                                                                                                               |
-| Raw JSON           | [Text](../../../value-types.md#STRING)            | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Answer held Twitch message {#twitch-manage-held-automod-messages}
 
 Destructive: Lets a message that AutoMod held back through, or denies it. An empty input that names you (channel, moderator, sender) is filled with the connected account, so check what you pass in.
 
-**Inputs**
-
-| Name         | Type                                   | Required | Details                                                                                                                        |
-| ------------ | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| Connection   | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                         |
-| Message ID   | [ID](../../../value-types.md#ID)       | Yes      | The ID of the message that AutoMod held back.                                                                                  |
-| Decision     | [Text](../../../value-types.md#STRING) | Yes      | ALLOW lets the message through, DENY rejects it. Allowed values: `ALLOW`, `DENY`.                                              |
-| Moderator ID | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of the moderator who decides. It must be the connected account. Leave empty to use the connected Twitch account. |
-
-**Outputs**
-
-| Name | Type                                      | Details                                                           |
-| ---- | ----------------------------------------- | ----------------------------------------------------------------- |
-| Done | [Yes/No](../../../value-types.md#BOOLEAN) | Whether the call went through. The action fails when it does not. |
-
 ### Get Twitch AutoMod settings {#twitch-get-automod-settings}
 
 Reads the AutoMod levels of a channel. The overall level is empty when single categories were set.
-
-**Inputs**
-
-| Name         | Type                                   | Required | Details                                                                                                                                                                                    |
-| ------------ | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Connection   | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                     |
-| Twitch ID    | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account.                                                                              |
-| Moderator ID | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of the moderator who acts. It must be the connected account, which has to be the broadcaster or a moderator of the channel. Leave empty to use the connected Twitch account. |
-
-**Outputs**
-
-| Name                        | Type                                            | Details                                                                                                                                                    |
-| --------------------------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Overall level               | [Whole number](../../../value-types.md#INTEGER) | The default AutoMod level of the channel. Empty when single categories were set. May be empty.                                                             |
-| Disability                  | [Whole number](../../../value-types.md#INTEGER) | The AutoMod level for discrimination against disability. May be empty.                                                                                     |
-| Aggression                  | [Whole number](../../../value-types.md#INTEGER) | The AutoMod level for hostility involving aggression. May be empty.                                                                                        |
-| Sexuality, sex or gender    | [Whole number](../../../value-types.md#INTEGER) | The AutoMod level for discrimination based on sexuality, sex or gender. May be empty.                                                                      |
-| Misogyny                    | [Whole number](../../../value-types.md#INTEGER) | The AutoMod level for discrimination against women. May be empty.                                                                                          |
-| Bullying                    | [Whole number](../../../value-types.md#INTEGER) | The AutoMod level for hostility involving name calling or insults. May be empty.                                                                           |
-| Swearing                    | [Whole number](../../../value-types.md#INTEGER) | The AutoMod level for profanity. May be empty.                                                                                                             |
-| Race, ethnicity or religion | [Whole number](../../../value-types.md#INTEGER) | The AutoMod level for racial discrimination. May be empty.                                                                                                 |
-| Sex-based terms             | [Whole number](../../../value-types.md#INTEGER) | The AutoMod level for sexual content. May be empty.                                                                                                        |
-| Raw JSON                    | [Text](../../../value-types.md#STRING)          | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Update Twitch AutoMod settings {#twitch-update-automod-settings}
 
 Destructive: Changes the AutoMod levels of a channel. Set either the overall level or single categories, not both. Twitch overwrites the settings, so fill in every category you want to keep. An empty input that names you (channel, moderator, sender) is filled with the connected account, so check what you pass in.
 
-**Inputs**
-
-| Name                        | Type                                            | Required | Details                                                                                                                                                                                    |
-| --------------------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Connection                  | [Text](../../../value-types.md#STRING)          | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                     |
-| Twitch ID                   | [ID](../../../value-types.md#ID)                | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account.                                                                              |
-| Moderator ID                | [ID](../../../value-types.md#ID)                | No       | The Twitch ID of the moderator who acts. It must be the connected account, which has to be the broadcaster or a moderator of the channel. Leave empty to use the connected Twitch account. |
-| Aggression                  | [Whole number](../../../value-types.md#INTEGER) | No       | The AutoMod level for hostility involving aggression.                                                                                                                                      |
-| Bullying                    | [Whole number](../../../value-types.md#INTEGER) | No       | The AutoMod level for hostility involving name calling or insults.                                                                                                                         |
-| Disability                  | [Whole number](../../../value-types.md#INTEGER) | No       | The AutoMod level for discrimination against disability.                                                                                                                                   |
-| Misogyny                    | [Whole number](../../../value-types.md#INTEGER) | No       | The AutoMod level for discrimination against women.                                                                                                                                        |
-| Overall level               | [Whole number](../../../value-types.md#INTEGER) | No       | The default AutoMod level of the channel. Use this or the single categories.                                                                                                               |
-| Race, ethnicity or religion | [Whole number](../../../value-types.md#INTEGER) | No       | The AutoMod level for racial discrimination.                                                                                                                                               |
-| Sex-based terms             | [Whole number](../../../value-types.md#INTEGER) | No       | The AutoMod level for sexual content.                                                                                                                                                      |
-| Sexuality, sex or gender    | [Whole number](../../../value-types.md#INTEGER) | No       | The AutoMod level for discrimination based on sexuality, sex or gender.                                                                                                                    |
-| Swearing                    | [Whole number](../../../value-types.md#INTEGER) | No       | The AutoMod level for profanity.                                                                                                                                                           |
-
-**Outputs**
-
-| Name                        | Type                                            | Details                                                                                                                                                    |
-| --------------------------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Overall level               | [Whole number](../../../value-types.md#INTEGER) | The default AutoMod level of the channel. Empty when single categories were set. May be empty.                                                             |
-| Disability                  | [Whole number](../../../value-types.md#INTEGER) | The AutoMod level for discrimination against disability. May be empty.                                                                                     |
-| Aggression                  | [Whole number](../../../value-types.md#INTEGER) | The AutoMod level for hostility involving aggression. May be empty.                                                                                        |
-| Sexuality, sex or gender    | [Whole number](../../../value-types.md#INTEGER) | The AutoMod level for discrimination based on sexuality, sex or gender. May be empty.                                                                      |
-| Misogyny                    | [Whole number](../../../value-types.md#INTEGER) | The AutoMod level for discrimination against women. May be empty.                                                                                          |
-| Bullying                    | [Whole number](../../../value-types.md#INTEGER) | The AutoMod level for hostility involving name calling or insults. May be empty.                                                                           |
-| Swearing                    | [Whole number](../../../value-types.md#INTEGER) | The AutoMod level for profanity. May be empty.                                                                                                             |
-| Race, ethnicity or religion | [Whole number](../../../value-types.md#INTEGER) | The AutoMod level for racial discrimination. May be empty.                                                                                                 |
-| Sex-based terms             | [Whole number](../../../value-types.md#INTEGER) | The AutoMod level for sexual content. May be empty.                                                                                                        |
-| Raw JSON                    | [Text](../../../value-types.md#STRING)          | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Get banned Twitch users {#twitch-get-banned-users}
 
 Gets the users who are banned or in a timeout in a channel. The time the timeout ends is empty for a permanent ban.
-
-**Inputs**
-
-| Name                 | Type                                            | Required | Details                                                                                                                  |
-| -------------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Connection           | [Text](../../../value-types.md#STRING)          | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                   |
-| Twitch ID            | [ID](../../../value-types.md#ID)                | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account.            |
-| User ID              | [Text](../../../value-types.md#STRING)          | No       | Check one user: only this user is returned, if they are banned. Empty: all banned users. Maximum length: 500 characters. |
-| How many             | [Whole number](../../../value-types.md#INTEGER) | No       | How many to get per page. Empty: the Twitch default.                                                                     |
-| Page cursor          | [Text](../../../value-types.md#STRING)          | No       | The "Next page cursor" output of the previous call. Empty: the first page.                                               |
-| Previous page cursor | [Text](../../../value-types.md#STRING)          | No       | A cursor to go back one page. Use either this or the page cursor, not both.                                              |
-
-**Outputs**
-
-| Name             | Type                                                                    | Details                                                                                                                                                    |
-| ---------------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Banned users     | List of [Banned Twitch user](../../../value-types.md#twitch-BannedUser) | The banned users and users in a timeout. May be empty.                                                                                                     |
-| Next page cursor | [Text](../../../value-types.md#STRING)                                  | Pass this as the cursor of the next call to get more. Empty on the last page. May be empty.                                                                |
-| Raw JSON         | [Text](../../../value-types.md#STRING)                                  | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Ban Twitch user {#twitch-ban-user}
 
 Destructive: Bans a user from the chat of a channel, or puts them in a timeout when you give a length. A user who is already banned cannot be put in a timeout. An empty input that names you (channel, moderator, sender) is filled with the connected account, so check what you pass in.
 
-**Inputs**
-
-| Name               | Type                                            | Required | Details                                                                                                                                                                                    |
-| ------------------ | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Connection         | [Text](../../../value-types.md#STRING)          | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                     |
-| User ID            | [ID](../../../value-types.md#ID)                | Yes      | The Twitch ID of the user to ban.                                                                                                                                                          |
-| Twitch ID          | [ID](../../../value-types.md#ID)                | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account.                                                                              |
-| Moderator ID       | [ID](../../../value-types.md#ID)                | No       | The Twitch ID of the moderator who acts. It must be the connected account, which has to be the broadcaster or a moderator of the channel. Leave empty to use the connected Twitch account. |
-| Timeout in seconds | [Whole number](../../../value-types.md#INTEGER) | No       | How long the timeout lasts, 1 to 1209600 seconds (2 weeks). Empty: a ban without end.                                                                                                      |
-| Reason             | [Text](../../../value-types.md#STRING)          | No       | Why the user is banned, at most 500 characters.                                                                                                                                            |
-
-**Outputs**
-
-| Name            | Type                                              | Details                                                                                                                                                    |
-| --------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| User ID         | [ID](../../../value-types.md#ID)                  | The Twitch ID of the user. May be empty.                                                                                                                   |
-| Created at      | [Date and time](../../../value-types.md#DATETIME) | When it was created. May be empty.                                                                                                                         |
-| Timeout ends at | [Date and time](../../../value-types.md#DATETIME) | When the timeout ends. Empty for a ban. May be empty.                                                                                                      |
-| Raw JSON        | [Text](../../../value-types.md#STRING)            | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Unban Twitch user {#twitch-unban-user}
 
 Destructive: Removes a ban or ends a timeout of a user in the chat of a channel. An empty input that names you (channel, moderator, sender) is filled with the connected account, so check what you pass in.
-
-**Inputs**
-
-| Name         | Type                                   | Required | Details                                                                                                                                                                                    |
-| ------------ | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Connection   | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                     |
-| User ID      | [ID](../../../value-types.md#ID)       | Yes      | The Twitch ID of the user to unban.                                                                                                                                                        |
-| Twitch ID    | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account.                                                                              |
-| Moderator ID | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of the moderator who acts. It must be the connected account, which has to be the broadcaster or a moderator of the channel. Leave empty to use the connected Twitch account. |
-
-**Outputs**
-
-| Name | Type                                      | Details                                                           |
-| ---- | ----------------------------------------- | ----------------------------------------------------------------- |
-| Done | [Yes/No](../../../value-types.md#BOOLEAN) | Whether the call went through. The action fails when it does not. |
 
 ### Get Twitch blocked terms {#twitch-get-blocked-terms}
 
 Gets the words and phrases that are blocked in the chat of a channel.
 
-**Inputs**
-
-| Name         | Type                                            | Required | Details                                                                                                                                                                                    |
-| ------------ | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Connection   | [Text](../../../value-types.md#STRING)          | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                     |
-| Twitch ID    | [ID](../../../value-types.md#ID)                | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account.                                                                              |
-| Moderator ID | [ID](../../../value-types.md#ID)                | No       | The Twitch ID of the moderator who acts. It must be the connected account, which has to be the broadcaster or a moderator of the channel. Leave empty to use the connected Twitch account. |
-| How many     | [Whole number](../../../value-types.md#INTEGER) | No       | How many to get per page. Empty: the Twitch default.                                                                                                                                       |
-| Page cursor  | [Text](../../../value-types.md#STRING)          | No       | The "Next page cursor" output of the previous call. Empty: the first page.                                                                                                                 |
-
-**Outputs**
-
-| Name             | Type                                                                      | Details                                                                                                                                                    |
-| ---------------- | ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Blocked terms    | List of [Twitch blocked term](../../../value-types.md#twitch-BlockedTerm) | The blocked words and phrases. May be empty.                                                                                                               |
-| Next page cursor | [Text](../../../value-types.md#STRING)                                    | Pass this as the cursor of the next call to get more. Empty on the last page. May be empty.                                                                |
-| Raw JSON         | [Text](../../../value-types.md#STRING)                                    | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Add Twitch blocked term {#twitch-add-blocked-term}
 
 Destructive: Blocks a word or phrase in the chat of a channel. Messages with it are held back by AutoMod. An empty input that names you (channel, moderator, sender) is filled with the connected account, so check what you pass in.
-
-**Inputs**
-
-| Name         | Type                                   | Required | Details                                                                                                                                                                                    |
-| ------------ | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Connection   | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                     |
-| Text         | [Text](../../../value-types.md#STRING) | Yes      | The word or phrase.                                                                                                                                                                        |
-| Twitch ID    | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account.                                                                              |
-| Moderator ID | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of the moderator who acts. It must be the connected account, which has to be the broadcaster or a moderator of the channel. Leave empty to use the connected Twitch account. |
-
-**Outputs**
-
-| Name       | Type                                              | Details                                                                                                                                                    |
-| ---------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID         | [ID](../../../value-types.md#ID)                  | The ID. May be empty.                                                                                                                                      |
-| Text       | [Text](../../../value-types.md#STRING)            | The text. May be empty.                                                                                                                                    |
-| Created at | [Date and time](../../../value-types.md#DATETIME) | When it was created. May be empty.                                                                                                                         |
-| Updated at | [Date and time](../../../value-types.md#DATETIME) | When it was last changed. May be empty.                                                                                                                    |
-| Expires at | [Date and time](../../../value-types.md#DATETIME) | When it ends. Empty when it does not end. May be empty.                                                                                                    |
-| Raw JSON   | [Text](../../../value-types.md#STRING)            | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Remove Twitch blocked term {#twitch-remove-blocked-term}
 
 Destructive: Unblocks a word or phrase in the chat of a channel. An empty input that names you (channel, moderator, sender) is filled with the connected account, so check what you pass in.
 
-**Inputs**
-
-| Name         | Type                                   | Required | Details                                                                                                                                                                                    |
-| ------------ | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Connection   | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                     |
-| Term ID      | [ID](../../../value-types.md#ID)       | Yes      | The ID of the blocked term. Get it with "Get Twitch blocked terms".                                                                                                                        |
-| Twitch ID    | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account.                                                                              |
-| Moderator ID | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of the moderator who acts. It must be the connected account, which has to be the broadcaster or a moderator of the channel. Leave empty to use the connected Twitch account. |
-
-**Outputs**
-
-| Name | Type                                      | Details                                                           |
-| ---- | ----------------------------------------- | ----------------------------------------------------------------- |
-| Done | [Yes/No](../../../value-types.md#BOOLEAN) | Whether the call went through. The action fails when it does not. |
-
 ### Get moderated Twitch channels {#twitch-get-moderated-channels}
 
 Gets the channels in which a user is a moderator.
-
-**Inputs**
-
-| Name        | Type                                            | Required | Details                                                                                                                                         |
-| ----------- | ----------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection  | [Text](../../../value-types.md#STRING)          | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                          |
-| User ID     | [ID](../../../value-types.md#ID)                | No       | The Twitch ID of the user whose moderated channels you want. It must be the connected account. Leave empty to use the connected Twitch account. |
-| Page cursor | [Text](../../../value-types.md#STRING)          | No       | The "Next page cursor" output of the previous call. Empty: the first page.                                                                      |
-| How many    | [Whole number](../../../value-types.md#INTEGER) | No       | How many to get per page. Empty: the Twitch default.                                                                                            |
-
-**Outputs**
-
-| Name             | Type                                                                                        | Details                                                                                                                                                    |
-| ---------------- | ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Channels         | List of [Moderated Twitch channel](../../../value-types.md#twitch-GetModeratedChannelsData) | The channels the user moderates. May be empty.                                                                                                             |
-| Next page cursor | [Text](../../../value-types.md#STRING)                                                      | Pass this as the cursor of the next call to get more. Empty on the last page. May be empty.                                                                |
-| Raw JSON         | [Text](../../../value-types.md#STRING)                                                      | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Delete Twitch chat messages {#twitch-delete-chat-messages}
 
 Destructive: Deletes one chat message of a channel. Without a message ID it clears the whole chat for all viewers. An empty input that names you (channel, moderator, sender) is filled with the connected account, so check what you pass in.
 
-**Inputs**
-
-| Name         | Type                                   | Required | Details                                                                                                                                                                                    |
-| ------------ | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Connection   | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                     |
-| Twitch ID    | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account.                                                                              |
-| Moderator ID | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of the moderator who acts. It must be the connected account, which has to be the broadcaster or a moderator of the channel. Leave empty to use the connected Twitch account. |
-| Message ID   | [ID](../../../value-types.md#ID)       | No       | The ID of the message to delete. It must be younger than 6 hours and not from the broadcaster or a moderator. Empty: delete all messages in the chat.                                      |
-
-**Outputs**
-
-| Name | Type                                      | Details                                                           |
-| ---- | ----------------------------------------- | ----------------------------------------------------------------- |
-| Done | [Yes/No](../../../value-types.md#BOOLEAN) | Whether the call went through. The action fails when it does not. |
-
 ### Check messages with Twitch AutoMod {#twitch-check-automod-status}
 
 Checks whether AutoMod would hold back messages in a channel, without sending them. The messages are given as a JSON list of objects, for example [\{"msg_id":"1","msg_text":"hello"\}].
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                       |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.        |
-| Messages   | [Any](../../../value-types.md#ANY)     | Yes      | The messages as a JSON list of objects, for example [\{"msg_id":"1","msg_text":"hello"\}].                    |
-| Twitch ID  | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account. |
-
-**Outputs**
-
-| Name     | Type                                                                         | Details                                                                                                                                                    |
-| -------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Results  | List of [Twitch AutoMod check](../../../value-types.md#twitch-AutoModStatus) | One result per message. May be empty.                                                                                                                      |
-| Raw JSON | [Text](../../../value-types.md#STRING)                                       | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Get Twitch moderators {#twitch-get-moderators}
 
 Gets the moderators of the connected channel.
 
-**Inputs**
-
-| Name        | Type                                            | Required | Details                                                                                                                     |
-| ----------- | ----------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------- |
-| Connection  | [Text](../../../value-types.md#STRING)          | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                      |
-| Twitch ID   | [ID](../../../value-types.md#ID)                | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account.               |
-| User ID     | [Text](../../../value-types.md#STRING)          | No       | Check one user: only this user is returned, if they are a moderator. Empty: all moderators. Maximum length: 500 characters. |
-| How many    | [Whole number](../../../value-types.md#INTEGER) | No       | How many to get per page. Empty: the Twitch default. Value: 1 to 100.                                                       |
-| Page cursor | [Text](../../../value-types.md#STRING)          | No       | The "Next page cursor" output of the previous call. Empty: the first page.                                                  |
-
-**Outputs**
-
-| Name             | Type                                                                     | Details                                                                                                                                                    |
-| ---------------- | ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Moderators       | List of [Twitch moderator](../../../value-types.md#twitch-UserModerator) | The moderators of the channel. May be empty.                                                                                                               |
-| Next page cursor | [Text](../../../value-types.md#STRING)                                   | Pass this as the cursor of the next call to get more. Empty on the last page. May be empty.                                                                |
-| Raw JSON         | [Text](../../../value-types.md#STRING)                                   | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Add Twitch moderator {#twitch-add-moderator}
 
 Destructive: Makes a user a moderator of the connected channel. A user who is banned from the channel cannot become one. Twitch allows 10 new moderators within 10 seconds. An empty input that names you (channel, moderator, sender) is filled with the connected account, so check what you pass in.
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                       |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.        |
-| User ID    | [ID](../../../value-types.md#ID)       | Yes      | The Twitch ID of the user who becomes a moderator.                                                            |
-| Twitch ID  | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account. |
-
-**Outputs**
-
-| Name | Type                                      | Details                                                           |
-| ---- | ----------------------------------------- | ----------------------------------------------------------------- |
-| Done | [Yes/No](../../../value-types.md#BOOLEAN) | Whether the call went through. The action fails when it does not. |
 
 ### Remove Twitch moderator {#twitch-remove-moderator}
 
 Destructive: Takes the moderator rights of a user in the connected channel away. An empty input that names you (channel, moderator, sender) is filled with the connected account, so check what you pass in.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                       |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.        |
-| User ID    | [ID](../../../value-types.md#ID)       | Yes      | The Twitch ID of the moderator to remove.                                                                     |
-| Twitch ID  | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account. |
-
-**Outputs**
-
-| Name | Type                                      | Details                                                           |
-| ---- | ----------------------------------------- | ----------------------------------------------------------------- |
-| Done | [Yes/No](../../../value-types.md#BOOLEAN) | Whether the call went through. The action fails when it does not. |
-
 ### Get Twitch shield mode {#twitch-get-shield-mode}
 
 Reads whether the shield mode of a channel is on.
-
-**Inputs**
-
-| Name         | Type                                   | Required | Details                                                                                                                                                                                    |
-| ------------ | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Connection   | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                     |
-| Twitch ID    | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account.                                                                              |
-| Moderator ID | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of the moderator who acts. It must be the connected account, which has to be the broadcaster or a moderator of the channel. Leave empty to use the connected Twitch account. |
-
-**Outputs**
-
-| Name                 | Type                                      | Details                                                                                                                                                    |
-| -------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Is on                | [Yes/No](../../../value-types.md#BOOLEAN) | Whether shield mode is on. May be empty.                                                                                                                   |
-| Moderator login name | [Text](../../../value-types.md#STRING)    | The login name of the moderator. May be empty.                                                                                                             |
-| Moderator name       | [Text](../../../value-types.md#STRING)    | The name Twitch shows for the moderator. May be empty.                                                                                                     |
-| Last turned on       | [Text](../../../value-types.md#STRING)    | When shield mode was last turned on. Empty if it never was. May be empty.                                                                                  |
-| Raw JSON             | [Text](../../../value-types.md#STRING)    | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Switch Twitch shield mode {#twitch-update-shield-mode}
 
 Destructive: Turns the shield mode of a channel on or off. It applies the safety settings the broadcaster chose for it, or Twitch default settings when none were chosen. An empty input that names you (channel, moderator, sender) is filled with the connected account, so check what you pass in.
 
-**Inputs**
-
-| Name         | Type                                      | Required | Details                                                                                                                                                                                    |
-| ------------ | ----------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Connection   | [Text](../../../value-types.md#STRING)    | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                     |
-| Switch on    | [Yes/No](../../../value-types.md#BOOLEAN) | Yes      | True turns shield mode on, false turns it off.                                                                                                                                             |
-| Twitch ID    | [ID](../../../value-types.md#ID)          | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account.                                                                              |
-| Moderator ID | [ID](../../../value-types.md#ID)          | No       | The Twitch ID of the moderator who acts. It must be the connected account, which has to be the broadcaster or a moderator of the channel. Leave empty to use the connected Twitch account. |
-
-**Outputs**
-
-| Name                 | Type                                              | Details                                                                                                                                                    |
-| -------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Is on                | [Yes/No](../../../value-types.md#BOOLEAN)         | Whether shield mode is on. May be empty.                                                                                                                   |
-| Moderator login name | [Text](../../../value-types.md#STRING)            | The login name of the moderator. May be empty.                                                                                                             |
-| Moderator name       | [Text](../../../value-types.md#STRING)            | The name Twitch shows for the moderator. May be empty.                                                                                                     |
-| Last turned on       | [Date and time](../../../value-types.md#DATETIME) | When shield mode was last turned on. Empty if it never was. May be empty.                                                                                  |
-| Raw JSON             | [Text](../../../value-types.md#STRING)            | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Mark Twitch user as suspicious {#twitch-add-suspicious-user}
 
 Destructive: Adds a suspicious user status to a chatter on the broadcaster's channel.
-
-**Inputs**
-
-| Name           | Type                                   | Required | Details                                                                                                                               |
-| -------------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection     | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                |
-| User id        | [ID](../../../value-types.md#ID)       | Yes      | The ID of the user being given the suspicious status.                                                                                 |
-| Status         | [Text](../../../value-types.md#STRING) | Yes      | The type of suspicious status. Possible values are: ACTIVE_MONITORING, RESTRICTED. Allowed values: `ACTIVE_MONITORING`, `RESTRICTED`. |
-| Broadcaster id | [ID](../../../value-types.md#ID)       | No       | The user ID of the broadcaster, indicating the channel where the status is being applied.                                             |
-| Moderator id   | [ID](../../../value-types.md#ID)       | No       | The user ID of the moderator who is applying the status.                                                                              |
-
-**Outputs**
-
-| Name     | Type                                                                                                      | Details                                                                                                                                                    |
-| -------- | --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Data     | List of [Twitch suspicious user status](../../../value-types.md#twitch-AddSuspiciousStatusToChatUserData) | A list with one object containing information about the suspicious user action. May be empty.                                                              |
-| Raw JSON | [Text](../../../value-types.md#STRING)                                                                    | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Clear suspicious Twitch user status {#twitch-remove-suspicious-user}
 
 Destructive: Remove a suspicious user status from a chatter on broadcaster's channel.
 
-**Inputs**
-
-| Name           | Type                                   | Required | Details                                                                                                |
-| -------------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------ |
-| Connection     | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| User id        | [ID](../../../value-types.md#ID)       | Yes      | The ID of the user having the suspicious status removed.                                               |
-| Broadcaster id | [ID](../../../value-types.md#ID)       | No       | The user ID of the broadcaster, indicating the channel where the status is being removed.              |
-| Moderator id   | [ID](../../../value-types.md#ID)       | No       | The user ID of the moderator who is removing the status.                                               |
-
-**Outputs**
-
-| Name     | Type                                                                                                            | Details                                                                                                                                                    |
-| -------- | --------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Data     | List of [Twitch cleared suspicious user](../../../value-types.md#twitch-RemoveSuspiciousStatusFromChatUserData) | A list with one object containing information about the suspicious user action. May be empty.                                                              |
-| Raw JSON | [Text](../../../value-types.md#STRING)                                                                          | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Get Twitch unban requests {#twitch-get-unban-requests}
 
 Gets the unban requests of a channel with the chosen status.
-
-**Inputs**
-
-| Name         | Type                                            | Required | Details                                                                                                                                                                                    |
-| ------------ | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Connection   | [Text](../../../value-types.md#STRING)          | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                     |
-| Status       | [Text](../../../value-types.md#STRING)          | Yes      | pending, approved, denied, acknowledged or canceled. Allowed values: `pending`, `approved`, `denied`, `acknowledged`, `canceled`.                                                          |
-| Twitch ID    | [ID](../../../value-types.md#ID)                | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account.                                                                              |
-| Moderator ID | [ID](../../../value-types.md#ID)                | No       | The Twitch ID of the moderator who acts. It must be the connected account, which has to be the broadcaster or a moderator of the channel. Leave empty to use the connected Twitch account. |
-| User ID      | [ID](../../../value-types.md#ID)                | No       | The Twitch ID of the user. Get it with "Get Twitch user".                                                                                                                                  |
-| Page cursor  | [Text](../../../value-types.md#STRING)          | No       | The "Next page cursor" output of the previous call. Empty: the first page.                                                                                                                 |
-| How many     | [Whole number](../../../value-types.md#INTEGER) | No       | How many to get per page. Empty: the Twitch default.                                                                                                                                       |
-
-**Outputs**
-
-| Name             | Type                                                                                | Details                                                                                                                                                    |
-| ---------------- | ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Requests         | List of [Twitch unban request](../../../value-types.md#twitch-GetUnbanRequestsData) | The unban requests. May be empty.                                                                                                                          |
-| Next page cursor | [Text](../../../value-types.md#STRING)                                              | Pass this as the cursor of the next call to get more. Empty on the last page. May be empty.                                                                |
-| Raw JSON         | [Text](../../../value-types.md#STRING)                                              | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Answer Twitch unban request {#twitch-resolve-unban-request}
 
 Destructive: Approves or denies an unban request. An empty input that names you (channel, moderator, sender) is filled with the connected account, so check what you pass in.
 
-**Inputs**
-
-| Name         | Type                                   | Required | Details                                                                                                                                                                                    |
-| ------------ | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Connection   | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                     |
-| Request ID   | [ID](../../../value-types.md#ID)       | Yes      | The ID of the unban request. Get it with "Get Twitch unban requests".                                                                                                                      |
-| Decision     | [Text](../../../value-types.md#STRING) | Yes      | approved or denied. Allowed values: `approved`, `denied`.                                                                                                                                  |
-| Twitch ID    | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account.                                                                              |
-| Moderator ID | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of the moderator who acts. It must be the connected account, which has to be the broadcaster or a moderator of the channel. Leave empty to use the connected Twitch account. |
-| Answer text  | [Text](../../../value-types.md#STRING) | No       | A message for the user about the decision.                                                                                                                                                 |
-
-**Outputs**
-
-| Name                 | Type                                              | Details                                                                                                                                                    |
-| -------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                   | [ID](../../../value-types.md#ID)                  | The ID. May be empty.                                                                                                                                      |
-| Moderator login name | [Text](../../../value-types.md#STRING)            | The login name of the moderator. May be empty.                                                                                                             |
-| User ID              | [ID](../../../value-types.md#ID)                  | The Twitch ID of the user. May be empty.                                                                                                                   |
-| Login name           | [Text](../../../value-types.md#STRING)            | The login name of the user, in lowercase. May be empty.                                                                                                    |
-| Display name         | [Text](../../../value-types.md#STRING)            | The name Twitch shows for the user. May be empty.                                                                                                          |
-| Text                 | [Text](../../../value-types.md#STRING)            | The text. May be empty.                                                                                                                                    |
-| Status               | [Text](../../../value-types.md#STRING)            | The status. May be empty.                                                                                                                                  |
-| Created at           | [Date and time](../../../value-types.md#DATETIME) | When it was created. May be empty.                                                                                                                         |
-| Answered at          | [Date and time](../../../value-types.md#DATETIME) | When the request was answered. Empty while it is open. May be empty.                                                                                       |
-| Answer text          | [Text](../../../value-types.md#STRING)            | The message about the decision. Empty when there is none. May be empty.                                                                                    |
-| Raw JSON             | [Text](../../../value-types.md#STRING)            | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Warn Twitch user {#twitch-warn-user}
 
 Destructive: Warns a user in the chat of a channel. The user cannot chat until they acknowledge the warning. A new warning replaces an older one. An empty input that names you (channel, moderator, sender) is filled with the connected account, so check what you pass in.
-
-**Inputs**
-
-| Name         | Type                                   | Required | Details                                                                                                                                                                                    |
-| ------------ | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Connection   | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                     |
-| User ID      | [ID](../../../value-types.md#ID)       | Yes      | The Twitch ID of the user to warn.                                                                                                                                                         |
-| Reason       | [Text](../../../value-types.md#STRING) | Yes      | Why the user is warned, at most 500 characters.                                                                                                                                            |
-| Twitch ID    | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account.                                                                              |
-| Moderator ID | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of the moderator who acts. It must be the connected account, which has to be the broadcaster or a moderator of the channel. Leave empty to use the connected Twitch account. |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                    |
-| -------- | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| User ID  | [ID](../../../value-types.md#ID)       | The Twitch ID of the user. May be empty.                                                                                                                   |
-| Reason   | [Text](../../../value-types.md#STRING) | The reason. May be empty.                                                                                                                                  |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Get Twitch polls {#twitch-get-polls}
 
 Gets the polls of the connected channel, newest first. Polls are kept for 90 days. The choices of each poll are in the Raw JSON output.
 
-**Inputs**
-
-| Name        | Type                                            | Required | Details                                                                                                       |
-| ----------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------- |
-| Connection  | [Text](../../../value-types.md#STRING)          | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.        |
-| Twitch ID   | [ID](../../../value-types.md#ID)                | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account. |
-| Poll ID     | [Text](../../../value-types.md#STRING)          | No       | The ID of one poll. Empty: all polls. Maximum length: 500 characters.                                         |
-| How many    | [Whole number](../../../value-types.md#INTEGER) | No       | How many to get per page. Empty: the Twitch default. Value: 1 to 20.                                          |
-| Page cursor | [Text](../../../value-types.md#STRING)          | No       | The "Next page cursor" output of the previous call. Empty: the first page.                                    |
-
-**Outputs**
-
-| Name             | Type                                                       | Details                                                                                                                                                    |
-| ---------------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Polls            | List of [Twitch poll](../../../value-types.md#twitch-Poll) | The polls on this page. May be empty.                                                                                                                      |
-| Next page cursor | [Text](../../../value-types.md#STRING)                     | Pass this as the cursor of the next call to get more. Empty on the last page. May be empty.                                                                |
-| Raw JSON         | [Text](../../../value-types.md#STRING)                     | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Create Twitch poll {#twitch-create-poll}
 
 Starts a poll in the connected channel. The choices are given as a JSON list of objects, for example [\{"title":"Yes"\},\{"title":"No"\}], with 2 to 5 choices.
-
-**Inputs**
-
-| Name                     | Type                                            | Required | Details                                                                                                                                    |
-| ------------------------ | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Connection               | [Text](../../../value-types.md#STRING)          | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                     |
-| Question                 | [Text](../../../value-types.md#STRING)          | Yes      | The question viewers vote on, at most 60 characters.                                                                                       |
-| Choices                  | [Any](../../../value-types.md#ANY)              | Yes      | The choices as a JSON list of objects, for example [\{"title":"Yes"\},\{"title":"No"\}]. 2 to 5 choices, each title at most 25 characters. |
-| Length in seconds        | [Whole number](../../../value-types.md#INTEGER) | Yes      | How long the poll runs, 15 to 1800 seconds.                                                                                                |
-| Twitch ID                | [ID](../../../value-types.md#ID)                | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account.                              |
-| Vote with channel points | [Yes/No](../../../value-types.md#BOOLEAN)       | No       | True lets viewers spend channel points for extra votes.                                                                                    |
-| Points per extra vote    | [Whole number](../../../value-types.md#INTEGER) | No       | How many channel points an extra vote costs, when that is on.                                                                              |
-
-**Outputs**
-
-| Name                      | Type                                              | Details                                                                                                                                                    |
-| ------------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                        | [ID](../../../value-types.md#ID)                  | The ID. May be empty.                                                                                                                                      |
-| Title                     | [Text](../../../value-types.md#STRING)            | The title. May be empty.                                                                                                                                   |
-| Votes with channel points | [Yes/No](../../../value-types.md#BOOLEAN)         | Whether viewers can spend channel points for extra votes. May be empty.                                                                                    |
-| Points per extra vote     | [Whole number](../../../value-types.md#INTEGER)   | How many channel points an extra vote costs. May be empty.                                                                                                 |
-| Status                    | [Text](../../../value-types.md#STRING)            | ACTIVE, COMPLETED, TERMINATED, ARCHIVED, MODERATED or INVALID. May be empty.                                                                               |
-| Length in seconds         | [Whole number](../../../value-types.md#INTEGER)   | How long the poll runs, in seconds. May be empty.                                                                                                          |
-| Started at                | [Date and time](../../../value-types.md#DATETIME) | When it started. May be empty.                                                                                                                             |
-| Ended at                  | [Date and time](../../../value-types.md#DATETIME) | When it ended. Empty while it runs. May be empty.                                                                                                          |
-| Raw JSON                  | [Text](../../../value-types.md#STRING)            | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### End Twitch poll {#twitch-end-poll}
 
 Destructive: Ends a running poll. "Ended" keeps the result visible to viewers, "Archived" ends it and hides it right away. An empty input that names you (channel, moderator, sender) is filled with the connected account, so check what you pass in.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                                 |
-| ---------- | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                  |
-| Poll ID    | [ID](../../../value-types.md#ID)       | Yes      | The ID of the poll to end.                                                                                              |
-| Ending     | [Text](../../../value-types.md#STRING) | Yes      | TERMINATED ends the poll and keeps it visible, ARCHIVED ends it and hides it. Allowed values: `TERMINATED`, `ARCHIVED`. |
-| Twitch ID  | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account.           |
-
-**Outputs**
-
-| Name                      | Type                                              | Details                                                                                                                                                    |
-| ------------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                        | [ID](../../../value-types.md#ID)                  | The ID. May be empty.                                                                                                                                      |
-| Title                     | [Text](../../../value-types.md#STRING)            | The title. May be empty.                                                                                                                                   |
-| Votes with channel points | [Yes/No](../../../value-types.md#BOOLEAN)         | Whether viewers can spend channel points for extra votes. May be empty.                                                                                    |
-| Points per extra vote     | [Whole number](../../../value-types.md#INTEGER)   | How many channel points an extra vote costs. May be empty.                                                                                                 |
-| Status                    | [Text](../../../value-types.md#STRING)            | ACTIVE, COMPLETED, TERMINATED, ARCHIVED, MODERATED or INVALID. May be empty.                                                                               |
-| Length in seconds         | [Whole number](../../../value-types.md#INTEGER)   | How long the poll runs, in seconds. May be empty.                                                                                                          |
-| Started at                | [Date and time](../../../value-types.md#DATETIME) | When it started. May be empty.                                                                                                                             |
-| Ended at                  | [Date and time](../../../value-types.md#DATETIME) | When it ended. Empty while it runs. May be empty.                                                                                                          |
-| Raw JSON                  | [Text](../../../value-types.md#STRING)            | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Get Twitch predictions {#twitch-get-predictions}
 
 Gets the predictions of the connected channel. The outcomes of each prediction are in the Raw JSON output.
-
-**Inputs**
-
-| Name          | Type                                            | Required | Details                                                                                                       |
-| ------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------- |
-| Connection    | [Text](../../../value-types.md#STRING)          | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.        |
-| Twitch ID     | [ID](../../../value-types.md#ID)                | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account. |
-| Prediction ID | [Text](../../../value-types.md#STRING)          | No       | The ID of one prediction. Empty: all predictions. Maximum length: 500 characters.                             |
-| How many      | [Whole number](../../../value-types.md#INTEGER) | No       | How many to get per page. Empty: the Twitch default. Value: 1 to 25.                                          |
-| Page cursor   | [Text](../../../value-types.md#STRING)          | No       | The "Next page cursor" output of the previous call. Empty: the first page.                                    |
-
-**Outputs**
-
-| Name             | Type                                                                   | Details                                                                                                                                                    |
-| ---------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Predictions      | List of [Twitch prediction](../../../value-types.md#twitch-Prediction) | The predictions on this page. May be empty.                                                                                                                |
-| Next page cursor | [Text](../../../value-types.md#STRING)                                 | Pass this as the cursor of the next call to get more. Empty on the last page. May be empty.                                                                |
-| Raw JSON         | [Text](../../../value-types.md#STRING)                                 | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Create Twitch prediction {#twitch-create-prediction}
 
 Destructive: Starts a prediction in the connected channel. A channel can run only one prediction at a time. The outcomes are given as a JSON list of objects, for example [\{"title":"Win"\},\{"title":"Lose"\}], with 2 to 10 outcomes. An empty input that names you (channel, moderator, sender) is filled with the connected account, so check what you pass in.
 
-**Inputs**
-
-| Name                   | Type                                            | Required | Details                                                                                                       |
-| ---------------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------- |
-| Connection             | [Text](../../../value-types.md#STRING)          | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.        |
-| Question               | [Text](../../../value-types.md#STRING)          | Yes      | The question viewers predict, at most 45 characters.                                                          |
-| Outcomes               | [Any](../../../value-types.md#ANY)              | Yes      | The outcomes as a JSON list of objects, for example [\{"title":"Win"\},\{"title":"Lose"\}]. 2 to 10 outcomes. |
-| Voting time in seconds | [Whole number](../../../value-types.md#INTEGER) | Yes      | How long viewers can predict, 30 to 1800 seconds.                                                             |
-| Twitch ID              | [ID](../../../value-types.md#ID)                | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account. |
-
-**Outputs**
-
-| Name                   | Type                                              | Details                                                                                                                                                    |
-| ---------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                     | [ID](../../../value-types.md#ID)                  | The ID. May be empty.                                                                                                                                      |
-| Title                  | [Text](../../../value-types.md#STRING)            | The title. May be empty.                                                                                                                                   |
-| Winning outcome ID     | [Text](../../../value-types.md#STRING)            | The ID of the outcome that won. Empty until the prediction is resolved. May be empty.                                                                      |
-| Voting time in seconds | [Whole number](../../../value-types.md#INTEGER)   | How long viewers could predict, in seconds. May be empty.                                                                                                  |
-| Status                 | [Text](../../../value-types.md#STRING)            | ACTIVE, CANCELED, LOCKED or RESOLVED. May be empty.                                                                                                        |
-| Created at             | [Date and time](../../../value-types.md#DATETIME) | When it was created. May be empty.                                                                                                                         |
-| Ended at               | [Date and time](../../../value-types.md#DATETIME) | When it ended. Empty while it runs. May be empty.                                                                                                          |
-| Locked at              | [Date and time](../../../value-types.md#DATETIME) | When it was locked. Empty if it was not. May be empty.                                                                                                     |
-| Raw JSON               | [Text](../../../value-types.md#STRING)            | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### End Twitch prediction {#twitch-end-prediction}
 
 Destructive: Locks, resolves or cancels a prediction. Resolving it pays out the channel points to the viewers who chose the winning outcome, and cancelling it refunds all of them. An empty input that names you (channel, moderator, sender) is filled with the connected account, so check what you pass in.
-
-**Inputs**
-
-| Name               | Type                                   | Required | Details                                                                                                                                                    |
-| ------------------ | -------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection         | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                     |
-| Prediction ID      | [ID](../../../value-types.md#ID)       | Yes      | The ID of the prediction.                                                                                                                                  |
-| Action             | [Text](../../../value-types.md#STRING) | Yes      | RESOLVED pays out the channel points to the winners, CANCELED refunds everyone, LOCKED stops the voting. Allowed values: `RESOLVED`, `CANCELED`, `LOCKED`. |
-| Twitch ID          | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account.                                              |
-| Winning outcome ID | [ID](../../../value-types.md#ID)       | No       | The ID of the outcome that won. Needed to resolve the prediction.                                                                                          |
-
-**Outputs**
-
-| Name                   | Type                                              | Details                                                                                                                                                    |
-| ---------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                     | [ID](../../../value-types.md#ID)                  | The ID. May be empty.                                                                                                                                      |
-| Title                  | [Text](../../../value-types.md#STRING)            | The title. May be empty.                                                                                                                                   |
-| Winning outcome ID     | [Text](../../../value-types.md#STRING)            | The ID of the outcome that won. Empty until the prediction is resolved. May be empty.                                                                      |
-| Voting time in seconds | [Whole number](../../../value-types.md#INTEGER)   | How long viewers could predict, in seconds. May be empty.                                                                                                  |
-| Status                 | [Text](../../../value-types.md#STRING)            | ACTIVE, CANCELED, LOCKED or RESOLVED. May be empty.                                                                                                        |
-| Created at             | [Date and time](../../../value-types.md#DATETIME) | When it was created. May be empty.                                                                                                                         |
-| Ended at               | [Date and time](../../../value-types.md#DATETIME) | When it ended. Empty while it runs. May be empty.                                                                                                          |
-| Locked at              | [Date and time](../../../value-types.md#DATETIME) | When it was locked. Empty if it was not. May be empty.                                                                                                     |
-| Raw JSON               | [Text](../../../value-types.md#STRING)            | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Start Twitch raid {#twitch-start-raid}
 
 Destructive: Sends the viewers of the connected channel to another channel. The raid starts after a countdown of 90 seconds or when the broadcaster clicks "Raid now" on Twitch. Twitch allows 10 raids within 10 minutes. An empty input that names you (channel, moderator, sender) is filled with the connected account, so check what you pass in.
 
-**Inputs**
-
-| Name             | Type                                   | Required | Details                                                                                                                        |
-| ---------------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| Connection       | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                         |
-| Other channel ID | [ID](../../../value-types.md#ID)       | Yes      | The Twitch ID of the channel that receives it.                                                                                 |
-| Own channel ID   | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of the channel that sends it. It must be the connected account. Leave empty to use the connected Twitch account. |
-
-**Outputs**
-
-| Name             | Type                                              | Details                                                                                                                                                    |
-| ---------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Created at       | [Date and time](../../../value-types.md#DATETIME) | When it was created. May be empty.                                                                                                                         |
-| Target is mature | [Yes/No](../../../value-types.md#BOOLEAN)         | Whether the raided channel is marked for mature audiences. May be empty.                                                                                   |
-| Raw JSON         | [Text](../../../value-types.md#STRING)            | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Cancel Twitch raid {#twitch-cancel-raid}
 
 Destructive: Cancels a raid that has not started yet. An empty input that names you (channel, moderator, sender) is filled with the connected account, so check what you pass in.
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                       |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.        |
-| Twitch ID  | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account. |
-
-**Outputs**
-
-| Name | Type                                      | Details                                                           |
-| ---- | ----------------------------------------- | ----------------------------------------------------------------- |
-| Done | [Yes/No](../../../value-types.md#BOOLEAN) | Whether the call went through. The action fails when it does not. |
 
 ### Delete Twitch schedule segment {#twitch-delete-schedule-segment}
 
 Destructive: Removes one planned broadcast from the schedule of the connected channel. An empty input that names you (channel, moderator, sender) is filled with the connected account, so check what you pass in.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                       |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.        |
-| ID         | [ID](../../../value-types.md#ID)       | Yes      | The ID to look for. Empty: all.                                                                               |
-| Twitch ID  | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account. |
-
-**Outputs**
-
-| Name | Type                                      | Details                                                           |
-| ---- | ----------------------------------------- | ----------------------------------------------------------------- |
-| Done | [Yes/No](../../../value-types.md#BOOLEAN) | Whether the call went through. The action fails when it does not. |
-
 ### Change Twitch schedule settings {#twitch-update-schedule-settings}
 
 Turns the vacation mode of the schedule on or off and sets when it starts and ends.
-
-**Inputs**
-
-| Name           | Type                                              | Required | Details                                                                                                       |
-| -------------- | ------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------- |
-| Connection     | [Text](../../../value-types.md#STRING)            | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.        |
-| Twitch ID      | [ID](../../../value-types.md#ID)                  | No       | The Twitch ID of the channel. Get it with "Get Twitch user". Leave empty to use the connected Twitch account. |
-| Vacation mode  | [Yes/No](../../../value-types.md#BOOLEAN)         | No       | True turns vacation mode on, false turns it off. Empty: unchanged.                                            |
-| Vacation start | [Date and time](../../../value-types.md#DATETIME) | No       | When the vacation starts. Needed when you turn it on.                                                         |
-| Vacation end   | [Date and time](../../../value-types.md#DATETIME) | No       | When the vacation ends. Needed when you turn it on.                                                           |
-| Time zone      | [Text](../../../value-types.md#STRING)            | No       | The time zone of the vacation dates, for example Europe/Berlin.                                               |
-
-**Outputs**
-
-| Name | Type                                      | Details                                                           |
-| ---- | ----------------------------------------- | ----------------------------------------------------------------- |
-| Done | [Yes/No](../../../value-types.md#BOOLEAN) | Whether the call went through. The action fails when it does not. |
 
 ### Search Twitch categories {#twitch-search-categories}
 
 Finds games and categories whose name matches a search text.
 
-**Inputs**
-
-| Name        | Type                                            | Required | Details                                                                                                |
-| ----------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------ |
-| Connection  | [Text](../../../value-types.md#STRING)          | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Search text | [Text](../../../value-types.md#STRING)          | Yes      | The text to search for.                                                                                |
-| How many    | [Whole number](../../../value-types.md#INTEGER) | No       | How many to get per page. Empty: the Twitch default.                                                   |
-| Page cursor | [Text](../../../value-types.md#STRING)          | No       | The "Next page cursor" output of the previous call. Empty: the first page.                             |
-
-**Outputs**
-
-| Name             | Type                                                               | Details                                                                                                                                                    |
-| ---------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Categories       | List of [Twitch category](../../../value-types.md#twitch-Category) | The categories that match. May be empty.                                                                                                                   |
-| Next page cursor | [Text](../../../value-types.md#STRING)                             | Pass this as the cursor of the next call to get more. Empty on the last page. May be empty.                                                                |
-| Raw JSON         | [Text](../../../value-types.md#STRING)                             | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Search Twitch channels {#twitch-search-channels}
 
 Finds channels that streamed in the past 6 months and whose name begins with the search text. With "Only live" switched on it also matches the category name.
-
-**Inputs**
-
-| Name        | Type                                            | Required | Details                                                                                                |
-| ----------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------ |
-| Connection  | [Text](../../../value-types.md#STRING)          | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Search text | [Text](../../../value-types.md#STRING)          | Yes      | The text to search for.                                                                                |
-| Only live   | [Yes/No](../../../value-types.md#BOOLEAN)       | No       | True returns only channels that are live right now. Empty: all matching channels.                      |
-| How many    | [Whole number](../../../value-types.md#INTEGER) | No       | How many to get per page. Empty: the Twitch default.                                                   |
-| Page cursor | [Text](../../../value-types.md#STRING)          | No       | The "Next page cursor" output of the previous call. Empty: the first page.                             |
-
-**Outputs**
-
-| Name             | Type                                                                    | Details                                                                                                                                                    |
-| ---------------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Channels         | List of [Twitch channel result](../../../value-types.md#twitch-Channel) | The channels that match. May be empty.                                                                                                                     |
-| Next page cursor | [Text](../../../value-types.md#STRING)                                  | Pass this as the cursor of the next call to get more. Empty on the last page. May be empty.                                                                |
-| Raw JSON         | [Text](../../../value-types.md#STRING)                                  | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Get Twitch shared chat session {#twitch-get-shared-chat-session}
 
 Retrieves the active shared chat session for a channel.
 
-**Inputs**
-
-| Name           | Type                                   | Required | Details                                                                                                |
-| -------------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------ |
-| Connection     | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Broadcaster id | [ID](../../../value-types.md#ID)       | Yes      | The User ID of the channel broadcaster.                                                                |
-
-**Outputs**
-
-| Name     | Type                                                                                          | Details                                                                                                                                                    |
-| -------- | --------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Data     | List of [Twitch shared chat session](../../../value-types.md#twitch-GetSharedChatSessionData) | Data. May be empty.                                                                                                                                        |
-| Raw JSON | [Text](../../../value-types.md#STRING)                                                        | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Get followed Twitch streams {#twitch-get-followed-streams}
 
 Gets the channels that the connected account follows and that are live right now.
-
-**Inputs**
-
-| Name        | Type                                            | Required | Details                                                                                                                                       |
-| ----------- | ----------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection  | [Text](../../../value-types.md#STRING)          | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                        |
-| User ID     | [ID](../../../value-types.md#ID)                | No       | The Twitch ID of the user whose followed streams you want. It must be the connected account. Leave empty to use the connected Twitch account. |
-| How many    | [Whole number](../../../value-types.md#INTEGER) | No       | How many to get per page. Empty: the Twitch default.                                                                                          |
-| Page cursor | [Text](../../../value-types.md#STRING)          | No       | The "Next page cursor" output of the previous call. Empty: the first page.                                                                    |
-
-**Outputs**
-
-| Name             | Type                                                                | Details                                                                                                                                                    |
-| ---------------- | ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Streams          | List of [Twitch live stream](../../../value-types.md#twitch-Stream) | The live streams. May be empty.                                                                                                                            |
-| Next page cursor | [Text](../../../value-types.md#STRING)                              | Pass this as the cursor of the next call to get more. Empty on the last page. May be empty.                                                                |
-| Raw JSON         | [Text](../../../value-types.md#STRING)                              | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Get Twitch stream markers {#twitch-get-stream-markers}
 
 Gets the markers of the latest stream of a user, or of one video. Fill in exactly one of the user and the video: Twitch answers with an error when both are empty or both are given. The markers themselves are in the Raw JSON output.
 
-**Inputs**
-
-| Name                 | Type                                            | Required | Details                                                                                                |
-| -------------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------ |
-| Connection           | [Text](../../../value-types.md#STRING)          | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| User ID              | [ID](../../../value-types.md#ID)                | No       | The Twitch ID of the user whose latest stream markers you want. Use this or the video, not both.       |
-| Video ID             | [ID](../../../value-types.md#ID)                | No       | The ID of a video whose markers you want. Use this or the user, not both.                              |
-| How many             | [Whole number](../../../value-types.md#INTEGER) | No       | How many to get per page. Empty: the Twitch default. Value: 1 to 100.                                  |
-| Previous page cursor | [Text](../../../value-types.md#STRING)          | No       | A cursor to go back one page. Use either this or the page cursor, not both.                            |
-| Page cursor          | [Text](../../../value-types.md#STRING)          | No       | The "Next page cursor" output of the previous call. Empty: the first page.                             |
-
-**Outputs**
-
-| Name             | Type                                                                              | Details                                                                                                                                                    |
-| ---------------- | --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Videos           | List of [Twitch video with markers](../../../value-types.md#twitch-StreamMarkers) | The videos that have markers. May be empty.                                                                                                                |
-| Next page cursor | [Text](../../../value-types.md#STRING)                                            | Pass this as the cursor of the next call to get more. Empty on the last page. May be empty.                                                                |
-| Raw JSON         | [Text](../../../value-types.md#STRING)                                            | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Add Twitch stream marker {#twitch-create-stream-marker}
 
 Adds a marker to the live stream of a channel, so a moment can be found again in the video. The channel must be live and recording past broadcasts.
-
-**Inputs**
-
-| Name        | Type                                   | Required | Details                                                                                                                                                            |
-| ----------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Connection  | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                             |
-| Channel ID  | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of the channel that is streaming. It must be the connected account or a channel it is an editor of. Leave empty to use the connected Twitch account. |
-| Description | [Text](../../../value-types.md#STRING) | No       | A short note for the marker. Empty: no note.                                                                                                                       |
-
-**Outputs**
-
-| Name                | Type                                              | Details                                                                                                                                                    |
-| ------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                  | [ID](../../../value-types.md#ID)                  | The ID. May be empty.                                                                                                                                      |
-| Created at          | [Date and time](../../../value-types.md#DATETIME) | When it was created. May be empty.                                                                                                                         |
-| Position in seconds | [Whole number](../../../value-types.md#INTEGER)   | Where in the video the marker is, in seconds from the start. May be empty.                                                                                 |
-| Description         | [Text](../../../value-types.md#STRING)            | The description. May be empty.                                                                                                                             |
-| Raw JSON            | [Text](../../../value-types.md#STRING)            | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Check Twitch subscription {#twitch-check-user-subscription}
 
 Checks whether a user subscribes to a channel. A user who does not subscribe gives empty outputs.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                                |
-| ---------- | -------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                 |
-| Channel ID | [ID](../../../value-types.md#ID)       | Yes      | The Twitch ID of the channel the user may subscribe to.                                                                |
-| User ID    | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of the user to check. It must be the connected account. Leave empty to use the connected Twitch account. |
-
-**Outputs**
-
-| Name               | Type                                      | Details                                                                                                                                                    |
-| ------------------ | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Channel ID         | [ID](../../../value-types.md#ID)          | The Twitch ID of the channel. May be empty.                                                                                                                |
-| Channel login name | [Text](../../../value-types.md#STRING)    | The login name of the channel. May be empty.                                                                                                               |
-| Channel name       | [Text](../../../value-types.md#STRING)    | The name Twitch shows for the channel. May be empty.                                                                                                       |
-| Gifter ID          | [Text](../../../value-types.md#STRING)    | The Twitch ID of the user who gifted the subscription. Empty if it was not a gift. May be empty.                                                           |
-| Gifter login name  | [Text](../../../value-types.md#STRING)    | The login name of the gifter. Empty if it was not a gift. May be empty.                                                                                    |
-| Gifter name        | [Text](../../../value-types.md#STRING)    | The name Twitch shows for the gifter. Empty if it was not a gift. May be empty.                                                                            |
-| Is a gift          | [Yes/No](../../../value-types.md#BOOLEAN) | Whether the subscription was a gift. May be empty.                                                                                                         |
-| Tier               | [Text](../../../value-types.md#STRING)    | The tier: 1000, 2000 or 3000. May be empty.                                                                                                                |
-| Raw JSON           | [Text](../../../value-types.md#STRING)    | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Get Twitch team {#twitch-get-teams}
 
 Gets information about a Twitch team by its name or its ID. Fill in exactly one of the two.
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------ |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Team name  | [Text](../../../value-types.md#STRING) | No       | The name of the team. Fill in this or the ID.                                                          |
-| Team ID    | [ID](../../../value-types.md#ID)       | No       | The ID of the team. Fill in this or the name.                                                          |
-
-**Outputs**
-
-| Name              | Type                                              | Details                                                                                                                                                    |
-| ----------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Created at        | [Date and time](../../../value-types.md#DATETIME) | When it was created. May be empty.                                                                                                                         |
-| Updated at        | [Date and time](../../../value-types.md#DATETIME) | When it was last changed. May be empty.                                                                                                                    |
-| About             | [Text](../../../value-types.md#STRING)            | The description of the team. May be empty.                                                                                                                 |
-| Preview image     | [Text](../../../value-types.md#STRING)            | The address of the preview image. May be empty.                                                                                                            |
-| Team name         | [Text](../../../value-types.md#STRING)            | The name of the team, as used in its address. May be empty.                                                                                                |
-| Team display name | [Text](../../../value-types.md#STRING)            | The name Twitch shows for the team. May be empty.                                                                                                          |
-| ID                | [ID](../../../value-types.md#ID)                  | The ID. May be empty.                                                                                                                                      |
-| Raw JSON          | [Text](../../../value-types.md#STRING)            | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Get teams of a Twitch channel {#twitch-get-channel-teams}
 
 Gets the teams that a channel is a member of.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------ |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Twitch ID  | [ID](../../../value-types.md#ID)       | Yes      | The Twitch ID of the channel. Get it with "Get Twitch user".                                           |
-
-**Outputs**
-
-| Name     | Type                                                                      | Details                                                                                                                                                    |
-| -------- | ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Teams    | List of [Twitch channel team](../../../value-types.md#twitch-ChannelTeam) | The teams of the channel. May be empty.                                                                                                                    |
-| Raw JSON | [Text](../../../value-types.md#STRING)                                    | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Update Twitch user description {#twitch-update-user}
 
 Destructive: Changes the description (bio) of the connected account. An empty input leaves the description as it is, so this action cannot clear it.
-
-**Inputs**
-
-| Name        | Type                                   | Required | Details                                                                                                |
-| ----------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------ |
-| Connection  | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Description | [Text](../../../value-types.md#STRING) | No       | The new description, at most 300 characters.                                                           |
-
-**Outputs**
-
-| Name     | Type                                                               | Details                                                                                                                                                    |
-| -------- | ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Data     | List of [Twitch user profile](../../../value-types.md#twitch-User) | A list contains the single user that you updated. May be empty.                                                                                            |
-| Raw JSON | [Text](../../../value-types.md#STRING)                             | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Get blocked Twitch users {#twitch-get-blocked-users}
 
 Gets the list of users that the broadcaster has blocked. Read More
 
-**Inputs**
-
-| Name           | Type                                            | Required | Details                                                                                                                                             |
-| -------------- | ----------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection     | [Text](../../../value-types.md#STRING)          | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                              |
-| Broadcaster id | [ID](../../../value-types.md#ID)                | No       | The ID of the broadcaster whose list of blocked users you want to get.                                                                              |
-| First          | [Whole number](../../../value-types.md#INTEGER) | No       | The maximum number of items to return per page in the response. The minimum page size is 1 item per page and the maximum is 100. The default is 20. |
-| After          | [Text](../../../value-types.md#STRING)          | No       | The cursor used to get the next page of results. The Pagination object in the response contains the cursor's value. Read More.                      |
-
-**Outputs**
-
-| Name              | Type                                                                        | Details                                                                                                                                                    |
-| ----------------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Data              | List of [Twitch blocked user](../../../value-types.md#twitch-UserBlockList) | The list of blocked users. The list is in descending order by when the user was blocked. May be empty.                                                     |
-| Pagination cursor | [Text](../../../value-types.md#STRING)                                      | The cursor used to get the next page of results. Use the cursor to set the request's after query parameter. May be empty.                                  |
-| Raw JSON          | [Text](../../../value-types.md#STRING)                                      | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Block Twitch user {#twitch-block-user}
 
 Destructive: Blocks the specified user from interacting with or having contact with the broadcaster. The user ID in the OAuth token identifies the broadcaster who is blocking the user. To learn more about blocking users, see Block Other Users on Twitch.
-
-**Inputs**
-
-| Name           | Type                                   | Required | Details                                                                                                                                                               |
-| -------------- | -------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection     | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                |
-| Target user id | [ID](../../../value-types.md#ID)       | Yes      | The ID of the user to block. The API ignores the request if the broadcaster has already blocked the user.                                                             |
-| Source context | [Text](../../../value-types.md#STRING) | No       | The location where the harassment took place that is causing the brodcaster to block the user. Possible values are: chat whisper . Allowed values: `chat`, `whisper`. |
-| Reason         | [Text](../../../value-types.md#STRING) | No       | The reason that the broadcaster is blocking the user. Possible values are: harassment spam other. Allowed values: `harassment`, `spam`, `other`.                      |
-
-**Outputs**
-
-| Name | Type                                      | Details                                                           |
-| ---- | ----------------------------------------- | ----------------------------------------------------------------- |
-| Done | [Yes/No](../../../value-types.md#BOOLEAN) | Whether the call went through. The action fails when it does not. |
 
 ### Unblock Twitch user {#twitch-unblock-user}
 
 Destructive: Removes the user from the broadcaster's list of blocked users. The user ID in the OAuth token identifies the broadcaster who's removing the block.
 
-**Inputs**
-
-| Name           | Type                                   | Required | Details                                                                                                                                            |
-| -------------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection     | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                             |
-| Target user id | [ID](../../../value-types.md#ID)       | Yes      | The ID of the user to remove from the broadcaster's list of blocked users. The API ignores the request if the broadcaster hasn't blocked the user. |
-
-**Outputs**
-
-| Name | Type                                      | Details                                                           |
-| ---- | ----------------------------------------- | ----------------------------------------------------------------- |
-| Done | [Yes/No](../../../value-types.md#BOOLEAN) | Whether the call went through. The action fails when it does not. |
-
 ### Get active Twitch extensions {#twitch-get-active-extensions}
 
 Gets the active extensions that the broadcaster has installed for each configuration. NOTE: To include extensions that you have under development, you must specify a user access token that includes the user:read:broadcast or user:edit:broadcast scope.
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                                                                                                                                                                                                                   |
-| ---------- | -------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                                                                                                                                    |
-| User id    | [ID](../../../value-types.md#ID)       | No       | The ID of the broadcaster whose active extensions you want to get. This parameter is required if you specify an app access token and is optional if you specify a user access token. If you specify a user access token and don't specify this parameter, the API uses the user ID from the access token. |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                    |
-| -------- | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Update active Twitch extensions {#twitch-update-active-extensions}
 
 Updates an installed extension's information. You can update the extension's activation state, ID, and version number. The user ID in the access token identifies the broadcaster whose extensions you're updating. NOTE: If you try to activate an extension under multiple extension types, the last...
 
-**Inputs**
-
-| Name           | Type                                   | Required | Details                                                                                                |
-| -------------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------ |
-| Connection     | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Data panel     | [Any](../../../value-types.md#ANY)     | No       | Data panel.                                                                                            |
-| Data overlay   | [Any](../../../value-types.md#ANY)     | No       | Data overlay.                                                                                          |
-| Data component | [Any](../../../value-types.md#ANY)     | No       | Data component.                                                                                        |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                    |
-| -------- | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Get installed Twitch extensions {#twitch-get-installed-extensions}
 
 Gets a list of all extensions (both active and inactive) that the broadcaster has installed. The user ID in the access token identifies the broadcaster.
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------ |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-
-**Outputs**
-
-| Name     | Type                                                                               | Details                                                                                                                                                    |
-| -------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Data     | List of [Twitch installed extension](../../../value-types.md#twitch-UserExtension) | The list of extensions that the user has installed. May be empty.                                                                                          |
-| Raw JSON | [Text](../../../value-types.md#STRING)                                             | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Get Twitch videos {#twitch-get-videos}
 
 Gets published videos (past broadcasts, highlights and uploads) by their ID, of a channel or of a game. Fill in exactly one of the video ID, the channel and the game.
 
-**Inputs**
-
-| Name                 | Type                                            | Required | Details                                                                                                                |
-| -------------------- | ----------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Connection           | [Text](../../../value-types.md#STRING)          | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                 |
-| Video ID             | [Text](../../../value-types.md#STRING)          | No       | The ID of one video. Maximum length: 500 characters.                                                                   |
-| Channel ID           | [ID](../../../value-types.md#ID)                | No       | The Twitch ID of the channel whose videos you want.                                                                    |
-| Game ID              | [ID](../../../value-types.md#ID)                | No       | The Twitch ID of the game or category. Get it with "Search Twitch categories".                                         |
-| Language             | [Text](../../../value-types.md#STRING)          | No       | A language code such as en or de. Empty: all languages.                                                                |
-| Period               | [Text](../../../value-types.md#STRING)          | No       | The time frame: all, day, week or month. Empty: all. Allowed values: `all`, `day`, `month`, `week`.                    |
-| Order                | [Text](../../../value-types.md#STRING)          | No       | The order: time, trending or views. Empty: time. Allowed values: `time`, `trending`, `views`.                          |
-| Type                 | [Text](../../../value-types.md#STRING)          | No       | all, archive (past streams), highlight or upload. Empty: all. Allowed values: `all`, `archive`, `highlight`, `upload`. |
-| How many             | [Whole number](../../../value-types.md#INTEGER) | No       | How many to get per page. Empty: the Twitch default. Value: 1 to 100.                                                  |
-| Page cursor          | [Text](../../../value-types.md#STRING)          | No       | The "Next page cursor" output of the previous call. Empty: the first page.                                             |
-| Previous page cursor | [Text](../../../value-types.md#STRING)          | No       | A cursor to go back one page. Use either this or the page cursor, not both.                                            |
-
-**Outputs**
-
-| Name             | Type                                                         | Details                                                                                                                                                    |
-| ---------------- | ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Videos           | List of [Twitch video](../../../value-types.md#twitch-Video) | The videos, in the chosen order. May be empty.                                                                                                             |
-| Next page cursor | [Text](../../../value-types.md#STRING)                       | Pass this as the cursor of the next call to get more. Empty on the last page. May be empty.                                                                |
-| Raw JSON         | [Text](../../../value-types.md#STRING)                       | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Delete Twitch video {#twitch-delete-videos}
 
 Destructive: Deletes one video of the connected channel: a past broadcast, a highlight or an upload. Twitch ignores an invalid video ID.
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------ |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Video ID   | [Text](../../../value-types.md#STRING) | Yes      | The ID of the video to delete. Maximum length: 500 characters.                                         |
-
-**Outputs**
-
-| Name     | Type                                           | Details                                                                                                                                                    |
-| -------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Data     | List of [Text](../../../value-types.md#STRING) | The list of IDs of the videos that were deleted. May be empty.                                                                                             |
-| Raw JSON | [Text](../../../value-types.md#STRING)         | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Create Twitch clip from video {#twitch-create-clip-from-video}
 
 Creates a clip from a broadcaster's VOD on behalf of the broadcaster or an editor of the channel. Since a live stream is actively creating a VOD, this endpoint can also be used to create a clip from earlier in the current stream. The duration of a clip can be from 5 seconds to 60 seconds in...
 
-**Inputs**
-
-| Name           | Type                                            | Required | Details                                                                                                                                                                                                   |
-| -------------- | ----------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection     | [Text](../../../value-types.md#STRING)          | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                                    |
-| Vod id         | [ID](../../../value-types.md#ID)                | Yes      | ID of the VOD the user wants to clip.                                                                                                                                                                     |
-| Vod offset     | [Whole number](../../../value-types.md#INTEGER) | Yes      | The zero-based offset, in seconds, to where the clip should end in the video (VOD). See this endpoint's description for more information on how to use this parameter.                                    |
-| Title          | [Text](../../../value-types.md#STRING)          | Yes      | The title of the clip.                                                                                                                                                                                    |
-| Editor id      | [ID](../../../value-types.md#ID)                | No       | The user ID of the editor for the channel you want to create a clip for. If using the broadcaster's auth token, this is the same as broadcaster_id. This must match the user_id in the user access token. |
-| Broadcaster id | [ID](../../../value-types.md#ID)                | No       | The user ID for the channel you want to create a clip for.                                                                                                                                                |
-| Duration       | [Decimal number](../../../value-types.md#FLOAT) | No       | The length of the clip, in seconds. Precision is 0.1. Defaults to 30. Min: 5 seconds, Max: 60 seconds.                                                                                                    |
-
-**Outputs**
-
-| Name     | Type                                                                                   | Details                                                                                                                                                    |
-| -------- | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Data     | List of [Twitch clip from video](../../../value-types.md#twitch-CreateClipFromVodData) | A list containing the created clip. May be empty.                                                                                                          |
-| Raw JSON | [Text](../../../value-types.md#STRING)                                                 | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Send Twitch whisper {#twitch-send-whisper}
 
 Destructive: Sends a private message from the connected account to a user. The account needs a verified phone number, and can whisper to 40 different users per day. Twitch may silently drop whispers it suspects of breaking its rules and still answer as if they were sent. An empty input that names you (channel, moderator, sender) is filled with the connected account, so check what you pass in.
-
-**Inputs**
-
-| Name         | Type                                   | Required | Details                                                                                                         |
-| ------------ | -------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------- |
-| Connection   | [Text](../../../value-types.md#STRING) | No       | The Twitch connection from the Integrations page that this action uses. Maximum length: 64 characters.          |
-| Recipient ID | [ID](../../../value-types.md#ID)       | Yes      | The Twitch ID of the user who gets the message.                                                                 |
-| Message      | [Text](../../../value-types.md#STRING) | Yes      | The text to send.                                                                                               |
-| Sender ID    | [ID](../../../value-types.md#ID)       | No       | The Twitch ID of the sender. It must be the connected account. Leave empty to use the connected Twitch account. |
-
-**Outputs**
-
-| Name | Type                                      | Details                                                           |
-| ---- | ----------------------------------------- | ----------------------------------------------------------------- |
-| Done | [Yes/No](../../../value-types.md#BOOLEAN) | Whether the call went through. The action fails when it does not. |

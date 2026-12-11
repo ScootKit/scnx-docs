@@ -13,279 +13,54 @@ Read orders, products, customers, stock levels and locations of a Shopify shop, 
 
 Reads a page of orders, oldest first when Since ID is set. Orders older than 60 days need the read_all_orders scope, which Shopify has to approve for the app: without it they read as not found. Needs read_orders. It holds personal data of the shop's customers. The order lines are left out here, use Get Shopify order for them. Without a filter the answer holds orders of every status.
 
-**Inputs**
-
-| Name               | Type                                              | Required | Details                                                                                                                                                                                |
-| ------------------ | ------------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection         | [Text](../../../value-types.md#STRING)            | No       | The Shopify connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                |
-| Order status       | [Text](../../../value-types.md#STRING)            | No       | open, closed, cancelled or any. Empty: any. Allowed values: `open`, `closed`, `cancelled`, `any`. Default: `any`.                                                                      |
-| Payment status     | [Text](../../../value-types.md#STRING)            | No       | Only orders with this payment status. Empty: all. Allowed values: `authorized`, `pending`, `paid`, `partially_paid`, `refunded`, `voided`, `partially_refunded`, `unpaid`, `any`.      |
-| Fulfillment status | [Text](../../../value-types.md#STRING)            | No       | Only orders with this shipping status: shipped, partial, unshipped, unfulfilled or any. Empty: all. Allowed values: `shipped`, `partial`, `unshipped`, `unfulfilled`, `any`.           |
-| Order name         | [Text](../../../value-types.md#STRING)            | No       | Only the order with this name, like #1001. Maximum length: 60 characters.                                                                                                              |
-| Created after      | [Date and time](../../../value-types.md#DATETIME) | No       | Only entries created after this date and time.                                                                                                                                         |
-| Updated after      | [Date and time](../../../value-types.md#DATETIME) | No       | Only entries changed after this date and time.                                                                                                                                         |
-| Limit              | [Whole number](../../../value-types.md#INTEGER)   | No       | How many entries to read, 1 to 50. Empty: 10. Value: 1 to 50. Default: `10`.                                                                                                           |
-| Since ID           | [Whole number](../../../value-types.md#INTEGER)   | No       | Only entries with a higher ID, oldest first. To go through all of them, start with 0 and pass Last ID of each page here; a page with fewer entries than Limit is the last. Minimum: 0. |
-
-**Outputs**
-
-| Name    | Type                                                           | Details                                                                                                                  |
-| ------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Orders  | List of [Shopify order](../../../value-types.md#shopify-Order) | The orders of this page.                                                                                                 |
-| Count   | [Whole number](../../../value-types.md#INTEGER)                | How many entries this page holds.                                                                                        |
-| Last ID | [ID](../../../value-types.md#ID)                               | The ID of the last entry on this page. Pass it as Since ID to read the next page. Empty for an empty page. May be empty. |
-
 ### Get Shopify order {#shopify-get-order}
 
 Reads one order with its order lines. Orders older than 60 days need the read_all_orders scope, which Shopify has to approve for the app: without it they read as not found. Found is No for an ID Shopify does not know. Needs read_orders. It holds personal data of the shop's customers.
-
-**Inputs**
-
-| Name       | Type                                            | Required | Details                                                                                                 |
-| ---------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING)          | No       | The Shopify connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Order ID   | [Whole number](../../../value-types.md#INTEGER) | Yes      | The ID of the order, a number like 450789469. Get it from List Shopify orders. Minimum: 1.              |
-
-**Outputs**
-
-| Name  | Type                                                   | Details                                          |
-| ----- | ------------------------------------------------------ | ------------------------------------------------ |
-| Found | [Yes/No](../../../value-types.md#BOOLEAN)              | Whether Shopify has it.                          |
-| Order | [Shopify order](../../../value-types.md#shopify-Order) | The order. Empty when Found is No. May be empty. |
 
 ### List Shopify fulfillment orders {#shopify-list-fulfillment-orders}
 
 Reads the fulfillment orders of an order: one for each location that ships part of it. Create Shopify fulfillment needs the ID of one of them. Needs read_merchant_managed_fulfillment_orders.
 
-**Inputs**
-
-| Name       | Type                                            | Required | Details                                                                                                 |
-| ---------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING)          | No       | The Shopify connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Order ID   | [Whole number](../../../value-types.md#INTEGER) | Yes      | The ID of the order, a number like 450789469. Get it from List Shopify orders. Minimum: 1.              |
-
-**Outputs**
-
-| Name               | Type                                                                                  | Details                              |
-| ------------------ | ------------------------------------------------------------------------------------- | ------------------------------------ |
-| Fulfillment orders | List of [Shopify fulfillment order](../../../value-types.md#shopify-FulfillmentOrder) | The fulfillment orders of the order. |
-| Count              | [Whole number](../../../value-types.md#INTEGER)                                       | How many entries this page holds.    |
-
 ### List Shopify products {#shopify-list-products}
 
 Reads a page of products, oldest first when Since ID is set. The variations are left out here, use Get Shopify product for them. Needs read_products.
-
-**Inputs**
-
-| Name          | Type                                              | Required | Details                                                                                                                                                                                |
-| ------------- | ------------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection    | [Text](../../../value-types.md#STRING)            | No       | The Shopify connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                |
-| Product type  | [Text](../../../value-types.md#STRING)            | No       | Only products of this type. Maximum length: 255 characters.                                                                                                                            |
-| Handle        | [Text](../../../value-types.md#STRING)            | No       | Only the product with this handle, the name in its web address. Maximum length: 255 characters.                                                                                        |
-| Collection ID | [Whole number](../../../value-types.md#INTEGER)   | No       | Only products in this collection. Minimum: 1.                                                                                                                                          |
-| Created after | [Date and time](../../../value-types.md#DATETIME) | No       | Only entries created after this date and time.                                                                                                                                         |
-| Limit         | [Whole number](../../../value-types.md#INTEGER)   | No       | How many entries to read, 1 to 50. Empty: 10. Value: 1 to 50. Default: `10`.                                                                                                           |
-| Since ID      | [Whole number](../../../value-types.md#INTEGER)   | No       | Only entries with a higher ID, oldest first. To go through all of them, start with 0 and pass Last ID of each page here; a page with fewer entries than Limit is the last. Minimum: 0. |
-
-**Outputs**
-
-| Name     | Type                                                               | Details                                                                                                                  |
-| -------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
-| Products | List of [Shopify product](../../../value-types.md#shopify-Product) | The products of this page.                                                                                               |
-| Count    | [Whole number](../../../value-types.md#INTEGER)                    | How many entries this page holds.                                                                                        |
-| Last ID  | [ID](../../../value-types.md#ID)                                   | The ID of the last entry on this page. Pass it as Since ID to read the next page. Empty for an empty page. May be empty. |
 
 ### Get Shopify product {#shopify-get-product}
 
 Reads one product with its variations. Found is No for an ID Shopify does not know. Needs read_products.
 
-**Inputs**
-
-| Name       | Type                                            | Required | Details                                                                                                 |
-| ---------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING)          | No       | The Shopify connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Product ID | [Whole number](../../../value-types.md#INTEGER) | Yes      | The ID of the product, a number like 632910392. Get it from List Shopify products. Minimum: 1.          |
-
-**Outputs**
-
-| Name    | Type                                                       | Details                                            |
-| ------- | ---------------------------------------------------------- | -------------------------------------------------- |
-| Found   | [Yes/No](../../../value-types.md#BOOLEAN)                  | Whether Shopify has it.                            |
-| Product | [Shopify product](../../../value-types.md#shopify-Product) | The product. Empty when Found is No. May be empty. |
-
 ### List Shopify customers {#shopify-list-customers}
 
 Reads a page of customers, oldest first when Since ID is set. Needs read_customers. It holds personal data of the shop's customers. Addresses are not read.
-
-**Inputs**
-
-| Name          | Type                                              | Required | Details                                                                                                                                                                                |
-| ------------- | ------------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection    | [Text](../../../value-types.md#STRING)            | No       | The Shopify connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                |
-| Created after | [Date and time](../../../value-types.md#DATETIME) | No       | Only entries created after this date and time.                                                                                                                                         |
-| Updated after | [Date and time](../../../value-types.md#DATETIME) | No       | Only entries changed after this date and time.                                                                                                                                         |
-| Limit         | [Whole number](../../../value-types.md#INTEGER)   | No       | How many entries to read, 1 to 50. Empty: 10. Value: 1 to 50. Default: `10`.                                                                                                           |
-| Since ID      | [Whole number](../../../value-types.md#INTEGER)   | No       | Only entries with a higher ID, oldest first. To go through all of them, start with 0 and pass Last ID of each page here; a page with fewer entries than Limit is the last. Minimum: 0. |
-
-**Outputs**
-
-| Name      | Type                                                                 | Details                                                                                                                  |
-| --------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Customers | List of [Shopify customer](../../../value-types.md#shopify-Customer) | The customers of this page.                                                                                              |
-| Count     | [Whole number](../../../value-types.md#INTEGER)                      | How many entries this page holds.                                                                                        |
-| Last ID   | [ID](../../../value-types.md#ID)                                     | The ID of the last entry on this page. Pass it as Since ID to read the next page. Empty for an empty page. May be empty. |
 
 ### Get Shopify customer {#shopify-get-customer}
 
 Reads one customer. Found is No for an ID Shopify does not know. Needs read_customers. It holds personal data of the shop's customers. Addresses are not read.
 
-**Inputs**
-
-| Name        | Type                                            | Required | Details                                                                                                 |
-| ----------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------- |
-| Connection  | [Text](../../../value-types.md#STRING)          | No       | The Shopify connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Customer ID | [Whole number](../../../value-types.md#INTEGER) | Yes      | The ID of the customer, a number like 207119551. Get it from List Shopify customers. Minimum: 1.        |
-
-**Outputs**
-
-| Name     | Type                                                         | Details                                             |
-| -------- | ------------------------------------------------------------ | --------------------------------------------------- |
-| Found    | [Yes/No](../../../value-types.md#BOOLEAN)                    | Whether Shopify has it.                             |
-| Customer | [Shopify customer](../../../value-types.md#shopify-Customer) | The customer. Empty when Found is No. May be empty. |
-
 ### List Shopify inventory levels {#shopify-list-inventory-levels}
 
 Reads the stock levels of one item or of one location, at most 50 levels per call. Give an inventory item, a location or both. Get the inventory item ID from Get Shopify product and the location ID from List Shopify locations. Needs read_inventory.
-
-**Inputs**
-
-| Name              | Type                                            | Required | Details                                                                                                 |
-| ----------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------- |
-| Connection        | [Text](../../../value-types.md#STRING)          | No       | The Shopify connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Inventory item ID | [Whole number](../../../value-types.md#INTEGER) | No       | Only the levels of this stock item, at every location. Minimum: 1.                                      |
-| Location ID       | [Whole number](../../../value-types.md#INTEGER) | No       | Only the levels at this location, for every item. Minimum: 1.                                           |
-| Limit             | [Whole number](../../../value-types.md#INTEGER) | No       | How many entries to read, 1 to 50. Empty: 50. Value: 1 to 50. Default: `50`.                            |
-
-**Outputs**
-
-| Name             | Type                                                                          | Details                           |
-| ---------------- | ----------------------------------------------------------------------------- | --------------------------------- |
-| Inventory levels | List of [Shopify stock level](../../../value-types.md#shopify-InventoryLevel) | The stock levels.                 |
-| Count            | [Whole number](../../../value-types.md#INTEGER)                               | How many entries this page holds. |
 
 ### List Shopify locations {#shopify-list-locations}
 
 Reads the locations of the shop. Shops with more than 50 locations see the first 50. Needs read_locations.
 
-**Inputs**
-
-| Name       | Type                                            | Required | Details                                                                                                 |
-| ---------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING)          | No       | The Shopify connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Limit      | [Whole number](../../../value-types.md#INTEGER) | No       | How many entries to read, 1 to 50. Empty: 50. Value: 1 to 50. Default: `50`.                            |
-
-**Outputs**
-
-| Name      | Type                                                                 | Details                           |
-| --------- | -------------------------------------------------------------------- | --------------------------------- |
-| Locations | List of [Shopify location](../../../value-types.md#shopify-Location) | The locations of the shop.        |
-| Count     | [Whole number](../../../value-types.md#INTEGER)                      | How many entries this page holds. |
-
 ### Update Shopify order {#shopify-update-order}
 
 Changes the note or the tags of an order. Only what you fill in changes. Use Remove note to empty the note. Needs write_orders. It holds personal data of the shop's customers.
-
-**Inputs**
-
-| Name        | Type                                            | Required | Details                                                                                                                                                          |
-| ----------- | ----------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection  | [Text](../../../value-types.md#STRING)          | No       | The Shopify connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                          |
-| Order ID    | [Whole number](../../../value-types.md#INTEGER) | Yes      | The ID of the order, a number like 450789469. Get it from List Shopify orders. Minimum: 1.                                                                       |
-| Note        | [Text](../../../value-types.md#STRING)          | No       | The new note of the order. Personal data of a customer of the shop: only send it where they would expect it. Maximum length: 5000 characters.                    |
-| Remove note | [Yes/No](../../../value-types.md#BOOLEAN)       | No       | True empties the note of the order.                                                                                                                              |
-| Tags        | [Text](../../../value-types.md#STRING)          | No       | Replaces all tags of the order. Separate tags with commas. To add one, read the order first and send its tags with the new one. Maximum length: 2000 characters. |
-
-**Outputs**
-
-| Name  | Type                                                   | Details                                   |
-| ----- | ------------------------------------------------------ | ----------------------------------------- |
-| Order | [Shopify order](../../../value-types.md#shopify-Order) | The order after the change. May be empty. |
 
 ### Update Shopify product {#shopify-update-product}
 
 Changes the title, the status or the tags of a product. Only what you fill in changes. Needs write_products.
 
-**Inputs**
-
-| Name       | Type                                            | Required | Details                                                                                                                                                              |
-| ---------- | ----------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING)          | No       | The Shopify connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                              |
-| Product ID | [Whole number](../../../value-types.md#INTEGER) | Yes      | The ID of the product, a number like 632910392. Get it from List Shopify products. Minimum: 1.                                                                       |
-| Title      | [Text](../../../value-types.md#STRING)          | No       | The new name of the product. Maximum length: 255 characters.                                                                                                         |
-| Status     | [Text](../../../value-types.md#STRING)          | No       | active, draft or archived. Allowed values: `active`, `draft`, `archived`.                                                                                            |
-| Tags       | [Text](../../../value-types.md#STRING)          | No       | Replaces all tags of the product. Separate tags with commas. To add one, read the product first and send its tags with the new one. Maximum length: 2000 characters. |
-
-**Outputs**
-
-| Name    | Type                                                       | Details                                     |
-| ------- | ---------------------------------------------------------- | ------------------------------------------- |
-| Product | [Shopify product](../../../value-types.md#shopify-Product) | The product after the change. May be empty. |
-
 ### Set Shopify inventory level {#shopify-set-inventory-level}
 
 Sets how many of a stock item are available at a location. Get the location ID from List Shopify locations and the inventory item ID from Get Shopify product. Needs write_inventory.
-
-**Inputs**
-
-| Name              | Type                                            | Required | Details                                                                                                 |
-| ----------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------- |
-| Connection        | [Text](../../../value-types.md#STRING)          | No       | The Shopify connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Location ID       | [Whole number](../../../value-types.md#INTEGER) | Yes      | The location of the stock, a number like 655441491. Get it from List Shopify locations. Minimum: 1.     |
-| Inventory item ID | [Whole number](../../../value-types.md#INTEGER) | Yes      | The stock item, a number like 808950810. Get it from Get Shopify product (the variations). Minimum: 1.  |
-| Available         | [Whole number](../../../value-types.md#INTEGER) | Yes      | The new number available to sell. Value: -1000000 to 1000000000.                                        |
-
-**Outputs**
-
-| Name            | Type                                                                  | Details                                         |
-| --------------- | --------------------------------------------------------------------- | ----------------------------------------------- |
-| Inventory level | [Shopify stock level](../../../value-types.md#shopify-InventoryLevel) | The stock level after the change. May be empty. |
 
 ### Adjust Shopify inventory level {#shopify-adjust-inventory-level}
 
 Adds to or takes from the available stock of an item at a location. An item that does not track stock is refused (422). Get the location ID from List Shopify locations and the inventory item ID from Get Shopify product. Needs write_inventory.
 
-**Inputs**
-
-| Name              | Type                                            | Required | Details                                                                                                 |
-| ----------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------- |
-| Connection        | [Text](../../../value-types.md#STRING)          | No       | The Shopify connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Location ID       | [Whole number](../../../value-types.md#INTEGER) | Yes      | The location of the stock, a number like 655441491. Get it from List Shopify locations. Minimum: 1.     |
-| Inventory item ID | [Whole number](../../../value-types.md#INTEGER) | Yes      | The stock item, a number like 808950810. Get it from Get Shopify product (the variations). Minimum: 1.  |
-| Adjustment        | [Whole number](../../../value-types.md#INTEGER) | Yes      | How many to add. Negative to subtract. Value: -1000000 to 1000000.                                      |
-
-**Outputs**
-
-| Name            | Type                                                                  | Details                                         |
-| --------------- | --------------------------------------------------------------------- | ----------------------------------------------- |
-| Inventory level | [Shopify stock level](../../../value-types.md#shopify-InventoryLevel) | The stock level after the change. May be empty. |
-
 ### Create Shopify fulfillment {#shopify-create-fulfillment}
 
 Ships a fulfillment order: this fulfils every open item of it, partial quantities are not offered. Get the fulfillment order ID from List Shopify fulfillment orders. Emails the customer only if Notify customer is true. Needs write_merchant_managed_fulfillment_orders.
-
-**Inputs**
-
-| Name                 | Type                                            | Required | Details                                                                                                 |
-| -------------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------- |
-| Connection           | [Text](../../../value-types.md#STRING)          | No       | The Shopify connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Fulfillment order ID | [Whole number](../../../value-types.md#INTEGER) | Yes      | The fulfillment order to ship, a number like 1046000818. Minimum: 1.                                    |
-| Tracking number      | [Text](../../../value-types.md#STRING)          | No       | The tracking number of the parcel. Maximum length: 255 characters.                                      |
-| Tracking link        | [Text](../../../value-types.md#STRING)          | No       | The link to follow the parcel, with https://. Maximum length: 2000 characters.                          |
-| Carrier              | [Text](../../../value-types.md#STRING)          | No       | The carrier, spelled exactly as in Shopify's carrier list, like UPS. Maximum length: 255 characters.    |
-| Notify customer      | [Yes/No](../../../value-types.md#BOOLEAN)       | No       | True sends the customer Shopify's shipping email. Empty: no email. Default: No.                         |
-
-**Outputs**
-
-| Name        | Type                                                               | Details                                         |
-| ----------- | ------------------------------------------------------------------ | ----------------------------------------------- |
-| Fulfillment | [Shopify fulfillment](../../../value-types.md#shopify-Fulfillment) | The fulfillment that was created. May be empty. |

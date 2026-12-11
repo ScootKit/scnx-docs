@@ -13,308 +13,42 @@ Work with GitHub: repositories, issues, pull requests, releases, workflows, orga
 
 Runs when something happens to an issue: opened, closed, reopened, edited, labeled, assigned and more. The Action output tells which. To connect it, add the webhook URL on GitHub under Settings, Webhooks of a repository or an organization, choose the content type application/json, enter the secret you chose in SCNX and select this event. Very large events, for example a push with many commits, may be too large to deliver: SCNX accepts deliveries up to 256 KiB, while GitHub sends up to 25 MB.
 
-**Settings**
-
-| Name    | Type                                   | Required | Details                                                                                                    |
-| ------- | -------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------- |
-| Webhook | [Text](../../../value-types.md#STRING) | Yes      | The GitHub webhook that starts this flow. Create it right here in the trigger. Length: 1 to 64 characters. |
-
-**Provided values**
-
-| Name         | Type                                                             | Details                                                                                                                                                                                |
-| ------------ | ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Action       | [Text](../../../value-types.md#STRING)                           | What happened, for example opened, closed or created. The values depend on the event. May be empty.                                                                                    |
-| Repository   | [Text](../../../value-types.md#STRING)                           | The repository the event is from, as owner/name. May be empty.                                                                                                                         |
-| Sender       | [Text](../../../value-types.md#STRING)                           | The username of the person who caused the event. May be empty.                                                                                                                         |
-| Issue number | [Whole number](../../../value-types.md#INTEGER)                  | The number of the issue. May be empty.                                                                                                                                                 |
-| Issue title  | [Text](../../../value-types.md#STRING)                           | The title of the issue. May be empty.                                                                                                                                                  |
-| Issue link   | [URL](../../../value-types.md#URL)                               | The issue on GitHub. May be empty.                                                                                                                                                     |
-| Issue state  | [Text](../../../value-types.md#STRING)                           | The state: open or closed. May be empty.                                                                                                                                               |
-| Issue author | [Text](../../../value-types.md#STRING)                           | The username of the person who opened the issue. May be empty.                                                                                                                         |
-| Issue text   | [Text](../../../value-types.md#STRING)                           | The text of the issue, as Markdown. May be empty.                                                                                                                                      |
-| Label name   | [Text](../../../value-types.md#STRING)                           | The label that was added or removed. Only for labeled and unlabeled. May be empty.                                                                                                     |
-| Assignee     | [Text](../../../value-types.md#STRING)                           | The person who was assigned or unassigned. Only for assigned and unassigned. May be empty.                                                                                             |
-| Raw JSON     | [Text](../../../value-types.md#STRING)                           | The whole delivery as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any field the other outputs do not show. May be empty. |
-| Event        | [GitHub issue event](../../../value-types.md#github-IssuesEvent) | Everything the service sent about this event. May be empty.                                                                                                                            |
-| Delivery ID  | [Text](../../../value-types.md#STRING)                           | A unique ID for this delivery. A delivery can arrive twice; store this ID to skip repeats.                                                                                             |
-
 ### Issue comment {#github-issue-comment}
 
 Runs when a comment on an issue or pull request is created, edited or deleted. A comment on a pull request counts too: its issue link points to the pull request. To connect it, add the webhook URL on GitHub under Settings, Webhooks of a repository or an organization, choose the content type application/json, enter the secret you chose in SCNX and select this event. Very large events, for example a push with many commits, may be too large to deliver: SCNX accepts deliveries up to 256 KiB, while GitHub sends up to 25 MB.
-
-**Settings**
-
-| Name    | Type                                   | Required | Details                                                                                                    |
-| ------- | -------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------- |
-| Webhook | [Text](../../../value-types.md#STRING) | Yes      | The GitHub webhook that starts this flow. Create it right here in the trigger. Length: 1 to 64 characters. |
-
-**Provided values**
-
-| Name           | Type                                                                           | Details                                                                                                                                                                                |
-| -------------- | ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Action         | [Text](../../../value-types.md#STRING)                                         | What happened, for example opened, closed or created. The values depend on the event. May be empty.                                                                                    |
-| Repository     | [Text](../../../value-types.md#STRING)                                         | The repository the event is from, as owner/name. May be empty.                                                                                                                         |
-| Sender         | [Text](../../../value-types.md#STRING)                                         | The username of the person who caused the event. May be empty.                                                                                                                         |
-| Issue number   | [Whole number](../../../value-types.md#INTEGER)                                | The number of the issue. May be empty.                                                                                                                                                 |
-| Issue title    | [Text](../../../value-types.md#STRING)                                         | The title of the issue. May be empty.                                                                                                                                                  |
-| Issue link     | [URL](../../../value-types.md#URL)                                             | The issue on GitHub. May be empty.                                                                                                                                                     |
-| Issue state    | [Text](../../../value-types.md#STRING)                                         | The state: open or closed. May be empty.                                                                                                                                               |
-| Comment ID     | [Whole number](../../../value-types.md#INTEGER)                                | The ID of the comment. May be empty.                                                                                                                                                   |
-| Comment text   | [Text](../../../value-types.md#STRING)                                         | The text of the comment, as Markdown. May be empty.                                                                                                                                    |
-| Comment link   | [URL](../../../value-types.md#URL)                                             | The comment on GitHub. May be empty.                                                                                                                                                   |
-| Comment author | [Text](../../../value-types.md#STRING)                                         | The username of the person who wrote the comment. May be empty.                                                                                                                        |
-| Raw JSON       | [Text](../../../value-types.md#STRING)                                         | The whole delivery as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any field the other outputs do not show. May be empty. |
-| Event          | [GitHub issue comment event](../../../value-types.md#github-IssueCommentEvent) | Everything the service sent about this event. May be empty.                                                                                                                            |
-| Delivery ID    | [Text](../../../value-types.md#STRING)                                         | A unique ID for this delivery. A delivery can arrive twice; store this ID to skip repeats.                                                                                             |
 
 ### Pull request changed {#github-pull-request-changed}
 
 Runs when something happens to a pull request: opened, closed, reopened, edited, marked ready for review, review requested, new commits (synchronize) and more. For a merge, look at the action closed together with Merged. To connect it, add the webhook URL on GitHub under Settings, Webhooks of a repository or an organization, choose the content type application/json, enter the secret you chose in SCNX and select this event. Very large events, for example a push with many commits, may be too large to deliver: SCNX accepts deliveries up to 256 KiB, while GitHub sends up to 25 MB.
 
-**Settings**
-
-| Name    | Type                                   | Required | Details                                                                                                    |
-| ------- | -------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------- |
-| Webhook | [Text](../../../value-types.md#STRING) | Yes      | The GitHub webhook that starts this flow. Create it right here in the trigger. Length: 1 to 64 characters. |
-
-**Provided values**
-
-| Name                | Type                                                                         | Details                                                                                                                                                                                |
-| ------------------- | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Action              | [Text](../../../value-types.md#STRING)                                       | What happened, for example opened, closed or created. The values depend on the event. May be empty.                                                                                    |
-| Repository          | [Text](../../../value-types.md#STRING)                                       | The repository the event is from, as owner/name. May be empty.                                                                                                                         |
-| Sender              | [Text](../../../value-types.md#STRING)                                       | The username of the person who caused the event. May be empty.                                                                                                                         |
-| Pull request number | [Whole number](../../../value-types.md#INTEGER)                              | The number of the pull request. May be empty.                                                                                                                                          |
-| Pull request title  | [Text](../../../value-types.md#STRING)                                       | The title of the pull request. May be empty.                                                                                                                                           |
-| Pull request link   | [URL](../../../value-types.md#URL)                                           | The pull request on GitHub. May be empty.                                                                                                                                              |
-| Pull request state  | [Text](../../../value-types.md#STRING)                                       | The state: open or closed. May be empty.                                                                                                                                               |
-| Pull request author | [Text](../../../value-types.md#STRING)                                       | The username of the person who opened the pull request. May be empty.                                                                                                                  |
-| Draft               | [Yes/No](../../../value-types.md#BOOLEAN)                                    | Whether the pull request is a draft. May be empty.                                                                                                                                     |
-| Merged              | [Yes/No](../../../value-types.md#BOOLEAN)                                    | Whether the pull request was merged. Use it with the action closed. May be empty.                                                                                                      |
-| Head branch         | [Text](../../../value-types.md#STRING)                                       | The branch with the changes. May be empty.                                                                                                                                             |
-| Base branch         | [Text](../../../value-types.md#STRING)                                       | The branch the changes go into. May be empty.                                                                                                                                          |
-| Raw JSON            | [Text](../../../value-types.md#STRING)                                       | The whole delivery as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any field the other outputs do not show. May be empty. |
-| Event               | [GitHub pull request event](../../../value-types.md#github-PullRequestEvent) | Everything the service sent about this event. May be empty.                                                                                                                            |
-| Delivery ID         | [Text](../../../value-types.md#STRING)                                       | A unique ID for this delivery. A delivery can arrive twice; store this ID to skip repeats.                                                                                             |
-
 ### Pull request review {#github-pull-request-review}
 
 Runs when a review of a pull request is submitted, edited or dismissed. The Review state output tells whether it approves, asks for changes or only comments. To connect it, add the webhook URL on GitHub under Settings, Webhooks of a repository or an organization, choose the content type application/json, enter the secret you chose in SCNX and select this event. Very large events, for example a push with many commits, may be too large to deliver: SCNX accepts deliveries up to 256 KiB, while GitHub sends up to 25 MB.
-
-**Settings**
-
-| Name    | Type                                   | Required | Details                                                                                                    |
-| ------- | -------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------- |
-| Webhook | [Text](../../../value-types.md#STRING) | Yes      | The GitHub webhook that starts this flow. Create it right here in the trigger. Length: 1 to 64 characters. |
-
-**Provided values**
-
-| Name                | Type                                                                                      | Details                                                                                                                                                                                |
-| ------------------- | ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Action              | [Text](../../../value-types.md#STRING)                                                    | What happened, for example opened, closed or created. The values depend on the event. May be empty.                                                                                    |
-| Repository          | [Text](../../../value-types.md#STRING)                                                    | The repository the event is from, as owner/name. May be empty.                                                                                                                         |
-| Sender              | [Text](../../../value-types.md#STRING)                                                    | The username of the person who caused the event. May be empty.                                                                                                                         |
-| Pull request number | [Whole number](../../../value-types.md#INTEGER)                                           | The number of the pull request. May be empty.                                                                                                                                          |
-| Pull request title  | [Text](../../../value-types.md#STRING)                                                    | The title of the pull request. May be empty.                                                                                                                                           |
-| Pull request link   | [URL](../../../value-types.md#URL)                                                        | The pull request on GitHub. May be empty.                                                                                                                                              |
-| Pull request state  | [Text](../../../value-types.md#STRING)                                                    | The state: open or closed. May be empty.                                                                                                                                               |
-| Review state        | [Text](../../../value-types.md#STRING)                                                    | The state of the review: approved, changes_requested, commented or dismissed. May be empty.                                                                                            |
-| Review text         | [Text](../../../value-types.md#STRING)                                                    | The text of the review, as Markdown. May be empty.                                                                                                                                     |
-| Review link         | [URL](../../../value-types.md#URL)                                                        | The review on GitHub. May be empty.                                                                                                                                                    |
-| Reviewer            | [Text](../../../value-types.md#STRING)                                                    | The username of the person who reviewed. May be empty.                                                                                                                                 |
-| Raw JSON            | [Text](../../../value-types.md#STRING)                                                    | The whole delivery as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any field the other outputs do not show. May be empty. |
-| Event               | [GitHub pull request review event](../../../value-types.md#github-PullRequestReviewEvent) | Everything the service sent about this event. May be empty.                                                                                                                            |
-| Delivery ID         | [Text](../../../value-types.md#STRING)                                                    | A unique ID for this delivery. A delivery can arrive twice; store this ID to skip repeats.                                                                                             |
 
 ### Push to a repository {#github-push}
 
 Runs when commits are pushed to a branch, or a branch or tag is created or deleted. The Latest commit message output is the newest commit of the push. To connect it, add the webhook URL on GitHub under Settings, Webhooks of a repository or an organization, choose the content type application/json, enter the secret you chose in SCNX and select this event. Very large events, for example a push with many commits, may be too large to deliver: SCNX accepts deliveries up to 256 KiB, while GitHub sends up to 25 MB.
 
-**Settings**
-
-| Name    | Type                                   | Required | Details                                                                                                    |
-| ------- | -------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------- |
-| Webhook | [Text](../../../value-types.md#STRING) | Yes      | The GitHub webhook that starts this flow. Create it right here in the trigger. Length: 1 to 64 characters. |
-
-**Provided values**
-
-| Name                  | Type                                                          | Details                                                                                                                                                                                |
-| --------------------- | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Repository            | [Text](../../../value-types.md#STRING)                        | The repository the event is from, as owner/name. May be empty.                                                                                                                         |
-| Sender                | [Text](../../../value-types.md#STRING)                        | The username of the person who caused the event. May be empty.                                                                                                                         |
-| Reference             | [Text](../../../value-types.md#STRING)                        | The branch or tag that was pushed, for example refs/heads/main. May be empty.                                                                                                          |
-| SHA before            | [Text](../../../value-types.md#STRING)                        | The commit the reference pointed to before the push. May be empty.                                                                                                                     |
-| SHA after             | [Text](../../../value-types.md#STRING)                        | The commit the reference points to now. May be empty.                                                                                                                                  |
-| Compare link          | [URL](../../../value-types.md#URL)                            | A link that compares the old and the new commit. May be empty.                                                                                                                         |
-| Latest commit message | [Text](../../../value-types.md#STRING)                        | The message of the newest commit of the push. Empty when the push deleted a branch. May be empty.                                                                                      |
-| Latest commit link    | [URL](../../../value-types.md#URL)                            | The newest commit of the push on GitHub. May be empty.                                                                                                                                 |
-| Latest commit author  | [Text](../../../value-types.md#STRING)                        | The name of the author of the newest commit. May be empty.                                                                                                                             |
-| Pusher                | [Text](../../../value-types.md#STRING)                        | The name of the person who pushed. May be empty.                                                                                                                                       |
-| Forced                | [Yes/No](../../../value-types.md#BOOLEAN)                     | Whether the push was a force push. May be empty.                                                                                                                                       |
-| Created               | [Yes/No](../../../value-types.md#BOOLEAN)                     | Whether the push created the branch or tag. May be empty.                                                                                                                              |
-| Deleted               | [Yes/No](../../../value-types.md#BOOLEAN)                     | Whether the push deleted the branch or tag. May be empty.                                                                                                                              |
-| Commit count          | [Whole number](../../../value-types.md#INTEGER)               | How many commits GitHub lists in the delivery, at most 20, even when the push has more. May be empty.                                                                                  |
-| Raw JSON              | [Text](../../../value-types.md#STRING)                        | The whole delivery as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any field the other outputs do not show. May be empty. |
-| Event                 | [GitHub push event](../../../value-types.md#github-PushEvent) | Everything the service sent about this event. May be empty.                                                                                                                            |
-| Delivery ID           | [Text](../../../value-types.md#STRING)                        | A unique ID for this delivery. A delivery can arrive twice; store this ID to skip repeats.                                                                                             |
-
 ### Release changed {#github-release-changed}
 
 Runs when a release is published, created, edited, deleted, or marked as pre-release or released. For a new public release, use the action published. To connect it, add the webhook URL on GitHub under Settings, Webhooks of a repository or an organization, choose the content type application/json, enter the secret you chose in SCNX and select this event. Very large events, for example a push with many commits, may be too large to deliver: SCNX accepts deliveries up to 256 KiB, while GitHub sends up to 25 MB.
-
-**Settings**
-
-| Name    | Type                                   | Required | Details                                                                                                    |
-| ------- | -------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------- |
-| Webhook | [Text](../../../value-types.md#STRING) | Yes      | The GitHub webhook that starts this flow. Create it right here in the trigger. Length: 1 to 64 characters. |
-
-**Provided values**
-
-| Name           | Type                                                                | Details                                                                                                                                                                                |
-| -------------- | ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Action         | [Text](../../../value-types.md#STRING)                              | What happened, for example opened, closed or created. The values depend on the event. May be empty.                                                                                    |
-| Repository     | [Text](../../../value-types.md#STRING)                              | The repository the event is from, as owner/name. May be empty.                                                                                                                         |
-| Sender         | [Text](../../../value-types.md#STRING)                              | The username of the person who caused the event. May be empty.                                                                                                                         |
-| Release tag    | [Text](../../../value-types.md#STRING)                              | The tag of the release, for example v1.0.0. May be empty.                                                                                                                              |
-| Release name   | [Text](../../../value-types.md#STRING)                              | The name of the release. May be empty.                                                                                                                                                 |
-| Release link   | [URL](../../../value-types.md#URL)                                  | The release on GitHub. May be empty.                                                                                                                                                   |
-| Release notes  | [Text](../../../value-types.md#STRING)                              | The release notes, as Markdown. May be empty.                                                                                                                                          |
-| Pre-release    | [Yes/No](../../../value-types.md#BOOLEAN)                           | Whether the release is marked as a pre-release. May be empty.                                                                                                                          |
-| Draft          | [Yes/No](../../../value-types.md#BOOLEAN)                           | Whether the release is a draft. May be empty.                                                                                                                                          |
-| Release author | [Text](../../../value-types.md#STRING)                              | The username of the person who made the release. May be empty.                                                                                                                         |
-| Raw JSON       | [Text](../../../value-types.md#STRING)                              | The whole delivery as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any field the other outputs do not show. May be empty. |
-| Event          | [GitHub release event](../../../value-types.md#github-ReleaseEvent) | Everything the service sent about this event. May be empty.                                                                                                                            |
-| Delivery ID    | [Text](../../../value-types.md#STRING)                              | A unique ID for this delivery. A delivery can arrive twice; store this ID to skip repeats.                                                                                             |
 
 ### Repository starred or unstarred {#github-star-changed}
 
 Runs when someone stars a repository (the action created) or removes the star (deleted). To connect it, add the webhook URL on GitHub under Settings, Webhooks of a repository or an organization, choose the content type application/json, enter the secret you chose in SCNX and select this event. Very large events, for example a push with many commits, may be too large to deliver: SCNX accepts deliveries up to 256 KiB, while GitHub sends up to 25 MB.
 
-**Settings**
-
-| Name    | Type                                   | Required | Details                                                                                                    |
-| ------- | -------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------- |
-| Webhook | [Text](../../../value-types.md#STRING) | Yes      | The GitHub webhook that starts this flow. Create it right here in the trigger. Length: 1 to 64 characters. |
-
-**Provided values**
-
-| Name        | Type                                                          | Details                                                                                                                                                                                |
-| ----------- | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Action      | [Text](../../../value-types.md#STRING)                        | What happened, for example opened, closed or created. The values depend on the event. May be empty.                                                                                    |
-| Repository  | [Text](../../../value-types.md#STRING)                        | The repository the event is from, as owner/name. May be empty.                                                                                                                         |
-| Sender      | [Text](../../../value-types.md#STRING)                        | The username of the person who caused the event. May be empty.                                                                                                                         |
-| Starred at  | [Date and time](../../../value-types.md#DATETIME)             | When the star was given. Empty when it was removed. May be empty.                                                                                                                      |
-| Star count  | [Whole number](../../../value-types.md#INTEGER)               | How many stars the repository has now. May be empty.                                                                                                                                   |
-| Raw JSON    | [Text](../../../value-types.md#STRING)                        | The whole delivery as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any field the other outputs do not show. May be empty. |
-| Event       | [GitHub star event](../../../value-types.md#github-StarEvent) | Everything the service sent about this event. May be empty.                                                                                                                            |
-| Delivery ID | [Text](../../../value-types.md#STRING)                        | A unique ID for this delivery. A delivery can arrive twice; store this ID to skip repeats.                                                                                             |
-
 ### Repository forked {#github-fork}
 
 Runs when someone forks a repository. To connect it, add the webhook URL on GitHub under Settings, Webhooks of a repository or an organization, choose the content type application/json, enter the secret you chose in SCNX and select this event. Very large events, for example a push with many commits, may be too large to deliver: SCNX accepts deliveries up to 256 KiB, while GitHub sends up to 25 MB.
-
-**Settings**
-
-| Name    | Type                                   | Required | Details                                                                                                    |
-| ------- | -------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------- |
-| Webhook | [Text](../../../value-types.md#STRING) | Yes      | The GitHub webhook that starts this flow. Create it right here in the trigger. Length: 1 to 64 characters. |
-
-**Provided values**
-
-| Name          | Type                                                          | Details                                                                                                                                                                                |
-| ------------- | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Repository    | [Text](../../../value-types.md#STRING)                        | The repository the event is from, as owner/name. May be empty.                                                                                                                         |
-| Sender        | [Text](../../../value-types.md#STRING)                        | The username of the person who caused the event. May be empty.                                                                                                                         |
-| New fork      | [Text](../../../value-types.md#STRING)                        | The new fork, as owner/name. May be empty.                                                                                                                                             |
-| New fork link | [URL](../../../value-types.md#URL)                            | The new fork on GitHub. May be empty.                                                                                                                                                  |
-| Fork count    | [Whole number](../../../value-types.md#INTEGER)               | How many forks the repository has now. May be empty.                                                                                                                                   |
-| Raw JSON      | [Text](../../../value-types.md#STRING)                        | The whole delivery as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any field the other outputs do not show. May be empty. |
-| Event         | [GitHub fork event](../../../value-types.md#github-ForkEvent) | Everything the service sent about this event. May be empty.                                                                                                                            |
-| Delivery ID   | [Text](../../../value-types.md#STRING)                        | A unique ID for this delivery. A delivery can arrive twice; store this ID to skip repeats.                                                                                             |
 
 ### Workflow run changed {#github-workflow-run-changed}
 
 Runs when a workflow run is requested, in progress or completed. To react to a failed build, use the action completed with the result failure. To connect it, add the webhook URL on GitHub under Settings, Webhooks of a repository or an organization, choose the content type application/json, enter the secret you chose in SCNX and select this event. Very large events, for example a push with many commits, may be too large to deliver: SCNX accepts deliveries up to 256 KiB, while GitHub sends up to 25 MB.
 
-**Settings**
-
-| Name    | Type                                   | Required | Details                                                                                                    |
-| ------- | -------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------- |
-| Webhook | [Text](../../../value-types.md#STRING) | Yes      | The GitHub webhook that starts this flow. Create it right here in the trigger. Length: 1 to 64 characters. |
-
-**Provided values**
-
-| Name           | Type                                                                         | Details                                                                                                                                                                                |
-| -------------- | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Action         | [Text](../../../value-types.md#STRING)                                       | What happened, for example opened, closed or created. The values depend on the event. May be empty.                                                                                    |
-| Repository     | [Text](../../../value-types.md#STRING)                                       | The repository the event is from, as owner/name. May be empty.                                                                                                                         |
-| Sender         | [Text](../../../value-types.md#STRING)                                       | The username of the person who caused the event. May be empty.                                                                                                                         |
-| Run ID         | [Whole number](../../../value-types.md#INTEGER)                              | The ID of the workflow run. May be empty.                                                                                                                                              |
-| Run name       | [Text](../../../value-types.md#STRING)                                       | The name of the workflow run. May be empty.                                                                                                                                            |
-| Run link       | [URL](../../../value-types.md#URL)                                           | The workflow run on GitHub. May be empty.                                                                                                                                              |
-| Run status     | [Text](../../../value-types.md#STRING)                                       | The status: requested, in_progress or completed. May be empty.                                                                                                                         |
-| Run result     | [Text](../../../value-types.md#STRING)                                       | How the run ended, for example success, failure or cancelled. Empty until it is completed. May be empty.                                                                               |
-| Branch         | [Text](../../../value-types.md#STRING)                                       | The branch the run is for. May be empty.                                                                                                                                               |
-| Started by     | [Text](../../../value-types.md#STRING)                                       | The event that started the run, for example push. May be empty.                                                                                                                        |
-| Run number     | [Whole number](../../../value-types.md#INTEGER)                              | The number of the run in its workflow. May be empty.                                                                                                                                   |
-| Workflow name  | [Text](../../../value-types.md#STRING)                                       | The name of the workflow. May be empty.                                                                                                                                                |
-| Commit message | [Text](../../../value-types.md#STRING)                                       | The message of the commit the run is for. May be empty.                                                                                                                                |
-| Raw JSON       | [Text](../../../value-types.md#STRING)                                       | The whole delivery as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any field the other outputs do not show. May be empty. |
-| Event          | [GitHub workflow run event](../../../value-types.md#github-WorkflowRunEvent) | Everything the service sent about this event. May be empty.                                                                                                                            |
-| Delivery ID    | [Text](../../../value-types.md#STRING)                                       | A unique ID for this delivery. A delivery can arrive twice; store this ID to skip repeats.                                                                                             |
-
 ### Check run changed {#github-check-run-changed}
 
 Runs when a check run is created, completed or re-requested. Checks come from GitHub Actions and from other tools. To connect it, add the webhook URL on GitHub under Settings, Webhooks of a repository or an organization, choose the content type application/json, enter the secret you chose in SCNX and select this event. Very large events, for example a push with many commits, may be too large to deliver: SCNX accepts deliveries up to 256 KiB, while GitHub sends up to 25 MB.
 
-**Settings**
-
-| Name    | Type                                   | Required | Details                                                                                                    |
-| ------- | -------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------- |
-| Webhook | [Text](../../../value-types.md#STRING) | Yes      | The GitHub webhook that starts this flow. Create it right here in the trigger. Length: 1 to 64 characters. |
-
-**Provided values**
-
-| Name         | Type                                                                   | Details                                                                                                                                                                                |
-| ------------ | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Action       | [Text](../../../value-types.md#STRING)                                 | What happened, for example opened, closed or created. The values depend on the event. May be empty.                                                                                    |
-| Repository   | [Text](../../../value-types.md#STRING)                                 | The repository the event is from, as owner/name. May be empty.                                                                                                                         |
-| Sender       | [Text](../../../value-types.md#STRING)                                 | The username of the person who caused the event. May be empty.                                                                                                                         |
-| Check run ID | [Whole number](../../../value-types.md#INTEGER)                        | The ID of the check run. May be empty.                                                                                                                                                 |
-| Check name   | [Text](../../../value-types.md#STRING)                                 | The name of the check. May be empty.                                                                                                                                                   |
-| Check status | [Text](../../../value-types.md#STRING)                                 | The status: queued, in_progress or completed. May be empty.                                                                                                                            |
-| Check result | [Text](../../../value-types.md#STRING)                                 | How the check ended, for example success or failure. Empty until it is completed. May be empty.                                                                                        |
-| Check link   | [URL](../../../value-types.md#URL)                                     | The check run on GitHub. May be empty.                                                                                                                                                 |
-| Commit SHA   | [Text](../../../value-types.md#STRING)                                 | The commit the check ran for. May be empty.                                                                                                                                            |
-| Check title  | [Text](../../../value-types.md#STRING)                                 | The title of the output of the check. May be empty.                                                                                                                                    |
-| Raw JSON     | [Text](../../../value-types.md#STRING)                                 | The whole delivery as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any field the other outputs do not show. May be empty. |
-| Event        | [GitHub check run event](../../../value-types.md#github-CheckRunEvent) | Everything the service sent about this event. May be empty.                                                                                                                            |
-| Delivery ID  | [Text](../../../value-types.md#STRING)                                 | A unique ID for this delivery. A delivery can arrive twice; store this ID to skip repeats.                                                                                             |
-
 ### Discussion changed {#github-discussion-changed}
 
 Runs when something happens to a discussion: created, answered, closed, edited, labeled and more. GitHub offers no way to read discussions, so a trigger is the only way to get them. To connect it, add the webhook URL on GitHub under Settings, Webhooks of a repository or an organization, choose the content type application/json, enter the secret you chose in SCNX and select this event. Very large events, for example a push with many commits, may be too large to deliver: SCNX accepts deliveries up to 256 KiB, while GitHub sends up to 25 MB.
-
-**Settings**
-
-| Name    | Type                                   | Required | Details                                                                                                    |
-| ------- | -------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------- |
-| Webhook | [Text](../../../value-types.md#STRING) | Yes      | The GitHub webhook that starts this flow. Create it right here in the trigger. Length: 1 to 64 characters. |
-
-**Provided values**
-
-| Name              | Type                                                                      | Details                                                                                                                                                                                |
-| ----------------- | ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Action            | [Text](../../../value-types.md#STRING)                                    | What happened, for example opened, closed or created. The values depend on the event. May be empty.                                                                                    |
-| Repository        | [Text](../../../value-types.md#STRING)                                    | The repository the event is from, as owner/name. May be empty.                                                                                                                         |
-| Sender            | [Text](../../../value-types.md#STRING)                                    | The username of the person who caused the event. May be empty.                                                                                                                         |
-| Discussion number | [Whole number](../../../value-types.md#INTEGER)                           | The number of the discussion. May be empty.                                                                                                                                            |
-| Discussion title  | [Text](../../../value-types.md#STRING)                                    | The title of the discussion. May be empty.                                                                                                                                             |
-| Discussion link   | [URL](../../../value-types.md#URL)                                        | The discussion on GitHub. May be empty.                                                                                                                                                |
-| Discussion state  | [Text](../../../value-types.md#STRING)                                    | The state: open, closed or locked. May be empty.                                                                                                                                       |
-| Category          | [Text](../../../value-types.md#STRING)                                    | The name of the category of the discussion. May be empty.                                                                                                                              |
-| Discussion author | [Text](../../../value-types.md#STRING)                                    | The username of the person who started the discussion. May be empty.                                                                                                                   |
-| Discussion text   | [Text](../../../value-types.md#STRING)                                    | The text of the discussion, as Markdown. May be empty.                                                                                                                                 |
-| Raw JSON          | [Text](../../../value-types.md#STRING)                                    | The whole delivery as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any field the other outputs do not show. May be empty. |
-| Event             | [GitHub discussion event](../../../value-types.md#github-DiscussionEvent) | Everything the service sent about this event. May be empty.                                                                                                                            |
-| Delivery ID       | [Text](../../../value-types.md#STRING)                                    | A unique ID for this delivery. A delivery can arrive twice; store this ID to skip repeats.                                                                                             |

@@ -13,108 +13,18 @@ Read Brawl Stars game data through BrawlAPI by Brawlify: brawlers with their Sta
 
 Reads all brawlers, about 110, with rarity, class, images and how many Star Powers and Gadgets each has. Brawlers that are not out yet are included, with Released set to No. For the Star Powers and Gadgets themselves use "Get brawler". BrawlAPI updates this data rarely, so answers can be up to an hour old.
 
-**Outputs**
-
-| Name     | Type                                                        | Details                                         |
-| -------- | ----------------------------------------------------------- | ----------------------------------------------- |
-| Brawlers | List of [Brawler](../../../value-types.md#brawlapi-Brawler) | All brawlers, in the order BrawlAPI gives them. |
-| Count    | [Whole number](../../../value-types.md#INTEGER)             | How many brawlers there are.                    |
-
 ### Get brawler {#brawlapi-get-brawler}
 
 Reads one brawler by its ID with its Star Powers and Gadgets. BrawlAPI updates this data rarely, so answers can be up to an hour old.
-
-**Inputs**
-
-| Name       | Type                                            | Required | Details                                                                                          |
-| ---------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------ |
-| Brawler ID | [Whole number](../../../value-types.md#INTEGER) | Yes      | The ID of the brawler, for example 16000000 for Shelly. "List brawlers" has the IDs. Minimum: 1. |
-
-**Outputs**
-
-| Name                 | Type                                                                     | Details                                                                                                    |
-| -------------------- | ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
-| Found                | [Yes/No](../../../value-types.md#BOOLEAN)                                | Whether it exists. When not, everything else is empty.                                                     |
-| ID                   | [ID](../../../value-types.md#ID)                                         | The ID of the brawler. Read one with "Get brawler". May be empty.                                          |
-| Name                 | [Text](../../../value-types.md#STRING)                                   | The name of the brawler. May be empty.                                                                     |
-| Rarity               | [Text](../../../value-types.md#STRING)                                   | The rarity, for example Rare, Epic, Mythic or Legendary. May be empty.                                     |
-| Rarity color         | [Text](../../../value-types.md#STRING)                                   | The color of the rarity as hex text, for example #b9eaff. May be empty.                                    |
-| Class                | [Text](../../../value-types.md#STRING)                                   | The class, for example Damage Dealer, Tank or Support. May be empty.                                       |
-| Released             | [Yes/No](../../../value-types.md#BOOLEAN)                                | Whether the brawler is out in the game. May be empty.                                                      |
-| Description          | [Text](../../../value-types.md#STRING)                                   | The description of the brawler, in English. May be empty.                                                  |
-| Brawlify link        | [URL](../../../value-types.md#URL)                                       | The page of the brawler on Brawlify. May be empty.                                                         |
-| Image                | [URL](../../../value-types.md#URL)                                       | The portrait with a border. May be empty.                                                                  |
-| Image without border | [URL](../../../value-types.md#URL)                                       | The portrait without a border. May be empty.                                                               |
-| Emoji image          | [URL](../../../value-types.md#URL)                                       | The emoji style image. May be empty.                                                                       |
-| Star Powers          | List of [Star power or gadget](../../../value-types.md#brawlapi-Ability) | The Star Powers of the brawler. May be empty.                                                              |
-| Gadgets              | List of [Star power or gadget](../../../value-types.md#brawlapi-Ability) | The Gadgets of the brawler. May be empty.                                                                  |
-| Star Power count     | [Whole number](../../../value-types.md#INTEGER)                          | How many Star Powers the brawler has, as many as the list shows. May be empty.                             |
-| Gadget count         | [Whole number](../../../value-types.md#INTEGER)                          | How many Gadgets the brawler has, as many as the list shows. May be empty.                                 |
-| Raw JSON             | [Text](../../../value-types.md#STRING)                                   | The whole answer as JSON text, for values this action does not list. Parse it to reach them. May be empty. |
 
 ### List game modes {#brawlapi-list-gamemodes}
 
 Reads all game modes, about 70, with team size, description, colors and images. BrawlAPI updates this data rarely, so answers can be up to an hour old.
 
-**Outputs**
-
-| Name       | Type                                                           | Details                                           |
-| ---------- | -------------------------------------------------------------- | ------------------------------------------------- |
-| Game modes | List of [Game mode](../../../value-types.md#brawlapi-GameMode) | All game modes, in the order BrawlAPI gives them. |
-| Count      | [Whole number](../../../value-types.md#INTEGER)                | How many game modes there are.                    |
-
 ### Get game mode {#brawlapi-get-gamemode}
 
 Reads one game mode by its ID, or by its place in the list from 1 to 70. BrawlAPI updates this data rarely, so answers can be up to an hour old.
 
-**Inputs**
-
-| Name         | Type                                            | Required | Details                                                                                                                                       |
-| ------------ | ----------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Game mode ID | [Whole number](../../../value-types.md#INTEGER) | Yes      | The ID of the game mode, for example 48000000 for Gem Grab, or its place in the list from 1 to 70. "List game modes" has the IDs. Minimum: 1. |
-
-**Outputs**
-
-| Name              | Type                                      | Details                                                                                                    |
-| ----------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| Found             | [Yes/No](../../../value-types.md#BOOLEAN) | Whether it exists. When not, everything else is empty.                                                     |
-| ID                | [ID](../../../value-types.md#ID)          | The ID of the game mode. Read one with "Get game mode". May be empty.                                      |
-| Name              | [Text](../../../value-types.md#STRING)    | The name of the game mode, for example Gem Grab. May be empty.                                             |
-| Title             | [Text](../../../value-types.md#STRING)    | The tagline of the mode, mostly the team format, for example 3 vs 3. May be empty.                         |
-| Short description | [Text](../../../value-types.md#STRING)    | The goal in a few words, in English. May be empty.                                                         |
-| Description       | [Text](../../../value-types.md#STRING)    | How the game mode works, in English. May be empty.                                                         |
-| Color             | [Text](../../../value-types.md#STRING)    | The main color as hex text, for example #d852ff. May be empty.                                             |
-| Background color  | [Text](../../../value-types.md#STRING)    | The background color as hex text. May be empty.                                                            |
-| Disabled          | [Yes/No](../../../value-types.md#BOOLEAN) | Whether the game mode is currently disabled. May be empty.                                                 |
-| Brawlify link     | [URL](../../../value-types.md#URL)        | The page of the game mode on Brawlify. May be empty.                                                       |
-| Icon              | [URL](../../../value-types.md#URL)        | The icon of the game mode. May be empty.                                                                   |
-| Header image      | [URL](../../../value-types.md#URL)        | The wide header image of the game mode. May be empty.                                                      |
-| Raw JSON          | [Text](../../../value-types.md#STRING)    | The whole answer as JSON text, for values this action does not list. Parse it to reach them. May be empty. |
-
 ### Get map {#brawlapi-get-map}
 
 Reads one map by its ID with its game mode. The ID is the number at the end of its brawlify.com/maps/ address. A list of all maps is not offered. BrawlAPI updates this data rarely, so answers can be up to an hour old.
-
-**Inputs**
-
-| Name   | Type                                            | Required | Details                                                                                                                                                                               |
-| ------ | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Map ID | [Whole number](../../../value-types.md#INTEGER) | Yes      | The ID of the map, for example 15000005. This action reads one map. The ID is the number at the end of its brawlify.com/maps/ address. A list of all maps is not offered. Minimum: 1. |
-
-**Outputs**
-
-| Name            | Type                                      | Details                                                                                                    |
-| --------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| Found           | [Yes/No](../../../value-types.md#BOOLEAN) | Whether it exists. When not, everything else is empty.                                                     |
-| ID              | [ID](../../../value-types.md#ID)          | The ID of the map. May be empty.                                                                           |
-| Name            | [Text](../../../value-types.md#STRING)    | The name of the map. May be empty.                                                                         |
-| Disabled        | [Yes/No](../../../value-types.md#BOOLEAN) | Whether the map is currently disabled, so it is not in the rotation. May be empty.                         |
-| New             | [Yes/No](../../../value-types.md#BOOLEAN) | Whether the map is marked as new. May be empty.                                                            |
-| Credit          | [Text](../../../value-types.md#STRING)    | Who made the map, when known. May be empty.                                                                |
-| Brawlify link   | [URL](../../../value-types.md#URL)        | The page of the map on Brawlify. May be empty.                                                             |
-| Image           | [URL](../../../value-types.md#URL)        | The picture of the map. May be empty.                                                                      |
-| Game mode ID    | [ID](../../../value-types.md#ID)          | The ID of the game mode of the map. Read it with "Get game mode". May be empty.                            |
-| Game mode       | [Text](../../../value-types.md#STRING)    | The name of the game mode of the map. May be empty.                                                        |
-| Game mode color | [Text](../../../value-types.md#STRING)    | The color of the game mode as hex text. May be empty.                                                      |
-| Environment     | [Text](../../../value-types.md#STRING)    | The name of the environment (the look) of the map. May be empty.                                           |
-| Raw JSON        | [Text](../../../value-types.md#STRING)    | The whole answer as JSON text, for values this action does not list. Parse it to reach them. May be empty. |

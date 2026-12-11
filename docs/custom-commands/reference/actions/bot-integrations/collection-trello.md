@@ -13,256 +13,50 @@ Read and manage Trello boards, lists, cards, labels, members and comments with y
 
 Lists the boards the connected Trello account is a member of. It uses the route /members/me/boards. Status picks open boards (the default), archived ones or all. An archived board has Archived set to true.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                              |
-| ---------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Trello connection from the Integrations page that this action uses. Maximum length: 64 characters.               |
-| Status     | [Text](../../../value-types.md#STRING) | No       | Which boards: open, closed (archived) or all. Empty: open. Allowed values: `open`, `closed`, `all`. Default: `open`. |
-
-**Outputs**
-
-| Name   | Type                                                         | Details                              |
-| ------ | ------------------------------------------------------------ | ------------------------------------ |
-| Boards | List of [Trello board](../../../value-types.md#trello-Board) | The boards of this account.          |
-| Count  | [Whole number](../../../value-types.md#INTEGER)              | How many entries are in this answer. |
-
 ### Get Trello board {#trello-get-board}
 
 Reads one board by its ID or short link. If Trello does not know the board, Found is false and the board is empty. An archived board is still returned, with Archived set to true.
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                                                                                                            |
-| ---------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Trello connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                             |
-| Board ID   | [ID](../../../value-types.md#ID)       | Yes      | The 24 character ID or the 8 character short link of the board (the part of its address after /b/). Get the ID with List Trello boards or Get cards of a Trello board. Length: 1 to 64 characters. |
-
-**Outputs**
-
-| Name         | Type                                                 | Details                                                              |
-| ------------ | ---------------------------------------------------- | -------------------------------------------------------------------- |
-| Found        | [Yes/No](../../../value-types.md#BOOLEAN)            | True when Trello has this entry. False when Trello does not know it. |
-| Trello board | [Trello board](../../../value-types.md#trello-Board) | The board. Empty when it was not found. May be empty.                |
 
 ### Get lists of a Trello board {#trello-list-lists}
 
 Lists the lists (columns) of a board in board order. Status picks open lists (the default), archived ones or all. An archived list has Archived set to true.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                                                                                                            |
-| ---------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Trello connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                             |
-| Board ID   | [ID](../../../value-types.md#ID)       | Yes      | The 24 character ID or the 8 character short link of the board (the part of its address after /b/). Get the ID with List Trello boards or Get cards of a Trello board. Length: 1 to 64 characters. |
-| Status     | [Text](../../../value-types.md#STRING) | No       | Which lists: open, closed (archived) or all. Empty: open. Allowed values: `open`, `closed`, `all`. Default: `open`.                                                                                |
-
-**Outputs**
-
-| Name  | Type                                                       | Details                              |
-| ----- | ---------------------------------------------------------- | ------------------------------------ |
-| Lists | List of [Trello list](../../../value-types.md#trello-List) | The lists of the board.              |
-| Count | [Whole number](../../../value-types.md#INTEGER)            | How many entries are in this answer. |
-
 ### Get cards of a Trello board {#trello-list-board-cards}
 
 Lists the cards of a board, in pages. Status picks visible cards (open cards on open lists, the default), open, closed (archived) or all cards; an archived card has Archived set to true. The cards leave out the description and the label objects to stay small: use Get Trello card for those. If Last ID is not empty, pass it as Before ID to get the next page.
-
-**Inputs**
-
-| Name       | Type                                            | Required | Details                                                                                                                                                                                            |
-| ---------- | ----------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING)          | No       | The Trello connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                             |
-| Board ID   | [ID](../../../value-types.md#ID)                | Yes      | The 24 character ID or the 8 character short link of the board (the part of its address after /b/). Get the ID with List Trello boards or Get cards of a Trello board. Length: 1 to 64 characters. |
-| Status     | [Text](../../../value-types.md#STRING)          | No       | Which cards: visible, open, closed (archived) or all. Empty: visible. Allowed values: `visible`, `open`, `closed`, `all`. Default: `visible`.                                                      |
-| How many   | [Whole number](../../../value-types.md#INTEGER) | No       | How many cards to return, 1 to 200. Empty: 50. Value: 1 to 200. Default: `50`.                                                                                                                     |
-| Before ID  | [Text](../../../value-types.md#STRING)          | No       | To page, pass Last ID of the previous page; the next page holds the entries before it. Empty: the first page. Maximum length: 64 characters.                                                       |
-
-**Outputs**
-
-| Name    | Type                                                       | Details                                                                                                                           |
-| ------- | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Cards   | List of [Trello card](../../../value-types.md#trello-Card) | The cards of this page.                                                                                                           |
-| Count   | [Whole number](../../../value-types.md#INTEGER)            | How many entries are in this answer.                                                                                              |
-| Last ID | [ID](../../../value-types.md#ID)                           | The ID of the last entry of this page, as text. Pass it as Before ID to get the next page. Empty for an empty page. May be empty. |
 
 ### Get cards of a Trello list {#trello-list-list-cards}
 
 Lists the open cards of one list, in pages. The cards leave out the description and the label objects to stay small: use Get Trello card for those. Trello leaves archived cards out of a list. If Last ID is not empty, pass it as Before ID to get the next page.
 
-**Inputs**
-
-| Name       | Type                                            | Required | Details                                                                                                                                      |
-| ---------- | ----------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING)          | No       | The Trello connection from the Integrations page that this action uses. Maximum length: 64 characters.                                       |
-| List ID    | [ID](../../../value-types.md#ID)                | Yes      | The 24 character ID of the list. Get it with Get lists of a Trello board. Length: 1 to 64 characters.                                        |
-| How many   | [Whole number](../../../value-types.md#INTEGER) | No       | How many cards to return, 1 to 200. Empty: 50. Value: 1 to 200. Default: `50`.                                                               |
-| Before ID  | [Text](../../../value-types.md#STRING)          | No       | To page, pass Last ID of the previous page; the next page holds the entries before it. Empty: the first page. Maximum length: 64 characters. |
-
-**Outputs**
-
-| Name    | Type                                                       | Details                                                                                                                           |
-| ------- | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Cards   | List of [Trello card](../../../value-types.md#trello-Card) | The cards of this page.                                                                                                           |
-| Count   | [Whole number](../../../value-types.md#INTEGER)            | How many entries are in this answer.                                                                                              |
-| Last ID | [ID](../../../value-types.md#ID)                           | The ID of the last entry of this page, as text. Pass it as Before ID to get the next page. Empty for an empty page. May be empty. |
-
 ### Get Trello card {#trello-get-card}
 
 Reads one card by its ID or short link, with its description and its labels. If Trello does not know the card, Found is false and the card is empty. An archived card is still returned, with Archived set to true.
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                                                                                     |
-| ---------- | -------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Trello connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                      |
-| Card ID    | [ID](../../../value-types.md#ID)       | Yes      | The 24 character ID or the 8 character short link of the card (the part of its address after /c/). Get the ID with Get cards of a Trello board. Length: 1 to 64 characters. |
-
-**Outputs**
-
-| Name  | Type                                               | Details                                                              |
-| ----- | -------------------------------------------------- | -------------------------------------------------------------------- |
-| Found | [Yes/No](../../../value-types.md#BOOLEAN)          | True when Trello has this entry. False when Trello does not know it. |
-| Card  | [Trello card](../../../value-types.md#trello-Card) | The card. Empty when it was not found. May be empty.                 |
 
 ### Get labels of a Trello board {#trello-list-labels}
 
 Lists the labels of a board. A label may have a name, a color or both. Labels have no archive state; Trello deletes them.
 
-**Inputs**
-
-| Name       | Type                                            | Required | Details                                                                                                                                                                                            |
-| ---------- | ----------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING)          | No       | The Trello connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                             |
-| Board ID   | [ID](../../../value-types.md#ID)                | Yes      | The 24 character ID or the 8 character short link of the board (the part of its address after /b/). Get the ID with List Trello boards or Get cards of a Trello board. Length: 1 to 64 characters. |
-| How many   | [Whole number](../../../value-types.md#INTEGER) | No       | How many labels to return, 1 to 200. Empty: 50. Value: 1 to 200. Default: `50`.                                                                                                                    |
-
-**Outputs**
-
-| Name   | Type                                                         | Details                              |
-| ------ | ------------------------------------------------------------ | ------------------------------------ |
-| Labels | List of [Trello label](../../../value-types.md#trello-Label) | The labels of the board.             |
-| Count  | [Whole number](../../../value-types.md#INTEGER)              | How many entries are in this answer. |
-
 ### Get members of a Trello board {#trello-list-members}
 
 Lists the members of a board with their ID, username and name. Members have no archive state; a member who left the board is not listed.
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                                                                                                            |
-| ---------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Trello connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                             |
-| Board ID   | [ID](../../../value-types.md#ID)       | Yes      | The 24 character ID or the 8 character short link of the board (the part of its address after /b/). Get the ID with List Trello boards or Get cards of a Trello board. Length: 1 to 64 characters. |
-
-**Outputs**
-
-| Name    | Type                                                           | Details                              |
-| ------- | -------------------------------------------------------------- | ------------------------------------ |
-| Members | List of [Trello member](../../../value-types.md#trello-Member) | The members of the board.            |
-| Count   | [Whole number](../../../value-types.md#INTEGER)                | How many entries are in this answer. |
 
 ### Get comments of a Trello card {#trello-list-card-comments}
 
 Lists the comments on a card, in pages, with the text, the author and the time. Comments on an archived card are still returned. If Last ID is not empty, pass it as Before ID to get the next page.
 
-**Inputs**
-
-| Name       | Type                                            | Required | Details                                                                                                                                                                     |
-| ---------- | ----------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING)          | No       | The Trello connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                      |
-| Card ID    | [ID](../../../value-types.md#ID)                | Yes      | The 24 character ID or the 8 character short link of the card (the part of its address after /c/). Get the ID with Get cards of a Trello board. Length: 1 to 64 characters. |
-| How many   | [Whole number](../../../value-types.md#INTEGER) | No       | How many comments to return, 1 to 100. Empty: 20. Value: 1 to 100. Default: `20`.                                                                                           |
-| Before ID  | [Text](../../../value-types.md#STRING)          | No       | To page, pass Last ID of the previous page; the next page holds the entries before it. Empty: the first page. Maximum length: 64 characters.                                |
-
-**Outputs**
-
-| Name     | Type                                                             | Details                                                                                                                           |
-| -------- | ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Comments | List of [Trello comment](../../../value-types.md#trello-Comment) | The comments of this page.                                                                                                        |
-| Count    | [Whole number](../../../value-types.md#INTEGER)                  | How many entries are in this answer.                                                                                              |
-| Last ID  | [ID](../../../value-types.md#ID)                                 | The ID of the last entry of this page, as text. Pass it as Before ID to get the next page. Empty for an empty page. May be empty. |
-
 ### Create Trello card {#trello-create-card}
 
 Adds a card to a list. Only the list and the name are needed; the other inputs are left out of the request when they are empty. Labels and members are set here and cannot be changed later by Update Trello card. The token needs the write scope; without it Trello answers 401, which shows as a connection problem.
-
-**Inputs**
-
-| Name        | Type                                              | Required | Details                                                                                                                                                |
-| ----------- | ------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Connection  | [Text](../../../value-types.md#STRING)            | No       | The Trello connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                 |
-| List ID     | [ID](../../../value-types.md#ID)                  | Yes      | The 24 character ID of the list. Get it with Get lists of a Trello board. Length: 1 to 64 characters.                                                  |
-| Name        | [Text](../../../value-types.md#STRING)            | Yes      | The title of the card. Length: 1 to 16384 characters.                                                                                                  |
-| Description | [Text](../../../value-types.md#STRING)            | No       | The description of the card. Maximum length: 16384 characters.                                                                                         |
-| Due date    | [Date and time](../../../value-types.md#DATETIME) | No       | When the card is due.                                                                                                                                  |
-| Position    | [Text](../../../value-types.md#STRING)            | No       | Put the card at the top or the bottom of the list. Empty: Trello decides. Allowed values: `top`, `bottom`.                                             |
-| Label IDs   | List of [Text](../../../value-types.md#STRING)    | No       | The IDs of the labels to put on the card, at most 10. Get them with Get labels of a Trello board. Maximum length: 500 characters. Maximum items: 10.   |
-| Member IDs  | List of [Text](../../../value-types.md#STRING)    | No       | The IDs of the members to put on the card, at most 10. Get them with Get members of a Trello board. Maximum length: 500 characters. Maximum items: 10. |
-
-**Outputs**
-
-| Name | Type                                               | Details                     |
-| ---- | -------------------------------------------------- | --------------------------- |
-| Card | [Trello card](../../../value-types.md#trello-Card) | The new card. May be empty. |
 
 ### Update Trello card {#trello-update-card}
 
 Changes a card. Only the inputs you fill in are sent. To remove the description or the due date, turn on its Remove switch instead of leaving the input empty, and do not combine it with a new value. Archived true archives the card and false restores it. Labels and members are changed with Create Trello card only. An update with nothing filled in sends nothing and changes nothing. The token needs the write scope; without it Trello answers 401, which shows as a connection problem.
 
-**Inputs**
-
-| Name               | Type                                              | Required | Details                                                                                                                                                                     |
-| ------------------ | ------------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection         | [Text](../../../value-types.md#STRING)            | No       | The Trello connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                      |
-| Card ID            | [ID](../../../value-types.md#ID)                  | Yes      | The 24 character ID or the 8 character short link of the card (the part of its address after /c/). Get the ID with Get cards of a Trello board. Length: 1 to 64 characters. |
-| Name               | [Text](../../../value-types.md#STRING)            | No       | The new title of the card. Empty: unchanged. Maximum length: 16384 characters.                                                                                              |
-| Description        | [Text](../../../value-types.md#STRING)            | No       | The new description of the card. Empty: unchanged. Maximum length: 16384 characters.                                                                                        |
-| Remove description | [Yes/No](../../../value-types.md#BOOLEAN)         | No       | True removes the description. Do not combine it with a new description.                                                                                                     |
-| Archived           | [Yes/No](../../../value-types.md#BOOLEAN)         | No       | True archives the card, false restores it. Empty: unchanged.                                                                                                                |
-| Due date           | [Date and time](../../../value-types.md#DATETIME) | No       | The new due date. Empty: unchanged.                                                                                                                                         |
-| Remove due date    | [Yes/No](../../../value-types.md#BOOLEAN)         | No       | True removes the due date. Do not combine it with a new due date.                                                                                                           |
-| Due date done      | [Yes/No](../../../value-types.md#BOOLEAN)         | No       | True marks the due date as complete, false as open. Empty: unchanged.                                                                                                       |
-
-**Outputs**
-
-| Name | Type                                               | Details                                  |
-| ---- | -------------------------------------------------- | ---------------------------------------- |
-| Card | [Trello card](../../../value-types.md#trello-Card) | The card after the change. May be empty. |
-
 ### Move Trello card {#trello-move-card}
 
 Moves a card to another list. The list must be on the same board as the card; moving a card to another board is not offered. The token needs the write scope; without it Trello answers 401, which shows as a connection problem.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                                                                                     |
-| ---------- | -------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Trello connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                      |
-| Card ID    | [ID](../../../value-types.md#ID)       | Yes      | The 24 character ID or the 8 character short link of the card (the part of its address after /c/). Get the ID with Get cards of a Trello board. Length: 1 to 64 characters. |
-| List ID    | [ID](../../../value-types.md#ID)       | Yes      | The 24 character ID of the list to move the card to, on the same board. Get it with Get lists of a Trello board. Length: 1 to 64 characters.                                |
-| Position   | [Text](../../../value-types.md#STRING) | No       | Put the card at the top or the bottom of the new list. Empty: Trello decides. Allowed values: `top`, `bottom`.                                                              |
-
-**Outputs**
-
-| Name | Type                                               | Details                                |
-| ---- | -------------------------------------------------- | -------------------------------------- |
-| Card | [Trello card](../../../value-types.md#trello-Card) | The card after the move. May be empty. |
-
 ### Add comment to Trello card {#trello-add-comment}
 
 Writes a comment on a card as the connected account. An @username in the text notifies that person. The token needs the write scope; without it Trello answers 401, which shows as a connection problem.
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                                                                                     |
-| ---------- | -------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Trello connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                      |
-| Card ID    | [ID](../../../value-types.md#ID)       | Yes      | The 24 character ID or the 8 character short link of the card (the part of its address after /c/). Get the ID with Get cards of a Trello board. Length: 1 to 64 characters. |
-| Text       | [Text](../../../value-types.md#STRING) | Yes      | The text of the comment. Write @username to notify a member. Personal data from your Trello account. Treat it as confidential. Length: 1 to 16384 characters.               |
-
-**Outputs**
-
-| Name    | Type                                                     | Details                        |
-| ------- | -------------------------------------------------------- | ------------------------------ |
-| Comment | [Trello comment](../../../value-types.md#trello-Comment) | The new comment. May be empty. |

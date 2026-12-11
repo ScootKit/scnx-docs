@@ -13,2070 +13,390 @@ Suche und lies Animes, Mangas, Charaktere, Personen, Studios, Clubs, Staffeln, S
 
 Sucht Animes über den Titel, beste Treffer zuerst. Inhalte für Erwachsene werden ausgelassen.
 
-**Eingaben**
-
-| Name                                     | Typ                                          | Pflicht | Details                                                                                                                                                                                                                                                                                               |
-| ---------------------------------------- | -------------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Suchtext                                 | [Text](../../../value-types.md#STRING)       | Ja      | Der Titel oder ein Teil davon, zum Beispiel frieren. Maximale Länge: 100 Zeichen.                                                                                                                                                                                                                     |
-| Anzahl                                   | [Ganzzahl](../../../value-types.md#INTEGER)  | Nein    | Wie viele Ergebnisse geholt werden, 1 bis 25. Leer: 5. Wert: 1 bis 25. Standard: `5`.                                                                                                                                                                                                                 |
-| Seite                                    | [Ganzzahl](../../../value-types.md#INTEGER)  | Nein    | Welche Seite der Ergebnisse geholt wird, ab 1. Leer: die erste Seite. Minimum: 1.                                                                                                                                                                                                                     |
-| Art                                      | [Text](../../../value-types.md#STRING)       | Nein    | Nur Animes dieser Art: tv, movie, ova, special, ona, music, cm, pv oder tv_special. Leer: alle. Erlaubte Werte: `tv`, `movie`, `ova`, `special`, `ona`, `music`, `cm`, `pv`, `tv_special`.                                                                                                            |
-| Bewertung                                | [Dezimalzahl](../../../value-types.md#FLOAT) | Nein    | Nur Einträge mit genau dieser Bewertung.                                                                                                                                                                                                                                                              |
-| Mindestbewertung                         | [Dezimalzahl](../../../value-types.md#FLOAT) | Nein    | Nur Einträge mit mindestens dieser Bewertung.                                                                                                                                                                                                                                                         |
-| Höchstbewertung                          | [Dezimalzahl](../../../value-types.md#FLOAT) | Nein    | Nur Einträge mit höchstens dieser Bewertung.                                                                                                                                                                                                                                                          |
-| Status                                   | [Text](../../../value-types.md#STRING)       | Nein    | Nur Animes mit diesem Status: airing, complete oder upcoming. Leer: alle. Erlaubte Werte: `airing`, `complete`, `upcoming`.                                                                                                                                                                           |
-| Altersfreigabe                           | [Text](../../../value-types.md#STRING)       | Nein    | Nur Animes mit dieser Altersfreigabe: g, pg, pg13, r17, r oder rx. Leer: alle. Erlaubte Werte: `g`, `pg`, `pg13`, `r17`, `r`, `rx`.                                                                                                                                                                   |
-| Genres                                   | [Text](../../../value-types.md#STRING)       | Nein    | Nur Einträge mit diesen Genre-IDs, durch Kommas getrennt, zum Beispiel 1,2. Die IDs kommen aus den Genre-Aktionen.                                                                                                                                                                                    |
-| Genres ausschließen                      | [Text](../../../value-types.md#STRING)       | Nein    | Lässt Einträge mit diesen Genre-IDs aus, durch Kommas getrennt, zum Beispiel 1,2.                                                                                                                                                                                                                     |
-| Sortieren nach                           | [Text](../../../value-types.md#STRING)       | Nein    | Das Feld, nach dem sortiert wird: mal_id, title, start_date, end_date, episodes, score, scored_by, rank, popularity, members oder favorites. Leer: alle. Erlaubte Werte: `mal_id`, `title`, `start_date`, `end_date`, `episodes`, `score`, `scored_by`, `rank`, `popularity`, `members`, `favorites`. |
-| Richtung                                 | [Text](../../../value-types.md#STRING)       | Nein    | Sortierrichtung: desc oder asc. Leer: alle. Erlaubte Werte: `desc`, `asc`.                                                                                                                                                                                                                            |
-| Anfangsbuchstabe                         | [Text](../../../value-types.md#STRING)       | Nein    | Nur Einträge, deren Titel mit diesem Buchstaben beginnt.                                                                                                                                                                                                                                              |
-| Studios                                  | [Text](../../../value-types.md#STRING)       | Nein    | Nur Animes dieser Studio-IDs, durch Kommas getrennt, zum Beispiel 1,2. Die IDs kommen aus MyAnimeList-Studios suchen.                                                                                                                                                                                 |
-| Gestartet ab                             | [Text](../../../value-types.md#STRING)       | Nein    | Nur Einträge, die ab diesem Datum gestartet sind: JJJJ, JJJJ-MM oder JJJJ-MM-TT, zum Beispiel 2022.                                                                                                                                                                                                   |
-| Beendet bis                              | [Text](../../../value-types.md#STRING)       | Nein    | Nur Einträge, die bis zu diesem Datum beendet wurden: JJJJ, JJJJ-MM oder JJJJ-MM-TT, zum Beispiel 2022.                                                                                                                                                                                               |
-| Nicht freigegebene Einträge einschließen | [Ja/Nein](../../../value-types.md#BOOLEAN)   | Nein    | Schließt Einträge ein, die Benutzer eingereicht haben und die MyAnimeList noch nicht freigegeben hat. Sie verschwinden oft wieder. Leer: aus.                                                                                                                                                         |
-
-**Ausgaben**
-
-| Name   | Typ                                                    | Details                                      |
-| ------ | ------------------------------------------------------ | -------------------------------------------- |
-| Animes | Liste von [Anime](../../../value-types.md#jikan-Anime) | Die gefundenen Animes, beste Treffer zuerst. |
-
 ### Anime abrufen {#jikan-get-anime}
 
 Liest einen Anime über seine MyAnimeList-ID.
-
-**Eingaben**
-
-| Name           | Typ                                         | Pflicht | Details                                                     |
-| -------------- | ------------------------------------------- | ------- | ----------------------------------------------------------- |
-| MyAnimeList-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse des Animes. Minimum: 1. |
-
-**Ausgaben**
-
-| Name     | Typ                                          | Details                                                     |
-| -------- | -------------------------------------------- | ----------------------------------------------------------- |
-| Gefunden | [Ja/Nein](../../../value-types.md#BOOLEAN)   | Ob der Eintrag existiert. Wenn nicht, ist der Eintrag leer. |
-| Anime    | [Anime](../../../value-types.md#jikan-Anime) | Der Anime. Kann leer sein.                                  |
 
 ### Mangas suchen {#jikan-search-manga}
 
 Sucht Mangas über den Titel, beste Treffer zuerst. Inhalte für Erwachsene werden ausgelassen.
 
-**Eingaben**
-
-| Name                                     | Typ                                          | Pflicht | Details                                                                                                                                                                                                                                                                                                                   |
-| ---------------------------------------- | -------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Suchtext                                 | [Text](../../../value-types.md#STRING)       | Ja      | Der Titel oder ein Teil davon, zum Beispiel frieren. Maximale Länge: 100 Zeichen.                                                                                                                                                                                                                                         |
-| Anzahl                                   | [Ganzzahl](../../../value-types.md#INTEGER)  | Nein    | Wie viele Ergebnisse geholt werden, 1 bis 25. Leer: 5. Wert: 1 bis 25. Standard: `5`.                                                                                                                                                                                                                                     |
-| Seite                                    | [Ganzzahl](../../../value-types.md#INTEGER)  | Nein    | Welche Seite der Ergebnisse geholt wird, ab 1. Leer: die erste Seite. Minimum: 1.                                                                                                                                                                                                                                         |
-| Art                                      | [Text](../../../value-types.md#STRING)       | Nein    | Nur Mangas dieser Art: manga, novel, lightnovel, oneshot, doujin, manhwa oder manhua. Leer: alle. Erlaubte Werte: `manga`, `novel`, `lightnovel`, `oneshot`, `doujin`, `manhwa`, `manhua`.                                                                                                                                |
-| Bewertung                                | [Dezimalzahl](../../../value-types.md#FLOAT) | Nein    | Nur Einträge mit genau dieser Bewertung.                                                                                                                                                                                                                                                                                  |
-| Mindestbewertung                         | [Dezimalzahl](../../../value-types.md#FLOAT) | Nein    | Nur Einträge mit mindestens dieser Bewertung.                                                                                                                                                                                                                                                                             |
-| Höchstbewertung                          | [Dezimalzahl](../../../value-types.md#FLOAT) | Nein    | Nur Einträge mit höchstens dieser Bewertung.                                                                                                                                                                                                                                                                              |
-| Status                                   | [Text](../../../value-types.md#STRING)       | Nein    | Nur Mangas mit diesem Status: publishing, complete, hiatus, discontinued oder upcoming. Leer: alle. Erlaubte Werte: `publishing`, `complete`, `hiatus`, `discontinued`, `upcoming`.                                                                                                                                       |
-| Genres                                   | [Text](../../../value-types.md#STRING)       | Nein    | Nur Einträge mit diesen Genre-IDs, durch Kommas getrennt, zum Beispiel 1,2. Die IDs kommen aus den Genre-Aktionen.                                                                                                                                                                                                        |
-| Genres ausschließen                      | [Text](../../../value-types.md#STRING)       | Nein    | Lässt Einträge mit diesen Genre-IDs aus, durch Kommas getrennt, zum Beispiel 1,2.                                                                                                                                                                                                                                         |
-| Sortieren nach                           | [Text](../../../value-types.md#STRING)       | Nein    | Das Feld, nach dem sortiert wird: mal_id, title, start_date, end_date, chapters, volumes, score, scored_by, rank, popularity, members oder favorites. Leer: alle. Erlaubte Werte: `mal_id`, `title`, `start_date`, `end_date`, `chapters`, `volumes`, `score`, `scored_by`, `rank`, `popularity`, `members`, `favorites`. |
-| Richtung                                 | [Text](../../../value-types.md#STRING)       | Nein    | Sortierrichtung: desc oder asc. Leer: alle. Erlaubte Werte: `desc`, `asc`.                                                                                                                                                                                                                                                |
-| Anfangsbuchstabe                         | [Text](../../../value-types.md#STRING)       | Nein    | Nur Einträge, deren Titel mit diesem Buchstaben beginnt.                                                                                                                                                                                                                                                                  |
-| Magazine                                 | [Text](../../../value-types.md#STRING)       | Nein    | Nur Mangas dieser Magazin-IDs, durch Kommas getrennt, zum Beispiel 1,2. Die IDs kommen aus Manga-Magazine suchen.                                                                                                                                                                                                         |
-| Gestartet ab                             | [Text](../../../value-types.md#STRING)       | Nein    | Nur Einträge, die ab diesem Datum gestartet sind: JJJJ, JJJJ-MM oder JJJJ-MM-TT, zum Beispiel 2022.                                                                                                                                                                                                                       |
-| Beendet bis                              | [Text](../../../value-types.md#STRING)       | Nein    | Nur Einträge, die bis zu diesem Datum beendet wurden: JJJJ, JJJJ-MM oder JJJJ-MM-TT, zum Beispiel 2022.                                                                                                                                                                                                                   |
-| Nicht freigegebene Einträge einschließen | [Ja/Nein](../../../value-types.md#BOOLEAN)   | Nein    | Schließt Einträge ein, die Benutzer eingereicht haben und die MyAnimeList noch nicht freigegeben hat. Sie verschwinden oft wieder. Leer: aus.                                                                                                                                                                             |
-
-**Ausgaben**
-
-| Name   | Typ                                                    | Details                                      |
-| ------ | ------------------------------------------------------ | -------------------------------------------- |
-| Mangas | Liste von [Manga](../../../value-types.md#jikan-Manga) | Die gefundenen Mangas, beste Treffer zuerst. |
-
 ### Manga abrufen {#jikan-get-manga}
 
 Liest einen Manga über seine MyAnimeList-ID.
-
-**Eingaben**
-
-| Name           | Typ                                         | Pflicht | Details                                                     |
-| -------------- | ------------------------------------------- | ------- | ----------------------------------------------------------- |
-| MyAnimeList-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse des Mangas. Minimum: 1. |
-
-**Ausgaben**
-
-| Name     | Typ                                          | Details                                                     |
-| -------- | -------------------------------------------- | ----------------------------------------------------------- |
-| Gefunden | [Ja/Nein](../../../value-types.md#BOOLEAN)   | Ob der Eintrag existiert. Wenn nicht, ist der Eintrag leer. |
-| Manga    | [Manga](../../../value-types.md#jikan-Manga) | Der Manga. Kann leer sein.                                  |
 
 ### Top-Animes abrufen {#jikan-get-top-anime}
 
 Liest die Top-Anime-Liste von MyAnimeList, erster Platz zuerst.
 
-**Eingaben**
-
-| Name                         | Typ                                         | Pflicht | Details                                                                                                                                                                                    |
-| ---------------------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Liste                        | [Text](../../../value-types.md#STRING)      | Nein    | airing, upcoming, bypopularity oder favorite. Leer: nach Bewertung. Maximale Länge: 20 Zeichen.                                                                                            |
-| Anzahl                       | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse geholt werden, 1 bis 25. Leer: 5. Wert: 1 bis 25. Standard: `5`.                                                                                                      |
-| Seite                        | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse geholt wird, ab 1. Leer: die erste Seite. Minimum: 1.                                                                                                          |
-| Art                          | [Text](../../../value-types.md#STRING)      | Nein    | Nur Animes dieser Art: tv, movie, ova, special, ona, music, cm, pv oder tv_special. Leer: alle. Erlaubte Werte: `tv`, `movie`, `ova`, `special`, `ona`, `music`, `cm`, `pv`, `tv_special`. |
-| Altersfreigabe               | [Text](../../../value-types.md#STRING)      | Nein    | Nur Animes mit dieser Altersfreigabe: g, pg, pg13, r17, r oder rx. Leer: alle. Erlaubte Werte: `g`, `pg`, `pg13`, `r17`, `r`, `rx`.                                                        |
-| Erwachseneninhalte auslassen | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Lässt Inhalte für Erwachsene aus, wenn es an ist. Leer: die Liste wird nicht gefiltert.                                                                                                    |
-
-**Ausgaben**
-
-| Name   | Typ                                                    | Details                          |
-| ------ | ------------------------------------------------------ | -------------------------------- |
-| Animes | Liste von [Anime](../../../value-types.md#jikan-Anime) | Die Animes, erster Platz zuerst. |
-
 ### Anime-Charaktere abrufen {#jikan-get-anime-characters}
 
 Liest die Charaktere eines Animes mit ihren Rollen. Die Synchronsprecher stehen in Roh-JSON.
-
-**Eingaben**
-
-| Name     | Typ                                         | Pflicht | Details                                                     |
-| -------- | ------------------------------------------- | ------- | ----------------------------------------------------------- |
-| Anime-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse des Animes. Minimum: 1. |
-
-**Ausgaben**
-
-| Name       | Typ                                                                                       | Details                                                                                                                                                                                                  |
-| ---------- | ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Charaktere | Liste von [Anime-Besetzungseintrag](../../../value-types.md#jikan-GetAnimeCharactersData) | Die Charaktere mit ihren Rollen. Kann leer sein.                                                                                                                                                         |
-| Roh-JSON   | [Text](../../../value-types.md#STRING)                                                    | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Anime-Folgen abrufen {#jikan-get-anime-episodes}
 
 Liest die Folgen eines Animes mit ihren Ausstrahlungsdaten. Die Ergebnisse kommen seitenweise: Mit Seite und der Ausgabe Hat nächste Seite liest du weiter.
 
-**Eingaben**
-
-| Name     | Typ                                         | Pflicht | Details                                                                           |
-| -------- | ------------------------------------------- | ------- | --------------------------------------------------------------------------------- |
-| Anime-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse des Animes. Minimum: 1.                       |
-| Seite    | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse geholt wird, ab 1. Leer: die erste Seite. Minimum: 1. |
-
-**Ausgaben**
-
-| Name              | Typ                                                                   | Details                                                                                                                                                                                                  |
-| ----------------- | --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Folgen            | Liste von [Folge](../../../value-types.md#jikan-GetAnimeEpisodesData) | Die Folgen dieser Seite. Kann leer sein.                                                                                                                                                                 |
-| Letzte Seite      | [Ganzzahl](../../../value-types.md#INTEGER)                           | Die Nummer der letzten Ergebnisseite. Kann leer sein.                                                                                                                                                    |
-| Hat nächste Seite | [Ja/Nein](../../../value-types.md#BOOLEAN)                            | Ob nach dieser Seite noch eine weitere kommt. Damit kannst du über die Seiten laufen. Kann leer sein.                                                                                                    |
-| Roh-JSON          | [Text](../../../value-types.md#STRING)                                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Anime-Folge abrufen {#jikan-get-anime-episode}
 
 Liest eine Folge eines Animes, mit ihrer Zusammenfassung.
-
-**Eingaben**
-
-| Name         | Typ                                         | Pflicht | Details                                                     |
-| ------------ | ------------------------------------------- | ------- | ----------------------------------------------------------- |
-| Anime-ID     | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse des Animes. Minimum: 1. |
-| Folgennummer | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Nummer der Folge, ab 1. Minimum: 1.                     |
-
-**Ausgaben**
-
-| Name              | Typ                                         | Details                                                                                                                                                                                                  |
-| ----------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Folgennummer      | [Ganzzahl](../../../value-types.md#INTEGER) | Die Nummer der Folge. Kann leer sein.                                                                                                                                                                    |
-| Link              | [Text](../../../value-types.md#STRING)      | Die MyAnimeList-Seite der Folge. Kann leer sein.                                                                                                                                                         |
-| Titel             | [Text](../../../value-types.md#STRING)      | Der Haupttitel. Kann leer sein.                                                                                                                                                                          |
-| Japanischer Titel | [Text](../../../value-types.md#STRING)      | Der japanische Titel, wenn es einen gibt. Kann leer sein.                                                                                                                                                |
-| Romaji-Titel      | [Text](../../../value-types.md#STRING)      | Der Titel in lateinischen Buchstaben, wenn es einen gibt. Kann leer sein.                                                                                                                                |
-| Dauer             | [Ganzzahl](../../../value-types.md#INTEGER) | Wie lange die Folge läuft, in Sekunden. Kann leer sein.                                                                                                                                                  |
-| Ausgestrahlt      | [Text](../../../value-types.md#STRING)      | Wann die Folge ausgestrahlt wurde, wenn bekannt. Kann leer sein.                                                                                                                                         |
-| Füllfolge         | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob die Folge eine Füllfolge ist. Kann leer sein.                                                                                                                                                         |
-| Zusammenfassung   | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob die Folge eine Zusammenfassungsfolge ist. Kann leer sein.                                                                                                                                             |
-| Inhalt            | [Text](../../../value-types.md#STRING)      | Die englische Zusammenfassung. Kann leer sein.                                                                                                                                                           |
-| Roh-JSON          | [Text](../../../value-types.md#STRING)      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Externe Anime-Links abrufen {#jikan-get-anime-external-links}
 
 Liest die externen Links eines Animes, etwa die offizielle Webseite.
 
-**Eingaben**
-
-| Name     | Typ                                         | Pflicht | Details                                                     |
-| -------- | ------------------------------------------- | ------- | ----------------------------------------------------------- |
-| Anime-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse des Animes. Minimum: 1. |
-
-**Ausgaben**
-
-| Name     | Typ                                                                                         | Details                                                                                                                                                                                                  |
-| -------- | ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten    | Liste von [Externe Anime-Daten abrufen](../../../value-types.md#jikan-GetAnimeExternalData) | Daten. Kann leer sein.                                                                                                                                                                                   |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                                      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Anime-Forumthemen abrufen {#jikan-get-anime-forum}
 
 Liest die Forumthemen zu einem Anime. Der Filter wählt alle Themen, Folgenthemen oder andere Themen.
-
-**Eingaben**
-
-| Name     | Typ                                         | Pflicht | Details                                                                                  |
-| -------- | ------------------------------------------- | ------- | ---------------------------------------------------------------------------------------- |
-| Anime-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse des Animes. Minimum: 1.                              |
-| Filter   | [Text](../../../value-types.md#STRING)      | Nein    | Schränkt das Ergebnis ein. Leer: kein Filter. Erlaubte Werte: `all`, `episode`, `other`. |
-
-**Ausgaben**
-
-| Name     | Typ                                                                                   | Details                                                                                                                                                                                                  |
-| -------- | ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten    | Liste von [Anime-Forendaten abrufen](../../../value-types.md#jikan-GetAnimeForumData) | Daten. Kann leer sein.                                                                                                                                                                                   |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                                | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Anime mit allen Details abrufen {#jikan-get-anime-full}
 
 Liest einen Anime über seine MyAnimeList-ID, mit den Titelsongs. Weitere Titel, der Hintergrund, Produzenten, Studios, Genres und externe Links stehen in Roh-JSON.
 
-**Eingaben**
-
-| Name     | Typ                                         | Pflicht | Details                                                     |
-| -------- | ------------------------------------------- | ------- | ----------------------------------------------------------- |
-| Anime-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse des Animes. Minimum: 1. |
-
-**Ausgaben**
-
-| Name              | Typ                                              | Details                                                                                                                                                                                                  |
-| ----------------- | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                | [Ganzzahl](../../../value-types.md#INTEGER)      | Die ID des Animes auf MyAnimeList. Kann leer sein.                                                                                                                                                       |
-| Link              | [Text](../../../value-types.md#STRING)           | Die MyAnimeList-Seite des Animes. Kann leer sein.                                                                                                                                                        |
-| Titelbild         | [Text](../../../value-types.md#STRING)           | Ein großes Bild des Animes. Kann leer sein.                                                                                                                                                              |
-| Trailer-Link      | [Text](../../../value-types.md#STRING)           | Der Link zum Trailer, wenn es einen gibt. Kann leer sein.                                                                                                                                                |
-| Titel             | [Text](../../../value-types.md#STRING)           | Der Haupttitel. Kann leer sein.                                                                                                                                                                          |
-| Englischer Titel  | [Text](../../../value-types.md#STRING)           | Der englische Titel, wenn es einen gibt. Kann leer sein.                                                                                                                                                 |
-| Japanischer Titel | [Text](../../../value-types.md#STRING)           | Der japanische Titel, wenn es einen gibt. Kann leer sein.                                                                                                                                                |
-| Art               | [Text](../../../value-types.md#STRING)           | Die Art des Eintrags, zum Beispiel TV oder Movie bei Animes, Manga oder Novel bei Mangas. Kann leer sein.                                                                                                |
-| Vorlage           | [Text](../../../value-types.md#STRING)           | Die Vorlage, nach der er entstanden ist. Kann leer sein.                                                                                                                                                 |
-| Folgen            | [Ganzzahl](../../../value-types.md#INTEGER)      | Wie viele Folgen er hat, wenn bekannt. Kann leer sein.                                                                                                                                                   |
-| Status            | [Text](../../../value-types.md#STRING)           | Ob er läuft oder erscheint, so wie MyAnimeList es schreibt. Kann leer sein.                                                                                                                              |
-| Läuft gerade      | [Ja/Nein](../../../value-types.md#BOOLEAN)       | Ob er gerade läuft. Kann leer sein.                                                                                                                                                                      |
-| Gestartet am      | [Text](../../../value-types.md#STRING)           | Wann er gestartet ist, wenn bekannt. Kann leer sein.                                                                                                                                                     |
-| Beendet am        | [Text](../../../value-types.md#STRING)           | Wann er zu Ende ging, wenn bekannt. Kann leer sein.                                                                                                                                                      |
-| Ausstrahlung      | [Text](../../../value-types.md#STRING)           | Die Ausstrahlungsdaten als Text, so wie MyAnimeList sie schreibt. Kann leer sein.                                                                                                                        |
-| Dauer             | [Text](../../../value-types.md#STRING)           | Wie lange eine Folge läuft, als Text. Kann leer sein.                                                                                                                                                    |
-| Altersfreigabe    | [Text](../../../value-types.md#STRING)           | Die Altersfreigabe. Kann leer sein.                                                                                                                                                                      |
-| Bewertung         | [Dezimalzahl](../../../value-types.md#FLOAT)     | Die durchschnittliche Bewertung von 1 bis 10. 0 oder leer, wenn noch niemand bewertet hat. Kann leer sein.                                                                                               |
-| Rang              | [Ganzzahl](../../../value-types.md#INTEGER)      | Der Platz nach Bewertung auf MyAnimeList. Kann leer sein.                                                                                                                                                |
-| Favoriten         | [Ganzzahl](../../../value-types.md#INTEGER)      | Wie viele Benutzer es als Favorit markiert haben. Kann leer sein.                                                                                                                                        |
-| Inhalt            | [Text](../../../value-types.md#STRING)           | Die englische Zusammenfassung. Kann leer sein.                                                                                                                                                           |
-| Staffel           | [Text](../../../value-types.md#STRING)           | Die Staffel, in der er lief, zum Beispiel summer. Kann leer sein.                                                                                                                                        |
-| Jahr              | [Ganzzahl](../../../value-types.md#INTEGER)      | Das Jahr, in dem er anlief, wenn bekannt. Kann leer sein.                                                                                                                                                |
-| Openings          | Liste von [Text](../../../value-types.md#STRING) | Die Opening-Songs. Kann leer sein.                                                                                                                                                                       |
-| Endings           | Liste von [Text](../../../value-types.md#STRING) | Die Ending-Songs. Kann leer sein.                                                                                                                                                                        |
-| Roh-JSON          | [Text](../../../value-types.md#STRING)           | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Anime-Zusatzinfos abrufen {#jikan-get-anime-more-info}
 
 Liest den Zusatzinfo-Text eines Animes auf MyAnimeList.
-
-**Eingaben**
-
-| Name     | Typ                                         | Pflicht | Details                                                     |
-| -------- | ------------------------------------------- | ------- | ----------------------------------------------------------- |
-| Anime-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse des Animes. Minimum: 1. |
-
-**Ausgaben**
-
-| Name                | Typ                                    | Details                                                                                                                                                                                                  |
-| ------------------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten Weitere Infos | [Text](../../../value-types.md#STRING) | Zusätzliche Informationen zum Eintrag. Kann leer sein.                                                                                                                                                   |
-| Roh-JSON            | [Text](../../../value-types.md#STRING) | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Anime-Nachrichten abrufen {#jikan-get-anime-news}
 
 Liest die MyAnimeList-Nachrichten zu einem Anime. Die Ergebnisse kommen seitenweise: Mit Seite und der Ausgabe Hat nächste Seite liest du weiter.
 
-**Eingaben**
-
-| Name     | Typ                                         | Pflicht | Details                                                                           |
-| -------- | ------------------------------------------- | ------- | --------------------------------------------------------------------------------- |
-| Anime-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse des Animes. Minimum: 1.                       |
-| Seite    | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse geholt wird, ab 1. Leer: die erste Seite. Minimum: 1. |
-
-**Ausgaben**
-
-| Name              | Typ                                                                                  | Details                                                                                                                                                                                                  |
-| ----------------- | ------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Letzte Seite      | [Ganzzahl](../../../value-types.md#INTEGER)                                          | Die Nummer der letzten Ergebnisseite. Kann leer sein.                                                                                                                                                    |
-| Hat nächste Seite | [Ja/Nein](../../../value-types.md#BOOLEAN)                                           | Ob nach dieser Seite noch eine weitere kommt. Damit kannst du über die Seiten laufen. Kann leer sein.                                                                                                    |
-| Nachrichten       | Liste von [Anime-Nachrichtenbeitrag](../../../value-types.md#jikan-GetAnimeNewsData) | Die Nachrichtenbeiträge dieser Seite. Kann leer sein.                                                                                                                                                    |
-| Roh-JSON          | [Text](../../../value-types.md#STRING)                                               | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Anime-Bilder abrufen {#jikan-get-anime-pictures}
 
 Liest die Bilder eines Animes.
-
-**Eingaben**
-
-| Name     | Typ                                         | Pflicht | Details                                                     |
-| -------- | ------------------------------------------- | ------- | ----------------------------------------------------------- |
-| Anime-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse des Animes. Minimum: 1. |
-
-**Ausgaben**
-
-| Name     | Typ                                                                                     | Details                                                                                                                                                                                                  |
-| -------- | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten    | Liste von [Anime-Bilddaten abrufen](../../../value-types.md#jikan-GetAnimePicturesData) | Daten. Kann leer sein.                                                                                                                                                                                   |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                                  | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Anime-Empfehlungen abrufen {#jikan-get-anime-recommendations}
 
 Liest die Einträge, die Benutzer Fans eines Animes empfehlen, mit den Stimmen.
 
-**Eingaben**
-
-| Name     | Typ                                         | Pflicht | Details                                                     |
-| -------- | ------------------------------------------- | ------- | ----------------------------------------------------------- |
-| Anime-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse des Animes. Minimum: 1. |
-
-**Ausgaben**
-
-| Name         | Typ                                                                                     | Details                                                                                                                                                                                                  |
-| ------------ | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Empfehlungen | Liste von [Anime-Empfehlung](../../../value-types.md#jikan-GetAnimeRecommendationsData) | Die Empfehlungen dieser Seite. Kann leer sein.                                                                                                                                                           |
-| Roh-JSON     | [Text](../../../value-types.md#STRING)                                                  | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Anime-Beziehungen abrufen {#jikan-get-anime-relations}
 
 Liest, wie ein Anime mit anderen zusammenhängt, zum Beispiel Vorgänger, Fortsetzungen und Adaptionen. Die verwandten Einträge stehen in Roh-JSON.
-
-**Eingaben**
-
-| Name     | Typ                                         | Pflicht | Details                                                     |
-| -------- | ------------------------------------------- | ------- | ----------------------------------------------------------- |
-| Anime-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse des Animes. Minimum: 1. |
-
-**Ausgaben**
-
-| Name        | Typ                                                           | Details                                                                                                                                                                                                  |
-| ----------- | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Beziehungen | Liste von [Beziehung](../../../value-types.md#jikan-Relation) | Die Arten von Beziehungen, zum Beispiel Sequel. Die verwandten Einträge stehen in Roh-JSON. Kann leer sein.                                                                                              |
-| Roh-JSON    | [Text](../../../value-types.md#STRING)                        | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Anime-Rezensionen abrufen {#jikan-get-anime-reviews}
 
 Liest die Rezensionen zu einem Anime. Spoiler-Rezensionen und Rezensionen, die vor dem Ende des Animes geschrieben wurden, fehlen, außer du schaltest sie ein. Die Ergebnisse kommen seitenweise: Mit Seite und der Ausgabe Hat nächste Seite liest du weiter.
 
-**Eingaben**
-
-| Name                                | Typ                                         | Pflicht | Details                                                                                                                                                           |
-| ----------------------------------- | ------------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Anime-ID                            | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse des Animes. Minimum: 1.                                                                                                       |
-| Seite                               | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse geholt wird, ab 1. Leer: die erste Seite. Minimum: 1.                                                                                 |
-| Vorläufige Rezensionen einschließen | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Schließt Rezensionen ein, die geschrieben wurden, bevor der Eintrag abgeschlossen war. Bei einem noch laufenden Eintrag liefert Jikan ohne dies keine. Leer: aus. |
-| Spoiler-Rezensionen einschließen    | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Schließt Rezensionen mit Spoiler-Markierung ein. Jikan lässt sie standardmäßig aus. Leer: aus.                                                                    |
-
-**Ausgaben**
-
-| Name              | Typ                                                                    | Details                                                                                                                                                                                                  |
-| ----------------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Rezensionen       | Liste von [Anime-Rezension](../../../value-types.md#jikan-AnimeReview) | Die Rezensionen dieser Seite. Kann leer sein.                                                                                                                                                            |
-| Letzte Seite      | [Ganzzahl](../../../value-types.md#INTEGER)                            | Die Nummer der letzten Ergebnisseite. Kann leer sein.                                                                                                                                                    |
-| Hat nächste Seite | [Ja/Nein](../../../value-types.md#BOOLEAN)                             | Ob nach dieser Seite noch eine weitere kommt. Damit kannst du über die Seiten laufen. Kann leer sein.                                                                                                    |
-| Roh-JSON          | [Text](../../../value-types.md#STRING)                                 | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Anime-Team abrufen {#jikan-get-anime-staff}
 
 Liest das Team eines Animes mit den Positionen.
-
-**Eingaben**
-
-| Name     | Typ                                         | Pflicht | Details                                                     |
-| -------- | ------------------------------------------- | ------- | ----------------------------------------------------------- |
-| Anime-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse des Animes. Minimum: 1. |
-
-**Ausgaben**
-
-| Name     | Typ                                                                             | Details                                                                                                                                                                                                  |
-| -------- | ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Team     | Liste von [Mitarbeitereintrag](../../../value-types.md#jikan-GetAnimeStaffData) | Die Personen des Teams mit ihren Positionen. Kann leer sein.                                                                                                                                             |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                          | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Anime-Statistiken abrufen {#jikan-get-anime-statistics}
 
 Liest, wie viele Benutzer einen Anime schauen, abgeschlossen, abgebrochen oder geplant haben. Die Verteilung der Bewertungen steht in Roh-JSON.
 
-**Eingaben**
-
-| Name     | Typ                                         | Pflicht | Details                                                     |
-| -------- | ------------------------------------------- | ------- | ----------------------------------------------------------- |
-| Anime-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse des Animes. Minimum: 1. |
-
-**Ausgaben**
-
-| Name           | Typ                                         | Details                                                                                                                                                                                                  |
-| -------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Schauen gerade | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Benutzer es gerade schauen. Kann leer sein.                                                                                                                                                    |
-| Abgeschlossen  | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Benutzer es abgeschlossen haben. Kann leer sein.                                                                                                                                               |
-| Pausiert       | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Benutzer es pausiert haben. Kann leer sein.                                                                                                                                                    |
-| Abgebrochen    | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Benutzer es abgebrochen haben. Kann leer sein.                                                                                                                                                 |
-| Geplant        | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Benutzer es sich vorgenommen haben. Kann leer sein.                                                                                                                                            |
-| Gesamt         | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Benutzer es insgesamt auf ihrer Liste haben. Kann leer sein.                                                                                                                                   |
-| Roh-JSON       | [Text](../../../value-types.md#STRING)      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Anime-Streaming-Links abrufen {#jikan-get-anime-streaming}
 
 Liest, wo ein Anime geschaut werden kann, mit den Links zu den Streaming-Diensten.
-
-**Eingaben**
-
-| Name     | Typ                                         | Pflicht | Details                                                     |
-| -------- | ------------------------------------------- | ------- | ----------------------------------------------------------- |
-| Anime-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse des Animes. Minimum: 1. |
-
-**Ausgaben**
-
-| Name     | Typ                                                                             | Details                                                                                                                                                                                                  |
-| -------- | ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Links    | Liste von [Streaming-Link](../../../value-types.md#jikan-GetAnimeStreamingData) | Die Links. Kann leer sein.                                                                                                                                                                               |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                          | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Anime-Titelsongs abrufen {#jikan-get-anime-themes}
 
 Liest die Opening- und Ending-Songs eines Animes.
 
-**Eingaben**
-
-| Name     | Typ                                         | Pflicht | Details                                                     |
-| -------- | ------------------------------------------- | ------- | ----------------------------------------------------------- |
-| Anime-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse des Animes. Minimum: 1. |
-
-**Ausgaben**
-
-| Name     | Typ                                              | Details                                                                                                                                                                                                  |
-| -------- | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Openings | Liste von [Text](../../../value-types.md#STRING) | Die Opening-Songs. Kann leer sein.                                                                                                                                                                       |
-| Endings  | Liste von [Text](../../../value-types.md#STRING) | Die Ending-Songs. Kann leer sein.                                                                                                                                                                        |
-| Roh-JSON | [Text](../../../value-types.md#STRING)           | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Anime-Benutzeraktualisierungen abrufen {#jikan-get-anime-user-updates}
 
 Liest die neuesten Listenaktualisierungen von Benutzern zu einem Anime, seitenweise.
-
-**Eingaben**
-
-| Name     | Typ                                         | Pflicht | Details                                                                           |
-| -------- | ------------------------------------------- | ------- | --------------------------------------------------------------------------------- |
-| Anime-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse des Animes. Minimum: 1.                       |
-| Seite    | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse geholt wird, ab 1. Leer: die erste Seite. Minimum: 1. |
-
-**Ausgaben**
-
-| Name                              | Typ                                                                                                    | Details                                                                                                                                                                                                  |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten                             | Liste von [Anime-Benutzer-Update-Daten abrufen](../../../value-types.md#jikan-GetAnimeUserUpdatesData) | Daten. Kann leer sein.                                                                                                                                                                                   |
-| Pagination letzte sichtbare Seite | [Ganzzahl](../../../value-types.md#INTEGER)                                                            | Pagination letzte sichtbare Seite. Kann leer sein.                                                                                                                                                       |
-| Pagination hat nächste Seite      | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                             | Pagination hat nächste Seite. Kann leer sein.                                                                                                                                                            |
-| Roh-JSON                          | [Text](../../../value-types.md#STRING)                                                                 | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Anime-Videos abrufen {#jikan-get-anime-videos}
 
 Liest die Promo-Videos, Musikvideos und Folgenbilder eines Animes. Die Antwort gibt es nur als Roh-JSON.
 
-**Eingaben**
-
-| Name     | Typ                                         | Pflicht | Details                                                     |
-| -------- | ------------------------------------------- | ------- | ----------------------------------------------------------- |
-| Anime-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse des Animes. Minimum: 1. |
-
-**Ausgaben**
-
-| Name     | Typ                                    | Details                                                                                                                                                                                                  |
-| -------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Roh-JSON | [Text](../../../value-types.md#STRING) | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Anime-Folgenvideos abrufen {#jikan-get-anime-episode-videos}
 
 Liest die Folgenvideos eines Animes mit ihren Bildern, seitenweise.
-
-**Eingaben**
-
-| Name     | Typ                                         | Pflicht | Details                                                                           |
-| -------- | ------------------------------------------- | ------- | --------------------------------------------------------------------------------- |
-| Anime-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse des Animes. Minimum: 1.                       |
-| Seite    | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse geholt wird, ab 1. Leer: die erste Seite. Minimum: 1. |
-
-**Ausgaben**
-
-| Name                              | Typ                                                                                                     | Details                                                                                                                                                                                                  |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten                             | Liste von [Anime-Video-Episodendaten abrufen](../../../value-types.md#jikan-GetAnimeVideosEpisodesData) | Daten. Kann leer sein.                                                                                                                                                                                   |
-| Pagination letzte sichtbare Seite | [Ganzzahl](../../../value-types.md#INTEGER)                                                             | Pagination letzte sichtbare Seite. Kann leer sein.                                                                                                                                                       |
-| Pagination hat nächste Seite      | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                              | Pagination hat nächste Seite. Kann leer sein.                                                                                                                                                            |
-| Roh-JSON                          | [Text](../../../value-types.md#STRING)                                                                  | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Anime-Charaktere suchen {#jikan-search-characters}
 
 Sucht die Charaktere von MyAnimeList über den Namen. Die Ergebnisse kommen seitenweise: Mit Seite und der Ausgabe Hat nächste Seite liest du weiter.
 
-**Eingaben**
-
-| Name             | Typ                                         | Pflicht | Details                                                                                                         |
-| ---------------- | ------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------- |
-| Seite            | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse geholt wird, ab 1. Leer: die erste Seite. Minimum: 1.                               |
-| Anzahl           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse pro Seite, 1 bis 25. Leer: die Seitengröße, die Jikan standardmäßig nutzt. Wert: 1 bis 25. |
-| Suchtext         | [Text](../../../value-types.md#STRING)      | Nein    | Der Name oder ein Teil davon, zum Beispiel frieren. Leer: kein Textfilter.                                      |
-| Sortieren nach   | [Text](../../../value-types.md#STRING)      | Nein    | Das Feld, nach dem sortiert wird. Leer: Jikan entscheidet. Erlaubte Werte: `mal_id`, `name`, `favorites`.       |
-| Richtung         | [Text](../../../value-types.md#STRING)      | Nein    | asc für aufsteigend oder desc für absteigend. Leer: Jikan entscheidet. Erlaubte Werte: `desc`, `asc`.           |
-| Anfangsbuchstabe | [Text](../../../value-types.md#STRING)      | Nein    | Nur Einträge, deren Name mit diesem Buchstaben beginnt.                                                         |
-
-**Ausgaben**
-
-| Name                        | Typ                                                            | Details                                                                                                                                                                                                  |
-| --------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ergebnisse                  | Liste von [Charakter](../../../value-types.md#jikan-Character) | Die Ergebnisse dieser Seite, in der Reihenfolge von Jikan. Kann leer sein.                                                                                                                               |
-| Letzte Seite                | [Ganzzahl](../../../value-types.md#INTEGER)                    | Die Nummer der letzten Ergebnisseite. Kann leer sein.                                                                                                                                                    |
-| Hat nächste Seite           | [Ja/Nein](../../../value-types.md#BOOLEAN)                     | Ob nach dieser Seite noch eine weitere kommt. Damit kannst du über die Seiten laufen. Kann leer sein.                                                                                                    |
-| Aktuelle Seite              | [Ganzzahl](../../../value-types.md#INTEGER)                    | Die Nummer dieser Seite. Kann leer sein.                                                                                                                                                                 |
-| Ergebnisse auf dieser Seite | [Ganzzahl](../../../value-types.md#INTEGER)                    | Wie viele Ergebnisse diese Seite enthält. Kann leer sein.                                                                                                                                                |
-| Ergebnisse gesamt           | [Ganzzahl](../../../value-types.md#INTEGER)                    | Wie viele Ergebnisse es auf allen Seiten zusammen gibt. Kann leer sein.                                                                                                                                  |
-| Ergebnisse pro Seite        | [Ganzzahl](../../../value-types.md#INTEGER)                    | Wie viele Ergebnisse auf eine Seite passen. Kann leer sein.                                                                                                                                              |
-| Roh-JSON                    | [Text](../../../value-types.md#STRING)                         | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Anime-Charakter abrufen {#jikan-get-character}
 
 Liest einen Charakter über seine MyAnimeList-ID.
-
-**Eingaben**
-
-| Name         | Typ                                         | Pflicht | Details                                                         |
-| ------------ | ------------------------------------------- | ------- | --------------------------------------------------------------- |
-| Charakter-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse des Charakters. Minimum: 1. |
-
-**Ausgaben**
-
-| Name          | Typ                                              | Details                                                                                                                                                                                                  |
-| ------------- | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID            | [Ganzzahl](../../../value-types.md#INTEGER)      | Die ID des Charakters auf MyAnimeList. Kann leer sein.                                                                                                                                                   |
-| Link          | [Text](../../../value-types.md#STRING)           | Die MyAnimeList-Seite des Charakters. Kann leer sein.                                                                                                                                                    |
-| Bild          | [Text](../../../value-types.md#STRING)           | Ein Bild des Charakters. Kann leer sein.                                                                                                                                                                 |
-| Name          | [Text](../../../value-types.md#STRING)           | Der Name des Charakters. Kann leer sein.                                                                                                                                                                 |
-| Name in Kanji | [Text](../../../value-types.md#STRING)           | Der Name in japanischer Schrift, wenn es ihn gibt. Kann leer sein.                                                                                                                                       |
-| Spitznamen    | Liste von [Text](../../../value-types.md#STRING) | Andere Namen, unter denen er bekannt ist. Kann leer sein.                                                                                                                                                |
-| Favoriten     | [Ganzzahl](../../../value-types.md#INTEGER)      | Wie viele Benutzer es als Favorit markiert haben. Kann leer sein.                                                                                                                                        |
-| Über          | [Text](../../../value-types.md#STRING)           | Die Biografie oder Beschreibung des Charakters. Kann leer sein.                                                                                                                                          |
-| Roh-JSON      | [Text](../../../value-types.md#STRING)           | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Animes eines Charakters abrufen {#jikan-get-character-anime}
 
 Liest die Animes, in denen ein Charakter vorkommt, mit der Rolle.
 
-**Eingaben**
-
-| Name         | Typ                                         | Pflicht | Details                                                         |
-| ------------ | ------------------------------------------- | ------- | --------------------------------------------------------------- |
-| Charakter-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse des Charakters. Minimum: 1. |
-
-**Ausgaben**
-
-| Name     | Typ                                                                          | Details                                                                                                                                                                                                  |
-| -------- | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Rollen   | Liste von [Anime-Rolle](../../../value-types.md#jikan-GetCharacterAnimeData) | Die Rollen mit den zugehörigen Einträgen. Kann leer sein.                                                                                                                                                |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                       | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Anime-Charakter mit allen Details abrufen {#jikan-get-character-full}
 
 Liest einen Charakter. Die Animes, Mangas und Synchronsprecher des Charakters stehen in Roh-JSON.
-
-**Eingaben**
-
-| Name         | Typ                                         | Pflicht | Details                                                         |
-| ------------ | ------------------------------------------- | ------- | --------------------------------------------------------------- |
-| Charakter-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse des Charakters. Minimum: 1. |
-
-**Ausgaben**
-
-| Name                              | Typ                                              | Details                                                                                                                                                                                                  |
-| --------------------------------- | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten MAL-ID                      | [Ganzzahl](../../../value-types.md#INTEGER)      | MyAnimeList-ID. Kann leer sein.                                                                                                                                                                          |
-| Daten URL                         | [Text](../../../value-types.md#STRING)           | MyAnimeList-URL. Kann leer sein.                                                                                                                                                                         |
-| Daten Bilder JPG Bild-URL         | [Text](../../../value-types.md#STRING)           | Bild-URL JPG. Kann leer sein.                                                                                                                                                                            |
-| Daten Bilder WEBP Bild-URL        | [Text](../../../value-types.md#STRING)           | Bild-URL WEBP. Kann leer sein.                                                                                                                                                                           |
-| Daten Bilder WEBP kleine Bild-URL | [Text](../../../value-types.md#STRING)           | Kleine Bild-URL WEBP. Kann leer sein.                                                                                                                                                                    |
-| Daten Name                        | [Text](../../../value-types.md#STRING)           | Name. Kann leer sein.                                                                                                                                                                                    |
-| Daten Name Kanji                  | [Text](../../../value-types.md#STRING)           | Name. Kann leer sein.                                                                                                                                                                                    |
-| Daten Spitznamen                  | Liste von [Text](../../../value-types.md#STRING) | Andere Namen. Kann leer sein.                                                                                                                                                                            |
-| Daten Favoriten                   | [Ganzzahl](../../../value-types.md#INTEGER)      | Anzahl der Benutzer, die diesen Eintrag favorisiert haben. Kann leer sein.                                                                                                                               |
-| Daten Über                        | [Text](../../../value-types.md#STRING)           | Biografie. Kann leer sein.                                                                                                                                                                               |
-| Roh-JSON                          | [Text](../../../value-types.md#STRING)           | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Mangas eines Charakters abrufen {#jikan-get-character-manga}
 
 Liest die Mangas, in denen ein Charakter vorkommt, mit der Rolle.
 
-**Eingaben**
-
-| Name         | Typ                                         | Pflicht | Details                                                         |
-| ------------ | ------------------------------------------- | ------- | --------------------------------------------------------------- |
-| Charakter-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse des Charakters. Minimum: 1. |
-
-**Ausgaben**
-
-| Name     | Typ                                                                          | Details                                                                                                                                                                                                  |
-| -------- | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Rollen   | Liste von [Manga-Rolle](../../../value-types.md#jikan-GetCharacterMangaData) | Die Rollen mit den zugehörigen Einträgen. Kann leer sein.                                                                                                                                                |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                       | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Bilder eines Anime-Charakters abrufen {#jikan-get-character-pictures}
 
 Liest die Bilder eines Charakters.
-
-**Eingaben**
-
-| Name         | Typ                                         | Pflicht | Details                                                         |
-| ------------ | ------------------------------------------- | ------- | --------------------------------------------------------------- |
-| Charakter-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse des Charakters. Minimum: 1. |
-
-**Ausgaben**
-
-| Name     | Typ                                                                                             | Details                                                                                                                                                                                                  |
-| -------- | ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten    | Liste von [Charakter-Bilddaten abrufen](../../../value-types.md#jikan-GetCharacterPicturesData) | Daten. Kann leer sein.                                                                                                                                                                                   |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                                          | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Synchronsprecher eines Charakters abrufen {#jikan-get-character-voices}
 
 Liest die Synchronsprecher eines Charakters, mit der Sprache.
 
-**Eingaben**
-
-| Name         | Typ                                         | Pflicht | Details                                                         |
-| ------------ | ------------------------------------------- | ------- | --------------------------------------------------------------- |
-| Charakter-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse des Charakters. Minimum: 1. |
-
-**Ausgaben**
-
-| Name             | Typ                                                                                     | Details                                                                                                                                                                                                  |
-| ---------------- | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Synchronsprecher | Liste von [Synchronsprecher](../../../value-types.md#jikan-GetCharacterVoiceActorsData) | Die Synchronsprecher mit ihren Sprachen. Kann leer sein.                                                                                                                                                 |
-| Roh-JSON         | [Text](../../../value-types.md#STRING)                                                  | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### MyAnimeList-Clubs suchen {#jikan-search-clubs}
 
 Sucht die Clubs von MyAnimeList über den Namen. Die Ergebnisse kommen seitenweise: Mit Seite und der Ausgabe Hat nächste Seite liest du weiter.
-
-**Eingaben**
-
-| Name             | Typ                                         | Pflicht | Details                                                                                                                                                                                                              |
-| ---------------- | ------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Seite            | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse geholt wird, ab 1. Leer: die erste Seite. Minimum: 1.                                                                                                                                    |
-| Anzahl           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse pro Seite, 1 bis 25. Leer: die Seitengröße, die Jikan standardmäßig nutzt. Wert: 1 bis 25.                                                                                                      |
-| Suchtext         | [Text](../../../value-types.md#STRING)      | Nein    | Der Name oder ein Teil davon, zum Beispiel frieren. Leer: kein Textfilter.                                                                                                                                           |
-| Art              | [Text](../../../value-types.md#STRING)      | Nein    | public, private oder secret. Leer: alle. Erlaubte Werte: `public`, `private`, `secret`.                                                                                                                              |
-| Kategorie        | [Text](../../../value-types.md#STRING)      | Nein    | Nur Clubs dieser Kategorie. Leer: alle. Erlaubte Werte: `anime`, `manga`, `actors_and_artists`, `characters`, `cities_and_neighborhoods`, `companies`, `conventions`, `games`, `japan`, `music`, `other`, `schools`. |
-| Sortieren nach   | [Text](../../../value-types.md#STRING)      | Nein    | Das Feld, nach dem sortiert wird. Leer: Jikan entscheidet. Erlaubte Werte: `mal_id`, `name`, `members_count`, `created`.                                                                                             |
-| Richtung         | [Text](../../../value-types.md#STRING)      | Nein    | asc für aufsteigend oder desc für absteigend. Leer: Jikan entscheidet. Erlaubte Werte: `desc`, `asc`.                                                                                                                |
-| Anfangsbuchstabe | [Text](../../../value-types.md#STRING)      | Nein    | Nur Einträge, deren Name mit diesem Buchstaben beginnt.                                                                                                                                                              |
-
-**Ausgaben**
-
-| Name              | Typ                                                  | Details                                                                                                                                                                                                  |
-| ----------------- | ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ergebnisse        | Liste von [Club](../../../value-types.md#jikan-Club) | Die Ergebnisse dieser Seite, in der Reihenfolge von Jikan. Kann leer sein.                                                                                                                               |
-| Letzte Seite      | [Ganzzahl](../../../value-types.md#INTEGER)          | Die Nummer der letzten Ergebnisseite. Kann leer sein.                                                                                                                                                    |
-| Hat nächste Seite | [Ja/Nein](../../../value-types.md#BOOLEAN)           | Ob nach dieser Seite noch eine weitere kommt. Damit kannst du über die Seiten laufen. Kann leer sein.                                                                                                    |
-| Roh-JSON          | [Text](../../../value-types.md#STRING)               | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### MyAnimeList-Club abrufen {#jikan-get-club}
 
 Liest einen Club über seine MyAnimeList-ID.
 
-**Eingaben**
-
-| Name    | Typ                                         | Pflicht | Details                                                    |
-| ------- | ------------------------------------------- | ------- | ---------------------------------------------------------- |
-| Club-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse des Clubs. Minimum: 1. |
-
-**Ausgaben**
-
-| Name       | Typ                                         | Details                                                                                                                                                                                                  |
-| ---------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID         | [Ganzzahl](../../../value-types.md#INTEGER) | Die ID des Clubs auf MyAnimeList. Kann leer sein.                                                                                                                                                        |
-| Name       | [Text](../../../value-types.md#STRING)      | Der Name des Clubs. Kann leer sein.                                                                                                                                                                      |
-| Link       | [Text](../../../value-types.md#STRING)      | Die MyAnimeList-Seite des Clubs. Kann leer sein.                                                                                                                                                         |
-| Bild       | [Text](../../../value-types.md#STRING)      | Ein Bild des Clubs. Kann leer sein.                                                                                                                                                                      |
-| Mitglieder | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Benutzer es auf ihrer Liste haben. Kann leer sein.                                                                                                                                             |
-| Kategorie  | [Text](../../../value-types.md#STRING)      | Die Kategorie des Clubs. Kann leer sein.                                                                                                                                                                 |
-| Erstellt   | [Text](../../../value-types.md#STRING)      | Wann der Club erstellt wurde. Kann leer sein.                                                                                                                                                            |
-| Zugang     | [Text](../../../value-types.md#STRING)      | Wer dem Club beitreten kann, so wie MyAnimeList es schreibt. Kann leer sein.                                                                                                                             |
-| Roh-JSON   | [Text](../../../value-types.md#STRING)      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Mitglieder eines MyAnimeList-Clubs abrufen {#jikan-get-club-members}
 
 Liest die Mitglieder eines Clubs, seitenweise.
-
-**Eingaben**
-
-| Name    | Typ                                         | Pflicht | Details                                                                           |
-| ------- | ------------------------------------------- | ------- | --------------------------------------------------------------------------------- |
-| Club-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse des Clubs. Minimum: 1.                        |
-| Seite   | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse geholt wird, ab 1. Leer: die erste Seite. Minimum: 1. |
-
-**Ausgaben**
-
-| Name                              | Typ                                                                                        | Details                                                                                                                                                                                                  |
-| --------------------------------- | ------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Pagination letzte sichtbare Seite | [Ganzzahl](../../../value-types.md#INTEGER)                                                | Pagination letzte sichtbare Seite. Kann leer sein.                                                                                                                                                       |
-| Pagination hat nächste Seite      | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                 | Pagination hat nächste Seite. Kann leer sein.                                                                                                                                                            |
-| Daten                             | Liste von [Club-Mitgliederdaten abrufen](../../../value-types.md#jikan-GetClubMembersData) | Daten. Kann leer sein.                                                                                                                                                                                   |
-| Roh-JSON                          | [Text](../../../value-types.md#STRING)                                                     | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Beziehungen eines MyAnimeList-Clubs abrufen {#jikan-get-club-relations}
 
 Liest die Animes, Mangas und Charaktere, mit denen ein Club zusammenhängt. Die Antwort gibt es nur als Roh-JSON.
 
-**Eingaben**
-
-| Name    | Typ                                         | Pflicht | Details                                                    |
-| ------- | ------------------------------------------- | ------- | ---------------------------------------------------------- |
-| Club-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse des Clubs. Minimum: 1. |
-
-**Ausgaben**
-
-| Name     | Typ                                    | Details                                                                                                                                                                                                  |
-| -------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Roh-JSON | [Text](../../../value-types.md#STRING) | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Team eines MyAnimeList-Clubs abrufen {#jikan-get-club-staff}
 
 Liest das Team eines Clubs.
-
-**Eingaben**
-
-| Name    | Typ                                         | Pflicht | Details                                                    |
-| ------- | ------------------------------------------- | ------- | ---------------------------------------------------------- |
-| Club-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse des Clubs. Minimum: 1. |
-
-**Ausgaben**
-
-| Name     | Typ                                                                                       | Details                                                                                                                                                                                                  |
-| -------- | ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten    | Liste von [Club-Mitarbeiterdaten abrufen](../../../value-types.md#jikan-GetClubStaffData) | Daten. Kann leer sein.                                                                                                                                                                                   |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                                    | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Anime-Genres abrufen {#jikan-get-anime-genres}
 
 Liest die Genres, Themen und Zielgruppen von Animes, mit der Anzahl der Einträge.
 
-**Eingaben**
-
-| Name   | Typ                                    | Pflicht | Details                                                                                                                                            |
-| ------ | -------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Filter | [Text](../../../value-types.md#STRING) | Nein    | genres, explicit_genres, themes oder demographics. Leer: Jikan entscheidet. Erlaubte Werte: `genres`, `explicit_genres`, `themes`, `demographics`. |
-
-**Ausgaben**
-
-| Name     | Typ                                                    | Details                                                                                                                                                                                                  |
-| -------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Genres   | Liste von [Genre](../../../value-types.md#jikan-Genre) | Die Genres, Themen oder Zielgruppen. Kann leer sein.                                                                                                                                                     |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                 | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Manga-Genres abrufen {#jikan-get-manga-genres}
 
 Liest die Genres, Themen und Zielgruppen von Mangas, mit der Anzahl der Einträge.
-
-**Eingaben**
-
-| Name   | Typ                                    | Pflicht | Details                                                                                                                                            |
-| ------ | -------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Filter | [Text](../../../value-types.md#STRING) | Nein    | genres, explicit_genres, themes oder demographics. Leer: Jikan entscheidet. Erlaubte Werte: `genres`, `explicit_genres`, `themes`, `demographics`. |
-
-**Ausgaben**
-
-| Name     | Typ                                                    | Details                                                                                                                                                                                                  |
-| -------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Genres   | Liste von [Genre](../../../value-types.md#jikan-Genre) | Die Genres, Themen oder Zielgruppen. Kann leer sein.                                                                                                                                                     |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                 | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Manga-Magazine suchen {#jikan-search-magazines}
 
 Sucht die Manga-Magazine von MyAnimeList über den Namen, seitenweise.
 
-**Eingaben**
-
-| Name             | Typ                                         | Pflicht | Details                                                                                                         |
-| ---------------- | ------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------- |
-| Seite            | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse geholt wird, ab 1. Leer: die erste Seite. Minimum: 1.                               |
-| Anzahl           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse pro Seite, 1 bis 25. Leer: die Seitengröße, die Jikan standardmäßig nutzt. Wert: 1 bis 25. |
-| Suchtext         | [Text](../../../value-types.md#STRING)      | Nein    | Der Name oder ein Teil davon, zum Beispiel frieren. Leer: kein Textfilter.                                      |
-| Sortieren nach   | [Text](../../../value-types.md#STRING)      | Nein    | Das Feld, nach dem sortiert wird. Leer: Jikan entscheidet. Erlaubte Werte: `mal_id`, `name`, `count`.           |
-| Richtung         | [Text](../../../value-types.md#STRING)      | Nein    | asc für aufsteigend oder desc für absteigend. Leer: Jikan entscheidet. Erlaubte Werte: `desc`, `asc`.           |
-| Anfangsbuchstabe | [Text](../../../value-types.md#STRING)      | Nein    | Nur Einträge, deren Name mit diesem Buchstaben beginnt.                                                         |
-
-**Ausgaben**
-
-| Name                              | Typ                                                         | Details                                                                                                                                                                                                  |
-| --------------------------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten                             | Liste von [Magazin](../../../value-types.md#jikan-Magazine) | Daten. Kann leer sein.                                                                                                                                                                                   |
-| Pagination letzte sichtbare Seite | [Ganzzahl](../../../value-types.md#INTEGER)                 | Pagination letzte sichtbare Seite. Kann leer sein.                                                                                                                                                       |
-| Pagination hat nächste Seite      | [Ja/Nein](../../../value-types.md#BOOLEAN)                  | Pagination hat nächste Seite. Kann leer sein.                                                                                                                                                            |
-| Roh-JSON                          | [Text](../../../value-types.md#STRING)                      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Manga-Charaktere abrufen {#jikan-get-manga-characters}
 
 Liest die Charaktere eines Mangas mit ihren Rollen.
-
-**Eingaben**
-
-| Name     | Typ                                         | Pflicht | Details                                                     |
-| -------- | ------------------------------------------- | ------- | ----------------------------------------------------------- |
-| Manga-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse des Mangas. Minimum: 1. |
-
-**Ausgaben**
-
-| Name       | Typ                                                                                       | Details                                                                                                                                                                                                  |
-| ---------- | ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Charaktere | Liste von [Manga-Besetzungseintrag](../../../value-types.md#jikan-GetMangaCharactersData) | Die Charaktere mit ihren Rollen. Kann leer sein.                                                                                                                                                         |
-| Roh-JSON   | [Text](../../../value-types.md#STRING)                                                    | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Externe Manga-Links abrufen {#jikan-get-manga-external-links}
 
 Liest die externen Links eines Mangas, etwa die offizielle Webseite.
 
-**Eingaben**
-
-| Name     | Typ                                         | Pflicht | Details                                                     |
-| -------- | ------------------------------------------- | ------- | ----------------------------------------------------------- |
-| Manga-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse des Mangas. Minimum: 1. |
-
-**Ausgaben**
-
-| Name     | Typ                                                                                         | Details                                                                                                                                                                                                  |
-| -------- | ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten    | Liste von [Externe Manga-Daten abrufen](../../../value-types.md#jikan-GetMangaExternalData) | Daten. Kann leer sein.                                                                                                                                                                                   |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                                      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Manga-Forumthemen abrufen {#jikan-get-manga-forum}
 
 Liest die Forumthemen zu einem Manga. Der Filter wählt alle Themen, Folgenthemen oder andere Themen.
-
-**Eingaben**
-
-| Name     | Typ                                         | Pflicht | Details                                                                                  |
-| -------- | ------------------------------------------- | ------- | ---------------------------------------------------------------------------------------- |
-| Manga-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse des Mangas. Minimum: 1.                              |
-| Filter   | [Text](../../../value-types.md#STRING)      | Nein    | Schränkt das Ergebnis ein. Leer: kein Filter. Erlaubte Werte: `all`, `episode`, `other`. |
-
-**Ausgaben**
-
-| Name     | Typ                                                                                     | Details                                                                                                                                                                                                  |
-| -------- | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten    | Liste von [Manga-Themendaten abrufen](../../../value-types.md#jikan-GetMangaTopicsData) | Daten. Kann leer sein.                                                                                                                                                                                   |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                                  | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Manga mit allen Details abrufen {#jikan-get-manga-full}
 
 Liest einen Manga über seine MyAnimeList-ID. Weitere Titel, der Hintergrund, Autoren, Magazine, Genres und externe Links stehen in Roh-JSON.
 
-**Eingaben**
-
-| Name     | Typ                                         | Pflicht | Details                                                     |
-| -------- | ------------------------------------------- | ------- | ----------------------------------------------------------- |
-| Manga-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse des Mangas. Minimum: 1. |
-
-**Ausgaben**
-
-| Name              | Typ                                          | Details                                                                                                                                                                                                  |
-| ----------------- | -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                | [Ganzzahl](../../../value-types.md#INTEGER)  | Die ID des Mangas auf MyAnimeList. Kann leer sein.                                                                                                                                                       |
-| Link              | [Text](../../../value-types.md#STRING)       | Die MyAnimeList-Seite des Mangas. Kann leer sein.                                                                                                                                                        |
-| Titelbild         | [Text](../../../value-types.md#STRING)       | Ein großes Bild des Mangas. Kann leer sein.                                                                                                                                                              |
-| Titel             | [Text](../../../value-types.md#STRING)       | Der Haupttitel. Kann leer sein.                                                                                                                                                                          |
-| Englischer Titel  | [Text](../../../value-types.md#STRING)       | Der englische Titel, wenn es einen gibt. Kann leer sein.                                                                                                                                                 |
-| Japanischer Titel | [Text](../../../value-types.md#STRING)       | Der japanische Titel, wenn es einen gibt. Kann leer sein.                                                                                                                                                |
-| Art               | [Text](../../../value-types.md#STRING)       | Die Art des Eintrags, zum Beispiel TV oder Movie bei Animes, Manga oder Novel bei Mangas. Kann leer sein.                                                                                                |
-| Kapitel           | [Ganzzahl](../../../value-types.md#INTEGER)  | Wie viele Kapitel er hat, wenn bekannt. Kann leer sein.                                                                                                                                                  |
-| Bände             | [Ganzzahl](../../../value-types.md#INTEGER)  | Wie viele Bände er hat, wenn bekannt. Kann leer sein.                                                                                                                                                    |
-| Status            | [Text](../../../value-types.md#STRING)       | Ob er läuft oder erscheint, so wie MyAnimeList es schreibt. Kann leer sein.                                                                                                                              |
-| Erscheint gerade  | [Ja/Nein](../../../value-types.md#BOOLEAN)   | Ob er gerade erscheint. Kann leer sein.                                                                                                                                                                  |
-| Erschienen ab     | [Text](../../../value-types.md#STRING)       | Wann die Veröffentlichung begann, wenn bekannt. Kann leer sein.                                                                                                                                          |
-| Erschienen bis    | [Text](../../../value-types.md#STRING)       | Wann die Veröffentlichung endete, wenn bekannt. Kann leer sein.                                                                                                                                          |
-| Veröffentlichung  | [Text](../../../value-types.md#STRING)       | Die Veröffentlichungsdaten als Text, so wie MyAnimeList sie schreibt. Kann leer sein.                                                                                                                    |
-| Bewertung         | [Dezimalzahl](../../../value-types.md#FLOAT) | Die durchschnittliche Bewertung von 1 bis 10. 0 oder leer, wenn noch niemand bewertet hat. Kann leer sein.                                                                                               |
-| Rang              | [Ganzzahl](../../../value-types.md#INTEGER)  | Der Platz nach Bewertung auf MyAnimeList. Kann leer sein.                                                                                                                                                |
-| Beliebtheit       | [Ganzzahl](../../../value-types.md#INTEGER)  | Der Platz nach Beliebtheit auf MyAnimeList, 1 ist am beliebtesten. Kann leer sein.                                                                                                                       |
-| Mitglieder        | [Ganzzahl](../../../value-types.md#INTEGER)  | Wie viele Benutzer es auf ihrer Liste haben. Kann leer sein.                                                                                                                                             |
-| Favoriten         | [Ganzzahl](../../../value-types.md#INTEGER)  | Wie viele Benutzer es als Favorit markiert haben. Kann leer sein.                                                                                                                                        |
-| Inhalt            | [Text](../../../value-types.md#STRING)       | Die englische Zusammenfassung. Kann leer sein.                                                                                                                                                           |
-| Roh-JSON          | [Text](../../../value-types.md#STRING)       | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Manga-Zusatzinfos abrufen {#jikan-get-manga-more-info}
 
 Liest den Zusatzinfo-Text eines Mangas auf MyAnimeList.
-
-**Eingaben**
-
-| Name     | Typ                                         | Pflicht | Details                                                     |
-| -------- | ------------------------------------------- | ------- | ----------------------------------------------------------- |
-| Manga-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse des Mangas. Minimum: 1. |
-
-**Ausgaben**
-
-| Name                | Typ                                    | Details                                                                                                                                                                                                  |
-| ------------------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten Weitere Infos | [Text](../../../value-types.md#STRING) | Zusätzliche Informationen zum Eintrag. Kann leer sein.                                                                                                                                                   |
-| Roh-JSON            | [Text](../../../value-types.md#STRING) | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Manga-Nachrichten abrufen {#jikan-get-manga-news}
 
 Liest die MyAnimeList-Nachrichten zu einem Manga. Die Ergebnisse kommen seitenweise: Mit Seite und der Ausgabe Hat nächste Seite liest du weiter.
 
-**Eingaben**
-
-| Name     | Typ                                         | Pflicht | Details                                                                           |
-| -------- | ------------------------------------------- | ------- | --------------------------------------------------------------------------------- |
-| Manga-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse des Mangas. Minimum: 1.                       |
-| Seite    | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse geholt wird, ab 1. Leer: die erste Seite. Minimum: 1. |
-
-**Ausgaben**
-
-| Name              | Typ                                                                                  | Details                                                                                                                                                                                                  |
-| ----------------- | ------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Letzte Seite      | [Ganzzahl](../../../value-types.md#INTEGER)                                          | Die Nummer der letzten Ergebnisseite. Kann leer sein.                                                                                                                                                    |
-| Hat nächste Seite | [Ja/Nein](../../../value-types.md#BOOLEAN)                                           | Ob nach dieser Seite noch eine weitere kommt. Damit kannst du über die Seiten laufen. Kann leer sein.                                                                                                    |
-| Nachrichten       | Liste von [Manga-Nachrichtenbeitrag](../../../value-types.md#jikan-GetMangaNewsData) | Die Nachrichtenbeiträge dieser Seite. Kann leer sein.                                                                                                                                                    |
-| Roh-JSON          | [Text](../../../value-types.md#STRING)                                               | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Manga-Bilder abrufen {#jikan-get-manga-pictures}
 
 Liest die Bilder eines Mangas.
-
-**Eingaben**
-
-| Name     | Typ                                         | Pflicht | Details                                                     |
-| -------- | ------------------------------------------- | ------- | ----------------------------------------------------------- |
-| Manga-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse des Mangas. Minimum: 1. |
-
-**Ausgaben**
-
-| Name     | Typ                                                                 | Details                                                                                                                                                                                                  |
-| -------- | ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten    | Liste von [Manga-Bilder](../../../value-types.md#jikan-MangaImages) | Daten. Kann leer sein.                                                                                                                                                                                   |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                              | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Manga-Empfehlungen abrufen {#jikan-get-manga-recommendations}
 
 Liest die Einträge, die Benutzer Fans eines Mangas empfehlen, mit den Stimmen.
 
-**Eingaben**
-
-| Name     | Typ                                         | Pflicht | Details                                                     |
-| -------- | ------------------------------------------- | ------- | ----------------------------------------------------------- |
-| Manga-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse des Mangas. Minimum: 1. |
-
-**Ausgaben**
-
-| Name         | Typ                                                                                     | Details                                                                                                                                                                                                  |
-| ------------ | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Empfehlungen | Liste von [Manga-Empfehlung](../../../value-types.md#jikan-GetMangaRecommendationsData) | Die Empfehlungen dieser Seite. Kann leer sein.                                                                                                                                                           |
-| Roh-JSON     | [Text](../../../value-types.md#STRING)                                                  | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Manga-Beziehungen abrufen {#jikan-get-manga-relations}
 
 Liest, wie ein Manga mit anderen zusammenhängt, zum Beispiel Vorgänger, Fortsetzungen und Adaptionen. Die verwandten Einträge stehen in Roh-JSON.
-
-**Eingaben**
-
-| Name     | Typ                                         | Pflicht | Details                                                     |
-| -------- | ------------------------------------------- | ------- | ----------------------------------------------------------- |
-| Manga-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse des Mangas. Minimum: 1. |
-
-**Ausgaben**
-
-| Name        | Typ                                                           | Details                                                                                                                                                                                                  |
-| ----------- | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Beziehungen | Liste von [Beziehung](../../../value-types.md#jikan-Relation) | Die Arten von Beziehungen, zum Beispiel Sequel. Die verwandten Einträge stehen in Roh-JSON. Kann leer sein.                                                                                              |
-| Roh-JSON    | [Text](../../../value-types.md#STRING)                        | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Manga-Rezensionen abrufen {#jikan-get-manga-reviews}
 
 Liest die Rezensionen zu einem Manga. Spoiler-Rezensionen und Rezensionen, die vor dem Ende des Mangas geschrieben wurden, fehlen, außer du schaltest sie ein. Die Ergebnisse kommen seitenweise: Mit Seite und der Ausgabe Hat nächste Seite liest du weiter.
 
-**Eingaben**
-
-| Name                                | Typ                                         | Pflicht | Details                                                                                                                                                           |
-| ----------------------------------- | ------------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Manga-ID                            | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse des Mangas. Minimum: 1.                                                                                                       |
-| Seite                               | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse geholt wird, ab 1. Leer: die erste Seite. Minimum: 1.                                                                                 |
-| Vorläufige Rezensionen einschließen | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Schließt Rezensionen ein, die geschrieben wurden, bevor der Eintrag abgeschlossen war. Bei einem noch laufenden Eintrag liefert Jikan ohne dies keine. Leer: aus. |
-| Spoiler-Rezensionen einschließen    | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Schließt Rezensionen mit Spoiler-Markierung ein. Jikan lässt sie standardmäßig aus. Leer: aus.                                                                    |
-
-**Ausgaben**
-
-| Name              | Typ                                                                    | Details                                                                                                                                                                                                  |
-| ----------------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Rezensionen       | Liste von [Manga-Rezension](../../../value-types.md#jikan-MangaReview) | Die Rezensionen dieser Seite. Kann leer sein.                                                                                                                                                            |
-| Letzte Seite      | [Ganzzahl](../../../value-types.md#INTEGER)                            | Die Nummer der letzten Ergebnisseite. Kann leer sein.                                                                                                                                                    |
-| Hat nächste Seite | [Ja/Nein](../../../value-types.md#BOOLEAN)                             | Ob nach dieser Seite noch eine weitere kommt. Damit kannst du über die Seiten laufen. Kann leer sein.                                                                                                    |
-| Roh-JSON          | [Text](../../../value-types.md#STRING)                                 | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Manga-Statistiken abrufen {#jikan-get-manga-statistics}
 
 Liest, wie viele Benutzer einen Manga lesen, abgeschlossen, abgebrochen oder geplant haben. Die Verteilung der Bewertungen steht in Roh-JSON.
-
-**Eingaben**
-
-| Name     | Typ                                         | Pflicht | Details                                                     |
-| -------- | ------------------------------------------- | ------- | ----------------------------------------------------------- |
-| Manga-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse des Mangas. Minimum: 1. |
-
-**Ausgaben**
-
-| Name          | Typ                                         | Details                                                                                                                                                                                                  |
-| ------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Lesen gerade  | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Benutzer es gerade lesen. Kann leer sein.                                                                                                                                                      |
-| Abgeschlossen | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Benutzer es abgeschlossen haben. Kann leer sein.                                                                                                                                               |
-| Pausiert      | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Benutzer es pausiert haben. Kann leer sein.                                                                                                                                                    |
-| Abgebrochen   | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Benutzer es abgebrochen haben. Kann leer sein.                                                                                                                                                 |
-| Geplant       | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Benutzer es sich vorgenommen haben. Kann leer sein.                                                                                                                                            |
-| Gesamt        | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Benutzer es insgesamt auf ihrer Liste haben. Kann leer sein.                                                                                                                                   |
-| Roh-JSON      | [Text](../../../value-types.md#STRING)      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Manga-Benutzeraktualisierungen abrufen {#jikan-get-manga-user-updates}
 
 Liest die neuesten Listenaktualisierungen von Benutzern zu einem Manga, seitenweise.
 
-**Eingaben**
-
-| Name     | Typ                                         | Pflicht | Details                                                                           |
-| -------- | ------------------------------------------- | ------- | --------------------------------------------------------------------------------- |
-| Manga-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse des Mangas. Minimum: 1.                       |
-| Seite    | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse geholt wird, ab 1. Leer: die erste Seite. Minimum: 1. |
-
-**Ausgaben**
-
-| Name                              | Typ                                                                                                    | Details                                                                                                                                                                                                  |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten                             | Liste von [Manga-Benutzer-Update-Daten abrufen](../../../value-types.md#jikan-GetMangaUserUpdatesData) | Daten. Kann leer sein.                                                                                                                                                                                   |
-| Pagination letzte sichtbare Seite | [Ganzzahl](../../../value-types.md#INTEGER)                                                            | Pagination letzte sichtbare Seite. Kann leer sein.                                                                                                                                                       |
-| Pagination hat nächste Seite      | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                             | Pagination hat nächste Seite. Kann leer sein.                                                                                                                                                            |
-| Roh-JSON                          | [Text](../../../value-types.md#STRING)                                                                 | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Personen auf MyAnimeList suchen {#jikan-search-people}
 
 Sucht die Personen von MyAnimeList, etwa Synchronsprecher, Regisseure und Autoren, über den Namen. Die Ergebnisse kommen seitenweise: Mit Seite und der Ausgabe Hat nächste Seite liest du weiter.
-
-**Eingaben**
-
-| Name             | Typ                                         | Pflicht | Details                                                                                                               |
-| ---------------- | ------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------- |
-| Seite            | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse geholt wird, ab 1. Leer: die erste Seite. Minimum: 1.                                     |
-| Anzahl           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse pro Seite, 1 bis 25. Leer: die Seitengröße, die Jikan standardmäßig nutzt. Wert: 1 bis 25.       |
-| Suchtext         | [Text](../../../value-types.md#STRING)      | Nein    | Der Name oder ein Teil davon, zum Beispiel frieren. Leer: kein Textfilter.                                            |
-| Sortieren nach   | [Text](../../../value-types.md#STRING)      | Nein    | Das Feld, nach dem sortiert wird. Leer: Jikan entscheidet. Erlaubte Werte: `mal_id`, `name`, `birthday`, `favorites`. |
-| Richtung         | [Text](../../../value-types.md#STRING)      | Nein    | asc für aufsteigend oder desc für absteigend. Leer: Jikan entscheidet. Erlaubte Werte: `desc`, `asc`.                 |
-| Anfangsbuchstabe | [Text](../../../value-types.md#STRING)      | Nein    | Nur Einträge, deren Name mit diesem Buchstaben beginnt.                                                               |
-
-**Ausgaben**
-
-| Name                        | Typ                                                      | Details                                                                                                                                                                                                  |
-| --------------------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ergebnisse                  | Liste von [Person](../../../value-types.md#jikan-Person) | Die Ergebnisse dieser Seite, in der Reihenfolge von Jikan. Kann leer sein.                                                                                                                               |
-| Letzte Seite                | [Ganzzahl](../../../value-types.md#INTEGER)              | Die Nummer der letzten Ergebnisseite. Kann leer sein.                                                                                                                                                    |
-| Hat nächste Seite           | [Ja/Nein](../../../value-types.md#BOOLEAN)               | Ob nach dieser Seite noch eine weitere kommt. Damit kannst du über die Seiten laufen. Kann leer sein.                                                                                                    |
-| Aktuelle Seite              | [Ganzzahl](../../../value-types.md#INTEGER)              | Die Nummer dieser Seite. Kann leer sein.                                                                                                                                                                 |
-| Ergebnisse auf dieser Seite | [Ganzzahl](../../../value-types.md#INTEGER)              | Wie viele Ergebnisse diese Seite enthält. Kann leer sein.                                                                                                                                                |
-| Ergebnisse gesamt           | [Ganzzahl](../../../value-types.md#INTEGER)              | Wie viele Ergebnisse es auf allen Seiten zusammen gibt. Kann leer sein.                                                                                                                                  |
-| Ergebnisse pro Seite        | [Ganzzahl](../../../value-types.md#INTEGER)              | Wie viele Ergebnisse auf eine Seite passen. Kann leer sein.                                                                                                                                              |
-| Roh-JSON                    | [Text](../../../value-types.md#STRING)                   | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### MyAnimeList-Person abrufen {#jikan-get-person}
 
 Liest eine Person über ihre MyAnimeList-ID.
 
-**Eingaben**
-
-| Name        | Typ                                         | Pflicht | Details                                                     |
-| ----------- | ------------------------------------------- | ------- | ----------------------------------------------------------- |
-| Personen-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse der Person. Minimum: 1. |
-
-**Ausgaben**
-
-| Name          | Typ                                              | Details                                                                                                                                                                                                  |
-| ------------- | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID            | [Ganzzahl](../../../value-types.md#INTEGER)      | Die ID der Person auf MyAnimeList. Kann leer sein.                                                                                                                                                       |
-| Link          | [Text](../../../value-types.md#STRING)           | Die MyAnimeList-Seite der Person. Kann leer sein.                                                                                                                                                        |
-| Webseite      | [Text](../../../value-types.md#STRING)           | Die eigene Webseite, wenn es eine gibt. Kann leer sein.                                                                                                                                                  |
-| Bild          | [Text](../../../value-types.md#STRING)           | Ein Bild der Person. Kann leer sein.                                                                                                                                                                     |
-| Name          | [Text](../../../value-types.md#STRING)           | Der Name der Person. Kann leer sein.                                                                                                                                                                     |
-| Vorname       | [Text](../../../value-types.md#STRING)           | Der Vorname. Kann leer sein.                                                                                                                                                                             |
-| Nachname      | [Text](../../../value-types.md#STRING)           | Der Nachname. Kann leer sein.                                                                                                                                                                            |
-| Weitere Namen | Liste von [Text](../../../value-types.md#STRING) | Weitere Namen, unter denen die Person bekannt ist. Kann leer sein.                                                                                                                                       |
-| Geburtstag    | [Text](../../../value-types.md#STRING)           | Der Geburtstag der Person, wenn bekannt. Kann leer sein.                                                                                                                                                 |
-| Favoriten     | [Ganzzahl](../../../value-types.md#INTEGER)      | Wie viele Benutzer es als Favorit markiert haben. Kann leer sein.                                                                                                                                        |
-| Über          | [Text](../../../value-types.md#STRING)           | Die Biografie oder Beschreibung der Person. Kann leer sein.                                                                                                                                              |
-| Roh-JSON      | [Text](../../../value-types.md#STRING)           | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Animes einer Person abrufen {#jikan-get-person-anime}
 
 Liest die Animes, an denen eine Person als Mitarbeiter gearbeitet hat, mit der Position.
-
-**Eingaben**
-
-| Name        | Typ                                         | Pflicht | Details                                                     |
-| ----------- | ------------------------------------------- | ------- | ----------------------------------------------------------- |
-| Personen-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse der Person. Minimum: 1. |
-
-**Ausgaben**
-
-| Name       | Typ                                                                          | Details                                                                                                                                                                                                  |
-| ---------- | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Positionen | Liste von [Anime-Position](../../../value-types.md#jikan-GetPersonAnimeData) | Die Einträge mit der Position, die die Person hatte. Kann leer sein.                                                                                                                                     |
-| Roh-JSON   | [Text](../../../value-types.md#STRING)                                       | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### MyAnimeList-Person mit allen Details abrufen {#jikan-get-person-full}
 
 Liest eine Person. Die Anime-, Manga- und Sprecherrollen der Person stehen in Roh-JSON.
 
-**Eingaben**
-
-| Name        | Typ                                         | Pflicht | Details                                                     |
-| ----------- | ------------------------------------------- | ------- | ----------------------------------------------------------- |
-| Personen-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse der Person. Minimum: 1. |
-
-**Ausgaben**
-
-| Name                      | Typ                                              | Details                                                                                                                                                                                                  |
-| ------------------------- | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten MAL-ID              | [Ganzzahl](../../../value-types.md#INTEGER)      | MyAnimeList-ID. Kann leer sein.                                                                                                                                                                          |
-| Daten URL                 | [Text](../../../value-types.md#STRING)           | MyAnimeList-URL. Kann leer sein.                                                                                                                                                                         |
-| Daten Website-URL         | [Text](../../../value-types.md#STRING)           | Website-URL der Person. Kann leer sein.                                                                                                                                                                  |
-| Daten Bilder JPG Bild-URL | [Text](../../../value-types.md#STRING)           | Bild-URL JPG. Kann leer sein.                                                                                                                                                                            |
-| Daten Name                | [Text](../../../value-types.md#STRING)           | Name. Kann leer sein.                                                                                                                                                                                    |
-| Daten Vorname             | [Text](../../../value-types.md#STRING)           | Vorname. Kann leer sein.                                                                                                                                                                                 |
-| Daten Nachname            | [Text](../../../value-types.md#STRING)           | Nachname. Kann leer sein.                                                                                                                                                                                |
-| Daten Alternative Namen   | Liste von [Text](../../../value-types.md#STRING) | Andere Namen. Kann leer sein.                                                                                                                                                                            |
-| Daten Geburtstag          | [Text](../../../value-types.md#STRING)           | Geburtsdatum ISO8601. Kann leer sein.                                                                                                                                                                    |
-| Daten Favoriten           | [Ganzzahl](../../../value-types.md#INTEGER)      | Anzahl der Benutzer, die diesen Eintrag favorisiert haben. Kann leer sein.                                                                                                                               |
-| Daten Über                | [Text](../../../value-types.md#STRING)           | Biografie. Kann leer sein.                                                                                                                                                                               |
-| Roh-JSON                  | [Text](../../../value-types.md#STRING)           | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Mangas einer Person abrufen {#jikan-get-person-manga}
 
 Liest die Mangas, an denen eine Person gearbeitet hat, mit der Position.
-
-**Eingaben**
-
-| Name        | Typ                                         | Pflicht | Details                                                     |
-| ----------- | ------------------------------------------- | ------- | ----------------------------------------------------------- |
-| Personen-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse der Person. Minimum: 1. |
-
-**Ausgaben**
-
-| Name       | Typ                                                                          | Details                                                                                                                                                                                                  |
-| ---------- | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Positionen | Liste von [Manga-Position](../../../value-types.md#jikan-GetPersonMangaData) | Die Einträge mit der Position, die die Person hatte. Kann leer sein.                                                                                                                                     |
-| Roh-JSON   | [Text](../../../value-types.md#STRING)                                       | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Bilder einer MyAnimeList-Person abrufen {#jikan-get-person-pictures}
 
 Liest die Bilder einer Person.
 
-**Eingaben**
-
-| Name        | Typ                                         | Pflicht | Details                                                     |
-| ----------- | ------------------------------------------- | ------- | ----------------------------------------------------------- |
-| Personen-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse der Person. Minimum: 1. |
-
-**Ausgaben**
-
-| Name     | Typ                                                                    | Details                                                                                                                                                                                                  |
-| -------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten    | Liste von [Personenbilder](../../../value-types.md#jikan-PeopleImages) | Daten. Kann leer sein.                                                                                                                                                                                   |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                 | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Sprecherrollen einer Person abrufen {#jikan-get-person-voices}
 
 Liest die Rollen, die eine Person gesprochen hat, mit Anime und Charakter.
-
-**Eingaben**
-
-| Name        | Typ                                         | Pflicht | Details                                                     |
-| ----------- | ------------------------------------------- | ------- | ----------------------------------------------------------- |
-| Personen-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse der Person. Minimum: 1. |
-
-**Ausgaben**
-
-| Name     | Typ                                                                          | Details                                                                                                                                                                                                  |
-| -------- | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Rollen   | Liste von [Sprecherrolle](../../../value-types.md#jikan-GetPersonVoicesData) | Die Rollen mit den zugehörigen Einträgen. Kann leer sein.                                                                                                                                                |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                       | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### MyAnimeList-Studios suchen {#jikan-search-producers}
 
 Sucht die Studios und Produzenten von MyAnimeList über den Namen, seitenweise.
 
-**Eingaben**
-
-| Name             | Typ                                         | Pflicht | Details                                                                                                                   |
-| ---------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Seite            | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse geholt wird, ab 1. Leer: die erste Seite. Minimum: 1.                                         |
-| Anzahl           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse pro Seite, 1 bis 25. Leer: die Seitengröße, die Jikan standardmäßig nutzt. Wert: 1 bis 25.           |
-| Suchtext         | [Text](../../../value-types.md#STRING)      | Nein    | Der Name oder ein Teil davon, zum Beispiel frieren. Leer: kein Textfilter.                                                |
-| Sortieren nach   | [Text](../../../value-types.md#STRING)      | Nein    | Das Feld, nach dem sortiert wird. Leer: Jikan entscheidet. Erlaubte Werte: `mal_id`, `count`, `favorites`, `established`. |
-| Richtung         | [Text](../../../value-types.md#STRING)      | Nein    | asc für aufsteigend oder desc für absteigend. Leer: Jikan entscheidet. Erlaubte Werte: `desc`, `asc`.                     |
-| Anfangsbuchstabe | [Text](../../../value-types.md#STRING)      | Nein    | Nur Einträge, deren Name mit diesem Buchstaben beginnt.                                                                   |
-
-**Ausgaben**
-
-| Name                              | Typ                                                           | Details                                                                                                                                                                                                  |
-| --------------------------------- | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten                             | Liste von [Produzent](../../../value-types.md#jikan-Producer) | Daten. Kann leer sein.                                                                                                                                                                                   |
-| Pagination letzte sichtbare Seite | [Ganzzahl](../../../value-types.md#INTEGER)                   | Pagination letzte sichtbare Seite. Kann leer sein.                                                                                                                                                       |
-| Pagination hat nächste Seite      | [Ja/Nein](../../../value-types.md#BOOLEAN)                    | Pagination hat nächste Seite. Kann leer sein.                                                                                                                                                            |
-| Pagination aktuelle Seite         | [Ganzzahl](../../../value-types.md#INTEGER)                   | Pagination aktuelle Seite. Kann leer sein.                                                                                                                                                               |
-| Pagination Eintragsanzahl         | [Ganzzahl](../../../value-types.md#INTEGER)                   | Pagination Eintragsanzahl. Kann leer sein.                                                                                                                                                               |
-| Pagination Einträge gesamt        | [Ganzzahl](../../../value-types.md#INTEGER)                   | Pagination Einträge gesamt. Kann leer sein.                                                                                                                                                              |
-| Pagination Einträge pro Seite     | [Ganzzahl](../../../value-types.md#INTEGER)                   | Pagination Einträge pro Seite. Kann leer sein.                                                                                                                                                           |
-| Roh-JSON                          | [Text](../../../value-types.md#STRING)                        | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### MyAnimeList-Studio abrufen {#jikan-get-producer}
 
 Liest ein Studio oder einen Produzenten über die MyAnimeList-ID.
-
-**Eingaben**
-
-| Name      | Typ                                         | Pflicht | Details                                                                       |
-| --------- | ------------------------------------------- | ------- | ----------------------------------------------------------------------------- |
-| Studio-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse des Studios oder Produzenten. Minimum: 1. |
-
-**Ausgaben**
-
-| Name                      | Typ                                         | Details                                                                                                                                                                                                  |
-| ------------------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten MAL-ID              | [Ganzzahl](../../../value-types.md#INTEGER) | MyAnimeList-ID. Kann leer sein.                                                                                                                                                                          |
-| Daten URL                 | [Text](../../../value-types.md#STRING)      | MyAnimeList-URL. Kann leer sein.                                                                                                                                                                         |
-| Daten Bilder JPG Bild-URL | [Text](../../../value-types.md#STRING)      | Bild-URL JPG. Kann leer sein.                                                                                                                                                                            |
-| Daten Favoriten           | [Ganzzahl](../../../value-types.md#INTEGER) | Favoritenanzahl der Mitglieder des Produzenten. Kann leer sein.                                                                                                                                          |
-| Daten Anzahl              | [Ganzzahl](../../../value-types.md#INTEGER) | Anime-Anzahl des Produzenten. Kann leer sein.                                                                                                                                                            |
-| Daten Gegründet           | [Text](../../../value-types.md#STRING)      | Gründungsdatum ISO8601. Kann leer sein.                                                                                                                                                                  |
-| Daten Über                | [Text](../../../value-types.md#STRING)      | Über den Produzenten. Kann leer sein.                                                                                                                                                                    |
-| Roh-JSON                  | [Text](../../../value-types.md#STRING)      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Externe Links eines MyAnimeList-Studios abrufen {#jikan-get-producer-external-links}
 
 Liest die externen Links eines Studios oder Produzenten.
 
-**Eingaben**
-
-| Name      | Typ                                         | Pflicht | Details                                                                       |
-| --------- | ------------------------------------------- | ------- | ----------------------------------------------------------------------------- |
-| Studio-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse des Studios oder Produzenten. Minimum: 1. |
-
-**Ausgaben**
-
-| Name     | Typ                                                                                                  | Details                                                                                                                                                                                                  |
-| -------- | ---------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten    | Liste von [Externe Produzenten-Daten abrufen](../../../value-types.md#jikan-GetProducerExternalData) | Daten. Kann leer sein.                                                                                                                                                                                   |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                                               | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### MyAnimeList-Studio mit allen Details abrufen {#jikan-get-producer-full}
 
 Liest ein Studio oder einen Produzenten. Die externen Links stehen in Roh-JSON.
-
-**Eingaben**
-
-| Name      | Typ                                         | Pflicht | Details                                                                       |
-| --------- | ------------------------------------------- | ------- | ----------------------------------------------------------------------------- |
-| Studio-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse des Studios oder Produzenten. Minimum: 1. |
-
-**Ausgaben**
-
-| Name                      | Typ                                         | Details                                                                                                                                                                                                  |
-| ------------------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten MAL-ID              | [Ganzzahl](../../../value-types.md#INTEGER) | MyAnimeList-ID. Kann leer sein.                                                                                                                                                                          |
-| Daten URL                 | [Text](../../../value-types.md#STRING)      | MyAnimeList-URL. Kann leer sein.                                                                                                                                                                         |
-| Daten Bilder JPG Bild-URL | [Text](../../../value-types.md#STRING)      | Bild-URL JPG. Kann leer sein.                                                                                                                                                                            |
-| Daten Favoriten           | [Ganzzahl](../../../value-types.md#INTEGER) | Favoritenanzahl der Mitglieder des Produzenten. Kann leer sein.                                                                                                                                          |
-| Daten Anzahl              | [Ganzzahl](../../../value-types.md#INTEGER) | Anime-Anzahl des Produzenten. Kann leer sein.                                                                                                                                                            |
-| Daten Gegründet           | [Text](../../../value-types.md#STRING)      | Gründungsdatum ISO8601. Kann leer sein.                                                                                                                                                                  |
-| Daten Über                | [Text](../../../value-types.md#STRING)      | Über den Produzenten. Kann leer sein.                                                                                                                                                                    |
-| Roh-JSON                  | [Text](../../../value-types.md#STRING)      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Zufälligen Anime abrufen {#jikan-get-random-anime}
 
 Liest einen zufälligen Anime von MyAnimeList. Inhalte für Erwachsene werden ausgelassen, außer du schaltest das aus.
 
-**Eingaben**
-
-| Name                                     | Typ                                        | Pflicht | Details                                                                                                                                       |
-| ---------------------------------------- | ------------------------------------------ | ------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Erwachseneninhalte auslassen             | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Lässt Inhalte für Erwachsene aus. Schalte es aus, um sie einzuschließen. Leer: an. Standard: Ja.                                              |
-| Nicht freigegebene Einträge einschließen | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Schließt Einträge ein, die Benutzer eingereicht haben und die MyAnimeList noch nicht freigegeben hat. Sie verschwinden oft wieder. Leer: aus. |
-
-**Ausgaben**
-
-| Name              | Typ                                          | Details                                                                                                                                                                                                  |
-| ----------------- | -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                | [Ganzzahl](../../../value-types.md#INTEGER)  | Die ID des Animes auf MyAnimeList. Kann leer sein.                                                                                                                                                       |
-| Link              | [Text](../../../value-types.md#STRING)       | Die MyAnimeList-Seite des Animes. Kann leer sein.                                                                                                                                                        |
-| Titelbild         | [Text](../../../value-types.md#STRING)       | Ein großes Bild des Animes. Kann leer sein.                                                                                                                                                              |
-| Trailer-Link      | [Text](../../../value-types.md#STRING)       | Der Link zum Trailer, wenn es einen gibt. Kann leer sein.                                                                                                                                                |
-| Titel             | [Text](../../../value-types.md#STRING)       | Der Haupttitel. Kann leer sein.                                                                                                                                                                          |
-| Englischer Titel  | [Text](../../../value-types.md#STRING)       | Der englische Titel, wenn es einen gibt. Kann leer sein.                                                                                                                                                 |
-| Japanischer Titel | [Text](../../../value-types.md#STRING)       | Der japanische Titel, wenn es einen gibt. Kann leer sein.                                                                                                                                                |
-| Art               | [Text](../../../value-types.md#STRING)       | Die Art des Eintrags, zum Beispiel TV oder Movie bei Animes, Manga oder Novel bei Mangas. Kann leer sein.                                                                                                |
-| Vorlage           | [Text](../../../value-types.md#STRING)       | Die Vorlage, nach der er entstanden ist. Kann leer sein.                                                                                                                                                 |
-| Folgen            | [Ganzzahl](../../../value-types.md#INTEGER)  | Wie viele Folgen er hat, wenn bekannt. Kann leer sein.                                                                                                                                                   |
-| Status            | [Text](../../../value-types.md#STRING)       | Ob er läuft oder erscheint, so wie MyAnimeList es schreibt. Kann leer sein.                                                                                                                              |
-| Läuft gerade      | [Ja/Nein](../../../value-types.md#BOOLEAN)   | Ob er gerade läuft. Kann leer sein.                                                                                                                                                                      |
-| Gestartet am      | [Text](../../../value-types.md#STRING)       | Wann er gestartet ist, wenn bekannt. Kann leer sein.                                                                                                                                                     |
-| Beendet am        | [Text](../../../value-types.md#STRING)       | Wann er zu Ende ging, wenn bekannt. Kann leer sein.                                                                                                                                                      |
-| Ausstrahlung      | [Text](../../../value-types.md#STRING)       | Die Ausstrahlungsdaten als Text, so wie MyAnimeList sie schreibt. Kann leer sein.                                                                                                                        |
-| Dauer             | [Text](../../../value-types.md#STRING)       | Wie lange eine Folge läuft, als Text. Kann leer sein.                                                                                                                                                    |
-| Altersfreigabe    | [Text](../../../value-types.md#STRING)       | Die Altersfreigabe. Kann leer sein.                                                                                                                                                                      |
-| Bewertung         | [Dezimalzahl](../../../value-types.md#FLOAT) | Die durchschnittliche Bewertung von 1 bis 10. 0 oder leer, wenn noch niemand bewertet hat. Kann leer sein.                                                                                               |
-| Rang              | [Ganzzahl](../../../value-types.md#INTEGER)  | Der Platz nach Bewertung auf MyAnimeList. Kann leer sein.                                                                                                                                                |
-| Favoriten         | [Ganzzahl](../../../value-types.md#INTEGER)  | Wie viele Benutzer es als Favorit markiert haben. Kann leer sein.                                                                                                                                        |
-| Inhalt            | [Text](../../../value-types.md#STRING)       | Die englische Zusammenfassung. Kann leer sein.                                                                                                                                                           |
-| Staffel           | [Text](../../../value-types.md#STRING)       | Die Staffel, in der er lief, zum Beispiel summer. Kann leer sein.                                                                                                                                        |
-| Jahr              | [Ganzzahl](../../../value-types.md#INTEGER)  | Das Jahr, in dem er anlief, wenn bekannt. Kann leer sein.                                                                                                                                                |
-| Roh-JSON          | [Text](../../../value-types.md#STRING)       | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Zufälligen Charakter abrufen {#jikan-get-random-character}
 
 Liest einen zufälligen Charakter von MyAnimeList.
-
-**Ausgaben**
-
-| Name          | Typ                                              | Details                                                                                                                                                                                                  |
-| ------------- | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID            | [Ganzzahl](../../../value-types.md#INTEGER)      | Die ID des Charakters auf MyAnimeList. Kann leer sein.                                                                                                                                                   |
-| Link          | [Text](../../../value-types.md#STRING)           | Die MyAnimeList-Seite des Charakters. Kann leer sein.                                                                                                                                                    |
-| Bild          | [Text](../../../value-types.md#STRING)           | Ein Bild des Charakters. Kann leer sein.                                                                                                                                                                 |
-| Name          | [Text](../../../value-types.md#STRING)           | Der Name des Charakters. Kann leer sein.                                                                                                                                                                 |
-| Name in Kanji | [Text](../../../value-types.md#STRING)           | Der Name in japanischer Schrift, wenn es ihn gibt. Kann leer sein.                                                                                                                                       |
-| Spitznamen    | Liste von [Text](../../../value-types.md#STRING) | Andere Namen, unter denen er bekannt ist. Kann leer sein.                                                                                                                                                |
-| Favoriten     | [Ganzzahl](../../../value-types.md#INTEGER)      | Wie viele Benutzer es als Favorit markiert haben. Kann leer sein.                                                                                                                                        |
-| Über          | [Text](../../../value-types.md#STRING)           | Die Biografie oder Beschreibung des Charakters. Kann leer sein.                                                                                                                                          |
-| Roh-JSON      | [Text](../../../value-types.md#STRING)           | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Zufälligen Manga abrufen {#jikan-get-random-manga}
 
 Liest einen zufälligen Manga von MyAnimeList. Inhalte für Erwachsene werden ausgelassen, außer du schaltest das aus.
 
-**Eingaben**
-
-| Name                                     | Typ                                        | Pflicht | Details                                                                                                                                       |
-| ---------------------------------------- | ------------------------------------------ | ------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Erwachseneninhalte auslassen             | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Lässt Inhalte für Erwachsene aus. Schalte es aus, um sie einzuschließen. Leer: an. Standard: Ja.                                              |
-| Nicht freigegebene Einträge einschließen | [Ja/Nein](../../../value-types.md#BOOLEAN) | Nein    | Schließt Einträge ein, die Benutzer eingereicht haben und die MyAnimeList noch nicht freigegeben hat. Sie verschwinden oft wieder. Leer: aus. |
-
-**Ausgaben**
-
-| Name              | Typ                                          | Details                                                                                                                                                                                                  |
-| ----------------- | -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                | [Ganzzahl](../../../value-types.md#INTEGER)  | Die ID des Mangas auf MyAnimeList. Kann leer sein.                                                                                                                                                       |
-| Link              | [Text](../../../value-types.md#STRING)       | Die MyAnimeList-Seite des Mangas. Kann leer sein.                                                                                                                                                        |
-| Titelbild         | [Text](../../../value-types.md#STRING)       | Ein großes Bild des Mangas. Kann leer sein.                                                                                                                                                              |
-| Titel             | [Text](../../../value-types.md#STRING)       | Der Haupttitel. Kann leer sein.                                                                                                                                                                          |
-| Englischer Titel  | [Text](../../../value-types.md#STRING)       | Der englische Titel, wenn es einen gibt. Kann leer sein.                                                                                                                                                 |
-| Japanischer Titel | [Text](../../../value-types.md#STRING)       | Der japanische Titel, wenn es einen gibt. Kann leer sein.                                                                                                                                                |
-| Art               | [Text](../../../value-types.md#STRING)       | Die Art des Eintrags, zum Beispiel TV oder Movie bei Animes, Manga oder Novel bei Mangas. Kann leer sein.                                                                                                |
-| Kapitel           | [Ganzzahl](../../../value-types.md#INTEGER)  | Wie viele Kapitel er hat, wenn bekannt. Kann leer sein.                                                                                                                                                  |
-| Bände             | [Ganzzahl](../../../value-types.md#INTEGER)  | Wie viele Bände er hat, wenn bekannt. Kann leer sein.                                                                                                                                                    |
-| Status            | [Text](../../../value-types.md#STRING)       | Ob er läuft oder erscheint, so wie MyAnimeList es schreibt. Kann leer sein.                                                                                                                              |
-| Erscheint gerade  | [Ja/Nein](../../../value-types.md#BOOLEAN)   | Ob er gerade erscheint. Kann leer sein.                                                                                                                                                                  |
-| Erschienen ab     | [Text](../../../value-types.md#STRING)       | Wann die Veröffentlichung begann, wenn bekannt. Kann leer sein.                                                                                                                                          |
-| Erschienen bis    | [Text](../../../value-types.md#STRING)       | Wann die Veröffentlichung endete, wenn bekannt. Kann leer sein.                                                                                                                                          |
-| Veröffentlichung  | [Text](../../../value-types.md#STRING)       | Die Veröffentlichungsdaten als Text, so wie MyAnimeList sie schreibt. Kann leer sein.                                                                                                                    |
-| Bewertung         | [Dezimalzahl](../../../value-types.md#FLOAT) | Die durchschnittliche Bewertung von 1 bis 10. 0 oder leer, wenn noch niemand bewertet hat. Kann leer sein.                                                                                               |
-| Rang              | [Ganzzahl](../../../value-types.md#INTEGER)  | Der Platz nach Bewertung auf MyAnimeList. Kann leer sein.                                                                                                                                                |
-| Beliebtheit       | [Ganzzahl](../../../value-types.md#INTEGER)  | Der Platz nach Beliebtheit auf MyAnimeList, 1 ist am beliebtesten. Kann leer sein.                                                                                                                       |
-| Mitglieder        | [Ganzzahl](../../../value-types.md#INTEGER)  | Wie viele Benutzer es auf ihrer Liste haben. Kann leer sein.                                                                                                                                             |
-| Favoriten         | [Ganzzahl](../../../value-types.md#INTEGER)  | Wie viele Benutzer es als Favorit markiert haben. Kann leer sein.                                                                                                                                        |
-| Inhalt            | [Text](../../../value-types.md#STRING)       | Die englische Zusammenfassung. Kann leer sein.                                                                                                                                                           |
-| Roh-JSON          | [Text](../../../value-types.md#STRING)       | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Zufällige Person abrufen {#jikan-get-random-person}
 
 Liest eine zufällige Person von MyAnimeList.
-
-**Ausgaben**
-
-| Name          | Typ                                              | Details                                                                                                                                                                                                  |
-| ------------- | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID            | [Ganzzahl](../../../value-types.md#INTEGER)      | Die ID der Person auf MyAnimeList. Kann leer sein.                                                                                                                                                       |
-| Link          | [Text](../../../value-types.md#STRING)           | Die MyAnimeList-Seite der Person. Kann leer sein.                                                                                                                                                        |
-| Webseite      | [Text](../../../value-types.md#STRING)           | Die eigene Webseite, wenn es eine gibt. Kann leer sein.                                                                                                                                                  |
-| Bild          | [Text](../../../value-types.md#STRING)           | Ein Bild der Person. Kann leer sein.                                                                                                                                                                     |
-| Name          | [Text](../../../value-types.md#STRING)           | Der Name der Person. Kann leer sein.                                                                                                                                                                     |
-| Vorname       | [Text](../../../value-types.md#STRING)           | Der Vorname. Kann leer sein.                                                                                                                                                                             |
-| Nachname      | [Text](../../../value-types.md#STRING)           | Der Nachname. Kann leer sein.                                                                                                                                                                            |
-| Weitere Namen | Liste von [Text](../../../value-types.md#STRING) | Weitere Namen, unter denen die Person bekannt ist. Kann leer sein.                                                                                                                                       |
-| Geburtstag    | [Text](../../../value-types.md#STRING)           | Der Geburtstag der Person, wenn bekannt. Kann leer sein.                                                                                                                                                 |
-| Favoriten     | [Ganzzahl](../../../value-types.md#INTEGER)      | Wie viele Benutzer es als Favorit markiert haben. Kann leer sein.                                                                                                                                        |
-| Über          | [Text](../../../value-types.md#STRING)           | Die Biografie oder Beschreibung der Person. Kann leer sein.                                                                                                                                              |
-| Roh-JSON      | [Text](../../../value-types.md#STRING)           | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Zufälligen MyAnimeList-Benutzer abrufen {#jikan-get-random-user}
 
 Liest das öffentliche Profil eines zufälligen MyAnimeList-Benutzers.
 
-**Ausgaben**
-
-| Name                       | Typ                                         | Details                                                                                                                                                                                                  |
-| -------------------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten MAL-ID               | [Ganzzahl](../../../value-types.md#INTEGER) | MyAnimeList-ID. Kann leer sein.                                                                                                                                                                          |
-| Daten Benutzername         | [Text](../../../value-types.md#STRING)      | MyAnimeList-Benutzername. Kann leer sein.                                                                                                                                                                |
-| Daten URL                  | [Text](../../../value-types.md#STRING)      | MyAnimeList-URL. Kann leer sein.                                                                                                                                                                         |
-| Daten Bilder JPG Bild-URL  | [Text](../../../value-types.md#STRING)      | Bild-URL JPG. Kann leer sein.                                                                                                                                                                            |
-| Daten Bilder WEBP Bild-URL | [Text](../../../value-types.md#STRING)      | Bild-URL WEBP. Kann leer sein.                                                                                                                                                                           |
-| Daten Zuletzt online       | [Text](../../../value-types.md#STRING)      | Zuletzt online Datum ISO8601. Kann leer sein.                                                                                                                                                            |
-| Daten Geschlecht           | [Text](../../../value-types.md#STRING)      | Geschlecht des Benutzers. Kann leer sein.                                                                                                                                                                |
-| Daten Geburtstag           | [Text](../../../value-types.md#STRING)      | Geburtsdatum ISO8601. Kann leer sein.                                                                                                                                                                    |
-| Daten Standort             | [Text](../../../value-types.md#STRING)      | Standort. Kann leer sein.                                                                                                                                                                                |
-| Daten Beigetreten          | [Text](../../../value-types.md#STRING)      | Beitrittsdatum ISO8601. Kann leer sein.                                                                                                                                                                  |
-| Roh-JSON                   | [Text](../../../value-types.md#STRING)      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Neueste Anime-Empfehlungen abrufen {#jikan-get-recent-anime-recommendations}
 
 Liest die neuesten Anime-Empfehlungen, die Benutzer geschrieben haben. Die Ergebnisse kommen seitenweise: Mit Seite und der Ausgabe Hat nächste Seite liest du weiter.
-
-**Eingaben**
-
-| Name  | Typ                                         | Pflicht | Details                                                                           |
-| ----- | ------------------------------------------- | ------- | --------------------------------------------------------------------------------- |
-| Seite | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse geholt wird, ab 1. Leer: die erste Seite. Minimum: 1. |
-
-**Ausgaben**
-
-| Name              | Typ                                                                                                | Details                                                                                                                                                                                                  |
-| ----------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Empfehlungen      | Liste von [Neue Anime-Empfehlung](../../../value-types.md#jikan-GetRecentAnimeRecommendationsData) | Die Empfehlungen dieser Seite. Kann leer sein.                                                                                                                                                           |
-| Letzte Seite      | [Ganzzahl](../../../value-types.md#INTEGER)                                                        | Die Nummer der letzten Ergebnisseite. Kann leer sein.                                                                                                                                                    |
-| Hat nächste Seite | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                         | Ob nach dieser Seite noch eine weitere kommt. Damit kannst du über die Seiten laufen. Kann leer sein.                                                                                                    |
-| Roh-JSON          | [Text](../../../value-types.md#STRING)                                                             | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Neueste Manga-Empfehlungen abrufen {#jikan-get-recent-manga-recommendations}
 
 Liest die neuesten Manga-Empfehlungen, die Benutzer geschrieben haben. Die Ergebnisse kommen seitenweise: Mit Seite und der Ausgabe Hat nächste Seite liest du weiter.
 
-**Eingaben**
-
-| Name  | Typ                                         | Pflicht | Details                                                                           |
-| ----- | ------------------------------------------- | ------- | --------------------------------------------------------------------------------- |
-| Seite | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse geholt wird, ab 1. Leer: die erste Seite. Minimum: 1. |
-
-**Ausgaben**
-
-| Name              | Typ                                                                                                | Details                                                                                                                                                                                                  |
-| ----------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Empfehlungen      | Liste von [Neue Manga-Empfehlung](../../../value-types.md#jikan-GetRecentMangaRecommendationsData) | Die Empfehlungen dieser Seite. Kann leer sein.                                                                                                                                                           |
-| Letzte Seite      | [Ganzzahl](../../../value-types.md#INTEGER)                                                        | Die Nummer der letzten Ergebnisseite. Kann leer sein.                                                                                                                                                    |
-| Hat nächste Seite | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                         | Ob nach dieser Seite noch eine weitere kommt. Damit kannst du über die Seiten laufen. Kann leer sein.                                                                                                    |
-| Roh-JSON          | [Text](../../../value-types.md#STRING)                                                             | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Neueste Anime-Rezensionen abrufen {#jikan-get-recent-anime-reviews}
 
 Liest die neuesten Anime-Rezensionen. Spoiler-Rezensionen und vorläufige Rezensionen fehlen, außer du schaltest sie ein. Die Antwort gibt es nur als Roh-JSON.
-
-**Eingaben**
-
-| Name                                | Typ                                         | Pflicht | Details                                                                                                                                                           |
-| ----------------------------------- | ------------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Seite                               | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse geholt wird, ab 1. Leer: die erste Seite. Minimum: 1.                                                                                 |
-| Vorläufige Rezensionen einschließen | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Schließt Rezensionen ein, die geschrieben wurden, bevor der Eintrag abgeschlossen war. Bei einem noch laufenden Eintrag liefert Jikan ohne dies keine. Leer: aus. |
-| Spoiler-Rezensionen einschließen    | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Schließt Rezensionen mit Spoiler-Markierung ein. Jikan lässt sie standardmäßig aus. Leer: aus.                                                                    |
-
-**Ausgaben**
-
-| Name     | Typ                                    | Details                                                                                                                                                                                                  |
-| -------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Roh-JSON | [Text](../../../value-types.md#STRING) | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Neueste Manga-Rezensionen abrufen {#jikan-get-recent-manga-reviews}
 
 Liest die neuesten Manga-Rezensionen. Spoiler-Rezensionen und vorläufige Rezensionen fehlen, außer du schaltest sie ein. Die Antwort gibt es nur als Roh-JSON.
 
-**Eingaben**
-
-| Name                                | Typ                                         | Pflicht | Details                                                                                                                                                           |
-| ----------------------------------- | ------------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Seite                               | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse geholt wird, ab 1. Leer: die erste Seite. Minimum: 1.                                                                                 |
-| Vorläufige Rezensionen einschließen | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Schließt Rezensionen ein, die geschrieben wurden, bevor der Eintrag abgeschlossen war. Bei einem noch laufenden Eintrag liefert Jikan ohne dies keine. Leer: aus. |
-| Spoiler-Rezensionen einschließen    | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Schließt Rezensionen mit Spoiler-Markierung ein. Jikan lässt sie standardmäßig aus. Leer: aus.                                                                    |
-
-**Ausgaben**
-
-| Name     | Typ                                    | Details                                                                                                                                                                                                  |
-| -------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Roh-JSON | [Text](../../../value-types.md#STRING) | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Anime-Sendeplan abrufen {#jikan-get-schedule}
 
 Liest den Anime-Sendeplan, für alle Tage oder einen. Kinder-Animes fehlen, außer du schaltest sie ein, und Inhalte für Erwachsene, außer du schaltest das aus. Die Ergebnisse kommen seitenweise: Mit Seite und der Ausgabe Hat nächste Seite liest du weiter.
-
-**Eingaben**
-
-| Name                                     | Typ                                         | Pflicht | Details                                                                                                                                                                            |
-| ---------------------------------------- | ------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Filter                                   | [Text](../../../value-types.md#STRING)      | Nein    | Der Tag: monday bis sunday, unknown oder other. Leer: alle Tage. Erlaubte Werte: `monday`, `tuesday`, `wednesday`, `thursday`, `friday`, `saturday`, `sunday`, `unknown`, `other`. |
-| Kinder-Animes einschließen               | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Schließt Animes der Zielgruppe Kinder ein, die standardmäßig fehlen. Leer: aus.                                                                                                    |
-| Erwachseneninhalte auslassen             | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Lässt Inhalte für Erwachsene aus. Schalte es aus, um sie einzuschließen. Leer: an. Standard: Ja.                                                                                   |
-| Nicht freigegebene Einträge einschließen | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Schließt Einträge ein, die Benutzer eingereicht haben und die MyAnimeList noch nicht freigegeben hat. Sie verschwinden oft wieder. Leer: aus.                                      |
-| Seite                                    | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse geholt wird, ab 1. Leer: die erste Seite. Minimum: 1.                                                                                                  |
-| Anzahl                                   | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse pro Seite, 1 bis 25. Leer: die Seitengröße, die Jikan standardmäßig nutzt. Wert: 1 bis 25.                                                                    |
-
-**Ausgaben**
-
-| Name                        | Typ                                                                 | Details                                                                                                                                                                                                  |
-| --------------------------- | ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ergebnisse                  | Liste von [Anime-Eintrag](../../../value-types.md#jikan-AnimeEntry) | Die Ergebnisse dieser Seite, in der Reihenfolge von Jikan. Kann leer sein.                                                                                                                               |
-| Letzte Seite                | [Ganzzahl](../../../value-types.md#INTEGER)                         | Die Nummer der letzten Ergebnisseite. Kann leer sein.                                                                                                                                                    |
-| Hat nächste Seite           | [Ja/Nein](../../../value-types.md#BOOLEAN)                          | Ob nach dieser Seite noch eine weitere kommt. Damit kannst du über die Seiten laufen. Kann leer sein.                                                                                                    |
-| Aktuelle Seite              | [Ganzzahl](../../../value-types.md#INTEGER)                         | Die Nummer dieser Seite. Kann leer sein.                                                                                                                                                                 |
-| Ergebnisse auf dieser Seite | [Ganzzahl](../../../value-types.md#INTEGER)                         | Wie viele Ergebnisse diese Seite enthält. Kann leer sein.                                                                                                                                                |
-| Ergebnisse gesamt           | [Ganzzahl](../../../value-types.md#INTEGER)                         | Wie viele Ergebnisse es auf allen Seiten zusammen gibt. Kann leer sein.                                                                                                                                  |
-| Ergebnisse pro Seite        | [Ganzzahl](../../../value-types.md#INTEGER)                         | Wie viele Ergebnisse auf eine Seite passen. Kann leer sein.                                                                                                                                              |
-| Roh-JSON                    | [Text](../../../value-types.md#STRING)                              | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Verfügbare Staffeln abrufen {#jikan-get-seasons}
 
 Liest die Jahre und Staffeln, zu denen es Animes auf MyAnimeList gibt.
 
-**Ausgaben**
-
-| Name     | Typ                                                                       | Details                                                                                                                                                                                                  |
-| -------- | ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Jahre    | Liste von [Staffeljahr](../../../value-types.md#jikan-GetSeasonsListData) | Die Jahre mit ihren Staffeln. Kann leer sein.                                                                                                                                                            |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                    | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Animes der aktuellen Staffel abrufen {#jikan-get-current-season}
 
 Liest die Animes der aktuellen Staffel. Animes, die aus früheren Staffeln weiterlaufen, fehlen, außer du schaltest sie ein. Inhalte für Erwachsene werden ausgelassen, außer du schaltest das aus. Die Ergebnisse kommen seitenweise: Mit Seite und der Ausgabe Hat nächste Seite liest du weiter.
-
-**Eingaben**
-
-| Name                                     | Typ                                         | Pflicht | Details                                                                                                                                       |
-| ---------------------------------------- | ------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Filter                                   | [Text](../../../value-types.md#STRING)      | Nein    | Nur Animes dieser Art: tv, movie, ova, special, ona oder music. Leer: alle. Erlaubte Werte: `tv`, `movie`, `ova`, `special`, `ona`, `music`.  |
-| Erwachseneninhalte auslassen             | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Lässt Inhalte für Erwachsene aus. Schalte es aus, um sie einzuschließen. Leer: an. Standard: Ja.                                              |
-| Nicht freigegebene Einträge einschließen | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Schließt Einträge ein, die Benutzer eingereicht haben und die MyAnimeList noch nicht freigegeben hat. Sie verschwinden oft wieder. Leer: aus. |
-| Fortlaufende Animes einschließen         | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Schließt Animes ein, die aus früheren Staffeln weiterlaufen. Leer: aus.                                                                       |
-| Seite                                    | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse geholt wird, ab 1. Leer: die erste Seite. Minimum: 1.                                                             |
-| Anzahl                                   | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse pro Seite, 1 bis 25. Leer: die Seitengröße, die Jikan standardmäßig nutzt. Wert: 1 bis 25.                               |
-
-**Ausgaben**
-
-| Name                        | Typ                                                                 | Details                                                                                                                                                                                                  |
-| --------------------------- | ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ergebnisse                  | Liste von [Anime-Eintrag](../../../value-types.md#jikan-AnimeEntry) | Die Ergebnisse dieser Seite, in der Reihenfolge von Jikan. Kann leer sein.                                                                                                                               |
-| Letzte Seite                | [Ganzzahl](../../../value-types.md#INTEGER)                         | Die Nummer der letzten Ergebnisseite. Kann leer sein.                                                                                                                                                    |
-| Hat nächste Seite           | [Ja/Nein](../../../value-types.md#BOOLEAN)                          | Ob nach dieser Seite noch eine weitere kommt. Damit kannst du über die Seiten laufen. Kann leer sein.                                                                                                    |
-| Aktuelle Seite              | [Ganzzahl](../../../value-types.md#INTEGER)                         | Die Nummer dieser Seite. Kann leer sein.                                                                                                                                                                 |
-| Ergebnisse auf dieser Seite | [Ganzzahl](../../../value-types.md#INTEGER)                         | Wie viele Ergebnisse diese Seite enthält. Kann leer sein.                                                                                                                                                |
-| Ergebnisse gesamt           | [Ganzzahl](../../../value-types.md#INTEGER)                         | Wie viele Ergebnisse es auf allen Seiten zusammen gibt. Kann leer sein.                                                                                                                                  |
-| Ergebnisse pro Seite        | [Ganzzahl](../../../value-types.md#INTEGER)                         | Wie viele Ergebnisse auf eine Seite passen. Kann leer sein.                                                                                                                                              |
-| Roh-JSON                    | [Text](../../../value-types.md#STRING)                              | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Animes der nächsten Staffel abrufen {#jikan-get-upcoming-season}
 
 Liest die Animes der kommenden Staffel. Inhalte für Erwachsene werden ausgelassen, außer du schaltest das aus. Die Ergebnisse kommen seitenweise: Mit Seite und der Ausgabe Hat nächste Seite liest du weiter.
 
-**Eingaben**
-
-| Name                                     | Typ                                         | Pflicht | Details                                                                                                                                       |
-| ---------------------------------------- | ------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Filter                                   | [Text](../../../value-types.md#STRING)      | Nein    | Nur Animes dieser Art: tv, movie, ova, special, ona oder music. Leer: alle. Erlaubte Werte: `tv`, `movie`, `ova`, `special`, `ona`, `music`.  |
-| Erwachseneninhalte auslassen             | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Lässt Inhalte für Erwachsene aus. Schalte es aus, um sie einzuschließen. Leer: an. Standard: Ja.                                              |
-| Nicht freigegebene Einträge einschließen | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Schließt Einträge ein, die Benutzer eingereicht haben und die MyAnimeList noch nicht freigegeben hat. Sie verschwinden oft wieder. Leer: aus. |
-| Fortlaufende Animes einschließen         | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Schließt Animes ein, die aus früheren Staffeln weiterlaufen. Leer: aus.                                                                       |
-| Seite                                    | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse geholt wird, ab 1. Leer: die erste Seite. Minimum: 1.                                                             |
-| Anzahl                                   | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse pro Seite, 1 bis 25. Leer: die Seitengröße, die Jikan standardmäßig nutzt. Wert: 1 bis 25.                               |
-
-**Ausgaben**
-
-| Name                        | Typ                                                                 | Details                                                                                                                                                                                                  |
-| --------------------------- | ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ergebnisse                  | Liste von [Anime-Eintrag](../../../value-types.md#jikan-AnimeEntry) | Die Ergebnisse dieser Seite, in der Reihenfolge von Jikan. Kann leer sein.                                                                                                                               |
-| Letzte Seite                | [Ganzzahl](../../../value-types.md#INTEGER)                         | Die Nummer der letzten Ergebnisseite. Kann leer sein.                                                                                                                                                    |
-| Hat nächste Seite           | [Ja/Nein](../../../value-types.md#BOOLEAN)                          | Ob nach dieser Seite noch eine weitere kommt. Damit kannst du über die Seiten laufen. Kann leer sein.                                                                                                    |
-| Aktuelle Seite              | [Ganzzahl](../../../value-types.md#INTEGER)                         | Die Nummer dieser Seite. Kann leer sein.                                                                                                                                                                 |
-| Ergebnisse auf dieser Seite | [Ganzzahl](../../../value-types.md#INTEGER)                         | Wie viele Ergebnisse diese Seite enthält. Kann leer sein.                                                                                                                                                |
-| Ergebnisse gesamt           | [Ganzzahl](../../../value-types.md#INTEGER)                         | Wie viele Ergebnisse es auf allen Seiten zusammen gibt. Kann leer sein.                                                                                                                                  |
-| Ergebnisse pro Seite        | [Ganzzahl](../../../value-types.md#INTEGER)                         | Wie viele Ergebnisse auf eine Seite passen. Kann leer sein.                                                                                                                                              |
-| Roh-JSON                    | [Text](../../../value-types.md#STRING)                              | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Animes einer Staffel abrufen {#jikan-get-season}
 
 Liest die Animes einer Staffel, zum Beispiel Sommer 2024. Inhalte für Erwachsene werden ausgelassen, außer du schaltest das aus. Die Ergebnisse kommen seitenweise: Mit Seite und der Ausgabe Hat nächste Seite liest du weiter.
-
-**Eingaben**
-
-| Name                                     | Typ                                         | Pflicht | Details                                                                                                                                       |
-| ---------------------------------------- | ------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Jahr                                     | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Das Jahr, zum Beispiel 2024.                                                                                                                  |
-| Staffel                                  | [Text](../../../value-types.md#STRING)      | Ja      | winter, spring, summer oder fall. Erlaubte Werte: `winter`, `spring`, `summer`, `fall`.                                                       |
-| Filter                                   | [Text](../../../value-types.md#STRING)      | Nein    | Nur Animes dieser Art: tv, movie, ova, special, ona oder music. Leer: alle. Erlaubte Werte: `tv`, `movie`, `ova`, `special`, `ona`, `music`.  |
-| Erwachseneninhalte auslassen             | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Lässt Inhalte für Erwachsene aus. Schalte es aus, um sie einzuschließen. Leer: an. Standard: Ja.                                              |
-| Nicht freigegebene Einträge einschließen | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Schließt Einträge ein, die Benutzer eingereicht haben und die MyAnimeList noch nicht freigegeben hat. Sie verschwinden oft wieder. Leer: aus. |
-| Fortlaufende Animes einschließen         | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Schließt Animes ein, die aus früheren Staffeln weiterlaufen. Leer: aus.                                                                       |
-| Seite                                    | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse geholt wird, ab 1. Leer: die erste Seite. Minimum: 1.                                                             |
-| Anzahl                                   | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse pro Seite, 1 bis 25. Leer: die Seitengröße, die Jikan standardmäßig nutzt. Wert: 1 bis 25.                               |
-
-**Ausgaben**
-
-| Name                        | Typ                                                                 | Details                                                                                                                                                                                                  |
-| --------------------------- | ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ergebnisse                  | Liste von [Anime-Eintrag](../../../value-types.md#jikan-AnimeEntry) | Die Ergebnisse dieser Seite, in der Reihenfolge von Jikan. Kann leer sein.                                                                                                                               |
-| Letzte Seite                | [Ganzzahl](../../../value-types.md#INTEGER)                         | Die Nummer der letzten Ergebnisseite. Kann leer sein.                                                                                                                                                    |
-| Hat nächste Seite           | [Ja/Nein](../../../value-types.md#BOOLEAN)                          | Ob nach dieser Seite noch eine weitere kommt. Damit kannst du über die Seiten laufen. Kann leer sein.                                                                                                    |
-| Aktuelle Seite              | [Ganzzahl](../../../value-types.md#INTEGER)                         | Die Nummer dieser Seite. Kann leer sein.                                                                                                                                                                 |
-| Ergebnisse auf dieser Seite | [Ganzzahl](../../../value-types.md#INTEGER)                         | Wie viele Ergebnisse diese Seite enthält. Kann leer sein.                                                                                                                                                |
-| Ergebnisse gesamt           | [Ganzzahl](../../../value-types.md#INTEGER)                         | Wie viele Ergebnisse es auf allen Seiten zusammen gibt. Kann leer sein.                                                                                                                                  |
-| Ergebnisse pro Seite        | [Ganzzahl](../../../value-types.md#INTEGER)                         | Wie viele Ergebnisse auf eine Seite passen. Kann leer sein.                                                                                                                                              |
-| Roh-JSON                    | [Text](../../../value-types.md#STRING)                              | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Top-Charaktere abrufen {#jikan-get-top-characters}
 
 Liest die Charaktere mit den meisten Favoriten auf MyAnimeList, erster Platz zuerst. Die Ergebnisse kommen seitenweise: Mit Seite und der Ausgabe Hat nächste Seite liest du weiter.
 
-**Eingaben**
-
-| Name   | Typ                                         | Pflicht | Details                                                                                                         |
-| ------ | ------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------- |
-| Seite  | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse geholt wird, ab 1. Leer: die erste Seite. Minimum: 1.                               |
-| Anzahl | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse pro Seite, 1 bis 25. Leer: die Seitengröße, die Jikan standardmäßig nutzt. Wert: 1 bis 25. |
-
-**Ausgaben**
-
-| Name                        | Typ                                                            | Details                                                                                                                                                                                                  |
-| --------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ergebnisse                  | Liste von [Charakter](../../../value-types.md#jikan-Character) | Die Ergebnisse dieser Seite, in der Reihenfolge von Jikan. Kann leer sein.                                                                                                                               |
-| Letzte Seite                | [Ganzzahl](../../../value-types.md#INTEGER)                    | Die Nummer der letzten Ergebnisseite. Kann leer sein.                                                                                                                                                    |
-| Hat nächste Seite           | [Ja/Nein](../../../value-types.md#BOOLEAN)                     | Ob nach dieser Seite noch eine weitere kommt. Damit kannst du über die Seiten laufen. Kann leer sein.                                                                                                    |
-| Aktuelle Seite              | [Ganzzahl](../../../value-types.md#INTEGER)                    | Die Nummer dieser Seite. Kann leer sein.                                                                                                                                                                 |
-| Ergebnisse auf dieser Seite | [Ganzzahl](../../../value-types.md#INTEGER)                    | Wie viele Ergebnisse diese Seite enthält. Kann leer sein.                                                                                                                                                |
-| Ergebnisse gesamt           | [Ganzzahl](../../../value-types.md#INTEGER)                    | Wie viele Ergebnisse es auf allen Seiten zusammen gibt. Kann leer sein.                                                                                                                                  |
-| Ergebnisse pro Seite        | [Ganzzahl](../../../value-types.md#INTEGER)                    | Wie viele Ergebnisse auf eine Seite passen. Kann leer sein.                                                                                                                                              |
-| Roh-JSON                    | [Text](../../../value-types.md#STRING)                         | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Top-Mangas abrufen {#jikan-get-top-manga}
 
 Liest die Top-Manga-Liste von MyAnimeList, erster Platz zuerst. Inhalte für Erwachsene werden ausgelassen, außer du schaltest das aus. Die Ergebnisse kommen seitenweise: Mit Seite und der Ausgabe Hat nächste Seite liest du weiter.
-
-**Eingaben**
-
-| Name                         | Typ                                         | Pflicht | Details                                                                                                                                                             |
-| ---------------------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Art                          | [Text](../../../value-types.md#STRING)      | Nein    | manga, novel, lightnovel, oneshot, doujin, manhwa oder manhua. Leer: alle. Erlaubte Werte: `manga`, `novel`, `lightnovel`, `oneshot`, `doujin`, `manhwa`, `manhua`. |
-| Liste                        | [Text](../../../value-types.md#STRING)      | Nein    | publishing, upcoming, bypopularity oder favorite. Leer: nach Bewertung. Erlaubte Werte: `publishing`, `upcoming`, `bypopularity`, `favorite`.                       |
-| Seite                        | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse geholt wird, ab 1. Leer: die erste Seite. Minimum: 1.                                                                                   |
-| Anzahl                       | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse pro Seite, 1 bis 25. Leer: die Seitengröße, die Jikan standardmäßig nutzt. Wert: 1 bis 25.                                                     |
-| Erwachseneninhalte auslassen | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Lässt Inhalte für Erwachsene aus. Schalte es aus, um sie einzuschließen. Leer: an. Standard: Ja.                                                                    |
-
-**Ausgaben**
-
-| Name                        | Typ                                                                 | Details                                                                                                                                                                                                  |
-| --------------------------- | ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ergebnisse                  | Liste von [Manga-Eintrag](../../../value-types.md#jikan-MangaEntry) | Die Ergebnisse dieser Seite, in der Reihenfolge von Jikan. Kann leer sein.                                                                                                                               |
-| Letzte Seite                | [Ganzzahl](../../../value-types.md#INTEGER)                         | Die Nummer der letzten Ergebnisseite. Kann leer sein.                                                                                                                                                    |
-| Hat nächste Seite           | [Ja/Nein](../../../value-types.md#BOOLEAN)                          | Ob nach dieser Seite noch eine weitere kommt. Damit kannst du über die Seiten laufen. Kann leer sein.                                                                                                    |
-| Aktuelle Seite              | [Ganzzahl](../../../value-types.md#INTEGER)                         | Die Nummer dieser Seite. Kann leer sein.                                                                                                                                                                 |
-| Ergebnisse auf dieser Seite | [Ganzzahl](../../../value-types.md#INTEGER)                         | Wie viele Ergebnisse diese Seite enthält. Kann leer sein.                                                                                                                                                |
-| Ergebnisse gesamt           | [Ganzzahl](../../../value-types.md#INTEGER)                         | Wie viele Ergebnisse es auf allen Seiten zusammen gibt. Kann leer sein.                                                                                                                                  |
-| Ergebnisse pro Seite        | [Ganzzahl](../../../value-types.md#INTEGER)                         | Wie viele Ergebnisse auf eine Seite passen. Kann leer sein.                                                                                                                                              |
-| Roh-JSON                    | [Text](../../../value-types.md#STRING)                              | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Top-Personen abrufen {#jikan-get-top-people}
 
 Liest die Personen mit den meisten Favoriten auf MyAnimeList, erster Platz zuerst. Die Ergebnisse kommen seitenweise: Mit Seite und der Ausgabe Hat nächste Seite liest du weiter.
 
-**Eingaben**
-
-| Name   | Typ                                         | Pflicht | Details                                                                                                         |
-| ------ | ------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------- |
-| Seite  | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse geholt wird, ab 1. Leer: die erste Seite. Minimum: 1.                               |
-| Anzahl | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse pro Seite, 1 bis 25. Leer: die Seitengröße, die Jikan standardmäßig nutzt. Wert: 1 bis 25. |
-
-**Ausgaben**
-
-| Name              | Typ                                                      | Details                                                                                                                                                                                                  |
-| ----------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ergebnisse        | Liste von [Person](../../../value-types.md#jikan-Person) | Die Ergebnisse dieser Seite, in der Reihenfolge von Jikan. Kann leer sein.                                                                                                                               |
-| Letzte Seite      | [Ganzzahl](../../../value-types.md#INTEGER)              | Die Nummer der letzten Ergebnisseite. Kann leer sein.                                                                                                                                                    |
-| Hat nächste Seite | [Ja/Nein](../../../value-types.md#BOOLEAN)               | Ob nach dieser Seite noch eine weitere kommt. Damit kannst du über die Seiten laufen. Kann leer sein.                                                                                                    |
-| Roh-JSON          | [Text](../../../value-types.md#STRING)                   | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Top-Rezensionen abrufen {#jikan-get-top-reviews}
 
 Liest die Top-Rezensionen zu Animes oder Mangas auf MyAnimeList. Die Antwort gibt es nur als Roh-JSON.
-
-**Eingaben**
-
-| Name                                | Typ                                         | Pflicht | Details                                                                                                                                                |
-| ----------------------------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Seite                               | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse geholt wird, ab 1. Leer: die erste Seite. Minimum: 1.                                                                      |
-| Art                                 | [Text](../../../value-types.md#STRING)      | Nein    | anime oder manga. Leer: anime. Erlaubte Werte: `anime`, `manga`.                                                                                       |
-| Vorläufige Rezensionen einschließen | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Ob die Ergebnisse Rezensionen enthalten, die geschrieben wurden, bevor der Eintrag abgeschlossen war. Jikan nennt für diesen Aufruf true als Standard. |
-| Spoiler-Rezensionen einschließen    | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Nein    | Ob die Ergebnisse Rezensionen mit Spoiler-Markierung enthalten. Jikan nennt für diesen Aufruf true als Standard.                                       |
-
-**Ausgaben**
-
-| Name     | Typ                                    | Details                                                                                                                                                                                                  |
-| -------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Roh-JSON | [Text](../../../value-types.md#STRING) | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### MyAnimeList-Benutzer suchen {#jikan-search-users}
 
 Sucht die Benutzer von MyAnimeList über Name, Geschlecht, Ort und Alter, seitenweise.
 
-**Eingaben**
-
-| Name         | Typ                                         | Pflicht | Details                                                                                                                                |
-| ------------ | ------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Seite        | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse geholt wird, ab 1. Leer: die erste Seite. Minimum: 1.                                                      |
-| Anzahl       | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse pro Seite, 1 bis 25. Leer: die Seitengröße, die Jikan standardmäßig nutzt. Wert: 1 bis 25.                        |
-| Suchtext     | [Text](../../../value-types.md#STRING)      | Nein    | Der Name oder ein Teil davon, zum Beispiel frieren. Leer: kein Textfilter.                                                             |
-| Geschlecht   | [Text](../../../value-types.md#STRING)      | Nein    | Nur Benutzer mit diesem Geschlecht: any, male, female oder nonbinary. Leer: any. Erlaubte Werte: `any`, `male`, `female`, `nonbinary`. |
-| Ort          | [Text](../../../value-types.md#STRING)      | Nein    | Nur Benutzer mit diesem Ort.                                                                                                           |
-| Höchstalter  | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Nur Benutzer bis zu diesem Alter.                                                                                                      |
-| Mindestalter | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Nur Benutzer ab diesem Alter.                                                                                                          |
-
-**Ausgaben**
-
-| Name                              | Typ                                                                                     | Details                                                                                                                                                                                                  |
-| --------------------------------- | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten                             | Liste von [Benutzersuchdaten abrufen](../../../value-types.md#jikan-GetUsersSearchData) | Daten. Kann leer sein.                                                                                                                                                                                   |
-| Pagination letzte sichtbare Seite | [Ganzzahl](../../../value-types.md#INTEGER)                                             | Pagination letzte sichtbare Seite. Kann leer sein.                                                                                                                                                       |
-| Pagination hat nächste Seite      | [Ja/Nein](../../../value-types.md#BOOLEAN)                                              | Pagination hat nächste Seite. Kann leer sein.                                                                                                                                                            |
-| Roh-JSON                          | [Text](../../../value-types.md#STRING)                                                  | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Benutzernamen über die MyAnimeList-Benutzer-ID abrufen {#jikan-get-username-by-id}
 
 Sucht den Benutzernamen zu einer numerischen MyAnimeList-Benutzer-ID.
-
-**Eingaben**
-
-| Name        | Typ                                         | Pflicht | Details                                             |
-| ----------- | ------------------------------------------- | ------- | --------------------------------------------------- |
-| Benutzer-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die numerische MyAnimeList-Benutzer-ID. Minimum: 1. |
-
-**Ausgaben**
-
-| Name               | Typ                                    | Details                                                                                                                                                                                                  |
-| ------------------ | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten URL          | [Text](../../../value-types.md#STRING) | MyAnimeList-URL. Kann leer sein.                                                                                                                                                                         |
-| Daten Benutzername | [Text](../../../value-types.md#STRING) | MyAnimeList-Benutzername. Kann leer sein.                                                                                                                                                                |
-| Roh-JSON           | [Text](../../../value-types.md#STRING) | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### MyAnimeList-Benutzer abrufen {#jikan-get-user}
 
 Liest das öffentliche Profil eines MyAnimeList-Benutzers über den Benutzernamen.
 
-**Eingaben**
-
-| Name         | Typ                                    | Pflicht | Details                                                          |
-| ------------ | -------------------------------------- | ------- | ---------------------------------------------------------------- |
-| Benutzername | [Text](../../../value-types.md#STRING) | Ja      | Der MyAnimeList-Benutzername, so wie in der Adresse des Profils. |
-
-**Ausgaben**
-
-| Name           | Typ                                         | Details                                                                                                                                                                                                  |
-| -------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID             | [Ganzzahl](../../../value-types.md#INTEGER) | Die ID des Benutzers auf MyAnimeList. Kann leer sein.                                                                                                                                                    |
-| Benutzername   | [Text](../../../value-types.md#STRING)      | Der MyAnimeList-Benutzername. Kann leer sein.                                                                                                                                                            |
-| Link           | [Text](../../../value-types.md#STRING)      | Die MyAnimeList-Seite des Benutzers. Kann leer sein.                                                                                                                                                     |
-| Bild           | [Text](../../../value-types.md#STRING)      | Ein Bild des Benutzers. Kann leer sein.                                                                                                                                                                  |
-| Zuletzt online | [Text](../../../value-types.md#STRING)      | Wann der Benutzer zuletzt online war. Kann leer sein.                                                                                                                                                    |
-| Geschlecht     | [Text](../../../value-types.md#STRING)      | Das Geschlecht, das der Benutzer angegeben hat, wenn es eines gibt. Kann leer sein.                                                                                                                      |
-| Geburtstag     | [Text](../../../value-types.md#STRING)      | Der Geburtstag des Benutzers, wenn bekannt. Kann leer sein.                                                                                                                                              |
-| Ort            | [Text](../../../value-types.md#STRING)      | Der Ort, den der Benutzer angegeben hat, wenn es einen gibt. Kann leer sein.                                                                                                                             |
-| Beigetreten    | [Text](../../../value-types.md#STRING)      | Wann der Benutzer MyAnimeList beigetreten ist. Kann leer sein.                                                                                                                                           |
-| Roh-JSON       | [Text](../../../value-types.md#STRING)      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Über-mich-Text eines MyAnimeList-Benutzers abrufen {#jikan-get-user-about}
 
 Liest den Über-mich-Text eines Benutzerprofils. Er ist HTML, weil Benutzer ihn auf MyAnimeList formatieren können.
-
-**Eingaben**
-
-| Name         | Typ                                    | Pflicht | Details                                                          |
-| ------------ | -------------------------------------- | ------- | ---------------------------------------------------------------- |
-| Benutzername | [Text](../../../value-types.md#STRING) | Ja      | Der MyAnimeList-Benutzername, so wie in der Adresse des Profils. |
-
-**Ausgaben**
-
-| Name           | Typ                                    | Details                                                                                                                                                                                                  |
-| -------------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Über-mich-Text | [Text](../../../value-types.md#STRING) | Der Über-mich-Text des Profils als HTML. Prüfe ihn, bevor du ihn anzeigst. Kann leer sein.                                                                                                               |
-| Roh-JSON       | [Text](../../../value-types.md#STRING) | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Clubs eines MyAnimeList-Benutzers abrufen {#jikan-get-user-clubs}
 
 Liest die Clubs, denen ein Benutzer beigetreten ist, seitenweise.
 
-**Eingaben**
-
-| Name         | Typ                                         | Pflicht | Details                                                                           |
-| ------------ | ------------------------------------------- | ------- | --------------------------------------------------------------------------------- |
-| Benutzername | [Text](../../../value-types.md#STRING)      | Ja      | Der MyAnimeList-Benutzername, so wie in der Adresse des Profils.                  |
-| Seite        | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse geholt wird, ab 1. Leer: die erste Seite. Minimum: 1. |
-
-**Ausgaben**
-
-| Name                              | Typ                                                                                     | Details                                                                                                                                                                                                  |
-| --------------------------------- | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten                             | Liste von [Benutzer-Club-Daten abrufen](../../../value-types.md#jikan-GetUserClubsData) | Daten. Kann leer sein.                                                                                                                                                                                   |
-| Pagination letzte sichtbare Seite | [Ganzzahl](../../../value-types.md#INTEGER)                                             | Pagination letzte sichtbare Seite. Kann leer sein.                                                                                                                                                       |
-| Pagination hat nächste Seite      | [Ja/Nein](../../../value-types.md#BOOLEAN)                                              | Pagination hat nächste Seite. Kann leer sein.                                                                                                                                                            |
-| Roh-JSON                          | [Text](../../../value-types.md#STRING)                                                  | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Externe Links eines MyAnimeList-Benutzers abrufen {#jikan-get-user-external-links}
 
 Liest die externen Links im Profil eines Benutzers.
-
-**Eingaben**
-
-| Name         | Typ                                    | Pflicht | Details                                                          |
-| ------------ | -------------------------------------- | ------- | ---------------------------------------------------------------- |
-| Benutzername | [Text](../../../value-types.md#STRING) | Ja      | Der MyAnimeList-Benutzername, so wie in der Adresse des Profils. |
-
-**Ausgaben**
-
-| Name     | Typ                                                                                          | Details                                                                                                                                                                                                  |
-| -------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten    | Liste von [Externe Benutzerdaten abrufen](../../../value-types.md#jikan-GetUserExternalData) | Daten. Kann leer sein.                                                                                                                                                                                   |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                                       | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Favoriten eines MyAnimeList-Benutzers abrufen {#jikan-get-user-favorites}
 
 Liest die Lieblings-Animes, -Mangas, -Charaktere und -Personen eines MyAnimeList-Benutzers. Die Antwort gibt es nur als Roh-JSON.
 
-**Eingaben**
-
-| Name         | Typ                                    | Pflicht | Details                                                          |
-| ------------ | -------------------------------------- | ------- | ---------------------------------------------------------------- |
-| Benutzername | [Text](../../../value-types.md#STRING) | Ja      | Der MyAnimeList-Benutzername, so wie in der Adresse des Profils. |
-
-**Ausgaben**
-
-| Name     | Typ                                    | Details                                                                                                                                                                                                  |
-| -------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Roh-JSON | [Text](../../../value-types.md#STRING) | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Freunde eines MyAnimeList-Benutzers abrufen {#jikan-get-user-friends}
 
 Liest die Freunde eines Benutzers, seitenweise.
-
-**Eingaben**
-
-| Name         | Typ                                         | Pflicht | Details                                                                           |
-| ------------ | ------------------------------------------- | ------- | --------------------------------------------------------------------------------- |
-| Benutzername | [Text](../../../value-types.md#STRING)      | Ja      | Der MyAnimeList-Benutzername, so wie in der Adresse des Profils.                  |
-| Seite        | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse geholt wird, ab 1. Leer: die erste Seite. Minimum: 1. |
-
-**Ausgaben**
-
-| Name                              | Typ                                                                                          | Details                                                                                                                                                                                                  |
-| --------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten                             | Liste von [Benutzer-Freundesdaten abrufen](../../../value-types.md#jikan-GetUserFriendsData) | Daten. Kann leer sein.                                                                                                                                                                                   |
-| Pagination letzte sichtbare Seite | [Ganzzahl](../../../value-types.md#INTEGER)                                                  | Pagination letzte sichtbare Seite. Kann leer sein.                                                                                                                                                       |
-| Pagination hat nächste Seite      | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                   | Pagination hat nächste Seite. Kann leer sein.                                                                                                                                                            |
-| Roh-JSON                          | [Text](../../../value-types.md#STRING)                                                       | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### MyAnimeList-Benutzer mit Statistiken abrufen {#jikan-get-user-full}
 
 Liest das öffentliche Profil eines MyAnimeList-Benutzers mit den wichtigsten Statistiken der Anime- und Manga-Liste. Die übrigen Statistiken und die externen Links stehen in Roh-JSON.
 
-**Eingaben**
-
-| Name         | Typ                                    | Pflicht | Details                                                          |
-| ------------ | -------------------------------------- | ------- | ---------------------------------------------------------------- |
-| Benutzername | [Text](../../../value-types.md#STRING) | Ja      | Der MyAnimeList-Benutzername, so wie in der Adresse des Profils. |
-
-**Ausgaben**
-
-| Name                              | Typ                                          | Details                                                                                                                                                                                                  |
-| --------------------------------- | -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                                | [Ganzzahl](../../../value-types.md#INTEGER)  | Die ID des Benutzers auf MyAnimeList. Kann leer sein.                                                                                                                                                    |
-| Benutzername                      | [Text](../../../value-types.md#STRING)       | Der MyAnimeList-Benutzername. Kann leer sein.                                                                                                                                                            |
-| Link                              | [Text](../../../value-types.md#STRING)       | Die MyAnimeList-Seite des Benutzers. Kann leer sein.                                                                                                                                                     |
-| Bild                              | [Text](../../../value-types.md#STRING)       | Ein Bild des Benutzers. Kann leer sein.                                                                                                                                                                  |
-| Zuletzt online                    | [Text](../../../value-types.md#STRING)       | Wann der Benutzer zuletzt online war. Kann leer sein.                                                                                                                                                    |
-| Geschlecht                        | [Text](../../../value-types.md#STRING)       | Das Geschlecht, das der Benutzer angegeben hat, wenn es eines gibt. Kann leer sein.                                                                                                                      |
-| Geburtstag                        | [Text](../../../value-types.md#STRING)       | Der Geburtstag des Benutzers, wenn bekannt. Kann leer sein.                                                                                                                                              |
-| Ort                               | [Text](../../../value-types.md#STRING)       | Der Ort, den der Benutzer angegeben hat, wenn es einen gibt. Kann leer sein.                                                                                                                             |
-| Beigetreten                       | [Text](../../../value-types.md#STRING)       | Wann der Benutzer MyAnimeList beigetreten ist. Kann leer sein.                                                                                                                                           |
-| Geschaute Anime-Tage              | [Dezimalzahl](../../../value-types.md#FLOAT) | Wie viele Tage der Benutzer mit Anime-Schauen verbracht hat. Kann leer sein.                                                                                                                             |
-| Durchschnittliche Anime-Bewertung | [Dezimalzahl](../../../value-types.md#FLOAT) | Die durchschnittliche Bewertung, die der Benutzer Animes gegeben hat. Kann leer sein.                                                                                                                    |
-| Animes abgeschlossen              | [Ganzzahl](../../../value-types.md#INTEGER)  | Wie viele Animes der Benutzer abgeschlossen hat. Kann leer sein.                                                                                                                                         |
-| Anime-Einträge                    | [Ganzzahl](../../../value-types.md#INTEGER)  | Wie viele Animes auf der Liste des Benutzers stehen. Kann leer sein.                                                                                                                                     |
-| Gesehene Folgen                   | [Ganzzahl](../../../value-types.md#INTEGER)  | Wie viele Folgen der Benutzer gesehen hat. Kann leer sein.                                                                                                                                               |
-| Gelesene Manga-Tage               | [Dezimalzahl](../../../value-types.md#FLOAT) | Wie viele Tage der Benutzer mit Manga-Lesen verbracht hat. Kann leer sein.                                                                                                                               |
-| Durchschnittliche Manga-Bewertung | [Dezimalzahl](../../../value-types.md#FLOAT) | Die durchschnittliche Bewertung, die der Benutzer Mangas gegeben hat. Kann leer sein.                                                                                                                    |
-| Mangas abgeschlossen              | [Ganzzahl](../../../value-types.md#INTEGER)  | Wie viele Mangas der Benutzer abgeschlossen hat. Kann leer sein.                                                                                                                                         |
-| Manga-Einträge                    | [Ganzzahl](../../../value-types.md#INTEGER)  | Wie viele Mangas auf der Liste des Benutzers stehen. Kann leer sein.                                                                                                                                     |
-| Gelesene Kapitel                  | [Ganzzahl](../../../value-types.md#INTEGER)  | Wie viele Kapitel der Benutzer gelesen hat. Kann leer sein.                                                                                                                                              |
-| Roh-JSON                          | [Text](../../../value-types.md#STRING)       | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Listenverlauf eines MyAnimeList-Benutzers abrufen {#jikan-get-user-history}
 
 Liest den letzten Anime- oder Manga-Listenverlauf eines Benutzers.
-
-**Eingaben**
-
-| Name         | Typ                                    | Pflicht | Details                                                                |
-| ------------ | -------------------------------------- | ------- | ---------------------------------------------------------------------- |
-| Benutzername | [Text](../../../value-types.md#STRING) | Ja      | Der MyAnimeList-Benutzername, so wie in der Adresse des Profils.       |
-| Art          | [Text](../../../value-types.md#STRING) | Nein    | Nur Einträge dieser Art. Leer: alle. Erlaubte Werte: `anime`, `manga`. |
-
-**Ausgaben**
-
-| Name     | Typ                                                        | Details                                                                                                                                                                                                  |
-| -------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten    | Liste von [Verlauf](../../../value-types.md#jikan-History) | Daten. Kann leer sein.                                                                                                                                                                                   |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                     | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Empfehlungen eines MyAnimeList-Benutzers abrufen {#jikan-get-user-recommendations}
 
 Liest die Empfehlungen, die ein Benutzer geschrieben hat, seitenweise.
 
-**Eingaben**
-
-| Name         | Typ                                         | Pflicht | Details                                                                           |
-| ------------ | ------------------------------------------- | ------- | --------------------------------------------------------------------------------- |
-| Benutzername | [Text](../../../value-types.md#STRING)      | Ja      | Der MyAnimeList-Benutzername, so wie in der Adresse des Profils.                  |
-| Seite        | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse geholt wird, ab 1. Leer: die erste Seite. Minimum: 1. |
-
-**Ausgaben**
-
-| Name                              | Typ                                                                                                    | Details                                                                                                                                                                                                  |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daten                             | Liste von [Benutzerempfehlungsdaten abrufen](../../../value-types.md#jikan-GetUserRecommendationsData) | Daten. Kann leer sein.                                                                                                                                                                                   |
-| Pagination letzte sichtbare Seite | [Ganzzahl](../../../value-types.md#INTEGER)                                                            | Pagination letzte sichtbare Seite. Kann leer sein.                                                                                                                                                       |
-| Pagination hat nächste Seite      | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                             | Pagination hat nächste Seite. Kann leer sein.                                                                                                                                                            |
-| Roh-JSON                          | [Text](../../../value-types.md#STRING)                                                                 | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Rezensionen eines MyAnimeList-Benutzers abrufen {#jikan-get-user-reviews}
 
 Liest die Rezensionen, die ein Benutzer geschrieben hat, seitenweise. Die Antwort gibt es nur als Roh-JSON.
-
-**Eingaben**
-
-| Name         | Typ                                         | Pflicht | Details                                                                           |
-| ------------ | ------------------------------------------- | ------- | --------------------------------------------------------------------------------- |
-| Benutzername | [Text](../../../value-types.md#STRING)      | Ja      | Der MyAnimeList-Benutzername, so wie in der Adresse des Profils.                  |
-| Seite        | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse geholt wird, ab 1. Leer: die erste Seite. Minimum: 1. |
-
-**Ausgaben**
-
-| Name     | Typ                                    | Details                                                                                                                                                                                                  |
-| -------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Roh-JSON | [Text](../../../value-types.md#STRING) | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### MyAnimeList-Benutzerstatistiken abrufen {#jikan-get-user-statistics}
 
 Liest die Statistiken der Anime- und Manga-Liste eines MyAnimeList-Benutzers: wie viel er geschaut und gelesen hat und seine Durchschnittsbewertungen.
 
-**Eingaben**
-
-| Name         | Typ                                    | Pflicht | Details                                                          |
-| ------------ | -------------------------------------- | ------- | ---------------------------------------------------------------- |
-| Benutzername | [Text](../../../value-types.md#STRING) | Ja      | Der MyAnimeList-Benutzername, so wie in der Adresse des Profils. |
-
-**Ausgaben**
-
-| Name                              | Typ                                          | Details                                                                                                                                                                                                  |
-| --------------------------------- | -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Geschaute Anime-Tage              | [Dezimalzahl](../../../value-types.md#FLOAT) | Wie viele Tage der Benutzer mit Anime-Schauen verbracht hat. Kann leer sein.                                                                                                                             |
-| Durchschnittliche Anime-Bewertung | [Dezimalzahl](../../../value-types.md#FLOAT) | Die durchschnittliche Bewertung, die der Benutzer Animes gegeben hat. Kann leer sein.                                                                                                                    |
-| Gerade geschaute Animes           | [Ganzzahl](../../../value-types.md#INTEGER)  | Wie viele Animes der Benutzer gerade schaut. Kann leer sein.                                                                                                                                             |
-| Animes abgeschlossen              | [Ganzzahl](../../../value-types.md#INTEGER)  | Wie viele Animes der Benutzer abgeschlossen hat. Kann leer sein.                                                                                                                                         |
-| Animes pausiert                   | [Ganzzahl](../../../value-types.md#INTEGER)  | Wie viele Animes der Benutzer pausiert hat. Kann leer sein.                                                                                                                                              |
-| Animes abgebrochen                | [Ganzzahl](../../../value-types.md#INTEGER)  | Wie viele Animes der Benutzer abgebrochen hat. Kann leer sein.                                                                                                                                           |
-| Animes geplant                    | [Ganzzahl](../../../value-types.md#INTEGER)  | Wie viele Animes der Benutzer sich vorgenommen hat. Kann leer sein.                                                                                                                                      |
-| Anime-Einträge                    | [Ganzzahl](../../../value-types.md#INTEGER)  | Wie viele Animes auf der Liste des Benutzers stehen. Kann leer sein.                                                                                                                                     |
-| Animes erneut geschaut            | [Ganzzahl](../../../value-types.md#INTEGER)  | Wie viele Animes der Benutzer erneut geschaut hat. Kann leer sein.                                                                                                                                       |
-| Gesehene Folgen                   | [Ganzzahl](../../../value-types.md#INTEGER)  | Wie viele Folgen der Benutzer gesehen hat. Kann leer sein.                                                                                                                                               |
-| Gelesene Manga-Tage               | [Dezimalzahl](../../../value-types.md#FLOAT) | Wie viele Tage der Benutzer mit Manga-Lesen verbracht hat. Kann leer sein.                                                                                                                               |
-| Durchschnittliche Manga-Bewertung | [Dezimalzahl](../../../value-types.md#FLOAT) | Die durchschnittliche Bewertung, die der Benutzer Mangas gegeben hat. Kann leer sein.                                                                                                                    |
-| Gerade gelesene Mangas            | [Ganzzahl](../../../value-types.md#INTEGER)  | Wie viele Mangas der Benutzer gerade liest. Kann leer sein.                                                                                                                                              |
-| Mangas abgeschlossen              | [Ganzzahl](../../../value-types.md#INTEGER)  | Wie viele Mangas der Benutzer abgeschlossen hat. Kann leer sein.                                                                                                                                         |
-| Mangas pausiert                   | [Ganzzahl](../../../value-types.md#INTEGER)  | Wie viele Mangas der Benutzer pausiert hat. Kann leer sein.                                                                                                                                              |
-| Mangas abgebrochen                | [Ganzzahl](../../../value-types.md#INTEGER)  | Wie viele Mangas der Benutzer abgebrochen hat. Kann leer sein.                                                                                                                                           |
-| Mangas geplant                    | [Ganzzahl](../../../value-types.md#INTEGER)  | Wie viele Mangas der Benutzer sich vorgenommen hat. Kann leer sein.                                                                                                                                      |
-| Manga-Einträge                    | [Ganzzahl](../../../value-types.md#INTEGER)  | Wie viele Mangas auf der Liste des Benutzers stehen. Kann leer sein.                                                                                                                                     |
-| Mangas erneut gelesen             | [Ganzzahl](../../../value-types.md#INTEGER)  | Wie viele Mangas der Benutzer erneut gelesen hat. Kann leer sein.                                                                                                                                        |
-| Gelesene Kapitel                  | [Ganzzahl](../../../value-types.md#INTEGER)  | Wie viele Kapitel der Benutzer gelesen hat. Kann leer sein.                                                                                                                                              |
-| Gelesene Bände                    | [Ganzzahl](../../../value-types.md#INTEGER)  | Wie viele Bände der Benutzer gelesen hat. Kann leer sein.                                                                                                                                                |
-| Roh-JSON                          | [Text](../../../value-types.md#STRING)       | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Listenaktualisierungen eines MyAnimeList-Benutzers abrufen {#jikan-get-user-updates}
 
 Liest die neuesten Anime- und Manga-Listenaktualisierungen eines Benutzers. Die Antwort gibt es nur als Roh-JSON.
-
-**Eingaben**
-
-| Name         | Typ                                    | Pflicht | Details                                                          |
-| ------------ | -------------------------------------- | ------- | ---------------------------------------------------------------- |
-| Benutzername | [Text](../../../value-types.md#STRING) | Ja      | Der MyAnimeList-Benutzername, so wie in der Adresse des Profils. |
-
-**Ausgaben**
-
-| Name     | Typ                                    | Details                                                                                                                                                                                                  |
-| -------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Roh-JSON | [Text](../../../value-types.md#STRING) | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Neue Folgen auf Watch abrufen {#jikan-get-watch-recent-episodes}
 
 Liest die Animes mit neu hinzugefügten Folgen auf MyAnimeList Watch. Die Folgen selbst stehen in Roh-JSON.
 
-**Ausgaben**
-
-| Name              | Typ                                                                                       | Details                                                                                                                                                                                                  |
-| ----------------- | ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Einträge          | Liste von [Neuer Watch-Eintrag](../../../value-types.md#jikan-GetWatchRecentEpisodesData) | Die Animes mit neuen Folgen. Die Folgen stehen in Roh-JSON. Kann leer sein.                                                                                                                              |
-| Letzte Seite      | [Ganzzahl](../../../value-types.md#INTEGER)                                               | Die Nummer der letzten Ergebnisseite. Kann leer sein.                                                                                                                                                    |
-| Hat nächste Seite | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                | Ob nach dieser Seite noch eine weitere kommt. Damit kannst du über die Seiten laufen. Kann leer sein.                                                                                                    |
-| Roh-JSON          | [Text](../../../value-types.md#STRING)                                                    | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Beliebte Folgen auf Watch abrufen {#jikan-get-watch-popular-episodes}
 
 Liest die Animes mit beliebten Folgen auf MyAnimeList Watch. Die Folgen selbst stehen in Roh-JSON.
-
-**Ausgaben**
-
-| Name              | Typ                                                                                            | Details                                                                                                                                                                                                  |
-| ----------------- | ---------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Einträge          | Liste von [Beliebter Watch-Eintrag](../../../value-types.md#jikan-GetWatchPopularEpisodesData) | Die Animes mit neuen Folgen. Die Folgen stehen in Roh-JSON. Kann leer sein.                                                                                                                              |
-| Letzte Seite      | [Ganzzahl](../../../value-types.md#INTEGER)                                                    | Die Nummer der letzten Ergebnisseite. Kann leer sein.                                                                                                                                                    |
-| Hat nächste Seite | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                     | Ob nach dieser Seite noch eine weitere kommt. Damit kannst du über die Seiten laufen. Kann leer sein.                                                                                                    |
-| Roh-JSON          | [Text](../../../value-types.md#STRING)                                                         | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
 
 ### Neue Promos auf Watch abrufen {#jikan-get-watch-recent-promos}
 
 Liest die neuesten Promo-Videos auf MyAnimeList Watch, seitenweise.
 
-**Eingaben**
-
-| Name  | Typ                                         | Pflicht | Details                                                                           |
-| ----- | ------------------------------------------- | ------- | --------------------------------------------------------------------------------- |
-| Seite | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse geholt wird, ab 1. Leer: die erste Seite. Minimum: 1. |
-
-**Ausgaben**
-
-| Name                              | Typ                                                                                                         | Details                                                                                                                                                                                                  |
-| --------------------------------- | ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Pagination letzte sichtbare Seite | [Ganzzahl](../../../value-types.md#INTEGER)                                                                 | Pagination letzte sichtbare Seite. Kann leer sein.                                                                                                                                                       |
-| Pagination hat nächste Seite      | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                                  | Pagination hat nächste Seite. Kann leer sein.                                                                                                                                                            |
-| Daten                             | Liste von [Daten zu aktuellen Watch-Promos abrufen](../../../value-types.md#jikan-GetWatchRecentPromosData) | Daten. Kann leer sein.                                                                                                                                                                                   |
-| Roh-JSON                          | [Text](../../../value-types.md#STRING)                                                                      | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |
-
 ### Beliebte Promos auf Watch abrufen {#jikan-get-watch-popular-promos}
 
 Liest die beliebten Promo-Videos auf MyAnimeList Watch.
-
-**Ausgaben**
-
-| Name                              | Typ                                                                                                          | Details                                                                                                                                                                                                  |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Pagination letzte sichtbare Seite | [Ganzzahl](../../../value-types.md#INTEGER)                                                                  | Pagination letzte sichtbare Seite. Kann leer sein.                                                                                                                                                       |
-| Pagination hat nächste Seite      | [Ja/Nein](../../../value-types.md#BOOLEAN)                                                                   | Pagination hat nächste Seite. Kann leer sein.                                                                                                                                                            |
-| Daten                             | Liste von [Daten zu beliebten Watch-Promos abrufen](../../../value-types.md#jikan-GetWatchPopularPromosData) | Daten. Kann leer sein.                                                                                                                                                                                   |
-| Roh-JSON                          | [Text](../../../value-types.md#STRING)                                                                       | Die ganze Antwort als JSON-Text, für Felder, die diese Aktion nicht einzeln aufführt. Er wird bei 60000 Zeichen abgeschnitten, und ein abgeschnittener Wert ist kein gültiges JSON mehr. Kann leer sein. |

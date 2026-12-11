@@ -13,175 +13,34 @@ Suche und lies Animes und Mangas auf AniList, mit den Toplisten und den Staffeln
 
 Sucht Animes über den Titel, beste Treffer zuerst. Inhalte für Erwachsene werden ausgelassen.
 
-**Eingaben**
-
-| Name           | Typ                                         | Pflicht | Details                                                                                                                                                                                                                                                                                           |
-| -------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Suchtext       | [Text](../../../value-types.md#STRING)      | Ja      | Der Titel oder ein Teil davon, zum Beispiel frieren. Maximale Länge: 100 Zeichen.                                                                                                                                                                                                                 |
-| Anzahl         | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse geholt werden, 1 bis 25. Leer: 5. Wert: 1 bis 25. Standard: `5`.                                                                                                                                                                                                             |
-| Seite          | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse geholt wird, ab 1. Leer: die erste Seite. Wert: 1 bis 100.                                                                                                                                                                                                            |
-| Art            | [Text](../../../value-types.md#STRING)      | Nein    | Nur Animes dieser Art: TV, TV_SHORT, MOVIE, SPECIAL, OVA, ONA oder MUSIC. Leer: alle. Erlaubte Werte: `TV`, `TV_SHORT`, `MOVIE`, `SPECIAL`, `OVA`, `ONA`, `MUSIC`.                                                                                                                                |
-| Status         | [Text](../../../value-types.md#STRING)      | Nein    | Nur Einträge mit diesem Status: FINISHED, RELEASING, NOT_YET_RELEASED, CANCELLED oder HIATUS. Leer: alle. Erlaubte Werte: `FINISHED`, `RELEASING`, `NOT_YET_RELEASED`, `CANCELLED`, `HIATUS`.                                                                                                     |
-| Staffel        | [Text](../../../value-types.md#STRING)      | Nein    | Nur Einträge dieser Staffel: WINTER, SPRING, SUMMER oder FALL. Leer: alle. Erlaubte Werte: `WINTER`, `SPRING`, `SUMMER`, `FALL`.                                                                                                                                                                  |
-| Jahr           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Nur Einträge der Staffel dieses Jahres, zum Beispiel 2024. Wert: 1940 bis 2100.                                                                                                                                                                                                                   |
-| Genre          | [Text](../../../value-types.md#STRING)      | Nein    | Nur Einträge dieses Genres, zum Beispiel Action oder Romance. Maximale Länge: 40 Zeichen.                                                                                                                                                                                                         |
-| Sortieren nach | [Text](../../../value-types.md#STRING)      | Nein    | Wie die Ergebnisse sortiert werden: SEARCH_MATCH, POPULARITY_DESC, SCORE_DESC, TRENDING_DESC, FAVOURITES_DESC oder START_DATE_DESC. Leer: alle. Erlaubte Werte: `SEARCH_MATCH`, `POPULARITY_DESC`, `SCORE_DESC`, `TRENDING_DESC`, `FAVOURITES_DESC`, `START_DATE_DESC`. Standard: `SEARCH_MATCH`. |
-
-**Ausgaben**
-
-| Name   | Typ                                                                | Details                                      |
-| ------ | ------------------------------------------------------------------ | -------------------------------------------- |
-| Animes | Liste von [Anime (AniList)](../../../value-types.md#anilist-Anime) | Die gefundenen Animes, beste Treffer zuerst. |
-
 ### Anime abrufen (AniList) {#anilist-get-anime}
 
 Liest einen Anime über seine AniList-ID.
-
-**Eingaben**
-
-| Name       | Typ                                         | Pflicht | Details                                                 |
-| ---------- | ------------------------------------------- | ------- | ------------------------------------------------------- |
-| AniList-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der AniList-Adresse des Animes. Minimum: 1. |
-
-**Ausgaben**
-
-| Name     | Typ                                                      | Details                                                     |
-| -------- | -------------------------------------------------------- | ----------------------------------------------------------- |
-| Gefunden | [Ja/Nein](../../../value-types.md#BOOLEAN)               | Ob der Eintrag existiert. Wenn nicht, ist der Eintrag leer. |
-| Anime    | [Anime (AniList)](../../../value-types.md#anilist-Anime) | Der Anime. Kann leer sein.                                  |
 
 ### Anime über MyAnimeList-ID abrufen (AniList) {#anilist-get-anime-by-mal-id}
 
 Liest einen Anime über seine MyAnimeList-ID, die ID der Jikan-Aktionen.
 
-**Eingaben**
-
-| Name           | Typ                                         | Pflicht | Details                                                                                |
-| -------------- | ------------------------------------------- | ------- | -------------------------------------------------------------------------------------- |
-| MyAnimeList-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse des Animes, dieselbe ID wie bei Jikan. Minimum: 1. |
-
-**Ausgaben**
-
-| Name     | Typ                                                      | Details                                                     |
-| -------- | -------------------------------------------------------- | ----------------------------------------------------------- |
-| Gefunden | [Ja/Nein](../../../value-types.md#BOOLEAN)               | Ob der Eintrag existiert. Wenn nicht, ist der Eintrag leer. |
-| Anime    | [Anime (AniList)](../../../value-types.md#anilist-Anime) | Der Anime. Kann leer sein.                                  |
-
 ### Mangas suchen (AniList) {#anilist-search-manga}
 
 Sucht Mangas über den Titel, beste Treffer zuerst. Inhalte für Erwachsene werden ausgelassen.
-
-**Eingaben**
-
-| Name           | Typ                                         | Pflicht | Details                                                                                                                                                                                                                                                                                           |
-| -------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Suchtext       | [Text](../../../value-types.md#STRING)      | Ja      | Der Titel oder ein Teil davon, zum Beispiel frieren. Maximale Länge: 100 Zeichen.                                                                                                                                                                                                                 |
-| Anzahl         | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse geholt werden, 1 bis 25. Leer: 5. Wert: 1 bis 25. Standard: `5`.                                                                                                                                                                                                             |
-| Seite          | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse geholt wird, ab 1. Leer: die erste Seite. Wert: 1 bis 100.                                                                                                                                                                                                            |
-| Art            | [Text](../../../value-types.md#STRING)      | Nein    | Nur Mangas dieser Art: MANGA, NOVEL oder ONE_SHOT. Leer: alle. Erlaubte Werte: `MANGA`, `NOVEL`, `ONE_SHOT`.                                                                                                                                                                                      |
-| Status         | [Text](../../../value-types.md#STRING)      | Nein    | Nur Einträge mit diesem Status: FINISHED, RELEASING, NOT_YET_RELEASED, CANCELLED oder HIATUS. Leer: alle. Erlaubte Werte: `FINISHED`, `RELEASING`, `NOT_YET_RELEASED`, `CANCELLED`, `HIATUS`.                                                                                                     |
-| Jahr           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Nur Einträge der Staffel dieses Jahres, zum Beispiel 2024. Wert: 1940 bis 2100.                                                                                                                                                                                                                   |
-| Genre          | [Text](../../../value-types.md#STRING)      | Nein    | Nur Einträge dieses Genres, zum Beispiel Action oder Romance. Maximale Länge: 40 Zeichen.                                                                                                                                                                                                         |
-| Sortieren nach | [Text](../../../value-types.md#STRING)      | Nein    | Wie die Ergebnisse sortiert werden: SEARCH_MATCH, POPULARITY_DESC, SCORE_DESC, TRENDING_DESC, FAVOURITES_DESC oder START_DATE_DESC. Leer: alle. Erlaubte Werte: `SEARCH_MATCH`, `POPULARITY_DESC`, `SCORE_DESC`, `TRENDING_DESC`, `FAVOURITES_DESC`, `START_DATE_DESC`. Standard: `SEARCH_MATCH`. |
-
-**Ausgaben**
-
-| Name   | Typ                                                                | Details                                      |
-| ------ | ------------------------------------------------------------------ | -------------------------------------------- |
-| Mangas | Liste von [Manga (AniList)](../../../value-types.md#anilist-Manga) | Die gefundenen Mangas, beste Treffer zuerst. |
 
 ### Manga abrufen (AniList) {#anilist-get-manga}
 
 Liest einen Manga über seine AniList-ID.
 
-**Eingaben**
-
-| Name       | Typ                                         | Pflicht | Details                                                 |
-| ---------- | ------------------------------------------- | ------- | ------------------------------------------------------- |
-| AniList-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der AniList-Adresse des Mangas. Minimum: 1. |
-
-**Ausgaben**
-
-| Name     | Typ                                                      | Details                                                     |
-| -------- | -------------------------------------------------------- | ----------------------------------------------------------- |
-| Gefunden | [Ja/Nein](../../../value-types.md#BOOLEAN)               | Ob der Eintrag existiert. Wenn nicht, ist der Eintrag leer. |
-| Manga    | [Manga (AniList)](../../../value-types.md#anilist-Manga) | Der Manga. Kann leer sein.                                  |
-
 ### Manga über MyAnimeList-ID abrufen (AniList) {#anilist-get-manga-by-mal-id}
 
 Liest einen Manga über seine MyAnimeList-ID, die ID der Jikan-Aktionen.
-
-**Eingaben**
-
-| Name           | Typ                                         | Pflicht | Details                                                                                |
-| -------------- | ------------------------------------------- | ------- | -------------------------------------------------------------------------------------- |
-| MyAnimeList-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der MyAnimeList-Adresse des Mangas, dieselbe ID wie bei Jikan. Minimum: 1. |
-
-**Ausgaben**
-
-| Name     | Typ                                                      | Details                                                     |
-| -------- | -------------------------------------------------------- | ----------------------------------------------------------- |
-| Gefunden | [Ja/Nein](../../../value-types.md#BOOLEAN)               | Ob der Eintrag existiert. Wenn nicht, ist der Eintrag leer. |
-| Manga    | [Manga (AniList)](../../../value-types.md#anilist-Manga) | Der Manga. Kann leer sein.                                  |
 
 ### Top-Animes abrufen (AniList) {#anilist-get-top-anime}
 
 Liest eine Topliste von Animes, erster Platz zuerst. Standardmäßig nach Bewertung sortiert. Inhalte für Erwachsene werden ausgelassen.
 
-**Eingaben**
-
-| Name           | Typ                                         | Pflicht | Details                                                                                                                                                                                                                       |
-| -------------- | ------------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Anzahl         | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse geholt werden, 1 bis 25. Leer: 5. Wert: 1 bis 25. Standard: `5`.                                                                                                                                         |
-| Seite          | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse geholt wird, ab 1. Leer: die erste Seite. Wert: 1 bis 100.                                                                                                                                        |
-| Art            | [Text](../../../value-types.md#STRING)      | Nein    | Nur Animes dieser Art: TV, TV_SHORT, MOVIE, SPECIAL, OVA, ONA oder MUSIC. Leer: alle. Erlaubte Werte: `TV`, `TV_SHORT`, `MOVIE`, `SPECIAL`, `OVA`, `ONA`, `MUSIC`.                                                            |
-| Status         | [Text](../../../value-types.md#STRING)      | Nein    | Nur Einträge mit diesem Status: FINISHED, RELEASING, NOT_YET_RELEASED, CANCELLED oder HIATUS. Leer: alle. Erlaubte Werte: `FINISHED`, `RELEASING`, `NOT_YET_RELEASED`, `CANCELLED`, `HIATUS`.                                 |
-| Genre          | [Text](../../../value-types.md#STRING)      | Nein    | Nur Einträge dieses Genres, zum Beispiel Action oder Romance. Maximale Länge: 40 Zeichen.                                                                                                                                     |
-| Sortieren nach | [Text](../../../value-types.md#STRING)      | Nein    | Wie die Ergebnisse sortiert werden: SCORE_DESC, POPULARITY_DESC, TRENDING_DESC oder FAVOURITES_DESC. Leer: alle. Erlaubte Werte: `SCORE_DESC`, `POPULARITY_DESC`, `TRENDING_DESC`, `FAVOURITES_DESC`. Standard: `SCORE_DESC`. |
-
-**Ausgaben**
-
-| Name   | Typ                                                                | Details                          |
-| ------ | ------------------------------------------------------------------ | -------------------------------- |
-| Animes | Liste von [Anime (AniList)](../../../value-types.md#anilist-Anime) | Die Animes, erster Platz zuerst. |
-
 ### Top-Mangas abrufen (AniList) {#anilist-get-top-manga}
 
 Liest eine Topliste von Mangas, erster Platz zuerst. Standardmäßig nach Bewertung sortiert. Inhalte für Erwachsene werden ausgelassen.
 
-**Eingaben**
-
-| Name           | Typ                                         | Pflicht | Details                                                                                                                                                                                                                       |
-| -------------- | ------------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Anzahl         | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse geholt werden, 1 bis 25. Leer: 5. Wert: 1 bis 25. Standard: `5`.                                                                                                                                         |
-| Seite          | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse geholt wird, ab 1. Leer: die erste Seite. Wert: 1 bis 100.                                                                                                                                        |
-| Art            | [Text](../../../value-types.md#STRING)      | Nein    | Nur Mangas dieser Art: MANGA, NOVEL oder ONE_SHOT. Leer: alle. Erlaubte Werte: `MANGA`, `NOVEL`, `ONE_SHOT`.                                                                                                                  |
-| Status         | [Text](../../../value-types.md#STRING)      | Nein    | Nur Einträge mit diesem Status: FINISHED, RELEASING, NOT_YET_RELEASED, CANCELLED oder HIATUS. Leer: alle. Erlaubte Werte: `FINISHED`, `RELEASING`, `NOT_YET_RELEASED`, `CANCELLED`, `HIATUS`.                                 |
-| Genre          | [Text](../../../value-types.md#STRING)      | Nein    | Nur Einträge dieses Genres, zum Beispiel Action oder Romance. Maximale Länge: 40 Zeichen.                                                                                                                                     |
-| Sortieren nach | [Text](../../../value-types.md#STRING)      | Nein    | Wie die Ergebnisse sortiert werden: SCORE_DESC, POPULARITY_DESC, TRENDING_DESC oder FAVOURITES_DESC. Leer: alle. Erlaubte Werte: `SCORE_DESC`, `POPULARITY_DESC`, `TRENDING_DESC`, `FAVOURITES_DESC`. Standard: `SCORE_DESC`. |
-
-**Ausgaben**
-
-| Name   | Typ                                                                | Details                          |
-| ------ | ------------------------------------------------------------------ | -------------------------------- |
-| Mangas | Liste von [Manga (AniList)](../../../value-types.md#anilist-Manga) | Die Mangas, erster Platz zuerst. |
-
 ### Animes einer Staffel abrufen (AniList) {#anilist-get-season-anime}
 
 Liest die Animes einer Staffel, beliebteste zuerst. Inhalte für Erwachsene werden ausgelassen.
-
-**Eingaben**
-
-| Name    | Typ                                         | Pflicht | Details                                                                                                                                                            |
-| ------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Staffel | [Text](../../../value-types.md#STRING)      | Ja      | Die Staffel: WINTER, SPRING, SUMMER oder FALL. Erlaubte Werte: `WINTER`, `SPRING`, `SUMMER`, `FALL`.                                                               |
-| Jahr    | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Das Jahr der Staffel, zum Beispiel 2024. Wert: 1940 bis 2100.                                                                                                      |
-| Anzahl  | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Ergebnisse geholt werden, 1 bis 25. Leer: 5. Wert: 1 bis 25. Standard: `5`.                                                                              |
-| Seite   | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Ergebnisse geholt wird, ab 1. Leer: die erste Seite. Wert: 1 bis 100.                                                                             |
-| Art     | [Text](../../../value-types.md#STRING)      | Nein    | Nur Animes dieser Art: TV, TV_SHORT, MOVIE, SPECIAL, OVA, ONA oder MUSIC. Leer: alle. Erlaubte Werte: `TV`, `TV_SHORT`, `MOVIE`, `SPECIAL`, `OVA`, `ONA`, `MUSIC`. |
-
-**Ausgaben**
-
-| Name   | Typ                                                                | Details                                     |
-| ------ | ------------------------------------------------------------------ | ------------------------------------------- |
-| Animes | Liste von [Anime (AniList)](../../../value-types.md#anilist-Anime) | Die Animes der Staffel, beliebteste zuerst. |

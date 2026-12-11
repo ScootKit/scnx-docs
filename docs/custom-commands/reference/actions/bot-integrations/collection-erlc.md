@@ -13,242 +13,50 @@ Actions in the category "ER:LC".
 
 Reads the server name, owner, co-owners, player count, maximum players, join key and account verification, and on request more in the same call: players, staff, the join, kill and command logs, moderator calls, the queue, emergency calls and vehicles. Switch on only what you need, because every extra part makes the answer bigger. A part you did not ask for is empty, a part you asked for with nothing in it is an empty list. Raw JSON holds the whole answer. ER:LC does not document the order of the entries.
 
-**Inputs**
-
-| Name                    | Type                                      | Required | Details                                                                                               |
-| ----------------------- | ----------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection              | [Text](../../../value-types.md#STRING)    | No       | The ER:LC connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Include players         | [Yes/No](../../../value-types.md#BOOLEAN) | No       | Adds the players with team, callsign, location and wanted stars. Empty: not included.                 |
-| Include staff           | [Yes/No](../../../value-types.md#BOOLEAN) | No       | Adds the admins, moderators and helpers with their Roblox names. Empty: not included.                 |
-| Include join log        | [Yes/No](../../../value-types.md#BOOLEAN) | No       | Adds the log of who joined and left. Empty: not included.                                             |
-| Include queue           | [Yes/No](../../../value-types.md#BOOLEAN) | No       | Adds the Roblox IDs of the players waiting to join. Empty: not included.                              |
-| Include kill log        | [Yes/No](../../../value-types.md#BOOLEAN) | No       | Adds the kill log. Empty: not included.                                                               |
-| Include command log     | [Yes/No](../../../value-types.md#BOOLEAN) | No       | Adds the log of commands players ran in the game. Empty: not included.                                |
-| Include moderator calls | [Yes/No](../../../value-types.md#BOOLEAN) | No       | Adds the log of calls for a moderator. Empty: not included.                                           |
-| Include emergency calls | [Yes/No](../../../value-types.md#BOOLEAN) | No       | Adds the emergency calls with team, caller, position and description. Empty: not included.            |
-| Include vehicles        | [Yes/No](../../../value-types.md#BOOLEAN) | No       | Adds the spawned vehicles with owner, plate and colour. Empty: not included.                          |
-
-**Outputs**
-
-| Name                 | Type                                                                       | Details                                                                                                                                                                             |
-| -------------------- | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Server name          | [Text](../../../value-types.md#STRING)                                     | The name of the private server. May be empty.                                                                                                                                       |
-| Owner Roblox ID      | [ID](../../../value-types.md#ID)                                           | The Roblox user ID of the server owner. May be empty.                                                                                                                               |
-| Co-owner Roblox IDs  | List of [ID](../../../value-types.md#ID)                                   | The Roblox user IDs of the co-owners. May be empty.                                                                                                                                 |
-| Players now          | [Whole number](../../../value-types.md#INTEGER)                            | How many players are in the server. May be empty.                                                                                                                                   |
-| Maximum players      | [Whole number](../../../value-types.md#INTEGER)                            | How many players the server holds at most. May be empty.                                                                                                                            |
-| Join key             | [Text](../../../value-types.md#STRING)                                     | The code players enter to join the server. May be empty.                                                                                                                            |
-| Account verification | [Text](../../../value-types.md#STRING)                                     | What accounts need to join: Disabled, Email or Phone/ID. May be empty.                                                                                                              |
-| Team balance         | [Yes/No](../../../value-types.md#BOOLEAN)                                  | Whether team balance is switched on. May be empty.                                                                                                                                  |
-| Players              | List of [ER:LC player](../../../value-types.md#erlc-Player)                | The players in the server. May be empty.                                                                                                                                            |
-| Staff                | List of [ER:LC staff member](../../../value-types.md#erlc-StaffMember)     | The staff of the server, one entry per person with a role. May be empty.                                                                                                            |
-| Join log             | List of [ER:LC join log entry](../../../value-types.md#erlc-JoinLog)       | Who joined and left, with the time. May be empty.                                                                                                                                   |
-| Queue                | List of [ID](../../../value-types.md#ID)                                   | The Roblox user IDs of the players waiting to join. May be empty.                                                                                                                   |
-| Kill log             | List of [ER:LC kill log entry](../../../value-types.md#erlc-KillLog)       | Who killed whom, with the time. May be empty.                                                                                                                                       |
-| Command log          | List of [ER:LC command log entry](../../../value-types.md#erlc-CommandLog) | The commands players ran in the game, with the time. May be empty.                                                                                                                  |
-| Moderator calls      | List of [ER:LC moderator call](../../../value-types.md#erlc-ModCall)       | The calls for a moderator, with the time. May be empty.                                                                                                                             |
-| Emergency calls      | List of [ER:LC emergency call](../../../value-types.md#erlc-EmergencyCall) | The emergency calls with team, caller, position and description. May be empty.                                                                                                      |
-| Vehicles             | List of [ER:LC vehicle](../../../value-types.md#erlc-Vehicle)              | The vehicles spawned in the server. May be empty.                                                                                                                                   |
-| Raw JSON             | [Text](../../../value-types.md#STRING)                                     | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach anything the other outputs do not show. May be empty. |
-
 ### Get ER:LC server status {#erlc-get-server-status}
 
 Reads the basics of the server: name, owner, co-owners, player count, maximum players, join key and account verification. This is the older v1 call; Get ER:LC server details gives the same and can add players, staff and logs in the same call.
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                               |
-| ---------- | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The ER:LC connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-
-**Outputs**
-
-| Name                 | Type                                            | Details                                                                |
-| -------------------- | ----------------------------------------------- | ---------------------------------------------------------------------- |
-| Server name          | [Text](../../../value-types.md#STRING)          | The name of the private server. May be empty.                          |
-| Owner Roblox ID      | [ID](../../../value-types.md#ID)                | The Roblox user ID of the server owner. May be empty.                  |
-| Co-owner Roblox IDs  | List of [ID](../../../value-types.md#ID)        | The Roblox user IDs of the co-owners. May be empty.                    |
-| Players now          | [Whole number](../../../value-types.md#INTEGER) | How many players are in the server. May be empty.                      |
-| Maximum players      | [Whole number](../../../value-types.md#INTEGER) | How many players the server holds at most. May be empty.               |
-| Join key             | [Text](../../../value-types.md#STRING)          | The code players enter to join the server. May be empty.               |
-| Account verification | [Text](../../../value-types.md#STRING)          | What accounts need to join: Disabled, Email or Phone/ID. May be empty. |
-| Team balance         | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether team balance is switched on. May be empty.                     |
 
 ### List ER:LC players {#erlc-list-players}
 
 Lists the players in the server with team, permission and callsign. This is the older v1 call and has no location or wanted stars; Get ER:LC server details with Include players gives those.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                               |
-| ---------- | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The ER:LC connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-
-**Outputs**
-
-| Name    | Type                                                        | Details                    |
-| ------- | ----------------------------------------------------------- | -------------------------- |
-| Players | List of [ER:LC player](../../../value-types.md#erlc-Player) | The players in the server. |
-
 ### List ER:LC staff {#erlc-list-staff}
 
 Lists the staff of the server: co-owners (only with their Roblox ID), admins and moderators. ER:LC marks this call as deprecated; Get ER:LC server details with Include staff gives the admins and moderators and also the helpers.
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                               |
-| ---------- | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The ER:LC connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-
-**Outputs**
-
-| Name  | Type                                                                   | Details                                                    |
-| ----- | ---------------------------------------------------------------------- | ---------------------------------------------------------- |
-| Staff | List of [ER:LC staff member](../../../value-types.md#erlc-StaffMember) | The staff of the server, one entry per person with a role. |
 
 ### List ER:LC queue {#erlc-list-queue}
 
 Lists the Roblox user IDs of the players waiting in the queue to join the server.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                               |
-| ---------- | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The ER:LC connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-
-**Outputs**
-
-| Name  | Type                                     | Details                                             |
-| ----- | ---------------------------------------- | --------------------------------------------------- |
-| Queue | List of [ID](../../../value-types.md#ID) | The Roblox user IDs of the players waiting to join. |
-
 ### List ER:LC join log {#erlc-list-join-logs}
 
 Lists who joined and left the server, with the time. Joined is true for a join and false for a leave.
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                               |
-| ---------- | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The ER:LC connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-
-**Outputs**
-
-| Name     | Type                                                                 | Details                             |
-| -------- | -------------------------------------------------------------------- | ----------------------------------- |
-| Join log | List of [ER:LC join log entry](../../../value-types.md#erlc-JoinLog) | Who joined and left, with the time. |
 
 ### List ER:LC kill log {#erlc-list-kill-logs}
 
 Lists who killed whom in the server, with the time.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                               |
-| ---------- | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The ER:LC connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-
-**Outputs**
-
-| Name     | Type                                                                 | Details                         |
-| -------- | -------------------------------------------------------------------- | ------------------------------- |
-| Kill log | List of [ER:LC kill log entry](../../../value-types.md#erlc-KillLog) | Who killed whom, with the time. |
-
 ### List ER:LC command log {#erlc-list-command-logs}
 
 Lists the commands players ran in the game, with the player and the time.
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                               |
-| ---------- | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The ER:LC connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-
-**Outputs**
-
-| Name        | Type                                                                       | Details                                              |
-| ----------- | -------------------------------------------------------------------------- | ---------------------------------------------------- |
-| Command log | List of [ER:LC command log entry](../../../value-types.md#erlc-CommandLog) | The commands players ran in the game, with the time. |
 
 ### List ER:LC moderator calls {#erlc-list-mod-calls}
 
 Lists the calls for a moderator, with the time. The moderator stays empty until a moderator has responded to the call.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                               |
-| ---------- | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The ER:LC connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-
-**Outputs**
-
-| Name            | Type                                                                 | Details                                   |
-| --------------- | -------------------------------------------------------------------- | ----------------------------------------- |
-| Moderator calls | List of [ER:LC moderator call](../../../value-types.md#erlc-ModCall) | The calls for a moderator, with the time. |
-
 ### List ER:LC vehicles {#erlc-list-vehicles}
 
 Lists the vehicles spawned in the server with livery and owner. This is the older v1 call and has no plate or colour; Get ER:LC server details with Include vehicles gives those.
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                               |
-| ---------- | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The ER:LC connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-
-**Outputs**
-
-| Name     | Type                                                          | Details                             |
-| -------- | ------------------------------------------------------------- | ----------------------------------- |
-| Vehicles | List of [ER:LC vehicle](../../../value-types.md#erlc-Vehicle) | The vehicles spawned in the server. |
 
 ### List ER:LC bans {#erlc-list-bans}
 
 Lists the players banned from the server. ER:LC has no newer call for bans. The answer format is only partly documented: it is read as pairs of Roblox ID and name, and Raw JSON holds the exact answer if the list looks wrong.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                               |
-| ---------- | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The ER:LC connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-
-**Outputs**
-
-| Name     | Type                                                  | Details                                                                                                                                                                             |
-| -------- | ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bans     | List of [ER:LC ban](../../../value-types.md#erlc-Ban) | The banned players.                                                                                                                                                                 |
-| Raw JSON | [Text](../../../value-types.md#STRING)                | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach anything the other outputs do not show. May be empty. |
-
 ### Run ER:LC command {#erlc-run-command}
 
 Runs a command in the game as virtual server management, for example ":h Hey everyone!" shows a hint to all players. The key of the connection has co-owner power, so a command can do whatever a co-owner can, such as kicking or banning players, and ER:LC keeps no in-game log of who sent it. Commands ER:LC restricts answer with error 4002 and messages it prohibits with error 4003. ER:LC allows one command per 5 seconds, and a server with no players answers that it is offline. A 403 can also mean an invalid or regenerated key; the ER:LC message in the error says which. Only run commands your flow builds from text you trust.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                      |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------ |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The ER:LC connection from the Integrations page that this action uses. Maximum length: 64 characters.        |
-| Command    | [Text](../../../value-types.md#STRING) | Yes      | The command exactly as you would type it in the game, starting with a colon, for example ":h Hey everyone!". |
-
-**Outputs**
-
-| Name   | Type                                   | Details                                              |
-| ------ | -------------------------------------- | ---------------------------------------------------- |
-| Answer | [Text](../../../value-types.md#STRING) | What ER:LC answered, normally Success. May be empty. |
-
 ### Run ER:LC command (older API) {#erlc-run-command-v1}
 
 Does the same as Run ER:LC command through the older v1 API. Prefer Run ER:LC command. The key of the connection has co-owner power, so a command can do whatever a co-owner can, such as kicking or banning players, and ER:LC keeps no in-game log of who sent it. Commands ER:LC restricts answer with error 4002 and messages it prohibits with error 4003. ER:LC allows one command per 5 seconds, and a server with no players answers that it is offline. A 403 can also mean an invalid or regenerated key; the ER:LC message in the error says which. Only run commands your flow builds from text you trust.
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                      |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------ |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The ER:LC connection from the Integrations page that this action uses. Maximum length: 64 characters.        |
-| Command    | [Text](../../../value-types.md#STRING) | Yes      | The command exactly as you would type it in the game, starting with a colon, for example ":h Hey everyone!". |
-
-**Outputs**
-
-| Name   | Type                                   | Details                                              |
-| ------ | -------------------------------------- | ---------------------------------------------------- |
-| Answer | [Text](../../../value-types.md#STRING) | What ER:LC answered, normally Success. May be empty. |

@@ -12,18 +12,3 @@ Read live data of an Emergency Response: Liberty County private server (players,
 ### ER:LC event received {#erlc-event-webhook}
 
 Runs when ER:LC sends an event webhook: a chat message that starts with ; or an emergency call. The fields of these events are not documented by ER:LC yet, so this trigger only gives you the whole event as JSON text and its top-level fields by name; look at a real event before you build on it. To connect it, the server owner opens the private server settings in the game, searches for Event Webhook and pastes the webhook URL of this trigger there. The game only saves URLs that answer its signed validation request.
-
-**Settings**
-
-| Name    | Type                                   | Required | Details                                                                                                   |
-| ------- | -------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------- |
-| Webhook | [Text](../../../value-types.md#STRING) | Yes      | The ER:LC webhook that starts this flow. Create it right here in the trigger. Length: 1 to 64 characters. |
-
-**Provided values**
-
-| Name        | Type                                                                                             | Details                                                                                                                                               |
-| ----------- | ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Raw JSON    | [Text](../../../value-types.md#STRING)                                                           | The whole event as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any field. May be empty. |
-| Fields      | Lookup table of [Text](../../../value-types.md#STRING) to [Text](../../../value-types.md#STRING) | The top-level fields of the event that hold text, numbers or true/false, as text by field name. Nested values are left out. May be empty.             |
-| Event       | [ER:LC event](../../../value-types.md#erlc-WebhookEvent)                                         | Everything the service sent about this event. May be empty.                                                                                           |
-| Delivery ID | [Text](../../../value-types.md#STRING)                                                           | A unique ID for this delivery. A delivery can arrive twice; store this ID to skip repeats.                                                            |

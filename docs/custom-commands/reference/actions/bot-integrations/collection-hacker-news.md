@@ -13,343 +13,74 @@ Read Hacker News stories, comments and users, and search all of Hacker News. No 
 
 Reads the IDs of the stories on the Hacker News front page, top first.
 
-**Outputs**
-
-| Name      | Type                                     | Details                                                                      |
-| --------- | ---------------------------------------- | ---------------------------------------------------------------------------- |
-| Story IDs | List of [ID](../../../value-types.md#ID) | Up to 500 story IDs in list order. Read a story with "Get story or comment". |
-
 ### Get newest stories {#hacker-news-get-new-stories}
 
 Reads the IDs of the newest Hacker News stories, newest first.
-
-**Outputs**
-
-| Name      | Type                                     | Details                                                                      |
-| --------- | ---------------------------------------- | ---------------------------------------------------------------------------- |
-| Story IDs | List of [ID](../../../value-types.md#ID) | Up to 500 story IDs in list order. Read a story with "Get story or comment". |
 
 ### Get story or comment {#hacker-news-get-item}
 
 Reads one Hacker News story, comment, job or poll by its ID.
 
-**Inputs**
-
-| Name    | Type                                            | Required | Details                                                      |
-| ------- | ----------------------------------------------- | -------- | ------------------------------------------------------------ |
-| Item ID | [Whole number](../../../value-types.md#INTEGER) | Yes      | The number after id= in the Hacker News address. Minimum: 1. |
-
-**Outputs**
-
-| Name             | Type                                              | Details                                                                                         |
-| ---------------- | ------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| Found            | [Yes/No](../../../value-types.md#BOOLEAN)         | Whether the item exists. When not, everything else is empty.                                    |
-| Type             | [Text](../../../value-types.md#STRING)            | story, comment, job, poll or pollopt. May be empty.                                             |
-| Title            | [Text](../../../value-types.md#STRING)            | The title. Empty for comments. May be empty.                                                    |
-| Link             | [URL](../../../value-types.md#URL)                | The page the story links to. Empty for text posts. May be empty.                                |
-| Text             | [Text](../../../value-types.md#STRING)            | The text of a comment or text post, as HTML. May be empty.                                      |
-| Author           | [Text](../../../value-types.md#STRING)            | The username of the author. May be empty.                                                       |
-| Points           | [Whole number](../../../value-types.md#INTEGER)   | The points of a story. May be empty.                                                            |
-| Comments         | [Whole number](../../../value-types.md#INTEGER)   | How many comments a story has. May be empty.                                                    |
-| Posted at        | [Date and time](../../../value-types.md#DATETIME) | When it was posted. May be empty.                                                               |
-| Hacker News link | [URL](../../../value-types.md#URL)                | The discussion page on Hacker News. May be empty.                                               |
-| Reply IDs        | List of [ID](../../../value-types.md#ID)          | The IDs of the replies directly under it, in ranked order. Empty without replies. May be empty. |
-| Parent ID        | [ID](../../../value-types.md#ID)                  | The item a comment replies to. May be empty.                                                    |
-| Poll ID          | [ID](../../../value-types.md#ID)                  | The poll an option belongs to. May be empty.                                                    |
-| Poll option IDs  | List of [ID](../../../value-types.md#ID)          | The IDs of the options of a poll. May be empty.                                                 |
-| Deleted          | [Yes/No](../../../value-types.md#BOOLEAN)         | Whether the item was deleted. A deleted item has little else filled in. May be empty.           |
-| Dead             | [Yes/No](../../../value-types.md#BOOLEAN)         | Whether the item was killed by moderators or flags. May be empty.                               |
-
 ### Get best stories {#hacker-news-get-best-stories}
 
 Reads the IDs of the best recent Hacker News stories, highest voted first.
-
-**Outputs**
-
-| Name      | Type                                     | Details                                                                      |
-| --------- | ---------------------------------------- | ---------------------------------------------------------------------------- |
-| Story IDs | List of [ID](../../../value-types.md#ID) | Up to 200 story IDs in list order. Read a story with "Get story or comment". |
 
 ### Get Ask HN stories {#hacker-news-get-ask-stories}
 
 Reads the IDs of the latest Ask HN stories, where members put a question to the community.
 
-**Outputs**
-
-| Name      | Type                                     | Details                                                                      |
-| --------- | ---------------------------------------- | ---------------------------------------------------------------------------- |
-| Story IDs | List of [ID](../../../value-types.md#ID) | Up to 200 story IDs in list order. Read a story with "Get story or comment". |
-
 ### Get Show HN stories {#hacker-news-get-show-stories}
 
 Reads the IDs of the latest Show HN stories, where members show their own projects.
-
-**Outputs**
-
-| Name      | Type                                     | Details                                                                      |
-| --------- | ---------------------------------------- | ---------------------------------------------------------------------------- |
-| Story IDs | List of [ID](../../../value-types.md#ID) | Up to 200 story IDs in list order. Read a story with "Get story or comment". |
 
 ### Get job posts {#hacker-news-get-job-stories}
 
 Reads the IDs of the latest job posts on Hacker News.
 
-**Outputs**
-
-| Name      | Type                                     | Details                                                                      |
-| --------- | ---------------------------------------- | ---------------------------------------------------------------------------- |
-| Story IDs | List of [ID](../../../value-types.md#ID) | Up to 200 story IDs in list order. Read a story with "Get story or comment". |
-
 ### Get Hacker News user {#hacker-news-get-user}
 
 Reads the public profile of a Hacker News user. Only users with public activity can be found. The list of items holds the newest 500. An account with over 100,000 items is over the 1 MB response limit and fails, use "Get user karma" for karma and the about text of such accounts.
-
-**Inputs**
-
-| Name     | Type                                   | Required | Details                                                                                             |
-| -------- | -------------------------------------- | -------- | --------------------------------------------------------------------------------------------------- |
-| Username | [Text](../../../value-types.md#STRING) | Yes      | The Hacker News username, with exact capitalization, for example pg. Maximum length: 32 characters. |
-
-**Outputs**
-
-| Name         | Type                                              | Details                                                                                                    |
-| ------------ | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| Found        | [Yes/No](../../../value-types.md#BOOLEAN)         | Whether the user exists. When not, everything else is empty.                                               |
-| Username     | [Text](../../../value-types.md#STRING)            | The username with its exact capitalization. May be empty.                                                  |
-| Karma        | [Whole number](../../../value-types.md#INTEGER)   | The karma of the user. May be empty.                                                                       |
-| About        | [Text](../../../value-types.md#STRING)            | The text the user wrote about themselves, as HTML. Empty when there is none. May be empty.                 |
-| Joined at    | [Date and time](../../../value-types.md#DATETIME) | When the account was created. May be empty.                                                                |
-| Item IDs     | List of [ID](../../../value-types.md#ID)          | The IDs of the newest 500 items the user posted, newest first. The count has the true total. May be empty. |
-| Item count   | [Whole number](../../../value-types.md#INTEGER)   | How many items the user posted. May be empty.                                                              |
-| Profile link | [URL](../../../value-types.md#URL)                | The profile page on Hacker News. May be empty.                                                             |
 
 ### Get newest item ID {#hacker-news-get-max-item}
 
 Reads the largest item ID so far, which is the newest story or comment. Count down from it to walk through everything.
 
-**Outputs**
-
-| Name           | Type                                            | Details                     |
-| -------------- | ----------------------------------------------- | --------------------------- |
-| Newest item ID | [Whole number](../../../value-types.md#INTEGER) | The largest item ID so far. |
-
 ### Get recent changes {#hacker-news-get-updates}
 
 Reads the IDs of the items and the usernames of the profiles that changed recently.
-
-**Outputs**
-
-| Name              | Type                                           | Details                                              |
-| ----------------- | ---------------------------------------------- | ---------------------------------------------------- |
-| Changed item IDs  | List of [ID](../../../value-types.md#ID)       | The IDs of the items that changed recently.          |
-| Changed usernames | List of [Text](../../../value-types.md#STRING) | The usernames of the profiles that changed recently. |
 
 ### Search Hacker News {#hacker-news-search}
 
 Searches all stories and comments of Hacker News, best matches first, then by points and comments. Algolia allows 10,000 requests per hour from one address, and all SCNX bots call from the same few addresses, so this limit is shared with other servers.
 
-**Inputs**
-
-| Name             | Type                                            | Required | Details                                                                                                                                                                                                                                                 |
-| ---------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Search text      | [Text](../../../value-types.md#STRING)          | No       | The words to look for. Empty: everything. Maximum length: 200 characters.                                                                                                                                                                               |
-| Tags             | [Text](../../../value-types.md#STRING)          | No       | Limits what is searched. Values: story, comment, poll, pollopt, show_hn, ask_hn, front_page, author_NAME and story_ID. A comma means and, parentheses mean or, for example (story,poll),author_pg. Empty: everything. Maximum length: 200 characters.   |
-| Number filters   | [Text](../../../value-types.md#STRING)          | No       | Filters by numbers. Fields: points, num_comments and created_at_i (Unix seconds). Operators: &lt;, &lt;=, =, &gt; and &gt;=. A comma means and, for example points&gt;100,created_at_i&gt;1700000123. Empty: no filter. Maximum length: 200 characters. |
-| Search only in   | [Text](../../../value-types.md#STRING)          | No       | Looks only in these fields, for example url or title,url. Empty: all fields. Maximum length: 100 characters.                                                                                                                                            |
-| Page             | [Whole number](../../../value-types.md#INTEGER) | No       | The page of results, counted from 0. Algolia gives at most 1000 results per search. Empty: 0. Value: 0 to 999.                                                                                                                                          |
-| Results per page | [Whole number](../../../value-types.md#INTEGER) | No       | How many results per page, 1 to 100. Empty: 20. Value: 1 to 100. Default: `20`.                                                                                                                                                                         |
-
-**Outputs**
-
-| Name          | Type                                                                   | Details                                                                |
-| ------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Results       | List of [Search result](../../../value-types.md#hacker-news-SearchHit) | The results of this page.                                              |
-| Total results | [Whole number](../../../value-types.md#INTEGER)                        | How many results match. Only the first 1000 can be read. May be empty. |
-| Page          | [Whole number](../../../value-types.md#INTEGER)                        | The page number, counted from 0. May be empty.                         |
-| Pages         | [Whole number](../../../value-types.md#INTEGER)                        | How many pages there are, at most 1000. May be empty.                  |
-
 ### Search Hacker News by date {#hacker-news-search-by-date}
 
 Searches all stories and comments of Hacker News, newest first. Algolia allows 10,000 requests per hour from one address, and all SCNX bots call from the same few addresses, so this limit is shared with other servers.
-
-**Inputs**
-
-| Name             | Type                                            | Required | Details                                                                                                                                                                                                                                                 |
-| ---------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Search text      | [Text](../../../value-types.md#STRING)          | No       | The words to look for. Empty: everything. Maximum length: 200 characters.                                                                                                                                                                               |
-| Tags             | [Text](../../../value-types.md#STRING)          | No       | Limits what is searched. Values: story, comment, poll, pollopt, show_hn, ask_hn, front_page, author_NAME and story_ID. A comma means and, parentheses mean or, for example (story,poll),author_pg. Empty: everything. Maximum length: 200 characters.   |
-| Number filters   | [Text](../../../value-types.md#STRING)          | No       | Filters by numbers. Fields: points, num_comments and created_at_i (Unix seconds). Operators: &lt;, &lt;=, =, &gt; and &gt;=. A comma means and, for example points&gt;100,created_at_i&gt;1700000123. Empty: no filter. Maximum length: 200 characters. |
-| Search only in   | [Text](../../../value-types.md#STRING)          | No       | Looks only in these fields, for example url or title,url. Empty: all fields. Maximum length: 100 characters.                                                                                                                                            |
-| Page             | [Whole number](../../../value-types.md#INTEGER) | No       | The page of results, counted from 0. Algolia gives at most 1000 results per search. Empty: 0. Value: 0 to 999.                                                                                                                                          |
-| Results per page | [Whole number](../../../value-types.md#INTEGER) | No       | How many results per page, 1 to 100. Empty: 20. Value: 1 to 100. Default: `20`.                                                                                                                                                                         |
-
-**Outputs**
-
-| Name          | Type                                                                   | Details                                                                |
-| ------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Results       | List of [Search result](../../../value-types.md#hacker-news-SearchHit) | The results of this page.                                              |
-| Total results | [Whole number](../../../value-types.md#INTEGER)                        | How many results match. Only the first 1000 can be read. May be empty. |
-| Page          | [Whole number](../../../value-types.md#INTEGER)                        | The page number, counted from 0. May be empty.                         |
-| Pages         | [Whole number](../../../value-types.md#INTEGER)                        | How many pages there are, at most 1000. May be empty.                  |
 
 ### Search Hacker News stories {#hacker-news-search-stories}
 
 Searches only the stories of Hacker News, best matches first. Algolia allows 10,000 requests per hour from one address, and all SCNX bots call from the same few addresses, so this limit is shared with other servers.
 
-**Inputs**
-
-| Name             | Type                                            | Required | Details                                                                                                                                                                                                                                                 |
-| ---------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Search text      | [Text](../../../value-types.md#STRING)          | No       | The words to look for. Empty: everything. Maximum length: 200 characters.                                                                                                                                                                               |
-| Number filters   | [Text](../../../value-types.md#STRING)          | No       | Filters by numbers. Fields: points, num_comments and created_at_i (Unix seconds). Operators: &lt;, &lt;=, =, &gt; and &gt;=. A comma means and, for example points&gt;100,created_at_i&gt;1700000123. Empty: no filter. Maximum length: 200 characters. |
-| Search only in   | [Text](../../../value-types.md#STRING)          | No       | Looks only in these fields, for example url or title,url. Empty: all fields. Maximum length: 100 characters.                                                                                                                                            |
-| Page             | [Whole number](../../../value-types.md#INTEGER) | No       | The page of results, counted from 0. Algolia gives at most 1000 results per search. Empty: 0. Value: 0 to 999.                                                                                                                                          |
-| Results per page | [Whole number](../../../value-types.md#INTEGER) | No       | How many results per page, 1 to 100. Empty: 20. Value: 1 to 100. Default: `20`.                                                                                                                                                                         |
-
-**Outputs**
-
-| Name          | Type                                                                   | Details                                                                |
-| ------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Results       | List of [Search result](../../../value-types.md#hacker-news-SearchHit) | The results of this page.                                              |
-| Total results | [Whole number](../../../value-types.md#INTEGER)                        | How many results match. Only the first 1000 can be read. May be empty. |
-| Page          | [Whole number](../../../value-types.md#INTEGER)                        | The page number, counted from 0. May be empty.                         |
-| Pages         | [Whole number](../../../value-types.md#INTEGER)                        | How many pages there are, at most 1000. May be empty.                  |
-
 ### Search Hacker News comments {#hacker-news-search-comments}
 
 Searches only the comments of Hacker News, best matches first. Algolia allows 10,000 requests per hour from one address, and all SCNX bots call from the same few addresses, so this limit is shared with other servers.
-
-**Inputs**
-
-| Name             | Type                                            | Required | Details                                                                                                                                                                                                                                                 |
-| ---------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Search text      | [Text](../../../value-types.md#STRING)          | No       | The words to look for. Empty: everything. Maximum length: 200 characters.                                                                                                                                                                               |
-| Number filters   | [Text](../../../value-types.md#STRING)          | No       | Filters by numbers. Fields: points, num_comments and created_at_i (Unix seconds). Operators: &lt;, &lt;=, =, &gt; and &gt;=. A comma means and, for example points&gt;100,created_at_i&gt;1700000123. Empty: no filter. Maximum length: 200 characters. |
-| Search only in   | [Text](../../../value-types.md#STRING)          | No       | Looks only in these fields, for example url or title,url. Empty: all fields. Maximum length: 100 characters.                                                                                                                                            |
-| Page             | [Whole number](../../../value-types.md#INTEGER) | No       | The page of results, counted from 0. Algolia gives at most 1000 results per search. Empty: 0. Value: 0 to 999.                                                                                                                                          |
-| Results per page | [Whole number](../../../value-types.md#INTEGER) | No       | How many results per page, 1 to 100. Empty: 20. Value: 1 to 100. Default: `20`.                                                                                                                                                                         |
-
-**Outputs**
-
-| Name          | Type                                                                   | Details                                                                |
-| ------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Results       | List of [Search result](../../../value-types.md#hacker-news-SearchHit) | The results of this page.                                              |
-| Total results | [Whole number](../../../value-types.md#INTEGER)                        | How many results match. Only the first 1000 can be read. May be empty. |
-| Page          | [Whole number](../../../value-types.md#INTEGER)                        | The page number, counted from 0. May be empty.                         |
-| Pages         | [Whole number](../../../value-types.md#INTEGER)                        | How many pages there are, at most 1000. May be empty.                  |
 
 ### Get front page with details {#hacker-news-get-front-page}
 
 Reads the 30 stories on the Hacker News front page with title, link, points and comments in one call. They come ordered by points, not in the rank order of the front page, use "Get top stories" for that rank order. Algolia allows 10,000 requests per hour from one address, and all SCNX bots call from the same few addresses, so this limit is shared with other servers.
 
-**Inputs**
-
-| Name             | Type                                            | Required | Details                                                                                                                                                                                                                                                 |
-| ---------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Search text      | [Text](../../../value-types.md#STRING)          | No       | The words to look for. Empty: everything. Maximum length: 200 characters.                                                                                                                                                                               |
-| Number filters   | [Text](../../../value-types.md#STRING)          | No       | Filters by numbers. Fields: points, num_comments and created_at_i (Unix seconds). Operators: &lt;, &lt;=, =, &gt; and &gt;=. A comma means and, for example points&gt;100,created_at_i&gt;1700000123. Empty: no filter. Maximum length: 200 characters. |
-| Search only in   | [Text](../../../value-types.md#STRING)          | No       | Looks only in these fields, for example url or title,url. Empty: all fields. Maximum length: 100 characters.                                                                                                                                            |
-| Page             | [Whole number](../../../value-types.md#INTEGER) | No       | The page of results, counted from 0. Algolia gives at most 1000 results per search. Empty: 0. Value: 0 to 999.                                                                                                                                          |
-| Results per page | [Whole number](../../../value-types.md#INTEGER) | No       | How many results per page, 1 to 100. Empty: 30, the whole front page. Value: 1 to 100. Default: `30`.                                                                                                                                                   |
-
-**Outputs**
-
-| Name          | Type                                                                   | Details                                                                |
-| ------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Results       | List of [Search result](../../../value-types.md#hacker-news-SearchHit) | The results of this page.                                              |
-| Total results | [Whole number](../../../value-types.md#INTEGER)                        | How many results match. Only the first 1000 can be read. May be empty. |
-| Page          | [Whole number](../../../value-types.md#INTEGER)                        | The page number, counted from 0. May be empty.                         |
-| Pages         | [Whole number](../../../value-types.md#INTEGER)                        | How many pages there are, at most 1000. May be empty.                  |
-
 ### Search Ask HN posts {#hacker-news-search-ask-hn}
 
 Searches only the Ask HN posts, best matches first. Algolia allows 10,000 requests per hour from one address, and all SCNX bots call from the same few addresses, so this limit is shared with other servers.
-
-**Inputs**
-
-| Name             | Type                                            | Required | Details                                                                                                                                                                                                                                                 |
-| ---------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Search text      | [Text](../../../value-types.md#STRING)          | No       | The words to look for. Empty: everything. Maximum length: 200 characters.                                                                                                                                                                               |
-| Number filters   | [Text](../../../value-types.md#STRING)          | No       | Filters by numbers. Fields: points, num_comments and created_at_i (Unix seconds). Operators: &lt;, &lt;=, =, &gt; and &gt;=. A comma means and, for example points&gt;100,created_at_i&gt;1700000123. Empty: no filter. Maximum length: 200 characters. |
-| Search only in   | [Text](../../../value-types.md#STRING)          | No       | Looks only in these fields, for example url or title,url. Empty: all fields. Maximum length: 100 characters.                                                                                                                                            |
-| Page             | [Whole number](../../../value-types.md#INTEGER) | No       | The page of results, counted from 0. Algolia gives at most 1000 results per search. Empty: 0. Value: 0 to 999.                                                                                                                                          |
-| Results per page | [Whole number](../../../value-types.md#INTEGER) | No       | How many results per page, 1 to 100. Empty: 20. Value: 1 to 100. Default: `20`.                                                                                                                                                                         |
-
-**Outputs**
-
-| Name          | Type                                                                   | Details                                                                |
-| ------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Results       | List of [Search result](../../../value-types.md#hacker-news-SearchHit) | The results of this page.                                              |
-| Total results | [Whole number](../../../value-types.md#INTEGER)                        | How many results match. Only the first 1000 can be read. May be empty. |
-| Page          | [Whole number](../../../value-types.md#INTEGER)                        | The page number, counted from 0. May be empty.                         |
-| Pages         | [Whole number](../../../value-types.md#INTEGER)                        | How many pages there are, at most 1000. May be empty.                  |
 
 ### Search Show HN posts {#hacker-news-search-show-hn}
 
 Searches only the Show HN posts, best matches first. Algolia allows 10,000 requests per hour from one address, and all SCNX bots call from the same few addresses, so this limit is shared with other servers.
 
-**Inputs**
-
-| Name             | Type                                            | Required | Details                                                                                                                                                                                                                                                 |
-| ---------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Search text      | [Text](../../../value-types.md#STRING)          | No       | The words to look for. Empty: everything. Maximum length: 200 characters.                                                                                                                                                                               |
-| Number filters   | [Text](../../../value-types.md#STRING)          | No       | Filters by numbers. Fields: points, num_comments and created_at_i (Unix seconds). Operators: &lt;, &lt;=, =, &gt; and &gt;=. A comma means and, for example points&gt;100,created_at_i&gt;1700000123. Empty: no filter. Maximum length: 200 characters. |
-| Search only in   | [Text](../../../value-types.md#STRING)          | No       | Looks only in these fields, for example url or title,url. Empty: all fields. Maximum length: 100 characters.                                                                                                                                            |
-| Page             | [Whole number](../../../value-types.md#INTEGER) | No       | The page of results, counted from 0. Algolia gives at most 1000 results per search. Empty: 0. Value: 0 to 999.                                                                                                                                          |
-| Results per page | [Whole number](../../../value-types.md#INTEGER) | No       | How many results per page, 1 to 100. Empty: 20. Value: 1 to 100. Default: `20`.                                                                                                                                                                         |
-
-**Outputs**
-
-| Name          | Type                                                                   | Details                                                                |
-| ------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Results       | List of [Search result](../../../value-types.md#hacker-news-SearchHit) | The results of this page.                                              |
-| Total results | [Whole number](../../../value-types.md#INTEGER)                        | How many results match. Only the first 1000 can be read. May be empty. |
-| Page          | [Whole number](../../../value-types.md#INTEGER)                        | The page number, counted from 0. May be empty.                         |
-| Pages         | [Whole number](../../../value-types.md#INTEGER)                        | How many pages there are, at most 1000. May be empty.                  |
-
 ### Get item with comments {#hacker-news-get-thread}
 
 Reads one item with the replies directly under it. Huge discussions can be over the 1 MB response limit and then fail, use "Get story or comment" for those. Very new items can be missing here for a few minutes, "Get story or comment" has them at once. Algolia allows 10,000 requests per hour from one address, and all SCNX bots call from the same few addresses, so this limit is shared with other servers.
 
-**Inputs**
-
-| Name    | Type                                            | Required | Details                                                      |
-| ------- | ----------------------------------------------- | -------- | ------------------------------------------------------------ |
-| Item ID | [Whole number](../../../value-types.md#INTEGER) | Yes      | The number after id= in the Hacker News address. Minimum: 1. |
-
-**Outputs**
-
-| Name             | Type                                                                 | Details                                                                                 |
-| ---------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| Found            | [Yes/No](../../../value-types.md#BOOLEAN)                            | Whether the item exists. When not, everything else is empty.                            |
-| Type             | [Text](../../../value-types.md#STRING)                               | story, comment, poll, pollopt or job. May be empty.                                     |
-| Title            | [Text](../../../value-types.md#STRING)                               | The title. Empty for comments. May be empty.                                            |
-| Link             | [URL](../../../value-types.md#URL)                                   | The page the story links to. Empty for text posts. May be empty.                        |
-| Text             | [Text](../../../value-types.md#STRING)                               | The text of a comment or text post, as HTML. May be empty.                              |
-| Author           | [Text](../../../value-types.md#STRING)                               | The username of the author. May be empty.                                               |
-| Points           | [Whole number](../../../value-types.md#INTEGER)                      | The points of a story. Empty for comments. May be empty.                                |
-| Posted at        | [Date and time](../../../value-types.md#DATETIME)                    | When it was posted. May be empty.                                                       |
-| Story ID         | [ID](../../../value-types.md#ID)                                     | The story a comment belongs to. May be empty.                                           |
-| Parent ID        | [ID](../../../value-types.md#ID)                                     | The item a comment replies to. May be empty.                                            |
-| Poll option IDs  | List of [ID](../../../value-types.md#ID)                             | The IDs of the options of a poll. May be empty.                                         |
-| Replies          | List of [Comment](../../../value-types.md#hacker-news-ThreadComment) | The replies directly under the item. Replies to replies are not included. May be empty. |
-| Reply count      | [Whole number](../../../value-types.md#INTEGER)                      | How many replies are directly under the item. May be empty.                             |
-| Hacker News link | [URL](../../../value-types.md#URL)                                   | The discussion page on Hacker News. May be empty.                                       |
-
 ### Get user karma {#hacker-news-get-search-user}
 
 Reads the karma and the about text of a Hacker News user. For a name that does not exist Algolia answers with an error instead of "not found", use "Get Hacker News user" to check first. Algolia allows 10,000 requests per hour from one address, and all SCNX bots call from the same few addresses, so this limit is shared with other servers.
-
-**Inputs**
-
-| Name     | Type                                   | Required | Details                                                                                             |
-| -------- | -------------------------------------- | -------- | --------------------------------------------------------------------------------------------------- |
-| Username | [Text](../../../value-types.md#STRING) | Yes      | The Hacker News username, with exact capitalization, for example pg. Maximum length: 32 characters. |
-
-**Outputs**
-
-| Name     | Type                                            | Details                                                                                    |
-| -------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| Username | [Text](../../../value-types.md#STRING)          | The username with its exact capitalization.                                                |
-| Karma    | [Whole number](../../../value-types.md#INTEGER) | The karma of the user.                                                                     |
-| About    | [Text](../../../value-types.md#STRING)          | The text the user wrote about themselves, as HTML. Empty when there is none. May be empty. |
