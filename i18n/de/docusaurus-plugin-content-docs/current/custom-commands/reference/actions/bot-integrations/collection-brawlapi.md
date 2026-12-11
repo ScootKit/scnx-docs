@@ -11,7 +11,7 @@ Lies Brawl-Stars-Spieldaten über BrawlAPI von Brawlify: Brawler mit ihren Star 
 
 ### Brawler auflisten {#brawlapi-list-brawlers}
 
-Liest alle Brawler, etwa 110, mit Seltenheit, Klasse, Bildern und der Anzahl ihrer Star Powers und Gadgets. Brawler, die noch nicht erschienen sind, sind enthalten, mit Veröffentlicht auf Nein. Für die Star Powers und Gadgets selbst nimm „Brawler abrufen“. BrawlAPI aktualisiert diese Daten selten, deshalb können Antworten bis zu eine Stunde alt sein.
+Liest alle Brawler, etwa 110, mit Seltenheit, Klasse, Bildern und der Anzahl ihrer Star Powers und Gadgets. Brawler, die noch nicht erschienen sind, sind enthalten, mit Veröffentlicht auf Nein. Für die Star Powers und Gadgets selbst nimm „Brawler abrufen". BrawlAPI aktualisiert diese Daten selten, deshalb können Antworten bis zu eine Stunde alt sein.
 
 ### Brawler abrufen {#brawlapi-get-brawler}
 

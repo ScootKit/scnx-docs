@@ -51,7 +51,7 @@ Destruktiv: Setzt die angegebenen Felder einer Zeile, als JSON, und leert jedes 
 
 ### Mehrere Zeilen aktualisieren {#airtable-update-rows}
 
-Ändert die angegebenen Felder mehrerer Zeilen in einem Aufruf, oder legt die an, die noch fehlen, wenn „Aktualisieren oder hinzufügen über“ gesetzt ist. Die anderen Felder bleiben, wie sie sind. Braucht den Token-Scope "data.records:write".
+Ändert die angegebenen Felder mehrerer Zeilen in einem Aufruf, oder legt die an, die noch fehlen, wenn „Aktualisieren oder hinzufügen über" gesetzt ist. Die anderen Felder bleiben, wie sie sind. Braucht den Token-Scope "data.records:write".
 
 ### Mehrere Zeilen ersetzen {#airtable-replace-rows}
 

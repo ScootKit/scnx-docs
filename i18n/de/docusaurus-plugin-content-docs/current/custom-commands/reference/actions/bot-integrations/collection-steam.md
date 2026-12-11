@@ -79,7 +79,7 @@ Liest eine Seite öffentlicher Rezensionen eines Spiels mit der Bewertung. Steam
 
 ### Steam-Apps auflisten {#steam-get-app-list}
 
-Listet Apps des Steam-Shops nach App-ID, mit dem Datum der letzten Änderung. Standardmäßig nur Spiele. Lies alle Seiten, indem du die letzte App-ID einer Seite als „Nach App-ID“ übergibst. Bis zu 5000 Apps pro Aufruf.
+Listet Apps des Steam-Shops nach App-ID, mit dem Datum der letzten Änderung. Standardmäßig nur Spiele. Lies alle Seiten, indem du die letzte App-ID einer Seite als „Nach App-ID" übergibst. Bis zu 5000 Apps pro Aufruf.
 
 ### Workshop-Inhalt abrufen {#steam-get-workshop-item}
 
@@ -191,7 +191,7 @@ Zählt die Spiele, denen ein Steam-Benutzer folgt. Ein privates Profil liefert e
 
 ### Steam-Serverzeit abrufen {#steam-get-server-time}
 
-Liest die Zeit der Steam-Server. Der Aufruf klappt ohne Schlüssel, er zeigt also nur, dass Steam erreichbar ist; zum Testen eines Schlüssels nimm „Steam-Profil abrufen“.
+Liest die Zeit der Steam-Server. Der Aufruf klappt ohne Schlüssel, er zeigt also nur, dass Steam erreichbar ist; zum Testen eines Schlüssels nimm „Steam-Profil abrufen".
 
 ### Steam-API-Methoden auflisten {#steam-get-supported-api-list}
 
