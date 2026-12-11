@@ -491,7 +491,7 @@ Updates the draft treating the payload as a partial changeset. If draftHash is p
 
 ### Overwrite public configs universe repository draft {#roblox-overwrite-public-configs-universe-repository-draft}
 
-Full overwrite of current draft. The payload is the expected final state after publish (not a merge with the draft or published config from the client’s perspective). The service aligns that intent with CMS validation by emitting explicit deletions for published keys and conditional branches...
+Full overwrite of current draft. The payload is the expected final state after publish (not a merge with the draft or published config from the client's perspective). The service aligns that intent with CMS validation by emitting explicit deletions for published keys and conditional branches...
 
 ### Get configs public configs universe repository full {#roblox-get-configs-public-configs-universe-repository-full}
 

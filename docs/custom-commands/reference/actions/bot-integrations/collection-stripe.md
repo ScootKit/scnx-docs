@@ -63,7 +63,7 @@ Lists the accounts connected to your platform, newest first. Only works for Conn
 
 ### Create an account {#stripe-post-accounts}
 
-With Connect, you can create Stripe accounts for your users. To do this, you’ll first need to register your platform. If you’ve already collected information for your connected accounts, you can prefill that...
+With Connect, you can create Stripe accounts for your users. To do this, you'll first need to register your platform. If you've already collected information for your connected accounts, you can prefill that...
 
 ### Get connected account {#stripe-get-connected-account}
 
@@ -131,7 +131,7 @@ Creates a login link for a connected account to access the Express Dashboard. Yo
 
 ### List all persons (accounts people) {#stripe-get-accounts-account-people}
 
-Returns a list of people associated with the account’s legal entity. The people are returned sorted by creation date, with the most recent people appearing first.
+Returns a list of people associated with the account's legal entity. The people are returned sorted by creation date, with the most recent people appearing first.
 
 ### Create a person (accounts people) {#stripe-post-accounts-account-people}
 
@@ -147,11 +147,11 @@ Updates an existing person.
 
 ### Delete a person (accounts people) {#stripe-delete-accounts-account-people-person}
 
-Destructive: Deletes an existing person’s relationship to the account’s legal entity. Any person with a relationship for an account can be deleted through the API, except if the person is the representative. If your integration is using the executive parameter, you cannot delete the only verified executive...
+Destructive: Deletes an existing person's relationship to the account's legal entity. Any person with a relationship for an account can be deleted through the API, except if the person is the representative. If your integration is using the executive parameter, you cannot delete the only verified executive...
 
 ### List all persons (accounts persons) {#stripe-get-accounts-account-persons}
 
-Returns a list of people associated with the account’s legal entity. The people are returned sorted by creation date, with the most recent people appearing first.
+Returns a list of people associated with the account's legal entity. The people are returned sorted by creation date, with the most recent people appearing first.
 
 ### Create a person (accounts persons) {#stripe-post-accounts-account-persons}
 
@@ -167,7 +167,7 @@ Updates an existing person.
 
 ### Delete a person (accounts persons) {#stripe-delete-accounts-account-persons-person}
 
-Destructive: Deletes an existing person’s relationship to the account’s legal entity. Any person with a relationship for an account can be deleted through the API, except if the person is the representative. If your integration is using the executive parameter, you cannot delete the only verified executive...
+Destructive: Deletes an existing person's relationship to the account's legal entity. Any person with a relationship for an account can be deleted through the API, except if the person is the representative. If your integration is using the executive parameter, you cannot delete the only verified executive...
 
 ### Reject an account {#stripe-post-accounts-account-reject}
 
@@ -195,7 +195,7 @@ Destructive: Delete an apple pay domain.
 
 ### List all application fees {#stripe-get-application-fees}
 
-Returns a list of application fees you’ve previously collected. The application fees are returned in sorted order, with the most recent fees appearing first.
+Returns a list of application fees you've previously collected. The application fees are returned in sorted order, with the most recent fees appearing first.
 
 ### Retrieve an application fee refund {#stripe-get-application-fees-fee-refunds-id}
 
@@ -231,7 +231,7 @@ Creates an app install. An account installs its own private app with its own key
 
 ### Retrieve an app install {#stripe-get-apps-installs-id}
 
-Retrieves an app install. The installing account, the app’s developer (with the keys of the account that owns the app or of the app’s managed sandbox), and the embedding platform that created the install can retrieve it.
+Retrieves an app install. The installing account, the app's developer (with the keys of the account that owns the app or of the app's managed sandbox), and the embedding platform that created the install can retrieve it.
 
 ### Update an app install {#stripe-post-apps-installs-id}
 
@@ -259,7 +259,7 @@ Finds a secret in the secret store by name and scope.
 
 ### List all balance transactions {#stripe-get-balance-history}
 
-Returns a list of transactions that have contributed to the Stripe account balance (for example, charges, transfers, and so on). The transactions return in sorted order, with the most recent transactions appearing first. The previous name of this endpoint was “Balance history,” and it used the...
+Returns a list of transactions that have contributed to the Stripe account balance (for example, charges, transfers, and so on). The transactions return in sorted order, with the most recent transactions appearing first. The previous name of this endpoint was "Balance history," and it used the...
 
 ### Retrieve a balance transaction {#stripe-get-balance-history-id}
 
@@ -451,7 +451,7 @@ Destructive: Post charges charge dispute close
 
 ### Create a refund (charges refund) {#stripe-post-charges-charge-refund}
 
-Moves money: When you create a new refund, you must specify either a Charge or a PaymentIntent object. This action refunds a previously created charge that’s not refunded yet. Funds are refunded to the credit or debit card that’s originally charged. You can optionally refund only part of a charge. You can...
+Moves money: When you create a new refund, you must specify either a Charge or a PaymentIntent object. This action refunds a previously created charge that's not refunded yet. Funds are refunded to the credit or debit card that's originally charged. You can optionally refund only part of a charge. You can...
 
 ### List refunds of a charge {#stripe-list-charge-refunds}
 
@@ -627,7 +627,7 @@ You can see a list of the bank accounts belonging to a Customer. Note that the 1
 
 ### Create a card (customers bank accounts) {#stripe-post-customers-customer-bank-accounts}
 
-When you create a new credit card, you must specify a customer or recipient on which to create it. If the card’s owner has no default card, then the new card will become the default. However, if the owner already has a default, then it will not change. To change the default, you should update...
+When you create a new credit card, you must specify a customer or recipient on which to create it. If the card's owner has no default card, then the new card will become the default. However, if the owner already has a default, then it will not change. To change the default, you should update...
 
 ### Retrieve a bank account {#stripe-get-customers-customer-bank-accounts-id}
 
@@ -647,7 +647,7 @@ You can see a list of the cards belonging to a customer. Note that the 10 most r
 
 ### Create a card (customers cards) {#stripe-post-customers-customer-cards}
 
-When you create a new credit card, you must specify a customer or recipient on which to create it. If the card’s owner has no default card, then the new card will become the default. However, if the owner already has a default, then it will not change. To change the default, you should update...
+When you create a new credit card, you must specify a customer or recipient on which to create it. If the card's owner has no default card, then the new card will become the default. However, if the owner already has a default, then it will not change. To change the default, you should update...
 
 ### Retrieve a card (customers cards) {#stripe-get-customers-customer-cards-id}
 
@@ -659,19 +659,19 @@ Update a specified source for a given customer.
 
 ### Retrieve a cash balance {#stripe-get-customers-customer-cash-balance}
 
-Retrieves a customer’s cash balance.
+Retrieves a customer's cash balance.
 
 ### Update a cash balance's settings {#stripe-post-customers-customer-cash-balance}
 
-Changes the settings on a customer’s cash balance.
+Changes the settings on a customer's cash balance.
 
 ### List cash balance transactions {#stripe-get-customers-customer-cash-balance-transactions}
 
-Returns a list of transactions that modified the customer’s cash balance.
+Returns a list of transactions that modified the customer's cash balance.
 
 ### Retrieve a cash balance transaction {#stripe-get-customers-customer-cash-balance-transactions-t-e1c2f6}
 
-Retrieves a specific cash balance transaction, which updated the customer’s cash balance.
+Retrieves a specific cash balance transaction, which updated the customer's cash balance.
 
 ### Get customers customer discount {#stripe-get-customers-customer-discount}
 
@@ -699,7 +699,7 @@ List sources for a specified customer.
 
 ### Create a card (customers sources) {#stripe-post-customers-customer-sources}
 
-When you create a new credit card, you must specify a customer or recipient on which to create it. If the card’s owner has no default card, then the new card will become the default. However, if the owner already has a default, then it will not change. To change the default, you should update...
+When you create a new credit card, you must specify a customer or recipient on which to create it. If the card's owner has no default card, then the new card will become the default. However, if the owner already has a default, then it will not change. To change the default, you should update...
 
 ### Get customers customer sources id {#stripe-get-customers-customer-sources-id}
 
@@ -715,7 +715,7 @@ Verify a specified bank account for a given customer.
 
 ### List active subscriptions {#stripe-get-customers-customer-subscriptions}
 
-You can see a list of the customer’s active subscriptions. Note that the 10 most recent active subscriptions are always available by default on the customer object. If you need more than those 10, you can use the limit and starting_after parameters to page through additional subscriptions.
+You can see a list of the customer's active subscriptions. Note that the 10 most recent active subscriptions are always available by default on the customer object. If you need more than those 10, you can use the limit and starting_after parameters to page through additional subscriptions.
 
 ### Create a subscription {#stripe-post-customers-customer-subscriptions}
 
@@ -731,7 +731,7 @@ Updates an existing subscription on a customer to match the specified parameters
 
 ### Cancel a subscription {#stripe-delete-customers-customer-subscriptions-subscripti-149efe}
 
-Destructive: Cancels a customer’s subscription. If you set the at_period_end parameter to true, the subscription will remain active until the end of the period, at which point it will be canceled and not renewed. Otherwise, with the default false value, the subscription is terminated immediately. In either...
+Destructive: Cancels a customer's subscription. If you set the at_period_end parameter to true, the subscription will remain active until the end of the period, at which point it will be canceled and not renewed. Otherwise, with the default false value, the subscription is terminated immediately. In either...
 
 ### Get customers customer subscriptions subscription exposed id discount {#stripe-get-customers-customer-subscriptions-subscription-c1e16f}
 
@@ -879,7 +879,7 @@ Destructive: Unsubscribes from periodic refreshes of data associated with a Fina
 
 ### Create a Session (financial connections sessions) {#stripe-post-financial-connections-sessions}
 
-To launch the Financial Connections authorization flow, create a Session. The session’s client_secret can be used to launch the flow using Stripe.js.
+To launch the Financial Connections authorization flow, create a Session. The session's client_secret can be used to launch the flow using Stripe.js.
 
 ### Retrieve a Session (financial connections sessions) {#stripe-get-financial-connections-sessions-session}
 
@@ -955,7 +955,7 @@ Retrieves an invoice rendering template with the given ID. It by default returns
 
 ### Archive an invoice rendering template {#stripe-post-invoice-rendering-templates-template-archive}
 
-Destructive: Updates the status of an invoice rendering template to ‘archived’ so no new Stripe objects (customers, invoices, etc.) can reference it. The template can also no longer be updated. However, if the template is already set on a Stripe object, it will continue to be applied on invoices generated by it.
+Destructive: Updates the status of an invoice rendering template to 'archived' so no new Stripe objects (customers, invoices, etc.) can reference it. The template can also no longer be updated. However, if the template is already set on a Stripe object, it will continue to be applied on invoices generated by it.
 
 ### Unarchive an invoice rendering template {#stripe-post-invoice-rendering-templates-template-unarchive}
 
@@ -1015,7 +1015,7 @@ Adds multiple line items to an invoice. This is only possible when an invoice is
 
 ### Attach a payment to an Invoice {#stripe-post-invoices-invoice-attach-payment}
 
-Moves money: Attaches a PaymentIntent or an Out of Band Payment to the invoice, adding it to the list of payments. For the PaymentIntent, when the PaymentIntent’s status changes to succeeded, the payment is credited to the invoice, increasing its amount_paid. When the invoice is fully paid, the invoice’s...
+Moves money: Attaches a PaymentIntent or an Out of Band Payment to the invoice, adding it to the list of payments. For the PaymentIntent, when the PaymentIntent's status changes to succeeded, the payment is credited to the invoice, increasing its amount_paid. When the invoice is fully paid, the invoice's...
 
 ### Finalize invoice {#stripe-finalize-invoice}
 
@@ -1023,11 +1023,11 @@ Moves money: Finalizes a draft invoice: it gets its number, can no longer be edi
 
 ### Retrieve an invoice's line items {#stripe-get-invoices-invoice-lines}
 
-When retrieving an invoice, you’ll get a lines field containing the total count of line items and the first handful of those items. There is also a URL where you can retrieve the full (paginated) list of line items.
+When retrieving an invoice, you'll get a lines field containing the total count of line items and the first handful of those items. There is also a URL where you can retrieve the full (paginated) list of line items.
 
 ### Update an invoice's line item {#stripe-post-invoices-invoice-lines-line-item-id}
 
-Updates an invoice’s line item. Some fields, such as tax_amounts, only live on the invoice line item, so they can only be updated through this endpoint. Other fields, such as amount, live on both the invoice item and the invoice line item, so updates on this endpoint will propagate to the...
+Updates an invoice's line item. Some fields, such as tax_amounts, only live on the invoice line item, so they can only be updated through this endpoint. Other fields, such as amount, live on both the invoice item and the invoice line item, so updates on this endpoint will propagate to the...
 
 ### Mark invoice uncollectible {#stripe-mark-invoice-uncollectible}
 
@@ -1123,7 +1123,7 @@ Updates the specified Issuing Dispute object by setting the values of the parame
 
 ### Submit a dispute {#stripe-post-issuing-disputes-dispute-submit}
 
-Submits an Issuing Dispute to the card network. Stripe validates that all evidence fields required for the dispute’s reason are present. For more details, see Dispute reasons and evidence.
+Submits an Issuing Dispute to the card network. Stripe validates that all evidence fields required for the dispute's reason are present. For more details, see Dispute reasons and evidence.
 
 ### List all personalization designs {#stripe-get-issuing-personalization-designs}
 
@@ -1183,7 +1183,7 @@ Updates the specified Issuing Transaction object by setting the values of the pa
 
 ### Create a Session (link account sessions) {#stripe-post-link-account-sessions}
 
-To launch the Financial Connections authorization flow, create a Session. The session’s client_secret can be used to launch the flow using Stripe.js.
+To launch the Financial Connections authorization flow, create a Session. The session's client_secret can be used to launch the flow using Stripe.js.
 
 ### Retrieve a Session (link account sessions) {#stripe-get-link-account-sessions-session}
 
@@ -1315,7 +1315,7 @@ Updates an existing payment method domain.
 
 ### Validate an existing payment method domain {#stripe-post-payment-method-domains-payment-method-domain-70054c}
 
-Some payment methods might require additional steps to register a domain. If the requirements weren’t satisfied when the domain was created, the payment method will be inactive on the domain. The payment method doesn’t appear in Elements or Embedded Checkout for this domain until it is active...
+Some payment methods might require additional steps to register a domain. If the requirements weren't satisfied when the domain was created, the payment method will be inactive on the domain. The payment method doesn't appear in Elements or Embedded Checkout for this domain until it is active...
 
 ### List payment methods {#stripe-list-payment-methods}
 
@@ -1827,11 +1827,11 @@ Calculates tax based on the input and returns a Tax Calculation object.
 
 ### Retrieve a Calculation {#stripe-get-tax-calculations-calculation}
 
-Retrieves a Tax Calculation object, if the calculation hasn’t expired.
+Retrieves a Tax Calculation object, if the calculation hasn't expired.
 
 ### Retrieve a Calculation's line items {#stripe-get-tax-calculations-calculation-line-items}
 
-Retrieves the line items of a tax calculation as a collection, if the calculation hasn’t expired.
+Retrieves the line items of a tax calculation as a collection, if the calculation hasn't expired.
 
 ### List tax locations {#stripe-get-tax-locations}
 
@@ -1871,7 +1871,7 @@ Updates Tax Settings parameters used in tax calculations. All parameters are edi
 
 ### Create a Transaction from a Calculation {#stripe-post-tax-transactions-create-from-calculation}
 
-Creates a Tax Transaction from a calculation, if that calculation hasn’t expired. Calculations expire after 90 days.
+Creates a Tax Transaction from a calculation, if that calculation hasn't expired. Calculations expire after 90 days.
 
 ### Create a reversal Transaction {#stripe-post-tax-transactions-create-reversal}
 
@@ -2083,7 +2083,7 @@ Updates the shipping status of the specified Issuing Card object to shipped.
 
 ### Submit a testmode card {#stripe-post-test-helpers-issuing-cards-card-shipping-submit}
 
-Updates the shipping status of the specified Issuing Card object to submitted. This method requires Stripe Version ‘2024-09-30.acacia’ or later.
+Updates the shipping status of the specified Issuing Card object to submitted. This method requires Stripe Version '2024-09-30.acacia' or later.
 
 ### Activate a testmode personalization design {#stripe-post-test-helpers-issuing-personalization-designs-808249}
 
@@ -2199,11 +2199,11 @@ Transitions a test mode created OutboundTransfer to the returned status. The Out
 
 ### Test mode: Create a ReceivedCredit {#stripe-post-test-helpers-treasury-received-credits}
 
-Use this endpoint to simulate a test mode ReceivedCredit initiated by a third party. In live mode, you can’t directly create ReceivedCredits initiated by third parties.
+Use this endpoint to simulate a test mode ReceivedCredit initiated by a third party. In live mode, you can't directly create ReceivedCredits initiated by third parties.
 
 ### Test mode: Create a ReceivedDebit {#stripe-post-test-helpers-treasury-received-debits}
 
-Use this endpoint to simulate a test mode ReceivedDebit initiated by a third party. In live mode, you can’t directly create ReceivedDebits initiated by third parties.
+Use this endpoint to simulate a test mode ReceivedDebit initiated by a third party. In live mode, you can't directly create ReceivedDebits initiated by third parties.
 
 ### List all 3D Secure Authentications {#stripe-get-three-d-secure-authentications}
 
@@ -2219,7 +2219,7 @@ This endpoint retrieves a 3DS Authentication.
 
 ### Cancel a 3DS Authentication {#stripe-post-three-d-secure-authentications-authentication-cancel}
 
-Destructive: This endpoint cancels a 3DS Authentication. You can cancel a 3DS Authentication object when it’s in a non-final status: requires_submission or requires_challenge.
+Destructive: This endpoint cancels a 3DS Authentication. You can cancel a 3DS Authentication object when it's in a non-final status: requires_submission or requires_challenge.
 
 ### Submit a 3DS Authentication {#stripe-post-three-d-secure-authentications-authentication-submit}
 
@@ -2227,7 +2227,7 @@ This endpoint submits a 3DS Authentication. You can submit a 3DS Authentication 
 
 ### Create a bank account token {#stripe-post-tokens}
 
-Creates a single-use token that represents a bank account’s details. You can use this token with any v1 API method in place of a bank account dictionary. You can only use this token once. To do so, attach it to a connected account where controller.requirement_collection is...
+Creates a single-use token that represents a bank account's details. You can use this token with any v1 API method in place of a bank account dictionary. You can only use this token once. To do so, attach it to a connected account where controller.requirement_collection is...
 
 ### Retrieve a token {#stripe-get-tokens-token}
 

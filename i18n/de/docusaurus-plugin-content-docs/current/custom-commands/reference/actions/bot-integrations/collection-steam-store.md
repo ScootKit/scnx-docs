@@ -43,19 +43,19 @@ Liest die herunterladbaren Zusatzinhalte eines Steam-Spiels mit Bildern und Plat
 
 ### Steam-Spiele einer Shop-Kategorie auflisten {#steam-store-get-category-apps}
 
-Listet die App-IDs einer Shopliste auf: Sonderangebote, Topseller, Neuerscheinungen oder bald verfügbar. Es kommen nur IDs: Den Preis liest du mit „Steam-Spielpreise abrufen“, das geht bei Art 0 (Spiele und Apps); Pakete und Bundles haben andere IDs.
+Listet die App-IDs einer Shopliste auf: Sonderangebote, Topseller, Neuerscheinungen oder bald verfügbar. Es kommen nur IDs: Den Preis liest du mit „Steam-Spielpreise abrufen", das geht bei Art 0 (Spiele und Apps); Pakete und Bundles haben andere IDs.
 
 ### Steam-Spiele eines Genres auflisten {#steam-store-get-genre-apps}
 
-Listet die App-IDs eines Genres auf: Neuerscheinungen, Topseller, bald verfügbar und Sonderangebote. Es kommen nur IDs: Den Preis liest du mit „Steam-Spielpreise abrufen“, das geht bei Art 0 (Spiele und Apps); Pakete und Bundles haben andere IDs. Das Genre bekommst du mit „Steam-Genres auflisten“.
+Listet die App-IDs eines Genres auf: Neuerscheinungen, Topseller, bald verfügbar und Sonderangebote. Es kommen nur IDs: Den Preis liest du mit „Steam-Spielpreise abrufen", das geht bei Art 0 (Spiele und Apps); Pakete und Bundles haben andere IDs. Das Genre bekommst du mit „Steam-Genres auflisten".
 
 ### Meistgespielte Steam-Spiele abrufen {#steam-store-get-most-played-games}
 
-Liest das wöchentliche Chart der meistgespielten Steam-Spiele. Steam dokumentiert diesen Aufruf nicht, er kann sich also ohne Vorankündigung ändern. Er liefert nur App-IDs: Schlage ein Spiel mit „Steam-Spiel abrufen“ nach.
+Liest das wöchentliche Chart der meistgespielten Steam-Spiele. Steam dokumentiert diesen Aufruf nicht, er kann sich also ohne Vorankündigung ändern. Er liefert nur App-IDs: Schlage ein Spiel mit „Steam-Spiel abrufen" nach.
 
 ### Steam-Spiele nach Spielern online abrufen {#steam-store-get-games-by-concurrent-players}
 
-Liest das Chart der Steam-Spiele mit den meisten Spielern, die gerade im Spiel sind. Steam dokumentiert diesen Aufruf nicht, er kann sich also ohne Vorankündigung ändern. Er liefert nur App-IDs: Schlage ein Spiel mit „Steam-Spiel abrufen“ nach.
+Liest das Chart der Steam-Spiele mit den meisten Spielern, die gerade im Spiel sind. Steam dokumentiert diesen Aufruf nicht, er kann sich also ohne Vorankündigung ändern. Er liefert nur App-IDs: Schlage ein Spiel mit „Steam-Spiel abrufen" nach.
 
 ### Steam-Spieler online abrufen {#steam-store-get-current-players}
 
@@ -67,7 +67,7 @@ Liest die neuesten Neuigkeitenbeiträge zu einem Steam-Spiel, die neuesten zuers
 
 ### Steam-Genres auflisten {#steam-store-get-genres}
 
-Listet die Genres des Steam-Shops mit den IDs auf, die du für „Steam-Spiele eines Genres auflisten“ brauchst.
+Listet die Genres des Steam-Shops mit den IDs auf, die du für „Steam-Spiele eines Genres auflisten" brauchst.
 
 ### Steam-Shop-Kategorien auflisten {#steam-store-get-store-categories}
 
@@ -75,7 +75,7 @@ Listet die Funktionskategorien des Steam-Shops auf, zum Beispiel Einzelspieler u
 
 ### Steam-Shop-Tags auflisten {#steam-store-get-store-tags}
 
-Listet alle Benutzer-Tags des Steam-Shops mit ihren IDs auf. Die Namen sind auf Englisch: Für eine andere Sprache nimm „Beliebte Steam-Tags auflisten“.
+Listet alle Benutzer-Tags des Steam-Shops mit ihren IDs auf. Die Namen sind auf Englisch: Für eine andere Sprache nimm „Beliebte Steam-Tags auflisten".
 
 ### Beliebte Steam-Tags auflisten {#steam-store-get-popular-tags}
 
@@ -91,16 +91,16 @@ Liest die Kurzinfo, die der Shop beim Überfahren eines Spiels zeigt: Erscheinen
 
 ### Meistverkaufte Steam-Spiele der Woche abrufen {#steam-store-get-weekly-top-sellers}
 
-Liest die wöchentlichen Topseller des Steam-Shops für ein Land, mit dem Shop-Artikel jedes Platzes. Du gibst die Anfrage als JSON-Text an. Ist das JSON ungültig, lehnt Steam den Aufruf ab. Fehlt „context“, antwortet Steam mit nichts und Gefunden ist false. Eine sehr große Antwort (über 1 MB, zum Beispiel 100 Einträge mit allen data_request-Schaltern) schlägt fehl: Verlange weniger Einträge oder Schalter. Steam dokumentiert diesen Aufruf nicht.
+Liest die wöchentlichen Topseller des Steam-Shops für ein Land, mit dem Shop-Artikel jedes Platzes. Du gibst die Anfrage als JSON-Text an. Ist das JSON ungültig, lehnt Steam den Aufruf ab. Fehlt „context", antwortet Steam mit nichts und Gefunden ist false. Eine sehr große Antwort (über 1 MB, zum Beispiel 100 Einträge mit allen data_request-Schaltern) schlägt fehl: Verlange weniger Einträge oder Schalter. Steam dokumentiert diesen Aufruf nicht.
 
 ### Steam-Shop-Artikel abrufen {#steam-store-get-store-items}
 
-Liest die Shopdaten mehrerer Apps, Pakete oder Bundles in einem Aufruf, so wie der Shop selbst es tut. Du gibst die Anfrage als JSON-Text an. Ist das JSON ungültig, lehnt Steam den Aufruf ab. Fehlt „context“, antwortet Steam mit nichts und Gefunden ist false. Eine sehr große Antwort (über 1 MB, zum Beispiel 100 Einträge mit allen data_request-Schaltern) schlägt fehl: Verlange weniger Einträge oder Schalter. Steam dokumentiert diesen Aufruf nicht.
+Liest die Shopdaten mehrerer Apps, Pakete oder Bundles in einem Aufruf, so wie der Shop selbst es tut. Du gibst die Anfrage als JSON-Text an. Ist das JSON ungültig, lehnt Steam den Aufruf ab. Fehlt „context", antwortet Steam mit nichts und Gefunden ist false. Eine sehr große Antwort (über 1 MB, zum Beispiel 100 Einträge mit allen data_request-Schaltern) schlägt fehl: Verlange weniger Einträge oder Schalter. Steam dokumentiert diesen Aufruf nicht.
 
 ### Steam-Shop mit Filtern durchsuchen {#steam-store-query-store}
 
-Führt eine gefilterte Shopabfrage aus und liefert die passenden App-IDs mit der Gesamtzahl und, wenn du data_request einschaltest, ihre Shop-Artikel. Du gibst die Anfrage als JSON-Text an. Ist das JSON ungültig, lehnt Steam den Aufruf ab. Fehlt „context“, antwortet Steam mit nichts und Gefunden ist false. Eine sehr große Antwort (über 1 MB, zum Beispiel 100 Einträge mit allen data_request-Schaltern) schlägt fehl: Verlange weniger Einträge oder Schalter. Steam dokumentiert diesen Aufruf und seine Filter nicht; nur das Beispiel unten wurde geprüft, lies also für alles andere das Roh-JSON.
+Führt eine gefilterte Shopabfrage aus und liefert die passenden App-IDs mit der Gesamtzahl und, wenn du data_request einschaltest, ihre Shop-Artikel. Du gibst die Anfrage als JSON-Text an. Ist das JSON ungültig, lehnt Steam den Aufruf ab. Fehlt „context", antwortet Steam mit nichts und Gefunden ist false. Eine sehr große Antwort (über 1 MB, zum Beispiel 100 Einträge mit allen data_request-Schaltern) schlägt fehl: Verlange weniger Einträge oder Schalter. Steam dokumentiert diesen Aufruf und seine Filter nicht; nur das Beispiel unten wurde geprüft, lies also für alles andere das Roh-JSON.
 
 ### Steam-Shop-Kategorien nach Sprache auflisten {#steam-store-get-localized-store-categories}
 
-Listet die Funktionskategorien des Steam-Shops mit ihren Namen in der gewünschten Sprache auf. „Steam-Shop-Kategorien auflisten“ liefert dieselbe Liste nur auf Englisch. Steam dokumentiert diesen Aufruf nicht.
+Listet die Funktionskategorien des Steam-Shops mit ihren Namen in der gewünschten Sprache auf. „Steam-Shop-Kategorien auflisten" liefert dieselbe Liste nur auf Englisch. Steam dokumentiert diesen Aufruf nicht.

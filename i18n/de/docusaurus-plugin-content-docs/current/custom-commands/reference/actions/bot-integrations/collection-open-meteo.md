@@ -23,15 +23,15 @@ Liest die Tagesvorhersage für einen Ort, heute zuerst.
 
 ### Orte durchsuchen {#open-meteo-search-places}
 
-Sucht Orte über den Namen oder die Postleitzahl und gibt die Treffer mit ihren Koordinaten, die besten zuerst. Nutze es, wenn „Ort suchen“ den falschen Ort nimmt, zum Beispiel um das richtige Paris zu finden. Hänge ein Komma und das Bundesland an, um enger zu suchen, etwa Paris, Texas. Die Ortsdaten stammen von GeoNames (geonames.org).
+Sucht Orte über den Namen oder die Postleitzahl und gibt die Treffer mit ihren Koordinaten, die besten zuerst. Nutze es, wenn „Ort suchen" den falschen Ort nimmt, zum Beispiel um das richtige Paris zu finden. Hänge ein Komma und das Bundesland an, um enger zu suchen, etwa Paris, Texas. Die Ortsdaten stammen von GeoNames (geonames.org).
 
 ### Ort über ID abrufen {#open-meteo-get-place}
 
-Liest einen Ort über seine GeoNames-ID, die du von „Orte durchsuchen“ bekommst. Eine unbekannte ID wird mit einer Meldung abgelehnt. Die Ortsdaten stammen von GeoNames (geonames.org).
+Liest einen Ort über seine GeoNames-ID, die du von „Orte durchsuchen" bekommst. Eine unbekannte ID wird mit einer Meldung abgelehnt. Die Ortsdaten stammen von GeoNames (geonames.org).
 
 ### Stundenvorhersage abrufen {#open-meteo-get-hourly-forecast}
 
-Liest die Stundenvorhersage für einen Ort, beginnend mit der aktuellen Stunde: Temperatur, Regen, Wind, Wolken und UV-Index. Für andere Werte nutze „Eigene Wetterdaten abrufen“.
+Liest die Stundenvorhersage für einen Ort, beginnend mit der aktuellen Stunde: Temperatur, Regen, Wind, Wolken und UV-Index. Für andere Werte nutze „Eigene Wetterdaten abrufen".
 
 ### 15-Minuten-Vorhersage abrufen {#open-meteo-get-minutely-forecast}
 
@@ -47,7 +47,7 @@ Liest die Höhe des Bodens über dem Meeresspiegel an einem Ort, in Metern.
 
 ### Eigene Luftqualitätsdaten abrufen {#open-meteo-get-air-quality}
 
-Liest die Luftqualität für einen Ort mit genau den Werten, die du anfragst, aktuell oder stündlich für bis zu 7 Tage: Luftqualitätsindizes, Feinstaub, Gase und Pollen (Pollen nur in Europa). Die Werte stehen in Roh-JSON. Für die aktuellen Kernwerte nutze „Aktuelle Luftqualität abrufen“. Tage voraus und Tage zurück lassen sich nicht mit einem ersten und letzten Tag kombinieren.
+Liest die Luftqualität für einen Ort mit genau den Werten, die du anfragst, aktuell oder stündlich für bis zu 7 Tage: Luftqualitätsindizes, Feinstaub, Gase und Pollen (Pollen nur in Europa). Die Werte stehen in Roh-JSON. Für die aktuellen Kernwerte nutze „Aktuelle Luftqualität abrufen". Tage voraus und Tage zurück lassen sich nicht mit einem ersten und letzten Tag kombinieren.
 
 ### Aktuelle Luftqualität abrufen {#open-meteo-get-current-air-quality}
 
@@ -55,7 +55,7 @@ Liest die Luftqualität gerade an einem Ort: den europäischen und den US-Luftqu
 
 ### Aktuellen Seegang abrufen {#open-meteo-get-marine-weather}
 
-Liest den Seegang gerade an einem Punkt auf dem Meer: Wellen, Dünung, Wassertemperatur und Strömung. Binnenland-Punkte haben keine Seedaten, die Werte sind dort leer. Für stündliche oder tägliche Werte nutze „Eigene Seedaten abrufen“.
+Liest den Seegang gerade an einem Punkt auf dem Meer: Wellen, Dünung, Wassertemperatur und Strömung. Binnenland-Punkte haben keine Seedaten, die Werte sind dort leer. Für stündliche oder tägliche Werte nutze „Eigene Seedaten abrufen".
 
 ### Eigene Seedaten abrufen {#open-meteo-get-marine-forecast}
 
@@ -63,11 +63,11 @@ Liest die Seevorhersage eines Punkts auf dem Meer mit genau den Werten, die du a
 
 ### Eigene historische Daten abrufen {#open-meteo-get-historical-weather}
 
-Liest das Wetter der Vergangenheit für einen Ort mit genau den Werten, die du anfragst, stündlich oder täglich, für einen beliebigen Zeitraum bis 1940 zurück. Die Werte stammen aus Wetter-Reanalysen auf einem Gitter von etwa 25 km, mit einem anderen Modell feiner. Die Werte stehen in Roh-JSON. Für eine Liste von Tagen mit festen Feldern nutze „Historisches Tageswetter abrufen“.
+Liest das Wetter der Vergangenheit für einen Ort mit genau den Werten, die du anfragst, stündlich oder täglich, für einen beliebigen Zeitraum bis 1940 zurück. Die Werte stammen aus Wetter-Reanalysen auf einem Gitter von etwa 25 km, mit einem anderen Modell feiner. Die Werte stehen in Roh-JSON. Für eine Liste von Tagen mit festen Feldern nutze „Historisches Tageswetter abrufen".
 
 ### Historisches Tageswetter abrufen {#open-meteo-get-historical-daily}
 
-Liest das Wetter vergangener Tage für einen Ort, ein Eintrag pro Tag: Wettercode, Höchst- und Tiefsttemperatur, Niederschlag, stärkster Wind, Sonnenauf- und -untergang. Es werden höchstens 400 Tage zurückgegeben, frage also ein Jahr oder weniger auf einmal ab. Für andere Werte oder Stunden nutze „Eigene historische Daten abrufen“.
+Liest das Wetter vergangener Tage für einen Ort, ein Eintrag pro Tag: Wettercode, Höchst- und Tiefsttemperatur, Niederschlag, stärkster Wind, Sonnenauf- und -untergang. Es werden höchstens 400 Tage zurückgegeben, frage also ein Jahr oder weniger auf einmal ab. Für andere Werte oder Stunden nutze „Eigene historische Daten abrufen".
 
 ### Archivierte Vorhersagen abrufen {#open-meteo-get-historical-forecast}
 
@@ -83,7 +83,7 @@ Liest die Vorhersage eines bestimmten Laufs eines Wettermodells, über die Start
 
 ### Satelliten-Sonneneinstrahlung abrufen {#open-meteo-get-satellite-radiation}
 
-Liest die von Wettersatelliten gemessene Sonneneinstrahlung für einen Ort und einen vergangenen Zeitraum: stündlich oder täglich. Leere „Modelle“ nutzen die besten Daten, die der Dienst für Ort und Datum hat, und die stammen nicht immer von Satelliten. eumetsat_sarah3 liefert Satellitendaten für Europa mindestens ab 2020; satellite_radiation_seamless hat nur neuere Daten (in einer Prüfung vor Herbst 2026 leer) und antwortet ohne Fehler mit leeren Werten, wenn es keine hat. Über Nordamerika gibt es keine Satellitenwerte. Die Werte stehen in Roh-JSON.
+Liest die von Wettersatelliten gemessene Sonneneinstrahlung für einen Ort und einen vergangenen Zeitraum: stündlich oder täglich. Leere „Modelle" nutzen die besten Daten, die der Dienst für Ort und Datum hat, und die stammen nicht immer von Satelliten. eumetsat_sarah3 liefert Satellitendaten für Europa mindestens ab 2020; satellite_radiation_seamless hat nur neuere Daten (in einer Prüfung vor Herbst 2026 leer) und antwortet ohne Fehler mit leeren Werten, wenn es keine hat. Über Nordamerika gibt es keine Satellitenwerte. Die Werte stehen in Roh-JSON.
 
 ### Ensemble-Vorhersage abrufen {#open-meteo-get-ensemble-forecast}
 

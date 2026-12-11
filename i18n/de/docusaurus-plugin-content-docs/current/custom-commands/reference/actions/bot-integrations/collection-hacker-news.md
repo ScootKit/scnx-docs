@@ -39,7 +39,7 @@ Liest die IDs der neuesten Stellenanzeigen auf Hacker News.
 
 ### Hacker-News-Benutzer abrufen {#hacker-news-get-user}
 
-Liest das öffentliche Profil eines Hacker-News-Benutzers. Nur Benutzer mit öffentlicher Aktivität werden gefunden. Die Liste der Einträge enthält die neuesten 500. Ein Konto mit über 100.000 Einträgen liegt über dem Antwortlimit von 1 MB und schlägt fehl, nimm für Karma und Über-mich-Text solcher Konten „Karma eines Benutzers abrufen“.
+Liest das öffentliche Profil eines Hacker-News-Benutzers. Nur Benutzer mit öffentlicher Aktivität werden gefunden. Die Liste der Einträge enthält die neuesten 500. Ein Konto mit über 100.000 Einträgen liegt über dem Antwortlimit von 1 MB und schlägt fehl, nimm für Karma und Über-mich-Text solcher Konten „Karma eines Benutzers abrufen".
 
 ### Neueste Eintrags-ID abrufen {#hacker-news-get-max-item}
 
@@ -67,7 +67,7 @@ Durchsucht nur die Kommentare von Hacker News, beste Treffer zuerst. Algolia erl
 
 ### Startseite mit Details abrufen {#hacker-news-get-front-page}
 
-Liest die 30 Storys auf der Hacker-News-Startseite mit Titel, Link, Punkten und Kommentaren in einem Aufruf. Sie kommen nach Punkten sortiert, nicht in der Rangfolge der Startseite, nimm dafür „Top-Storys abrufen“. Algolia erlaubt 10.000 Anfragen pro Stunde von einer Adresse, und alle SCNX-Bots rufen von denselben wenigen Adressen aus auf, deshalb teilst du dir dieses Limit mit anderen Servern.
+Liest die 30 Storys auf der Hacker-News-Startseite mit Titel, Link, Punkten und Kommentaren in einem Aufruf. Sie kommen nach Punkten sortiert, nicht in der Rangfolge der Startseite, nimm dafür „Top-Storys abrufen". Algolia erlaubt 10.000 Anfragen pro Stunde von einer Adresse, und alle SCNX-Bots rufen von denselben wenigen Adressen aus auf, deshalb teilst du dir dieses Limit mit anderen Servern.
 
 ### Ask-HN-Beiträge suchen {#hacker-news-search-ask-hn}
 
@@ -79,8 +79,8 @@ Durchsucht nur die Show-HN-Beiträge, beste Treffer zuerst. Algolia erlaubt 10.0
 
 ### Eintrag mit Kommentaren abrufen {#hacker-news-get-thread}
 
-Liest einen Eintrag mit den Antworten direkt darunter. Riesige Diskussionen können über dem Antwortlimit von 1 MB liegen und dann fehlschlagen, nimm dafür „Story oder Kommentar abrufen“. Ganz neue Einträge können hier einige Minuten fehlen, „Story oder Kommentar abrufen“ hat sie sofort. Algolia erlaubt 10.000 Anfragen pro Stunde von einer Adresse, und alle SCNX-Bots rufen von denselben wenigen Adressen aus auf, deshalb teilst du dir dieses Limit mit anderen Servern.
+Liest einen Eintrag mit den Antworten direkt darunter. Riesige Diskussionen können über dem Antwortlimit von 1 MB liegen und dann fehlschlagen, nimm dafür „Story oder Kommentar abrufen". Ganz neue Einträge können hier einige Minuten fehlen, „Story oder Kommentar abrufen" hat sie sofort. Algolia erlaubt 10.000 Anfragen pro Stunde von einer Adresse, und alle SCNX-Bots rufen von denselben wenigen Adressen aus auf, deshalb teilst du dir dieses Limit mit anderen Servern.
 
 ### Karma eines Benutzers abrufen {#hacker-news-get-search-user}
 
-Liest das Karma und den Über-mich-Text eines Hacker-News-Benutzers. Bei einem Namen, den es nicht gibt, antwortet Algolia mit einem Fehler statt mit „nicht gefunden“, prüfe das vorher mit „Hacker-News-Benutzer abrufen“. Algolia erlaubt 10.000 Anfragen pro Stunde von einer Adresse, und alle SCNX-Bots rufen von denselben wenigen Adressen aus auf, deshalb teilst du dir dieses Limit mit anderen Servern.
+Liest das Karma und den Über-mich-Text eines Hacker-News-Benutzers. Bei einem Namen, den es nicht gibt, antwortet Algolia mit einem Fehler statt mit „nicht gefunden", prüfe das vorher mit „Hacker-News-Benutzer abrufen". Algolia erlaubt 10.000 Anfragen pro Stunde von einer Adresse, und alle SCNX-Bots rufen von denselben wenigen Adressen aus auf, deshalb teilst du dir dieses Limit mit anderen Servern.
