@@ -88,15 +88,66 @@ On **Edit config layout**, you decide which settings the module offers:
 1. Click **Add page** to add a page of settings. Bigger modules can split settings across several pages.
 2. Click **Add option** and fill it in:
    - **Name**: what admins see. The **ID** is made from the name and **cannot be changed later**, because flows refer to the setting by it.
-   - **Type**: for example **Text**, **Whole number**, **Yes/No**, **Duration**, **Text channel**, **Role**, **User**, **Message**, or a list of text, numbers, channels, roles or users.
+   - **Type**: for example **Text**, **Whole number**, **Yes/No**, **Duration**, **Text channel**, **Role**, **User**, **Message**, **Date**, **Time of day**, **Date & time**, **Dropdown**, or a list of text, numbers, channels, roles or users. See [Setting types](#setting-types).
    - **Description**: a short help text for admins.
    - **Optional** or **Required**, a **Default value** for simple types, and **Limits** like a minimum and maximum.
+   - For a setting that only matters in some cases, a condition that shows it or requires it. See [Show or require a setting only sometimes](#conditions).
 3. For **Message** settings, add **Parameters**: `%placeholder%` names that admins can use in their message and that your flows fill in when they send it. See the [second example](#example-message) below.
 4. Click **Save changes**.
 
 To reorder, use the arrows or drag. **Move option to another page** moves a setting without changing its ID, so every flow that uses it keeps working.
 
 If your change would break flows, for example because you deleted a setting a flow uses or changed its type, you see "flows would stop working" with a list of them. **Save anyway** stores the change, and those flows stay off until you fix them. **Cancel** keeps your change unsaved, so you can open the flows first with **Open flow in a new tab**.
+
+### Setting types {#setting-types}
+
+Besides the everyday types, the **Type** list offers a few for dates, times and fixed choices.
+
+| Type                                   | What admins see on **Configure**                                      | What your flows read                                                |
+| -------------------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| **Date**                               | A date picker.                                                        | Plain text like `2026-12-24`.                                       |
+| **Time of day**                        | A 24-hour time input, like 18:30.                                     | Plain text like `18:30`.                                            |
+| **Date & time**                        | A date and time input, in the admin's own browser timezone.           | Plain text with the moment in UTC, like `2026-12-24T17:30:00.000Z`. |
+| **Dropdown**                           | A menu with your choices, one can be picked.                          | The saved value of the chosen choice, as text.                      |
+| **Dropdown, several choices**          | The same menu, but several choices can be picked.                     | A list of the saved values, as a list of text.                      |
+| A choice list (under **Choice lists**) | A menu over the values of a choice list. A list of it allows several. | The chosen value, as text.                                          |
+
+Dates, times and dates with times are single values. The editor does not offer lists of them.
+
+Because flows read these as plain text, you can use them wherever a text input accepts one, for example in a message. A **Date & time** value is stored as UTC, so a flow that shows it to members should format it, for example as a Discord timestamp, instead of pasting the text.
+
+#### Dropdown with your own choices {#dropdown}
+
+Choose **Dropdown** (one pick) or **Dropdown, several choices** (several picks) as the **Type**. Below the type, the **Options** section lists the choices:
+
+- **Label (shown to admins)** is what admins see in the menu. It is optional: without one, admins see the value. A label can be changed at any time, and can be translated.
+- **Value (saved)** is what gets saved and what your flows and conditions read. Each value has to be different.
+- Click **Add option** for another choice. A dropdown needs at least 1 choice and can have up to 250. Values and labels can be up to 100 characters.
+- The **Default value** can only be one of the choices. Add the choices first, then pick it.
+
+Changing a choice's value or removing a choice clears the pick of every server that chose it, and they have to choose again. The editor tells you so before you save. Changing only a label is safe. A choice that a condition uses can't be removed or changed until you update that condition.
+
+If you want to reuse the same choices in several settings, create a **choice list** on the **Server storage** page instead, see [Data storage](/docs/custom-commands/storage#declare). Your choice lists then appear in the **Type** list under **Choice lists**.
+
+#### Show or require a setting only sometimes {#conditions}
+
+A long settings page gets confusing when it shows settings that don't matter right now. A condition makes one setting depend on another setting of the same module, on any page. Open a setting with **Edit option** and use:
+
+- **Visibility**, "Show this setting only when ...": the setting only appears on **Configure** while the condition holds.
+- **Required when**, "Make this setting required only when ...": the setting can stay empty unless the condition holds.
+
+Click **Add a condition**, pick a **Setting**, a **Condition** and, where needed, a **Value**. The comparisons are **is on**, **is off**, **is set**, **is empty**, **equals**, **does not equal**, **is one of**, **is none of**, **is greater than**, **is less than** and **includes**. **Add another condition** adds a row, and **How the conditions combine** decides whether **all of these are true** or **any of these is true**. A setting with a condition shows a **Conditional** badge.
+
+Good to know:
+
+- A setting that is hidden is never required, and admins can save without it.
+- Hiding a setting does not delete its value. What an admin saved earlier is kept, and your flows still read it. If a flow should ignore a hidden setting, have it check the controlling setting first.
+- Conditions that refer to a setting that no longer exists, to themselves, or to each other in a loop are ignored, so the setting is simply shown. The editor lists them under "Some conditions are ignored".
+- If you delete a setting that other settings use in a condition, the editor warns you which ones are affected.
+
+#### Using the new types in shared modules {#new-types-requirements}
+
+Date, time, dropdown and condition settings need a bot that is up to date. The editor only offers them when your bot supports them, and the module marks itself as using them when you save. A server whose bot is too old refuses such a module instead of misreading it, so ask its admins to update their bot if installing fails. See [Sharing & the marketplace](/docs/custom-commands/sharing).
 
 ### Fill in the settings {#config-values}
 
@@ -141,6 +192,16 @@ Building on the example above, let admins write the welcome text themselves, wit
 6. Save. When someone joins, `%member%` turns into their mention.
 
 If an admin removes a parameter's `%name%` from the message, nothing breaks: the value just isn't shown. If you delete the parameter from the layout, the sending step shows "this message no longer declares it". Remove the leftover row there.
+
+## Example: a setting that only shows when needed {#example-conditions}
+
+Building on the welcome module, let admins choose how members are greeted, and ask for a role only when it is needed.
+
+1. In **Edit config layout**, add an option "Greeting style". Set the **Type** to **Dropdown**. Under **Options**, click **Add option** and enter the label "Message in channel" with the value `channel`, then add "Give a role" with the value `role`. Pick `channel` as the **Default value**.
+2. Add an option "Welcome role" with the **Type** **Role**. Open its **Required when** section, click **Add a condition**, pick the setting "Greeting style", the condition **equals** and the value "Give a role".
+3. Open **Visibility** on "Welcome role" too, and use the same condition, so the setting only appears when it matters. Save the layout.
+4. On **Configure**, "Welcome role" is hidden while "Greeting style" is on "Message in channel". Switch it to "Give a role", the role setting appears, and it has to be filled in before you can save.
+5. In the flow, use the value picker to read "Greeting style" and "Welcome role" under **Module settings**, for example to decide whether to post or to add the role.
 
 ## Templates {#templates}
 

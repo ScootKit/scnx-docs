@@ -1,5 +1,5 @@
 ---
-sidebar_position: 11
+sidebar_position: 13
 title: "Custom Commands: Aktionen für den Datenspeicher"
 sidebar_label: "Datenspeicher"
 description: "Referenz der Datenspeicher-Aktionen: Werte, Zähler, Listen und Zuordnungen dauerhaft speichern, lesen und löschen, Ranglisten formatieren, Cooldowns setzen."
@@ -563,7 +563,7 @@ Erstellt aus den obersten Einträgen eines Felds einen sendefertigen Rangliste-T
 
 ### Ranglistenseiten formatieren {#format-storage-leaderboard-pages}
 
-Erstellt Discord-sichere Ranglistenseiten für „Paginierte Nachricht senden". Tokens: %rank%, %mention%, %key%, %value%. Personen ohne Zahl in diesem Feld werden ausgelassen.
+Erstellt Discord-sichere Ranglistenseiten für „Paginierte Nachricht senden“. Tokens: %rank%, %mention%, %key%, %value%. Personen ohne Zahl in diesem Feld werden ausgelassen.
 
 **Eingaben**
 
@@ -582,7 +582,7 @@ Erstellt Discord-sichere Ranglistenseiten für „Paginierte Nachricht senden". 
 
 | Name         | Typ                                                                 | Details                                                                       |
 | ------------ | ------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| Seiten       | Liste von [Nachrichteninhalt](../../value-types.md#MESSAGE_CONTENT) | Seiten, die direkt mit „Paginierte Nachricht senden" verbunden werden können. |
+| Seiten       | Liste von [Nachrichteninhalt](../../value-types.md#MESSAGE_CONTENT) | Seiten, die direkt mit „Paginierte Nachricht senden“ verbunden werden können. |
 | Seitenanzahl | [Ganzzahl](../../value-types.md#INTEGER)                            | Anzahl der erzeugten Seiten.                                                  |
 
 ### Cooldown prüfen und setzen {#check-and-set-cooldown}

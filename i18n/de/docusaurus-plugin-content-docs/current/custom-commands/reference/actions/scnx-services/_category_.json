@@ -1,0 +1,9 @@
+{
+  "label": "SCNX",
+  "key": "ccv3-reference-actions-scnx-services",
+  "position": 5,
+  "collapsed": true,
+  "customProps": {
+    "generated": "ccv3-reference"
+  }
+}

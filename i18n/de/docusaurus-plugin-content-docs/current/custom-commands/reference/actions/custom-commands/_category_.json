@@ -1,7 +1,7 @@
 {
   "label": "Benutzerdefinierte Befehle",
   "key": "ccv3-reference-actions-custom-commands",
-  "position": 8,
+  "position": 10,
   "collapsed": true,
   "customProps": {
     "generated": "ccv3-reference"

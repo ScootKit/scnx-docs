@@ -438,5 +438,33 @@
   "sidebar.customBotSidebar.link.Moving from V2": {
     "message": "Umstieg von V2",
     "description": "The label for link Moving from V2 in sidebar customBotSidebar, linking to /docs/custom-commands"
+  },
+  "sidebar.customCommandsSidebar.category.SCNX services": {
+    "message": "SCNX-Dienste",
+    "description": "The label for the category 'SCNX services' in sidebar 'customCommandsSidebar'"
+  },
+  "sidebar.customCommandsSidebar.doc.Support bot": {
+    "message": "Support-Bot",
+    "description": "The label for the doc item 'Support bot' in sidebar 'customCommandsSidebar'"
+  },
+  "sidebar.customCommandsSidebar.doc.Voice support": {
+    "message": "Voice-Support",
+    "description": "The label for the doc item 'Voice support' in sidebar 'customCommandsSidebar'"
+  },
+  "sidebar.customCommandsSidebar.doc.Linked roles": {
+    "message": "Linked Roles",
+    "description": "The label for the doc item 'Linked roles' in sidebar 'customCommandsSidebar'"
+  },
+  "sidebar.customCommandsSidebar.doc.Sites": {
+    "message": "Sites",
+    "description": "The label for the doc item 'Sites' in sidebar 'customCommandsSidebar'"
+  },
+  "sidebar.customCommandsSidebar.doc.Import CSV files": {
+    "message": "CSV-Dateien importieren",
+    "description": "The label for the doc item 'Import CSV files' in sidebar 'customCommandsSidebar'"
+  },
+  "sidebar.customCommandsSidebar.doc.Bot modules": {
+    "message": "Bot-Module",
+    "description": "The label for the doc item 'Bot modules' in sidebar 'customCommandsSidebar'"
   }
 }

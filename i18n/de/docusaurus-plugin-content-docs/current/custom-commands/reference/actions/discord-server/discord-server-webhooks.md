@@ -118,7 +118,7 @@ Löscht eine Nachricht, die zuvor über einen Webhook gepostet wurde.
 
 ### Webhook nach ID abrufen {#fetch-webhook-by-id}
 
-Ruft einen Webhook nach seiner Discord-ID ab.
+Ruft einen Webhook dieses Servers nach seiner Discord-ID ab. Ein Webhook eines anderen Servers ergibt einen leeren Wert.
 
 **Eingaben**
 

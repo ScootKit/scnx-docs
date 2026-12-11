@@ -11,7 +11,7 @@ Actions in the category "top.gg".
 
 ### Check if a user voted {#topgg-check-vote}
 
-Asks top.gg whether a Discord user has a vote for your project that still counts. A vote counts for 12 hours.
+Asks top.gg whether a Discord user has a vote for your project that still counts. An expired vote counts as no vote. Needs a project token. top.gg allows 100 requests per second per token in general, and some routes can be stricter. If you go over a limit, top.gg answers with status 429 and blocks the token for one hour, so never run these actions in a tight loop.
 
 **Inputs**
 
@@ -31,7 +31,7 @@ Asks top.gg whether a Discord user has a vote for your project that still counts
 
 ### Get project stats {#topgg-get-project-stats}
 
-Reads the votes and reviews of your project on top.gg.
+Reads the votes, reviews and listing details of your project on top.gg. Needs a project token. top.gg allows 100 requests per second per token in general, and some routes can be stricter. If you go over a limit, top.gg answers with status 429 and blocks the token for one hour, so never run these actions in a tight loop.
 
 **Inputs**
 
@@ -41,27 +41,525 @@ Reads the votes and reviews of your project on top.gg.
 
 **Outputs**
 
-| Name           | Type                                            | Details                                                        |
-| -------------- | ----------------------------------------------- | -------------------------------------------------------------- |
-| Name           | [Text](../../../value-types.md#STRING)          | The name of your project on top.gg.                            |
-| Votes          | [Whole number](../../../value-types.md#INTEGER) | The votes that count for the ranking right now.                |
-| All-time votes | [Whole number](../../../value-types.md#INTEGER) | Every vote your project ever got.                              |
-| Review score   | [Decimal number](../../../value-types.md#FLOAT) | The average review score. Empty without reviews. May be empty. |
-| Reviews        | [Whole number](../../../value-types.md#INTEGER) | How many reviews your project has. May be empty.               |
+| Name           | Type                                            | Details                                                                                                 |
+| -------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Name           | [Text](../../../value-types.md#STRING)          | The name of your project on top.gg.                                                                     |
+| Votes          | [Whole number](../../../value-types.md#INTEGER) | The votes that count for the ranking right now.                                                         |
+| All-time votes | [Whole number](../../../value-types.md#INTEGER) | Every vote your project ever got.                                                                       |
+| Review score   | [Decimal number](../../../value-types.md#FLOAT) | The average review score. Empty without reviews. May be empty.                                          |
+| Reviews        | [Whole number](../../../value-types.md#INTEGER) | How many reviews your project has. May be empty.                                                        |
+| Project ID     | [ID](../../../value-types.md#ID)                | The top.gg project ID, not the Discord ID. Use it for the actions that take a project ID. May be empty. |
+| Type           | [Text](../../../value-types.md#STRING)          | What the project is: bot, server, game or game_server. May be empty.                                    |
+| Platform       | [Text](../../../value-types.md#STRING)          | The platform of the project, for example discord, roblox or minecraft. May be empty.                    |
+| Headline       | [Text](../../../value-types.md#STRING)          | The short headline of the listing. May be empty.                                                        |
+| Tags           | List of [Text](../../../value-types.md#STRING)  | The tags of the listing, for example fun or economy. May be empty.                                      |
 
 ### Get votes since a date {#topgg-get-recent-votes}
 
-Gets the votes for your project since a time, oldest first. You get one page of votes as top.gg sends it.
+Gets the votes for your project, oldest first. You get one page of votes as top.gg sends it. Give "Since" for the first page, then pass the returned "Cursor" to get the next page until a page comes back empty. top.gg refuses the request when you give neither. When you give both, top.gg uses the cursor and ignores "Since". Needs a project token. top.gg allows 100 requests per second per token in general, and some routes can be stricter. If you go over a limit, top.gg answers with status 429 and blocks the token for one hour, so never run these actions in a tight loop.
 
 **Inputs**
 
 | Name       | Type                                              | Required | Details                                                                                                |
 | ---------- | ------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------ |
 | Connection | [Text](../../../value-types.md#STRING)            | No       | The top.gg connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Since      | [Date and time](../../../value-types.md#DATETIME) | Yes      | Votes cast from this time on, at most one year back.                                                   |
+| Since      | [Date and time](../../../value-types.md#DATETIME) | No       | Votes cast from this time on, at most one year back. Give this or a cursor.                            |
+| Cursor     | [Text](../../../value-types.md#STRING)            | No       | The cursor from the previous page, to continue where it ended. Give this or "Since".                   |
 
 **Outputs**
 
-| Name  | Type                                                      | Details                                  |
-| ----- | --------------------------------------------------------- | ---------------------------------------- |
-| Votes | List of [top.gg vote](../../../value-types.md#topgg-Vote) | The votes since that time, oldest first. |
+| Name   | Type                                                      | Details                                                                            |
+| ------ | --------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Votes  | List of [top.gg vote](../../../value-types.md#topgg-Vote) | The votes of this page, oldest first. An empty list means there are no more votes. |
+| Cursor | [Text](../../../value-types.md#STRING)                    | Pass this as "Cursor" to get the next page. May be empty.                          |
+
+### Check if a top.gg user voted {#topgg-check-topgg-user-vote}
+
+Asks top.gg whether a user has a vote for your project that still counts, by the top.gg user ID (the "top.gg user ID" of a vote) instead of the Discord ID. Needs a project token. top.gg allows 100 requests per second per token in general, and some routes can be stricter. If you go over a limit, top.gg answers with status 429 and blocks the token for one hour, so never run these actions in a tight loop.
+
+**Inputs**
+
+| Name           | Type                                   | Required | Details                                                                                                |
+| -------------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------ |
+| Connection     | [Text](../../../value-types.md#STRING) | No       | The top.gg connection from the Integrations page that this action uses. Maximum length: 64 characters. |
+| top.gg user ID | [ID](../../../value-types.md#ID)       | Yes      | The ID of the user on top.gg, not the Discord ID.                                                      |
+
+**Outputs**
+
+| Name       | Type                                              | Details                                                                                    |
+| ---------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Has voted  | [Yes/No](../../../value-types.md#BOOLEAN)         | Whether the user has a vote that still counts.                                             |
+| Voted at   | [Date and time](../../../value-types.md#DATETIME) | When the user voted. Empty without a vote that counts. May be empty.                       |
+| Expires at | [Date and time](../../../value-types.md#DATETIME) | When the vote expires, as top.gg sends it. Empty without a vote that counts. May be empty. |
+| Weight     | [Whole number](../../../value-types.md#INTEGER)   | How much the vote counts: 2 for weekend votes, otherwise 1. May be empty.                  |
+
+### Update project listing {#topgg-update-project}
+
+Destructive: overwrites the public headline and page text of your listing on top.gg for each language you give. top.gg does not document whether languages you leave out are kept, and it can show the old text for up to one hour. Give at least one of the two. Needs a project token. top.gg allows 100 requests per second per token in general, and some routes can be stricter. If you go over a limit, top.gg answers with status 429 and blocks the token for one hour, so never run these actions in a tight loop.
+
+**Inputs**
+
+| Name         | Type                                                                                             | Required | Details                                                                                                                                                                                    |
+| ------------ | ------------------------------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Connection   | [Text](../../../value-types.md#STRING)                                                           | No       | The top.gg connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                     |
+| Headline     | Lookup table of [Text](../../../value-types.md#STRING) to [Text](../../../value-types.md#STRING) | No       | The headline per language: the key is the language code (en, de, fr, pt, tr, hi, ja, ar, nl, ko, it, es, ru, uk, vi or zh), the value 3 to 140 characters. Maximum length: 140 characters. |
+| Page content | [Any](../../../value-types.md#ANY)                                                               | No       | The page text per language as an object, for example \{"en": "..."\}: the key is the language code, the value is Markdown of 300 to 50,000 characters.                                     |
+
+**Outputs**
+
+| Name | Type                                      | Details                                |
+| ---- | ----------------------------------------- | -------------------------------------- |
+| Done | [Yes/No](../../../value-types.md#BOOLEAN) | True when top.gg accepted the request. |
+
+### Post project stats {#topgg-post-metrics}
+
+Sends the current stats of your project to top.gg, for example the server count of your bot. Send only the fields that fit your platform (Discord bot, Discord server, Roblox game or Minecraft server), top.gg refuses the wrong ones. Needs a project token. top.gg allows 100 requests per second per token in general, and some routes can be stricter. If you go over a limit, top.gg answers with status 429 and blocks the token for one hour, so never run these actions in a tight loop.
+
+**Inputs**
+
+| Name                  | Type                                            | Required | Details                                                                                                  |
+| --------------------- | ----------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
+| Connection            | [Text](../../../value-types.md#STRING)          | No       | The top.gg connection from the Integrations page that this action uses. Maximum length: 64 characters.   |
+| Server count          | [Whole number](../../../value-types.md#INTEGER) | No       | Discord bot: how many servers your bot is in. Minimum: 0.                                                |
+| Shard count           | [Whole number](../../../value-types.md#INTEGER) | No       | Discord bot: how many shards your bot runs. Minimum: 0.                                                  |
+| User installs         | [Whole number](../../../value-types.md#INTEGER) | No       | Discord bot: how many users added your bot to their own account. Minimum: 0.                             |
+| Member count          | [Whole number](../../../value-types.md#INTEGER) | No       | Discord server: how many members the server has. Minimum: 0.                                             |
+| Online count          | [Whole number](../../../value-types.md#INTEGER) | No       | Discord server: how many members are online. top.gg refuses a number above the member count. Minimum: 0. |
+| Player count          | [Whole number](../../../value-types.md#INTEGER) | No       | Roblox game: how many players are in the game right now. Minimum: 0.                                     |
+| Players online        | [Whole number](../../../value-types.md#INTEGER) | No       | Minecraft server: how many players are online. Minimum: 0.                                               |
+| Player slots          | [Whole number](../../../value-types.md#INTEGER) | No       | Minecraft server: how many players fit on the server. Minimum: 0.                                        |
+| Uptime in seconds     | [Whole number](../../../value-types.md#INTEGER) | No       | Minecraft server: how many seconds the server has been running. Minimum: 0.                              |
+| Tick rate             | [Decimal number](../../../value-types.md#FLOAT) | No       | Minecraft server: the current ticks per second.                                                          |
+| Average tick duration | [Decimal number](../../../value-types.md#FLOAT) | No       | Minecraft server: the average duration of a tick.                                                        |
+| World size X          | [Whole number](../../../value-types.md#INTEGER) | No       | Minecraft server: the size of the world along the X axis. Minimum: 0.                                    |
+| World size Y          | [Whole number](../../../value-types.md#INTEGER) | No       | Minecraft server: the size of the world along the Y axis. Minimum: 0.                                    |
+
+**Outputs**
+
+| Name | Type                                      | Details                                |
+| ---- | ----------------------------------------- | -------------------------------------- |
+| Done | [Yes/No](../../../value-types.md#BOOLEAN) | True when top.gg accepted the request. |
+
+### Post project stats in bulk {#topgg-post-metrics-batch}
+
+Sends up to 100 stats samples at once, each with an optional time of its own, for example to fill in history. top.gg stops at the first invalid entry. Send only the fields that fit your platform (Discord bot, Discord server, Roblox game or Minecraft server), top.gg refuses the wrong ones. Needs a project token. top.gg allows 100 requests per second per token in general, and some routes can be stricter. If you go over a limit, top.gg answers with status 429 and blocks the token for one hour, so never run these actions in a tight loop.
+
+**Inputs**
+
+| Name       | Type                                   | Required | Details                                                                                                                                                                                                                                                                                |
+| ---------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Connection | [Text](../../../value-types.md#STRING) | No       | The top.gg connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                                                                                                                 |
+| Samples    | [Any](../../../value-types.md#ANY)     | Yes      | A list of 1 to 100 entries like \{"metrics": \{"server_count": 120\}, "timestamp": "2026-01-01T12:00:00Z"\}. The metrics use top.gg field names such as server_count, shard_count, member_count or player_count. The timestamp is optional and may be at most 5 minutes in the future. |
+
+**Outputs**
+
+| Name | Type                                      | Details                                |
+| ---- | ----------------------------------------- | -------------------------------------- |
+| Done | [Yes/No](../../../value-types.md#BOOLEAN) | True when top.gg accepted the request. |
+
+### Post project announcement {#topgg-create-announcement}
+
+Posts a public announcement on the page of your project on top.gg. top.gg allows one announcement per project every 4 hours and answers 429 when you post sooner. Needs a project token. top.gg allows 100 requests per second per token in general, and some routes can be stricter. If you go over a limit, top.gg answers with status 429 and blocks the token for one hour, so never run these actions in a tight loop.
+
+**Inputs**
+
+| Name       | Type                                   | Required | Details                                                                                                   |
+| ---------- | -------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------- |
+| Connection | [Text](../../../value-types.md#STRING) | No       | The top.gg connection from the Integrations page that this action uses. Maximum length: 64 characters.    |
+| Title      | [Text](../../../value-types.md#STRING) | Yes      | The title, 3 to 100 characters. Length: 3 to 100 characters.                                              |
+| Content    | [Text](../../../value-types.md#STRING) | Yes      | The text, 10 to 2,000 characters. Length: 10 to 2000 characters.                                          |
+| Category   | [Text](../../../value-types.md#STRING) | No       | announcement (the default), event or new_feature. Allowed values: `announcement`, `event`, `new_feature`. |
+
+**Outputs**
+
+| Name      | Type                                              | Details                                                         |
+| --------- | ------------------------------------------------- | --------------------------------------------------------------- |
+| Title     | [Text](../../../value-types.md#STRING)            | The title of the announcement.                                  |
+| Content   | [Text](../../../value-types.md#STRING)            | The text of the announcement.                                   |
+| Category  | [Text](../../../value-types.md#STRING)            | The category: announcement, event or new_feature. May be empty. |
+| Posted at | [Date and time](../../../value-types.md#DATETIME) | When the announcement was posted. May be empty.                 |
+
+### Replace project commands {#topgg-replace-commands}
+
+Destructive: replaces the whole list of slash commands shown on the page of your Discord bot on top.gg. Every command that is not in your list is removed, and an empty list removes all of them. Only works for Discord bot projects. Needs a project token. top.gg allows 100 requests per second per token in general, and some routes can be stricter. If you go over a limit, top.gg answers with status 429 and blocks the token for one hour, so never run these actions in a tight loop.
+
+**Inputs**
+
+| Name       | Type                                   | Required | Details                                                                                                                                                                                                                                                                                                                                                |
+| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Connection | [Text](../../../value-types.md#STRING) | No       | The top.gg connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                                                                                                                                                                                 |
+| Commands   | [Any](../../../value-types.md#ANY)     | Yes      | The complete list of commands as a list of objects, for example [\{"name": "ping", "description": "Replies with Pong!"\}], in the structure of Discord application commands. Each command needs an English entry, and other languages go into name_localizations and description_localizations. An empty list [] removes all commands. At most 64 KiB. |
+
+**Outputs**
+
+| Name | Type                                      | Details                                |
+| ---- | ----------------------------------------- | -------------------------------------- |
+| Done | [Yes/No](../../../value-types.md#BOOLEAN) | True when top.gg accepted the request. |
+
+### Get project metrics {#topgg-get-project-metrics}
+
+Reads the stats top.gg currently holds for a project. Only the fields that fit the platform of the project are filled, the others are empty. Needs an application token of an application that was authorized for this project, or an OAuth access token of that authorization (it expires after 7 days). A project token does not work here. The authorization needs the scope project.metrics.read. top.gg allows 100 requests per second per token in general, and some routes can be stricter. If you go over a limit, top.gg answers with status 429 and blocks the token for one hour, so never run these actions in a tight loop.
+
+**Inputs**
+
+| Name       | Type                                   | Required | Details                                                                                                                                                                                                                                                                      |
+| ---------- | -------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Connection | [Text](../../../value-types.md#STRING) | No       | The top.gg connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                                                                                                       |
+| Project ID | [ID](../../../value-types.md#ID)       | Yes      | The top.gg project ID: the "Project ID" that "Get project stats" returns (with a project token), or the ID from "List granted projects". It is not the Discord ID of the bot or server. "@me" does not work here: with a project token use the actions without a project ID. |
+
+**Outputs**
+
+| Name                  | Type                                            | Details                                                                                                    |
+| --------------------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Server count          | [Whole number](../../../value-types.md#INTEGER) | Discord bot: how many servers your bot is in. May be empty.                                                |
+| Shard count           | [Whole number](../../../value-types.md#INTEGER) | Discord bot: how many shards your bot runs. May be empty.                                                  |
+| User installs         | [Whole number](../../../value-types.md#INTEGER) | Discord bot: how many users added your bot to their own account. May be empty.                             |
+| Member count          | [Whole number](../../../value-types.md#INTEGER) | Discord server: how many members the server has. May be empty.                                             |
+| Online count          | [Whole number](../../../value-types.md#INTEGER) | Discord server: how many members are online. top.gg refuses a number above the member count. May be empty. |
+| Player count          | [Whole number](../../../value-types.md#INTEGER) | Roblox game: how many players are in the game right now. May be empty.                                     |
+| Players online        | [Whole number](../../../value-types.md#INTEGER) | Minecraft server: how many players are online. May be empty.                                               |
+| Player slots          | [Whole number](../../../value-types.md#INTEGER) | Minecraft server: how many players fit on the server. May be empty.                                        |
+| Uptime in seconds     | [Whole number](../../../value-types.md#INTEGER) | Minecraft server: how many seconds the server has been running. May be empty.                              |
+| Tick rate             | [Decimal number](../../../value-types.md#FLOAT) | Minecraft server: the current ticks per second. May be empty.                                              |
+| Average tick duration | [Decimal number](../../../value-types.md#FLOAT) | Minecraft server: the average duration of a tick. May be empty.                                            |
+| World size X          | [Whole number](../../../value-types.md#INTEGER) | Minecraft server: the size of the world along the X axis. May be empty.                                    |
+| World size Y          | [Whole number](../../../value-types.md#INTEGER) | Minecraft server: the size of the world along the Y axis. May be empty.                                    |
+
+### List granted projects {#topgg-list-projects}
+
+Lists the projects your application token may act on, 100 per page. Pass the returned "Cursor" to get the next page while one is returned. A page can be empty while later pages are not. Needs an application token, or an OAuth access token (it lists only the one project of its authorization). A project token does not work here. top.gg allows 100 requests per second per token in general, and some routes can be stricter. If you go over a limit, top.gg answers with status 429 and blocks the token for one hour, so never run these actions in a tight loop.
+
+**Inputs**
+
+| Name       | Type                                   | Required | Details                                                                                                |
+| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------ |
+| Connection | [Text](../../../value-types.md#STRING) | No       | The top.gg connection from the Integrations page that this action uses. Maximum length: 64 characters. |
+| Cursor     | [Text](../../../value-types.md#STRING) | No       | The cursor of the previous page, to get the next one. Leave empty for the first page.                  |
+
+**Outputs**
+
+| Name     | Type                                                                   | Details                                                                           |
+| -------- | ---------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| Projects | List of [top.gg project](../../../value-types.md#topgg-GrantedProject) | The projects of this page.                                                        |
+| Cursor   | [Text](../../../value-types.md#STRING)                                 | Pass this as "Cursor" to get the next page. Empty on the last page. May be empty. |
+
+### List project integrations {#topgg-list-integrations}
+
+Lists the integrations that can be connected to a project and whether each one is connected. Needs an application token of an application that was authorized for this project, or an OAuth access token of that authorization (it expires after 7 days). A project token does not work here. The authorization needs the scope project.integrations.read. top.gg allows 100 requests per second per token in general, and some routes can be stricter. If you go over a limit, top.gg answers with status 429 and blocks the token for one hour, so never run these actions in a tight loop.
+
+**Inputs**
+
+| Name       | Type                                   | Required | Details                                                                                                                                                                                                                                                                      |
+| ---------- | -------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Connection | [Text](../../../value-types.md#STRING) | No       | The top.gg connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                                                                                                       |
+| Project ID | [ID](../../../value-types.md#ID)       | Yes      | The top.gg project ID: the "Project ID" that "Get project stats" returns (with a project token), or the ID from "List granted projects". It is not the Discord ID of the bot or server. "@me" does not work here: with a project token use the actions without a project ID. |
+
+**Outputs**
+
+| Name         | Type                                                                    | Details                          |
+| ------------ | ----------------------------------------------------------------------- | -------------------------------- |
+| Integrations | List of [top.gg integration](../../../value-types.md#topgg-Integration) | The integrations of the project. |
+
+### Connect integration {#topgg-connect-integration}
+
+Connects an approved integration to a project. top.gg runs the handshake with the integration. top.gg refuses it when the integration is already connected, the limit is reached or the handshake fails. Needs an application token of an application that was authorized for this project, or an OAuth access token of that authorization (it expires after 7 days). A project token does not work here. The authorization needs the scope project.integrations.write. top.gg allows 100 requests per second per token in general, and some routes can be stricter. If you go over a limit, top.gg answers with status 429 and blocks the token for one hour, so never run these actions in a tight loop.
+
+**Inputs**
+
+| Name           | Type                                   | Required | Details                                                                                                                                                                                                                                                                      |
+| -------------- | -------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Connection     | [Text](../../../value-types.md#STRING) | No       | The top.gg connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                                                                                                       |
+| Project ID     | [ID](../../../value-types.md#ID)       | Yes      | The top.gg project ID: the "Project ID" that "Get project stats" returns (with a project token), or the ID from "List granted projects". It is not the Discord ID of the bot or server. "@me" does not work here: with a project token use the actions without a project ID. |
+| Integration ID | [ID](../../../value-types.md#ID)       | Yes      | The ID of the integration, from "List project integrations".                                                                                                                                                                                                                 |
+
+**Outputs**
+
+| Name | Type                                      | Details                                |
+| ---- | ----------------------------------------- | -------------------------------------- |
+| Done | [Yes/No](../../../value-types.md#BOOLEAN) | True when top.gg accepted the request. |
+
+### Disconnect integration {#topgg-disconnect-integration}
+
+Destructive: disconnects an integration from a project. top.gg only lets you disconnect integrations your application connected. Needs an application token of an application that was authorized for this project, or an OAuth access token of that authorization (it expires after 7 days). A project token does not work here. The authorization needs the scope project.integrations.write. top.gg allows 100 requests per second per token in general, and some routes can be stricter. If you go over a limit, top.gg answers with status 429 and blocks the token for one hour, so never run these actions in a tight loop.
+
+**Inputs**
+
+| Name           | Type                                   | Required | Details                                                                                                                                                                                                                                                                      |
+| -------------- | -------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Connection     | [Text](../../../value-types.md#STRING) | No       | The top.gg connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                                                                                                       |
+| Project ID     | [ID](../../../value-types.md#ID)       | Yes      | The top.gg project ID: the "Project ID" that "Get project stats" returns (with a project token), or the ID from "List granted projects". It is not the Discord ID of the bot or server. "@me" does not work here: with a project token use the actions without a project ID. |
+| Integration ID | [ID](../../../value-types.md#ID)       | Yes      | The ID of the integration, from "List project integrations".                                                                                                                                                                                                                 |
+
+**Outputs**
+
+| Name | Type                                      | Details                                |
+| ---- | ----------------------------------------- | -------------------------------------- |
+| Done | [Yes/No](../../../value-types.md#BOOLEAN) | True when top.gg accepted the request. |
+
+### List vote webhooks {#topgg-list-webhooks}
+
+Lists the vote webhooks your application created for a project. Webhooks you added in the dashboard are not listed. The signing secret is never part of the list. Needs an application token of an application that was authorized for this project, or an OAuth access token of that authorization (it expires after 7 days). A project token does not work here. The authorization needs the scope project.webhooks.read. top.gg allows 100 requests per second per token in general, and some routes can be stricter. If you go over a limit, top.gg answers with status 429 and blocks the token for one hour, so never run these actions in a tight loop.
+
+**Inputs**
+
+| Name       | Type                                   | Required | Details                                                                                                                                                                                                                                                                      |
+| ---------- | -------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Connection | [Text](../../../value-types.md#STRING) | No       | The top.gg connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                                                                                                       |
+| Project ID | [ID](../../../value-types.md#ID)       | Yes      | The top.gg project ID: the "Project ID" that "Get project stats" returns (with a project token), or the ID from "List granted projects". It is not the Discord ID of the bot or server. "@me" does not work here: with a project token use the actions without a project ID. |
+
+**Outputs**
+
+| Name     | Type                                                            | Details                      |
+| -------- | --------------------------------------------------------------- | ---------------------------- |
+| Webhooks | List of [top.gg webhook](../../../value-types.md#topgg-Webhook) | The webhooks of the project. |
+
+### Create vote webhook {#topgg-create-webhook}
+
+Creates a vote webhook that top.gg sends the votes of a project to. top.gg shows the signing secret only once: store it right away and paste it into the SCNX webhook, and never post it in a channel. top.gg refuses it when the webhook limit is reached. Needs an application token of an application that was authorized for this project, or an OAuth access token of that authorization (it expires after 7 days). A project token does not work here. The authorization needs the scope project.webhooks.write. top.gg allows 100 requests per second per token in general, and some routes can be stricter. If you go over a limit, top.gg answers with status 429 and blocks the token for one hour, so never run these actions in a tight loop.
+
+**Inputs**
+
+| Name       | Type                                   | Required | Details                                                                                                                                                                                                                                                                      |
+| ---------- | -------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Connection | [Text](../../../value-types.md#STRING) | No       | The top.gg connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                                                                                                       |
+| Project ID | [ID](../../../value-types.md#ID)       | Yes      | The top.gg project ID: the "Project ID" that "Get project stats" returns (with a project token), or the ID from "List granted projects". It is not the Discord ID of the bot or server. "@me" does not work here: with a project token use the actions without a project ID. |
+| Label      | [Text](../../../value-types.md#STRING) | Yes      | A name for the webhook, at most 100 characters. Maximum length: 100 characters.                                                                                                                                                                                              |
+| URL        | [Text](../../../value-types.md#STRING) | Yes      | The https address top.gg sends the votes to, at most 2048 characters. Use the URL of your SCNX webhook. Maximum length: 2048 characters.                                                                                                                                     |
+
+**Outputs**
+
+| Name       | Type                                   | Details                                                                                          |
+| ---------- | -------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Webhook ID | [ID](../../../value-types.md#ID)       | The ID of the new webhook.                                                                       |
+| Label      | [Text](../../../value-types.md#STRING) | The name of the webhook.                                                                         |
+| URL        | [URL](../../../value-types.md#URL)     | The address top.gg sends the votes to.                                                           |
+| Secret     | [Text](../../../value-types.md#STRING) | The signing secret. top.gg shows it only once: store it right away and treat it like a password. |
+
+### Delete vote webhook {#topgg-delete-webhook}
+
+Destructive: deletes a vote webhook, so top.gg stops sending those votes. top.gg only lets you delete webhooks your application created. Needs an application token of an application that was authorized for this project, or an OAuth access token of that authorization (it expires after 7 days). A project token does not work here. The authorization needs the scope project.webhooks.write. top.gg allows 100 requests per second per token in general, and some routes can be stricter. If you go over a limit, top.gg answers with status 429 and blocks the token for one hour, so never run these actions in a tight loop.
+
+**Inputs**
+
+| Name       | Type                                   | Required | Details                                                                                                                                                                                                                                                                      |
+| ---------- | -------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Connection | [Text](../../../value-types.md#STRING) | No       | The top.gg connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                                                                                                       |
+| Project ID | [ID](../../../value-types.md#ID)       | Yes      | The top.gg project ID: the "Project ID" that "Get project stats" returns (with a project token), or the ID from "List granted projects". It is not the Discord ID of the bot or server. "@me" does not work here: with a project token use the actions without a project ID. |
+| Webhook ID | [ID](../../../value-types.md#ID)       | Yes      | The ID of the webhook, from "List vote webhooks".                                                                                                                                                                                                                            |
+
+**Outputs**
+
+| Name | Type                                      | Details                                |
+| ---- | ----------------------------------------- | -------------------------------------- |
+| Done | [Yes/No](../../../value-types.md#BOOLEAN) | True when top.gg accepted the request. |
+
+### Rotate webhook secret {#topgg-rotate-webhook-secret}
+
+Destructive: creates a new signing secret for a vote webhook, and the old secret stops working at once, so SCNX rejects the votes until you paste the new secret into the SCNX webhook. top.gg shows the new secret only once: store it right away and never post it in a channel. Needs an application token of an application that was authorized for this project, or an OAuth access token of that authorization (it expires after 7 days). A project token does not work here. The authorization needs the scope project.webhooks.write. top.gg allows 100 requests per second per token in general, and some routes can be stricter. If you go over a limit, top.gg answers with status 429 and blocks the token for one hour, so never run these actions in a tight loop.
+
+**Inputs**
+
+| Name       | Type                                   | Required | Details                                                                                                                                                                                                                                                                      |
+| ---------- | -------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Connection | [Text](../../../value-types.md#STRING) | No       | The top.gg connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                                                                                                       |
+| Project ID | [ID](../../../value-types.md#ID)       | Yes      | The top.gg project ID: the "Project ID" that "Get project stats" returns (with a project token), or the ID from "List granted projects". It is not the Discord ID of the bot or server. "@me" does not work here: with a project token use the actions without a project ID. |
+| Webhook ID | [ID](../../../value-types.md#ID)       | Yes      | The ID of the webhook, from "List vote webhooks".                                                                                                                                                                                                                            |
+
+**Outputs**
+
+| Name   | Type                                   | Details                                                                                              |
+| ------ | -------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Secret | [Text](../../../value-types.md#STRING) | The new signing secret. top.gg shows it only once: store it right away and treat it like a password. |
+
+### Send test vote webhook {#topgg-test-webhook}
+
+Makes top.gg send a test event to a vote webhook, for example to try the SCNX webhook of the "Vote received" trigger. top.gg refuses it when the webhook address rejects the test. Needs an application token of an application that was authorized for this project, or an OAuth access token of that authorization (it expires after 7 days). A project token does not work here. The authorization needs the scope project.webhooks.write. top.gg allows 100 requests per second per token in general, and some routes can be stricter. If you go over a limit, top.gg answers with status 429 and blocks the token for one hour, so never run these actions in a tight loop.
+
+**Inputs**
+
+| Name       | Type                                   | Required | Details                                                                                                                                                                                                                                                                      |
+| ---------- | -------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Connection | [Text](../../../value-types.md#STRING) | No       | The top.gg connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                                                                                                       |
+| Project ID | [ID](../../../value-types.md#ID)       | Yes      | The top.gg project ID: the "Project ID" that "Get project stats" returns (with a project token), or the ID from "List granted projects". It is not the Discord ID of the bot or server. "@me" does not work here: with a project token use the actions without a project ID. |
+| Webhook ID | [ID](../../../value-types.md#ID)       | Yes      | The ID of the webhook, from "List vote webhooks".                                                                                                                                                                                                                            |
+
+**Outputs**
+
+| Name | Type                                      | Details                                |
+| ---- | ----------------------------------------- | -------------------------------------- |
+| Done | [Yes/No](../../../value-types.md#BOOLEAN) | True when top.gg accepted the request. |
+
+### Get project stats by ID {#topgg-get-project-stats-by-id}
+
+Reads the votes, reviews and listing details of a project on top.gg by its project ID. Needs an application token of an application that was authorized for this project, or an OAuth access token of that authorization (it expires after 7 days). A project token does not work here. The authorization needs the scope project.information.read. top.gg answers 404 when the project is not part of the authorization. top.gg allows 100 requests per second per token in general, and some routes can be stricter. If you go over a limit, top.gg answers with status 429 and blocks the token for one hour, so never run these actions in a tight loop.
+
+**Inputs**
+
+| Name       | Type                                   | Required | Details                                                                                                                                                                                                                                                                      |
+| ---------- | -------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Connection | [Text](../../../value-types.md#STRING) | No       | The top.gg connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                                                                                                       |
+| Project ID | [ID](../../../value-types.md#ID)       | Yes      | The top.gg project ID: the "Project ID" that "Get project stats" returns (with a project token), or the ID from "List granted projects". It is not the Discord ID of the bot or server. "@me" does not work here: with a project token use the actions without a project ID. |
+
+**Outputs**
+
+| Name           | Type                                            | Details                                                                                                 |
+| -------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Name           | [Text](../../../value-types.md#STRING)          | The name of your project on top.gg.                                                                     |
+| Votes          | [Whole number](../../../value-types.md#INTEGER) | The votes that count for the ranking right now.                                                         |
+| All-time votes | [Whole number](../../../value-types.md#INTEGER) | Every vote your project ever got.                                                                       |
+| Review score   | [Decimal number](../../../value-types.md#FLOAT) | The average review score. Empty without reviews. May be empty.                                          |
+| Reviews        | [Whole number](../../../value-types.md#INTEGER) | How many reviews your project has. May be empty.                                                        |
+| Project ID     | [ID](../../../value-types.md#ID)                | The top.gg project ID, not the Discord ID. Use it for the actions that take a project ID. May be empty. |
+| Type           | [Text](../../../value-types.md#STRING)          | What the project is: bot, server, game or game_server. May be empty.                                    |
+| Platform       | [Text](../../../value-types.md#STRING)          | The platform of the project, for example discord, roblox or minecraft. May be empty.                    |
+| Headline       | [Text](../../../value-types.md#STRING)          | The short headline of the listing. May be empty.                                                        |
+| Tags           | List of [Text](../../../value-types.md#STRING)  | The tags of the listing, for example fun or economy. May be empty.                                      |
+
+### Update project listing by ID {#topgg-update-project-by-id}
+
+Destructive: overwrites the public headline and page text of your listing on top.gg for each language you give. top.gg does not document whether languages you leave out are kept, and it can show the old text for up to one hour. Give at least one of the two. Needs an application token of an application that was authorized for this project, or an OAuth access token of that authorization (it expires after 7 days). A project token does not work here. The authorization needs the scope project.information.write. top.gg answers 404 when the project is not part of the authorization. top.gg allows 100 requests per second per token in general, and some routes can be stricter. If you go over a limit, top.gg answers with status 429 and blocks the token for one hour, so never run these actions in a tight loop.
+
+**Inputs**
+
+| Name         | Type                                                                                             | Required | Details                                                                                                                                                                                                                                                                      |
+| ------------ | ------------------------------------------------------------------------------------------------ | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Connection   | [Text](../../../value-types.md#STRING)                                                           | No       | The top.gg connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                                                                                                       |
+| Project ID   | [ID](../../../value-types.md#ID)                                                                 | Yes      | The top.gg project ID: the "Project ID" that "Get project stats" returns (with a project token), or the ID from "List granted projects". It is not the Discord ID of the bot or server. "@me" does not work here: with a project token use the actions without a project ID. |
+| Headline     | Lookup table of [Text](../../../value-types.md#STRING) to [Text](../../../value-types.md#STRING) | No       | The headline per language: the key is the language code (en, de, fr, pt, tr, hi, ja, ar, nl, ko, it, es, ru, uk, vi or zh), the value 3 to 140 characters. Maximum length: 140 characters.                                                                                   |
+| Page content | [Any](../../../value-types.md#ANY)                                                               | No       | The page text per language as an object, for example \{"en": "..."\}: the key is the language code, the value is Markdown of 300 to 50,000 characters.                                                                                                                       |
+
+**Outputs**
+
+| Name | Type                                      | Details                                |
+| ---- | ----------------------------------------- | -------------------------------------- |
+| Done | [Yes/No](../../../value-types.md#BOOLEAN) | True when top.gg accepted the request. |
+
+### Get votes by project ID {#topgg-get-recent-votes-by-id}
+
+Gets the votes for your project, oldest first. You get one page of votes as top.gg sends it. Give "Since" for the first page, then pass the returned "Cursor" to get the next page until a page comes back empty. top.gg refuses the request when you give neither. When you give both, top.gg uses the cursor and ignores "Since". Needs an application token of an application that was authorized for this project, or an OAuth access token of that authorization (it expires after 7 days). A project token does not work here. The authorization needs the scope project.votes.read. top.gg answers 404 when the project is not part of the authorization. top.gg allows 100 requests per second per token in general, and some routes can be stricter. If you go over a limit, top.gg answers with status 429 and blocks the token for one hour, so never run these actions in a tight loop.
+
+**Inputs**
+
+| Name       | Type                                              | Required | Details                                                                                                                                                                                                                                                                      |
+| ---------- | ------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Connection | [Text](../../../value-types.md#STRING)            | No       | The top.gg connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                                                                                                       |
+| Project ID | [ID](../../../value-types.md#ID)                  | Yes      | The top.gg project ID: the "Project ID" that "Get project stats" returns (with a project token), or the ID from "List granted projects". It is not the Discord ID of the bot or server. "@me" does not work here: with a project token use the actions without a project ID. |
+| Since      | [Date and time](../../../value-types.md#DATETIME) | No       | Votes cast from this time on, at most one year back. Give this or a cursor.                                                                                                                                                                                                  |
+| Cursor     | [Text](../../../value-types.md#STRING)            | No       | The cursor from the previous page, to continue where it ended. Give this or "Since".                                                                                                                                                                                         |
+
+**Outputs**
+
+| Name   | Type                                                      | Details                                                                            |
+| ------ | --------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Votes  | List of [top.gg vote](../../../value-types.md#topgg-Vote) | The votes of this page, oldest first. An empty list means there are no more votes. |
+| Cursor | [Text](../../../value-types.md#STRING)                    | Pass this as "Cursor" to get the next page. May be empty.                          |
+
+### Check a vote by project ID {#topgg-check-vote-by-id}
+
+Reads the vote of one user for a project. top.gg answers 404 both when the user has no vote that still counts and when the project is not part of the authorization, so this action stops with "not found" in both cases instead of reporting "no vote". Handle that failure yourself, and do not treat it as proof that nobody voted. Needs an application token of an application that was authorized for this project, or an OAuth access token of that authorization (it expires after 7 days). A project token does not work here. The authorization needs the scope project.votes.read. top.gg allows 100 requests per second per token in general, and some routes can be stricter. If you go over a limit, top.gg answers with status 429 and blocks the token for one hour, so never run these actions in a tight loop.
+
+**Inputs**
+
+| Name       | Type                                   | Required | Details                                                                                                                                                                                                                                                                      |
+| ---------- | -------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Connection | [Text](../../../value-types.md#STRING) | No       | The top.gg connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                                                                                                       |
+| Project ID | [ID](../../../value-types.md#ID)       | Yes      | The top.gg project ID: the "Project ID" that "Get project stats" returns (with a project token), or the ID from "List granted projects". It is not the Discord ID of the bot or server. "@me" does not work here: with a project token use the actions without a project ID. |
+| User ID    | [ID](../../../value-types.md#ID)       | Yes      | The ID of the user. Which kind of ID it is depends on "ID kind".                                                                                                                                                                                                             |
+| ID kind    | [Text](../../../value-types.md#STRING) | Yes      | discord if the user ID is a Discord ID, topgg if it is a top.gg user ID. Allowed values: `discord`, `topgg`. Default: `discord`.                                                                                                                                             |
+
+**Outputs**
+
+| Name       | Type                                              | Details                                                                   |
+| ---------- | ------------------------------------------------- | ------------------------------------------------------------------------- |
+| Voted at   | [Date and time](../../../value-types.md#DATETIME) | When the user voted.                                                      |
+| Expires at | [Date and time](../../../value-types.md#DATETIME) | When the vote expires, as top.gg sends it.                                |
+| Weight     | [Whole number](../../../value-types.md#INTEGER)   | How much the vote counts: 2 for weekend votes, otherwise 1. May be empty. |
+
+### Post project stats by ID {#topgg-post-metrics-by-id}
+
+Sends the current stats of a project to top.gg by its project ID. Send only the fields that fit its platform (Discord bot, Discord server, Roblox game or Minecraft server), top.gg refuses the wrong ones. Needs an application token of an application that was authorized for this project, or an OAuth access token of that authorization (it expires after 7 days). A project token does not work here. The authorization needs the scope project.metrics.write. top.gg answers 404 when the project is not part of the authorization. top.gg allows 100 requests per second per token in general, and some routes can be stricter. If you go over a limit, top.gg answers with status 429 and blocks the token for one hour, so never run these actions in a tight loop.
+
+**Inputs**
+
+| Name                  | Type                                            | Required | Details                                                                                                                                                                                                                                                                      |
+| --------------------- | ----------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Connection            | [Text](../../../value-types.md#STRING)          | No       | The top.gg connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                                                                                                       |
+| Project ID            | [ID](../../../value-types.md#ID)                | Yes      | The top.gg project ID: the "Project ID" that "Get project stats" returns (with a project token), or the ID from "List granted projects". It is not the Discord ID of the bot or server. "@me" does not work here: with a project token use the actions without a project ID. |
+| Server count          | [Whole number](../../../value-types.md#INTEGER) | No       | Discord bot: how many servers your bot is in. Minimum: 0.                                                                                                                                                                                                                    |
+| Shard count           | [Whole number](../../../value-types.md#INTEGER) | No       | Discord bot: how many shards your bot runs. Minimum: 0.                                                                                                                                                                                                                      |
+| User installs         | [Whole number](../../../value-types.md#INTEGER) | No       | Discord bot: how many users added your bot to their own account. Minimum: 0.                                                                                                                                                                                                 |
+| Member count          | [Whole number](../../../value-types.md#INTEGER) | No       | Discord server: how many members the server has. Minimum: 0.                                                                                                                                                                                                                 |
+| Online count          | [Whole number](../../../value-types.md#INTEGER) | No       | Discord server: how many members are online. top.gg refuses a number above the member count. Minimum: 0.                                                                                                                                                                     |
+| Player count          | [Whole number](../../../value-types.md#INTEGER) | No       | Roblox game: how many players are in the game right now. Minimum: 0.                                                                                                                                                                                                         |
+| Players online        | [Whole number](../../../value-types.md#INTEGER) | No       | Minecraft server: how many players are online. Minimum: 0.                                                                                                                                                                                                                   |
+| Player slots          | [Whole number](../../../value-types.md#INTEGER) | No       | Minecraft server: how many players fit on the server. Minimum: 0.                                                                                                                                                                                                            |
+| Uptime in seconds     | [Whole number](../../../value-types.md#INTEGER) | No       | Minecraft server: how many seconds the server has been running. Minimum: 0.                                                                                                                                                                                                  |
+| Tick rate             | [Decimal number](../../../value-types.md#FLOAT) | No       | Minecraft server: the current ticks per second.                                                                                                                                                                                                                              |
+| Average tick duration | [Decimal number](../../../value-types.md#FLOAT) | No       | Minecraft server: the average duration of a tick.                                                                                                                                                                                                                            |
+| World size X          | [Whole number](../../../value-types.md#INTEGER) | No       | Minecraft server: the size of the world along the X axis. Minimum: 0.                                                                                                                                                                                                        |
+| World size Y          | [Whole number](../../../value-types.md#INTEGER) | No       | Minecraft server: the size of the world along the Y axis. Minimum: 0.                                                                                                                                                                                                        |
+
+**Outputs**
+
+| Name | Type                                      | Details                                |
+| ---- | ----------------------------------------- | -------------------------------------- |
+| Done | [Yes/No](../../../value-types.md#BOOLEAN) | True when top.gg accepted the request. |
+
+### Post project stats in bulk by ID {#topgg-post-metrics-batch-by-id}
+
+Sends up to 100 stats samples of a project at once by its project ID, each with an optional time of its own. top.gg stops at the first invalid entry and refuses fields that do not fit the platform. Needs an application token of an application that was authorized for this project, or an OAuth access token of that authorization (it expires after 7 days). A project token does not work here. The authorization needs the scope project.metrics.write. top.gg answers 404 when the project is not part of the authorization. top.gg allows 100 requests per second per token in general, and some routes can be stricter. If you go over a limit, top.gg answers with status 429 and blocks the token for one hour, so never run these actions in a tight loop.
+
+**Inputs**
+
+| Name       | Type                                   | Required | Details                                                                                                                                                                                                                                                                                |
+| ---------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Connection | [Text](../../../value-types.md#STRING) | No       | The top.gg connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                                                                                                                 |
+| Project ID | [ID](../../../value-types.md#ID)       | Yes      | The top.gg project ID: the "Project ID" that "Get project stats" returns (with a project token), or the ID from "List granted projects". It is not the Discord ID of the bot or server. "@me" does not work here: with a project token use the actions without a project ID.           |
+| Samples    | [Any](../../../value-types.md#ANY)     | Yes      | A list of 1 to 100 entries like \{"metrics": \{"server_count": 120\}, "timestamp": "2026-01-01T12:00:00Z"\}. The metrics use top.gg field names such as server_count, shard_count, member_count or player_count. The timestamp is optional and may be at most 5 minutes in the future. |
+
+**Outputs**
+
+| Name | Type                                      | Details                                |
+| ---- | ----------------------------------------- | -------------------------------------- |
+| Done | [Yes/No](../../../value-types.md#BOOLEAN) | True when top.gg accepted the request. |
+
+### Post project announcement by ID {#topgg-create-announcement-by-id}
+
+Posts a public announcement on the page of your project on top.gg. top.gg allows one announcement per project every 4 hours and answers 429 when you post sooner. The announcement is attributed to the user whose authorization granted the scope. Needs an application token of an application that was authorized for this project, or an OAuth access token of that authorization (it expires after 7 days). A project token does not work here. The authorization needs the scope project.announcements.write. top.gg answers 404 when the project is not part of the authorization. top.gg allows 100 requests per second per token in general, and some routes can be stricter. If you go over a limit, top.gg answers with status 429 and blocks the token for one hour, so never run these actions in a tight loop.
+
+**Inputs**
+
+| Name       | Type                                   | Required | Details                                                                                                                                                                                                                                                                      |
+| ---------- | -------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Connection | [Text](../../../value-types.md#STRING) | No       | The top.gg connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                                                                                                       |
+| Project ID | [ID](../../../value-types.md#ID)       | Yes      | The top.gg project ID: the "Project ID" that "Get project stats" returns (with a project token), or the ID from "List granted projects". It is not the Discord ID of the bot or server. "@me" does not work here: with a project token use the actions without a project ID. |
+| Title      | [Text](../../../value-types.md#STRING) | Yes      | The title, 3 to 100 characters. Length: 3 to 100 characters.                                                                                                                                                                                                                 |
+| Content    | [Text](../../../value-types.md#STRING) | Yes      | The text, 10 to 2,000 characters. Length: 10 to 2000 characters.                                                                                                                                                                                                             |
+| Category   | [Text](../../../value-types.md#STRING) | No       | announcement (the default), event or new_feature. Allowed values: `announcement`, `event`, `new_feature`.                                                                                                                                                                    |
+
+**Outputs**
+
+| Name      | Type                                              | Details                                                         |
+| --------- | ------------------------------------------------- | --------------------------------------------------------------- |
+| Title     | [Text](../../../value-types.md#STRING)            | The title of the announcement.                                  |
+| Content   | [Text](../../../value-types.md#STRING)            | The text of the announcement.                                   |
+| Category  | [Text](../../../value-types.md#STRING)            | The category: announcement, event or new_feature. May be empty. |
+| Posted at | [Date and time](../../../value-types.md#DATETIME) | When the announcement was posted. May be empty.                 |
+
+### Replace project commands by ID {#topgg-replace-commands-by-id}
+
+Destructive: replaces the whole list of slash commands shown on the page of your Discord bot on top.gg. Every command that is not in your list is removed, and an empty list removes all of them. Only works for Discord bot projects. Needs an application token of an application that was authorized for this project, or an OAuth access token of that authorization (it expires after 7 days). A project token does not work here. The authorization needs the scope project.information.write. top.gg answers 404 when the project is not part of the authorization. top.gg allows 100 requests per second per token in general, and some routes can be stricter. If you go over a limit, top.gg answers with status 429 and blocks the token for one hour, so never run these actions in a tight loop.
+
+**Inputs**
+
+| Name       | Type                                   | Required | Details                                                                                                                                                                                                                                                                                                                                                |
+| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Connection | [Text](../../../value-types.md#STRING) | No       | The top.gg connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                                                                                                                                                                                 |
+| Project ID | [ID](../../../value-types.md#ID)       | Yes      | The top.gg project ID: the "Project ID" that "Get project stats" returns (with a project token), or the ID from "List granted projects". It is not the Discord ID of the bot or server. "@me" does not work here: with a project token use the actions without a project ID.                                                                           |
+| Commands   | [Any](../../../value-types.md#ANY)     | Yes      | The complete list of commands as a list of objects, for example [\{"name": "ping", "description": "Replies with Pong!"\}], in the structure of Discord application commands. Each command needs an English entry, and other languages go into name_localizations and description_localizations. An empty list [] removes all commands. At most 64 KiB. |
+
+**Outputs**
+
+| Name | Type                                      | Details                                |
+| ---- | ----------------------------------------- | -------------------------------------- |
+| Done | [Yes/No](../../../value-types.md#BOOLEAN) | True when top.gg accepted the request. |

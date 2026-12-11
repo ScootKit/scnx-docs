@@ -17,10 +17,10 @@ Benötigte Berechtigungen: Kanal anzeigen, Nachrichten senden.
 
 **Eingaben**
 
-| Name      | Typ                                                          | Pflicht | Details                                    |
-| --------- | ------------------------------------------------------------ | ------- | ------------------------------------------ |
-| Kanal     | [Textkanal](../../../value-types.md#GUILD_TEXT_CHANNEL)      | Ja      | Kanal, in den die Nachricht gesendet wird. |
-| Nachricht | [Nachrichteninhalt](../../../value-types.md#MESSAGE_CONTENT) | Ja      | Inhalt der Nachricht.                      |
+| Name      | Typ                                                                  | Pflicht | Details                                    |
+| --------- | -------------------------------------------------------------------- | ------- | ------------------------------------------ |
+| Kanal     | [Textkanal oder Thread](../../../value-types.md#MESSAGEABLE_CHANNEL) | Ja      | Kanal, in den die Nachricht gesendet wird. |
+| Nachricht | [Nachrichteninhalt](../../../value-types.md#MESSAGE_CONTENT)         | Ja      | Inhalt der Nachricht.                      |
 
 **Ausgaben**
 
@@ -38,8 +38,8 @@ Benötigte Berechtigungen: Kanal anzeigen, Nachrichten senden.
 
 | Name                     | Typ                                                                    | Pflicht | Details                                                                                                                                                                                                                                                                                        |
 | ------------------------ | ---------------------------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Kanal                    | [Textkanal](../../../value-types.md#GUILD_TEXT_CHANNEL)                | Ja      | Kanal, in den die paginierte Nachricht gesendet wird.                                                                                                                                                                                                                                          |
-| Seiten                   | Liste von [Nachrichteninhalt](../../../value-types.md#MESSAGE_CONTENT) | Ja      | Die Liste der Seiten (Nachrichteninhalte), durch die geblättert werden soll, z. B. erstellt mit „Nachrichtenseiten erstellen" und „Nachrichtenseite hinzufügen". Maximal 100. Höchstens 100 Einträge.                                                                                          |
+| Kanal                    | [Textkanal oder Thread](../../../value-types.md#MESSAGEABLE_CHANNEL)   | Ja      | Kanal, in den die paginierte Nachricht gesendet wird.                                                                                                                                                                                                                                          |
+| Seiten                   | Liste von [Nachrichteninhalt](../../../value-types.md#MESSAGE_CONTENT) | Ja      | Die Liste der Seiten (Nachrichteninhalte), durch die geblättert werden soll, z. B. erstellt mit „Nachrichtenseiten erstellen“ und „Nachrichtenseite hinzufügen“. Maximal 100. Höchstens 100 Einträge.                                                                                          |
 | Auf Benutzer beschränken | [Benutzer](../../../value-types.md#DISCORD_USER)                       | Nein    | Standardmäßig kann nur der Benutzer, der den Flow ausgelöst hat, durch die Nachricht blättern. Setze hier einen Benutzer, um das Blättern stattdessen auf eine andere Person zu beschränken. Bei Flows ohne auslösenden Benutzer (z. B. geplante oder automatische Flows) kann jeder blättern. |
 | Zeitlimit                | [Dauer](../../../value-types.md#DURATION)                              | Nein    | Wie lange die Buttons aktiv bleiben, bevor die paginierte Nachricht abläuft. Standard sind 24 Stunden; maximal 7 Tage. Wert: 60000 bis 604800000.                                                                                                                                              |
 
@@ -134,12 +134,12 @@ Benötigte Berechtigungen: Nachrichten verwalten.
 
 **Eingaben**
 
-| Name                     | Typ                                                     | Pflicht | Details                                                                                                               |
-| ------------------------ | ------------------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------- |
-| Kanal                    | [Textkanal](../../../value-types.md#GUILD_TEXT_CHANNEL) | Ja      | Kanal, in dem Nachrichten gelöscht werden.                                                                            |
-| Anzahl                   | [Ganzzahl](../../../value-types.md#INTEGER)             | Nein    | Anzahl der letzten Nachrichten, die gelöscht werden (2-100). Wert: 2 bis 100. Nur eines davon verwenden: Nachrichten. |
-| Nachrichten              | Liste von [Nachricht](../../../value-types.md#MESSAGE)  | Nein    | Bestimmte Nachrichten, die gelöscht werden (1-100). Einträge: 1 bis 100. Nur eines davon verwenden: Anzahl.           |
-| Alte Nachrichten filtern | [Ja/Nein](../../../value-types.md#BOOLEAN)              | Nein    | Überspringt Nachrichten, die älter als 14 Tage sind, statt einen Fehler auszulösen. Standard: Ja.                     |
+| Name                     | Typ                                                                  | Pflicht | Details                                                                                                               |
+| ------------------------ | -------------------------------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------- |
+| Kanal                    | [Textkanal oder Thread](../../../value-types.md#MESSAGEABLE_CHANNEL) | Ja      | Kanal, in dem Nachrichten gelöscht werden.                                                                            |
+| Anzahl                   | [Ganzzahl](../../../value-types.md#INTEGER)                          | Nein    | Anzahl der letzten Nachrichten, die gelöscht werden (2-100). Wert: 2 bis 100. Nur eines davon verwenden: Nachrichten. |
+| Nachrichten              | Liste von [Nachricht](../../../value-types.md#MESSAGE)               | Nein    | Bestimmte Nachrichten, die gelöscht werden (1-100). Einträge: 1 bis 100. Nur eines davon verwenden: Anzahl.           |
+| Alte Nachrichten filtern | [Ja/Nein](../../../value-types.md#BOOLEAN)                           | Nein    | Überspringt Nachrichten, die älter als 14 Tage sind, statt einen Fehler auszulösen. Standard: Ja.                     |
 
 **Ausgaben**
 
@@ -155,13 +155,13 @@ Benötigte Berechtigungen: Kanal anzeigen, Nachrichtenverlauf lesen.
 
 **Eingaben**
 
-| Name  | Typ                                                     | Pflicht | Details                                                                                       |
-| ----- | ------------------------------------------------------- | ------- | --------------------------------------------------------------------------------------------- |
-| Kanal | [Textkanal](../../../value-types.md#GUILD_TEXT_CHANNEL) | Ja      | Kanal, aus dem Nachrichten gelesen werden.                                                    |
-| Limit | [Ganzzahl](../../../value-types.md#INTEGER)             | Nein    | Wie viele Nachrichten abgerufen werden (1-100). Wert: 1 bis 100. Standard: `50`.              |
-| Vor   | [Nachricht](../../../value-types.md#MESSAGE)            | Nein    | Ruft Nachrichten ab, die älter als diese Nachricht sind. Nur eines davon verwenden: Nach, Um. |
-| Nach  | [Nachricht](../../../value-types.md#MESSAGE)            | Nein    | Ruft Nachrichten ab, die neuer als diese Nachricht sind. Nur eines davon verwenden: Vor, Um.  |
-| Um    | [Nachricht](../../../value-types.md#MESSAGE)            | Nein    | Ruft Nachrichten rund um diese Nachricht ab. Nur eines davon verwenden: Vor, Nach.            |
+| Name  | Typ                                                                  | Pflicht | Details                                                                                       |
+| ----- | -------------------------------------------------------------------- | ------- | --------------------------------------------------------------------------------------------- |
+| Kanal | [Textkanal oder Thread](../../../value-types.md#MESSAGEABLE_CHANNEL) | Ja      | Kanal, aus dem Nachrichten gelesen werden.                                                    |
+| Limit | [Ganzzahl](../../../value-types.md#INTEGER)                          | Nein    | Wie viele Nachrichten abgerufen werden (1-100). Wert: 1 bis 100. Standard: `50`.              |
+| Vor   | [Nachricht](../../../value-types.md#MESSAGE)                         | Nein    | Ruft Nachrichten ab, die älter als diese Nachricht sind. Nur eines davon verwenden: Nach, Um. |
+| Nach  | [Nachricht](../../../value-types.md#MESSAGE)                         | Nein    | Ruft Nachrichten ab, die neuer als diese Nachricht sind. Nur eines davon verwenden: Vor, Um.  |
+| Um    | [Nachricht](../../../value-types.md#MESSAGE)                         | Nein    | Ruft Nachrichten rund um diese Nachricht ab. Nur eines davon verwenden: Vor, Nach.            |
 
 **Ausgaben**
 
@@ -177,11 +177,11 @@ Benötigte Berechtigungen: Kanal anzeigen, Nachrichtenverlauf lesen.
 
 **Eingaben**
 
-| Name                     | Typ                                                     | Pflicht | Details                                                                    |
-| ------------------------ | ------------------------------------------------------- | ------- | -------------------------------------------------------------------------- |
-| Kanal                    | [Textkanal](../../../value-types.md#GUILD_TEXT_CHANNEL) | Ja      | Kanal, zu dem die Nachricht gehört.                                        |
-| Nachrichten-ID           | [Discord-ID](../../../value-types.md#SNOWFLAKE)         | Ja      | ID der Nachricht, die abgerufen wird.                                      |
-| Aktualisierung erzwingen | [Ja/Nein](../../../value-types.md#BOOLEAN)              | Nein    | Umgeht den Cache und fordert frische Daten von Discord an. Standard: Nein. |
+| Name                     | Typ                                                                  | Pflicht | Details                                                                    |
+| ------------------------ | -------------------------------------------------------------------- | ------- | -------------------------------------------------------------------------- |
+| Kanal                    | [Textkanal oder Thread](../../../value-types.md#MESSAGEABLE_CHANNEL) | Ja      | Kanal, zu dem die Nachricht gehört.                                        |
+| Nachrichten-ID           | [Discord-ID](../../../value-types.md#SNOWFLAKE)                      | Ja      | ID der Nachricht, die abgerufen wird.                                      |
+| Aktualisierung erzwingen | [Ja/Nein](../../../value-types.md#BOOLEAN)                           | Nein    | Umgeht den Cache und fordert frische Daten von Discord an. Standard: Nein. |
 
 **Ausgaben**
 
@@ -197,9 +197,9 @@ Benötigte Berechtigungen: Kanal anzeigen, Nachrichtenverlauf lesen.
 
 **Eingaben**
 
-| Name  | Typ                                                     | Pflicht | Details                     |
-| ----- | ------------------------------------------------------- | ------- | --------------------------- |
-| Kanal | [Textkanal](../../../value-types.md#GUILD_TEXT_CHANNEL) | Ja      | Kanal, der untersucht wird. |
+| Name  | Typ                                                                  | Pflicht | Details                     |
+| ----- | -------------------------------------------------------------------- | ------- | --------------------------- |
+| Kanal | [Textkanal oder Thread](../../../value-types.md#MESSAGEABLE_CHANNEL) | Ja      | Kanal, der untersucht wird. |
 
 **Ausgaben**
 
@@ -303,7 +303,7 @@ Benötigte Berechtigungen: Nachrichten senden.
 
 ### Nachrichtenreferenz abrufen {#fetch-message-reference}
 
-Gibt die Nachricht zurück, auf die eine andere Nachricht antwortete oder verwies, falls vorhanden.
+Gibt die Nachricht zurück, auf die eine andere Nachricht antwortete oder verwies, falls vorhanden. Eine weitergeleitete oder gecrosspostete Nachricht aus einem anderen Server ergibt einen leeren Wert.
 
 Benötigte Berechtigungen: Nachrichtenverlauf lesen.
 

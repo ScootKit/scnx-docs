@@ -15,11 +15,11 @@ Pauses the flow until a message matching one of your answer branches is sent in 
 
 **Inputs**
 
-| Name             | Type                                                       | Required | Details                                                                                                                            |
-| ---------------- | ---------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| Channel          | [Text channel](../../../value-types.md#GUILD_TEXT_CHANNEL) | Yes      | The channel to watch for a reply.                                                                                                  |
-| Timeout          | [Duration](../../../value-types.md#DURATION)               | Yes      | How long to wait for a message (5 seconds up to the 30-day cap; default 10 minutes). Value: 5000 to 2592000000. Default: `600000`. |
-| Restrict to user | [User](../../../value-types.md#DISCORD_USER)               | No       | Only messages from this user are considered; everyone else is ignored.                                                             |
+| Name             | Type                                                                  | Required | Details                                                                                                                            |
+| ---------------- | --------------------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Channel          | [Text channel or thread](../../../value-types.md#MESSAGEABLE_CHANNEL) | Yes      | The channel to watch for a reply.                                                                                                  |
+| Timeout          | [Duration](../../../value-types.md#DURATION)                          | Yes      | How long to wait for a message (5 seconds up to the 30-day cap; default 10 minutes). Value: 5000 to 2592000000. Default: `600000`. |
+| Restrict to user | [User](../../../value-types.md#DISCORD_USER)                          | No       | Only messages from this user are considered; everyone else is ignored.                                                             |
 
 **Branches**
 

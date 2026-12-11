@@ -1,5 +1,5 @@
 ---
-sidebar_position: 6
+sidebar_position: 8
 title: "Zeitplan und Abos"
 sidebar_label: "Zeitplan und Abos"
 description: "Führe Flows nach einem wiederkehrenden Zeitplan aus oder wenn ein Abo deiner Anwendung erstellt, geändert oder gelöscht wird."

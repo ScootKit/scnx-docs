@@ -1,5 +1,5 @@
 ---
-sidebar_position: 11
+sidebar_position: 13
 title: "Custom Commands: data storage actions"
 sidebar_label: "Data storage"
 description: "Reference for the data storage actions in Custom Commands: stored values, numbers, lists and lookup tables, shape values, leaderboards and cooldowns."

@@ -185,7 +185,7 @@ Rendert eine kompakte einzeilige Trendgrafik aus einer Zahlenreihe mit der Rampe
 
 ### Nachrichtenseiten erstellen {#create-message-pages}
 
-Erstellt eine leere Seitenliste, die du mit „Nachrichtenseite hinzufügen" füllst und dann an einen paginierten Sender übergibst.
+Erstellt eine leere Seitenliste, die du mit „Nachrichtenseite hinzufügen“ füllst und dann an einen paginierten Sender übergibst.
 
 **Ausgaben**
 

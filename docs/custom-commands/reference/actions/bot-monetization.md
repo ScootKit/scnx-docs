@@ -1,5 +1,5 @@
 ---
-sidebar_position: 6
+sidebar_position: 8
 title: "Custom Commands: monetization actions"
 sidebar_label: "Monetization"
 description: "Lists the actions for the bot's SKUs, entitlements and subscriptions: fetch them, create or delete a test entitlement and consume a one-time entitlement."
@@ -37,7 +37,7 @@ Fetches a single SKU by ID.
 
 ### Fetch application entitlements {#fetch-application-entitlements}
 
-Fetches entitlements for the application, optionally filtered by user, SKU, or server.
+Fetches entitlements for the application, optionally filtered by user, SKU, or server. Only user entitlements and entitlements of this server are returned.
 
 **Inputs**
 

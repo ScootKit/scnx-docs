@@ -88,15 +88,66 @@ Unter **Layout bearbeiten** legst du fest, welche Einstellungen das Modul anbiet
 1. Klicke auf **Seite hinzufügen**, um eine Seite mit Einstellungen hinzuzufügen. Größere Module können ihre Einstellungen auf mehrere Seiten aufteilen.
 2. Klicke auf **Option hinzufügen** und fülle sie aus:
    - **Name**: was Admins sehen. Die **ID** wird aus dem Namen erzeugt und **kann später nicht geändert werden**, weil Flows über sie auf die Einstellung verweisen.
-   - **Typ**: zum Beispiel **Text**, **Ganze Zahl**, **Ja/Nein**, **Zeitdauer**, **Textkanal**, **Rolle**, **Benutzer**, **Nachricht** oder eine Liste aus Texten, Zahlen, Kanälen, Rollen oder Benutzern.
+   - **Typ**: zum Beispiel **Text**, **Ganze Zahl**, **Ja/Nein**, **Zeitdauer**, **Textkanal**, **Rolle**, **Benutzer**, **Nachricht**, **Datum**, **Uhrzeit**, **Datum & Uhrzeit**, **Dropdown** oder eine Liste aus Texten, Zahlen, Kanälen, Rollen oder Benutzern. Siehe [Einstellungstypen](#setting-types).
    - **Beschreibung**: ein kurzer Hilfetext für Admins.
    - **Optional** oder **Erforderlich**, ein **Standardwert** für einfache Typen und **Grenzwerte** wie ein Minimum und Maximum.
+   - Für eine Einstellung, die nur manchmal wichtig ist, eine Bedingung, die sie anzeigt oder verpflichtend macht. Siehe [Eine Einstellung nur manchmal anzeigen oder verlangen](#conditions).
 3. Füge bei Einstellungen vom Typ **Nachricht** **Parameter** hinzu: `%placeholder%`-Namen, die Admins in ihrer Nachricht verwenden können und die deine Flows beim Senden ausfüllen. Siehe das [zweite Beispiel](#example-message) unten.
 4. Klicke auf **Speichern**.
 
 Zum Umsortieren nutzt du die Pfeile oder ziehst. **Option auf eine andere Seite verschieben** verschiebt eine Einstellung, ohne ihre ID zu ändern, sodass jeder Flow, der sie nutzt, weiter funktioniert.
 
 Wenn deine Änderung Flows kaputt machen würde, zum Beispiel weil du eine Einstellung gelöscht hast, die ein Flow nutzt, oder ihren Typ geändert hast, siehst du "Flows würden nicht mehr funktionieren" mit einer Liste davon. **Trotzdem speichern** speichert die Änderung, und diese Flows bleiben aus, bis du sie reparierst. **Abbrechen** lässt deine Änderung ungespeichert, sodass du die Flows vorher mit **Flow in neuem Tab öffnen** öffnen kannst.
+
+### Einstellungstypen {#setting-types}
+
+Neben den alltäglichen Typen bietet die **Typ**-Liste einige für Datum, Uhrzeit und feste Auswahlmöglichkeiten.
+
+| Typ                                         | Was Admins unter **Konfigurieren** sehen                                      | Was deine Flows lesen                                                    |
+| ------------------------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| **Datum**                                   | Eine Datumsauswahl.                                                           | Einfacher Text wie `2026-12-24`.                                         |
+| **Uhrzeit**                                 | Eine 24-Stunden-Eingabe, zum Beispiel 18:30.                                  | Einfacher Text wie `18:30`.                                              |
+| **Datum & Uhrzeit**                         | Eine Eingabe für Datum und Uhrzeit in der Zeitzone des Browsers des Admins.   | Einfacher Text mit dem Zeitpunkt in UTC, wie `2026-12-24T17:30:00.000Z`. |
+| **Dropdown**                                | Ein Menü mit deinen Auswahlmöglichkeiten, eine kann gewählt werden.           | Der gespeicherte Wert der gewählten Möglichkeit, als Text.               |
+| **Dropdown, Mehrfachauswahl**               | Dasselbe Menü, aber es können mehrere Möglichkeiten gewählt werden.           | Eine Liste der gespeicherten Werte, als Liste aus Text.                  |
+| Eine Auswahlliste (unter **Auswahllisten**) | Ein Menü mit den Werten einer Auswahlliste. Eine Liste davon erlaubt mehrere. | Der gewählte Wert, als Text.                                             |
+
+Datum, Uhrzeit und Datum mit Uhrzeit sind einzelne Werte. Listen davon bietet der Editor nicht an.
+
+Weil Flows diese Typen als einfachen Text lesen, kannst du sie überall verwenden, wo eine Texteingabe sie annimmt, zum Beispiel in einer Nachricht. Ein Wert vom Typ **Datum & Uhrzeit** wird in UTC gespeichert. Ein Flow, der ihn Mitgliedern zeigt, sollte ihn daher formatieren, zum Beispiel als Discord-Zeitstempel, statt den Text einzufügen.
+
+#### Dropdown mit eigenen Auswahlmöglichkeiten {#dropdown}
+
+Wähle als **Typ** **Dropdown** (eine Auswahl) oder **Dropdown, Mehrfachauswahl** (mehrere Auswahlen). Unter dem Typ listet der Bereich **Optionen** die Auswahlmöglichkeiten auf:
+
+- **Beschriftung (für Admins sichtbar)** ist das, was Admins im Menü sehen. Sie ist optional: Ohne Beschriftung sehen Admins den Wert. Eine Beschriftung kannst du jederzeit ändern, und sie kann übersetzt werden.
+- **Wert (wird gespeichert)** wird gespeichert und von deinen Flows und Bedingungen gelesen. Jeder Wert muss sich von den anderen unterscheiden.
+- Klicke auf **Option hinzufügen** für eine weitere Möglichkeit. Ein Dropdown braucht mindestens 1 Möglichkeit und kann bis zu 250 haben. Werte und Beschriftungen dürfen bis zu 100 Zeichen lang sein.
+- Als **Standardwert** ist nur eine der Möglichkeiten erlaubt. Füge zuerst die Möglichkeiten hinzu und wähle ihn dann aus.
+
+Wenn du den Wert einer Möglichkeit änderst oder eine Möglichkeit entfernst, wird die Auswahl jedes Servers gelöscht, der sie gewählt hatte, und er muss neu wählen. Der Editor weist dich vor dem Speichern darauf hin. Nur eine Beschriftung zu ändern ist unbedenklich. Eine Möglichkeit, die in einer Bedingung verwendet wird, kann erst entfernt oder geändert werden, wenn du diese Bedingung angepasst hast.
+
+Wenn du dieselben Auswahlmöglichkeiten in mehreren Einstellungen nutzen willst, lege stattdessen auf der Seite **Server-Speicher** eine **Auswahlliste** an, siehe [Datenspeicher](/de/docs/custom-commands/storage#declare). Deine Auswahllisten erscheinen dann in der **Typ**-Liste unter **Auswahllisten**.
+
+#### Eine Einstellung nur manchmal anzeigen oder verlangen {#conditions}
+
+Eine lange Einstellungsseite wird unübersichtlich, wenn sie Einstellungen zeigt, die gerade keine Rolle spielen. Mit einer Bedingung hängt eine Einstellung von einer anderen Einstellung desselben Moduls ab, auf einer beliebigen Seite. Öffne eine Einstellung mit **Option bearbeiten** und nutze:
+
+- **Sichtbarkeit**, "Diese Einstellung nur anzeigen, wenn ...": Die Einstellung erscheint unter **Konfigurieren** nur, solange die Bedingung zutrifft.
+- **Verpflichtend, wenn**, "Diese Einstellung nur verpflichtend machen, wenn ...": Die Einstellung darf leer bleiben, solange die Bedingung nicht zutrifft.
+
+Klicke auf **Bedingung hinzufügen**, wähle eine **Einstellung**, eine **Bedingung** und, wo nötig, einen **Wert**. Die Vergleiche sind **ist an**, **ist aus**, **ist gesetzt**, **ist leer**, **ist gleich**, **ist ungleich**, **ist eines von**, **ist keines von**, **ist größer als**, **ist kleiner als** und **enthält**. **Weitere Bedingung hinzufügen** ergänzt eine Zeile, und **Verknüpfung der Bedingungen** legt fest, ob **alle davon zutreffen** oder **mindestens eine davon zutrifft**. Eine Einstellung mit Bedingung zeigt das Label **Bedingt**.
+
+Gut zu wissen:
+
+- Eine ausgeblendete Einstellung ist nie verpflichtend, und Admins können auch ohne sie speichern.
+- Das Ausblenden löscht den Wert nicht. Was ein Admin vorher gespeichert hat, bleibt erhalten, und deine Flows lesen es weiterhin. Soll ein Flow eine ausgeblendete Einstellung ignorieren, lass ihn zuerst die steuernde Einstellung prüfen.
+- Bedingungen, die auf eine nicht mehr vorhandene Einstellung, auf sich selbst oder in einer Schleife aufeinander verweisen, werden ignoriert, die Einstellung wird dann einfach angezeigt. Der Editor listet sie unter "Einige Bedingungen werden ignoriert".
+- Wenn du eine Einstellung löschst, die andere Einstellungen in einer Bedingung verwenden, warnt dich der Editor, welche betroffen sind.
+
+#### Die neuen Typen in geteilten Modulen {#new-types-requirements}
+
+Einstellungen vom Typ Datum, Uhrzeit, Dropdown und mit Bedingungen brauchen einen aktuellen Bot. Der Editor bietet sie nur an, wenn dein Bot sie unterstützt, und das Modul vermerkt beim Speichern selbst, dass es sie nutzt. Ein Server mit einem zu alten Bot lehnt so ein Modul ab, statt es falsch zu lesen. Bitte dort die Admins, ihren Bot zu aktualisieren, falls die Installation fehlschlägt. Siehe [Teilen & der Marktplatz](/de/docs/custom-commands/sharing).
 
 ### Die Einstellungen ausfüllen {#config-values}
 
@@ -141,6 +192,16 @@ Aufbauend auf dem Beispiel oben lässt du Admins den Willkommenstext selbst schr
 6. Speichere. Wenn jemand beitritt, wird `%member%` zu seiner Erwähnung.
 
 Wenn ein Admin das `%name%` eines Parameters aus der Nachricht entfernt, geht nichts kaputt: Der Wert wird einfach nicht angezeigt. Wenn du den Parameter aus dem Layout löschst, zeigt der sendende Schritt "Diese Nachricht deklariert ihn nicht mehr". Entferne dort die übrig gebliebene Zeile.
+
+## Beispiel: eine Einstellung, die nur bei Bedarf erscheint {#example-conditions}
+
+Aufbauend auf dem Willkommens-Modul lässt du Admins wählen, wie Mitglieder begrüßt werden, und fragst nur dann nach einer Rolle, wenn sie gebraucht wird.
+
+1. Füge unter **Layout bearbeiten** eine Option "Begrüßungsart" hinzu. Setze den **Typ** auf **Dropdown**. Klicke unter **Optionen** auf **Option hinzufügen** und gib die Beschriftung "Nachricht im Kanal" mit dem Wert `channel` ein, dann "Rolle vergeben" mit dem Wert `role`. Wähle `channel` als **Standardwert**.
+2. Füge eine Option "Willkommensrolle" mit dem **Typ** **Rolle** hinzu. Öffne ihren Bereich **Verpflichtend, wenn**, klicke auf **Bedingung hinzufügen**, wähle die Einstellung "Begrüßungsart", die Bedingung **ist gleich** und den Wert "Rolle vergeben".
+3. Öffne bei "Willkommensrolle" auch **Sichtbarkeit** und nutze dieselbe Bedingung, damit die Einstellung nur erscheint, wenn sie wichtig ist. Speichere das Layout.
+4. Unter **Konfigurieren** ist "Willkommensrolle" ausgeblendet, solange "Begrüßungsart" auf "Nachricht im Kanal" steht. Stelle sie auf "Rolle vergeben", dann erscheint die Rollen-Einstellung, und sie muss ausgefüllt sein, bevor du speichern kannst.
+5. Lies im Flow "Begrüßungsart" und "Willkommensrolle" in der Werteauswahl unter **Moduleinstellungen**, zum Beispiel um zu entscheiden, ob eine Nachricht gesendet oder die Rolle vergeben wird.
 
 ## Vorlagen {#templates}
 

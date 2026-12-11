@@ -734,7 +734,7 @@ Returns the URL of the server's widget image in the requested style.
 
 ### Fetch server template by code {#fetch-guild-template-by-code}
 
-Fetches a server template by its public code.
+Fetches a template of this server by its public code. A template of another server returns an empty value.
 
 **Inputs**
 
