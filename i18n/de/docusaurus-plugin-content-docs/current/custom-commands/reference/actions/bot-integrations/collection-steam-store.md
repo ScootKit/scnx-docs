@@ -13,486 +13,94 @@ Lies den Steam-Shop: Details, Preise, Bewertungen und News eines Spiels, die Sho
 
 Liest die Shopdetails eines Steam-Spiels über die App-ID: Preis, Erscheinungsdatum, Genres, Plattformen, Metacritic-Wertung, Sprachen und Systemanforderungen.
 
-**Eingaben**
-
-| Name    | Typ                                         | Pflicht | Details                                                                                                               |
-| ------- | ------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------- |
-| App-ID  | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der Shopadresse des Spiels, zum Beispiel 730. Minimum: 1.                                                 |
-| Land    | [Text](../../../value-types.md#STRING)      | Nein    | Zweistelliger Ländercode für Preis und Währung, zum Beispiel de. Leer: us. Maximale Länge: 2 Zeichen. Standard: `us`. |
-| Sprache | [Text](../../../value-types.md#STRING)      | Nein    | Die Sprache der Texte, zum Beispiel german. Leer: english. Maximale Länge: 20 Zeichen. Standard: `english`.           |
-
-**Ausgaben**
-
-| Name                         | Typ                                              | Details                                                                                                                                           |
-| ---------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Gefunden                     | [Ja/Nein](../../../value-types.md#BOOLEAN)       | Ob der Shop diese App hat. Wenn nicht, ist alles andere leer.                                                                                     |
-| Name                         | [Text](../../../value-types.md#STRING)           | Der Name des Spiels. Kann leer sein.                                                                                                              |
-| Art                          | [Text](../../../value-types.md#STRING)           | game, dlc, demo, music oder eine andere Art. Kann leer sein.                                                                                      |
-| Kurzbeschreibung             | [Text](../../../value-types.md#STRING)           | Die kurze Shopbeschreibung. Kann leer sein.                                                                                                       |
-| Titelbild                    | [URL](../../../value-types.md#URL)               | Das Titelbild im Shop. Kann leer sein.                                                                                                            |
-| Kostenlos                    | [Ja/Nein](../../../value-types.md#BOOLEAN)       | Ob das Spiel kostenlos ist. Kann leer sein.                                                                                                       |
-| Preis                        | [Text](../../../value-types.md#STRING)           | Der aktuelle Preis wie angezeigt, zum Beispiel 19,99€. Leer bei kostenlosen, unveröffentlichten oder nicht verkäuflichen Spielen. Kann leer sein. |
-| Rabatt in %                  | [Ganzzahl](../../../value-types.md#INTEGER)      | Der aktuelle Rabatt, in Prozent. Kann leer sein.                                                                                                  |
-| Erscheinungsdatum            | [Text](../../../value-types.md#STRING)           | Das Erscheinungsdatum, wie der Shop es zeigt, zum Beispiel 21 Aug, 2012. Kann leer sein.                                                          |
-| Erscheint bald               | [Ja/Nein](../../../value-types.md#BOOLEAN)       | Ob das Spiel noch nicht erschienen ist. Kann leer sein.                                                                                           |
-| Entwickler                   | Liste von [Text](../../../value-types.md#STRING) | Die Entwickler. Kann leer sein.                                                                                                                   |
-| Shoplink                     | [URL](../../../value-types.md#URL)               | Die Shopseite. Kann leer sein.                                                                                                                    |
-| Publisher                    | Liste von [Text](../../../value-types.md#STRING) | Die Publisher. Kann leer sein.                                                                                                                    |
-| Genres                       | Liste von [Text](../../../value-types.md#STRING) | Die Genres in der gewünschten Sprache. Kann leer sein.                                                                                            |
-| Kategorien                   | Liste von [Text](../../../value-types.md#STRING) | Die Funktionskategorien wie Einzelspieler in der gewünschten Sprache. Kann leer sein.                                                             |
-| Für Windows                  | [Ja/Nein](../../../value-types.md#BOOLEAN)       | Ob es unter Windows läuft. Kann leer sein.                                                                                                        |
-| Für Mac                      | [Ja/Nein](../../../value-types.md#BOOLEAN)       | Ob es unter macOS läuft. Kann leer sein.                                                                                                          |
-| Für Linux                    | [Ja/Nein](../../../value-types.md#BOOLEAN)       | Ob es unter Linux läuft. Kann leer sein.                                                                                                          |
-| Währung                      | [Text](../../../value-types.md#STRING)           | Der Währungscode des Preises, zum Beispiel EUR. Leer bei kostenlosen, unveröffentlichten oder nicht verkäuflichen Spielen. Kann leer sein.        |
-| Preis in Cent                | [Ganzzahl](../../../value-types.md#INTEGER)      | Der aktuelle Preis in Cent (1999 sind 19,99). Leer bei kostenlosen, unveröffentlichten oder nicht verkäuflichen Spielen. Kann leer sein.          |
-| Preis vor dem Rabatt in Cent | [Ganzzahl](../../../value-types.md#INTEGER)      | Der Preis ohne Rabatt in Cent. Leer bei kostenlosen, unveröffentlichten oder nicht verkäuflichen Spielen. Kann leer sein.                         |
-| Metacritic-Wertung           | [Ganzzahl](../../../value-types.md#INTEGER)      | Die Metacritic-Wertung von 0 bis 100. Leer ohne Wertung. Kann leer sein.                                                                          |
-| Metacritic-Link              | [URL](../../../value-types.md#URL)               | Die Metacritic-Seite. Leer ohne Wertung. Kann leer sein.                                                                                          |
-| Empfehlungen                 | [Ganzzahl](../../../value-types.md#INTEGER)      | Wie viele Spieler das Spiel empfohlen haben. Leer, wenn Steam es nicht zeigt. Kann leer sein.                                                     |
-| Erfolge                      | [Ganzzahl](../../../value-types.md#INTEGER)      | Wie viele Erfolge das Spiel hat. Leer ohne Erfolge. Kann leer sein.                                                                               |
-| Mindestalter                 | [Ganzzahl](../../../value-types.md#INTEGER)      | Das Alter, das der Shop verlangt, 0 für keines. Leer, wenn es keine Zahl ist. Kann leer sein.                                                     |
-| Controller-Unterstützung     | [Text](../../../value-types.md#STRING)           | full oder partial, wenn das Spiel Controller unterstützt. Sonst leer. Kann leer sein.                                                             |
-| Sprachen                     | [Text](../../../value-types.md#STRING)           | Die unterstützten Sprachen als Text. Ein Stern markiert die Sprachen mit vollständiger Sprachausgabe. Auszeichnung ist entfernt. Kann leer sein.  |
-| Webseite                     | [URL](../../../value-types.md#URL)               | Die Webseite des Spiels. Leer ohne Webseite. Kann leer sein.                                                                                      |
-| Über das Spiel               | [Text](../../../value-types.md#STRING)           | Die lange Beschreibung als einfacher Text, sie kann mehrere tausend Zeichen lang sein. Kann leer sein.                                            |
-| Mindestanforderungen PC      | [Text](../../../value-types.md#STRING)           | Die Mindestanforderungen für Windows als einfacher Text. Kann leer sein.                                                                          |
-| Empfohlene Anforderungen PC  | [Text](../../../value-types.md#STRING)           | Die empfohlenen Anforderungen für Windows als einfacher Text. Leer, wenn es keine gibt. Kann leer sein.                                           |
-| DLC-App-IDs                  | Liste von [ID](../../../value-types.md#ID)       | Die App-IDs der DLC. Schlage sie mit „Steam-Spiel abrufen“ nach. Kann leer sein.                                                                  |
-| Paket-IDs                    | Liste von [ID](../../../value-types.md#ID)       | Die IDs der Pakete, die du kaufen kannst. Schlage sie mit „Steam-Paket abrufen“ nach. Kann leer sein.                                             |
-| Screenshots                  | Liste von [URL](../../../value-types.md#URL)     | Die Links der Screenshots in voller Größe. Kann leer sein.                                                                                        |
-
 ### Steam-Spielpreise abrufen {#steam-store-get-prices}
 
 Liest den aktuellen Preis von etwa 100 Steam-Spielen in einem Aufruf (das Feld fasst 800 Zeichen). Ein kostenloses, unveröffentlichtes oder nicht verkäufliches Spiel kommt als gefunden ohne Preis zurück. Preise sind in Cent angegeben. Die Liste ist nach App-ID sortiert, nicht in deiner Reihenfolge.
-
-**Eingaben**
-
-| Name    | Typ                                    | Pflicht | Details                                                                                                                  |
-| ------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------ |
-| App-IDs | [Text](../../../value-types.md#STRING) | Ja      | Die App-IDs, durch Kommas getrennt, etwa 100 (höchstens 800 Zeichen), zum Beispiel 620,730. Maximale Länge: 800 Zeichen. |
-| Land    | [Text](../../../value-types.md#STRING) | Nein    | Zweistelliger Ländercode für Preis und Währung, zum Beispiel de. Leer: us. Maximale Länge: 2 Zeichen. Standard: `us`.    |
-
-**Ausgaben**
-
-| Name   | Typ                                                                | Details                                       |
-| ------ | ------------------------------------------------------------------ | --------------------------------------------- |
-| Preise | Liste von [Steam-Preis](../../../value-types.md#steam-store-Price) | Ein Eintrag pro App-ID, nach App-ID sortiert. |
 
 ### Steam-Shop durchsuchen {#steam-store-search-apps}
 
 Durchsucht den Steam-Shop nach dem Namen. Steam liefert höchstens 10 Treffer und hat keine zweite Seite.
 
-**Eingaben**
-
-| Name        | Typ                                    | Pflicht | Details                                                                                                               |
-| ----------- | -------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------- |
-| Suchbegriff | [Text](../../../value-types.md#STRING) | Ja      | Der Name oder ein Teil des Namens des Spiels. Maximale Länge: 100 Zeichen.                                            |
-| Land        | [Text](../../../value-types.md#STRING) | Nein    | Zweistelliger Ländercode für Preis und Währung, zum Beispiel de. Leer: us. Maximale Länge: 2 Zeichen. Standard: `us`. |
-| Sprache     | [Text](../../../value-types.md#STRING) | Nein    | Die Sprache der Texte, zum Beispiel german. Leer: english. Maximale Länge: 20 Zeichen. Standard: `english`.           |
-
-**Ausgaben**
-
-| Name           | Typ                                                                              | Details                                                                                                       |
-| -------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| Treffer        | Liste von [Steam-Suchergebnis](../../../value-types.md#steam-store-SearchResult) | Die Treffer, der beste zuerst. Leer, wenn nichts passt. Kann leer sein.                                       |
-| Anzahl Treffer | [Ganzzahl](../../../value-types.md#INTEGER)                                      | Wie viele Treffer zurückkamen. Steam zählt nur, was es liefert, daher ist es nie mehr als 10. Kann leer sein. |
-
 ### Steam-Spielbewertungen abrufen {#steam-store-get-app-reviews}
 
 Liest die Bewertung eines Steam-Spiels und eine Seite seiner Spielerbewertungen. Standardmäßig zählen nur englische Bewertungen von Spielern, die das Spiel auf Steam gekauft haben: Gib Sprachen und eine Art des Kaufs an, um das zu erweitern. Steam lässt Bewertungen aus Review-Bombing standardmäßig weg. Blättere mit dem Cursor weiter. Steam gibt solchen Aufrufen ein niedrigeres Limit und antwortet darüber hinaus mit 429.
-
-**Eingaben**
-
-| Name                           | Typ                                                   | Pflicht | Details                                                                                                                                                                                                                     |
-| ------------------------------ | ----------------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| App-ID                         | [Ganzzahl](../../../value-types.md#INTEGER)           | Ja      | Die Zahl in der Shopadresse des Spiels, zum Beispiel 730. Minimum: 1.                                                                                                                                                       |
-| Reihenfolge                    | [Ganzzahl](../../../value-types.md#INTEGER)           | Nein    | 0 ist am hilfreichsten (innerhalb der Tage unten), 1 am neuesten, 2 zuletzt aktualisiert und 3 mit den meisten Lustig-Stimmen. Leer: 0. Wert: 0 bis 3.                                                                      |
-| Sprachen                       | Liste von [Text](../../../value-types.md#STRING)      | Nein    | Die Sprachen der Bewertungen, zum Beispiel german, french oder all. Leer: nur english. Maximale Länge: 20 Zeichen. Höchstens 10 Einträge.                                                                                   |
-| Art der Bewertung              | [Ganzzahl](../../../value-types.md#INTEGER)           | Nein    | 0 sind alle Bewertungen, 1 nur positive und 2 nur negative. Leer: 0. Steam sendet die Wertungsübersicht nur bei 0. Wert: 0 bis 2.                                                                                           |
-| Art des Kaufs                  | [Ganzzahl](../../../value-types.md#INTEGER)           | Nein    | 0 sind nur Spieler, die das Spiel auf Steam gekauft haben, 1 alle Bewertungen und 2 nur Spieler, die es nicht auf Steam gekauft haben. Leer: 0. Wert: 0 bis 2.                                                              |
-| Tage                           | [Ganzzahl](../../../value-types.md#INTEGER)           | Nein    | Nur Bewertungen der letzten Tage, 1 bis 365, oder 0 für keine Grenze. Steam nutzt es nur mit Reihenfolge 0 und schaut dann 30 Tage zurück, wenn du es leer lässt. Wert: 0 bis 365.                                          |
-| Bewertungen pro Seite          | [Ganzzahl](../../../value-types.md#INTEGER)           | Nein    | Wie viele Bewertungen gelesen werden, 1 bis 30. Steam erlaubt 100, dieser Aufruf hört bei 30 auf, damit die Antwort auch bei sehr langen Bewertungen unter dem 1-MB-Limit bleibt. Leer: 20. Wert: 1 bis 30. Standard: `20`. |
-| Cursor                         | [Text](../../../value-types.md#STRING)                | Nein    | Der Cursor der vorherigen Antwort, um die nächste Seite zu lesen. Leer: die erste Seite. Jede Antwort hat einen neuen Cursor. Maximale Länge: 200 Zeichen.                                                                  |
-| Sprache der Texte              | [Text](../../../value-types.md#STRING)                | Nein    | Die Sprache des Wertungstexts, zum Beispiel german. Leer: english. Maximale Länge: 20 Zeichen.                                                                                                                              |
-| Review-Bombing weglassen       | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Ob Bewertungen aus Review-Bombing weggelassen werden. Steam macht das standardmäßig, setze also false, um sie einzuschließen.                                                                                               |
-| Schlechte Qualität nach hinten | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Nur mit Reihenfolge 0: Ob Steam Bewertungen, die es für minderwertig hält (ASCII-Art, Memes, Themenfremdes), nach hinten sortiert. Steam macht das standardmäßig, setze also false, um es auszuschalten.                    |
-| Mindestens gespielte Stunden   | [Ganzzahl](../../../value-types.md#INTEGER)           | Nein    | Nur Bewertungen, deren Autor beim Schreiben mindestens so viele Stunden gespielt hatte. Minimum: 0.                                                                                                                         |
-| Höchstens gespielte Stunden    | [Ganzzahl](../../../value-types.md#INTEGER)           | Nein    | Nur Bewertungen, deren Autor beim Schreiben höchstens so viele Stunden gespielt hatte. Minimum: 0.                                                                                                                          |
-| Nur Steam Deck                 | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Nur Bewertungen, deren Autor mehr als die Hälfte der Zeit auf einem Steam Deck gespielt hat.                                                                                                                                |
-| Geschrieben ab                 | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Nein    | Nur Bewertungen, die ab diesem Zeitpunkt geschrieben wurden. Steam ignoriert es, wenn du nicht auch das Ende angibst.                                                                                                       |
-| Geschrieben bis                | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Nein    | Nur Bewertungen, die bis zu diesem Zeitpunkt geschrieben wurden. Steam ignoriert es, wenn du nicht auch den Anfang angibst.                                                                                                 |
-| Diesen Zeitraum ausschließen   | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Ob die Bewertungen im Zeitraum weggelassen werden, statt nur sie zu behalten.                                                                                                                                               |
-
-**Ausgaben**
-
-| Name                 | Typ                                                                          | Details                                                                                                                                                                                                               |
-| -------------------- | ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Gefunden             | [Ja/Nein](../../../value-types.md#BOOLEAN)                                   | Ob Steam diese App hat. Wenn nicht, ist alles andere leer.                                                                                                                                                            |
-| Wertung              | [Ganzzahl](../../../value-types.md#INTEGER)                                  | Die Bewertung von 1 (sehr negativ) bis 9 (äußerst positiv), oder 0, wenn es zu wenige Bewertungen für eine Wertung gibt. Steam sendet sie nur auf der ersten Seite und bei Art 0, sonst ist sie leer. Kann leer sein. |
-| Wertungstext         | [Text](../../../value-types.md#STRING)                                       | Die Wertung in Worten, zum Beispiel Overwhelmingly Positive. Mit der Textsprache german steht dort Äußerst positiv. Bei zu wenigen Bewertungen steht dort, wie viele es sind. Kann leer sein.                         |
-| Positive Bewertungen | [Ganzzahl](../../../value-types.md#INTEGER)                                  | Wie viele Bewertungen in den gewählten Sprachen positiv sind. Leer ab der zweiten Seite und mit einer Art der Bewertung. Kann leer sein.                                                                              |
-| Negative Bewertungen | [Ganzzahl](../../../value-types.md#INTEGER)                                  | Wie viele Bewertungen in den gewählten Sprachen negativ sind. Leer ab der zweiten Seite und mit einer Art der Bewertung. Kann leer sein.                                                                              |
-| Alle Bewertungen     | [Ganzzahl](../../../value-types.md#INTEGER)                                  | Wie viele Bewertungen es in den gewählten Sprachen gibt. Leer ab der zweiten Seite und mit einer Art der Bewertung. Kann leer sein.                                                                                   |
-| Passende Bewertungen | [Ganzzahl](../../../value-types.md#INTEGER)                                  | Wie viele Bewertungen zu deinen Filtern passen. Kann leer sein.                                                                                                                                                       |
-| Nächster Cursor      | [Text](../../../value-types.md#STRING)                                       | Gib dies als Cursor an, um die nächste Seite zu lesen. Kann leer sein.                                                                                                                                                |
-| Durchsuchte Tage     | [Ganzzahl](../../../value-types.md#INTEGER)                                  | Nur bei Reihenfolge 0: Wie viele Tage Steam zurückgeschaut hat. Es können mehr sein als angefragt, wenn der Zeitraum keine Bewertungen hatte, und 0 heißt keine Grenze. Kann leer sein.                               |
-| Bewertungen          | Liste von [Steam-Shop-Bewertung](../../../value-types.md#steam-store-Review) | Die Bewertungen dieser Seite. Leer, wenn es keine gibt.                                                                                                                                                               |
 
 ### Steam-Shop-Highlights abrufen {#steam-store-get-featured-categories}
 
 Liest die Listen auf der Steam-Startseite: Sonderangebote, bald verfügbar, Topseller und Neuerscheinungen. Preise sind in Cent angegeben, 1999 sind also 19,99.
 
-**Eingaben**
-
-| Name    | Typ                                    | Pflicht | Details                                                                                                               |
-| ------- | -------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------- |
-| Land    | [Text](../../../value-types.md#STRING) | Nein    | Zweistelliger Ländercode für Preis und Währung, zum Beispiel de. Leer: us. Maximale Länge: 2 Zeichen. Standard: `us`. |
-| Sprache | [Text](../../../value-types.md#STRING) | Nein    | Die Sprache der Texte, zum Beispiel german. Leer: english. Maximale Länge: 20 Zeichen. Standard: `english`.           |
-
-**Ausgaben**
-
-| Name             | Typ                                                                         | Details                                          |
-| ---------------- | --------------------------------------------------------------------------- | ------------------------------------------------ |
-| Sonderangebote   | Liste von [Steam-Shop-Eintrag](../../../value-types.md#steam-store-Listing) | Die Spiele im Angebot. Kann leer sein.           |
-| Bald verfügbar   | Liste von [Steam-Shop-Eintrag](../../../value-types.md#steam-store-Listing) | Die Spiele, die bald erscheinen. Kann leer sein. |
-| Topseller        | Liste von [Steam-Shop-Eintrag](../../../value-types.md#steam-store-Listing) | Die meistverkauften Spiele. Kann leer sein.      |
-| Neuerscheinungen | Liste von [Steam-Shop-Eintrag](../../../value-types.md#steam-store-Listing) | Die neuesten Spiele. Kann leer sein.             |
-
 ### Hervorgehobene Steam-Spiele abrufen {#steam-store-get-featured}
 
 Liest die hervorgehobenen Spiele des Steam-Shops, eine Liste pro Plattform. Preise sind in Cent angegeben, 1999 sind also 19,99.
-
-**Eingaben**
-
-| Name    | Typ                                    | Pflicht | Details                                                                                                               |
-| ------- | -------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------- |
-| Land    | [Text](../../../value-types.md#STRING) | Nein    | Zweistelliger Ländercode für Preis und Währung, zum Beispiel de. Leer: us. Maximale Länge: 2 Zeichen. Standard: `us`. |
-| Sprache | [Text](../../../value-types.md#STRING) | Nein    | Die Sprache der Texte, zum Beispiel german. Leer: english. Maximale Länge: 20 Zeichen. Standard: `english`.           |
-
-**Ausgaben**
-
-| Name                      | Typ                                                                         | Details                                                 |
-| ------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------- |
-| Hervorgehoben für Windows | Liste von [Steam-Shop-Eintrag](../../../value-types.md#steam-store-Listing) | Die hervorgehobenen Spiele für Windows. Kann leer sein. |
-| Hervorgehoben für Mac     | Liste von [Steam-Shop-Eintrag](../../../value-types.md#steam-store-Listing) | Die hervorgehobenen Spiele für macOS. Kann leer sein.   |
-| Hervorgehoben für Linux   | Liste von [Steam-Shop-Eintrag](../../../value-types.md#steam-store-Listing) | Die hervorgehobenen Spiele für Linux. Kann leer sein.   |
 
 ### Steam-Paket abrufen {#steam-store-get-package}
 
 Liest ein Paket, also eine Möglichkeit, ein oder mehrere Spiele zu kaufen, mit seinem Preis und den enthaltenen Spielen. Preise sind in Cent angegeben. Steam liest ein Paket pro Aufruf.
 
-**Eingaben**
-
-| Name     | Typ                                         | Pflicht | Details                                                                                                               |
-| -------- | ------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------- |
-| Paket-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die ID des Pakets, zum Beispiel 7877. Du bekommst sie mit „Steam-Spiel abrufen“. Minimum: 1.                          |
-| Land     | [Text](../../../value-types.md#STRING)      | Nein    | Zweistelliger Ländercode für Preis und Währung, zum Beispiel de. Leer: us. Maximale Länge: 2 Zeichen. Standard: `us`. |
-| Sprache  | [Text](../../../value-types.md#STRING)      | Nein    | Die Sprache der Texte, zum Beispiel german. Leer: english. Maximale Länge: 20 Zeichen. Standard: `english`.           |
-
-**Ausgaben**
-
-| Name                         | Typ                                                                              | Details                                                                   |
-| ---------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| Gefunden                     | [Ja/Nein](../../../value-types.md#BOOLEAN)                                       | Ob der Shop dieses Paket hat. Wenn nicht, ist alles andere leer.          |
-| Name                         | [Text](../../../value-types.md#STRING)                                           | Der Name des Pakets. Kann leer sein.                                      |
-| Spiele                       | Liste von [Spiel im Steam-Paket](../../../value-types.md#steam-store-PackageApp) | Die Spiele im Paket. Kann leer sein.                                      |
-| Währung                      | [Text](../../../value-types.md#STRING)                                           | Der Währungscode, zum Beispiel EUR. Kann leer sein.                       |
-| Preis in Cent                | [Ganzzahl](../../../value-types.md#INTEGER)                                      | Der aktuelle Preis in Cent. Leer bei kostenlosen Paketen. Kann leer sein. |
-| Preis vor dem Rabatt in Cent | [Ganzzahl](../../../value-types.md#INTEGER)                                      | Der Preis ohne Rabatt in Cent. Kann leer sein.                            |
-| Rabatt in %                  | [Ganzzahl](../../../value-types.md#INTEGER)                                      | Der aktuelle Rabatt, in Prozent. Kann leer sein.                          |
-| Für Windows                  | [Ja/Nein](../../../value-types.md#BOOLEAN)                                       | Ob es unter Windows läuft. Kann leer sein.                                |
-| Für Mac                      | [Ja/Nein](../../../value-types.md#BOOLEAN)                                       | Ob es unter macOS läuft. Kann leer sein.                                  |
-| Für Linux                    | [Ja/Nein](../../../value-types.md#BOOLEAN)                                       | Ob es unter Linux läuft. Kann leer sein.                                  |
-| Erscheinungsdatum            | [Text](../../../value-types.md#STRING)                                           | Das Erscheinungsdatum, wie der Shop es zeigt. Kann leer sein.             |
-| Erscheint bald               | [Ja/Nein](../../../value-types.md#BOOLEAN)                                       | Ob es noch nicht erschienen ist. Kann leer sein.                          |
-
 ### DLC eines Steam-Spiels abrufen {#steam-store-get-dlc-for-app}
 
 Liest die herunterladbaren Zusatzinhalte eines Steam-Spiels mit Bildern und Plattformen.
-
-**Eingaben**
-
-| Name   | Typ                                         | Pflicht | Details                                                               |
-| ------ | ------------------------------------------- | ------- | --------------------------------------------------------------------- |
-| App-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der Shopadresse des Spiels, zum Beispiel 730. Minimum: 1. |
-
-**Ausgaben**
-
-| Name     | Typ                                                            | Details                                                       |
-| -------- | -------------------------------------------------------------- | ------------------------------------------------------------- |
-| Gefunden | [Ja/Nein](../../../value-types.md#BOOLEAN)                     | Ob der Shop diese App hat. Wenn nicht, ist alles andere leer. |
-| Name     | [Text](../../../value-types.md#STRING)                         | Der Name des Spiels. Kann leer sein.                          |
-| DLC      | Liste von [Steam-DLC](../../../value-types.md#steam-store-Dlc) | Die DLC des Spiels. Leer, wenn es keine hat. Kann leer sein.  |
 
 ### Steam-Spiele einer Shop-Kategorie auflisten {#steam-store-get-category-apps}
 
 Listet die App-IDs einer Shopliste auf: Sonderangebote, Topseller, Neuerscheinungen oder bald verfügbar. Es kommen nur IDs: Den Preis liest du mit „Steam-Spielpreise abrufen“, das geht bei Art 0 (Spiele und Apps); Pakete und Bundles haben andere IDs.
 
-**Eingaben**
-
-| Name    | Typ                                    | Pflicht | Details                                                                                                                                                   |
-| ------- | -------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Liste   | [Text](../../../value-types.md#STRING) | Ja      | cat_specials, cat_topsellers, cat_newreleases oder cat_comingsoon. Erlaubte Werte: `cat_specials`, `cat_topsellers`, `cat_newreleases`, `cat_comingsoon`. |
-| Land    | [Text](../../../value-types.md#STRING) | Nein    | Zweistelliger Ländercode für Preis und Währung, zum Beispiel de. Leer: us. Maximale Länge: 2 Zeichen. Standard: `us`.                                     |
-| Sprache | [Text](../../../value-types.md#STRING) | Nein    | Die Sprache der Texte, zum Beispiel german. Leer: english. Maximale Länge: 20 Zeichen. Standard: `english`.                                               |
-
-**Ausgaben**
-
-| Name               | Typ                                                                            | Details                                                                                        |
-| ------------------ | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
-| Gefunden           | [Ja/Nein](../../../value-types.md#BOOLEAN)                                     | Ob Steam diese Liste hat. Wenn nicht, ist alles andere leer.                                   |
-| Name               | [Text](../../../value-types.md#STRING)                                         | Der Name der Liste in der gewünschten Sprache. Kann leer sein.                                 |
-| Einträge insgesamt | [Ganzzahl](../../../value-types.md#INTEGER)                                    | Wie viele Einträge die Liste insgesamt hat. Steam sendet nur die ersten davon. Kann leer sein. |
-| Einträge           | Liste von [Steam-Listeneintrag](../../../value-types.md#steam-store-StoreItem) | Die ersten Einträge der Liste. Kann leer sein.                                                 |
-
 ### Steam-Spiele eines Genres auflisten {#steam-store-get-genre-apps}
 
 Listet die App-IDs eines Genres auf: Neuerscheinungen, Topseller, bald verfügbar und Sonderangebote. Es kommen nur IDs: Den Preis liest du mit „Steam-Spielpreise abrufen“, das geht bei Art 0 (Spiele und Apps); Pakete und Bundles haben andere IDs. Das Genre bekommst du mit „Steam-Genres auflisten“.
-
-**Eingaben**
-
-| Name    | Typ                                    | Pflicht | Details                                                                                                               |
-| ------- | -------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------- |
-| Genre   | [Text](../../../value-types.md#STRING) | Ja      | Die Genre-ID, zum Beispiel action. Maximale Länge: 40 Zeichen.                                                        |
-| Land    | [Text](../../../value-types.md#STRING) | Nein    | Zweistelliger Ländercode für Preis und Währung, zum Beispiel de. Leer: us. Maximale Länge: 2 Zeichen. Standard: `us`. |
-| Sprache | [Text](../../../value-types.md#STRING) | Nein    | Die Sprache der Texte, zum Beispiel german. Leer: english. Maximale Länge: 20 Zeichen. Standard: `english`.           |
-
-**Ausgaben**
-
-| Name             | Typ                                                                            | Details                                                         |
-| ---------------- | ------------------------------------------------------------------------------ | --------------------------------------------------------------- |
-| Gefunden         | [Ja/Nein](../../../value-types.md#BOOLEAN)                                     | Ob Steam dieses Genre hat. Wenn nicht, ist alles andere leer.   |
-| Name             | [Text](../../../value-types.md#STRING)                                         | Der Name des Genres in der gewünschten Sprache. Kann leer sein. |
-| Neuerscheinungen | Liste von [Steam-Listeneintrag](../../../value-types.md#steam-store-StoreItem) | Die neuesten Spiele des Genres. Kann leer sein.                 |
-| Topseller        | Liste von [Steam-Listeneintrag](../../../value-types.md#steam-store-StoreItem) | Die meistverkauften Spiele des Genres. Kann leer sein.          |
-| Bald verfügbar   | Liste von [Steam-Listeneintrag](../../../value-types.md#steam-store-StoreItem) | Die Spiele des Genres, die bald erscheinen. Kann leer sein.     |
-| Sonderangebote   | Liste von [Steam-Listeneintrag](../../../value-types.md#steam-store-StoreItem) | Die Spiele des Genres im Angebot. Kann leer sein.               |
 
 ### Meistgespielte Steam-Spiele abrufen {#steam-store-get-most-played-games}
 
 Liest das wöchentliche Chart der meistgespielten Steam-Spiele. Steam dokumentiert diesen Aufruf nicht, er kann sich also ohne Vorankündigung ändern. Er liefert nur App-IDs: Schlage ein Spiel mit „Steam-Spiel abrufen“ nach.
 
-**Ausgaben**
-
-| Name             | Typ                                                                                            | Details                                                |
-| ---------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| Datum des Charts | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                                          | Der Tag, an dem das Chart beginnt. Kann leer sein.     |
-| Rangliste        | Liste von [Platz im wöchentlichen Steam-Chart](../../../value-types.md#steam-store-ChartEntry) | Die Spiele, das meistgespielte zuerst. Kann leer sein. |
-
 ### Steam-Spiele nach Spielern online abrufen {#steam-store-get-games-by-concurrent-players}
 
 Liest das Chart der Steam-Spiele mit den meisten Spielern, die gerade im Spiel sind. Steam dokumentiert diesen Aufruf nicht, er kann sich also ohne Vorankündigung ändern. Er liefert nur App-IDs: Schlage ein Spiel mit „Steam-Spiel abrufen“ nach.
-
-**Ausgaben**
-
-| Name         | Typ                                                                                                         | Details                                                        |
-| ------------ | ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
-| Aktualisiert | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                                                       | Wann Steam das Chart zuletzt aktualisiert hat. Kann leer sein. |
-| Rangliste    | Liste von [Platz im Steam-Chart nach Spielern online](../../../value-types.md#steam-store-PlayerChartEntry) | Die Spiele, die meisten Spieler zuerst. Kann leer sein.        |
 
 ### Steam-Spieler online abrufen {#steam-store-get-current-players}
 
 Liest, wie viele Spieler gerade in einem Steam-Spiel sind.
 
-**Eingaben**
-
-| Name   | Typ                                         | Pflicht | Details                                                               |
-| ------ | ------------------------------------------- | ------- | --------------------------------------------------------------------- |
-| App-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der Shopadresse des Spiels, zum Beispiel 730. Minimum: 1. |
-
-**Ausgaben**
-
-| Name           | Typ                                         | Details                                                                                                                                                  |
-| -------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Gefunden       | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob Steam Spielerzahlen zu dieser App hat. Eine unbekannte ID oder eine unveröffentlichte App gilt als nicht gefunden, und die Spielerzahl ist dann leer. |
-| Spieler online | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Spieler gerade im Spiel sind. Kann leer sein.                                                                                                  |
-
 ### Steam-Spielnews abrufen {#steam-store-get-app-news}
 
 Liest die neuesten Neuigkeitenbeiträge zu einem Steam-Spiel, die neuesten zuerst. Steam lehnt den Aufruf für eine App-ID ab, die es nicht kennt.
-
-**Eingaben**
-
-| Name                | Typ                                         | Pflicht | Details                                                                                          |
-| ------------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------ |
-| App-ID              | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der Shopadresse des Spiels, zum Beispiel 730. Minimum: 1.                            |
-| Anzahl der Beiträge | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Beiträge gelesen werden, 1 bis 50. Leer: 5. Wert: 1 bis 50. Standard: `5`.             |
-| Textlänge           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Kürzt jeden Text auf so viele Zeichen, 1 bis 5000. Leer: 500. Wert: 1 bis 5000. Standard: `500`. |
-
-**Ausgaben**
-
-| Name               | Typ                                                                       | Details                                                              |
-| ------------------ | ------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| Neuigkeiten        | Liste von [Steam-Neuigkeit](../../../value-types.md#steam-store-NewsItem) | Die Neuigkeitenbeiträge, die neuesten zuerst. Kann leer sein.        |
-| Beiträge insgesamt | [Ganzzahl](../../../value-types.md#INTEGER)                               | Wie viele Beiträge Steam insgesamt zu dem Spiel hat. Kann leer sein. |
 
 ### Steam-Genres auflisten {#steam-store-get-genres}
 
 Listet die Genres des Steam-Shops mit den IDs auf, die du für „Steam-Spiele eines Genres auflisten“ brauchst.
 
-**Eingaben**
-
-| Name    | Typ                                    | Pflicht | Details                                                                                                               |
-| ------- | -------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------- |
-| Land    | [Text](../../../value-types.md#STRING) | Nein    | Zweistelliger Ländercode für Preis und Währung, zum Beispiel de. Leer: us. Maximale Länge: 2 Zeichen. Standard: `us`. |
-| Sprache | [Text](../../../value-types.md#STRING) | Nein    | Die Sprache der Texte, zum Beispiel german. Leer: english. Maximale Länge: 20 Zeichen. Standard: `english`.           |
-
-**Ausgaben**
-
-| Name   | Typ                                                                | Details                     |
-| ------ | ------------------------------------------------------------------ | --------------------------- |
-| Genres | Liste von [Steam-Genre](../../../value-types.md#steam-store-Genre) | Die Genres. Kann leer sein. |
-
 ### Steam-Shop-Kategorien auflisten {#steam-store-get-store-categories}
 
 Listet die Funktionskategorien des Steam-Shops auf, zum Beispiel Einzelspieler und Koop, mit ihren IDs. Die Namen sind auf Englisch.
-
-**Ausgaben**
-
-| Name       | Typ                                                                                 | Details                         |
-| ---------- | ----------------------------------------------------------------------------------- | ------------------------------- |
-| Kategorien | Liste von [Steam-Shop-Kategorie](../../../value-types.md#steam-store-StoreCategory) | Die Kategorien. Kann leer sein. |
 
 ### Steam-Shop-Tags auflisten {#steam-store-get-store-tags}
 
 Listet alle Benutzer-Tags des Steam-Shops mit ihren IDs auf. Die Namen sind auf Englisch: Für eine andere Sprache nimm „Beliebte Steam-Tags auflisten“.
 
-**Ausgaben**
-
-| Name | Typ                                                            | Details                   |
-| ---- | -------------------------------------------------------------- | ------------------------- |
-| Tags | Liste von [Steam-Tag](../../../value-types.md#steam-store-Tag) | Die Tags. Kann leer sein. |
-
 ### Beliebte Steam-Tags auflisten {#steam-store-get-popular-tags}
 
 Listet die Benutzer-Tags des Steam-Shops auf, die beliebtesten zuerst, mit ihren IDs und Namen in der gewünschten Sprache.
-
-**Eingaben**
-
-| Name    | Typ                                    | Pflicht | Details                                                                                                     |
-| ------- | -------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------- |
-| Sprache | [Text](../../../value-types.md#STRING) | Nein    | Die Sprache der Namen, zum Beispiel german. Leer: english. Maximale Länge: 20 Zeichen. Standard: `english`. |
-
-**Ausgaben**
-
-| Name | Typ                                                            | Details                                            |
-| ---- | -------------------------------------------------------------- | -------------------------------------------------- |
-| Tags | Liste von [Steam-Tag](../../../value-types.md#steam-store-Tag) | Die Tags, die beliebtesten zuerst. Kann leer sein. |
 
 ### Steam-Pakete und Preise abrufen {#steam-store-resolve-packages}
 
 Liest mehrere Pakete mit ihrem Preis in einem Aufruf. Preise sind in Cent angegeben.
 
-**Eingaben**
-
-| Name      | Typ                                    | Pflicht | Details                                                                                                               |
-| --------- | -------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------- |
-| Paket-IDs | [Text](../../../value-types.md#STRING) | Ja      | Die Paket-IDs, durch Kommas getrennt, zum Beispiel 7877,204528. Maximale Länge: 300 Zeichen.                          |
-| Land      | [Text](../../../value-types.md#STRING) | Nein    | Zweistelliger Ländercode für Preis und Währung, zum Beispiel de. Leer: us. Maximale Länge: 2 Zeichen. Standard: `us`. |
-| Sprache   | [Text](../../../value-types.md#STRING) | Nein    | Die Sprache der Texte, zum Beispiel german. Leer: english. Maximale Länge: 20 Zeichen. Standard: `english`.           |
-
-**Ausgaben**
-
-| Name   | Typ                                                                          | Details                                             |
-| ------ | ---------------------------------------------------------------------------- | --------------------------------------------------- |
-| Pakete | Liste von [Steam-Paket](../../../value-types.md#steam-store-ResolvedPackage) | Die Pakete, die Steam kennt. Unbekannte IDs fehlen. |
-
 ### Steam-Spielkurzinfo abrufen {#steam-store-get-app-hover}
 
 Liest die Kurzinfo, die der Shop beim Überfahren eines Spiels zeigt: Erscheinen, Beschreibung, Genres und die Bewertungsübersicht. Die Bewertungszahlen zählen nur die Bewertungen in der gewählten Sprache. Steam dokumentiert diesen Aufruf nicht.
-
-**Eingaben**
-
-| Name    | Typ                                         | Pflicht | Details                                                                                                     |
-| ------- | ------------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------- |
-| App-ID  | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die Zahl in der Shopadresse des Spiels, zum Beispiel 730. Minimum: 1.                                       |
-| Sprache | [Text](../../../value-types.md#STRING)      | Nein    | Die Sprache der Texte, zum Beispiel german. Leer: english. Maximale Länge: 20 Zeichen. Standard: `english`. |
-
-**Ausgaben**
-
-| Name                 | Typ                                         | Details                                                                                                                                                                                        |
-| -------------------- | ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Gefunden             | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob der Shop diese App hat. Wenn nicht, ist alles andere leer.                                                                                                                                  |
-| Erscheinen           | [Text](../../../value-types.md#STRING)      | Die Erscheinungszeile, wie der Shop sie zeigt, zum Beispiel Veröffentlicht: 18. Apr. 2011. Kann leer sein.                                                                                     |
-| Beschreibung         | [Text](../../../value-types.md#STRING)      | Die Kurzbeschreibung als einfacher Text. Kann leer sein.                                                                                                                                       |
-| Genres               | [Text](../../../value-types.md#STRING)      | Die Genres als ein Text, zum Beispiel Action, Abenteuer. Kann leer sein.                                                                                                                       |
-| Bewertungsübersicht  | [Text](../../../value-types.md#STRING)      | Die Bewertung in Worten, wie Steam sie in der gewählten Sprache zeigt, zum Beispiel Overwhelmingly Positive oder Äußerst positiv. Kann leer sein.                                              |
-| Bewertung            | [Ganzzahl](../../../value-types.md#INTEGER) | Die Bewertung von 1 (sehr negativ) bis 9 (äußerst positiv), oder 0, wenn es zu wenige Bewertungen für eine Wertung gibt. Kann leer sein.                                                       |
-| Alle Bewertungen     | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Bewertungen es in der gewählten Sprache gibt. Andere Sprachen zählen nicht mit, die Zahl ist also viel kleiner, wenn nur wenige Spieler in dieser Sprache schreiben. Kann leer sein. |
-| Positive Bewertungen | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Bewertungen in der gewählten Sprache positiv sind. Kann leer sein.                                                                                                                   |
-| Negative Bewertungen | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Bewertungen in der gewählten Sprache negativ sind. Kann leer sein.                                                                                                                   |
-| Kurzer Trailer       | [URL](../../../value-types.md#URL)          | Ein Link zu einem kurzen Trailer-Video, wenn es einen gibt. Kann leer sein.                                                                                                                    |
 
 ### Meistverkaufte Steam-Spiele der Woche abrufen {#steam-store-get-weekly-top-sellers}
 
 Liest die wöchentlichen Topseller des Steam-Shops für ein Land, mit dem Shop-Artikel jedes Platzes. Du gibst die Anfrage als JSON-Text an. Ist das JSON ungültig, lehnt Steam den Aufruf ab. Fehlt „context“, antwortet Steam mit nichts und Gefunden ist false. Eine sehr große Antwort (über 1 MB, zum Beispiel 100 Einträge mit allen data_request-Schaltern) schlägt fehl: Verlange weniger Einträge oder Schalter. Steam dokumentiert diesen Aufruf nicht.
 
-**Eingaben**
-
-| Name             | Typ                                    | Pflicht | Details                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| ---------------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Anfrage als JSON | [Text](../../../value-types.md#STRING) | Ja      | Die Anfrage als JSON-Text. „country_code“ wählt das Chart (zum Beispiel DE), „context“ enthält „language“ (zum Beispiel german) und „country_code“ und wird gebraucht, „page_start“ und „page_count“ wählen die Plätze (Steam antwortete mit 100 auf einmal), und „data_request“ schaltet ein, was jeder Artikel enthält: include_basic_info (Beschreibung, Entwickler, Publisher), include_release, include_platforms, include_all_purchase_options (Preise), include_reviews. Alle sind true oder false. Beispiel: \{"country_code":"DE","context":\{"language":"german","country_code":"DE"\},"page_start":0,"page_count":10,"data_request":\{"include_basic_info":true\}\}. Maximale Länge: 2000 Zeichen. |
-
-**Ausgaben**
-
-| Name                      | Typ                                                                               | Details                                                                                                                                                                                                                             |
-| ------------------------- | --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Gefunden                  | [Ja/Nein](../../../value-types.md#BOOLEAN)                                        | Ob Steam mit einem Chart geantwortet hat. False, wenn es keine brauchbare Anfrage bekam, zum Beispiel ohne „context“.                                                                                                               |
-| Woche beginnt             | [Datum und Uhrzeit](../../../value-types.md#DATETIME)                             | Wann die Chartwoche beginnt. Kann leer sein.                                                                                                                                                                                        |
-| Nächste Seite beginnt bei | [Ganzzahl](../../../value-types.md#INTEGER)                                       | Gib dies als „page_start“ an, um die nächsten Plätze zu lesen. Kann leer sein.                                                                                                                                                      |
-| Rangliste                 | Liste von [Steam-Wochen-Topseller](../../../value-types.md#steam-store-TopSeller) | Die Plätze, der meistverkaufte zuerst.                                                                                                                                                                                              |
-| Roh-JSON                  | [Text](../../../value-types.md#STRING)                                            | Die ganze Antwort als JSON-Text, bei 60000 Zeichen mit einer Markierung gekürzt (ein gekürzter Wert ist kein gültiges JSON mehr). Werte ihn aus, um an jeden Wert zu kommen, den die anderen Ausgaben nicht zeigen. Kann leer sein. |
-
 ### Steam-Shop-Artikel abrufen {#steam-store-get-store-items}
 
 Liest die Shopdaten mehrerer Apps, Pakete oder Bundles in einem Aufruf, so wie der Shop selbst es tut. Du gibst die Anfrage als JSON-Text an. Ist das JSON ungültig, lehnt Steam den Aufruf ab. Fehlt „context“, antwortet Steam mit nichts und Gefunden ist false. Eine sehr große Antwort (über 1 MB, zum Beispiel 100 Einträge mit allen data_request-Schaltern) schlägt fehl: Verlange weniger Einträge oder Schalter. Steam dokumentiert diesen Aufruf nicht.
-
-**Eingaben**
-
-| Name             | Typ                                    | Pflicht | Details                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| ---------------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Anfrage als JSON | [Text](../../../value-types.md#STRING) | Ja      | Die Anfrage als JSON-Text. „ids“ listet, was gelesen wird, als \{"appid":620\}, \{"packageid":7877\} oder \{"bundleid":90818\}; schreibe die Zahlen als Text in Anführungszeichen, wenn du das JSON aus Flow-Werten baust („620“ geht genauso). „context“ enthält „language“ (zum Beispiel german) und „country_code“ und wird gebraucht. „data_request“ schaltet ein, was jeder Artikel enthält: include_basic_info (Beschreibung, Entwickler, Publisher), include_release, include_platforms, include_all_purchase_options (Preise), include_reviews. Alle sind true oder false. Beispiel: \{"ids":[\{"appid":"620"\},\{"appid":"730"\}],"context":\{"language":"german","country_code":"DE"\},"data_request":\{"include_basic_info":true,"include_all_purchase_options":true\}\}. Maximale Länge: 2000 Zeichen. |
-
-**Ausgaben**
-
-| Name     | Typ                                                                          | Details                                                                                                                                                                                                                             |
-| -------- | ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Gefunden | [Ja/Nein](../../../value-types.md#BOOLEAN)                                   | Ob Steam mit Artikeln geantwortet hat. False, wenn es keine brauchbare Anfrage bekam, zum Beispiel ohne „context“.                                                                                                                  |
-| Artikel  | Liste von [Steam-Shop-Artikel](../../../value-types.md#steam-store-ShopItem) | Ein Eintrag pro angefragter ID, in deiner Reihenfolge. Eine ID, die Steam nicht kennt, kommt mit einem anderen Ergebnis als 1 zurück.                                                                                               |
-| Roh-JSON | [Text](../../../value-types.md#STRING)                                       | Die ganze Antwort als JSON-Text, bei 60000 Zeichen mit einer Markierung gekürzt (ein gekürzter Wert ist kein gültiges JSON mehr). Werte ihn aus, um an jeden Wert zu kommen, den die anderen Ausgaben nicht zeigen. Kann leer sein. |
 
 ### Steam-Shop mit Filtern durchsuchen {#steam-store-query-store}
 
 Führt eine gefilterte Shopabfrage aus und liefert die passenden App-IDs mit der Gesamtzahl und, wenn du data_request einschaltest, ihre Shop-Artikel. Du gibst die Anfrage als JSON-Text an. Ist das JSON ungültig, lehnt Steam den Aufruf ab. Fehlt „context“, antwortet Steam mit nichts und Gefunden ist false. Eine sehr große Antwort (über 1 MB, zum Beispiel 100 Einträge mit allen data_request-Schaltern) schlägt fehl: Verlange weniger Einträge oder Schalter. Steam dokumentiert diesen Aufruf und seine Filter nicht; nur das Beispiel unten wurde geprüft, lies also für alles andere das Roh-JSON.
 
-**Eingaben**
-
-| Name             | Typ                                    | Pflicht | Details                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| ---------------- | -------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Anfrage als JSON | [Text](../../../value-types.md#STRING) | Ja      | Die Anfrage als JSON-Text. „query“ enthält „start“ und „count“ (welche Treffer gelesen werden), „sort“ (eine Zahl, die Steam nicht dokumentiert) und „filters“; „context“ enthält „language“ (zum Beispiel english) und „country_code“ und wird gebraucht. „data_request“ schaltet ein, was jeder Artikel enthält: include_basic_info (Beschreibung, Entwickler, Publisher), include_release, include_platforms, include_all_purchase_options (Preise), include_reviews. Alle sind true oder false. Beispiel: \{"query":\{"start":0,"count":10,"sort":1,"filters":\{"type_filters":\{"include_apps":true\}\}\},"context":\{"language":"english","country_code":"US"\},"data_request":\{"include_basic_info":true\}\}. Maximale Länge: 2000 Zeichen. |
-
-**Ausgaben**
-
-| Name              | Typ                                                                          | Details                                                                                                                                                                                                                             |
-| ----------------- | ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Gefunden          | [Ja/Nein](../../../value-types.md#BOOLEAN)                                   | Ob Steam mit einem Ergebnis geantwortet hat. False, wenn es keine brauchbare Anfrage bekam, zum Beispiel ohne „context“.                                                                                                            |
-| Treffer insgesamt | [Ganzzahl](../../../value-types.md#INTEGER)                                  | Wie viele Artikel insgesamt zur Abfrage passen. Kann leer sein.                                                                                                                                                                     |
-| App-IDs           | Liste von [ID](../../../value-types.md#ID)                                   | Die App-IDs der Treffer auf dieser Seite.                                                                                                                                                                                           |
-| Artikel           | Liste von [Steam-Shop-Artikel](../../../value-types.md#steam-store-ShopItem) | Die Shop-Artikel der Treffer. Steam lässt die meisten Werte leer, wenn du sie nicht in data_request einschaltest.                                                                                                                   |
-| Roh-JSON          | [Text](../../../value-types.md#STRING)                                       | Die ganze Antwort als JSON-Text, bei 60000 Zeichen mit einer Markierung gekürzt (ein gekürzter Wert ist kein gültiges JSON mehr). Werte ihn aus, um an jeden Wert zu kommen, den die anderen Ausgaben nicht zeigen. Kann leer sein. |
-
 ### Steam-Shop-Kategorien nach Sprache auflisten {#steam-store-get-localized-store-categories}
 
 Listet die Funktionskategorien des Steam-Shops mit ihren Namen in der gewünschten Sprache auf. „Steam-Shop-Kategorien auflisten“ liefert dieselbe Liste nur auf Englisch. Steam dokumentiert diesen Aufruf nicht.
-
-**Eingaben**
-
-| Name    | Typ                                    | Pflicht | Details                                                                                                     |
-| ------- | -------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------- |
-| Sprache | [Text](../../../value-types.md#STRING) | Nein    | Die Sprache der Namen, zum Beispiel german. Leer: english. Maximale Länge: 20 Zeichen. Standard: `english`. |
-
-**Ausgaben**
-
-| Name       | Typ                                                                                               | Details                         |
-| ---------- | ------------------------------------------------------------------------------------------------- | ------------------------------- |
-| Kategorien | Liste von [Steam-Shop-Kategorie mit Namen](../../../value-types.md#steam-store-LocalizedCategory) | Die Kategorien. Kann leer sein. |

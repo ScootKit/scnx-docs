@@ -13,256 +13,50 @@ Lies und verwalte Trello-Boards, -Listen, -Karten, -Labels, -Mitglieder und -Kom
 
 Listet die Boards auf, bei denen das verbundene Trello-Konto Mitglied ist. Es nutzt die Route /members/me/boards. Status wählt offene Boards (Standard), archivierte oder alle. Ein archiviertes Board hat Archiviert auf wahr.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                                   |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Trello-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                    |
-| Status     | [Text](../../../value-types.md#STRING) | Nein    | Welche Boards: open, closed (archiviert) oder all. Leer: open. Erlaubte Werte: `open`, `closed`, `all`. Standard: `open`. |
-
-**Ausgaben**
-
-| Name   | Typ                                                            | Details                                   |
-| ------ | -------------------------------------------------------------- | ----------------------------------------- |
-| Boards | Liste von [Trello-Board](../../../value-types.md#trello-Board) | Die Boards dieses Kontos.                 |
-| Anzahl | [Ganzzahl](../../../value-types.md#INTEGER)                    | Wie viele Einträge diese Antwort enthält. |
-
 ### Trello-Board abrufen {#trello-get-board}
 
 Liest ein Board anhand seiner ID oder seines Kurzlinks. Kennt Trello das Board nicht, ist Gefunden falsch und das Board leer. Ein archiviertes Board wird weiterhin zurückgegeben, mit Archiviert auf wahr.
-
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                                                                                                                                   |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Trello-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                                                    |
-| Board-ID   | [ID](../../../value-types.md#ID)       | Ja      | Die 24 Zeichen lange ID oder der 8 Zeichen lange Kurzlink des Boards (der Teil seiner Adresse nach /b/). Die ID bekommst du mit Trello-Boards auflisten oder Karten eines Trello-Boards abrufen. Länge: 1 bis 64 Zeichen. |
-
-**Ausgaben**
-
-| Name         | Typ                                                  | Details                                                                      |
-| ------------ | ---------------------------------------------------- | ---------------------------------------------------------------------------- |
-| Gefunden     | [Ja/Nein](../../../value-types.md#BOOLEAN)           | Wahr, wenn Trello diesen Eintrag kennt. Falsch, wenn Trello ihn nicht kennt. |
-| Trello-Board | [Trello-Board](../../../value-types.md#trello-Board) | Das Board. Leer, wenn es nicht gefunden wurde. Kann leer sein.               |
 
 ### Listen eines Trello-Boards abrufen {#trello-list-lists}
 
 Listet die Listen (Spalten) eines Boards in der Reihenfolge des Boards auf. Status wählt offene Listen (Standard), archivierte oder alle. Eine archivierte Liste hat Archiviert auf wahr.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                                                                                                                                   |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Trello-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                                                    |
-| Board-ID   | [ID](../../../value-types.md#ID)       | Ja      | Die 24 Zeichen lange ID oder der 8 Zeichen lange Kurzlink des Boards (der Teil seiner Adresse nach /b/). Die ID bekommst du mit Trello-Boards auflisten oder Karten eines Trello-Boards abrufen. Länge: 1 bis 64 Zeichen. |
-| Status     | [Text](../../../value-types.md#STRING) | Nein    | Welche Listen: open, closed (archiviert) oder all. Leer: open. Erlaubte Werte: `open`, `closed`, `all`. Standard: `open`.                                                                                                 |
-
-**Ausgaben**
-
-| Name   | Typ                                                           | Details                                   |
-| ------ | ------------------------------------------------------------- | ----------------------------------------- |
-| Listen | Liste von [Trello-Liste](../../../value-types.md#trello-List) | Die Listen des Boards.                    |
-| Anzahl | [Ganzzahl](../../../value-types.md#INTEGER)                   | Wie viele Einträge diese Antwort enthält. |
-
 ### Karten eines Trello-Boards abrufen {#trello-list-board-cards}
 
 Listet die Karten eines Boards seitenweise auf. Status wählt sichtbare Karten (offene Karten auf offenen Listen, Standard), offene, geschlossene (archivierte) oder alle Karten; eine archivierte Karte hat Archiviert auf wahr. Die Karten lassen Beschreibung und Label-Objekte weg, damit sie klein bleiben: nutze dafür Trello-Karte abrufen. Ist Letzte ID nicht leer, gib sie als Vor ID an, um die nächste Seite zu holen.
-
-**Eingaben**
-
-| Name       | Typ                                         | Pflicht | Details                                                                                                                                                                                                                   |
-| ---------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING)      | Nein    | Die Trello-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                                                    |
-| Board-ID   | [ID](../../../value-types.md#ID)            | Ja      | Die 24 Zeichen lange ID oder der 8 Zeichen lange Kurzlink des Boards (der Teil seiner Adresse nach /b/). Die ID bekommst du mit Trello-Boards auflisten oder Karten eines Trello-Boards abrufen. Länge: 1 bis 64 Zeichen. |
-| Status     | [Text](../../../value-types.md#STRING)      | Nein    | Welche Karten: visible, open, closed (archiviert) oder all. Leer: visible. Erlaubte Werte: `visible`, `open`, `closed`, `all`. Standard: `visible`.                                                                       |
-| Anzahl     | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Karten zurückgegeben werden, 1 bis 200. Leer: 50. Wert: 1 bis 200. Standard: `50`.                                                                                                                              |
-| Vor ID     | [Text](../../../value-types.md#STRING)      | Nein    | Zum Blättern gib die Letzte ID der vorherigen Seite an; die nächste Seite enthält die Einträge davor. Leer: die erste Seite. Maximale Länge: 64 Zeichen.                                                                  |
-
-**Ausgaben**
-
-| Name      | Typ                                                           | Details                                                                                                                                                |
-| --------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Karten    | Liste von [Trello-Karte](../../../value-types.md#trello-Card) | Die Karten dieser Seite.                                                                                                                               |
-| Anzahl    | [Ganzzahl](../../../value-types.md#INTEGER)                   | Wie viele Einträge diese Antwort enthält.                                                                                                              |
-| Letzte ID | [ID](../../../value-types.md#ID)                              | Die ID des letzten Eintrags dieser Seite, als Text. Gib sie als Vor ID an, um die nächste Seite zu holen. Leer bei einer leeren Seite. Kann leer sein. |
 
 ### Karten einer Trello-Liste abrufen {#trello-list-list-cards}
 
 Listet die offenen Karten einer Liste seitenweise auf. Die Karten lassen Beschreibung und Label-Objekte weg, damit sie klein bleiben: nutze dafür Trello-Karte abrufen. Trello lässt archivierte Karten einer Liste weg. Ist Letzte ID nicht leer, gib sie als Vor ID an, um die nächste Seite zu holen.
 
-**Eingaben**
-
-| Name       | Typ                                         | Pflicht | Details                                                                                                                                                  |
-| ---------- | ------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING)      | Nein    | Die Trello-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                   |
-| Listen-ID  | [ID](../../../value-types.md#ID)            | Ja      | Die 24 Zeichen lange ID der Liste. Du bekommst sie mit Listen eines Trello-Boards abrufen. Länge: 1 bis 64 Zeichen.                                      |
-| Anzahl     | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Karten zurückgegeben werden, 1 bis 200. Leer: 50. Wert: 1 bis 200. Standard: `50`.                                                             |
-| Vor ID     | [Text](../../../value-types.md#STRING)      | Nein    | Zum Blättern gib die Letzte ID der vorherigen Seite an; die nächste Seite enthält die Einträge davor. Leer: die erste Seite. Maximale Länge: 64 Zeichen. |
-
-**Ausgaben**
-
-| Name      | Typ                                                           | Details                                                                                                                                                |
-| --------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Karten    | Liste von [Trello-Karte](../../../value-types.md#trello-Card) | Die Karten dieser Seite.                                                                                                                               |
-| Anzahl    | [Ganzzahl](../../../value-types.md#INTEGER)                   | Wie viele Einträge diese Antwort enthält.                                                                                                              |
-| Letzte ID | [ID](../../../value-types.md#ID)                              | Die ID des letzten Eintrags dieser Seite, als Text. Gib sie als Vor ID an, um die nächste Seite zu holen. Leer bei einer leeren Seite. Kann leer sein. |
-
 ### Trello-Karte abrufen {#trello-get-card}
 
 Liest eine Karte anhand ihrer ID oder ihres Kurzlinks, mit Beschreibung und Labels. Kennt Trello die Karte nicht, ist Gefunden falsch und die Karte leer. Eine archivierte Karte wird weiterhin zurückgegeben, mit Archiviert auf wahr.
-
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                                                                                                    |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Trello-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                     |
-| Karten-ID  | [ID](../../../value-types.md#ID)       | Ja      | Die 24 Zeichen lange ID oder der 8 Zeichen lange Kurzlink der Karte (der Teil ihrer Adresse nach /c/). Die ID bekommst du mit Karten eines Trello-Boards abrufen. Länge: 1 bis 64 Zeichen. |
-
-**Ausgaben**
-
-| Name     | Typ                                                 | Details                                                                      |
-| -------- | --------------------------------------------------- | ---------------------------------------------------------------------------- |
-| Gefunden | [Ja/Nein](../../../value-types.md#BOOLEAN)          | Wahr, wenn Trello diesen Eintrag kennt. Falsch, wenn Trello ihn nicht kennt. |
-| Karte    | [Trello-Karte](../../../value-types.md#trello-Card) | Die Karte. Leer, wenn sie nicht gefunden wurde. Kann leer sein.              |
 
 ### Labels eines Trello-Boards abrufen {#trello-list-labels}
 
 Listet die Labels eines Boards auf. Ein Label kann einen Namen, eine Farbe oder beides haben. Labels haben keinen Archivstatus; Trello löscht sie.
 
-**Eingaben**
-
-| Name       | Typ                                         | Pflicht | Details                                                                                                                                                                                                                   |
-| ---------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING)      | Nein    | Die Trello-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                                                    |
-| Board-ID   | [ID](../../../value-types.md#ID)            | Ja      | Die 24 Zeichen lange ID oder der 8 Zeichen lange Kurzlink des Boards (der Teil seiner Adresse nach /b/). Die ID bekommst du mit Trello-Boards auflisten oder Karten eines Trello-Boards abrufen. Länge: 1 bis 64 Zeichen. |
-| Anzahl     | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Labels zurückgegeben werden, 1 bis 200. Leer: 50. Wert: 1 bis 200. Standard: `50`.                                                                                                                              |
-
-**Ausgaben**
-
-| Name   | Typ                                                            | Details                                   |
-| ------ | -------------------------------------------------------------- | ----------------------------------------- |
-| Labels | Liste von [Trello-Label](../../../value-types.md#trello-Label) | Die Labels des Boards.                    |
-| Anzahl | [Ganzzahl](../../../value-types.md#INTEGER)                    | Wie viele Einträge diese Antwort enthält. |
-
 ### Mitglieder eines Trello-Boards abrufen {#trello-list-members}
 
 Listet die Mitglieder eines Boards mit ID, Benutzername und Name auf. Mitglieder haben keinen Archivstatus; wer das Board verlassen hat, steht nicht in der Liste.
-
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                                                                                                                                   |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Trello-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                                                    |
-| Board-ID   | [ID](../../../value-types.md#ID)       | Ja      | Die 24 Zeichen lange ID oder der 8 Zeichen lange Kurzlink des Boards (der Teil seiner Adresse nach /b/). Die ID bekommst du mit Trello-Boards auflisten oder Karten eines Trello-Boards abrufen. Länge: 1 bis 64 Zeichen. |
-
-**Ausgaben**
-
-| Name       | Typ                                                                | Details                                   |
-| ---------- | ------------------------------------------------------------------ | ----------------------------------------- |
-| Mitglieder | Liste von [Trello-Mitglied](../../../value-types.md#trello-Member) | Die Mitglieder des Boards.                |
-| Anzahl     | [Ganzzahl](../../../value-types.md#INTEGER)                        | Wie viele Einträge diese Antwort enthält. |
 
 ### Kommentare einer Trello-Karte abrufen {#trello-list-card-comments}
 
 Listet die Kommentare einer Karte seitenweise auf, mit Text, Autor und Zeit. Kommentare auf einer archivierten Karte werden weiterhin zurückgegeben. Ist Letzte ID nicht leer, gib sie als Vor ID an, um die nächste Seite zu holen.
 
-**Eingaben**
-
-| Name       | Typ                                         | Pflicht | Details                                                                                                                                                                                    |
-| ---------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Verbindung | [Text](../../../value-types.md#STRING)      | Nein    | Die Trello-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                     |
-| Karten-ID  | [ID](../../../value-types.md#ID)            | Ja      | Die 24 Zeichen lange ID oder der 8 Zeichen lange Kurzlink der Karte (der Teil ihrer Adresse nach /c/). Die ID bekommst du mit Karten eines Trello-Boards abrufen. Länge: 1 bis 64 Zeichen. |
-| Anzahl     | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Kommentare zurückgegeben werden, 1 bis 100. Leer: 20. Wert: 1 bis 100. Standard: `20`.                                                                                           |
-| Vor ID     | [Text](../../../value-types.md#STRING)      | Nein    | Zum Blättern gib die Letzte ID der vorherigen Seite an; die nächste Seite enthält die Einträge davor. Leer: die erste Seite. Maximale Länge: 64 Zeichen.                                   |
-
-**Ausgaben**
-
-| Name       | Typ                                                                  | Details                                                                                                                                                |
-| ---------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Kommentare | Liste von [Trello-Kommentar](../../../value-types.md#trello-Comment) | Die Kommentare dieser Seite.                                                                                                                           |
-| Anzahl     | [Ganzzahl](../../../value-types.md#INTEGER)                          | Wie viele Einträge diese Antwort enthält.                                                                                                              |
-| Letzte ID  | [ID](../../../value-types.md#ID)                                     | Die ID des letzten Eintrags dieser Seite, als Text. Gib sie als Vor ID an, um die nächste Seite zu holen. Leer bei einer leeren Seite. Kann leer sein. |
-
 ### Trello-Karte erstellen {#trello-create-card}
 
 Fügt einer Liste eine Karte hinzu. Nötig sind nur die Liste und der Name; die anderen Eingaben werden weggelassen, wenn sie leer sind. Labels und Mitglieder setzt du nur hier; mit Trello-Karte ändern lassen sie sich später nicht mehr anpassen. Der Token braucht den Geltungsbereich write; fehlt er, antwortet Trello mit 401, was als Verbindungsproblem erscheint.
-
-**Eingaben**
-
-| Name             | Typ                                                   | Pflicht | Details                                                                                                                                                             |
-| ---------------- | ----------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung       | [Text](../../../value-types.md#STRING)                | Nein    | Die Trello-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                              |
-| Listen-ID        | [ID](../../../value-types.md#ID)                      | Ja      | Die 24 Zeichen lange ID der Liste. Du bekommst sie mit Listen eines Trello-Boards abrufen. Länge: 1 bis 64 Zeichen.                                                 |
-| Name             | [Text](../../../value-types.md#STRING)                | Ja      | Der Titel der Karte. Länge: 1 bis 16384 Zeichen.                                                                                                                    |
-| Beschreibung     | [Text](../../../value-types.md#STRING)                | Nein    | Die Beschreibung der Karte. Maximale Länge: 16384 Zeichen.                                                                                                          |
-| Fälligkeitsdatum | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Nein    | Wann die Karte fällig ist.                                                                                                                                          |
-| Position         | [Text](../../../value-types.md#STRING)                | Nein    | Setzt die Karte an den Anfang oder das Ende der Liste. Leer: Trello entscheidet. Erlaubte Werte: `top`, `bottom`.                                                   |
-| Label-IDs        | Liste von [Text](../../../value-types.md#STRING)      | Nein    | Die IDs der Labels für die Karte, höchstens 10. Du bekommst sie mit Labels eines Trello-Boards abrufen. Maximale Länge: 500 Zeichen. Höchstens 10 Einträge.         |
-| Mitglieder-IDs   | Liste von [Text](../../../value-types.md#STRING)      | Nein    | Die IDs der Mitglieder für die Karte, höchstens 10. Du bekommst sie mit Mitglieder eines Trello-Boards abrufen. Maximale Länge: 500 Zeichen. Höchstens 10 Einträge. |
-
-**Ausgaben**
-
-| Name  | Typ                                                 | Details                         |
-| ----- | --------------------------------------------------- | ------------------------------- |
-| Karte | [Trello-Karte](../../../value-types.md#trello-Card) | Die neue Karte. Kann leer sein. |
 
 ### Trello-Karte ändern {#trello-update-card}
 
 Ändert eine Karte. Gesendet werden nur die Eingaben, die du ausfüllst. Um die Beschreibung oder das Fälligkeitsdatum zu entfernen, schalte den Entfernen-Schalter ein, statt die Eingabe leer zu lassen, und kombiniere ihn nicht mit einem neuen Wert. Archiviert auf wahr archiviert die Karte, auf falsch stellt es sie wieder her. Labels und Mitglieder setzt du nur mit Trello-Karte erstellen. Ein Aufruf ohne ausgefüllte Eingaben sendet nichts und ändert nichts. Der Token braucht den Geltungsbereich write; fehlt er, antwortet Trello mit 401, was als Verbindungsproblem erscheint.
 
-**Eingaben**
-
-| Name                       | Typ                                                   | Pflicht | Details                                                                                                                                                                                    |
-| -------------------------- | ----------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Verbindung                 | [Text](../../../value-types.md#STRING)                | Nein    | Die Trello-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                     |
-| Karten-ID                  | [ID](../../../value-types.md#ID)                      | Ja      | Die 24 Zeichen lange ID oder der 8 Zeichen lange Kurzlink der Karte (der Teil ihrer Adresse nach /c/). Die ID bekommst du mit Karten eines Trello-Boards abrufen. Länge: 1 bis 64 Zeichen. |
-| Name                       | [Text](../../../value-types.md#STRING)                | Nein    | Der neue Titel der Karte. Leer: unverändert. Maximale Länge: 16384 Zeichen.                                                                                                                |
-| Beschreibung               | [Text](../../../value-types.md#STRING)                | Nein    | Die neue Beschreibung der Karte. Leer: unverändert. Maximale Länge: 16384 Zeichen.                                                                                                         |
-| Beschreibung entfernen     | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Wahr entfernt die Beschreibung. Nicht mit einer neuen Beschreibung kombinieren.                                                                                                            |
-| Archiviert                 | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Wahr archiviert die Karte, falsch stellt sie wieder her. Leer: unverändert.                                                                                                                |
-| Fälligkeitsdatum           | [Datum und Uhrzeit](../../../value-types.md#DATETIME) | Nein    | Das neue Fälligkeitsdatum. Leer: unverändert.                                                                                                                                              |
-| Fälligkeitsdatum entfernen | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Wahr entfernt das Fälligkeitsdatum. Nicht mit einem neuen Fälligkeitsdatum kombinieren.                                                                                                    |
-| Fälligkeit erledigt        | [Ja/Nein](../../../value-types.md#BOOLEAN)            | Nein    | Wahr markiert das Fälligkeitsdatum als erledigt, falsch als offen. Leer: unverändert.                                                                                                      |
-
-**Ausgaben**
-
-| Name  | Typ                                                 | Details                                      |
-| ----- | --------------------------------------------------- | -------------------------------------------- |
-| Karte | [Trello-Karte](../../../value-types.md#trello-Card) | Die Karte nach der Änderung. Kann leer sein. |
-
 ### Trello-Karte verschieben {#trello-move-card}
 
 Verschiebt eine Karte in eine andere Liste. Die Liste muss auf demselben Board liegen wie die Karte; eine Karte auf ein anderes Board zu verschieben wird nicht angeboten. Der Token braucht den Geltungsbereich write; fehlt er, antwortet Trello mit 401, was als Verbindungsproblem erscheint.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                                                                                                    |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Trello-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                     |
-| Karten-ID  | [ID](../../../value-types.md#ID)       | Ja      | Die 24 Zeichen lange ID oder der 8 Zeichen lange Kurzlink der Karte (der Teil ihrer Adresse nach /c/). Die ID bekommst du mit Karten eines Trello-Boards abrufen. Länge: 1 bis 64 Zeichen. |
-| Listen-ID  | [ID](../../../value-types.md#ID)       | Ja      | Die 24 Zeichen lange ID der Liste, in die die Karte soll, auf demselben Board. Du bekommst sie mit Listen eines Trello-Boards abrufen. Länge: 1 bis 64 Zeichen.                            |
-| Position   | [Text](../../../value-types.md#STRING) | Nein    | Setzt die Karte an den Anfang oder das Ende der neuen Liste. Leer: Trello entscheidet. Erlaubte Werte: `top`, `bottom`.                                                                    |
-
-**Ausgaben**
-
-| Name  | Typ                                                 | Details                                         |
-| ----- | --------------------------------------------------- | ----------------------------------------------- |
-| Karte | [Trello-Karte](../../../value-types.md#trello-Card) | Die Karte nach dem Verschieben. Kann leer sein. |
-
 ### Kommentar zu Trello-Karte hinzufügen {#trello-add-comment}
 
 Schreibt einen Kommentar auf eine Karte, als das verbundene Konto. Ein @username im Text benachrichtigt diese Person. Der Token braucht den Geltungsbereich write; fehlt er, antwortet Trello mit 401, was als Verbindungsproblem erscheint.
-
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                                                                                                    |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Trello-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                     |
-| Karten-ID  | [ID](../../../value-types.md#ID)       | Ja      | Die 24 Zeichen lange ID oder der 8 Zeichen lange Kurzlink der Karte (der Teil ihrer Adresse nach /c/). Die ID bekommst du mit Karten eines Trello-Boards abrufen. Länge: 1 bis 64 Zeichen. |
-| Text       | [Text](../../../value-types.md#STRING) | Ja      | Der Text des Kommentars. Schreibe @username, um ein Mitglied zu benachrichtigen. Personenbezogene Daten aus deinem Trello-Konto. Behandle sie vertraulich. Länge: 1 bis 16384 Zeichen.     |
-
-**Ausgaben**
-
-| Name      | Typ                                                        | Details                             |
-| --------- | ---------------------------------------------------------- | ----------------------------------- |
-| Kommentar | [Trello-Kommentar](../../../value-types.md#trello-Comment) | Der neue Kommentar. Kann leer sein. |

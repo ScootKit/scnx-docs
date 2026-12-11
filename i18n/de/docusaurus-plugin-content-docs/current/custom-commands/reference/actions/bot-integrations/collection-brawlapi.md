@@ -13,108 +13,18 @@ Lies Brawl-Stars-Spieldaten über BrawlAPI von Brawlify: Brawler mit ihren Star 
 
 Liest alle Brawler, etwa 110, mit Seltenheit, Klasse, Bildern und der Anzahl ihrer Star Powers und Gadgets. Brawler, die noch nicht erschienen sind, sind enthalten, mit Veröffentlicht auf Nein. Für die Star Powers und Gadgets selbst nimm „Brawler abrufen“. BrawlAPI aktualisiert diese Daten selten, deshalb können Antworten bis zu eine Stunde alt sein.
 
-**Ausgaben**
-
-| Name    | Typ                                                           | Details                                        |
-| ------- | ------------------------------------------------------------- | ---------------------------------------------- |
-| Brawler | Liste von [Brawler](../../../value-types.md#brawlapi-Brawler) | Alle Brawler, in der Reihenfolge von BrawlAPI. |
-| Anzahl  | [Ganzzahl](../../../value-types.md#INTEGER)                   | Wie viele Brawler es gibt.                     |
-
 ### Brawler abrufen {#brawlapi-get-brawler}
 
 Liest einen Brawler über seine ID mit seinen Star Powers und Gadgets. BrawlAPI aktualisiert diese Daten selten, deshalb können Antworten bis zu eine Stunde alt sein.
-
-**Eingaben**
-
-| Name       | Typ                                         | Pflicht | Details                                                                                                 |
-| ---------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Brawler-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die ID des Brawlers, zum Beispiel 16000000 für Shelly. „Brawler auflisten“ liefert die IDs. Minimum: 1. |
-
-**Ausgaben**
-
-| Name                   | Typ                                                                          | Details                                                                                                                                   |
-| ---------------------- | ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| Gefunden               | [Ja/Nein](../../../value-types.md#BOOLEAN)                                   | Ob es existiert. Wenn nicht, ist alles andere leer.                                                                                       |
-| ID                     | [ID](../../../value-types.md#ID)                                             | Die ID des Brawlers. Lies einen mit „Brawler abrufen“. Kann leer sein.                                                                    |
-| Name                   | [Text](../../../value-types.md#STRING)                                       | Der Name des Brawlers. Kann leer sein.                                                                                                    |
-| Seltenheit             | [Text](../../../value-types.md#STRING)                                       | Die Seltenheit, zum Beispiel Rare, Epic, Mythic oder Legendary. Kann leer sein.                                                           |
-| Farbe der Seltenheit   | [Text](../../../value-types.md#STRING)                                       | Die Farbe der Seltenheit als Hex-Text, zum Beispiel #b9eaff. Kann leer sein.                                                              |
-| Klasse                 | [Text](../../../value-types.md#STRING)                                       | Die Klasse, zum Beispiel Damage Dealer, Tank oder Support. Kann leer sein.                                                                |
-| Veröffentlicht         | [Ja/Nein](../../../value-types.md#BOOLEAN)                                   | Ob der Brawler im Spiel verfügbar ist. Kann leer sein.                                                                                    |
-| Beschreibung           | [Text](../../../value-types.md#STRING)                                       | Die Beschreibung des Brawlers, auf Englisch. Kann leer sein.                                                                              |
-| Brawlify-Link          | [URL](../../../value-types.md#URL)                                           | Die Seite des Brawlers auf Brawlify. Kann leer sein.                                                                                      |
-| Bild                   | [URL](../../../value-types.md#URL)                                           | Das Porträt mit Rahmen. Kann leer sein.                                                                                                   |
-| Bild ohne Rahmen       | [URL](../../../value-types.md#URL)                                           | Das Porträt ohne Rahmen. Kann leer sein.                                                                                                  |
-| Emoji-Bild             | [URL](../../../value-types.md#URL)                                           | Das Bild im Emoji-Stil. Kann leer sein.                                                                                                   |
-| Star Powers            | Liste von [Star Power oder Gadget](../../../value-types.md#brawlapi-Ability) | Die Star Powers des Brawlers. Kann leer sein.                                                                                             |
-| Gadgets                | Liste von [Star Power oder Gadget](../../../value-types.md#brawlapi-Ability) | Die Gadgets des Brawlers. Kann leer sein.                                                                                                 |
-| Anzahl der Star Powers | [Ganzzahl](../../../value-types.md#INTEGER)                                  | Wie viele Star Powers der Brawler hat, so viele wie die Liste zeigt. Kann leer sein.                                                      |
-| Anzahl der Gadgets     | [Ganzzahl](../../../value-types.md#INTEGER)                                  | Wie viele Gadgets der Brawler hat, so viele wie die Liste zeigt. Kann leer sein.                                                          |
-| Roh-JSON               | [Text](../../../value-types.md#STRING)                                       | Die ganze Antwort als JSON-Text, für Werte, die diese Aktion nicht einzeln auflistet. Werte ihn aus, um an sie zu kommen. Kann leer sein. |
 
 ### Spielmodi auflisten {#brawlapi-list-gamemodes}
 
 Liest alle Spielmodi, etwa 70, mit Teamgröße, Beschreibung, Farben und Bildern. BrawlAPI aktualisiert diese Daten selten, deshalb können Antworten bis zu eine Stunde alt sein.
 
-**Ausgaben**
-
-| Name      | Typ                                                               | Details                                          |
-| --------- | ----------------------------------------------------------------- | ------------------------------------------------ |
-| Spielmodi | Liste von [Spielmodus](../../../value-types.md#brawlapi-GameMode) | Alle Spielmodi, in der Reihenfolge von BrawlAPI. |
-| Anzahl    | [Ganzzahl](../../../value-types.md#INTEGER)                       | Wie viele Spielmodi es gibt.                     |
-
 ### Spielmodus abrufen {#brawlapi-get-gamemode}
 
 Liest einen Spielmodus über seine ID oder über seine Position in der Liste von 1 bis 70. BrawlAPI aktualisiert diese Daten selten, deshalb können Antworten bis zu eine Stunde alt sein.
 
-**Eingaben**
-
-| Name              | Typ                                         | Pflicht | Details                                                                                                                                                      |
-| ----------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| ID des Spielmodus | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die ID des Spielmodus, zum Beispiel 48000000 für Gem Grab, oder seine Position in der Liste von 1 bis 70. „Spielmodi auflisten“ liefert die IDs. Minimum: 1. |
-
-**Ausgaben**
-
-| Name             | Typ                                        | Details                                                                                                                                   |
-| ---------------- | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| Gefunden         | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob es existiert. Wenn nicht, ist alles andere leer.                                                                                       |
-| ID               | [ID](../../../value-types.md#ID)           | Die ID des Spielmodus. Lies einen mit „Spielmodus abrufen“. Kann leer sein.                                                               |
-| Name             | [Text](../../../value-types.md#STRING)     | Der Name des Spielmodus, zum Beispiel Gem Grab. Kann leer sein.                                                                           |
-| Titel            | [Text](../../../value-types.md#STRING)     | Der Untertitel des Modus, meist das Teamformat, zum Beispiel 3 vs 3. Kann leer sein.                                                      |
-| Kurzbeschreibung | [Text](../../../value-types.md#STRING)     | Das Ziel in wenigen Worten, auf Englisch. Kann leer sein.                                                                                 |
-| Beschreibung     | [Text](../../../value-types.md#STRING)     | Wie der Spielmodus funktioniert, auf Englisch. Kann leer sein.                                                                            |
-| Farbe            | [Text](../../../value-types.md#STRING)     | Die Hauptfarbe als Hex-Text, zum Beispiel #d852ff. Kann leer sein.                                                                        |
-| Hintergrundfarbe | [Text](../../../value-types.md#STRING)     | Die Hintergrundfarbe als Hex-Text. Kann leer sein.                                                                                        |
-| Deaktiviert      | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob der Spielmodus gerade deaktiviert ist. Kann leer sein.                                                                                 |
-| Brawlify-Link    | [URL](../../../value-types.md#URL)         | Die Seite des Spielmodus auf Brawlify. Kann leer sein.                                                                                    |
-| Symbol           | [URL](../../../value-types.md#URL)         | Das Symbol des Spielmodus. Kann leer sein.                                                                                                |
-| Kopfbild         | [URL](../../../value-types.md#URL)         | Das breite Kopfbild des Spielmodus. Kann leer sein.                                                                                       |
-| Roh-JSON         | [Text](../../../value-types.md#STRING)     | Die ganze Antwort als JSON-Text, für Werte, die diese Aktion nicht einzeln auflistet. Werte ihn aus, um an sie zu kommen. Kann leer sein. |
-
 ### Karte abrufen {#brawlapi-get-map}
 
 Liest eine Karte über ihre ID mit ihrem Spielmodus. Die ID ist die Zahl am Ende der Kartenadresse auf brawlify.com. Eine Liste aller Karten gibt es hier nicht. BrawlAPI aktualisiert diese Daten selten, deshalb können Antworten bis zu eine Stunde alt sein.
-
-**Eingaben**
-
-| Name      | Typ                                         | Pflicht | Details                                                                                                                                                                                         |
-| --------- | ------------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Karten-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die ID der Karte, zum Beispiel 15000005. Diese Aktion liest eine Karte. Die ID ist die Zahl am Ende der Kartenadresse auf brawlify.com. Eine Liste aller Karten gibt es hier nicht. Minimum: 1. |
-
-**Ausgaben**
-
-| Name                 | Typ                                        | Details                                                                                                                                   |
-| -------------------- | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| Gefunden             | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob es existiert. Wenn nicht, ist alles andere leer.                                                                                       |
-| ID                   | [ID](../../../value-types.md#ID)           | Die ID der Karte. Kann leer sein.                                                                                                         |
-| Name                 | [Text](../../../value-types.md#STRING)     | Der Name der Karte. Kann leer sein.                                                                                                       |
-| Deaktiviert          | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob die Karte gerade deaktiviert ist und damit nicht in der Rotation liegt. Kann leer sein.                                                |
-| Neu                  | [Ja/Nein](../../../value-types.md#BOOLEAN) | Ob die Karte als neu markiert ist. Kann leer sein.                                                                                        |
-| Urheber              | [Text](../../../value-types.md#STRING)     | Wer die Karte gemacht hat, wenn bekannt. Kann leer sein.                                                                                  |
-| Brawlify-Link        | [URL](../../../value-types.md#URL)         | Die Seite der Karte auf Brawlify. Kann leer sein.                                                                                         |
-| Bild                 | [URL](../../../value-types.md#URL)         | Das Bild der Karte. Kann leer sein.                                                                                                       |
-| ID des Spielmodus    | [ID](../../../value-types.md#ID)           | Die ID des Spielmodus der Karte. Lies ihn mit „Spielmodus abrufen“. Kann leer sein.                                                       |
-| Spielmodus           | [Text](../../../value-types.md#STRING)     | Der Name des Spielmodus der Karte. Kann leer sein.                                                                                        |
-| Farbe des Spielmodus | [Text](../../../value-types.md#STRING)     | Die Farbe des Spielmodus als Hex-Text. Kann leer sein.                                                                                    |
-| Umgebung             | [Text](../../../value-types.md#STRING)     | Der Name der Umgebung (des Looks) der Karte. Kann leer sein.                                                                              |
-| Roh-JSON             | [Text](../../../value-types.md#STRING)     | Die ganze Antwort als JSON-Text, für Werte, die diese Aktion nicht einzeln auflistet. Werte ihn aus, um an sie zu kommen. Kann leer sein. |

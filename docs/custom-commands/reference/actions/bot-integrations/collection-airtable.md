@@ -13,1840 +13,358 @@ Read, add, change and delete rows in Airtable, and manage comments, bases, table
 
 Reads one page of rows of a table, optionally of a view, matching a formula, sorted or cut down to some fields. Needs the token scope "data.records:read".
 
-**Inputs**
-
-| Name                         | Type                                            | Required | Details                                                                                                                                                                                                             |
-| ---------------------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection                   | [Text](../../../value-types.md#STRING)          | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                                            |
-| Base ID                      | [Text](../../../value-types.md#STRING)          | Yes      | The ID of the base, starting with app. It is in the base's address. Maximum length: 30 characters.                                                                                                                  |
-| Table                        | [Text](../../../value-types.md#STRING)          | Yes      | The name or ID (starting with tbl) of the table. Maximum length: 100 characters.                                                                                                                                    |
-| View                         | [Text](../../../value-types.md#STRING)          | No       | The name or ID of a view. Its filters and order apply. Maximum length: 100 characters.                                                                                                                              |
-| Formula                      | [Text](../../../value-types.md#STRING)          | No       | An Airtable formula rows must match, for example "\{Status\} = 'Open'". Maximum length: 2000 characters.                                                                                                            |
-| How many                     | [Whole number](../../../value-types.md#INTEGER) | No       | How many rows per page, 1 to 100. Empty: 20. Value: 1 to 100. Default: `20`.                                                                                                                                        |
-| Next page                    | [Text](../../../value-types.md#STRING)          | No       | The "Next page" output of the previous call. Empty: the first page. Maximum length: 200 characters.                                                                                                                 |
-| Only these fields            | List of [Text](../../../value-types.md#STRING)  | No       | The names or IDs of the fields to return. Up to 20. Empty: all fields. Maximum length: 100 characters. Maximum items: 20.                                                                                           |
-| Sort by                      | [Text](../../../value-types.md#STRING)          | No       | The name or ID of a field to sort by. Replaces the order of the view. Maximum length: 100 characters.                                                                                                               |
-| Direction                    | [Text](../../../value-types.md#STRING)          | No       | asc (empty) or desc, for the field to sort by. Maximum length: 4 characters. Allowed values: `asc`, `desc`.                                                                                                         |
-| Then sort by                 | [Text](../../../value-types.md#STRING)          | No       | A second field to sort by when the first one is equal. Maximum length: 100 characters.                                                                                                                              |
-| Direction of the second sort | [Text](../../../value-types.md#STRING)          | No       | asc (empty) or desc, for the second field. Maximum length: 4 characters. Allowed values: `asc`, `desc`.                                                                                                             |
-| At most                      | [Whole number](../../../value-types.md#INTEGER) | No       | The most rows over all pages. Empty: no limit. Value: 1 to 100000.                                                                                                                                                  |
-| Count comments               | [Text](../../../value-types.md#STRING)          | No       | Write commentCount here to get the number of comments of every row in its comment count. Maximum length: 12 characters. Allowed values: `commentCount`.                                                             |
-| Value format                 | [Text](../../../value-types.md#STRING)          | No       | Empty or json: values keep their type. The other allowed value gives every value as the text Airtable shows, which needs a time zone and a locale. Maximum length: 10 characters. Allowed values: `json`, `string`. |
-| Time zone                    | [Text](../../../value-types.md#STRING)          | No       | The time zone for dates when the value format gives text, for example Europe/Berlin. Maximum length: 64 characters.                                                                                                 |
-| Locale                       | [Text](../../../value-types.md#STRING)          | No       | The locale for dates and numbers when the value format gives text, for example de or en-gb. Maximum length: 20 characters.                                                                                          |
-| Fields by ID                 | [Yes/No](../../../value-types.md#BOOLEAN)       | No       | If on, the field values are keyed by field ID instead of field name.                                                                                                                                                |
-
-**Outputs**
-
-| Name      | Type                                                         | Details                                                                                                                                                                              |
-| --------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Rows      | List of [Airtable row](../../../value-types.md#airtable-Row) | The rows of this page.                                                                                                                                                               |
-| Next page | [Text](../../../value-types.md#STRING)                       | Pass this to the next call to get the next page. Empty on the last page. May be empty.                                                                                               |
-| Raw JSON  | [Text](../../../value-types.md#STRING)                       | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Get row {#airtable-get-row}
 
 Reads one row by its ID. Needs the token scope "data.records:read".
-
-**Inputs**
-
-| Name         | Type                                      | Required | Details                                                                                                                                                                                                             |
-| ------------ | ----------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection   | [Text](../../../value-types.md#STRING)    | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                                            |
-| Base ID      | [Text](../../../value-types.md#STRING)    | Yes      | The ID of the base, starting with app. It is in the base's address. Maximum length: 30 characters.                                                                                                                  |
-| Table        | [Text](../../../value-types.md#STRING)    | Yes      | The name or ID (starting with tbl) of the table. Maximum length: 100 characters.                                                                                                                                    |
-| Row ID       | [Text](../../../value-types.md#STRING)    | Yes      | The ID of the row, starting with rec. Maximum length: 30 characters.                                                                                                                                                |
-| Value format | [Text](../../../value-types.md#STRING)    | No       | Empty or json: values keep their type. The other allowed value gives every value as the text Airtable shows, which needs a time zone and a locale. Maximum length: 10 characters. Allowed values: `json`, `string`. |
-| Time zone    | [Text](../../../value-types.md#STRING)    | No       | The time zone for dates when the value format gives text, for example Europe/Berlin. Maximum length: 64 characters.                                                                                                 |
-| Locale       | [Text](../../../value-types.md#STRING)    | No       | The locale for dates and numbers when the value format gives text, for example de or en-gb. Maximum length: 20 characters.                                                                                          |
-| Fields by ID | [Yes/No](../../../value-types.md#BOOLEAN) | No       | If on, the field values are keyed by field ID instead of field name.                                                                                                                                                |
-
-**Outputs**
-
-| Name           | Type                                                 | Details                                                                                                                                                                              |
-| -------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Found          | [Yes/No](../../../value-types.md#BOOLEAN)            | Whether the row exists. When not, the row is empty.                                                                                                                                  |
-| Row            | [Airtable row](../../../value-types.md#airtable-Row) | The row. May be empty.                                                                                                                                                               |
-| Fields as JSON | [Text](../../../value-types.md#STRING)               | All field values of the row as JSON text, with lists, attachments, linked rows and collaborators in their full form. Parse it to read them. May be empty.                            |
-| Raw JSON       | [Text](../../../value-types.md#STRING)               | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Search rows with a long query {#airtable-list-rows-by-body}
 
 Reads one page of rows like Get rows, but sends the filter in the request body, for formulas or field lists too long for a web address (over 16000 characters). It only reads. Needs the token scope "data.records:read".
 
-**Inputs**
-
-| Name                         | Type                                            | Required | Details                                                                                                                                                                                                             |
-| ---------------------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection                   | [Text](../../../value-types.md#STRING)          | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                                            |
-| Base ID                      | [Text](../../../value-types.md#STRING)          | Yes      | The ID of the base, starting with app. It is in the base's address. Maximum length: 30 characters.                                                                                                                  |
-| Table                        | [Text](../../../value-types.md#STRING)          | Yes      | The name or ID (starting with tbl) of the table. Maximum length: 100 characters.                                                                                                                                    |
-| View                         | [Text](../../../value-types.md#STRING)          | No       | The name or ID of a view. Its filters and order apply. Maximum length: 100 characters.                                                                                                                              |
-| Formula                      | [Text](../../../value-types.md#STRING)          | No       | An Airtable formula rows must match, for example "\{Status\} = 'Open'". Maximum length: 16000 characters.                                                                                                           |
-| How many                     | [Whole number](../../../value-types.md#INTEGER) | No       | How many rows per page, 1 to 100. Empty: 20. Value: 1 to 100. Default: `20`.                                                                                                                                        |
-| Next page                    | [Text](../../../value-types.md#STRING)          | No       | The "Next page" output of the previous call. Empty: the first page. Maximum length: 200 characters.                                                                                                                 |
-| Only these fields            | List of [Text](../../../value-types.md#STRING)  | No       | The names or IDs of the fields to return. Empty: all fields. Maximum length: 100 characters. Maximum items: 100.                                                                                                    |
-| Sort by                      | [Text](../../../value-types.md#STRING)          | No       | The name or ID of a field to sort by. Replaces the order of the view. Maximum length: 100 characters.                                                                                                               |
-| Direction                    | [Text](../../../value-types.md#STRING)          | No       | asc (empty) or desc, for the field to sort by. Maximum length: 4 characters. Allowed values: `asc`, `desc`.                                                                                                         |
-| Then sort by                 | [Text](../../../value-types.md#STRING)          | No       | A second field to sort by when the first one is equal. Maximum length: 100 characters.                                                                                                                              |
-| Direction of the second sort | [Text](../../../value-types.md#STRING)          | No       | asc (empty) or desc, for the second field. Maximum length: 4 characters. Allowed values: `asc`, `desc`.                                                                                                             |
-| At most                      | [Whole number](../../../value-types.md#INTEGER) | No       | The most rows over all pages. Empty: no limit. Value: 1 to 100000.                                                                                                                                                  |
-| Count comments               | [Text](../../../value-types.md#STRING)          | No       | Write commentCount here to get the number of comments of every row in its comment count. Maximum length: 12 characters. Allowed values: `commentCount`.                                                             |
-| Value format                 | [Text](../../../value-types.md#STRING)          | No       | Empty or json: values keep their type. The other allowed value gives every value as the text Airtable shows, which needs a time zone and a locale. Maximum length: 10 characters. Allowed values: `json`, `string`. |
-| Time zone                    | [Text](../../../value-types.md#STRING)          | No       | The time zone for dates when the value format gives text, for example Europe/Berlin. Maximum length: 64 characters.                                                                                                 |
-| Locale                       | [Text](../../../value-types.md#STRING)          | No       | The locale for dates and numbers when the value format gives text, for example de or en-gb. Maximum length: 20 characters.                                                                                          |
-| Fields by ID                 | [Yes/No](../../../value-types.md#BOOLEAN)       | No       | If on, the field values are keyed by field ID instead of field name.                                                                                                                                                |
-
-**Outputs**
-
-| Name      | Type                                                         | Details                                                                                                                                                                              |
-| --------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Rows      | List of [Airtable row](../../../value-types.md#airtable-Row) | The rows of this page.                                                                                                                                                               |
-| Next page | [Text](../../../value-types.md#STRING)                       | Pass this to the next call to get the next page. Empty on the last page. May be empty.                                                                                               |
-| Raw JSON  | [Text](../../../value-types.md#STRING)                       | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Add row {#airtable-create-row}
 
 Adds one row to a table, with the field values as text. Needs the token scope "data.records:write".
-
-**Inputs**
-
-| Name                       | Type                                                                                             | Required | Details                                                                                                                                                                                                                                                                                                                                                                                                                |
-| -------------------------- | ------------------------------------------------------------------------------------------------ | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection                 | [Text](../../../value-types.md#STRING)                                                           | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                                                                                                                                                                                                                                               |
-| Base ID                    | [Text](../../../value-types.md#STRING)                                                           | Yes      | The ID of the base, starting with app. It is in the base's address. Maximum length: 30 characters.                                                                                                                                                                                                                                                                                                                     |
-| Table                      | [Text](../../../value-types.md#STRING)                                                           | Yes      | The name or ID (starting with tbl) of the table. Maximum length: 100 characters.                                                                                                                                                                                                                                                                                                                                       |
-| Fields                     | Lookup table of [Text](../../../value-types.md#STRING) to [Text](../../../value-types.md#STRING) | Yes      | The field values by field name, as text, at most 20 fields. A name has at most 40 characters and no square brackets, a value at most 500 characters. Every value is sent as text: for number, checkbox, date and select fields turn on Convert text automatically, or Airtable refuses it. For more fields, for lists, links, attachments or to clear a field, use the call with JSON. Maximum length: 500 characters. |
-| Convert text automatically | [Yes/No](../../../value-types.md#BOOLEAN)                                                        | No       | If on, Airtable tries to turn text into the right value for the field, for example a date or a select choice, and may create new select choices. Empty: off.                                                                                                                                                                                                                                                           |
-| Fields by ID               | [Yes/No](../../../value-types.md#BOOLEAN)                                                        | No       | If on, the field values are keyed by field ID instead of field name.                                                                                                                                                                                                                                                                                                                                                   |
-
-**Outputs**
-
-| Name           | Type                                                 | Details                                                                                                                                                                              |
-| -------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Row            | [Airtable row](../../../value-types.md#airtable-Row) | The row.                                                                                                                                                                             |
-| Fields as JSON | [Text](../../../value-types.md#STRING)               | All field values of the row as JSON text, with lists, attachments, linked rows and collaborators in their full form. Parse it to read them. May be empty.                            |
-| Raw JSON       | [Text](../../../value-types.md#STRING)               | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Add row from JSON {#airtable-create-row-json}
 
 Adds one row to a table, with the field values as JSON: lists, links, attachments by address and numbers keep their type. Needs the token scope "data.records:write".
 
-**Inputs**
-
-| Name                       | Type                                      | Required | Details                                                                                                                                                                                                                     |
-| -------------------------- | ----------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection                 | [Text](../../../value-types.md#STRING)    | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                                                    |
-| Base ID                    | [Text](../../../value-types.md#STRING)    | Yes      | The ID of the base, starting with app. It is in the base's address. Maximum length: 30 characters.                                                                                                                          |
-| Table                      | [Text](../../../value-types.md#STRING)    | Yes      | The name or ID (starting with tbl) of the table. Maximum length: 100 characters.                                                                                                                                            |
-| Fields as JSON             | [Any](../../../value-types.md#ANY)        | Yes      | The field values as a JSON object by field name, for example \{"Name": "Ada", "Tags": ["a", "b"], "Done": true\}. To clear a field use "\{"Notes": null\}", to attach a file by its address use [\{"url": "https://..."\}]. |
-| Convert text automatically | [Yes/No](../../../value-types.md#BOOLEAN) | No       | If on, Airtable tries to turn text into the right value for the field, for example a date or a select choice, and may create new select choices. Empty: off.                                                                |
-| Fields by ID               | [Yes/No](../../../value-types.md#BOOLEAN) | No       | If on, the field values are keyed by field ID instead of field name.                                                                                                                                                        |
-
-**Outputs**
-
-| Name           | Type                                                 | Details                                                                                                                                                                              |
-| -------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Row            | [Airtable row](../../../value-types.md#airtable-Row) | The row.                                                                                                                                                                             |
-| Fields as JSON | [Text](../../../value-types.md#STRING)               | All field values of the row as JSON text, with lists, attachments, linked rows and collaborators in their full form. Parse it to read them. May be empty.                            |
-| Raw JSON       | [Text](../../../value-types.md#STRING)               | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Add several rows {#airtable-create-rows}
 
 Adds several rows to a table in one call. Each entry holds the field values as JSON. Needs the token scope "data.records:write".
-
-**Inputs**
-
-| Name                       | Type                                      | Required | Details                                                                                                                                                      |
-| -------------------------- | ----------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Connection                 | [Text](../../../value-types.md#STRING)    | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                     |
-| Base ID                    | [Text](../../../value-types.md#STRING)    | Yes      | The ID of the base, starting with app. It is in the base's address. Maximum length: 30 characters.                                                           |
-| Table                      | [Text](../../../value-types.md#STRING)    | Yes      | The name or ID (starting with tbl) of the table. Maximum length: 100 characters.                                                                             |
-| Rows                       | [Any](../../../value-types.md#ANY)        | Yes      | The rows as JSON, for example [\{"fields": \{"Name": "Ada"\}\}, \{"fields": \{"Name": "Bob"\}\}].                                                            |
-| Convert text automatically | [Yes/No](../../../value-types.md#BOOLEAN) | No       | If on, Airtable tries to turn text into the right value for the field, for example a date or a select choice, and may create new select choices. Empty: off. |
-| Fields by ID               | [Yes/No](../../../value-types.md#BOOLEAN) | No       | If on, the field values are keyed by field ID instead of field name.                                                                                         |
-
-**Outputs**
-
-| Name     | Type                                                         | Details                                                                                                                                                                              |
-| -------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Rows     | List of [Airtable row](../../../value-types.md#airtable-Row) | The rows the call changed or added, in the order of the request.                                                                                                                     |
-| Raw JSON | [Text](../../../value-types.md#STRING)                       | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Update row {#airtable-update-row}
 
 Changes the given fields of a row, as text. Other fields stay as they are. Needs the token scope "data.records:write".
 
-**Inputs**
-
-| Name                       | Type                                                                                             | Required | Details                                                                                                                                                                                                                                                                                                                                                                                                                |
-| -------------------------- | ------------------------------------------------------------------------------------------------ | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection                 | [Text](../../../value-types.md#STRING)                                                           | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                                                                                                                                                                                                                                               |
-| Base ID                    | [Text](../../../value-types.md#STRING)                                                           | Yes      | The ID of the base, starting with app. It is in the base's address. Maximum length: 30 characters.                                                                                                                                                                                                                                                                                                                     |
-| Table                      | [Text](../../../value-types.md#STRING)                                                           | Yes      | The name or ID (starting with tbl) of the table. Maximum length: 100 characters.                                                                                                                                                                                                                                                                                                                                       |
-| Row ID                     | [Text](../../../value-types.md#STRING)                                                           | Yes      | The ID of the row, starting with rec. Maximum length: 30 characters.                                                                                                                                                                                                                                                                                                                                                   |
-| Fields                     | Lookup table of [Text](../../../value-types.md#STRING) to [Text](../../../value-types.md#STRING) | Yes      | The field values by field name, as text, at most 20 fields. A name has at most 40 characters and no square brackets, a value at most 500 characters. Every value is sent as text: for number, checkbox, date and select fields turn on Convert text automatically, or Airtable refuses it. For more fields, for lists, links, attachments or to clear a field, use the call with JSON. Maximum length: 500 characters. |
-| Convert text automatically | [Yes/No](../../../value-types.md#BOOLEAN)                                                        | No       | If on, Airtable tries to turn text into the right value for the field, for example a date or a select choice, and may create new select choices. Empty: off.                                                                                                                                                                                                                                                           |
-| Fields by ID               | [Yes/No](../../../value-types.md#BOOLEAN)                                                        | No       | If on, the field values are keyed by field ID instead of field name.                                                                                                                                                                                                                                                                                                                                                   |
-
-**Outputs**
-
-| Name           | Type                                                 | Details                                                                                                                                                                              |
-| -------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Row            | [Airtable row](../../../value-types.md#airtable-Row) | The row.                                                                                                                                                                             |
-| Fields as JSON | [Text](../../../value-types.md#STRING)               | All field values of the row as JSON text, with lists, attachments, linked rows and collaborators in their full form. Parse it to read them. May be empty.                            |
-| Raw JSON       | [Text](../../../value-types.md#STRING)               | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Update row from JSON {#airtable-update-row-json}
 
 Changes the given fields of a row, as JSON. Other fields stay as they are. To clear a field use "\{"Notes": null\}". Needs the token scope "data.records:write".
-
-**Inputs**
-
-| Name                       | Type                                      | Required | Details                                                                                                                                                                                                                     |
-| -------------------------- | ----------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection                 | [Text](../../../value-types.md#STRING)    | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                                                    |
-| Base ID                    | [Text](../../../value-types.md#STRING)    | Yes      | The ID of the base, starting with app. It is in the base's address. Maximum length: 30 characters.                                                                                                                          |
-| Table                      | [Text](../../../value-types.md#STRING)    | Yes      | The name or ID (starting with tbl) of the table. Maximum length: 100 characters.                                                                                                                                            |
-| Row ID                     | [Text](../../../value-types.md#STRING)    | Yes      | The ID of the row, starting with rec. Maximum length: 30 characters.                                                                                                                                                        |
-| Fields as JSON             | [Any](../../../value-types.md#ANY)        | Yes      | The field values as a JSON object by field name, for example \{"Name": "Ada", "Tags": ["a", "b"], "Done": true\}. To clear a field use "\{"Notes": null\}", to attach a file by its address use [\{"url": "https://..."\}]. |
-| Convert text automatically | [Yes/No](../../../value-types.md#BOOLEAN) | No       | If on, Airtable tries to turn text into the right value for the field, for example a date or a select choice, and may create new select choices. Empty: off.                                                                |
-| Fields by ID               | [Yes/No](../../../value-types.md#BOOLEAN) | No       | If on, the field values are keyed by field ID instead of field name.                                                                                                                                                        |
-
-**Outputs**
-
-| Name           | Type                                                 | Details                                                                                                                                                                              |
-| -------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Row            | [Airtable row](../../../value-types.md#airtable-Row) | The row.                                                                                                                                                                             |
-| Fields as JSON | [Text](../../../value-types.md#STRING)               | All field values of the row as JSON text, with lists, attachments, linked rows and collaborators in their full form. Parse it to read them. May be empty.                            |
-| Raw JSON       | [Text](../../../value-types.md#STRING)               | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Replace row {#airtable-replace-row}
 
 Destructive: Sets the given fields of a row, as text, and clears every field you leave out. Needs the token scope "data.records:write".
 
-**Inputs**
-
-| Name                       | Type                                                                                             | Required | Details                                                                                                                                                                                                                                                                                                                                                                                                                |
-| -------------------------- | ------------------------------------------------------------------------------------------------ | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection                 | [Text](../../../value-types.md#STRING)                                                           | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                                                                                                                                                                                                                                               |
-| Base ID                    | [Text](../../../value-types.md#STRING)                                                           | Yes      | The ID of the base, starting with app. It is in the base's address. Maximum length: 30 characters.                                                                                                                                                                                                                                                                                                                     |
-| Table                      | [Text](../../../value-types.md#STRING)                                                           | Yes      | The name or ID (starting with tbl) of the table. Maximum length: 100 characters.                                                                                                                                                                                                                                                                                                                                       |
-| Row ID                     | [Text](../../../value-types.md#STRING)                                                           | Yes      | The ID of the row, starting with rec. Maximum length: 30 characters.                                                                                                                                                                                                                                                                                                                                                   |
-| Fields                     | Lookup table of [Text](../../../value-types.md#STRING) to [Text](../../../value-types.md#STRING) | Yes      | The field values by field name, as text, at most 20 fields. A name has at most 40 characters and no square brackets, a value at most 500 characters. Every value is sent as text: for number, checkbox, date and select fields turn on Convert text automatically, or Airtable refuses it. For more fields, for lists, links, attachments or to clear a field, use the call with JSON. Maximum length: 500 characters. |
-| Convert text automatically | [Yes/No](../../../value-types.md#BOOLEAN)                                                        | No       | If on, Airtable tries to turn text into the right value for the field, for example a date or a select choice, and may create new select choices. Empty: off.                                                                                                                                                                                                                                                           |
-| Fields by ID               | [Yes/No](../../../value-types.md#BOOLEAN)                                                        | No       | If on, the field values are keyed by field ID instead of field name.                                                                                                                                                                                                                                                                                                                                                   |
-
-**Outputs**
-
-| Name           | Type                                                 | Details                                                                                                                                                                              |
-| -------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Row            | [Airtable row](../../../value-types.md#airtable-Row) | The row.                                                                                                                                                                             |
-| Fields as JSON | [Text](../../../value-types.md#STRING)               | All field values of the row as JSON text, with lists, attachments, linked rows and collaborators in their full form. Parse it to read them. May be empty.                            |
-| Raw JSON       | [Text](../../../value-types.md#STRING)               | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Replace row from JSON {#airtable-replace-row-json}
 
 Destructive: Sets the given fields of a row, as JSON, and clears every field you leave out. Needs the token scope "data.records:write".
-
-**Inputs**
-
-| Name                       | Type                                      | Required | Details                                                                                                                                                                                                                     |
-| -------------------------- | ----------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection                 | [Text](../../../value-types.md#STRING)    | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                                                    |
-| Base ID                    | [Text](../../../value-types.md#STRING)    | Yes      | The ID of the base, starting with app. It is in the base's address. Maximum length: 30 characters.                                                                                                                          |
-| Table                      | [Text](../../../value-types.md#STRING)    | Yes      | The name or ID (starting with tbl) of the table. Maximum length: 100 characters.                                                                                                                                            |
-| Row ID                     | [Text](../../../value-types.md#STRING)    | Yes      | The ID of the row, starting with rec. Maximum length: 30 characters.                                                                                                                                                        |
-| Fields as JSON             | [Any](../../../value-types.md#ANY)        | Yes      | The field values as a JSON object by field name, for example \{"Name": "Ada", "Tags": ["a", "b"], "Done": true\}. To clear a field use "\{"Notes": null\}", to attach a file by its address use [\{"url": "https://..."\}]. |
-| Convert text automatically | [Yes/No](../../../value-types.md#BOOLEAN) | No       | If on, Airtable tries to turn text into the right value for the field, for example a date or a select choice, and may create new select choices. Empty: off.                                                                |
-| Fields by ID               | [Yes/No](../../../value-types.md#BOOLEAN) | No       | If on, the field values are keyed by field ID instead of field name.                                                                                                                                                        |
-
-**Outputs**
-
-| Name           | Type                                                 | Details                                                                                                                                                                              |
-| -------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Row            | [Airtable row](../../../value-types.md#airtable-Row) | The row.                                                                                                                                                                             |
-| Fields as JSON | [Text](../../../value-types.md#STRING)               | All field values of the row as JSON text, with lists, attachments, linked rows and collaborators in their full form. Parse it to read them. May be empty.                            |
-| Raw JSON       | [Text](../../../value-types.md#STRING)               | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Update several rows {#airtable-update-rows}
 
 Changes the given fields of several rows in one call, or adds the ones that are not there yet when "Update or add by" is set. Other fields stay as they are. Needs the token scope "data.records:write".
 
-**Inputs**
-
-| Name                       | Type                                           | Required | Details                                                                                                                                                                                                                                     |
-| -------------------------- | ---------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection                 | [Text](../../../value-types.md#STRING)         | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                                                                    |
-| Base ID                    | [Text](../../../value-types.md#STRING)         | Yes      | The ID of the base, starting with app. It is in the base's address. Maximum length: 30 characters.                                                                                                                                          |
-| Table                      | [Text](../../../value-types.md#STRING)         | Yes      | The name or ID (starting with tbl) of the table. Maximum length: 100 characters.                                                                                                                                                            |
-| Rows                       | [Any](../../../value-types.md#ANY)             | Yes      | The rows as JSON, for example [\{"id": "rec123", "fields": \{"Name": "Ada"\}\}]. Each entry has an id and fields.                                                                                                                           |
-| Update or add by           | List of [Text](../../../value-types.md#STRING) | No       | One to three field names or IDs. Rows without an id are matched by these fields: no match adds a row, one match updates it, several matches fail the call. Empty: only update rows by id. Maximum length: 100 characters. Maximum items: 3. |
-| Convert text automatically | [Yes/No](../../../value-types.md#BOOLEAN)      | No       | If on, Airtable tries to turn text into the right value for the field, for example a date or a select choice, and may create new select choices. Empty: off.                                                                                |
-| Fields by ID               | [Yes/No](../../../value-types.md#BOOLEAN)      | No       | If on, the field values are keyed by field ID instead of field name.                                                                                                                                                                        |
-
-**Outputs**
-
-| Name            | Type                                                         | Details                                                                                                                                                                              |
-| --------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Rows            | List of [Airtable row](../../../value-types.md#airtable-Row) | The rows the call changed or added, in the order of the request.                                                                                                                     |
-| Added row IDs   | List of [ID](../../../value-types.md#ID)                     | With "Update or add by" set: the IDs of the rows that were added. Otherwise empty. May be empty.                                                                                     |
-| Updated row IDs | List of [ID](../../../value-types.md#ID)                     | With "Update or add by" set: the IDs of the rows that already existed. Otherwise empty. May be empty.                                                                                |
-| Raw JSON        | [Text](../../../value-types.md#STRING)                       | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Replace several rows {#airtable-replace-rows}
 
 Destructive: Sets the given fields of several rows in one call and clears every field you leave out. Can add rows like Update several rows. Needs the token scope "data.records:write".
-
-**Inputs**
-
-| Name                       | Type                                           | Required | Details                                                                                                                                                                                                                                     |
-| -------------------------- | ---------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection                 | [Text](../../../value-types.md#STRING)         | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                                                                    |
-| Base ID                    | [Text](../../../value-types.md#STRING)         | Yes      | The ID of the base, starting with app. It is in the base's address. Maximum length: 30 characters.                                                                                                                                          |
-| Table                      | [Text](../../../value-types.md#STRING)         | Yes      | The name or ID (starting with tbl) of the table. Maximum length: 100 characters.                                                                                                                                                            |
-| Rows                       | [Any](../../../value-types.md#ANY)             | Yes      | The rows as JSON, for example [\{"id": "rec123", "fields": \{"Name": "Ada"\}\}]. Each entry has an id and fields.                                                                                                                           |
-| Update or add by           | List of [Text](../../../value-types.md#STRING) | No       | One to three field names or IDs. Rows without an id are matched by these fields: no match adds a row, one match updates it, several matches fail the call. Empty: only update rows by id. Maximum length: 100 characters. Maximum items: 3. |
-| Convert text automatically | [Yes/No](../../../value-types.md#BOOLEAN)      | No       | If on, Airtable tries to turn text into the right value for the field, for example a date or a select choice, and may create new select choices. Empty: off.                                                                                |
-| Fields by ID               | [Yes/No](../../../value-types.md#BOOLEAN)      | No       | If on, the field values are keyed by field ID instead of field name.                                                                                                                                                                        |
-
-**Outputs**
-
-| Name            | Type                                                         | Details                                                                                                                                                                              |
-| --------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Rows            | List of [Airtable row](../../../value-types.md#airtable-Row) | The rows the call changed or added, in the order of the request.                                                                                                                     |
-| Added row IDs   | List of [ID](../../../value-types.md#ID)                     | With "Update or add by" set: the IDs of the rows that were added. Otherwise empty. May be empty.                                                                                     |
-| Updated row IDs | List of [ID](../../../value-types.md#ID)                     | With "Update or add by" set: the IDs of the rows that already existed. Otherwise empty. May be empty.                                                                                |
-| Raw JSON        | [Text](../../../value-types.md#STRING)                       | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Delete row {#airtable-delete-row}
 
 Destructive: Deletes one row from a table. Use a base ID that starts with app. Needs the token scope "data.records:write".
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                  |
-| ---------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Base ID    | [Text](../../../value-types.md#STRING) | Yes      | The ID of the base, starting with app. It is in the base's address. Maximum length: 30 characters.       |
-| Table      | [Text](../../../value-types.md#STRING) | Yes      | The name or ID (starting with tbl) of the table. Maximum length: 100 characters.                         |
-| Row ID     | [Text](../../../value-types.md#STRING) | Yes      | The ID of the row, starting with rec. Maximum length: 30 characters.                                     |
-
-**Outputs**
-
-| Name     | Type                                      | Details                                                                                                                                                                              |
-| -------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Deleted  | [Yes/No](../../../value-types.md#BOOLEAN) | Whether the row was deleted.                                                                                                                                                         |
-| Row ID   | [ID](../../../value-types.md#ID)          | The ID of the deleted row.                                                                                                                                                           |
-| Raw JSON | [Text](../../../value-types.md#STRING)    | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Delete several rows {#airtable-delete-rows}
 
 Destructive: Deletes up to 10 rows from a table in one call. Needs the token scope "data.records:write".
-
-**Inputs**
-
-| Name       | Type                                           | Required | Details                                                                                                  |
-| ---------- | ---------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING)         | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Base ID    | [Text](../../../value-types.md#STRING)         | Yes      | The ID of the base, starting with app. It is in the base's address. Maximum length: 30 characters.       |
-| Table      | [Text](../../../value-types.md#STRING)         | Yes      | The name or ID (starting with tbl) of the table. Maximum length: 100 characters.                         |
-| Row IDs    | List of [Text](../../../value-types.md#STRING) | Yes      | The IDs of the rows to delete, at most 10 per call. Maximum length: 30 characters. Maximum items: 10.    |
-
-**Outputs**
-
-| Name            | Type                                     | Details                                                                                                                                                                              |
-| --------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Deleted row IDs | List of [ID](../../../value-types.md#ID) | The IDs of the rows that were deleted. May be empty.                                                                                                                                 |
-| Raw JSON        | [Text](../../../value-types.md#STRING)   | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Get comments of a row {#airtable-list-comments}
 
 Reads the comments on a row, newest first. Replies can be on another page than the comment they answer. Needs the token scope "data.recordComments:read".
 
-**Inputs**
-
-| Name       | Type                                            | Required | Details                                                                                                  |
-| ---------- | ----------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING)          | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Base ID    | [Text](../../../value-types.md#STRING)          | Yes      | The ID of the base, starting with app. It is in the base's address. Maximum length: 30 characters.       |
-| Table      | [Text](../../../value-types.md#STRING)          | Yes      | The name or ID (starting with tbl) of the table. Maximum length: 100 characters.                         |
-| Row ID     | [Text](../../../value-types.md#STRING)          | Yes      | The ID of the row, starting with rec. Maximum length: 30 characters.                                     |
-| How many   | [Whole number](../../../value-types.md#INTEGER) | No       | How many comments per page, 1 to 100. Empty: 100. Value: 1 to 100.                                       |
-| Next page  | [Text](../../../value-types.md#STRING)          | No       | The "Next page" output of the previous call. Empty: the first page. Maximum length: 200 characters.      |
-
-**Outputs**
-
-| Name      | Type                                                                 | Details                                                                                                                                                                              |
-| --------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Comments  | List of [Airtable comment](../../../value-types.md#airtable-Comment) | The comments of this page.                                                                                                                                                           |
-| Next page | [Text](../../../value-types.md#STRING)                               | Pass this to the next call to get the next page. Empty on the last page. May be empty.                                                                                               |
-| Raw JSON  | [Text](../../../value-types.md#STRING)                               | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Add comment to a row {#airtable-create-comment}
 
 Adds a comment to a row, or a reply to a comment. Needs the token scope "data.recordComments:write".
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                  |
-| ---------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Base ID    | [Text](../../../value-types.md#STRING) | Yes      | The ID of the base, starting with app. It is in the base's address. Maximum length: 30 characters.       |
-| Table      | [Text](../../../value-types.md#STRING) | Yes      | The name or ID (starting with tbl) of the table. Maximum length: 100 characters.                         |
-| Row ID     | [Text](../../../value-types.md#STRING) | Yes      | The ID of the row, starting with rec. Maximum length: 30 characters.                                     |
-| Text       | [Text](../../../value-types.md#STRING) | Yes      | The comment text. Mention a user with @[usr123] or @[email@example.com].                                 |
-| Reply to   | [Text](../../../value-types.md#STRING) | No       | The ID of the comment to reply to. Empty: a new comment. Maximum length: 30 characters.                  |
-
-**Outputs**
-
-| Name     | Type                                                         | Details                                                                                                                                                                              |
-| -------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Comment  | [Airtable comment](../../../value-types.md#airtable-Comment) | The comment.                                                                                                                                                                         |
-| Raw JSON | [Text](../../../value-types.md#STRING)                       | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Edit comment on a row {#airtable-update-comment}
 
 Changes the text of a comment. Only comments the token owner wrote can be changed. Needs the token scope "data.recordComments:write".
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                  |
-| ---------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Base ID    | [Text](../../../value-types.md#STRING) | Yes      | The ID of the base, starting with app. It is in the base's address. Maximum length: 30 characters.       |
-| Table      | [Text](../../../value-types.md#STRING) | Yes      | The name or ID (starting with tbl) of the table. Maximum length: 100 characters.                         |
-| Row ID     | [Text](../../../value-types.md#STRING) | Yes      | The ID of the row, starting with rec. Maximum length: 30 characters.                                     |
-| Comment ID | [Text](../../../value-types.md#STRING) | Yes      | The ID of the comment, starting with com. Maximum length: 30 characters.                                 |
-| Text       | [Text](../../../value-types.md#STRING) | Yes      | The comment text. Mention a user with @[usr123] or @[email@example.com].                                 |
-
-**Outputs**
-
-| Name     | Type                                                         | Details                                                                                                                                                                              |
-| -------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Comment  | [Airtable comment](../../../value-types.md#airtable-Comment) | The comment.                                                                                                                                                                         |
-| Raw JSON | [Text](../../../value-types.md#STRING)                       | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Delete comment from a row {#airtable-delete-comment}
 
 Destructive: Deletes a comment. Only comments the token owner wrote can be deleted, enterprise admins can delete any. Needs the token scope "data.recordComments:write".
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                  |
-| ---------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Base ID    | [Text](../../../value-types.md#STRING) | Yes      | The ID of the base, starting with app. It is in the base's address. Maximum length: 30 characters.       |
-| Table      | [Text](../../../value-types.md#STRING) | Yes      | The name or ID (starting with tbl) of the table. Maximum length: 100 characters.                         |
-| Row ID     | [Text](../../../value-types.md#STRING) | Yes      | The ID of the row, starting with rec. Maximum length: 30 characters.                                     |
-| Comment ID | [Text](../../../value-types.md#STRING) | Yes      | The ID of the comment, starting with com. Maximum length: 30 characters.                                 |
-
-**Outputs**
-
-| Name     | Type                                      | Details                                                                                                                                                                              |
-| -------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Deleted  | [Yes/No](../../../value-types.md#BOOLEAN) | Whether the comment was deleted.                                                                                                                                                     |
-| Raw JSON | [Text](../../../value-types.md#STRING)    | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Get Airtable token owner {#airtable-whoami}
 
 Reads the ID of the user the token belongs to, and the email when the token has the scope user.email:read. Needs no scope.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                  |
-| ---------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-
-**Outputs**
-
-| Name     | Type                                           | Details                                                                                                                                                                              |
-| -------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| User ID  | [ID](../../../value-types.md#ID)               | The ID of the token owner.                                                                                                                                                           |
-| Email    | [Text](../../../value-types.md#STRING)         | The email address of the token owner. Empty without the scope user.email:read. May be empty.                                                                                         |
-| Scopes   | List of [Text](../../../value-types.md#STRING) | The scopes of the token. Airtable only tells for logins through OAuth, a personal access token leaves this empty. May be empty.                                                      |
-| Raw JSON | [Text](../../../value-types.md#STRING)         | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Get Airtable bases {#airtable-list-bases}
 
 Lists the bases the token can reach, 1000 at a time. Needs the token scope "schema.bases:read".
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                  |
-| ---------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Next page  | [Text](../../../value-types.md#STRING) | No       | The "Next page" output of the previous call. Empty: the first page. Maximum length: 200 characters.      |
-
-**Outputs**
-
-| Name      | Type                                                           | Details                                                                                                                                                                              |
-| --------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Bases     | List of [Airtable base](../../../value-types.md#airtable-Base) | The bases of this page.                                                                                                                                                              |
-| Next page | [Text](../../../value-types.md#STRING)                         | Pass this to the next call to get the next page. Empty on the last page. May be empty.                                                                                               |
-| Raw JSON  | [Text](../../../value-types.md#STRING)                         | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Get Airtable base {#airtable-get-base}
 
 Reads the name, creation time and your permission of a base, optionally with collaborators, invite links, interfaces and packages. Needs the token scope "schema.bases:read".
 
-**Inputs**
-
-| Name       | Type                                           | Required | Details                                                                                                                                      |
-| ---------- | ---------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING)         | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters.                                     |
-| Base ID    | [Text](../../../value-types.md#STRING)         | Yes      | The ID of the base, starting with app. It is in the base's address. Maximum length: 30 characters.                                           |
-| Include    | List of [Text](../../../value-types.md#STRING) | No       | Extra parts to include in the raw answer: collaborators, inviteLinks, interfaces, packages. Maximum length: 20 characters. Maximum items: 4. |
-
-**Outputs**
-
-| Name            | Type                                              | Details                                                                                                                                                                              |
-| --------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Base ID         | [ID](../../../value-types.md#ID)                  | The ID of the base.                                                                                                                                                                  |
-| Name            | [Text](../../../value-types.md#STRING)            | The name of the base.                                                                                                                                                                |
-| Created at      | [Date and time](../../../value-types.md#DATETIME) | When the base was created. May be empty.                                                                                                                                             |
-| Your permission | [Text](../../../value-types.md#STRING)            | What the token owner may do in the base, for example read, edit or create. May be empty.                                                                                             |
-| Workspace ID    | [ID](../../../value-types.md#ID)                  | The ID of the workspace the base belongs to. May be empty.                                                                                                                           |
-| Raw JSON        | [Text](../../../value-types.md#STRING)            | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Get tables of an Airtable base {#airtable-get-base-schema}
 
 Reads the tables of a base with their fields and views. The raw answer holds the options of every field. Needs the token scope "schema.bases:read".
-
-**Inputs**
-
-| Name                   | Type                                   | Required | Details                                                                                                                                         |
-| ---------------------- | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection             | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters.                                        |
-| Base ID                | [Text](../../../value-types.md#STRING) | Yes      | The ID of the base, starting with app. It is in the base's address. Maximum length: 30 characters.                                              |
-| Include visible fields | [Text](../../../value-types.md#STRING) | No       | Write visibleFieldIds to also get the IDs of the fields each grid view shows. Maximum length: 20 characters. Allowed values: `visibleFieldIds`. |
-
-**Outputs**
-
-| Name     | Type                                                             | Details                                                                                                                                                                              |
-| -------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Tables   | List of [Airtable table](../../../value-types.md#airtable-Table) | The tables of the base.                                                                                                                                                              |
-| Raw JSON | [Text](../../../value-types.md#STRING)                           | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Create Airtable base {#airtable-create-base}
 
 Creates a base in a workspace with the tables you give, and answers with its tables. The token owner needs creator permission in the workspace. Needs the token scope "schema.bases:write".
 
-**Inputs**
-
-| Name         | Type                                   | Required | Details                                                                                                                                   |
-| ------------ | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection   | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters.                                  |
-| Name         | [Text](../../../value-types.md#STRING) | Yes      | The name of the new base. Maximum length: 200 characters.                                                                                 |
-| Workspace ID | [Text](../../../value-types.md#STRING) | Yes      | The ID of the workspace the base is created in, starting with wsp. Maximum length: 30 characters.                                         |
-| Tables       | [Any](../../../value-types.md#ANY)     | Yes      | The tables as JSON: a list of \{"name": ..., "fields": [\{"name": ..., "type": ...\}]\}. The first field of a table is its primary field. |
-
-**Outputs**
-
-| Name     | Type                                                             | Details                                                                                                                                                                              |
-| -------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Base ID  | [ID](../../../value-types.md#ID)                                 | The ID of the new base.                                                                                                                                                              |
-| Tables   | List of [Airtable table](../../../value-types.md#airtable-Table) | The tables of the new base. May be empty.                                                                                                                                            |
-| Raw JSON | [Text](../../../value-types.md#STRING)                           | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Create Airtable table {#airtable-create-table}
 
 Adds a table with its fields to a base. The first field is the primary field. Needs the token scope "schema.bases:write".
-
-**Inputs**
-
-| Name        | Type                                   | Required | Details                                                                                                                        |
-| ----------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| Connection  | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters.                       |
-| Base ID     | [Text](../../../value-types.md#STRING) | Yes      | The ID of the base, starting with app. It is in the base's address. Maximum length: 30 characters.                             |
-| Name        | [Text](../../../value-types.md#STRING) | Yes      | The name of the new table. Maximum length: 100 characters.                                                                     |
-| Description | [Text](../../../value-types.md#STRING) | No       | A description of the table, up to 20000 characters. Maximum length: 20000 characters.                                          |
-| Fields      | [Any](../../../value-types.md#ANY)     | Yes      | The fields as JSON: a list of \{"name": ..., "type": ..., "options": ...\}, at least one. Each field type has its own options. |
-
-**Outputs**
-
-| Name     | Type                                                     | Details                                                                                                                                                                              |
-| -------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Table    | [Airtable table](../../../value-types.md#airtable-Table) | The new table.                                                                                                                                                                       |
-| Raw JSON | [Text](../../../value-types.md#STRING)                   | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Update Airtable table {#airtable-update-table}
 
 Changes the name or the description of a table. Needs the token scope "schema.bases:write".
 
-**Inputs**
-
-| Name            | Type                                   | Required | Details                                                                                                  |
-| --------------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| Connection      | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Base ID         | [Text](../../../value-types.md#STRING) | Yes      | The ID of the base, starting with app. It is in the base's address. Maximum length: 30 characters.       |
-| Table           | [Text](../../../value-types.md#STRING) | Yes      | The name or ID (starting with tbl) of the table. Maximum length: 100 characters.                         |
-| New name        | [Text](../../../value-types.md#STRING) | No       | The new name of the table. Empty: keep it. Maximum length: 100 characters.                               |
-| New description | [Text](../../../value-types.md#STRING) | No       | The new description, up to 20000 characters. Empty: keep it. Maximum length: 20000 characters.           |
-
-**Outputs**
-
-| Name     | Type                                                     | Details                                                                                                                                                                              |
-| -------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Table    | [Airtable table](../../../value-types.md#airtable-Table) | The table after the change.                                                                                                                                                          |
-| Raw JSON | [Text](../../../value-types.md#STRING)                   | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Create Airtable field {#airtable-create-field}
 
 Adds a field to a table. Some field types need options, for example the choices of a select field. Needs the token scope "schema.bases:write".
-
-**Inputs**
-
-| Name        | Type                                   | Required | Details                                                                                                                                      |
-| ----------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection  | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters.                                     |
-| Base ID     | [Text](../../../value-types.md#STRING) | Yes      | The ID of the base, starting with app. It is in the base's address. Maximum length: 30 characters.                                           |
-| Table ID    | [Text](../../../value-types.md#STRING) | Yes      | The ID of the table, starting with tbl. Maximum length: 30 characters.                                                                       |
-| Name        | [Text](../../../value-types.md#STRING) | Yes      | The name of the new field. Maximum length: 100 characters.                                                                                   |
-| Field type  | [Text](../../../value-types.md#STRING) | Yes      | The type in Airtable's words, for example singleLineText, number, checkbox, singleSelect or multipleSelects. Maximum length: 40 characters.  |
-| Description | [Text](../../../value-types.md#STRING) | No       | A description of the field, up to 20000 characters. Maximum length: 20000 characters.                                                        |
-| Options     | [Any](../../../value-types.md#ANY)     | No       | The options of the field type as JSON, for example \{"choices": [\{"name": "Open"\}, \{"name": "Done"\}]\}. Empty for types without options. |
-
-**Outputs**
-
-| Name     | Type                                                     | Details                                                                                                                                                                              |
-| -------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Field    | [Airtable field](../../../value-types.md#airtable-Field) | The new field.                                                                                                                                                                       |
-| Raw JSON | [Text](../../../value-types.md#STRING)                   | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Update Airtable field {#airtable-update-field}
 
 Changes the name, the description or the options of a field. Give at least one of them. Needs the token scope "schema.bases:write".
 
-**Inputs**
-
-| Name            | Type                                   | Required | Details                                                                                                    |
-| --------------- | -------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------- |
-| Connection      | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters.   |
-| Base ID         | [Text](../../../value-types.md#STRING) | Yes      | The ID of the base, starting with app. It is in the base's address. Maximum length: 30 characters.         |
-| Table ID        | [Text](../../../value-types.md#STRING) | Yes      | The ID of the table, starting with tbl. Maximum length: 30 characters.                                     |
-| Field ID        | [Text](../../../value-types.md#STRING) | Yes      | The ID of the field, starting with fld. Maximum length: 30 characters.                                     |
-| New name        | [Text](../../../value-types.md#STRING) | No       | The new name of the field. Empty: keep it. Maximum length: 100 characters.                                 |
-| New description | [Text](../../../value-types.md#STRING) | No       | The new description, up to 20000 characters. Empty: keep it. Maximum length: 20000 characters.             |
-| New options     | [Any](../../../value-types.md#ANY)     | No       | The new options as JSON, for example \{"formula": "\{Price\} * 2"\} for a formula field. Empty: keep them. |
-
-**Outputs**
-
-| Name     | Type                                                     | Details                                                                                                                                                                              |
-| -------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Field    | [Airtable field](../../../value-types.md#airtable-Field) | The field after the change.                                                                                                                                                          |
-| Raw JSON | [Text](../../../value-types.md#STRING)                   | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Get Airtable views {#airtable-list-views}
 
 Lists the views of a base. On the free plan Airtable may refuse this call. Needs the token scope "workspacesAndBases:read".
-
-**Inputs**
-
-| Name                   | Type                                   | Required | Details                                                                                                                                         |
-| ---------------------- | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection             | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters.                                        |
-| Base ID                | [Text](../../../value-types.md#STRING) | Yes      | The ID of the base, starting with app. It is in the base's address. Maximum length: 30 characters.                                              |
-| Include visible fields | [Text](../../../value-types.md#STRING) | No       | Write visibleFieldIds to also get the IDs of the fields each grid view shows. Maximum length: 20 characters. Allowed values: `visibleFieldIds`. |
-
-**Outputs**
-
-| Name     | Type                                                           | Details                                                                                                                                                                              |
-| -------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Views    | List of [Airtable view](../../../value-types.md#airtable-View) | The views of the base.                                                                                                                                                               |
-| Raw JSON | [Text](../../../value-types.md#STRING)                         | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Get Airtable view {#airtable-get-view}
 
 Reads the name and type of one view. On the free plan Airtable may refuse this call. Needs the token scope "workspacesAndBases:read".
 
-**Inputs**
-
-| Name                   | Type                                   | Required | Details                                                                                                                                         |
-| ---------------------- | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection             | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters.                                        |
-| Base ID                | [Text](../../../value-types.md#STRING) | Yes      | The ID of the base, starting with app. It is in the base's address. Maximum length: 30 characters.                                              |
-| View ID                | [Text](../../../value-types.md#STRING) | Yes      | The ID of the view, starting with viw. Maximum length: 30 characters.                                                                           |
-| Include visible fields | [Text](../../../value-types.md#STRING) | No       | Write visibleFieldIds to also get the IDs of the fields each grid view shows. Maximum length: 20 characters. Allowed values: `visibleFieldIds`. |
-
-**Outputs**
-
-| Name     | Type                                                   | Details                                                                                                                                                                              |
-| -------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| View     | [Airtable view](../../../value-types.md#airtable-View) | The view.                                                                                                                                                                            |
-| Raw JSON | [Text](../../../value-types.md#STRING)                 | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Create Airtable webhook {#airtable-create-webhook}
 
 Registers a webhook on a base that saves the changes you choose and, with a ping address, tells that address when something changed. It expires after 7 days unless you extend it or read its changes. The token owner needs creator permission in the base. At most 10 webhooks per base. Needs the token scope "webhook:manage".
-
-**Inputs**
-
-| Name                            | Type                                           | Required | Details                                                                                                                                                                                                                  |
-| ------------------------------- | ---------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Connection                      | [Text](../../../value-types.md#STRING)         | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                                                 |
-| Base ID                         | [Text](../../../value-types.md#STRING)         | Yes      | The ID of the base, starting with app. It is in the base's address. Maximum length: 30 characters.                                                                                                                       |
-| Ping address                    | [Text](../../../value-types.md#STRING)         | No       | The web address Airtable sends a ping to after each change. A ping holds only IDs: read the changes with the webhook changes call. Empty: no pings, read the changes whenever you like. Maximum length: 1000 characters. |
-| What to watch                   | List of [Text](../../../value-types.md#STRING) | Yes      | At least one of tableData (row and cell changes), tableFields (field changes) or tableMetadata (table name and description changes). Maximum length: 100 characters. Maximum items: 3.                                   |
-| Only this table or view         | [Text](../../../value-types.md#STRING)         | No       | The ID of a table (tbl...) or view (viw...) to watch. Empty: the whole base. Maximum length: 30 characters.                                                                                                              |
-| Only these changes              | List of [Text](../../../value-types.md#STRING) | No       | Any of add, remove and update. Empty: all. Maximum length: 100 characters. Maximum items: 3.                                                                                                                             |
-| Only changes from               | List of [Text](../../../value-types.md#STRING) | No       | Any of client, publicApi, formSubmission, formPageSubmission, automation, system, sync, anonymousUser and unknown. Empty: every source. Maximum length: 100 characters. Maximum items: 9.                                |
-| Form source options             | [Any](../../../value-types.md#ANY)             | No       | Narrows form sources as JSON, for example \{"formSubmission": \{"viewId": "viw123"\}\} or \{"formPageSubmission": \{"pageId": "pag123"\}\}.                                                                              |
-| Only cell changes in            | List of [Text](../../../value-types.md#STRING) | No       | Field IDs (fld...). Only changes of cells in these fields count. Empty: all fields. If a listed field is deleted, the webhook stops for good. Maximum length: 100 characters. Maximum items: 20.                         |
-| Only field changes of           | List of [Text](../../../value-types.md#STRING) | No       | Field IDs (fld...). Only changes to the definition of these fields count. Empty: all fields. If a listed field is deleted, the webhook stops for good. Maximum length: 100 characters. Maximum items: 20.                |
-| Always send these fields        | List of [Text](../../../value-types.md#STRING) | No       | Field IDs (fld...) whose value is in every change, changed or not. Empty: only what changed. Maximum length: 100 characters. Maximum items: 100.                                                                         |
-| Send previous values            | [Yes/No](../../../value-types.md#BOOLEAN)      | No       | If on, a change also holds the value before.                                                                                                                                                                             |
-| Send previous field definitions | [Yes/No](../../../value-types.md#BOOLEAN)      | No       | If on, a field change also holds the definition before.                                                                                                                                                                  |
-
-**Outputs**
-
-| Name           | Type                                              | Details                                                                                                                                                                              |
-| -------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Webhook ID     | [ID](../../../value-types.md#ID)                  | The ID of the new webhook, starting with ach.                                                                                                                                        |
-| Signing secret | [Text](../../../value-types.md#STRING)            | The base64 secret Airtable signs pings with. It is shown only now and cannot be read again. Treat as a secret: do not post it in a channel.                                          |
-| Expires at     | [Date and time](../../../value-types.md#DATETIME) | When the webhook expires if nobody extends it. May be empty.                                                                                                                         |
-| Raw JSON       | [Text](../../../value-types.md#STRING)            | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Get Airtable webhooks {#airtable-list-webhooks}
 
 Lists the webhooks of a base with their state. The signing secret is never part of it. Needs the token scope "webhook:manage".
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                  |
-| ---------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Base ID    | [Text](../../../value-types.md#STRING) | Yes      | The ID of the base, starting with app. It is in the base's address. Maximum length: 30 characters.       |
-
-**Outputs**
-
-| Name     | Type                                                                 | Details                                                                                                                                                                              |
-| -------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Webhooks | List of [Airtable webhook](../../../value-types.md#airtable-Webhook) | The webhooks of the base.                                                                                                                                                            |
-| Raw JSON | [Text](../../../value-types.md#STRING)                               | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Get Airtable webhook changes {#airtable-list-webhook-payloads}
 
 Reads the changes a webhook saved, from a position on. Keep the next position between calls. This also extends the webhook by 7 days. Needs the scopes for the watched data too, "data.records:read" for rows and "schema.bases:read" for fields and tables. Needs the token scope "webhook:manage".
-
-**Inputs**
-
-| Name           | Type                                            | Required | Details                                                                                                                      |
-| -------------- | ----------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Connection     | [Text](../../../value-types.md#STRING)          | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters.                     |
-| Base ID        | [Text](../../../value-types.md#STRING)          | Yes      | The ID of the base, starting with app. It is in the base's address. Maximum length: 30 characters.                           |
-| Webhook ID     | [Text](../../../value-types.md#STRING)          | Yes      | The ID of the webhook, starting with ach. Maximum length: 30 characters.                                                     |
-| Start position | [Whole number](../../../value-types.md#INTEGER) | No       | The position to start from: the "Next position" of the previous call. Empty: the first change. Value: 1 to 9007199254740991. |
-| How many       | [Whole number](../../../value-types.md#INTEGER) | No       | How many changes at most, 1 to 50. Value: 1 to 50.                                                                           |
-
-**Outputs**
-
-| Name            | Type                                                                               | Details                                                                                                                                                                              |
-| --------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Next position   | [Whole number](../../../value-types.md#INTEGER)                                    | Pass this as the start position of the next call.                                                                                                                                    |
-| Maybe more      | [Yes/No](../../../value-types.md#BOOLEAN)                                          | If true, call again at once with the next position, there may be more changes.                                                                                                       |
-| Changes         | List of [Airtable webhook change](../../../value-types.md#airtable-WebhookPayload) | The changes, oldest first, with time, source and error state. The changed rows and fields are in "Changes as JSON".                                                                  |
-| Changes as JSON | [Text](../../../value-types.md#STRING)                                             | The list of changes as JSON text with everything that changed, by table ID and field ID. Parse it to read it. May be empty.                                                          |
-| Raw JSON        | [Text](../../../value-types.md#STRING)                                             | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Extend Airtable webhook {#airtable-refresh-webhook}
 
 Extends a webhook by 7 days from now. Only for webhooks that expire. The token owner needs creator permission in the base. Needs the token scope "webhook:manage".
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                  |
-| ---------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Base ID    | [Text](../../../value-types.md#STRING) | Yes      | The ID of the base, starting with app. It is in the base's address. Maximum length: 30 characters.       |
-| Webhook ID | [Text](../../../value-types.md#STRING) | Yes      | The ID of the webhook, starting with ach. Maximum length: 30 characters.                                 |
-
-**Outputs**
-
-| Name       | Type                                              | Details                                                                                                                                                                              |
-| ---------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Expires at | [Date and time](../../../value-types.md#DATETIME) | The new time the webhook expires. May be empty.                                                                                                                                      |
-| Raw JSON   | [Text](../../../value-types.md#STRING)            | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Turn Airtable webhook pings on or off {#airtable-enable-webhook-notifications}
 
 Turns the pings of a webhook on or off. Airtable turns them off itself after 13 failed deliveries. The changes keep being recorded. The token owner needs creator permission in the base. Needs the token scope "webhook:manage".
-
-**Inputs**
-
-| Name       | Type                                      | Required | Details                                                                                                  |
-| ---------- | ----------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING)    | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Base ID    | [Text](../../../value-types.md#STRING)    | Yes      | The ID of the base, starting with app. It is in the base's address. Maximum length: 30 characters.       |
-| Webhook ID | [Text](../../../value-types.md#STRING)    | Yes      | The ID of the webhook, starting with ach. Maximum length: 30 characters.                                 |
-| Pings on   | [Yes/No](../../../value-types.md#BOOLEAN) | Yes      | True turns pings on, false turns them off.                                                               |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Delete Airtable webhook {#airtable-delete-webhook}
 
 Destructive: Deletes a webhook. The token owner needs creator permission in the base. Needs the token scope "webhook:manage".
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                  |
-| ---------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Base ID    | [Text](../../../value-types.md#STRING) | Yes      | The ID of the base, starting with app. It is in the base's address. Maximum length: 30 characters.       |
-| Webhook ID | [Text](../../../value-types.md#STRING) | Yes      | The ID of the webhook, starting with ach. Maximum length: 30 characters.                                 |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Add base collaborator {#airtable-add-base-collaborator}
 
 Gives one user or one group access to a base. Airtable adds only one at a time. Needs the token scope "workspacesAndBases:write". Enterprise plans only.
-
-**Inputs**
-
-| Name             | Type                                   | Required | Details                                                                                                                                  |
-| ---------------- | -------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection       | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters.                                 |
-| Base ID          | [Text](../../../value-types.md#STRING) | Yes      | The ID of the base, starting with app. It is in the base's address. Maximum length: 30 characters.                                       |
-| User ID          | [Text](../../../value-types.md#STRING) | No       | The ID of the user to add. Fill in this or the group ID. Maximum length: 30 characters.                                                  |
-| Group ID         | [Text](../../../value-types.md#STRING) | No       | The ID of the group to add. Fill in this or the user ID. Maximum length: 30 characters.                                                  |
-| Permission level | [Text](../../../value-types.md#STRING) | Yes      | The permission to give: read, comment, edit, create. Maximum length: 20 characters. Allowed values: `read`, `comment`, `edit`, `create`. |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Remove base collaborator {#airtable-remove-base-collaborator}
 
 Destructive: Takes a user or a group away from a base. Needs the token scope "workspacesAndBases:write". Enterprise plans only.
 
-**Inputs**
-
-| Name             | Type                                   | Required | Details                                                                                                  |
-| ---------------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| Connection       | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Base ID          | [Text](../../../value-types.md#STRING) | Yes      | The ID of the base, starting with app. It is in the base's address. Maximum length: 30 characters.       |
-| User or group ID | [Text](../../../value-types.md#STRING) | Yes      | The ID of the user (usr...) or the group (ugp...). Maximum length: 40 characters.                        |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Change base permission {#airtable-update-base-collaborator}
 
 Destructive: Changes what a user or a group may do in a base. Needs the token scope "workspacesAndBases:write". Enterprise plans only.
-
-**Inputs**
-
-| Name             | Type                                   | Required | Details                                                                                                                                                |
-| ---------------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Connection       | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters.                                               |
-| Base ID          | [Text](../../../value-types.md#STRING) | Yes      | The ID of the base, starting with app. It is in the base's address. Maximum length: 30 characters.                                                     |
-| User or group ID | [Text](../../../value-types.md#STRING) | Yes      | The ID of the user (usr...) or the group (ugp...). Maximum length: 40 characters.                                                                      |
-| Permission level | [Text](../../../value-types.md#STRING) | Yes      | The permission to give: none, read, comment, edit, create. Maximum length: 20 characters. Allowed values: `none`, `read`, `comment`, `edit`, `create`. |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Delete base invite {#airtable-delete-base-invite}
 
 Destructive: Deletes an open invite to a base. Needs the token scope "workspacesAndBases:write". Enterprise plans only.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                  |
-| ---------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Base ID    | [Text](../../../value-types.md#STRING) | Yes      | The ID of the base, starting with app. It is in the base's address. Maximum length: 30 characters.       |
-| Invite ID  | [Text](../../../value-types.md#STRING) | Yes      | The ID of the invite, starting with inv. Maximum length: 40 characters.                                  |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Get Airtable interface {#airtable-get-interface}
 
 Reads the details of one interface of a base, optionally with its collaborators and invite links. Needs the token scope "workspacesAndBases:read".
-
-**Inputs**
-
-| Name         | Type                                           | Required | Details                                                                                                              |
-| ------------ | ---------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------- |
-| Connection   | [Text](../../../value-types.md#STRING)         | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters.             |
-| Base ID      | [Text](../../../value-types.md#STRING)         | Yes      | The ID of the base, starting with app. It is in the base's address. Maximum length: 30 characters.                   |
-| Interface ID | [Text](../../../value-types.md#STRING)         | Yes      | The ID of the interface (also called page bundle), starting with pbd. Maximum length: 40 characters.                 |
-| Include      | List of [Text](../../../value-types.md#STRING) | No       | Extra parts to include in the answer: collaborators, inviteLinks. Maximum length: 200 characters. Maximum items: 10. |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Add interface collaborator {#airtable-add-interface-collaborator}
 
 Gives one user or one group access to an interface. Airtable adds only one at a time. Needs the token scope "workspacesAndBases:write". Enterprise plans only.
 
-**Inputs**
-
-| Name             | Type                                   | Required | Details                                                                                                                |
-| ---------------- | -------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Connection       | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters.               |
-| Base ID          | [Text](../../../value-types.md#STRING) | Yes      | The ID of the base, starting with app. It is in the base's address. Maximum length: 30 characters.                     |
-| Interface ID     | [Text](../../../value-types.md#STRING) | Yes      | The ID of the interface (also called page bundle), starting with pbd. Maximum length: 40 characters.                   |
-| User ID          | [Text](../../../value-types.md#STRING) | No       | The ID of the user to add. Fill in this or the group ID. Maximum length: 30 characters.                                |
-| Group ID         | [Text](../../../value-types.md#STRING) | No       | The ID of the group to add. Fill in this or the user ID. Maximum length: 30 characters.                                |
-| Permission level | [Text](../../../value-types.md#STRING) | Yes      | The permission to give: read, comment, edit. Maximum length: 20 characters. Allowed values: `read`, `comment`, `edit`. |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Remove interface collaborator {#airtable-remove-interface-collaborator}
 
 Destructive: Takes a user or a group away from an interface. Needs the token scope "workspacesAndBases:write". Enterprise plans only.
-
-**Inputs**
-
-| Name             | Type                                   | Required | Details                                                                                                  |
-| ---------------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| Connection       | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Base ID          | [Text](../../../value-types.md#STRING) | Yes      | The ID of the base, starting with app. It is in the base's address. Maximum length: 30 characters.       |
-| Interface ID     | [Text](../../../value-types.md#STRING) | Yes      | The ID of the interface (also called page bundle), starting with pbd. Maximum length: 40 characters.     |
-| User or group ID | [Text](../../../value-types.md#STRING) | Yes      | The ID of the user (usr...) or the group (ugp...). Maximum length: 40 characters.                        |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Change interface permission {#airtable-update-interface-collaborator}
 
 Changes what a user or a group may do in an interface. Needs the token scope "workspacesAndBases:write". Enterprise plans only.
 
-**Inputs**
-
-| Name             | Type                                   | Required | Details                                                                                                                |
-| ---------------- | -------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Connection       | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters.               |
-| Base ID          | [Text](../../../value-types.md#STRING) | Yes      | The ID of the base, starting with app. It is in the base's address. Maximum length: 30 characters.                     |
-| Interface ID     | [Text](../../../value-types.md#STRING) | Yes      | The ID of the interface (also called page bundle), starting with pbd. Maximum length: 40 characters.                   |
-| User or group ID | [Text](../../../value-types.md#STRING) | Yes      | The ID of the user (usr...) or the group (ugp...). Maximum length: 40 characters.                                      |
-| Permission level | [Text](../../../value-types.md#STRING) | Yes      | The permission to give: read, comment, edit. Maximum length: 20 characters. Allowed values: `read`, `comment`, `edit`. |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Delete interface invite {#airtable-delete-interface-invite}
 
 Destructive: Deletes an open invite to an interface. Needs the token scope "workspacesAndBases:write". Enterprise plans only.
-
-**Inputs**
-
-| Name         | Type                                   | Required | Details                                                                                                  |
-| ------------ | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| Connection   | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Base ID      | [Text](../../../value-types.md#STRING) | Yes      | The ID of the base, starting with app. It is in the base's address. Maximum length: 30 characters.       |
-| Interface ID | [Text](../../../value-types.md#STRING) | Yes      | The ID of the interface (also called page bundle), starting with pbd. Maximum length: 40 characters.     |
-| Invite ID    | [Text](../../../value-types.md#STRING) | Yes      | The ID of the invite, starting with inv. Maximum length: 40 characters.                                  |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Get Airtable workspace {#airtable-get-workspace}
 
 Reads the details of a workspace and the bases in it, optionally with collaborators and invite links. Needs the token scope "workspacesAndBases:read".
 
-**Inputs**
-
-| Name         | Type                                           | Required | Details                                                                                                              |
-| ------------ | ---------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------- |
-| Connection   | [Text](../../../value-types.md#STRING)         | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters.             |
-| Workspace ID | [Text](../../../value-types.md#STRING)         | Yes      | The ID of the workspace, starting with wsp. Maximum length: 40 characters.                                           |
-| Include      | List of [Text](../../../value-types.md#STRING) | No       | Extra parts to include in the answer: collaborators, inviteLinks. Maximum length: 200 characters. Maximum items: 10. |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Add workspace collaborator {#airtable-add-workspace-collaborator}
 
 Gives one user or one group access to a workspace. Airtable adds only one at a time. Needs the token scope "workspacesAndBases:write". Enterprise plans only.
-
-**Inputs**
-
-| Name             | Type                                   | Required | Details                                                                                                                                  |
-| ---------------- | -------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection       | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters.                                 |
-| Workspace ID     | [Text](../../../value-types.md#STRING) | Yes      | The ID of the workspace, starting with wsp. Maximum length: 40 characters.                                                               |
-| User ID          | [Text](../../../value-types.md#STRING) | No       | The ID of the user to add. Fill in this or the group ID. Maximum length: 30 characters.                                                  |
-| Group ID         | [Text](../../../value-types.md#STRING) | No       | The ID of the group to add. Fill in this or the user ID. Maximum length: 30 characters.                                                  |
-| Permission level | [Text](../../../value-types.md#STRING) | Yes      | The permission to give: read, comment, edit, create. Maximum length: 20 characters. Allowed values: `read`, `comment`, `edit`, `create`. |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Remove workspace collaborator {#airtable-remove-workspace-collaborator}
 
 Destructive: Takes a user or a group away from a workspace. Needs the token scope "workspacesAndBases:write". Enterprise plans only.
 
-**Inputs**
-
-| Name             | Type                                   | Required | Details                                                                                                  |
-| ---------------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| Connection       | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Workspace ID     | [Text](../../../value-types.md#STRING) | Yes      | The ID of the workspace, starting with wsp. Maximum length: 40 characters.                               |
-| User or group ID | [Text](../../../value-types.md#STRING) | Yes      | The ID of the user (usr...) or the group (ugp...). Maximum length: 40 characters.                        |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Change workspace permission {#airtable-update-workspace-collaborator}
 
 Changes what a user or a group may do in a workspace. Needs the token scope "workspacesAndBases:write". Enterprise plans only.
-
-**Inputs**
-
-| Name             | Type                                   | Required | Details                                                                                                                                  |
-| ---------------- | -------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection       | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters.                                 |
-| Workspace ID     | [Text](../../../value-types.md#STRING) | Yes      | The ID of the workspace, starting with wsp. Maximum length: 40 characters.                                                               |
-| User or group ID | [Text](../../../value-types.md#STRING) | Yes      | The ID of the user (usr...) or the group (ugp...). Maximum length: 40 characters.                                                        |
-| Permission level | [Text](../../../value-types.md#STRING) | Yes      | The permission to give: read, comment, edit, create. Maximum length: 20 characters. Allowed values: `read`, `comment`, `edit`, `create`. |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Delete workspace invite {#airtable-delete-workspace-invite}
 
 Destructive: Deletes an open invite to a workspace. Needs the token scope "workspacesAndBases:write". Enterprise plans only.
 
-**Inputs**
-
-| Name         | Type                                   | Required | Details                                                                                                  |
-| ------------ | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| Connection   | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Workspace ID | [Text](../../../value-types.md#STRING) | Yes      | The ID of the workspace, starting with wsp. Maximum length: 40 characters.                               |
-| Invite ID    | [Text](../../../value-types.md#STRING) | Yes      | The ID of the invite, starting with inv. Maximum length: 40 characters.                                  |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Get base share links {#airtable-list-shares}
 
 Lists the share links of a base. A share link shows the base to anyone who has it. Needs the token scope "workspacesAndBases.shares:manage". Enterprise plans only.
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                  |
-| ---------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Base ID    | [Text](../../../value-types.md#STRING) | Yes      | The ID of the base, starting with app. It is in the base's address. Maximum length: 30 characters.       |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Turn share link on or off {#airtable-update-share}
 
 Enables or disables a share link of a base. Enabling is subject to the sharing limits of the workspace. Needs the token scope "workspacesAndBases.shares:manage". Enterprise plans only.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                  |
-| ---------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Base ID    | [Text](../../../value-types.md#STRING) | Yes      | The ID of the base, starting with app. It is in the base's address. Maximum length: 30 characters.       |
-| Share ID   | [Text](../../../value-types.md#STRING) | Yes      | The ID of the share link, starting with shr. Maximum length: 40 characters.                              |
-| State      | [Text](../../../value-types.md#STRING) | Yes      | Either enabled or disabled. Maximum length: 10 characters. Allowed values: `enabled`, `disabled`.        |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Delete base share link {#airtable-delete-share}
 
 Destructive: Deletes a share link for good. It cannot be restored. Needs the token scope "workspacesAndBases.shares:manage". Enterprise plans only.
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                  |
-| ---------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Base ID    | [Text](../../../value-types.md#STRING) | Yes      | The ID of the base, starting with app. It is in the base's address. Maximum length: 30 characters.       |
-| Share ID   | [Text](../../../value-types.md#STRING) | Yes      | The ID of the share link, starting with shr. Maximum length: 40 characters.                              |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Get base extensions {#airtable-list-block-installations}
 
 Lists the extensions (blocks) installed in a base. Needs the token scope "workspacesAndBases:read".
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                  |
-| ---------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Base ID    | [Text](../../../value-types.md#STRING) | Yes      | The ID of the base, starting with app. It is in the base's address. Maximum length: 30 characters.       |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Turn base extension on or off {#airtable-update-block-installation}
 
 Enables or disables an extension installed in a base. Needs the token scope "workspacesAndBases:write". Enterprise plans only.
-
-**Inputs**
-
-| Name                      | Type                                   | Required | Details                                                                                                  |
-| ------------------------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| Connection                | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Base ID                   | [Text](../../../value-types.md#STRING) | Yes      | The ID of the base, starting with app. It is in the base's address. Maximum length: 30 characters.       |
-| Extension installation ID | [Text](../../../value-types.md#STRING) | Yes      | The ID of the extension installation, starting with bli. Maximum length: 40 characters.                  |
-| State                     | [Text](../../../value-types.md#STRING) | Yes      | Either enabled or disabled. Maximum length: 10 characters. Allowed values: `enabled`, `disabled`.        |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Delete base extension {#airtable-delete-block-installation}
 
 Destructive: Deletes an extension installation from a base. Airtable can restore it. Needs the token scope "workspacesAndBases:write". Enterprise plans only.
 
-**Inputs**
-
-| Name                      | Type                                   | Required | Details                                                                                                  |
-| ------------------------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| Connection                | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Base ID                   | [Text](../../../value-types.md#STRING) | Yes      | The ID of the base, starting with app. It is in the base's address. Maximum length: 30 characters.       |
-| Extension installation ID | [Text](../../../value-types.md#STRING) | Yes      | The ID of the extension installation, starting with bli. Maximum length: 40 characters.                  |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Delete Airtable view {#airtable-delete-view}
 
 Destructive: Deletes a view of a base. Only on Enterprise Scale and the older Enterprise plan. Needs the token scope "workspacesAndBases:write".
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                  |
-| ---------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Base ID    | [Text](../../../value-types.md#STRING) | Yes      | The ID of the base, starting with app. It is in the base's address. Maximum length: 30 characters.       |
-| View ID    | [Text](../../../value-types.md#STRING) | Yes      | The ID of the view, starting with viw. Maximum length: 40 characters.                                    |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Create Airtable workspace {#airtable-create-workspace}
 
 Creates a workspace in an enterprise account. The token owner has to be an enterprise admin. Needs the token scope "workspacesAndBases:manage". Enterprise plans only.
 
-**Inputs**
-
-| Name                  | Type                                   | Required | Details                                                                                                  |
-| --------------------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| Connection            | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Enterprise account ID | [Text](../../../value-types.md#STRING) | Yes      | The enterprise account the workspace is created in, starting with ent. Maximum length: 30 characters.    |
-| Name                  | [Text](../../../value-types.md#STRING) | Yes      | The name of the new workspace. Maximum length: 500 characters.                                           |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Delete Airtable workspace {#airtable-delete-workspace}
 
 Destructive: Deletes a workspace and makes its bases unreachable. Only workspace owners can restore it from the trash. Needs the token scope "workspacesAndBases:manage". Enterprise plans only.
-
-**Inputs**
-
-| Name         | Type                                   | Required | Details                                                                                                  |
-| ------------ | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| Connection   | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Workspace ID | [Text](../../../value-types.md#STRING) | Yes      | The ID of the workspace, starting with wsp. Maximum length: 40 characters.                               |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Delete Airtable base {#airtable-delete-base}
 
 Destructive: Deletes a base. Workspace owners can restore it for as long as the plan keeps deleted bases. Needs the token scope "workspacesAndBases:manage". Enterprise plans only.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                  |
-| ---------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Base ID    | [Text](../../../value-types.md#STRING) | Yes      | The ID of the base, starting with app. It is in the base's address. Maximum length: 30 characters.       |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Move Airtable base {#airtable-move-base}
 
 Moves a base to another workspace of the same enterprise account. Needs the token scope "workspacesAndBases:manage". Enterprise plans only.
-
-**Inputs**
-
-| Name             | Type                                            | Required | Details                                                                                                  |
-| ---------------- | ----------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| Connection       | [Text](../../../value-types.md#STRING)          | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Workspace ID     | [Text](../../../value-types.md#STRING)          | Yes      | The ID of the workspace, starting with wsp. Maximum length: 40 characters.                               |
-| Base to move     | [Text](../../../value-types.md#STRING)          | Yes      | The ID of the base to move, starting with app. Maximum length: 30 characters.                            |
-| Target workspace | [Text](../../../value-types.md#STRING)          | Yes      | The ID of the workspace the base moves to. Maximum length: 30 characters.                                |
-| Position         | [Whole number](../../../value-types.md#INTEGER) | No       | Where the base goes in the target workspace, counted from 0. Empty: the end. Value: 0 to 100000.         |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Change workspace sharing limits {#airtable-update-workspace-restrictions}
 
 Sets who may create invites and share links in a workspace. Needs the token scope "workspacesAndBases:write". Enterprise plans only.
 
-**Inputs**
-
-| Name             | Type                                   | Required | Details                                                                                                                              |
-| ---------------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| Connection       | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters.                             |
-| Workspace ID     | [Text](../../../value-types.md#STRING) | Yes      | The ID of the workspace, starting with wsp. Maximum length: 40 characters.                                                           |
-| Invite limit     | [Text](../../../value-types.md#STRING) | No       | Who may create invites: unrestricted or onlyOwners. Maximum length: 20 characters. Allowed values: `unrestricted`, `onlyOwners`.     |
-| Share link limit | [Text](../../../value-types.md#STRING) | No       | Who may create share links: unrestricted or onlyOwners. Maximum length: 20 characters. Allowed values: `unrestricted`, `onlyOwners`. |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Move workspaces to another enterprise {#airtable-move-workspaces}
 
 Destructive: Moves up to 100 workspaces to another enterprise account of the same organization. Collaborators may be removed. Needs the token scope "workspacesAndBases:manage". Enterprise plans only.
-
-**Inputs**
-
-| Name                      | Type                                           | Required | Details                                                                                                   |
-| ------------------------- | ---------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------- |
-| Connection                | [Text](../../../value-types.md#STRING)         | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters.  |
-| Enterprise account ID     | [Text](../../../value-types.md#STRING)         | Yes      | The ID of the enterprise account, starting with ent. Maximum length: 40 characters.                       |
-| Target enterprise account | [Text](../../../value-types.md#STRING)         | Yes      | The ID of the enterprise account the workspaces move to. Maximum length: 30 characters.                   |
-| Workspaces                | List of [Text](../../../value-types.md#STRING) | Yes      | The IDs of the workspaces to move, at most 100. Maximum length: 200 characters. Maximum items: 100.       |
-| Replacement owner         | [Text](../../../value-types.md#STRING)         | No       | A user ID that becomes owner of workspaces that would be left without one. Maximum length: 30 characters. |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Get enterprise account {#airtable-get-enterprise}
 
 Reads the details of an enterprise account: its users, groups, workspaces and email domains. Needs the token scope "enterprise.account:read". Enterprise plans only.
 
-**Inputs**
-
-| Name                  | Type                                           | Required | Details                                                                                                           |
-| --------------------- | ---------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------- |
-| Connection            | [Text](../../../value-types.md#STRING)         | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters.          |
-| Enterprise account ID | [Text](../../../value-types.md#STRING)         | Yes      | The ID of the enterprise account, starting with ent. Maximum length: 40 characters.                               |
-| Include               | List of [Text](../../../value-types.md#STRING) | No       | Extra parts to include in the answer: aggregated, descendants. Maximum length: 200 characters. Maximum items: 10. |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Create organization unit {#airtable-create-descendant-enterprise}
 
 Creates an organization unit (a descendant enterprise account). Needs Enterprise Hub. Needs the token scope "enterprise.account:write". Enterprise plans only.
-
-**Inputs**
-
-| Name                  | Type                                   | Required | Details                                                                                                  |
-| --------------------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| Connection            | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Enterprise account ID | [Text](../../../value-types.md#STRING) | Yes      | The ID of the enterprise account, starting with ent. Maximum length: 40 characters.                      |
-| Name                  | [Text](../../../value-types.md#STRING) | Yes      | The name of the new organization unit. Maximum length: 500 characters.                                   |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Change AI allowlist of workspaces {#airtable-update-workspace-ai-allowlist}
 
 Adds workspaces to the AI allowlist or takes them off it (beta, up to 10 per call). Needs the token scope "enterprise.account:write". Enterprise plans only.
 
-**Inputs**
-
-| Name                  | Type                                      | Required | Details                                                                                                  |
-| --------------------- | ----------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| Connection            | [Text](../../../value-types.md#STRING)    | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Enterprise account ID | [Text](../../../value-types.md#STRING)    | Yes      | The ID of the enterprise account, starting with ent. Maximum length: 40 characters.                      |
-| Workspaces            | [Any](../../../value-types.md#ANY)        | Yes      | The workspaces as JSON, for example [\{"workspaceId": "wsp123", "isAllowed": true\}].                    |
-| Include sub units     | [Yes/No](../../../value-types.md#BOOLEAN) | No       | Whether workspaces of descendant enterprise accounts count too.                                          |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Get enterprise packages {#airtable-list-packages}
 
 Lists the packages of an enterprise account. Needs the token scope "enterprise.account:read". Enterprise plans only.
-
-**Inputs**
-
-| Name                  | Type                                      | Required | Details                                                                                                  |
-| --------------------- | ----------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| Connection            | [Text](../../../value-types.md#STRING)    | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Enterprise account ID | [Text](../../../value-types.md#STRING)    | Yes      | The ID of the enterprise account, starting with ent. Maximum length: 40 characters.                      |
-| All packages          | [Yes/No](../../../value-types.md#BOOLEAN) | No       | Whether to list every package of the account.                                                            |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Create base from package {#airtable-create-base-from-package}
 
 Creates a new base from a package release in a workspace. Needs the token scope "enterprise.account:write". Enterprise plans only.
 
-**Inputs**
-
-| Name                  | Type                                   | Required | Details                                                                                                  |
-| --------------------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| Connection            | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Enterprise account ID | [Text](../../../value-types.md#STRING) | Yes      | The ID of the enterprise account, starting with ent. Maximum length: 40 characters.                      |
-| Package ID            | [Text](../../../value-types.md#STRING) | Yes      | The ID of the package, starting with pkg. Maximum length: 40 characters.                                 |
-| Name                  | [Text](../../../value-types.md#STRING) | Yes      | The name of the new base. Maximum length: 500 characters.                                                |
-| Package release       | [Text](../../../value-types.md#STRING) | Yes      | The ID of the package release to install, starting with pkr. Maximum length: 30 characters.              |
-| Workspace             | [Text](../../../value-types.md#STRING) | Yes      | The ID of the workspace the base is created in. Maximum length: 30 characters.                           |
-| Description           | [Text](../../../value-types.md#STRING) | No       | An optional description of the base. Maximum length: 500 characters.                                     |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Find enterprise users {#airtable-get-users}
 
 Looks up users of an enterprise account by ID or by email. Give at least one ID or one email. Needs the token scope "enterprise.user:read". Enterprise plans only.
-
-**Inputs**
-
-| Name                  | Type                                           | Required | Details                                                                                                                           |
-| --------------------- | ---------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Connection            | [Text](../../../value-types.md#STRING)         | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters.                          |
-| Enterprise account ID | [Text](../../../value-types.md#STRING)         | Yes      | The ID of the enterprise account, starting with ent. Maximum length: 40 characters.                                               |
-| User IDs              | List of [Text](../../../value-types.md#STRING) | No       | The IDs of the users to look up. Up to 20 entries. Maximum length: 200 characters. Maximum items: 20.                             |
-| Emails                | List of [Text](../../../value-types.md#STRING) | No       | The email addresses of the users to look up. Up to 20 entries. Maximum length: 200 characters. Maximum items: 20.                 |
-| Include               | List of [Text](../../../value-types.md#STRING) | No       | Extra parts to include in the answer: collaborations, aggregated, descendants. Maximum length: 200 characters. Maximum items: 10. |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Get enterprise user {#airtable-get-user}
 
 Reads one user of an enterprise account. Needs the token scope "enterprise.user:read". Enterprise plans only.
 
-**Inputs**
-
-| Name                  | Type                                           | Required | Details                                                                                                                           |
-| --------------------- | ---------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Connection            | [Text](../../../value-types.md#STRING)         | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters.                          |
-| Enterprise account ID | [Text](../../../value-types.md#STRING)         | Yes      | The ID of the enterprise account, starting with ent. Maximum length: 40 characters.                                               |
-| User ID               | [Text](../../../value-types.md#STRING)         | Yes      | The ID of the user, starting with usr. Maximum length: 40 characters.                                                             |
-| Include               | List of [Text](../../../value-types.md#STRING) | No       | Extra parts to include in the answer: collaborations, aggregated, descendants. Maximum length: 200 characters. Maximum items: 10. |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Change enterprise user {#airtable-update-user}
 
 Destructive: Changes the state, email or name of one user. Changing the email of a user who signs in with SSO can lock them out. Needs the token scope "enterprise.user:write". Enterprise plans only.
-
-**Inputs**
-
-| Name                  | Type                                   | Required | Details                                                                                                                                              |
-| --------------------- | -------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection            | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters.                                             |
-| Enterprise account ID | [Text](../../../value-types.md#STRING) | Yes      | The ID of the enterprise account, starting with ent. Maximum length: 40 characters.                                                                  |
-| User ID               | [Text](../../../value-types.md#STRING) | Yes      | The ID of the user, starting with usr. Maximum length: 40 characters.                                                                                |
-| State                 | [Text](../../../value-types.md#STRING) | No       | Either provisioned or deactivated. Only managed users can change state. Maximum length: 20 characters. Allowed values: `provisioned`, `deactivated`. |
-| Email                 | [Text](../../../value-types.md#STRING) | No       | The new email address. Maximum length: 254 characters.                                                                                               |
-| First name            | [Text](../../../value-types.md#STRING) | No       | The new first name. Maximum length: 100 characters.                                                                                                  |
-| Last name             | [Text](../../../value-types.md#STRING) | No       | The new last name. Maximum length: 100 characters.                                                                                                   |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Change several enterprise users {#airtable-update-users}
 
 Changes the state, email or name of several users at once. Airtable recommends up to 10 per call. Needs the token scope "enterprise.user:write". Enterprise plans only.
 
-**Inputs**
-
-| Name                  | Type                                   | Required | Details                                                                                                          |
-| --------------------- | -------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------- |
-| Connection            | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters.         |
-| Enterprise account ID | [Text](../../../value-types.md#STRING) | Yes      | The ID of the enterprise account, starting with ent. Maximum length: 40 characters.                              |
-| Users                 | [Any](../../../value-types.md#ANY)     | Yes      | The changes as JSON, for example [\{"id": "usr123", "state": "deactivated"\}]. Each entry has an id or an email. |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Delete enterprise user {#airtable-delete-user}
 
 Destructive: Deletes one user from an enterprise account. Needs the token scope "enterprise.user:write". Enterprise plans only.
-
-**Inputs**
-
-| Name                  | Type                                   | Required | Details                                                                                                  |
-| --------------------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| Connection            | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Enterprise account ID | [Text](../../../value-types.md#STRING) | Yes      | The ID of the enterprise account, starting with ent. Maximum length: 40 characters.                      |
-| User ID               | [Text](../../../value-types.md#STRING) | Yes      | The ID of the user, starting with usr. Maximum length: 40 characters.                                    |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Delete enterprise users by email {#airtable-delete-users-by-email}
 
 Destructive: Deletes the users with these email addresses from an enterprise account. Needs the token scope "enterprise.user:write". Enterprise plans only.
 
-**Inputs**
-
-| Name                  | Type                                           | Required | Details                                                                                                          |
-| --------------------- | ---------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------- |
-| Connection            | [Text](../../../value-types.md#STRING)         | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters.         |
-| Enterprise account ID | [Text](../../../value-types.md#STRING)         | Yes      | The ID of the enterprise account, starting with ent. Maximum length: 40 characters.                              |
-| Emails                | List of [Text](../../../value-types.md#STRING) | Yes      | The email addresses of the users to delete. Up to 20 entries. Maximum length: 200 characters. Maximum items: 20. |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Remove enterprise user from everything {#airtable-remove-user}
 
 Destructive: Removes a user from all workspaces, bases, interfaces and groups of the account. A dry run shows what would happen. Needs the token scope "enterprise.user:write". Enterprise plans only.
-
-**Inputs**
-
-| Name                  | Type                                      | Required | Details                                                                                                             |
-| --------------------- | ----------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------- |
-| Connection            | [Text](../../../value-types.md#STRING)    | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters.            |
-| Enterprise account ID | [Text](../../../value-types.md#STRING)    | Yes      | The ID of the enterprise account, starting with ent. Maximum length: 40 characters.                                 |
-| User ID               | [Text](../../../value-types.md#STRING)    | Yes      | The ID of the user, starting with usr. Maximum length: 40 characters.                                               |
-| Include sub units     | [Yes/No](../../../value-types.md#BOOLEAN) | No       | Whether to remove the user from descendant enterprise accounts too.                                                 |
-| Replacement owner     | [Text](../../../value-types.md#STRING)    | No       | A user ID that becomes owner of workspaces the user owns alone. Needed in that case. Maximum length: 30 characters. |
-| Dry run               | [Yes/No](../../../value-types.md#BOOLEAN) | No       | If on, nothing is removed and the answer only lists what would be.                                                  |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Sign enterprise user out {#airtable-logout-user}
 
 Signs a user out of Airtable everywhere. Needs the token scope "enterprise.user:write". Enterprise plans only.
 
-**Inputs**
-
-| Name                  | Type                                   | Required | Details                                                                                                  |
-| --------------------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| Connection            | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Enterprise account ID | [Text](../../../value-types.md#STRING) | Yes      | The ID of the enterprise account, starting with ent. Maximum length: 40 characters.                      |
-| User ID               | [Text](../../../value-types.md#STRING) | Yes      | The ID of the user, starting with usr. Maximum length: 40 characters.                                    |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Make users enterprise admins {#airtable-grant-admin-access}
 
 Gives the users admin rights on the enterprise account. Handle with care. Needs the token scope "enterprise.user:write". Enterprise plans only.
-
-**Inputs**
-
-| Name                  | Type                                   | Required | Details                                                                                                  |
-| --------------------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| Connection            | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Enterprise account ID | [Text](../../../value-types.md#STRING) | Yes      | The ID of the enterprise account, starting with ent. Maximum length: 40 characters.                      |
-| Users                 | [Any](../../../value-types.md#ANY)     | Yes      | A list of users as JSON, for example [\{"id": "usr123"\}] or [\{"email": "a@example.com"\}].             |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Take enterprise admin rights away {#airtable-revoke-admin-access}
 
 Destructive: Takes the admin rights on the enterprise account away from the users. Needs the token scope "enterprise.user:write". Enterprise plans only.
 
-**Inputs**
-
-| Name                  | Type                                   | Required | Details                                                                                                  |
-| --------------------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| Connection            | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Enterprise account ID | [Text](../../../value-types.md#STRING) | Yes      | The ID of the enterprise account, starting with ent. Maximum length: 40 characters.                      |
-| Users                 | [Any](../../../value-types.md#ANY)     | Yes      | A list of users as JSON, for example [\{"id": "usr123"\}] or [\{"email": "a@example.com"\}].             |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Set users managed or unmanaged {#airtable-claim-users}
 
 Claims users for the enterprise account (managed) or releases them (unmanaged). Needs the token scope "enterprise.user:write". Enterprise plans only.
-
-**Inputs**
-
-| Name                  | Type                                   | Required | Details                                                                                                     |
-| --------------------- | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------- |
-| Connection            | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters.    |
-| Enterprise account ID | [Text](../../../value-types.md#STRING) | Yes      | The ID of the enterprise account, starting with ent. Maximum length: 40 characters.                         |
-| Users                 | [Any](../../../value-types.md#ANY)     | Yes      | The users as JSON, for example [\{"id": "usr123", "state": "managed"\}]. The state is managed or unmanaged. |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Get Airtable user group {#airtable-get-user-group}
 
 Reads a user group, optionally with its collaborations. Needs the token scope "enterprise.groups:read". Enterprise plans only.
 
-**Inputs**
-
-| Name       | Type                                           | Required | Details                                                                                                  |
-| ---------- | ---------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING)         | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Group ID   | [Text](../../../value-types.md#STRING)         | Yes      | The ID of the user group, starting with ugp. Maximum length: 40 characters.                              |
-| Include    | List of [Text](../../../value-types.md#STRING) | No       | Extra parts to include in the answer: collaborations. Maximum length: 200 characters. Maximum items: 10. |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Move user groups to another enterprise {#airtable-move-groups}
 
 Moves up to 100 user groups to another enterprise account of the same organization. Needs the token scope "enterprise.groups:manage". Enterprise plans only.
-
-**Inputs**
-
-| Name                      | Type                                           | Required | Details                                                                                                  |
-| ------------------------- | ---------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| Connection                | [Text](../../../value-types.md#STRING)         | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Enterprise account ID     | [Text](../../../value-types.md#STRING)         | Yes      | The ID of the enterprise account, starting with ent. Maximum length: 40 characters.                      |
-| Target enterprise account | [Text](../../../value-types.md#STRING)         | Yes      | The ID of the enterprise account the groups move to. Maximum length: 30 characters.                      |
-| Groups                    | List of [Text](../../../value-types.md#STRING) | Yes      | The IDs of the groups to move, at most 100. Maximum length: 200 characters. Maximum items: 100.          |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Get audit log events {#airtable-get-audit-log-events}
 
 Reads the audit log of an enterprise account (kept for 180 days), filtered by time, user, event type, model or category. Needs the token scope "enterprise.auditLogs:read". Enterprise plans only.
 
-**Inputs**
-
-| Name                  | Type                                            | Required | Details                                                                                                                         |
-| --------------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Connection            | [Text](../../../value-types.md#STRING)          | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters.                        |
-| Enterprise account ID | [Text](../../../value-types.md#STRING)          | Yes      | The ID of the enterprise account, starting with ent. Maximum length: 40 characters.                                             |
-| From                  | [Text](../../../value-types.md#STRING)          | No       | Only entries from this time on, as ISO 8601 text such as 2026-01-31T00:00:00Z. Maximum length: 40 characters.                   |
-| Until                 | [Text](../../../value-types.md#STRING)          | No       | Only entries up to this time, as ISO 8601 text. Maximum length: 40 characters.                                                  |
-| Acting users          | List of [Text](../../../value-types.md#STRING)  | No       | Only events caused by these user IDs, at most 100. Up to 20 entries. Maximum length: 200 characters. Maximum items: 20.         |
-| Event types           | List of [Text](../../../value-types.md#STRING)  | No       | Only these event types, as Airtable names them. Up to 20 entries. Maximum length: 200 characters. Maximum items: 20.            |
-| Affected IDs          | List of [Text](../../../value-types.md#STRING)  | No       | Only events that touch these base, workspace or other IDs. Up to 20 entries. Maximum length: 200 characters. Maximum items: 20. |
-| Category              | [Text](../../../value-types.md#STRING)          | No       | Only events of this category, for example base, share or user. Maximum length: 40 characters.                                   |
-| How many              | [Whole number](../../../value-types.md#INTEGER) | No       | How many entries per page, 1 to 1000. Value: 1 to 1000.                                                                         |
-| Order                 | [Text](../../../value-types.md#STRING)          | No       | ascending or descending. Empty: Airtable picks. Maximum length: 20 characters. Allowed values: `ascending`, `descending`.       |
-| Next page             | [Text](../../../value-types.md#STRING)          | No       | The next value of the previous answer, to read the following page. Maximum length: 500 characters.                              |
-| Previous page         | [Text](../../../value-types.md#STRING)          | No       | The previous value of an earlier answer, to read the page before. Maximum length: 500 characters.                               |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Get legacy audit log requests {#airtable-list-audit-log-requests}
 
 Lists the legacy audit log requests. Airtable discourages them: use the audit log events instead. Needs the token scope "enterprise.auditLogs:read". Enterprise plans only.
-
-**Inputs**
-
-| Name                  | Type                                            | Required | Details                                                                                                  |
-| --------------------- | ----------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| Connection            | [Text](../../../value-types.md#STRING)          | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Enterprise account ID | [Text](../../../value-types.md#STRING)          | Yes      | The ID of the enterprise account, starting with ent. Maximum length: 40 characters.                      |
-| How many              | [Whole number](../../../value-types.md#INTEGER) | No       | How many entries per page, 1 to 100. Value: 1 to 100.                                                    |
-| Next page             | [Text](../../../value-types.md#STRING)          | No       | The next page value of the previous call. Empty: the first page. Maximum length: 200 characters.         |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Get legacy audit log request {#airtable-get-audit-log-request}
 
 Reads the state of a legacy audit log request and the download links when it is done. Needs the token scope "enterprise.auditLogs:read". Enterprise plans only.
 
-**Inputs**
-
-| Name                  | Type                                   | Required | Details                                                                                                  |
-| --------------------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| Connection            | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Enterprise account ID | [Text](../../../value-types.md#STRING) | Yes      | The ID of the enterprise account, starting with ent. Maximum length: 40 characters.                      |
-| Task ID               | [Text](../../../value-types.md#STRING) | Yes      | The ID of the task the create call returned. Maximum length: 40 characters.                              |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Get enterprise change events {#airtable-get-change-events}
 
 Reads the change events of the bases of an enterprise account. Only on Enterprise Scale. Needs the token scope "enterprise.changeEvents:read". Enterprise plans only.
-
-**Inputs**
-
-| Name                  | Type                                            | Required | Details                                                                                                       |
-| --------------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------- |
-| Connection            | [Text](../../../value-types.md#STRING)          | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters.      |
-| Enterprise account ID | [Text](../../../value-types.md#STRING)          | Yes      | The ID of the enterprise account, starting with ent. Maximum length: 40 characters.                           |
-| From                  | [Text](../../../value-types.md#STRING)          | No       | Only entries from this time on, as ISO 8601 text such as 2026-01-31T00:00:00Z. Maximum length: 40 characters. |
-| Until                 | [Text](../../../value-types.md#STRING)          | No       | Only entries up to this time, as ISO 8601 text. Maximum length: 40 characters.                                |
-| How many              | [Whole number](../../../value-types.md#INTEGER) | No       | How many entries per page, 1 to 100. Value: 1 to 100.                                                         |
-| Next page             | [Text](../../../value-types.md#STRING)          | No       | The next page value of the previous call. Empty: the first page. Maximum length: 200 characters.              |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Start base export {#airtable-create-export}
 
 Starts an eDiscovery export of a base. Only on Enterprise Scale. Read the result with the export call. Needs the token scope "enterprise.exports:manage". Enterprise plans only.
 
-**Inputs**
-
-| Name                  | Type                                      | Required | Details                                                                                                  |
-| --------------------- | ----------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| Connection            | [Text](../../../value-types.md#STRING)    | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Enterprise account ID | [Text](../../../value-types.md#STRING)    | Yes      | The ID of the enterprise account, starting with ent. Maximum length: 40 characters.                      |
-| Base                  | [Text](../../../value-types.md#STRING)    | Yes      | The ID of the base to export, starting with app. Maximum length: 30 characters.                          |
-| Also as CSV           | [Yes/No](../../../value-types.md#BOOLEAN) | No       | Whether to add the base as CSV files in a zip file.                                                      |
-| Send email when done  | [Yes/No](../../../value-types.md#BOOLEAN) | No       | Whether Airtable emails the token owner when the export is ready.                                        |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Get base export {#airtable-get-export}
 
 Reads the state of an export and its download link when it is done. Needs the token scope "enterprise.exports:manage". Enterprise plans only.
-
-**Inputs**
-
-| Name                  | Type                                   | Required | Details                                                                                                  |
-| --------------------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| Connection            | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Enterprise account ID | [Text](../../../value-types.md#STRING) | Yes      | The ID of the enterprise account, starting with ent. Maximum length: 40 characters.                      |
-| Task ID               | [Text](../../../value-types.md#STRING) | Yes      | The ID of the task the create call returned. Maximum length: 40 characters.                              |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Get base exports {#airtable-list-exports}
 
 Lists the exports of an enterprise account, optionally only those in one state. Needs the token scope "enterprise.exports:manage". Enterprise plans only.
 
-**Inputs**
-
-| Name                  | Type                                            | Required | Details                                                                                                                                                  |
-| --------------------- | ----------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection            | [Text](../../../value-types.md#STRING)          | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                 |
-| Enterprise account ID | [Text](../../../value-types.md#STRING)          | Yes      | The ID of the enterprise account, starting with ent. Maximum length: 40 characters.                                                                      |
-| State                 | [Text](../../../value-types.md#STRING)          | No       | Only exports in this state: pending, processing, error or done. Maximum length: 20 characters. Allowed values: `pending`, `processing`, `error`, `done`. |
-| How many              | [Whole number](../../../value-types.md#INTEGER) | No       | How many entries per page, 1 to 100. Value: 1 to 100.                                                                                                    |
-| Next page             | [Text](../../../value-types.md#STRING)          | No       | The next page value of the previous call. Empty: the first page. Maximum length: 200 characters.                                                         |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Get HyperDB rows {#airtable-get-hyperdb-rows}
 
 Reads rows of a HyperDB table by primary key, page by page. This only reads, although it is a POST call. Needs the token scope "hyperDB.records:read". Enterprise plans only.
-
-**Inputs**
-
-| Name                  | Type                                            | Required | Details                                                                                                  |
-| --------------------- | ----------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| Connection            | [Text](../../../value-types.md#STRING)          | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Enterprise account ID | [Text](../../../value-types.md#STRING)          | Yes      | The ID of the enterprise account, starting with ent. Maximum length: 40 characters.                      |
-| HyperDB table ID      | [Text](../../../value-types.md#STRING)          | Yes      | The ID of the HyperDB data table. Maximum length: 40 characters.                                         |
-| Next page             | [Text](../../../value-types.md#STRING)          | No       | The cursor of the previous answer. Empty: the first page. Maximum length: 500 characters.                |
-| How many              | [Whole number](../../../value-types.md#INTEGER) | No       | The most rows to return. Value: 1 to 1000.                                                               |
-| Fields                | List of [Text](../../../value-types.md#STRING)  | No       | Only these fields. Empty: all. Maximum length: 200 characters. Maximum items: 100.                       |
-| Primary keys          | List of [Text](../../../value-types.md#STRING)  | No       | Only the rows with these primary keys. Maximum length: 200 characters. Maximum items: 100.               |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Add or update HyperDB rows {#airtable-upsert-hyperdb-rows}
 
 Destructive: Adds rows to a HyperDB table or overwrites the ones with the same primary key. Needs the token scope "hyperDB.records:write". Enterprise plans only.
 
-**Inputs**
-
-| Name                  | Type                                   | Required | Details                                                                                                  |
-| --------------------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| Connection            | [Text](../../../value-types.md#STRING) | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Enterprise account ID | [Text](../../../value-types.md#STRING) | Yes      | The ID of the enterprise account, starting with ent. Maximum length: 40 characters.                      |
-| HyperDB table ID      | [Text](../../../value-types.md#STRING) | Yes      | The ID of the HyperDB data table. Maximum length: 40 characters.                                         |
-| Rows                  | [Any](../../../value-types.md#ANY)     | Yes      | The rows as JSON, for example [\{"primaryKey": "k1", "fields": \{"Name": "A"\}\}].                       |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Delete HyperDB rows {#airtable-delete-hyperdb-rows}
 
 Destructive: Deletes the rows with these primary keys from a HyperDB table. Needs the token scope "hyperDB.records:write". Enterprise plans only.
-
-**Inputs**
-
-| Name                  | Type                                           | Required | Details                                                                                                  |
-| --------------------- | ---------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| Connection            | [Text](../../../value-types.md#STRING)         | No       | The Airtable connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Enterprise account ID | [Text](../../../value-types.md#STRING)         | Yes      | The ID of the enterprise account, starting with ent. Maximum length: 40 characters.                      |
-| HyperDB table ID      | [Text](../../../value-types.md#STRING)         | Yes      | The ID of the HyperDB data table. Maximum length: 40 characters.                                         |
-| Primary keys          | List of [Text](../../../value-types.md#STRING) | Yes      | The primary keys of the rows to delete. Maximum length: 200 characters. Maximum items: 100.              |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |

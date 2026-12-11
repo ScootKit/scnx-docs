@@ -13,175 +13,42 @@ Turn Minecraft usernames into UUIDs and back, read the profile and skin of an ac
 
 Looks up the UUID of a Minecraft Java account by its username.
 
-**Inputs**
-
-| Name     | Type                                   | Required | Details                                                                   |
-| -------- | -------------------------------------- | -------- | ------------------------------------------------------------------------- |
-| Username | [Text](../../../value-types.md#STRING) | Yes      | The Minecraft username, for example Notch. Maximum length: 16 characters. |
-
-**Outputs**
-
-| Name     | Type                                      | Details                                                         |
-| -------- | ----------------------------------------- | --------------------------------------------------------------- |
-| Found    | [Yes/No](../../../value-types.md#BOOLEAN) | Whether the account exists. When not, everything else is empty. |
-| UUID     | [Text](../../../value-types.md#STRING)    | The UUID without dashes. May be empty.                          |
-| Username | [Text](../../../value-types.md#STRING)    | The username with its exact capitalization. May be empty.       |
-
 ### Get Minecraft profile {#mojang-get-profile}
 
 Reads the username and skin of a Minecraft Java account by its UUID.
-
-**Inputs**
-
-| Name | Type                                   | Required | Details                                                                                                           |
-| ---- | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------- |
-| UUID | [Text](../../../value-types.md#STRING) | Yes      | The UUID of the account, with or without dashes. Get it with "Get Minecraft UUID". Maximum length: 36 characters. |
-
-**Outputs**
-
-| Name      | Type                                      | Details                                                                         |
-| --------- | ----------------------------------------- | ------------------------------------------------------------------------------- |
-| Found     | [Yes/No](../../../value-types.md#BOOLEAN) | Whether the account exists. When not, everything else is empty.                 |
-| UUID      | [Text](../../../value-types.md#STRING)    | The UUID without dashes. May be empty.                                          |
-| Username  | [Text](../../../value-types.md#STRING)    | The current username. May be empty.                                             |
-| Skin      | [URL](../../../value-types.md#URL)        | The skin image. Empty for the default skin. May be empty.                       |
-| Slim arms | [Yes/No](../../../value-types.md#BOOLEAN) | Whether the skin uses the slim model. Empty for the default skin. May be empty. |
-| Cape      | [URL](../../../value-types.md#URL)        | The cape image. Empty without a cape. May be empty.                             |
 
 ### Get Minecraft username {#mojang-get-username}
 
 Looks up the current username of a Minecraft Java account by its UUID. Lighter than "Get Minecraft profile" because it skips the skin.
 
-**Inputs**
-
-| Name | Type                                   | Required | Details                                                                         |
-| ---- | -------------------------------------- | -------- | ------------------------------------------------------------------------------- |
-| UUID | [Text](../../../value-types.md#STRING) | Yes      | The UUID of the account, with or without dashes. Maximum length: 36 characters. |
-
-**Outputs**
-
-| Name     | Type                                      | Details                                                         |
-| -------- | ----------------------------------------- | --------------------------------------------------------------- |
-| Found    | [Yes/No](../../../value-types.md#BOOLEAN) | Whether the account exists. When not, everything else is empty. |
-| UUID     | [Text](../../../value-types.md#STRING)    | The UUID without dashes. May be empty.                          |
-| Username | [Text](../../../value-types.md#STRING)    | The current username. May be empty.                             |
-
 ### Get signed Minecraft profile {#mojang-get-signed-profile}
 
 Like "Get Minecraft profile", and also returns the skin data with the signature Mojang put on it. Only needed to verify a skin yourself.
-
-**Inputs**
-
-| Name | Type                                   | Required | Details                                                                                                           |
-| ---- | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------- |
-| UUID | [Text](../../../value-types.md#STRING) | Yes      | The UUID of the account, with or without dashes. Get it with "Get Minecraft UUID". Maximum length: 36 characters. |
-
-**Outputs**
-
-| Name      | Type                                      | Details                                                                         |
-| --------- | ----------------------------------------- | ------------------------------------------------------------------------------- |
-| Found     | [Yes/No](../../../value-types.md#BOOLEAN) | Whether the account exists. When not, everything else is empty.                 |
-| UUID      | [Text](../../../value-types.md#STRING)    | The UUID without dashes. May be empty.                                          |
-| Username  | [Text](../../../value-types.md#STRING)    | The current username. May be empty.                                             |
-| Skin      | [URL](../../../value-types.md#URL)        | The skin image. Empty for the default skin. May be empty.                       |
-| Slim arms | [Yes/No](../../../value-types.md#BOOLEAN) | Whether the skin uses the slim model. Empty for the default skin. May be empty. |
-| Cape      | [URL](../../../value-types.md#URL)        | The cape image. Empty without a cape. May be empty.                             |
-| Skin data | [Text](../../../value-types.md#STRING)    | The signed skin data as base64 text. May be empty.                              |
-| Signature | [Text](../../../value-types.md#STRING)    | The signature of the skin data as base64 text. May be empty.                    |
 
 ### Get latest Minecraft versions {#mojang-get-latest-versions}
 
 Reads the newest Java Edition release and the newest snapshot. Mojang answers with the whole version list, so call it at most every few minutes.
 
-**Outputs**
-
-| Name            | Type                                   | Details                                                               |
-| --------------- | -------------------------------------- | --------------------------------------------------------------------- |
-| Latest release  | [Text](../../../value-types.md#STRING) | The version name of the newest release, for example 1.21.4.           |
-| Latest snapshot | [Text](../../../value-types.md#STRING) | The version name of the newest snapshot, for example 26.4-snapshot-7. |
-
 ### List Minecraft versions {#mojang-list-versions}
 
 Reads the newest Java Edition versions, newest first: the latest 100 of all kinds, every release and the total count. Older snapshots and betas are not listed. Mojang answers with the whole version list, so call it at most every few minutes.
-
-**Outputs**
-
-| Name           | Type                                                                    | Details                                                                                 |
-| -------------- | ----------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| Versions       | List of [Minecraft version](../../../value-types.md#mojang-GameVersion) | The latest 100 versions of every kind, newest first.                                    |
-| Releases       | List of [Minecraft version](../../../value-types.md#mojang-GameVersion) | All releases without snapshots, newest first. Older snapshots and betas are not listed. |
-| Total versions | [Whole number](../../../value-types.md#INTEGER)                         | How many versions exist in all.                                                         |
 
 ### Get Minecraft version details {#mojang-get-version}
 
 Reads the details of one Java Edition version: the Java it needs and the download links of the game and the server. Take the version and the checksum from "List Minecraft versions".
 
-**Inputs**
-
-| Name     | Type                                   | Required | Details                                                                            |
-| -------- | -------------------------------------- | -------- | ---------------------------------------------------------------------------------- |
-| Checksum | [Text](../../../value-types.md#STRING) | Yes      | The checksum of the version, from the version list. Maximum length: 40 characters. |
-| Version  | [Text](../../../value-types.md#STRING) | Yes      | The version name, for example 1.21.4. Maximum length: 64 characters.               |
-
-**Outputs**
-
-| Name            | Type                                              | Details                                                                                       |
-| --------------- | ------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| Found           | [Yes/No](../../../value-types.md#BOOLEAN)         | Whether the version exists. When not, everything else is empty.                               |
-| Version         | [Text](../../../value-types.md#STRING)            | The version name. May be empty.                                                               |
-| Kind            | [Text](../../../value-types.md#STRING)            | release, snapshot, old_beta or old_alpha. May be empty.                                       |
-| Released        | [Date and time](../../../value-types.md#DATETIME) | When the version came out. May be empty.                                                      |
-| Java version    | [Whole number](../../../value-types.md#INTEGER)   | The Java version the game needs, for example 21. Empty for very old versions. May be empty.   |
-| Main class      | [Text](../../../value-types.md#STRING)            | The class that starts the game. May be empty.                                                 |
-| Game download   | [URL](../../../value-types.md#URL)                | The download link of the game. May be empty.                                                  |
-| Game size       | [Whole number](../../../value-types.md#INTEGER)   | The size of the game download in bytes. May be empty.                                         |
-| Server download | [URL](../../../value-types.md#URL)                | The download link of the server. Empty when the version has no server. May be empty.          |
-| Server size     | [Whole number](../../../value-types.md#INTEGER)   | The size of the server download in bytes. Empty when the version has no server. May be empty. |
-
 ### List Minecraft news {#mojang-list-news}
 
 Reads the latest news of the Minecraft launcher, newest first.
-
-**Outputs**
-
-| Name | Type                                                               | Details                       |
-| ---- | ------------------------------------------------------------------ | ----------------------------- |
-| News | List of [Minecraft news](../../../value-types.md#mojang-NewsEntry) | The news items, newest first. |
 
 ### List Minecraft patch notes {#mojang-list-patch-notes}
 
 Reads the latest Java Edition patch notes, newest first: title, version, date and the short intro of the latest 50 releases and snapshots.
 
-**Outputs**
-
-| Name        | Type                                                                 | Details                              |
-| ----------- | -------------------------------------------------------------------- | ------------------------------------ |
-| Patch notes | List of [Java patch notes](../../../value-types.md#mojang-PatchNote) | The latest 50 entries, newest first. |
-
 ### Get Mojang public keys {#mojang-get-public-keys}
 
 Reads the public keys Mojang signs skins, chat certificates and logins with. Only needed to verify such signatures yourself.
 
-**Outputs**
-
-| Name                  | Type                                                                  | Details                               |
-| --------------------- | --------------------------------------------------------------------- | ------------------------------------- |
-| Skin keys             | List of [Mojang public key](../../../value-types.md#mojang-PublicKey) | The keys that sign skin data.         |
-| Chat certificate keys | List of [Mojang public key](../../../value-types.md#mojang-PublicKey) | The keys that sign chat certificates. |
-| Login keys            | List of [Mojang public key](../../../value-types.md#mojang-PublicKey) | The keys that sign logins.            |
-
 ### Get Minecraft UUIDs in bulk {#mojang-look-up-profiles-by-names}
 
 Looks up the UUIDs of up to 10 Minecraft Java usernames in one call. Names that do not exist are left out of the list, so the list can be shorter than the names you gave, and its order can differ from the order you gave: match each entry by its username. Use "Get Minecraft UUID" for a single name.
-
-**Inputs**
-
-| Name      | Type                                           | Required | Details                                                                                                                                                        |
-| --------- | ---------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Usernames | List of [Text](../../../value-types.md#STRING) | Yes      | The Minecraft usernames to look up, 1 to 10 names of at most 16 characters each, for example Notch and jeb_. Maximum length: 16 characters. Maximum items: 10. |
-
-**Outputs**
-
-| Name     | Type                                                                    | Details                                                           |
-| -------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| Accounts | List of [Minecraft account](../../../value-types.md#mojang-ProfileName) | The accounts that were found, with their UUID and exact username. |

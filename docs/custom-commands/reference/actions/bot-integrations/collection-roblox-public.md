@@ -13,2972 +13,570 @@ Look up Roblox users by name, their groups and ranks, friends, inventory, badges
 
 Lists the Roblox groups a user is in with their role and rank in each. Find one group in the list to check a rank.
 
-**Inputs**
-
-| Name           | Type                             | Required | Details                                          |
-| -------------- | -------------------------------- | -------- | ------------------------------------------------ |
-| Roblox user ID | [ID](../../../value-types.md#ID) | Yes      | The number in the user's Roblox profile address. |
-
-**Outputs**
-
-| Name   | Type                                                                               | Details                                  |
-| ------ | ---------------------------------------------------------------------------------- | ---------------------------------------- |
-| Groups | List of [Roblox group membership](../../../value-types.md#roblox-public-GroupRole) | The groups with the user's role in each. |
-
 ### Get avatar picture {#roblox-public-get-avatar}
 
 Gets the head picture of a Roblox user's avatar.
-
-**Inputs**
-
-| Name           | Type                             | Required | Details                                          |
-| -------------- | -------------------------------- | -------- | ------------------------------------------------ |
-| Roblox user ID | [ID](../../../value-types.md#ID) | Yes      | The number in the user's Roblox profile address. |
-
-**Outputs**
-
-| Name    | Type                                      | Details                                                       |
-| ------- | ----------------------------------------- | ------------------------------------------------------------- |
-| Found   | [Yes/No](../../../value-types.md#BOOLEAN) | Whether the picture is ready. When not, the picture is empty. |
-| Picture | [URL](../../../value-types.md#URL)        | The avatar head picture, 420 by 420 pixels. May be empty.     |
 
 ### Get universe ID {#roblox-public-get-universe-id}
 
 Turns a place ID (the number in a game's address) into the universe ID that experience actions need.
 
-**Inputs**
-
-| Name     | Type                             | Required | Details                                  |
-| -------- | -------------------------------- | -------- | ---------------------------------------- |
-| Place ID | [ID](../../../value-types.md#ID) | Yes      | The number in the game's Roblox address. |
-
-**Outputs**
-
-| Name        | Type                                      | Details                                                       |
-| ----------- | ----------------------------------------- | ------------------------------------------------------------- |
-| Found       | [Yes/No](../../../value-types.md#BOOLEAN) | Whether the place exists. When not, the universe ID is empty. |
-| Universe ID | [ID](../../../value-types.md#ID)          | The universe ID of the experience. May be empty.              |
-
 ### Get experience stats {#roblox-public-get-game-stats}
 
 Reads how many people play an experience right now, its visits and favorites.
-
-**Inputs**
-
-| Name        | Type                             | Required | Details                                                           |
-| ----------- | -------------------------------- | -------- | ----------------------------------------------------------------- |
-| Universe ID | [ID](../../../value-types.md#ID) | Yes      | The universe ID of the experience. Get it with "Get universe ID". |
-
-**Outputs**
-
-| Name               | Type                                              | Details                                                            |
-| ------------------ | ------------------------------------------------- | ------------------------------------------------------------------ |
-| Found              | [Yes/No](../../../value-types.md#BOOLEAN)         | Whether the experience exists. When not, everything else is empty. |
-| Name               | [Text](../../../value-types.md#STRING)            | The name of the experience. May be empty.                          |
-| Playing now        | [Whole number](../../../value-types.md#INTEGER)   | How many people play right now. May be empty.                      |
-| Visits             | [Whole number](../../../value-types.md#INTEGER)   | All visits ever. May be empty.                                     |
-| Favorites          | [Whole number](../../../value-types.md#INTEGER)   | How many people made it a favorite. May be empty.                  |
-| Players per server | [Whole number](../../../value-types.md#INTEGER)   | How many players fit on one server. May be empty.                  |
-| Creator            | [Text](../../../value-types.md#STRING)            | The user or group that made it. May be empty.                      |
-| Start place ID     | [ID](../../../value-types.md#ID)                  | The place players join first. May be empty.                        |
-| Updated at         | [Date and time](../../../value-types.md#DATETIME) | When the experience was last changed. May be empty.                |
 
 ### Find user by username {#roblox-public-find-user-by-username}
 
 Looks up one Roblox user by username and gives the user ID, which most other Roblox actions need. Also finds a user by an old username.
 
-**Inputs**
-
-| Name              | Type                                      | Required | Details                                                                   |
-| ----------------- | ----------------------------------------- | -------- | ------------------------------------------------------------------------- |
-| Username          | [Text](../../../value-types.md#STRING)    | Yes      | The Roblox username, not the display name. Maximum length: 50 characters. |
-| Skip banned users | [Yes/No](../../../value-types.md#BOOLEAN) | No       | Whether banned users are not found. Empty: they are found.                |
-
-**Outputs**
-
-| Name           | Type                                      | Details                                                                       |
-| -------------- | ----------------------------------------- | ----------------------------------------------------------------------------- |
-| Found          | [Yes/No](../../../value-types.md#BOOLEAN) | Whether a user with this username exists. When not, everything else is empty. |
-| Roblox user ID | [ID](../../../value-types.md#ID)          | The Roblox user ID. May be empty.                                             |
-| Username       | [Text](../../../value-types.md#STRING)    | The current username. May be empty.                                           |
-| Display name   | [Text](../../../value-types.md#STRING)    | The name Roblox shows. May be empty.                                          |
-| Verified badge | [Yes/No](../../../value-types.md#BOOLEAN) | Whether the user has the verified badge. May be empty.                        |
-
 ### Check if a user owns an item {#roblox-public-check-item-owned}
 
 Tells whether a user owns an asset, game pass, badge or bundle. Works for any user whose inventory is public.
-
-**Inputs**
-
-| Name           | Type                                            | Required | Details                                                                          |
-| -------------- | ----------------------------------------------- | -------- | -------------------------------------------------------------------------------- |
-| Roblox user ID | [ID](../../../value-types.md#ID)                | Yes      | The number in the user's Roblox profile address.                                 |
-| Item type      | [Whole number](../../../value-types.md#INTEGER) | Yes      | 0 for an asset, 1 for a game pass, 2 for a badge, 3 for a bundle. Value: 0 to 4. |
-| Item ID        | [ID](../../../value-types.md#ID)                | Yes      | The ID of the asset, game pass, badge or bundle.                                 |
-
-**Outputs**
-
-| Name    | Type                                      | Details                         |
-| ------- | ----------------------------------------- | ------------------------------- |
-| Owns it | [Yes/No](../../../value-types.md#BOOLEAN) | Whether the user owns the item. |
 
 ### Get asset pictures {#roblox-public-get-asset-thumbnails}
 
 Gets the pictures of one or more assets (clothing, models, images and more).
 
-**Inputs**
-
-| Name                   | Type                                      | Required | Details                                                                                                                                                                                                                                                                                                                                                                                    |
-| ---------------------- | ----------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Asset IDs              | [Text](../../../value-types.md#STRING)    | Yes      | The IDs of the assets, for example a shirt, a model or an image. Separate several IDs with commas. Maximum length: 500 characters.                                                                                                                                                                                                                                                         |
-| If there is no picture | [Text](../../../value-types.md#STRING)    | No       | What to return when the experience has no picture of its own: a placeholder or an automatically made picture. Empty: PlaceHolder. Allowed values: `PlaceHolder`, `ForcePlaceHolder`, `AutoGenerated`, `ForceAutoGenerated`.                                                                                                                                                                |
-| Size                   | [Text](../../../value-types.md#STRING)    | No       | The picture size in pixels. Empty: 30x30. Allowed values: `30x30`, `42x42`, `50x50`, `60x62`, `75x75`, `110x110`, `140x140`, `150x150`, `160x100`, `160x600`, `250x250`, `256x144`, `300x250`, `304x166`, `384x216`, `396x216`, `420x420`, `480x270`, `512x512`, `576x324`, `700x700`, `728x90`, `768x432`, `1200x80`, `330x110`, `660x220`, `1320x440`, `720x228`, `1440x456`, `930x480`. |
-| Format                 | [Text](../../../value-types.md#STRING)    | No       | The picture file format. Empty: Png. Allowed values: `Png`, `Jpeg`, `Webp`.                                                                                                                                                                                                                                                                                                                |
-| Round picture          | [Yes/No](../../../value-types.md#BOOLEAN) | No       | Whether the picture is cut to a circle. Empty: no.                                                                                                                                                                                                                                                                                                                                         |
-
-**Outputs**
-
-| Name     | Type                                                                      | Details                                                                                                           |
-| -------- | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Pictures | List of [Roblox picture](../../../value-types.md#roblox-public-Thumbnail) | One entry per ID. A picture that is not ready yet has the state Pending and no address; ask again a little later. |
-
 ### Get full-body avatar pictures {#roblox-public-get-user-avatar-pictures}
 
 Gets the full-body picture of the avatar of one or more users.
-
-**Inputs**
-
-| Name               | Type                                      | Required | Details                                                                                                                                                                                                     |
-| ------------------ | ----------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Roblox user IDs    | [Text](../../../value-types.md#STRING)    | Yes      | The Roblox user IDs. Separate several IDs with commas. Maximum length: 500 characters.                                                                                                                      |
-| Include background | [Yes/No](../../../value-types.md#BOOLEAN) | No       | Whether the picture has a background. Empty: no.                                                                                                                                                            |
-| Size               | [Text](../../../value-types.md#STRING)    | No       | The picture size in pixels. Empty: 30x30. Allowed values: `30x30`, `48x48`, `60x60`, `75x75`, `100x100`, `110x110`, `140x140`, `150x150`, `150x200`, `180x180`, `250x250`, `352x352`, `420x420`, `720x720`. |
-| Format             | [Text](../../../value-types.md#STRING)    | No       | The picture file format. Empty: Png. Allowed values: `Png`, `Jpeg`, `Webp`.                                                                                                                                 |
-| Round picture      | [Yes/No](../../../value-types.md#BOOLEAN) | No       | Whether the picture is cut to a circle. Empty: no.                                                                                                                                                          |
-
-**Outputs**
-
-| Name     | Type                                                                      | Details                                                                                                           |
-| -------- | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Pictures | List of [Roblox picture](../../../value-types.md#roblox-public-Thumbnail) | One entry per ID. A picture that is not ready yet has the state Pending and no address; ask again a little later. |
 
 ### Get avatar bust pictures {#roblox-public-get-user-avatar-busts}
 
 Gets the bust picture (head and shoulders) of the avatar of one or more users.
 
-**Inputs**
-
-| Name               | Type                                      | Required | Details                                                                                                                                              |
-| ------------------ | ----------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Roblox user IDs    | [Text](../../../value-types.md#STRING)    | Yes      | The Roblox user IDs. Separate several IDs with commas. Maximum length: 500 characters.                                                               |
-| Include background | [Yes/No](../../../value-types.md#BOOLEAN) | No       | Whether the picture has a background. Empty: no.                                                                                                     |
-| Size               | [Text](../../../value-types.md#STRING)    | No       | The picture size in pixels. Empty: 48x48. Allowed values: `48x48`, `50x50`, `60x60`, `75x75`, `100x100`, `150x150`, `180x180`, `352x352`, `420x420`. |
-| Format             | [Text](../../../value-types.md#STRING)    | No       | The picture file format. Empty: Png. Allowed values: `Png`, `Webp`.                                                                                  |
-| Round picture      | [Yes/No](../../../value-types.md#BOOLEAN) | No       | Whether the picture is cut to a circle. Empty: no.                                                                                                   |
-
-**Outputs**
-
-| Name     | Type                                                                      | Details                                                                                                           |
-| -------- | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Pictures | List of [Roblox picture](../../../value-types.md#roblox-public-Thumbnail) | One entry per ID. A picture that is not ready yet has the state Pending and no address; ask again a little later. |
-
 ### Get badge icons {#roblox-public-get-badge-icons}
 
 Gets the icon pictures of one or more badges.
-
-**Inputs**
-
-| Name          | Type                                      | Required | Details                                                                                  |
-| ------------- | ----------------------------------------- | -------- | ---------------------------------------------------------------------------------------- |
-| Badge IDs     | [Text](../../../value-types.md#STRING)    | Yes      | The IDs of the badges. Separate several IDs with commas. Maximum length: 500 characters. |
-| Size          | [Text](../../../value-types.md#STRING)    | No       | The picture size in pixels. Empty: 150x150. Allowed values: `150x150`.                   |
-| Format        | [Text](../../../value-types.md#STRING)    | No       | The picture file format. Empty: Png. Allowed values: `Png`, `Webp`.                      |
-| Round picture | [Yes/No](../../../value-types.md#BOOLEAN) | No       | Whether the picture is cut to a circle. Empty: no.                                       |
-
-**Outputs**
-
-| Name     | Type                                                                      | Details                                                                                                           |
-| -------- | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Pictures | List of [Roblox picture](../../../value-types.md#roblox-public-Thumbnail) | One entry per ID. A picture that is not ready yet has the state Pending and no address; ask again a little later. |
 
 ### Get experience icons {#roblox-public-get-game-icons}
 
 Gets the icon pictures of one or more experiences.
 
-**Inputs**
-
-| Name                   | Type                                      | Required | Details                                                                                                                                                                                                                     |
-| ---------------------- | ----------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Universe IDs           | [Text](../../../value-types.md#STRING)    | Yes      | The universe IDs of the experiences. Separate several IDs with commas. Maximum length: 500 characters.                                                                                                                      |
-| If there is no picture | [Text](../../../value-types.md#STRING)    | No       | What to return when the experience has no picture of its own: a placeholder or an automatically made picture. Empty: PlaceHolder. Allowed values: `PlaceHolder`, `ForcePlaceHolder`, `AutoGenerated`, `ForceAutoGenerated`. |
-| Size                   | [Text](../../../value-types.md#STRING)    | No       | The picture size in pixels. Empty: 50x50. Allowed values: `50x50`, `128x128`, `150x150`, `256x256`, `420x420`, `512x512`.                                                                                                   |
-| Format                 | [Text](../../../value-types.md#STRING)    | No       | The picture file format. Empty: Png. Allowed values: `Png`, `Jpeg`, `Webp`, `Ico`, `Icns`.                                                                                                                                  |
-| Round picture          | [Yes/No](../../../value-types.md#BOOLEAN) | No       | Whether the picture is cut to a circle. Empty: no.                                                                                                                                                                          |
-
-**Outputs**
-
-| Name     | Type                                                                      | Details                                                                                                           |
-| -------- | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Pictures | List of [Roblox picture](../../../value-types.md#roblox-public-Thumbnail) | One entry per ID. A picture that is not ready yet has the state Pending and no address; ask again a little later. |
-
 ### Get group icons {#roblox-public-get-group-icons}
 
 Gets the icon pictures of one or more groups.
-
-**Inputs**
-
-| Name          | Type                                      | Required | Details                                                                                  |
-| ------------- | ----------------------------------------- | -------- | ---------------------------------------------------------------------------------------- |
-| Group IDs     | [Text](../../../value-types.md#STRING)    | Yes      | The IDs of the groups. Separate several IDs with commas. Maximum length: 500 characters. |
-| Size          | [Text](../../../value-types.md#STRING)    | No       | The picture size in pixels. Empty: 150x150. Allowed values: `150x150`, `420x420`.        |
-| Format        | [Text](../../../value-types.md#STRING)    | No       | The picture file format. Empty: Png. Allowed values: `Png`, `Webp`.                      |
-| Round picture | [Yes/No](../../../value-types.md#BOOLEAN) | No       | Whether the picture is cut to a circle. Empty: no.                                       |
-
-**Outputs**
-
-| Name     | Type                                                                      | Details                                                                                                           |
-| -------- | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Pictures | List of [Roblox picture](../../../value-types.md#roblox-public-Thumbnail) | One entry per ID. A picture that is not ready yet has the state Pending and no address; ask again a little later. |
 
 ### Get asset thumbnail animated {#roblox-public-get-asset-thumbnail-animated}
 
 Thumbnails asset animated.
 
-**Inputs**
-
-| Name            | Type                             | Required | Details             |
-| --------------- | -------------------------------- | -------- | ------------------- |
-| Asset id        | [ID](../../../value-types.md#ID) | Yes      | The asset id.       |
-| Roblox place id | [ID](../../../value-types.md#ID) | No       | (optional) placeid. |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                    |
-| -------- | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Gets the voting information of the given assets {#roblox-public-get-assets-voting}
 
 Please use toolbox service to get asset voting information.
-
-**Inputs**
-
-| Name      | Type                                   | Required | Details                                                                                                            |
-| --------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------ |
-| Asset ids | [Text](../../../value-types.md#STRING) | Yes      | The ids of the Roblox.Platform.Assets.IAsset. Separate several values with commas. Maximum length: 500 characters. |
-
-**Outputs**
-
-| Name     | Type                                                                                                                                                  | Details                                                                                                                                                    |
-| -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Data     | List of [Roblox api develop models response asset voting model](../../../value-types.md#roblox-public-RobloxApiDevelopModelsResponseAssetVotingModel) | Data. May be empty.                                                                                                                                        |
-| Raw JSON | [Text](../../../value-types.md#STRING)                                                                                                                | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### List asset bundles {#roblox-public-list-asset-bundles}
 
 Lists the bundles a particular asset belongs to. Use the Id of the last bundle in the response to get the next page.
 
-**Inputs**
-
-| Name       | Type                                            | Required | Details                                                                             |
-| ---------- | ----------------------------------------------- | -------- | ----------------------------------------------------------------------------------- |
-| Asset id   | [ID](../../../value-types.md#ID)                | Yes      | Asset id.                                                                           |
-| Limit      | [Whole number](../../../value-types.md#INTEGER) | No       | The number of results per request. Default: `10`.                                   |
-| Cursor     | [Text](../../../value-types.md#STRING)          | No       | The paging cursor for the previous or next page.                                    |
-| Sort order | [Text](../../../value-types.md#STRING)          | No       | The order the results are sorted in. Allowed values: `Asc`, `Desc`. Default: `Asc`. |
-
-**Outputs**
-
-| Name                 | Type                                                                                                                        | Details                                                                                                                                                    |
-| -------------------- | --------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Previous page cursor | [Text](../../../value-types.md#STRING)                                                                                      | Previous page cursor. May be empty.                                                                                                                        |
-| Next page cursor     | [Text](../../../value-types.md#STRING)                                                                                      | Next page cursor. May be empty.                                                                                                                            |
-| Data                 | List of [Roblox catalog api bundle details model](../../../value-types.md#roblox-public-RobloxCatalogApiBundleDetailsModel) | Data. May be empty.                                                                                                                                        |
-| Raw JSON             | [Text](../../../value-types.md#STRING)                                                                                      | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### List translation language target languages {#roblox-public-list-translation-language-target-languages}
 
 Checks if the requested target languages are allowed for automatic translation based on the source language. If there are no requested target languages, then all allowed target languages for the source language will be returned.
-
-**Inputs**
-
-| Name             | Type                                   | Required | Details                                                                                                                                                              |
-| ---------------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Language code    | [Text](../../../value-types.md#STRING) | Yes      | The source language.                                                                                                                                                 |
-| Target languages | [Text](../../../value-types.md#STRING) | No       | Optional target languages. If not passed in, all allowed target languages for the source language will be returned. Enter one value. Maximum length: 500 characters. |
-| Game id          | [ID](../../../value-types.md#ID)       | No       | Optional gameId. If not passed in, we'll return the default list of languages allowed.                                                                               |
-
-**Outputs**
-
-| Name             | Type                                                                                                                                                                                                         | Details                                                                                                                                                                        |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Source language  | [Text](../../../value-types.md#STRING)                                                                                                                                                                       | The source language. May be empty.                                                                                                                                             |
-| Target languages | List of [Roblox game internationalization api automatic translation status target language](../../../value-types.md#roblox-public-RobloxGameInternationalizationApiAutomaticTranslationStatusTargetLanguage) | The target languages with the automatic translation allowed status. The status basically says if automatic translation can be enabled for the source and target. May be empty. |
-| Raw JSON         | [Text](../../../value-types.md#STRING)                                                                                                                                                                       | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty.                     |
 
 ### List avatar rules {#roblox-public-list-avatar-rules}
 
 BodyColorsPalette is a list of valid brickColors you can choose for your avatar. WearableAssetTypes contains a list of asset types with names, ids, and the maximum number that you can wear at a time. Does not include packages because they cannot be worn on your avatar directly. PlayerAvatarTypes...
 
-**Inputs**
-
-| Name            | Type                             | Required | Details          |
-| --------------- | -------------------------------- | -------- | ---------------- |
-| Roblox place id | [ID](../../../value-types.md#ID) | No       | Roblox place id. |
-
-**Outputs**
-
-| Name                                                 | Type                                                                                                                                      | Details                                                                                                                                                    |
-| ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Player avatar types                                  | List of [Whole number](../../../value-types.md#INTEGER)                                                                                   | The avatar type. May be empty.                                                                                                                             |
-| Wearable asset types                                 | List of [Roblox api avatar models asset type rules model](../../../value-types.md#roblox-public-RobloxApiAvatarModelsAssetTypeRulesModel) | The assets worn on the character. May be empty.                                                                                                            |
-| Accessory refinement types                           | List of [Whole number](../../../value-types.md#INTEGER)                                                                                   | The list of asset type ids for Accessory Refinement. May be empty.                                                                                         |
-| Body colors palette                                  | List of [Roblox api avatar models body color model](../../../value-types.md#roblox-public-RobloxApiAvatarModelsBodyColorModel)            | The full set of usable body colors. May be empty.                                                                                                          |
-| Basic body colors palette                            | List of [Roblox api avatar models body color model](../../../value-types.md#roblox-public-RobloxApiAvatarModelsBodyColorModel)            | The basic set of body colors. May be empty.                                                                                                                |
-| Minimum delta e body color difference                | [Decimal number](../../../value-types.md#FLOAT)                                                                                           | The minimum Delta-E difference in body colors for default clothing not to be applied. May be empty.                                                        |
-| Proportions and body type enabled for user           | [Yes/No](../../../value-types.md#BOOLEAN)                                                                                                 | Whether proportion and bodyType scales are allowed to be set by the authenticated user. May be empty.                                                      |
-| Default clothing asset lists default shirt asset ids | List of [ID](../../../value-types.md#ID)                                                                                                  | List of asset Ids used to equip shirts for default clothing when the avatar appears nude. May be empty.                                                    |
-| Default clothing asset lists default pant asset ids  | List of [ID](../../../value-types.md#ID)                                                                                                  | List of asset Ids used to equip pants for default clothing when the avatar appears nude. May be empty.                                                     |
-| Bundles enabled for user                             | [Yes/No](../../../value-types.md#BOOLEAN)                                                                                                 | Whether or not bundles are enabled for the specific user. May be empty.                                                                                    |
-| Emotes enabled for user                              | [Yes/No](../../../value-types.md#BOOLEAN)                                                                                                 | Whether or not emotes are enabled. May be empty.                                                                                                           |
-| Raw JSON                                             | [Text](../../../value-types.md#STRING)                                                                                                    | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Get avatar metadata {#roblox-public-get-avatar-metadata}
 
 Returns metadata used by the avatar page of the website.
-
-**Outputs**
-
-| Name                                                    | Type                                            | Details                                                                                                                                                     |
-| ------------------------------------------------------- | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Enable default clothing message                         | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether or not to show the Default Clothing message. May be empty.                                                                                          |
-| Is avatar scale embedded in tab                         | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether or not the Scales is embedded in the tab. May be empty.                                                                                             |
-| Is body type scale out of tab                           | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether or not the Boby Type scale is embedded in the tab. May be empty.                                                                                    |
-| Scale height increment                                  | [Decimal number](../../../value-types.md#FLOAT) | How much the height scaler should increment by. May be empty.                                                                                               |
-| Scale width increment                                   | [Decimal number](../../../value-types.md#FLOAT) | How much the width scaler should increment by. May be empty.                                                                                                |
-| Scale head increment                                    | [Decimal number](../../../value-types.md#FLOAT) | How much the head scaler should increment by. May be empty.                                                                                                 |
-| Scale proportion increment                              | [Decimal number](../../../value-types.md#FLOAT) | How much the proportion scaler should increment by. May be empty.                                                                                           |
-| Scale body type increment                               | [Decimal number](../../../value-types.md#FLOAT) | How much the body type scaler should increment by. May be empty.                                                                                            |
-| Support proportion and body type                        | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether or not to support proportion and body type. May be empty.                                                                                           |
-| Show default clothing message on page load              | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether or not to show the default clothing message when the page loads. May be empty.                                                                      |
-| Are three dee thumbs enabled                            | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether or not 3D thumbnails are shown. May be empty.                                                                                                       |
-| Is avatar wearing api calls locking on frontend enabled | [Yes/No](../../../value-types.md#BOOLEAN)       | Does the frontend lock avatar editor input until the wearing call returns. May be empty.                                                                    |
-| Is outfit handling on frontend enabled                  | [Yes/No](../../../value-types.md#BOOLEAN)       | Does the frontend lock avatar editor input until the wearing call returns. May be empty.                                                                    |
-| Is justin ui changes enabled                            | [Yes/No](../../../value-types.md#BOOLEAN)       | Determines whether a bunch of UI improvements are released. May be empty.                                                                                   |
-| Is category reorg enabled                               | [Yes/No](../../../value-types.md#BOOLEAN)       | Determines whether Category Reorg is released. May be empty.                                                                                                |
-| Lc enabled in editor and catalog                        | [Yes/No](../../../value-types.md#BOOLEAN)       | Flag for both web UI and App, name is fixed due to sharing, do not change. May be empty.                                                                    |
-| Is lc completely enabled                                | [Yes/No](../../../value-types.md#BOOLEAN)       | Useful for the time between enabling Jackets for most users and all LC types for everyone, meanwhile Soothsayers need all types at all times. May be empty. |
-| Raw JSON                                                | [Text](../../../value-types.md#STRING)          | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty.  |
 
 ### Get badge limits {#roblox-public-get-badge-limits}
 
 Reads what a badge costs to create and how long its name and description may be.
 
-**Outputs**
-
-| Name                      | Type                                            | Details                                                                                                                                                    |
-| ------------------------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Badge price               | [Whole number](../../../value-types.md#INTEGER) | What it costs to create a badge, in Robux. May be empty.                                                                                                   |
-| Longest badge name        | [Whole number](../../../value-types.md#INTEGER) | How many characters a badge name may have. May be empty.                                                                                                   |
-| Longest badge description | [Whole number](../../../value-types.md#INTEGER) | How many characters a badge description may have. May be empty.                                                                                            |
-| Default badge icon        | [ID](../../../value-types.md#ID)                | The asset ID of the icon a badge gets when you set none. May be empty.                                                                                     |
-| Raw JSON                  | [Text](../../../value-types.md#STRING)          | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Get badge {#roblox-public-get-badge}
 
 Reads a badge: its name, how often it was awarded and the experience that awards it.
-
-**Inputs**
-
-| Name     | Type                             | Required | Details                                                      |
-| -------- | -------------------------------- | -------- | ------------------------------------------------------------ |
-| Badge ID | [ID](../../../value-types.md#ID) | Yes      | The ID of the badge, the number in the address of the badge. |
-
-**Outputs**
-
-| Name                    | Type                                              | Details                                                                                                                                                    |
-| ----------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                      | [ID](../../../value-types.md#ID)                  | The ID of the badge. May be empty.                                                                                                                         |
-| Name                    | [Text](../../../value-types.md#STRING)            | The name of the badge. May be empty.                                                                                                                       |
-| Description             | [Text](../../../value-types.md#STRING)            | The description of the badge. May be empty.                                                                                                                |
-| Enabled                 | [Yes/No](../../../value-types.md#BOOLEAN)         | Whether the badge can be earned. May be empty.                                                                                                             |
-| Created at              | [Date and time](../../../value-types.md#DATETIME) | When it was created. May be empty.                                                                                                                         |
-| Updated at              | [Date and time](../../../value-types.md#DATETIME) | When it was last changed. May be empty.                                                                                                                    |
-| Times awarded           | [Whole number](../../../value-types.md#INTEGER)   | How often the badge was awarded in total. May be empty.                                                                                                    |
-| Awarded in the past day | [Whole number](../../../value-types.md#INTEGER)   | How often the badge was awarded in the past day. May be empty.                                                                                             |
-| Win rate                | [Decimal number](../../../value-types.md#FLOAT)   | The share of players who join the experience and earn the badge, as a fraction: 0.01 is 1 percent. May be empty.                                           |
-| Awarding experience ID  | [ID](../../../value-types.md#ID)                  | The universe ID of the experience that awards the badge. May be empty.                                                                                     |
-| Awarding experience     | [Text](../../../value-types.md#STRING)            | The name of the experience that awards the badge. May be empty.                                                                                            |
-| Awarding start place ID | [ID](../../../value-types.md#ID)                  | The start place of the experience that awards the badge. May be empty.                                                                                     |
-| Raw JSON                | [Text](../../../value-types.md#STRING)            | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### List bundles details {#roblox-public-list-bundles-details}
 
 Returns details about the given bundleIds.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                          |
-| ---------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------- |
-| Bundle ids | [Text](../../../value-types.md#STRING) | Yes      | Bundle ids. Separate several values with commas. Maximum length: 500 characters. |
-
-**Outputs**
-
-| Name     | Type                                                                                                                              | Details                                                                                                                                                    |
-| -------- | --------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Items    | List of [Roblox catalog api bundle details model](../../../value-types.md#roblox-public-RobloxCatalogApiBundleDetailsModel025293) | Items.                                                                                                                                                     |
-| Raw JSON | [Text](../../../value-types.md#STRING)                                                                                            | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Get bundle pictures {#roblox-public-get-bundle-pictures}
 
 Gets the pictures of one or more avatar bundles. The pictures come in Raw JSON as a list called data.
-
-**Inputs**
-
-| Name          | Type                                      | Required | Details                                                                                                                                            |
-| ------------- | ----------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bundle IDs    | [Text](../../../value-types.md#STRING)    | Yes      | The IDs of the bundles. Separate several IDs with commas. Maximum length: 500 characters.                                                          |
-| Size          | [Text](../../../value-types.md#STRING)    | No       | The picture size in pixels, for example 150x150. Empty: the smallest size Roblox offers. Allowed values: `150x150`, `420x420`. Default: `150x150`. |
-| Format        | [Text](../../../value-types.md#STRING)    | No       | The picture file format, for example Png or Webp. Empty: Png. Allowed values: `Png`, `Webp`. Default: `Png`.                                       |
-| Round picture | [Yes/No](../../../value-types.md#BOOLEAN) | No       | Whether the picture is cut to a circle. Empty: no.                                                                                                 |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                    |
-| -------- | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### List bundle details {#roblox-public-list-bundle-details}
 
 Returns details about the given bundleId.
 
-**Inputs**
-
-| Name      | Type                             | Required | Details    |
-| --------- | -------------------------------- | -------- | ---------- |
-| Bundle id | [ID](../../../value-types.md#ID) | Yes      | Bundle id. |
-
-**Outputs**
-
-| Name                                           | Type                                                    | Details                                                                                                                                                    |
-| ---------------------------------------------- | ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Id                                             | [ID](../../../value-types.md#ID)                        | Id. May be empty.                                                                                                                                          |
-| Name                                           | [Text](../../../value-types.md#STRING)                  | Name. May be empty.                                                                                                                                        |
-| Description                                    | [Text](../../../value-types.md#STRING)                  | Description. May be empty.                                                                                                                                 |
-| Bundle type                                    | [Text](../../../value-types.md#STRING)                  | Bundle type. May be empty.                                                                                                                                 |
-| Is recolorable                                 | [Yes/No](../../../value-types.md#BOOLEAN)               | Is recolorable. May be empty.                                                                                                                              |
-| Creator id                                     | [ID](../../../value-types.md#ID)                        | Creator id. May be empty.                                                                                                                                  |
-| Creator name                                   | [Text](../../../value-types.md#STRING)                  | Creator name. May be empty.                                                                                                                                |
-| Creator type                                   | [Text](../../../value-types.md#STRING)                  | Creator type. May be empty.                                                                                                                                |
-| Creator has verified badge                     | [Yes/No](../../../value-types.md#BOOLEAN)               | Creator has verified badge. May be empty.                                                                                                                  |
-| Product id                                     | [ID](../../../value-types.md#ID)                        | Product id. May be empty.                                                                                                                                  |
-| Product type                                   | [Text](../../../value-types.md#STRING)                  | Product type. May be empty.                                                                                                                                |
-| Product is public domain                       | [Yes/No](../../../value-types.md#BOOLEAN)               | Product is public domain. May be empty.                                                                                                                    |
-| Product is for sale                            | [Yes/No](../../../value-types.md#BOOLEAN)               | Product is for sale. May be empty.                                                                                                                         |
-| Product price in robux                         | [Whole number](../../../value-types.md#INTEGER)         | Product price in robux. May be empty.                                                                                                                      |
-| Product is free                                | [Yes/No](../../../value-types.md#BOOLEAN)               | Product is free. May be empty.                                                                                                                             |
-| Product no price text                          | [Text](../../../value-types.md#STRING)                  | Product no price text. May be empty.                                                                                                                       |
-| Item restrictions                              | List of [Whole number](../../../value-types.md#INTEGER) | Item restrictions. May be empty.                                                                                                                           |
-| Collectible item detail collectible item id    | [Text](../../../value-types.md#STRING)                  | Collectible item detail collectible item id. May be empty.                                                                                                 |
-| Collectible item detail collectible product id | [Text](../../../value-types.md#STRING)                  | Collectible item detail collectible product id. May be empty.                                                                                              |
-| Collectible item detail price                  | [Whole number](../../../value-types.md#INTEGER)         | Collectible item detail price. May be empty.                                                                                                               |
-| Collectible item detail lowest price           | [Whole number](../../../value-types.md#INTEGER)         | Collectible item detail lowest price. May be empty.                                                                                                        |
-| Collectible item detail lowest resale price    | [Whole number](../../../value-types.md#INTEGER)         | Collectible item detail lowest resale price. May be empty.                                                                                                 |
-| Collectible item detail total quantity         | [Whole number](../../../value-types.md#INTEGER)         | Collectible item detail total quantity. May be empty.                                                                                                      |
-| Collectible item detail units available        | [Whole number](../../../value-types.md#INTEGER)         | Collectible item detail units available. May be empty.                                                                                                     |
-| Raw JSON                                       | [Text](../../../value-types.md#STRING)                  | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### List bundle recommendations {#roblox-public-list-bundle-recommendations}
 
 Gets recommendations for a given bundle, bundleId of 0 returns randomized bundles - Accepts both public and authenticated users.
-
-**Inputs**
-
-| Name      | Type                                            | Required | Details                                                   |
-| --------- | ----------------------------------------------- | -------- | --------------------------------------------------------- |
-| Bundle id | [ID](../../../value-types.md#ID)                | Yes      | Bundle id.                                                |
-| Num items | [Whole number](../../../value-types.md#INTEGER) | No       | The number of recommended items to return. Default: `20`. |
-
-**Outputs**
-
-| Name     | Type                                                                                                                              | Details                                                                                                                                                    |
-| -------- | --------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Data     | List of [Roblox catalog api bundle details model](../../../value-types.md#roblox-public-RobloxCatalogApiBundleDetailsModel025293) | Data. May be empty.                                                                                                                                        |
-| Raw JSON | [Text](../../../value-types.md#STRING)                                                                                            | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### List catalog categories {#roblox-public-list-catalog-categories}
 
 Lists the categories of the Roblox catalog with their asset types.
 
-**Outputs**
-
-| Name     | Type                                                                                            | Details                                                                                                                                                    |
-| -------- | ----------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Items    | List of [Catalog category](../../../value-types.md#roblox-public-RobloxCatalogApiCategoryModel) | The items of this page.                                                                                                                                    |
-| Raw JSON | [Text](../../../value-types.md#STRING)                                                          | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Get current Roblox client version (v1) {#roblox-public-get-client-version-v1}
 
 The older call for the current version of a Roblox program, for example WindowsPlayer or WindowsStudio.
-
-**Inputs**
-
-| Name    | Type                                   | Required | Details                                                                        |
-| ------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------ |
-| Program | [Text](../../../value-types.md#STRING) | Yes      | The program, for example WindowsPlayer, WindowsStudio, MacPlayer or MacStudio. |
-
-**Outputs**
-
-| Name                | Type                                      | Details                                                                                                                                                    |
-| ------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Version             | [Text](../../../value-types.md#STRING)    | The current version, for example version-0123456789abcdef. May be empty.                                                                                   |
-| Version number      | [Text](../../../value-types.md#STRING)    | The version as numbers, for example 0.600.0.6000123. May be empty.                                                                                         |
-| Installer version   | [Text](../../../value-types.md#STRING)    | The version of the installer. May be empty.                                                                                                                |
-| Next version number | [Text](../../../value-types.md#STRING)    | The version that is rolled out next. Empty when none. May be empty.                                                                                        |
-| Next version        | [Text](../../../value-types.md#STRING)    | The version that is rolled out next. Empty when none. May be empty.                                                                                        |
-| Update required     | [Yes/No](../../../value-types.md#BOOLEAN) | Whether Roblox forces everyone to update. May be empty.                                                                                                    |
-| Raw JSON            | [Text](../../../value-types.md#STRING)    | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Get list of country regions sorted by localized name {#roblox-public-list-country-regions}
 
 Get list of country regions sorted by localized name
 
-**Inputs**
-
-| Name   | Type                                   | Required | Details |
-| ------ | -------------------------------------- | -------- | ------- |
-| Locale | [Text](../../../value-types.md#STRING) | No       | Locale. |
-
-**Outputs**
-
-| Name                | Type                                                                                                           | Details                                                                                                                                                    |
-| ------------------- | -------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Country region list | List of [Roblox locale api country region](../../../value-types.md#roblox-public-RobloxLocaleApiCountryRegion) | List of supported country/regions. Will be empty on error. May be empty.                                                                                   |
-| Raw JSON            | [Text](../../../value-types.md#STRING)                                                                         | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Get developer product icons {#roblox-public-get-developer-product-icons}
 
 Gets the icon pictures of one or more developer products. The pictures come in Raw JSON as a list called data.
-
-**Inputs**
-
-| Name                  | Type                                      | Required | Details                                                                                                                                            |
-| --------------------- | ----------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Developer product IDs | [Text](../../../value-types.md#STRING)    | Yes      | The IDs of the developer products. Separate several IDs with commas. Maximum length: 500 characters.                                               |
-| Size                  | [Text](../../../value-types.md#STRING)    | No       | The picture size in pixels, for example 150x150. Empty: the smallest size Roblox offers. Allowed values: `150x150`, `420x420`. Default: `150x150`. |
-| Format                | [Text](../../../value-types.md#STRING)    | No       | The picture file format, for example Png or Webp. Empty: Png. Allowed values: `Png`, `Webp`. Default: `Png`.                                       |
-| Round picture         | [Yes/No](../../../value-types.md#BOOLEAN) | No       | Whether the picture is cut to a circle. Empty: no.                                                                                                 |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                    |
-| -------- | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Get display names validate {#roblox-public-get-display-names-validate}
 
 Validate a display name for a new user.
 
-**Inputs**
-
-| Name         | Type                                              | Required | Details                   |
-| ------------ | ------------------------------------------------- | -------- | ------------------------- |
-| Display name | [Text](../../../value-types.md#STRING)            | Yes      | The display name.         |
-| Birthdate    | [Date and time](../../../value-types.md#DATETIME) | Yes      | The new user's birthdate. |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                    |
-| -------- | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### List favorites user favorite assets {#roblox-public-list-favorites-user-favorite-assets}
 
 Lists the marketplace assets favorited by a given user with the given assetTypeId.
-
-**Inputs**
-
-| Name          | Type                                            | Required | Details                                                                              |
-| ------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------ |
-| User id       | [ID](../../../value-types.md#ID)                | Yes      | User id.                                                                             |
-| Asset type id | [ID](../../../value-types.md#ID)                | Yes      | Asset type id.                                                                       |
-| Limit         | [Whole number](../../../value-types.md#INTEGER) | No       | The number of results per request. Default: `10`.                                    |
-| Cursor        | [Text](../../../value-types.md#STRING)          | No       | The paging cursor for the previous or next page.                                     |
-| Sort order    | [Text](../../../value-types.md#STRING)          | No       | The order the results are sorted in. Allowed values: `Asc`, `Desc`. Default: `Desc`. |
-
-**Outputs**
-
-| Name                 | Type                                                                                                                                                        | Details                                                                                                                                                    |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Previous page cursor | [Text](../../../value-types.md#STRING)                                                                                                                      | Previous page cursor. May be empty.                                                                                                                        |
-| Next page cursor     | [Text](../../../value-types.md#STRING)                                                                                                                      | Next page cursor. May be empty.                                                                                                                            |
-| Data                 | List of [Roblox catalog api catalog search detailed response item](../../../value-types.md#roblox-public-RobloxCatalogApiCatalogSearchDetailedResponseItem) | Data. May be empty.                                                                                                                                        |
-| Raw JSON             | [Text](../../../value-types.md#STRING)                                                                                                                      | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Gets the featured event for a group {#roblox-public-get-featured-content-event}
 
 Gets the featured event for a group
 
-**Inputs**
-
-| Name     | Type                             | Required | Details       |
-| -------- | -------------------------------- | -------- | ------------- |
-| Group id | [ID](../../../value-types.md#ID) | Yes      | The group Id. |
-
-**Outputs**
-
-| Name         | Type                                   | Details                                                                                                                                                    |
-| ------------ | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Group id     | [ID](../../../value-types.md#ID)       | Group id. May be empty.                                                                                                                                    |
-| Content type | [Text](../../../value-types.md#STRING) | Content type. May be empty.                                                                                                                                |
-| Content id   | [Text](../../../value-types.md#STRING) | Content id. May be empty.                                                                                                                                  |
-| Raw JSON     | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Get game pass icons {#roblox-public-get-game-pass-icons}
 
 Gets the icon pictures of one or more game passes. The pictures come in Raw JSON as a list called data.
-
-**Inputs**
-
-| Name          | Type                                      | Required | Details                                                                                                                                 |
-| ------------- | ----------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| Game pass IDs | [Text](../../../value-types.md#STRING)    | Yes      | The IDs of the game passes. Separate several IDs with commas. Maximum length: 500 characters.                                           |
-| Size          | [Text](../../../value-types.md#STRING)    | No       | The picture size in pixels, for example 150x150. Empty: the smallest size Roblox offers. Allowed values: `150x150`. Default: `150x150`. |
-| Format        | [Text](../../../value-types.md#STRING)    | No       | The picture file format, for example Png or Webp. Empty: Png. Allowed values: `Png`, `Webp`. Default: `Png`.                            |
-| Round picture | [Yes/No](../../../value-types.md#BOOLEAN) | No       | Whether the picture is cut to a circle. Empty: no.                                                                                      |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                    |
-| -------- | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Get game start info {#roblox-public-get-game-start-info}
 
 The server will call this on game server start to request general information about the universe This is version 1.1, which returns an entry from the UniverseAvatarType choice. During mixed mode this may return unreliable results.
 
-**Inputs**
-
-| Name            | Type                             | Required | Details          |
-| --------------- | -------------------------------- | -------- | ---------------- |
-| Universe id     | [ID](../../../value-types.md#ID) | Yes      | Universe id.     |
-| Roblox place id | [ID](../../../value-types.md#ID) | No       | Roblox place id. |
-
-**Outputs**
-
-| Name                                  | Type                                                                                                                                                                                  | Details                                                                                                                                                    |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Game avatar type                      | [Text](../../../value-types.md#STRING)                                                                                                                                                | Avatar Type. May be empty.                                                                                                                                 |
-| Allow custom animations               | [Text](../../../value-types.md#STRING)                                                                                                                                                | Custom animation enabled. May be empty.                                                                                                                    |
-| Universe avatar collision type        | [Text](../../../value-types.md#STRING)                                                                                                                                                | collision type for the univers. May be empty.                                                                                                              |
-| Universe avatar body type             | [Text](../../../value-types.md#STRING)                                                                                                                                                | Body type for the univers. May be empty.                                                                                                                   |
-| Joint positioning type                | [Text](../../../value-types.md#STRING)                                                                                                                                                | Joing positioning type. May be empty.                                                                                                                      |
-| Message                               | [Text](../../../value-types.md#STRING)                                                                                                                                                | Mesasge. May be empty.                                                                                                                                     |
-| Universe avatar min scales height     | [Decimal number](../../../value-types.md#FLOAT)                                                                                                                                       | Universe avatar min scales height. May be empty.                                                                                                           |
-| Universe avatar min scales width      | [Decimal number](../../../value-types.md#FLOAT)                                                                                                                                       | Universe avatar min scales width. May be empty.                                                                                                            |
-| Universe avatar min scales head       | [Decimal number](../../../value-types.md#FLOAT)                                                                                                                                       | Universe avatar min scales head. May be empty.                                                                                                             |
-| Universe avatar min scales depth      | [Decimal number](../../../value-types.md#FLOAT)                                                                                                                                       | Universe avatar min scales depth. May be empty.                                                                                                            |
-| Universe avatar min scales proportion | [Decimal number](../../../value-types.md#FLOAT)                                                                                                                                       | Universe avatar min scales proportion. May be empty.                                                                                                       |
-| Universe avatar min scales body type  | [Decimal number](../../../value-types.md#FLOAT)                                                                                                                                       | Universe avatar min scales body type. May be empty.                                                                                                        |
-| Universe avatar max scales height     | [Decimal number](../../../value-types.md#FLOAT)                                                                                                                                       | Universe avatar max scales height. May be empty.                                                                                                           |
-| Universe avatar max scales width      | [Decimal number](../../../value-types.md#FLOAT)                                                                                                                                       | Universe avatar max scales width. May be empty.                                                                                                            |
-| Universe avatar max scales head       | [Decimal number](../../../value-types.md#FLOAT)                                                                                                                                       | Universe avatar max scales head. May be empty.                                                                                                             |
-| Universe avatar max scales depth      | [Decimal number](../../../value-types.md#FLOAT)                                                                                                                                       | Universe avatar max scales depth. May be empty.                                                                                                            |
-| Universe avatar max scales proportion | [Decimal number](../../../value-types.md#FLOAT)                                                                                                                                       | Universe avatar max scales proportion. May be empty.                                                                                                       |
-| Universe avatar max scales body type  | [Decimal number](../../../value-types.md#FLOAT)                                                                                                                                       | Universe avatar max scales body type. May be empty.                                                                                                        |
-| Universe avatar asset overrides       | List of [Roblox api avatar models universe avatar asset override response model](../../../value-types.md#roblox-public-RobloxApiAvatarModelsUniverseAvatarAssetOverrideResponseModel) | asset overrides for the univers. May be empty.                                                                                                             |
-| Moderation status                     | [Text](../../../value-types.md#STRING)                                                                                                                                                | Moderation status. May be empty.                                                                                                                           |
-| Raw JSON                              | [Text](../../../value-types.md#STRING)                                                                                                                                                | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### List game thumbnails game images {#roblox-public-list-game-thumbnails-game-images}
 
 Get the localized image ids in all languages for a game.
-
-**Inputs**
-
-| Name    | Type                                            | Required | Details                     |
-| ------- | ----------------------------------------------- | -------- | --------------------------- |
-| Game id | [ID](../../../value-types.md#ID)                | Yes      | The game identifier.        |
-| Width   | [Whole number](../../../value-types.md#INTEGER) | No       | The width. Default: `768`.  |
-| Height  | [Whole number](../../../value-types.md#INTEGER) | No       | The height. Default: `432`. |
-
-**Outputs**
-
-| Name     | Type                                                                                                                                                                          | Details                                                                                                                                                    |
-| -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Data     | List of [Roblox game internationalization api get game thumbnails response](../../../value-types.md#roblox-public-RobloxGameInternationalizationApiGetGameThumbnailsResponse) | Data. May be empty.                                                                                                                                        |
-| Raw JSON | [Text](../../../value-types.md#STRING)                                                                                                                                        | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Gets a list of games' product info, used to purchase a game {#roblox-public-get-games-games-product-info}
 
 Gets a list of games' product info, used to purchase a game
 
-**Inputs**
-
-| Name         | Type                                   | Required | Details                                                                                                                          |
-| ------------ | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Universe ids | [Text](../../../value-types.md#STRING) | Yes      | A list of universe Ids. Cannot exceed a maximum of 100 IDs. Separate several values with commas. Maximum length: 500 characters. |
-
-**Outputs**
-
-| Name     | Type                                                                                                                                                    | Details                                                                                                                                                    |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Data     | List of [Roblox games api models response game product response](../../../value-types.md#roblox-public-RobloxGamesApiModelsResponseGameProductResponse) | Data. May be empty.                                                                                                                                        |
-| Raw JSON | [Text](../../../value-types.md#STRING)                                                                                                                  | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Check if experiences can be played {#roblox-public-check-experience-playability}
 
 Tells for one or more experiences whether the key owner could play them and why not if they cannot.
-
-**Inputs**
-
-| Name         | Type                                   | Required | Details                                                                                                |
-| ------------ | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------ |
-| Universe IDs | [Text](../../../value-types.md#STRING) | Yes      | The universe IDs of the experiences. Separate several IDs with commas. Maximum length: 500 characters. |
-
-**Outputs**
-
-| Name     | Type                                                                                                               | Details                                                                                                                                                    |
-| -------- | ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Items    | List of [Playability](../../../value-types.md#roblox-public-RobloxGamesApiModelsResponsePlayabilityStatusResponse) | The items of this page.                                                                                                                                    |
-| Raw JSON | [Text](../../../value-types.md#STRING)                                                                             | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### List games multiget thumbnails {#roblox-public-list-games-multiget-thumbnails}
 
 Fetch game thumbnail URLs for a list of universe IDs.
 
-**Inputs**
-
-| Name               | Type                                            | Required | Details                                                                                                                                |
-| ------------------ | ----------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Universe ids       | [Text](../../../value-types.md#STRING)          | Yes      | comma-delimited list of universe IDs Separate several values with commas. Maximum length: 500 characters.                              |
-| Count per universe | [Whole number](../../../value-types.md#INTEGER) | No       | max number of thumbnails to return per universe. Default: `1`.                                                                         |
-| Defaults           | [Yes/No](../../../value-types.md#BOOLEAN)       | No       | true if defaults (if any) should be returned if no media exists. Default: Yes.                                                         |
-| Size               | [Text](../../../value-types.md#STRING)          | No       | The thumbnail size, formatted widthxheight. Allowed values: `768x432`, `576x324`, `480x270`, `384x216`, `256x144`. Default: `768x432`. |
-| Format             | [Text](../../../value-types.md#STRING)          | No       | The thumbnail format. Allowed values: `Png`, `Jpeg`, `Webp`. Default: `Png`.                                                           |
-| Is circular        | [Yes/No](../../../value-types.md#BOOLEAN)       | No       | The circle thumbnail output parameter, true or false.                                                                                  |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                    |
-| -------- | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Get games recommendations based on a given universe {#roblox-public-get-games-recommendations-game}
 
 Get games recommendations based on a given universe
-
-**Inputs**
-
-| Name                         | Type                                            | Required | Details                                                                                                                                                               |
-| ---------------------------- | ----------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Universe id                  | [ID](../../../value-types.md#ID)                | Yes      | The universe to base recommendations on.                                                                                                                              |
-| Pagination key               | [Text](../../../value-types.md#STRING)          | Yes      | The key of a page, which includes the start row index and all other necessary information to query the data. This parameter is usually not needed for the first page. |
-| Max rows                     | [Whole number](../../../value-types.md#INTEGER) | Yes      | The requested number of rows.                                                                                                                                         |
-| Is truncated results enabled | [Yes/No](../../../value-types.md#BOOLEAN)       | Yes      | Truncated Results.                                                                                                                                                    |
-
-**Outputs**
-
-| Name                | Type                                                                                                                                                | Details                                                                                                                                                    |
-| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Games               | List of [Roblox games api models response game response model](../../../value-types.md#roblox-public-RobloxGamesApiModelsResponseGameResponseModel) | The recommended games. May be empty.                                                                                                                       |
-| Next pagination key | [Text](../../../value-types.md#STRING)                                                                                                              | The pagination key for next page query. It will be empty if there is no more data. May be empty.                                                           |
-| Raw JSON            | [Text](../../../value-types.md#STRING)                                                                                                              | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### List servers of a place {#roblox-public-list-public-servers}
 
 Lists the running servers of a place with their player counts and ping. Use 0 for public servers. Roblox does not say how often this list refreshes.
 
-**Inputs**
-
-| Name              | Type                                            | Required | Details                                                                   |
-| ----------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------- |
-| Place ID          | [ID](../../../value-types.md#ID)                | Yes      | The ID of the place, the number in the address of the game.               |
-| Server type       | [Whole number](../../../value-types.md#INTEGER) | Yes      | The kind of server. Use 0 for public servers.                             |
-| Sort order        | [Whole number](../../../value-types.md#INTEGER) | No       | 1 for the smallest servers first, 2 for the fullest first. Empty: 2.      |
-| How many          | [Whole number](../../../value-types.md#INTEGER) | No       | How many results per page. Roblox allows 10, 25, 50 or 100. Empty: 10.    |
-| Next page         | [Text](../../../value-types.md#STRING)          | No       | The Next page output of the previous call. Empty: the first page.         |
-| Hide full servers | [Yes/No](../../../value-types.md#BOOLEAN)       | No       | Whether servers without a free slot are left out. Empty: no. Default: No. |
-
-**Outputs**
-
-| Name          | Type                                                                                                 | Details                                                                                                                                                    |
-| ------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Previous page | [Text](../../../value-types.md#STRING)                                                               | Pass this to the next call to go back one page. Empty on the first page. May be empty.                                                                     |
-| Next page     | [Text](../../../value-types.md#STRING)                                                               | Pass this to the next call to get the next page. Empty on the last page. May be empty.                                                                     |
-| Results       | List of [Server](../../../value-types.md#roblox-public-PublicServerBrowserServiceGameServerResponse) | The results of this page. May be empty.                                                                                                                    |
-| Raw JSON      | [Text](../../../value-types.md#STRING)                                                               | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Get favorite count of an experience {#roblox-public-get-experience-favorite-count}
 
 Reads how many players made an experience a favorite.
-
-**Inputs**
-
-| Name        | Type                             | Required | Details                                                                           |
-| ----------- | -------------------------------- | -------- | --------------------------------------------------------------------------------- |
-| Universe ID | [ID](../../../value-types.md#ID) | Yes      | The universe ID of the experience. Get it from the place ID with Get universe ID. |
-
-**Outputs**
-
-| Name      | Type                                            | Details                                                                                                                                                    |
-| --------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Favorites | [Whole number](../../../value-types.md#INTEGER) | How many players made it a favorite. May be empty.                                                                                                         |
-| Raw JSON  | [Text](../../../value-types.md#STRING)          | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Get game media {#roblox-public-get-game-media}
 
 Use https://games.roblox.com/v2/games/\{universeId\}/media instead
 
-**Inputs**
-
-| Name        | Type                             | Required | Details                                        |
-| ----------- | -------------------------------- | -------- | ---------------------------------------------- |
-| Universe id | [ID](../../../value-types.md#ID) | Yes      | The id of the universe we get media data from. |
-
-**Outputs**
-
-| Name     | Type                                                                                                                                        | Details                                                                                                                                                    |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Data     | List of [Roblox games api models response game media item](../../../value-types.md#roblox-public-RobloxGamesApiModelsResponseGameMediaItem) | Data. May be empty.                                                                                                                                        |
-| Raw JSON | [Text](../../../value-types.md#STRING)                                                                                                      | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Get experience screenshots {#roblox-public-get-experience-thumbnails}
 
 Gets the screenshots of an experience by their thumbnail IDs. The pictures come in Raw JSON as a list called data.
-
-**Inputs**
-
-| Name          | Type                                      | Required | Details                                                                                                                                                                             |
-| ------------- | ----------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Universe ID   | [ID](../../../value-types.md#ID)          | Yes      | The universe ID of the experience. Get it from the place ID with Get universe ID.                                                                                                   |
-| Thumbnail IDs | [Text](../../../value-types.md#STRING)    | Yes      | The IDs of the screenshots. Separate several IDs with commas. Maximum length: 500 characters.                                                                                       |
-| Size          | [Text](../../../value-types.md#STRING)    | No       | The picture size in pixels, for example 150x150. Empty: the smallest size Roblox offers. Allowed values: `768x432`, `576x324`, `480x270`, `384x216`, `256x144`. Default: `768x432`. |
-| Format        | [Text](../../../value-types.md#STRING)    | No       | The picture file format, for example Png or Webp. Empty: Png. Allowed values: `Png`, `Jpeg`, `Webp`. Default: `Png`.                                                                |
-| Round picture | [Yes/No](../../../value-types.md#BOOLEAN) | No       | Whether the picture is cut to a circle. Empty: no.                                                                                                                                  |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                    |
-| -------- | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### List gametemplates {#roblox-public-list-gametemplates}
 
 Templates subject to change without notice. Sort order of templates specified by Roblox.
 
-**Outputs**
-
-| Name     | Type                                                                                                                                   | Details                                                                                                                                                    |
-| -------- | -------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Data     | List of [Roblox api develop models game template model](../../../value-types.md#roblox-public-RobloxApiDevelopModelsGameTemplateModel) | Data. May be empty.                                                                                                                                        |
-| Raw JSON | [Text](../../../value-types.md#STRING)                                                                                                 | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Gets Group configuration contextual information {#roblox-public-get-groups-configuration-metadata}
 
 Gets Group configuration contextual information
-
-**Outputs**
-
-| Name                                                       | Type                                            | Details                                                                                                                                                         |
-| ---------------------------------------------------------- | ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Group configuration name max length                        | [Whole number](../../../value-types.md#INTEGER) | The maximum length of a group name. May be empty.                                                                                                               |
-| Group configuration description max length                 | [Whole number](../../../value-types.md#INTEGER) | The maximum length of a group description. May be empty.                                                                                                        |
-| Group configuration icon max file size mb                  | [Whole number](../../../value-types.md#INTEGER) | The maximum file size of the group icon in megabytes. May be empty.                                                                                             |
-| Group configuration cover photo max file size mb           | [Whole number](../../../value-types.md#INTEGER) | The maximum file size of the group cover photo in megabytes. May be empty.                                                                                      |
-| Group configuration valid cover photo dimensions           | [Text](../../../value-types.md#STRING)          | The valid dimensions of the group cover photo in CSV format. May be empty.                                                                                      |
-| Group configuration cost                                   | [Whole number](../../../value-types.md#INTEGER) | The cost of purchasing a group. May be empty.                                                                                                                   |
-| Group configuration is using two step webview component    | [Yes/No](../../../value-types.md#BOOLEAN)       | Should the frontend use the 2sv webview component (as opposed to the built-in 2sv pop up) May be empty.                                                         |
-| Recurring payouts configuration max payout partners        | [Whole number](../../../value-types.md#INTEGER) | The maximum number of recurring payout partners. May be empty.                                                                                                  |
-| Role configuration name max length                         | [Whole number](../../../value-types.md#INTEGER) | The maximum length of a role name. May be empty.                                                                                                                |
-| Role configuration description max length                  | [Whole number](../../../value-types.md#INTEGER) | The maximum length of a role description. May be empty.                                                                                                         |
-| Role configuration limit                                   | [Whole number](../../../value-types.md#INTEGER) | The maximum number of roles in a group. May be empty.                                                                                                           |
-| Role configuration cost                                    | [Whole number](../../../value-types.md#INTEGER) | The cost of purchasing a role. May be empty.                                                                                                                    |
-| Role configuration min rank                                | [Whole number](../../../value-types.md#INTEGER) | The minimum rank a role can have. May be empty.                                                                                                                 |
-| Role configuration max rank                                | [Whole number](../../../value-types.md#INTEGER) | The maximum rank a role can have. May be empty.                                                                                                                 |
-| Group name change configuration cost                       | [Whole number](../../../value-types.md#INTEGER) | The cost of renaming a group. May be empty.                                                                                                                     |
-| Group name change configuration cooldown in days           | [Whole number](../../../value-types.md#INTEGER) | The cooldown for group name changes in days. May be empty.                                                                                                      |
-| Group name change configuration ownership cooldown in days | [Whole number](../../../value-types.md#INTEGER) | The ownership cooldown for group name changes in days. May be empty.                                                                                            |
-| Is premium payouts enabled                                 | [Yes/No](../../../value-types.md#BOOLEAN)       | The configuration of premium payouts shows in Group Revenue Summary page. May be empty.                                                                         |
-| Is default emblem policy enabled                           | [Yes/No](../../../value-types.md#BOOLEAN)       | If set to true, default group emblem policies handled by GUAC will be enabled If set to false, default group emblem policies will not be enabled. May be empty. |
-| Raw JSON                                                   | [Text](../../../value-types.md#STRING)          | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty.      |
 
 ### Get groups metadata {#roblox-public-get-groups-metadata}
 
 Gets Groups contextual information: Max number of groups a user can be part of. Current number of groups a user is a member of. Whether to show/hide certain features based on device type.
 
-**Outputs**
-
-| Name                            | Type                                            | Details                                                                                                                                                    |
-| ------------------------------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Group limit                     | [Whole number](../../../value-types.md#INTEGER) | The user's builders club membership group limit. May be empty.                                                                                             |
-| Current group count             | [Whole number](../../../value-types.md#INTEGER) | The user's current group membership count. May be empty.                                                                                                   |
-| Group status max length         | [Whole number](../../../value-types.md#INTEGER) | The maximum length of a group status. May be empty.                                                                                                        |
-| Are profile groups hidden       | [Yes/No](../../../value-types.md#BOOLEAN)       | If set to true, groups showcase will not show on users profiles. If set to false, group showcase will display on users profiles. May be empty.             |
-| Is group details policy enabled | [Yes/No](../../../value-types.md#BOOLEAN)       | If set to true, group details will respect GUAC policies for group details If set to false, group details will not respect GUAC policies. May be empty.    |
-| Show previous group names       | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether or not we should show previous names of this group. May be empty.                                                                                  |
-| Are group bans enabled          | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether or not group bans are enabled. May be empty.                                                                                                       |
-| Can enable group notifications  | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether or not group notifications can be enabled. May be empty.                                                                                           |
-| Raw JSON                        | [Text](../../../value-types.md#STRING)          | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Search groups {#roblox-public-search-groups}
 
 Searches public groups by a keyword and gives the member count and the owner of each.
-
-**Inputs**
-
-| Name              | Type                                            | Required | Details                                                                               |
-| ----------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------- |
-| Keyword           | [Text](../../../value-types.md#STRING)          | Yes      | The text to search for.                                                               |
-| Exact match first | [Yes/No](../../../value-types.md#BOOLEAN)       | No       | Whether a group with exactly this name comes first. Empty: no. Default: No.           |
-| How many          | [Whole number](../../../value-types.md#INTEGER) | No       | How many results per page. Roblox allows 10, 25, 50 or 100. Empty: 10. Default: `10`. |
-| Next page         | [Text](../../../value-types.md#STRING)          | No       | The Next page output of the previous call. Empty: the first page.                     |
-
-**Outputs**
-
-| Name          | Type                                                                                                        | Details                                                                                                                                                    |
-| ------------- | ----------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Keyword       | [Text](../../../value-types.md#STRING)                                                                      | The keyword that was searched for. May be empty.                                                                                                           |
-| Total results | [Whole number](../../../value-types.md#INTEGER)                                                             | How many groups matched in total. May be empty.                                                                                                            |
-| Previous page | [Text](../../../value-types.md#STRING)                                                                      | Pass this to the next call to go back one page. Empty on the first page. May be empty.                                                                     |
-| Next page     | [Text](../../../value-types.md#STRING)                                                                      | Pass this to the next call to get the next page. Empty on the last page. May be empty.                                                                     |
-| Results       | List of [Group search result](../../../value-types.md#roblox-public-RobloxGroupsApiGroupSearchResponseItem) | The results of this page. May be empty.                                                                                                                    |
-| Raw JSON      | [Text](../../../value-types.md#STRING)                                                                      | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Find groups by name {#roblox-public-find-groups-by-name}
 
 Looks up groups by their name. An exact match comes first.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details              |
-| ---------- | -------------------------------------- | -------- | -------------------- |
-| Group name | [Text](../../../value-types.md#STRING) | Yes      | The name to look up. |
-
-**Outputs**
-
-| Name     | Type                                                                                              | Details                                                                                                                                                    |
-| -------- | ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Results  | List of [Group](../../../value-types.md#roblox-public-RobloxWebResponsesGroupsGroupBasicResponse) | The results of this page. May be empty.                                                                                                                    |
-| Raw JSON | [Text](../../../value-types.md#STRING)                                                            | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Get group search suggestions {#roblox-public-get-group-search-suggestions}
 
 Reads the suggested search keywords Roblox shows on the group search page.
-
-**Outputs**
-
-| Name               | Type                                           | Details                                                                                                                                                    |
-| ------------------ | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Suggested keywords | List of [Text](../../../value-types.md#STRING) | The search keywords Roblox suggests. May be empty.                                                                                                         |
-| Raw JSON           | [Text](../../../value-types.md#STRING)         | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Get group {#roblox-public-get-group}
 
 Reads a group: name, description, owner, group shout, member count and whether anyone can join.
 
-**Inputs**
-
-| Name     | Type                             | Required | Details                                                             |
-| -------- | -------------------------------- | -------- | ------------------------------------------------------------------- |
-| Group ID | [ID](../../../value-types.md#ID) | Yes      | The ID of the Roblox group, the number in the address of the group. |
-
-**Outputs**
-
-| Name               | Type                                              | Details                                                                                                                                                    |
-| ------------------ | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID                 | [ID](../../../value-types.md#ID)                  | The ID of the group. May be empty.                                                                                                                         |
-| Name               | [Text](../../../value-types.md#STRING)            | The name of the group. May be empty.                                                                                                                       |
-| Description        | [Text](../../../value-types.md#STRING)            | The description of the group. May be empty.                                                                                                                |
-| Owner user ID      | [ID](../../../value-types.md#ID)                  | The Roblox user ID of the owner. May be empty.                                                                                                             |
-| Owner username     | [Text](../../../value-types.md#STRING)            | The username of the owner. May be empty.                                                                                                                   |
-| Owner display name | [Text](../../../value-types.md#STRING)            | The display name of the owner. May be empty.                                                                                                               |
-| Shout              | [Text](../../../value-types.md#STRING)            | The text of the group shout. Empty without a shout. May be empty.                                                                                          |
-| Shout posted at    | [Date and time](../../../value-types.md#DATETIME) | When the shout was posted. May be empty.                                                                                                                   |
-| Shout changed at   | [Date and time](../../../value-types.md#DATETIME) | When the shout was last changed. May be empty.                                                                                                             |
-| Members            | [Whole number](../../../value-types.md#INTEGER)   | How many members there are. May be empty.                                                                                                                  |
-| Anyone can join    | [Yes/No](../../../value-types.md#BOOLEAN)         | Whether anyone can join without a request. May be empty.                                                                                                   |
-| Locked             | [Yes/No](../../../value-types.md#BOOLEAN)         | Whether Roblox locked it. May be empty.                                                                                                                    |
-| Deactivated        | [Yes/No](../../../value-types.md#BOOLEAN)         | Whether it is deactivated. May be empty.                                                                                                                   |
-| Verified badge     | [Yes/No](../../../value-types.md#BOOLEAN)         | Whether it has the verified badge. May be empty.                                                                                                           |
-| Builders Club only | [Yes/No](../../../value-types.md#BOOLEAN)         | Whether only Builders Club members can join. May be empty.                                                                                                 |
-| Raw JSON           | [Text](../../../value-types.md#STRING)            | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### List group community feature freezes {#roblox-public-list-group-community-feature-freezes}
 
 Gets the freeze status of the community features for a group.
-
-**Inputs**
-
-| Name     | Type                             | Required | Details   |
-| -------- | -------------------------------- | -------- | --------- |
-| Group id | [ID](../../../value-types.md#ID) | Yes      | Group id. |
-
-**Outputs**
-
-| Name     | Type                                                                                                                                           | Details                                                                                                                                                    |
-| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Features | List of [Roblox groups api community feature freeze status](../../../value-types.md#roblox-public-RobloxGroupsApiCommunityFeatureFreezeStatus) | The freeze status of each community feature. May be empty.                                                                                                 |
-| Raw JSON | [Text](../../../value-types.md#STRING)                                                                                                         | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Gets group configuration information {#roblox-public-get-group-configuration}
 
 Gets group configuration information
 
-**Inputs**
-
-| Name     | Type                             | Required | Details       |
-| -------- | -------------------------------- | -------- | ------------- |
-| Group id | [ID](../../../value-types.md#ID) | Yes      | The group Id. |
-
-**Outputs**
-
-| Name           | Type                                   | Details                                                                                                                                                    |
-| -------------- | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Group id       | [ID](../../../value-types.md#ID)       | The group id. May be empty.                                                                                                                                |
-| Emblem id      | [ID](../../../value-types.md#ID)       | The group emblem id. May be empty.                                                                                                                         |
-| Cover photo id | [ID](../../../value-types.md#ID)       | The group cover photo id. May be empty.                                                                                                                    |
-| Raw JSON       | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### List group features {#roblox-public-list-group-features}
 
 Gets the freeze status of all features and the lock status for a group.
-
-**Inputs**
-
-| Name     | Type                             | Required | Details   |
-| -------- | -------------------------------- | -------- | --------- |
-| Group id | [ID](../../../value-types.md#ID) | Yes      | Group id. |
-
-**Outputs**
-
-| Name      | Type                                                                                                                          | Details                                                                                                                                                    |
-| --------- | ----------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Is locked | [Yes/No](../../../value-types.md#BOOLEAN)                                                                                     | Whether the group is currently locked. May be empty.                                                                                                       |
-| Features  | List of [Roblox groups api group feature response](../../../value-types.md#roblox-public-RobloxGroupsApiGroupFeatureResponse) | The freeze status of each feature for the group. May be empty.                                                                                             |
-| Raw JSON  | [Text](../../../value-types.md#STRING)                                                                                        | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### List group features status {#roblox-public-list-group-features-status}
 
 Checks whether a group has any feature disabled (includes feature freezes and group lock). Used to display a banner on Creator Hub/Studio to inform group members that some features may not be available.
 
-**Inputs**
-
-| Name     | Type                             | Required | Details   |
-| -------- | -------------------------------- | -------- | --------- |
-| Group id | [ID](../../../value-types.md#ID) | Yes      | Group id. |
-
-**Outputs**
-
-| Name                 | Type                                      | Details                                                                                                                                                    |
-| -------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Has features blocked | [Yes/No](../../../value-types.md#BOOLEAN) | Whether the group has any active feature freezes. May be empty.                                                                                            |
-| Raw JSON             | [Text](../../../value-types.md#STRING)    | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### List group name history {#roblox-public-list-group-name-history}
 
 Lists the names a group had before.
-
-**Inputs**
-
-| Name       | Type                                            | Required | Details                                                                                                                        |
-| ---------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| Group ID   | [ID](../../../value-types.md#ID)                | Yes      | The ID of the Roblox group, the number in the address of the group.                                                            |
-| How many   | [Whole number](../../../value-types.md#INTEGER) | No       | How many results per page. Roblox allows 10, 25, 50 or 100. Empty: 10. Default: `10`.                                          |
-| Next page  | [Text](../../../value-types.md#STRING)          | No       | The Next page output of the previous call. Empty: the first page.                                                              |
-| Sort order | [Text](../../../value-types.md#STRING)          | No       | Asc for oldest or smallest first, Desc for newest or largest first. Empty: Asc. Allowed values: `Asc`, `Desc`. Default: `Asc`. |
-
-**Outputs**
-
-| Name          | Type                                                                                                                          | Details                                                                                                                                                    |
-| ------------- | ----------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Previous page | [Text](../../../value-types.md#STRING)                                                                                        | Pass this to the next call to go back one page. Empty on the first page. May be empty.                                                                     |
-| Next page     | [Text](../../../value-types.md#STRING)                                                                                        | Pass this to the next call to get the next page. Empty on the last page. May be empty.                                                                     |
-| Results       | List of [Earlier group name](../../../value-types.md#roblox-public-RobloxGroupsApiModelsResponseGroupNameHistoryResponseItem) | The results of this page. May be empty.                                                                                                                    |
-| Raw JSON      | [Text](../../../value-types.md#STRING)                                                                                        | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Get latest group payouts {#roblox-public-get-group-payouts-latest}
 
 Reads the latest one-time Robux payouts of a group to its members. Only people who may see the group finances get an answer.
 
-**Inputs**
-
-| Name     | Type                                   | Required | Details                                                                                                                   |
-| -------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Group ID | [ID](../../../value-types.md#ID)       | Yes      | The ID of the Roblox group, the number in the address of the group.                                                       |
-| Users    | [Text](../../../value-types.md#STRING) | No       | Only payouts to these Roblox user IDs. Separate several IDs with commas. Empty: everyone. Maximum length: 500 characters. |
-
-**Outputs**
-
-| Name     | Type                                                                                     | Details                                                                                                                                                    |
-| -------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Payouts  | List of [Payout](../../../value-types.md#roblox-public-PublicOneTimePayoutResponseModel) | The payouts of this call. May be empty.                                                                                                                    |
-| Raw JSON | [Text](../../../value-types.md#STRING)                                                   | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Get suggested group payouts {#roblox-public-get-group-payouts-suggested}
 
 Reads the payouts Roblox suggests for a group. Only people who may see the group finances get an answer.
-
-**Inputs**
-
-| Name     | Type                             | Required | Details                                                             |
-| -------- | -------------------------------- | -------- | ------------------------------------------------------------------- |
-| Group ID | [ID](../../../value-types.md#ID) | Yes      | The ID of the Roblox group, the number in the address of the group. |
-
-**Outputs**
-
-| Name     | Type                                                                                     | Details                                                                                                                                                    |
-| -------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Payouts  | List of [Payout](../../../value-types.md#roblox-public-PublicOneTimePayoutResponseModel) | The payouts of this call. May be empty.                                                                                                                    |
-| Raw JSON | [Text](../../../value-types.md#STRING)                                                   | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### List payout shares of group experiences {#roblox-public-list-group-payout-shares}
 
 Lists how the earnings of the group experiences are shared, in percent per experience.
 
-**Inputs**
-
-| Name      | Type                                            | Required | Details                                                                |
-| --------- | ----------------------------------------------- | -------- | ---------------------------------------------------------------------- |
-| Group ID  | [ID](../../../value-types.md#ID)                | Yes      | The ID of the Roblox group, the number in the address of the group.    |
-| How many  | [Whole number](../../../value-types.md#INTEGER) | No       | How many results per page. Roblox allows 10, 25, 50 or 100. Empty: 10. |
-| Next page | [Text](../../../value-types.md#STRING)          | No       | The Next page output of the previous call. Empty: the first page.      |
-
-**Outputs**
-
-| Name          | Type                                                                                   | Details                                                                                                                                                    |
-| ------------- | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Results       | List of [Payout share](../../../value-types.md#roblox-public-PublicUserUniversePayout) | The results of this page. May be empty.                                                                                                                    |
-| Next page     | [Text](../../../value-types.md#STRING)                                                 | Pass this to the next call to get the next page. Empty on the last page. May be empty.                                                                     |
-| Previous page | [Text](../../../value-types.md#STRING)                                                 | Pass this to the next call to go back one page. Empty on the first page. May be empty.                                                                     |
-| Raw JSON      | [Text](../../../value-types.md#STRING)                                                 | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### List allies or enemies of a group {#roblox-public-list-group-relationships}
 
 Lists the groups a group is allied or at war with.
-
-**Inputs**
-
-| Name     | Type                                            | Required | Details                                                             |
-| -------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------- |
-| Group ID | [ID](../../../value-types.md#ID)                | Yes      | The ID of the Roblox group, the number in the address of the group. |
-| Kind     | [Text](../../../value-types.md#STRING)          | Yes      | Allies for allied groups, Enemies for groups at war.                |
-| Start at | [Whole number](../../../value-types.md#INTEGER) | Yes      | The number of the first group to list, starting at 0.               |
-| How many | [Whole number](../../../value-types.md#INTEGER) | Yes      | How many groups to list, 1 to 100.                                  |
-
-**Outputs**
-
-| Name         | Type                                                                                      | Details                                                                                                                                                    |
-| ------------ | ----------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Group ID     | [ID](../../../value-types.md#ID)                                                          | The ID of the Roblox group, the number in the address of the group. May be empty.                                                                          |
-| Kind         | [Whole number](../../../value-types.md#INTEGER)                                           | Allies or Enemies. May be empty.                                                                                                                           |
-| Total groups | [Whole number](../../../value-types.md#INTEGER)                                           | How many groups there are in total. May be empty.                                                                                                          |
-| Groups       | List of [Group](../../../value-types.md#roblox-public-RobloxGroupsApiGroupDetailResponse) | The groups of this page. May be empty.                                                                                                                     |
-| Next start   | [Whole number](../../../value-types.md#INTEGER)                                           | Pass this as Start at to get the next page. Empty on the last page. May be empty.                                                                          |
-| Raw JSON     | [Text](../../../value-types.md#STRING)                                                    | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### List group roles {#roblox-public-list-group-roles}
 
 Lists the roles of a group with their IDs, ranks and member counts. Role IDs here are the ones the other group actions of this collection use.
 
-**Inputs**
-
-| Name                  | Type                                      | Required | Details                                                                                              |
-| --------------------- | ----------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------- |
-| Group ID              | [ID](../../../value-types.md#ID)          | Yes      | The ID of the Roblox group, the number in the address of the group.                                  |
-| Include private roles | [Yes/No](../../../value-types.md#BOOLEAN) | No       | Whether private roles are listed too. Roblox only shows them to members who may see them. Empty: no. |
-
-**Outputs**
-
-| Name     | Type                                                                                         | Details                                                                                                                                                    |
-| -------- | -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Group ID | [ID](../../../value-types.md#ID)                                                             | The ID of the Roblox group, the number in the address of the group. May be empty.                                                                          |
-| Roles    | List of [Group role](../../../value-types.md#roblox-public-RobloxGroupsApiGroupRoleResponse) | All roles of the member as Roblox paths such as groups/123/roles/456. May be empty.                                                                        |
-| Raw JSON | [Text](../../../value-types.md#STRING)                                                       | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### List group roles guest permissions {#roblox-public-list-group-roles-guest-permissions}
 
 Gets the permissions for a group's guest roleset. These can be viewed by all (members and guests) users.
-
-**Inputs**
-
-| Name     | Type                             | Required | Details       |
-| -------- | -------------------------------- | -------- | ------------- |
-| Group id | [ID](../../../value-types.md#ID) | Yes      | The group id. |
-
-**Outputs**
-
-| Name              | Type                                            | Details                                                                                                                                                                                                                                                                             |
-| ----------------- | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Group id          | [ID](../../../value-types.md#ID)                | The group id. May be empty.                                                                                                                                                                                                                                                         |
-| Role id           | [ID](../../../value-types.md#ID)                | The role id. May be empty.                                                                                                                                                                                                                                                          |
-| Role name         | [Text](../../../value-types.md#STRING)          | The role name. May be empty.                                                                                                                                                                                                                                                        |
-| Role description  | [Text](../../../value-types.md#STRING)          | The role description. May be empty.                                                                                                                                                                                                                                                 |
-| Role rank         | [Whole number](../../../value-types.md#INTEGER) | The role rank. May be empty.                                                                                                                                                                                                                                                        |
-| Role member count | [Whole number](../../../value-types.md#INTEGER) | The number of members in the role. May be empty.                                                                                                                                                                                                                                    |
-| Role is base      | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether or not the role is the base role for the group. May be empty.                                                                                                                                                                                                               |
-| Role color        | [Whole number](../../../value-types.md#INTEGER) | The role color. ['Invalid' = 0, 'Blue' = 1, 'Green' = 2, 'Purple' = 3, 'Yellow' = 4, 'Orange' = 5, 'Red' = 6, 'Magenta' = 7, 'Teal' = 8, 'Turquoise' = 9, 'Rust' = 10, 'Pistachio' = 11, 'Midnight' = 12, 'Lavender' = 13, 'Pink' = 14, 'Crimson' = 15, 'Plum' = 16]. May be empty. |
-| Role is private   | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether the role is private (only visible to members with permission). Omitted from the response when false. May be empty.                                                                                                                                                          |
-| Raw JSON          | [Text](../../../value-types.md#STRING)          | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty.                                                                                                                          |
 
 ### List members of a role {#roblox-public-list-role-members}
 
 Lists the users who have one role of a group, with paging.
 
-**Inputs**
-
-| Name       | Type                                            | Required | Details                                                                                                                        |
-| ---------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| Group ID   | [ID](../../../value-types.md#ID)                | Yes      | The ID of the Roblox group, the number in the address of the group.                                                            |
-| Role ID    | [ID](../../../value-types.md#ID)                | Yes      | The ID of the role. Get it with List group roles.                                                                              |
-| How many   | [Whole number](../../../value-types.md#INTEGER) | No       | How many results per page. Roblox allows 10, 25, 50 or 100. Empty: 10. Default: `10`.                                          |
-| Next page  | [Text](../../../value-types.md#STRING)          | No       | The Next page output of the previous call. Empty: the first page.                                                              |
-| Sort order | [Text](../../../value-types.md#STRING)          | No       | Asc for oldest or smallest first, Desc for newest or largest first. Empty: Asc. Allowed values: `Asc`, `Desc`. Default: `Asc`. |
-
-**Outputs**
-
-| Name          | Type                                                                                         | Details                                                                                                                                                    |
-| ------------- | -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Previous page | [Text](../../../value-types.md#STRING)                                                       | Pass this to the next call to go back one page. Empty on the first page. May be empty.                                                                     |
-| Next page     | [Text](../../../value-types.md#STRING)                                                       | Pass this to the next call to get the next page. Empty on the last page. May be empty.                                                                     |
-| Results       | List of [User](../../../value-types.md#roblox-public-RobloxGroupsApiModelsResponseUserModel) | The results of this page. May be empty.                                                                                                                    |
-| Raw JSON      | [Text](../../../value-types.md#STRING)                                                       | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### List experiences of a group {#roblox-public-list-group-experiences}
 
 Lists the experiences a group owns.
-
-**Inputs**
-
-| Name       | Type                                            | Required | Details                                                                                                                        |
-| ---------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| Group ID   | [ID](../../../value-types.md#ID)                | Yes      | The ID of the Roblox group, the number in the address of the group.                                                            |
-| Archived   | [Yes/No](../../../value-types.md#BOOLEAN)       | No       | Whether archived experiences are listed instead. Empty: no. Default: No.                                                       |
-| How many   | [Whole number](../../../value-types.md#INTEGER) | No       | How many results per page. Roblox allows 10, 25, 50 or 100. Empty: 10. Default: `10`.                                          |
-| Next page  | [Text](../../../value-types.md#STRING)          | No       | The Next page output of the previous call. Empty: the first page.                                                              |
-| Sort order | [Text](../../../value-types.md#STRING)          | No       | Asc for oldest or smallest first, Desc for newest or largest first. Empty: Asc. Allowed values: `Asc`, `Desc`. Default: `Asc`. |
-
-**Outputs**
-
-| Name          | Type                                                                                            | Details                                                                                                                                                    |
-| ------------- | ----------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Previous page | [Text](../../../value-types.md#STRING)                                                          | Pass this to the next call to go back one page. Empty on the first page. May be empty.                                                                     |
-| Next page     | [Text](../../../value-types.md#STRING)                                                          | Pass this to the next call to get the next page. Empty on the last page. May be empty.                                                                     |
-| Results       | List of [Experience](../../../value-types.md#roblox-public-RobloxApiDevelopModelsUniverseModel) | The results of this page. May be empty.                                                                                                                    |
-| Raw JSON      | [Text](../../../value-types.md#STRING)                                                          | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### List group members {#roblox-public-list-group-members}
 
 Lists the members of a group with their role, with paging. A big group has many pages, so prefer List members of a role for one rank.
 
-**Inputs**
-
-| Name       | Type                                            | Required | Details                                                                                                                        |
-| ---------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| Group ID   | [ID](../../../value-types.md#ID)                | Yes      | The ID of the Roblox group, the number in the address of the group.                                                            |
-| How many   | [Whole number](../../../value-types.md#INTEGER) | No       | How many results per page. Roblox allows 10, 25, 50 or 100. Empty: 10. Default: `10`.                                          |
-| Next page  | [Text](../../../value-types.md#STRING)          | No       | The Next page output of the previous call. Empty: the first page.                                                              |
-| Sort order | [Text](../../../value-types.md#STRING)          | No       | Asc for oldest or smallest first, Desc for newest or largest first. Empty: Asc. Allowed values: `Asc`, `Desc`. Default: `Asc`. |
-
-**Outputs**
-
-| Name          | Type                                                                                                   | Details                                                                                                                                                    |
-| ------------- | ------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Previous page | [Text](../../../value-types.md#STRING)                                                                 | Pass this to the next call to go back one page. Empty on the first page. May be empty.                                                                     |
-| Next page     | [Text](../../../value-types.md#STRING)                                                                 | Pass this to the next call to get the next page. Empty on the last page. May be empty.                                                                     |
-| Results       | List of [Member with role](../../../value-types.md#roblox-public-RobloxGroupsApiUserGroupRoleResponse) | The results of this page. May be empty.                                                                                                                    |
-| Raw JSON      | [Text](../../../value-types.md#STRING)                                                                 | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### List group user permissions {#roblox-public-list-group-user-permissions}
 
 Gets the permissions a user has in a group. Only available to group owner and RCC
-
-**Inputs**
-
-| Name     | Type                             | Required | Details       |
-| -------- | -------------------------------- | -------- | ------------- |
-| Group id | [ID](../../../value-types.md#ID) | Yes      | The group id. |
-| User id  | [ID](../../../value-types.md#ID) | Yes      | The user id.  |
-
-**Outputs**
-
-| Name              | Type                                            | Details                                                                                                                                                                                                                                                                             |
-| ----------------- | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Group id          | [ID](../../../value-types.md#ID)                | The group id. May be empty.                                                                                                                                                                                                                                                         |
-| Role id           | [ID](../../../value-types.md#ID)                | The role id. May be empty.                                                                                                                                                                                                                                                          |
-| Role name         | [Text](../../../value-types.md#STRING)          | The role name. May be empty.                                                                                                                                                                                                                                                        |
-| Role description  | [Text](../../../value-types.md#STRING)          | The role description. May be empty.                                                                                                                                                                                                                                                 |
-| Role rank         | [Whole number](../../../value-types.md#INTEGER) | The role rank. May be empty.                                                                                                                                                                                                                                                        |
-| Role member count | [Whole number](../../../value-types.md#INTEGER) | The number of members in the role. May be empty.                                                                                                                                                                                                                                    |
-| Role is base      | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether or not the role is the base role for the group. May be empty.                                                                                                                                                                                                               |
-| Role color        | [Whole number](../../../value-types.md#INTEGER) | The role color. ['Invalid' = 0, 'Blue' = 1, 'Green' = 2, 'Purple' = 3, 'Yellow' = 4, 'Orange' = 5, 'Red' = 6, 'Magenta' = 7, 'Teal' = 8, 'Turquoise' = 9, 'Rust' = 10, 'Pistachio' = 11, 'Midnight' = 12, 'Lavender' = 13, 'Pink' = 14, 'Crimson' = 15, 'Plum' = 16]. May be empty. |
-| Role is private   | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether the role is private (only visible to members with permission). Omitted from the response when false. May be empty.                                                                                                                                                          |
-| Raw JSON          | [Text](../../../value-types.md#STRING)          | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty.                                                                                                                          |
 
 ### List installer cdns {#roblox-public-list-installer-cdns}
 
 Get information about which CDNs to use for installation.
 
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                    |
-| -------- | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### List locales {#roblox-public-list-locales}
 
 Get list of Supported locales with user locus information.
-
-**Inputs**
-
-| Name                 | Type                                   | Required | Details               |
-| -------------------- | -------------------------------------- | -------- | --------------------- |
-| Display value locale | [Text](../../../value-types.md#STRING) | No       | Display value locale. |
-
-**Outputs**
-
-| Name     | Type                                                                                                                          | Details                                                                                                                                                    |
-| -------- | ----------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Data     | List of [Roblox locale api supported locale locus](../../../value-types.md#roblox-public-RobloxLocaleApiSupportedLocaleLocus) | Data. May be empty.                                                                                                                                        |
-| Raw JSON | [Text](../../../value-types.md#STRING)                                                                                        | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### List locales supported locales {#roblox-public-list-locales-supported-locales}
 
 Get list of supported locales sorted by the Native Name attribute.
 
-**Outputs**
-
-| Name              | Type                                                                                                               | Details                                                                                                                                                    |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Supported locales | List of [Roblox locale api supported locale](../../../value-types.md#roblox-public-RobloxLocaleApiSupportedLocale) | List of supported locales. Will be empty on error. May be empty.                                                                                           |
-| Raw JSON          | [Text](../../../value-types.md#STRING)                                                                             | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Get v1 locales supported locales for creators {#roblox-public-list-locales-supported-locales-for-creators}
 
 Get v1 locales supported locales for creators
-
-**Inputs**
-
-| Name                 | Type                                   | Required | Details               |
-| -------------------- | -------------------------------------- | -------- | --------------------- |
-| Display value locale | [Text](../../../value-types.md#STRING) | No       | Display value locale. |
-
-**Outputs**
-
-| Name     | Type                                                                                                                          | Details                                                                                                                                                    |
-| -------- | ----------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Data     | List of [Roblox locale api supported locale locus](../../../value-types.md#roblox-public-RobloxLocaleApiSupportedLocaleLocus) | Data. May be empty.                                                                                                                                        |
-| Raw JSON | [Text](../../../value-types.md#STRING)                                                                                        | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Get locales supported locales for feature {#roblox-public-get-locales-supported-locales-for-feature}
 
 Get list of Supported locales for a specific feature.
 
-**Inputs**
-
-| Name         | Type                                   | Required | Details       |
-| ------------ | -------------------------------------- | -------- | ------------- |
-| Feature name | [Text](../../../value-types.md#STRING) | Yes      | Feature name. |
-
-**Outputs**
-
-| Name              | Type                                                                                                               | Details                                                                                                                                                    |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Supported locales | List of [Roblox locale api supported locale](../../../value-types.md#roblox-public-RobloxLocaleApiSupportedLocale) | List of supported locales. Will be empty on error. May be empty.                                                                                           |
-| Raw JSON          | [Text](../../../value-types.md#STRING)                                                                             | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Get locales user locale {#roblox-public-get-locales-user-locale}
 
 Gets user locale. If user is absent returns, locale from http request object.
-
-**Outputs**
-
-| Name                             | Type                                      | Details                                                                                                                                                    |
-| -------------------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Supported locale id              | [ID](../../../value-types.md#ID)          | id of supported locale. May be empty.                                                                                                                      |
-| Supported locale locale          | [Text](../../../value-types.md#STRING)    | locale of supported locale. Example "en-us" May be empty.                                                                                                  |
-| Supported locale name            | [Text](../../../value-types.md#STRING)    | Name of supported locale. May be empty.                                                                                                                    |
-| Supported locale native name     | [Text](../../../value-types.md#STRING)    | Name of supported locale in native language. Example "English" May be empty.                                                                               |
-| Native language id               | [ID](../../../value-types.md#ID)          | id of language. May be empty.                                                                                                                              |
-| Native language name             | [Text](../../../value-types.md#STRING)    | name of language. May be empty.                                                                                                                            |
-| Native language native name      | [Text](../../../value-types.md#STRING)    | native name of language. May be empty.                                                                                                                     |
-| Native language language code    | [Text](../../../value-types.md#STRING)    | language code of language. May be empty.                                                                                                                   |
-| Native language is right to left | [Yes/No](../../../value-types.md#BOOLEAN) | whether or not the language is read right-to-left. May be empty.                                                                                           |
-| Raw JSON                         | [Text](../../../value-types.md#STRING)    | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### List user localization locus supported locales {#roblox-public-list-user-localization-locus-supported-locales}
 
 Gets each of a user's localization locus supported locales. A localization locus supported locale is a page (or group of pages) that have been defined by the International team which need independent locale support. If the user is empty we will attempt to return the locales appropriate for the...
 
-**Outputs**
-
-| Name                           | Type                                      | Details                                                                                                                                                    |
-| ------------------------------ | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Signup and login id            | [ID](../../../value-types.md#ID)          | id of supported locale. May be empty.                                                                                                                      |
-| Signup and login locale        | [Text](../../../value-types.md#STRING)    | locale of supported locale. Example "en-us" May be empty.                                                                                                  |
-| Signup and login name          | [Text](../../../value-types.md#STRING)    | Name of supported locale. May be empty.                                                                                                                    |
-| Signup and login native name   | [Text](../../../value-types.md#STRING)    | Name of supported locale in native language. Example "English" May be empty.                                                                               |
-| General experience id          | [ID](../../../value-types.md#ID)          | id of supported locale. May be empty.                                                                                                                      |
-| General experience locale      | [Text](../../../value-types.md#STRING)    | locale of supported locale. Example "en-us" May be empty.                                                                                                  |
-| General experience name        | [Text](../../../value-types.md#STRING)    | Name of supported locale. May be empty.                                                                                                                    |
-| General experience native name | [Text](../../../value-types.md#STRING)    | Name of supported locale in native language. Example "English" May be empty.                                                                               |
-| Ugc id                         | [ID](../../../value-types.md#ID)          | id of supported locale. May be empty.                                                                                                                      |
-| Ugc locale                     | [Text](../../../value-types.md#STRING)    | locale of supported locale. Example "en-us" May be empty.                                                                                                  |
-| Ugc name                       | [Text](../../../value-types.md#STRING)    | Name of supported locale. May be empty.                                                                                                                    |
-| Ugc native name                | [Text](../../../value-types.md#STRING)    | Name of supported locale in native language. Example "English" May be empty.                                                                               |
-| Show roblox translations       | [Yes/No](../../../value-types.md#BOOLEAN) | Whether Roblox-suggested translations should be shown to the user. May be empty.                                                                           |
-| Raw JSON                       | [Text](../../../value-types.md#STRING)    | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Get metadata for localization UI {#roblox-public-get-localization-table-metadata}
 
 Get metadata for localization UI
-
-**Outputs**
-
-| Name                                          | Type                                      | Details                                                                                                                                                    |
-| --------------------------------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Is bulk upload feature enabled                | [Yes/No](../../../value-types.md#BOOLEAN) | Is bulk upload feature enabled. May be empty.                                                                                                              |
-| Is csv download enabled                       | [Yes/No](../../../value-types.md#BOOLEAN) | Is CSV download feature enabled. May be empty.                                                                                                             |
-| Is access to translation meta data enabled    | [Yes/No](../../../value-types.md#BOOLEAN) | Is access to translation metadata feature enabled. May be empty.                                                                                           |
-| Is translation management redirection enabled | [Yes/No](../../../value-types.md#BOOLEAN) | Is access to translation metadata feature enabled. May be empty.                                                                                           |
-| Is untranslated filter enabled                | [Yes/No](../../../value-types.md#BOOLEAN) | Is untranslated filter on UI is enabled. May be empty.                                                                                                     |
-| Is automatic translation filter enabled       | [Yes/No](../../../value-types.md#BOOLEAN) | Is filter for automatic translations on UI is enabled. May be empty.                                                                                       |
-| Raw JSON                                      | [Text](../../../value-types.md#STRING)    | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Get the metadata {#roblox-public-get-metadata}
 
 Get the metadata
 
-**Outputs**
-
-| Name                                       | Type                                            | Details                                                                                                                                                    |
-| ------------------------------------------ | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Is allowed notifications endpoint disabled | [Yes/No](../../../value-types.md#BOOLEAN)       | Switch for account/settings/allowed-notification-destinations endpoint. May be empty.                                                                      |
-| Is account settings policy enabled         | [Yes/No](../../../value-types.md#BOOLEAN)       | The account settings policy enabled setting. May be empty.                                                                                                 |
-| Is phone number enabled                    | [Yes/No](../../../value-types.md#BOOLEAN)       | Switch for phone endpoints. May be empty.                                                                                                                  |
-| Max user description length                | [Whole number](../../../value-types.md#INTEGER) | The limit on the length used for description. May be empty.                                                                                                |
-| Is user description enabled                | [Yes/No](../../../value-types.md#BOOLEAN)       | Switch for determining if user description is enabled. May be empty.                                                                                       |
-| Is user block endpoints updated            | [Yes/No](../../../value-types.md#BOOLEAN)       | Switch for determining block endpoints to use for the user. May be empty.                                                                                  |
-| Should use persona for id verification     | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether to use Persona for ID verification. May be empty.                                                                                                  |
-| Should display session management          | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether to display Session Management. May be empty.                                                                                                       |
-| Is password required for aging down        | [Yes/No](../../../value-types.md#BOOLEAN)       | Switch for requiring password to change age below 13. May be empty.                                                                                        |
-| Raw JSON                                   | [Text](../../../value-types.md#STRING)          | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Get v1 metadata friends roblox com {#roblox-public-get-metadata-v1}
 
 Get v1 metadata friends roblox com
-
-**Inputs**
-
-| Name           | Type                             | Required | Details                       |
-| -------------- | -------------------------------- | -------- | ----------------------------- |
-| Target user id | [ID](../../../value-types.md#ID) | No       | Target user id. Default: `0`. |
-
-**Outputs**
-
-| Name                                     | Type                                            | Details                                                                                                                                                    |
-| ---------------------------------------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Is friends filter bar enabled            | [Yes/No](../../../value-types.md#BOOLEAN)       | Is friends filter bar enabled. May be empty.                                                                                                               |
-| Is friends page sort experiment enabled  | [Yes/No](../../../value-types.md#BOOLEAN)       | Is friends page sort experiment enabled. May be empty.                                                                                                     |
-| Is friends user data store cache enabled | [Yes/No](../../../value-types.md#BOOLEAN)       | Is friends user data store cache enabled. May be empty.                                                                                                    |
-| Frequent friend sort rollout             | [Whole number](../../../value-types.md#INTEGER) | Frequent friend sort rollout. May be empty.                                                                                                                |
-| User name                                | [Text](../../../value-types.md#STRING)          | User name. May be empty.                                                                                                                                   |
-| Display name                             | [Text](../../../value-types.md#STRING)          | Display name. May be empty.                                                                                                                                |
-| Raw JSON                                 | [Text](../../../value-types.md#STRING)          | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Get active Roblox app version {#roblox-public-get-mobile-client-version}
 
 Tells which Roblox app version is active for an app version and whether an upgrade is due.
 
-**Inputs**
-
-| Name        | Type                                   | Required | Details                                      |
-| ----------- | -------------------------------------- | -------- | -------------------------------------------- |
-| App version | [Text](../../../value-types.md#STRING) | Yes      | The version of the Roblox app you ask about. |
-
-**Outputs**
-
-| Name           | Type                                   | Details                                                                                                                                                    |
-| -------------- | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Active version | [Text](../../../value-types.md#STRING) | The version Roblox treats as the current one. May be empty.                                                                                                |
-| Upgrade source | [Text](../../../value-types.md#STRING) | Where the upgrade comes from. May be empty.                                                                                                                |
-| Checksum       | [Text](../../../value-types.md#STRING) | The MD5 checksum of the app file. May be empty.                                                                                                            |
-| Upgrade action | [Text](../../../value-types.md#STRING) | What the app should do: for example nothing, suggest or force an upgrade. May be empty.                                                                    |
-| Raw JSON       | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Gets a game's name and description in all supported languages {#roblox-public-get-name-description-game}
 
 Gets a game's name and description in all supported languages
-
-**Inputs**
-
-| Name    | Type                             | Required | Details             |
-| ------- | -------------------------------- | -------- | ------------------- |
-| Game id | [ID](../../../value-types.md#ID) | Yes      | The id of the game. |
-
-**Outputs**
-
-| Name     | Type                                                                                                                                                    | Details                                                                                                                                                    |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Data     | List of [Roblox game internationalization api name description](../../../value-types.md#roblox-public-RobloxGameInternationalizationApiNameDescription) | Data. May be empty.                                                                                                                                        |
-| Raw JSON | [Text](../../../value-types.md#STRING)                                                                                                                  | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### List outfit details {#roblox-public-list-outfit-details}
 
 Please use GET v4/outfits/\{outfitId\}/details
 
-**Inputs**
-
-| Name            | Type                             | Required | Details             |
-| --------------- | -------------------------------- | -------- | ------------------- |
-| User outfit id  | [ID](../../../value-types.md#ID) | Yes      | The user outfit id. |
-| Roblox place id | [ID](../../../value-types.md#ID) | No       | Roblox place id.    |
-
-**Outputs**
-
-| Name                           | Type                                                                                                                       | Details                                                                                                                                                    |
-| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Id                             | [ID](../../../value-types.md#ID)                                                                                           | The id. May be empty.                                                                                                                                      |
-| Universe id                    | [ID](../../../value-types.md#ID)                                                                                           | The universe id of the outfit, empty when outfit is not created in-experience. May be empty.                                                               |
-| Name                           | [Text](../../../value-types.md#STRING)                                                                                     | The name. May be empty.                                                                                                                                    |
-| Assets                         | List of [Roblox api avatar models asset model v2](../../../value-types.md#roblox-public-RobloxApiAvatarModelsAssetModelV2) | A list of assetIds. May be empty.                                                                                                                          |
-| Body colors head color id      | [ID](../../../value-types.md#ID)                                                                                           | The BrickColor id for head color. May be empty.                                                                                                            |
-| Body colors torso color id     | [ID](../../../value-types.md#ID)                                                                                           | The BrickColor id for torso color. May be empty.                                                                                                           |
-| Body colors right arm color id | [ID](../../../value-types.md#ID)                                                                                           | The BrickColor id for right arm color. May be empty.                                                                                                       |
-| Body colors left arm color id  | [ID](../../../value-types.md#ID)                                                                                           | The BrickColor id for left arm color. May be empty.                                                                                                        |
-| Body colors right leg color id | [ID](../../../value-types.md#ID)                                                                                           | The BrickColor id for right leg color. May be empty.                                                                                                       |
-| Body colors left leg color id  | [ID](../../../value-types.md#ID)                                                                                           | The BrickColor id for left leg color. May be empty.                                                                                                        |
-| Scale height                   | [Decimal number](../../../value-types.md#FLOAT)                                                                            | Scale height. May be empty.                                                                                                                                |
-| Scale width                    | [Decimal number](../../../value-types.md#FLOAT)                                                                            | Scale width. May be empty.                                                                                                                                 |
-| Scale head                     | [Decimal number](../../../value-types.md#FLOAT)                                                                            | Scale head. May be empty.                                                                                                                                  |
-| Scale depth                    | [Decimal number](../../../value-types.md#FLOAT)                                                                            | Scale depth. May be empty.                                                                                                                                 |
-| Scale proportion               | [Decimal number](../../../value-types.md#FLOAT)                                                                            | Scale proportion. May be empty.                                                                                                                            |
-| Scale body type                | [Decimal number](../../../value-types.md#FLOAT)                                                                            | Scale body type. May be empty.                                                                                                                             |
-| Player avatar type             | [Text](../../../value-types.md#STRING)                                                                                     | The player avatar type - this can be R6 or R15. May be empty.                                                                                              |
-| Outfit type                    | [Text](../../../value-types.md#STRING)                                                                                     | The outfit type of the outfit. May be empty.                                                                                                               |
-| Is editable                    | [Yes/No](../../../value-types.md#BOOLEAN)                                                                                  | Whether the outfit can be edited by the user. May be empty.                                                                                                |
-| Moderation status              | [Text](../../../value-types.md#STRING)                                                                                     | The moderation status of the outfit, not applicable when outfit is created outside experience. May be empty.                                               |
-| Raw JSON                       | [Text](../../../value-types.md#STRING)                                                                                     | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Get place icons {#roblox-public-get-place-icons}
 
 Gets the icon pictures of one or more places. The pictures come in Raw JSON as a list called data.
-
-**Inputs**
-
-| Name                   | Type                                      | Required | Details                                                                                                                                                                                                                                                       |
-| ---------------------- | ----------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Place IDs              | [Text](../../../value-types.md#STRING)    | Yes      | The IDs of the places. Separate several IDs with commas. Maximum length: 500 characters.                                                                                                                                                                      |
-| If there is no picture | [Text](../../../value-types.md#STRING)    | No       | What to return when there is no picture of its own: PlaceHolder, ForcePlaceHolder, AutoGenerated or ForceAutoGenerated. Empty: PlaceHolder. Allowed values: `PlaceHolder`, `ForcePlaceHolder`, `AutoGenerated`, `ForceAutoGenerated`. Default: `PlaceHolder`. |
-| Size                   | [Text](../../../value-types.md#STRING)    | No       | The picture size in pixels, for example 150x150. Empty: the smallest size Roblox offers. Allowed values: `50x50`, `128x128`, `150x150`, `256x256`, `420x420`, `512x512`. Default: `50x50`.                                                                    |
-| Format                 | [Text](../../../value-types.md#STRING)    | No       | The picture file format, for example Png or Webp. Empty: Png. Allowed values: `Png`, `Jpeg`, `Webp`, `Ico`, `Icns`. Default: `Png`.                                                                                                                           |
-| Round picture          | [Yes/No](../../../value-types.md#BOOLEAN) | No       | Whether the picture is cut to a circle. Empty: no.                                                                                                                                                                                                            |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                    |
-| -------- | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### List plugins {#roblox-public-list-plugins}
 
 Gets plugin details by ids.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                              |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------ |
-| Plugin ids | [Text](../../../value-types.md#STRING) | Yes      | The plugin ids. Separate several values with commas. Maximum length: 500 characters. |
-
-**Outputs**
-
-| Name     | Type                                                                                                                                  | Details                                                                                                                                                    |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Data     | List of [Roblox web responses plugins plugin response](../../../value-types.md#roblox-public-RobloxWebResponsesPluginsPluginResponse) | Data. May be empty.                                                                                                                                        |
-| Raw JSON | [Text](../../../value-types.md#STRING)                                                                                                | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Check if an experience has private servers {#roblox-public-check-private-servers-enabled}
 
 Tells whether private servers are on for an experience.
-
-**Inputs**
-
-| Name        | Type                             | Required | Details                                                                           |
-| ----------- | -------------------------------- | -------- | --------------------------------------------------------------------------------- |
-| Universe ID | [ID](../../../value-types.md#ID) | Yes      | The universe ID of the experience. Get it from the place ID with Get universe ID. |
-
-**Outputs**
-
-| Name               | Type                                      | Details                                                                                                                                                    |
-| ------------------ | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Private servers on | [Yes/No](../../../value-types.md#BOOLEAN) | Whether the experience has private servers. May be empty.                                                                                                  |
-| Raw JSON           | [Text](../../../value-types.md#STRING)    | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Game instances get server list {#roblox-public-get-public-server-browser-service-game-server}
 
 Game instances get server list
 
-**Inputs**
-
-| Name               | Type                                            | Required | Details                          |
-| ------------------ | ----------------------------------------------- | -------- | -------------------------------- |
-| Place id           | [ID](../../../value-types.md#ID)                | Yes      | Place id.                        |
-| Server type        | [Whole number](../../../value-types.md#INTEGER) | Yes      | Server type.                     |
-| Sort order         | [Whole number](../../../value-types.md#INTEGER) | No       | Sort order.                      |
-| Limit              | [Whole number](../../../value-types.md#INTEGER) | No       | Limit.                           |
-| Cursor             | [Text](../../../value-types.md#STRING)          | No       | Cursor.                          |
-| Exclude full games | [Yes/No](../../../value-types.md#BOOLEAN)       | No       | Exclude full games. Default: No. |
-
-**Outputs**
-
-| Name                 | Type                                                                                                 | Details                                                                                                                                                    |
-| -------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Previous page cursor | [Text](../../../value-types.md#STRING)                                                               | Previous page cursor. May be empty.                                                                                                                        |
-| Next page cursor     | [Text](../../../value-types.md#STRING)                                                               | Next page cursor. May be empty.                                                                                                                            |
-| Data                 | List of [Server](../../../value-types.md#roblox-public-PublicServerBrowserServiceGameServerResponse) | Data. May be empty.                                                                                                                                        |
-| Raw JSON             | [Text](../../../value-types.md#STRING)                                                               | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Get roles by IDs {#roblox-public-get-roles-by-ids}
 
 Reads several group roles by their role IDs in one call.
-
-**Inputs**
-
-| Name                  | Type                                      | Required | Details                                                                         |
-| --------------------- | ----------------------------------------- | -------- | ------------------------------------------------------------------------------- |
-| Role IDs              | [Text](../../../value-types.md#STRING)    | Yes      | The role IDs. Separate several IDs with commas. Maximum length: 500 characters. |
-| Include private roles | [Yes/No](../../../value-types.md#BOOLEAN) | No       | Whether private roles are included. Empty: no.                                  |
-
-**Outputs**
-
-| Name     | Type                                                                                               | Details                                                                                                                                                    |
-| -------- | -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Results  | List of [Group role](../../../value-types.md#roblox-public-RobloxGroupsApiGroupRoleDetailResponse) | The results of this page. May be empty.                                                                                                                    |
-| Raw JSON | [Text](../../../value-types.md#STRING)                                                             | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Get source language game {#roblox-public-get-source-language-game}
 
 Gets the source language of a game
 
-**Inputs**
-
-| Name    | Type                             | Required | Details  |
-| ------- | -------------------------------- | -------- | -------- |
-| Game id | [ID](../../../value-types.md#ID) | Yes      | Game id. |
-
-**Outputs**
-
-| Name          | Type                                   | Details                                                                                                                                                    |
-| ------------- | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Name          | [Text](../../../value-types.md#STRING) | Name. May be empty.                                                                                                                                        |
-| Native name   | [Text](../../../value-types.md#STRING) | Native name. May be empty.                                                                                                                                 |
-| Language code | [Text](../../../value-types.md#STRING) | Language code. May be empty.                                                                                                                               |
-| Raw JSON      | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### List source language game language with locales {#roblox-public-list-source-language-game-language-with-locales}
 
 Gets the source language of a game
-
-**Inputs**
-
-| Name    | Type                             | Required | Details  |
-| ------- | -------------------------------- | -------- | -------- |
-| Game id | [ID](../../../value-types.md#ID) | Yes      | Game id. |
-
-**Outputs**
-
-| Name                          | Type                                                                                                                                 | Details                                                                                                                                                    |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Language family name          | [Text](../../../value-types.md#STRING)                                                                                               | Language family name. May be empty.                                                                                                                        |
-| Language family native name   | [Text](../../../value-types.md#STRING)                                                                                               | Language family native name. May be empty.                                                                                                                 |
-| Language family language code | [Text](../../../value-types.md#STRING)                                                                                               | Language family language code. May be empty.                                                                                                               |
-| Default locale id             | [ID](../../../value-types.md#ID)                                                                                                     | Default locale id. May be empty.                                                                                                                           |
-| Default locale locale         | [Text](../../../value-types.md#STRING)                                                                                               | Default locale locale. May be empty.                                                                                                                       |
-| Default locale locale code    | [Text](../../../value-types.md#STRING)                                                                                               | Default locale locale code. May be empty.                                                                                                                  |
-| Default locale name           | [Text](../../../value-types.md#STRING)                                                                                               | Default locale name. May be empty.                                                                                                                         |
-| Default locale native name    | [Text](../../../value-types.md#STRING)                                                                                               | Default locale native name. May be empty.                                                                                                                  |
-| Child locales                 | List of [Roblox localization client supported locale](../../../value-types.md#roblox-public-RobloxLocalizationClientSupportedLocale) | Child locales. May be empty.                                                                                                                               |
-| Raw JSON                      | [Text](../../../value-types.md#STRING)                                                                                               | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Get supported languages game {#roblox-public-get-supported-languages-game}
 
 Get the supported languages for a game.
 
-**Inputs**
-
-| Name    | Type                             | Required | Details             |
-| ------- | -------------------------------- | -------- | ------------------- |
-| Game id | [ID](../../../value-types.md#ID) | Yes      | The id of the game. |
-
-**Outputs**
-
-| Name     | Type                                                                                                                                                       | Details                                                                                                                                                    |
-| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Data     | List of [Roblox game internationalization api language or locale](../../../value-types.md#roblox-public-RobloxGameInternationalizationApiLanguageOrLocale) | Data. May be empty.                                                                                                                                        |
-| Raw JSON | [Text](../../../value-types.md#STRING)                                                                                                                     | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### List themes types {#roblox-public-list-themes-types}
 
 returns all the enabled theme types.
-
-**Outputs**
-
-| Name     | Type                                           | Details                                                                                                                                                    |
-| -------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Data     | List of [Text](../../../value-types.md#STRING) | Data. May be empty.                                                                                                                                        |
-| Raw JSON | [Text](../../../value-types.md#STRING)         | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Get details of several experiences {#roblox-public-get-experiences-details}
 
 Reads several experiences in one call.
 
-**Inputs**
-
-| Name         | Type                                   | Required | Details                                                                             |
-| ------------ | -------------------------------------- | -------- | ----------------------------------------------------------------------------------- |
-| Universe IDs | [Text](../../../value-types.md#STRING) | Yes      | The universe IDs. Separate several IDs with commas. Maximum length: 500 characters. |
-
-**Outputs**
-
-| Name     | Type                                                                                            | Details                                                                                                                                                    |
-| -------- | ----------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Results  | List of [Experience](../../../value-types.md#roblox-public-RobloxApiDevelopModelsUniverseModel) | The results of this page. May be empty.                                                                                                                    |
-| Raw JSON | [Text](../../../value-types.md#STRING)                                                          | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Get experience details {#roblox-public-get-experience-details}
 
 Reads an experience as its creator sees it: name, owner, start place, whether it is public and active.
-
-**Inputs**
-
-| Name        | Type                             | Required | Details                                                                           |
-| ----------- | -------------------------------- | -------- | --------------------------------------------------------------------------------- |
-| Universe ID | [ID](../../../value-types.md#ID) | Yes      | The universe ID of the experience. Get it from the place ID with Get universe ID. |
-
-**Outputs**
-
-| Name           | Type                                                    | Details                                                                                                                                                    |
-| -------------- | ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ID             | [ID](../../../value-types.md#ID)                        | The ID of the experience. May be empty.                                                                                                                    |
-| Name           | [Text](../../../value-types.md#STRING)                  | The name of the experience. May be empty.                                                                                                                  |
-| Description    | [Text](../../../value-types.md#STRING)                  | The description of the experience. May be empty.                                                                                                           |
-| Archived       | [Yes/No](../../../value-types.md#BOOLEAN)               | Whether the experience is archived. May be empty.                                                                                                          |
-| Start place ID | [ID](../../../value-types.md#ID)                        | The start place of the experience. May be empty.                                                                                                           |
-| Active         | [Yes/No](../../../value-types.md#BOOLEAN)               | Whether the experience is active. May be empty.                                                                                                            |
-| Visibility     | [Text](../../../value-types.md#STRING)                  | Public or Private. May be empty.                                                                                                                           |
-| Creator type   | [Text](../../../value-types.md#STRING)                  | User or Group. May be empty.                                                                                                                               |
-| Creator ID     | [ID](../../../value-types.md#ID)                        | The ID of the user or group that made it. May be empty.                                                                                                    |
-| Creator        | [Text](../../../value-types.md#STRING)                  | The name of the user or group that made it. May be empty.                                                                                                  |
-| Created at     | [Date and time](../../../value-types.md#DATETIME)       | When it was created. May be empty.                                                                                                                         |
-| Updated at     | [Date and time](../../../value-types.md#DATETIME)       | When it was last changed. May be empty.                                                                                                                    |
-| Audiences      | List of [Whole number](../../../value-types.md#INTEGER) | The audiences the experience is open to. May be empty.                                                                                                     |
-| Raw JSON       | [Text](../../../value-types.md#STRING)                  | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### List badges of an experience {#roblox-public-list-experience-badges}
 
 Lists the badges an experience awards.
 
-**Inputs**
-
-| Name        | Type                                            | Required | Details                                                                                                                           |
-| ----------- | ----------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Universe ID | [ID](../../../value-types.md#ID)                | Yes      | The universe ID of the experience. Get it from the place ID with Get universe ID.                                                 |
-| Sort by     | [Text](../../../value-types.md#STRING)          | No       | Rank sorts by how often a badge is awarded, DateCreated by its creation date. Empty: Rank. Allowed values: `Rank`, `DateCreated`. |
-| How many    | [Whole number](../../../value-types.md#INTEGER) | No       | How many results per page. Roblox allows 10, 25, 50 or 100. Empty: 10. Default: `10`.                                             |
-| Next page   | [Text](../../../value-types.md#STRING)          | No       | The Next page output of the previous call. Empty: the first page.                                                                 |
-| Sort order  | [Text](../../../value-types.md#STRING)          | No       | Asc for oldest or smallest first, Desc for newest or largest first. Empty: Asc. Allowed values: `Asc`, `Desc`. Default: `Asc`.    |
-
-**Outputs**
-
-| Name          | Type                                                                                | Details                                                                                                                                                    |
-| ------------- | ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Previous page | [Text](../../../value-types.md#STRING)                                              | Pass this to the next call to go back one page. Empty on the first page. May be empty.                                                                     |
-| Next page     | [Text](../../../value-types.md#STRING)                                              | Pass this to the next call to get the next page. Empty on the last page. May be empty.                                                                     |
-| Results       | List of [Badge](../../../value-types.md#roblox-public-RobloxBadgesApiBadgeResponse) | The results of this page. May be empty.                                                                                                                    |
-| Raw JSON      | [Text](../../../value-types.md#STRING)                                              | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### List universe places {#roblox-public-list-universe-places}
 
 Gets a list of places for a universe.
-
-**Inputs**
-
-| Name                 | Type                                            | Required | Details                                                           |
-| -------------------- | ----------------------------------------------- | -------- | ----------------------------------------------------------------- |
-| Universe id          | [ID](../../../value-types.md#ID)                | Yes      | The asset id.                                                     |
-| Is universe creation | [Yes/No](../../../value-types.md#BOOLEAN)       | No       | Is universe creation. Default: No.                                |
-| Limit                | [Whole number](../../../value-types.md#INTEGER) | No       | The number of results per request. Default: `10`.                 |
-| Cursor               | [Text](../../../value-types.md#STRING)          | No       | The paging cursor for the previous or next page.                  |
-| Sort order           | [Text](../../../value-types.md#STRING)          | No       | Sorted by placeId. Allowed values: `Asc`, `Desc`. Default: `Asc`. |
-
-**Outputs**
-
-| Name                 | Type                                   | Details                                                                                                                                                    |
-| -------------------- | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Previous page cursor | [Text](../../../value-types.md#STRING) | Previous page cursor. May be empty.                                                                                                                        |
-| Next page cursor     | [Text](../../../value-types.md#STRING) | Next page cursor. May be empty.                                                                                                                            |
-| Raw JSON             | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Get users by IDs {#roblox-public-get-users-by-ids}
 
 Looks up the name and display name of up to 200 users by their user IDs in one call.
 
-**Inputs**
-
-| Name              | Type                                      | Required | Details                                                                             |
-| ----------------- | ----------------------------------------- | -------- | ----------------------------------------------------------------------------------- |
-| User IDs          | List of [ID](../../../value-types.md#ID)  | Yes      | The Roblox user IDs, up to 100. Maximum length: 500 characters. Maximum items: 100. |
-| Skip banned users | [Yes/No](../../../value-types.md#BOOLEAN) | No       | Whether banned users are left out. Empty: they are included.                        |
-
-**Outputs**
-
-| Name     | Type                                                                                     | Details                                                                                                                                                    |
-| -------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Results  | List of [User](../../../value-types.md#roblox-public-RobloxUsersApiMultiGetUserResponse) | The results of this page. May be empty.                                                                                                                    |
-| Raw JSON | [Text](../../../value-types.md#STRING)                                                   | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Get outfits for the given CSV of userOutfitIds {#roblox-public-list-users-outfits}
 
 Get outfits for the given CSV of userOutfitIds
-
-**Inputs**
-
-| Name               | Type                                      | Required | Details                                                                                                            |
-| ------------------ | ----------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------ |
-| User outfit ids    | [Text](../../../value-types.md#STRING)    | Yes      | CSV for the userOutfitIds to get user outfits Separate several values with commas. Maximum length: 500 characters. |
-| Include background | [Yes/No](../../../value-types.md#BOOLEAN) | No       | Whether to include a background in the thumbnail (defaults to false) Default: No.                                  |
-| Size               | [Text](../../../value-types.md#STRING)    | No       | The thumbnail size, formatted widthxheight. Allowed values: `150x150`, `420x420`. Default: `150x150`.              |
-| Format             | [Text](../../../value-types.md#STRING)    | No       | The thumbnail format. Allowed values: `Png`, `Webp`. Default: `Png`.                                               |
-| Is circular        | [Yes/No](../../../value-types.md#BOOLEAN) | No       | The circle thumbnail output parameter, true or false.                                                              |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                    |
-| -------- | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Search users {#roblox-public-search-users}
 
 Searches Roblox users by a keyword. The match is fuzzy; use Find user by username for an exact name.
 
-**Inputs**
-
-| Name       | Type                                            | Required | Details                                                                               |
-| ---------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------- |
-| Keyword    | [Text](../../../value-types.md#STRING)          | Yes      | The text to search for.                                                               |
-| Session ID | [Text](../../../value-types.md#STRING)          | No       | Leave empty. Roblox uses it to tie searches together.                                 |
-| How many   | [Whole number](../../../value-types.md#INTEGER) | No       | How many results per page. Roblox allows 10, 25, 50 or 100. Empty: 10. Default: `10`. |
-| Next page  | [Text](../../../value-types.md#STRING)          | No       | The Next page output of the previous call. Empty: the first page.                     |
-
-**Outputs**
-
-| Name          | Type                                                                                                    | Details                                                                                                                                                    |
-| ------------- | ------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Previous page | [Text](../../../value-types.md#STRING)                                                                  | Pass this to the next call to go back one page. Empty on the first page. May be empty.                                                                     |
-| Next page     | [Text](../../../value-types.md#STRING)                                                                  | Pass this to the next call to get the next page. Empty on the last page. May be empty.                                                                     |
-| Results       | List of [User search result](../../../value-types.md#roblox-public-RobloxUsersApiSearchGetUserResponse) | The results of this page. May be empty.                                                                                                                    |
-| Raw JSON      | [Text](../../../value-types.md#STRING)                                                                  | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Get follower count of a user {#roblox-public-get-follower-count}
 
 Reads how many followers a user has.
-
-**Inputs**
-
-| Name           | Type                             | Required | Details                               |
-| -------------- | -------------------------------- | -------- | ------------------------------------- |
-| Roblox user ID | [ID](../../../value-types.md#ID) | Yes      | The user whose followers are counted. |
-
-**Outputs**
-
-| Name     | Type                                            | Details                                                                                                                                                    |
-| -------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| How many | [Whole number](../../../value-types.md#INTEGER) | How many items to read. Empty: 1. May be empty.                                                                                                            |
-| Raw JSON | [Text](../../../value-types.md#STRING)          | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Get following count of a user {#roblox-public-get-following-count}
 
 Reads how many users a user follows.
 
-**Inputs**
-
-| Name           | Type                             | Required | Details                      |
-| -------------- | -------------------------------- | -------- | ---------------------------- |
-| Roblox user ID | [ID](../../../value-types.md#ID) | Yes      | The user who follows others. |
-
-**Outputs**
-
-| Name     | Type                                            | Details                                                                                                                                                    |
-| -------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| How many | [Whole number](../../../value-types.md#INTEGER) | How many items to read. Empty: 1. May be empty.                                                                                                            |
-| Raw JSON | [Text](../../../value-types.md#STRING)          | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Get user {#roblox-public-get-user}
 
 Reads the public profile of a user: name, display name, profile text, account creation date and whether the account is banned.
-
-**Inputs**
-
-| Name           | Type                             | Required | Details                                                      |
-| -------------- | -------------------------------- | -------- | ------------------------------------------------------------ |
-| Roblox user ID | [ID](../../../value-types.md#ID) | Yes      | The number in the address of the Roblox profile of the user. |
-
-**Outputs**
-
-| Name              | Type                                              | Details                                                                                                                                                    |
-| ----------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Description       | [Text](../../../value-types.md#STRING)            | The description of the user. May be empty.                                                                                                                 |
-| Created at        | [Date and time](../../../value-types.md#DATETIME) | When it was created. May be empty.                                                                                                                         |
-| Banned            | [Yes/No](../../../value-types.md#BOOLEAN)         | Whether Roblox banned the account. May be empty.                                                                                                           |
-| External app name | [Text](../../../value-types.md#STRING)            | The name shown in an app linked to Roblox. Usually empty. May be empty.                                                                                    |
-| Verified badge    | [Yes/No](../../../value-types.md#BOOLEAN)         | Whether it has the verified badge. May be empty.                                                                                                           |
-| ID                | [ID](../../../value-types.md#ID)                  | The ID of the user. May be empty.                                                                                                                          |
-| Username          | [Text](../../../value-types.md#STRING)            | The username of the user. May be empty.                                                                                                                    |
-| Display name      | [Text](../../../value-types.md#STRING)            | The name Roblox shows for the user. May be empty.                                                                                                          |
-| Raw JSON          | [Text](../../../value-types.md#STRING)            | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### List collectibles of a user {#roblox-public-list-user-collectibles}
 
 Lists the limited items a user owns with their serial number and recent price, when the inventory is public.
 
-**Inputs**
-
-| Name           | Type                                            | Required | Details                                                                                                                        |
-| -------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| Roblox user ID | [ID](../../../value-types.md#ID)                | Yes      | The number in the address of the Roblox profile of the user.                                                                   |
-| Asset type     | [Whole number](../../../value-types.md#INTEGER) | No       | Only this kind of asset, as a number. Empty: all.                                                                              |
-| How many       | [Whole number](../../../value-types.md#INTEGER) | No       | How many results per page. Roblox allows 10, 25, 50 or 100. Empty: 10. Default: `10`.                                          |
-| Next page      | [Text](../../../value-types.md#STRING)          | No       | The Next page output of the previous call. Empty: the first page.                                                              |
-| Sort order     | [Text](../../../value-types.md#STRING)          | No       | Asc for oldest or smallest first, Desc for newest or largest first. Empty: Asc. Allowed values: `Asc`, `Desc`. Default: `Asc`. |
-
-**Outputs**
-
-| Name          | Type                                                                                                           | Details                                                                                                                                                    |
-| ------------- | -------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Previous page | [Text](../../../value-types.md#STRING)                                                                         | Pass this to the next call to go back one page. Empty on the first page. May be empty.                                                                     |
-| Next page     | [Text](../../../value-types.md#STRING)                                                                         | Pass this to the next call to get the next page. Empty on the last page. May be empty.                                                                     |
-| Results       | List of [Collectible](../../../value-types.md#roblox-public-RobloxInventoryApiModelsCollectibleUserAssetModel) | The results of this page. May be empty.                                                                                                                    |
-| Raw JSON      | [Text](../../../value-types.md#STRING)                                                                         | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Get user avatar {#roblox-public-get-user-avatar}
 
 Includes assets, bodycolors, and playerAvatarType. Please use GET v4/avatar/users/\{userId\}
-
-**Inputs**
-
-| Name            | Type                             | Required | Details          |
-| --------------- | -------------------------------- | -------- | ---------------- |
-| User id         | [ID](../../../value-types.md#ID) | Yes      | User id.         |
-| Roblox place id | [ID](../../../value-types.md#ID) | No       | Roblox place id. |
-
-**Outputs**
-
-| Name                           | Type                                                                                                                             | Details                                                                                                                                                    |
-| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Scales height                  | [Decimal number](../../../value-types.md#FLOAT)                                                                                  | Scales height. May be empty.                                                                                                                               |
-| Scales width                   | [Decimal number](../../../value-types.md#FLOAT)                                                                                  | Scales width. May be empty.                                                                                                                                |
-| Scales head                    | [Decimal number](../../../value-types.md#FLOAT)                                                                                  | Scales head. May be empty.                                                                                                                                 |
-| Scales depth                   | [Decimal number](../../../value-types.md#FLOAT)                                                                                  | Scales depth. May be empty.                                                                                                                                |
-| Scales proportion              | [Decimal number](../../../value-types.md#FLOAT)                                                                                  | Scales proportion. May be empty.                                                                                                                           |
-| Scales body type               | [Decimal number](../../../value-types.md#FLOAT)                                                                                  | Scales body type. May be empty.                                                                                                                            |
-| Player avatar type             | [Whole number](../../../value-types.md#INTEGER)                                                                                  | The avatar type. May be empty.                                                                                                                             |
-| Body colors head color id      | [ID](../../../value-types.md#ID)                                                                                                 | The BrickColor id for head color. May be empty.                                                                                                            |
-| Body colors torso color id     | [ID](../../../value-types.md#ID)                                                                                                 | The BrickColor id for torso color. May be empty.                                                                                                           |
-| Body colors right arm color id | [ID](../../../value-types.md#ID)                                                                                                 | The BrickColor id for right arm color. May be empty.                                                                                                       |
-| Body colors left arm color id  | [ID](../../../value-types.md#ID)                                                                                                 | The BrickColor id for left arm color. May be empty.                                                                                                        |
-| Body colors right leg color id | [ID](../../../value-types.md#ID)                                                                                                 | The BrickColor id for right leg color. May be empty.                                                                                                       |
-| Body colors left leg color id  | [ID](../../../value-types.md#ID)                                                                                                 | The BrickColor id for left leg color. May be empty.                                                                                                        |
-| Assets                         | List of [Roblox api avatar models asset model v2](../../../value-types.md#roblox-public-RobloxApiAvatarModelsAssetModelV2e75c41) | The assets worn on the character. May be empty.                                                                                                            |
-| Default shirt applied          | [Yes/No](../../../value-types.md#BOOLEAN)                                                                                        | Whether default clothing has been applied to this avatar. May be empty.                                                                                    |
-| Default pants applied          | [Yes/No](../../../value-types.md#BOOLEAN)                                                                                        | Whether default clothing has been applied to this avatar. May be empty.                                                                                    |
-| Raw JSON                       | [Text](../../../value-types.md#STRING)                                                                                           | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### List bundles of a user {#roblox-public-list-user-bundles}
 
 Lists the avatar bundles a user owns.
 
-**Inputs**
-
-| Name           | Type                                            | Required | Details                                                                                       |
-| -------------- | ----------------------------------------------- | -------- | --------------------------------------------------------------------------------------------- |
-| Roblox user ID | [ID](../../../value-types.md#ID)                | Yes      | The number in the address of the Roblox profile of the user.                                  |
-| Next page      | [Text](../../../value-types.md#STRING)          | No       | The Next page output of the previous call. Empty: the first page.                             |
-| How many       | [Whole number](../../../value-types.md#INTEGER) | No       | How many results per page. Roblox allows 10, 25, 50 or 100. Empty: 10. Default: `10`.         |
-| Sort order     | [Whole number](../../../value-types.md#INTEGER) | No       | Asc for oldest or smallest first, Desc for newest or largest first. Empty: Asc. Default: `2`. |
-
-**Outputs**
-
-| Name          | Type                                                                                           | Details                                                                                                                                                    |
-| ------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Previous page | [Text](../../../value-types.md#STRING)                                                         | Pass this to the next call to go back one page. Empty on the first page. May be empty.                                                                     |
-| Next page     | [Text](../../../value-types.md#STRING)                                                         | Pass this to the next call to get the next page. Empty on the last page. May be empty.                                                                     |
-| Results       | List of [Owned bundle](../../../value-types.md#roblox-public-RobloxCatalogApiOwnedBundleModel) | The results of this page. May be empty.                                                                                                                    |
-| Raw JSON      | [Text](../../../value-types.md#STRING)                                                         | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Get v1 users user id bundles bundle type {#roblox-public-get-user-bundle}
 
 Get v1 users user id bundles bundle type
-
-**Inputs**
-
-| Name        | Type                                            | Required | Details                                                                    |
-| ----------- | ----------------------------------------------- | -------- | -------------------------------------------------------------------------- |
-| User id     | [ID](../../../value-types.md#ID)                | Yes      | User id.                                                                   |
-| Bundle type | [Whole number](../../../value-types.md#INTEGER) | Yes      | ['BodyParts' = 1, 'AvatarAnimations' = 2, 'Shoes' = 3, 'DynamicHead' = 4]. |
-| Cursor      | [Text](../../../value-types.md#STRING)          | Yes      | Cursor.                                                                    |
-| Limit       | [Whole number](../../../value-types.md#INTEGER) | No       | Limit. Default: `10`.                                                      |
-| Sort order  | [Whole number](../../../value-types.md#INTEGER) | No       | ['Asc' = 1, 'Desc' = 2]. Default: `2`.                                     |
-
-**Outputs**
-
-| Name                 | Type                                                                                           | Details                                                                                                                                                    |
-| -------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Previous page cursor | [Text](../../../value-types.md#STRING)                                                         | Previous page cursor. May be empty.                                                                                                                        |
-| Next page cursor     | [Text](../../../value-types.md#STRING)                                                         | Next page cursor. May be empty.                                                                                                                            |
-| Data                 | List of [Owned bundle](../../../value-types.md#roblox-public-RobloxCatalogApiOwnedBundleModel) | Data. May be empty.                                                                                                                                        |
-| Raw JSON             | [Text](../../../value-types.md#STRING)                                                         | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Check if an inventory is public {#roblox-public-can-view-inventory}
 
 Tells whether the inventory of a user can be viewed. If not, ownership checks for this user do not work.
 
-**Inputs**
-
-| Name           | Type                             | Required | Details                                                      |
-| -------------- | -------------------------------- | -------- | ------------------------------------------------------------ |
-| Roblox user ID | [ID](../../../value-types.md#ID) | Yes      | The number in the address of the Roblox profile of the user. |
-
-**Outputs**
-
-| Name     | Type                                      | Details                                                                                                                                                    |
-| -------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Can view | [Yes/No](../../../value-types.md#BOOLEAN) | Whether the inventory can be viewed. May be empty.                                                                                                         |
-| Raw JSON | [Text](../../../value-types.md#STRING)    | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### List inventory categories of a user {#roblox-public-list-inventory-categories}
 
 Lists the inventory categories a user has items in.
-
-**Inputs**
-
-| Name           | Type                             | Required | Details                                                      |
-| -------------- | -------------------------------- | -------- | ------------------------------------------------------------ |
-| Roblox user ID | [ID](../../../value-types.md#ID) | Yes      | The number in the address of the Roblox profile of the user. |
-
-**Outputs**
-
-| Name       | Type                                                                                                                    | Details                                                                                                                                                    |
-| ---------- | ----------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Categories | List of [Inventory category](../../../value-types.md#roblox-public-RobloxInventoryApiModelsAssetsExplorerCategoryModel) | The categories. May be empty.                                                                                                                              |
-| Raw JSON   | [Text](../../../value-types.md#STRING)                                                                                  | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### List favorite categories of a user {#roblox-public-list-favorite-categories}
 
 Lists the favorite categories of a user.
 
-**Inputs**
-
-| Name           | Type                             | Required | Details                                                      |
-| -------------- | -------------------------------- | -------- | ------------------------------------------------------------ |
-| Roblox user ID | [ID](../../../value-types.md#ID) | Yes      | The number in the address of the Roblox profile of the user. |
-
-**Outputs**
-
-| Name       | Type                                                                                                                    | Details                                                                                                                                                    |
-| ---------- | ----------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Categories | List of [Inventory category](../../../value-types.md#roblox-public-RobloxInventoryApiModelsAssetsExplorerCategoryModel) | The categories. May be empty.                                                                                                                              |
-| Raw JSON   | [Text](../../../value-types.md#STRING)                                                                                  | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Get assets a user wears {#roblox-public-get-worn-assets}
 
 Lists the IDs of the assets the avatar of a user wears right now.
-
-**Inputs**
-
-| Name           | Type                             | Required | Details                                                      |
-| -------------- | -------------------------------- | -------- | ------------------------------------------------------------ |
-| Roblox user ID | [ID](../../../value-types.md#ID) | Yes      | The number in the address of the Roblox profile of the user. |
-| Place ID       | [ID](../../../value-types.md#ID) | No       | Leave empty. Roblox uses it for its own pages.               |
-
-**Outputs**
-
-| Name      | Type                                     | Details                                                                                                                                                    |
-| --------- | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Asset IDs | List of [ID](../../../value-types.md#ID) | The IDs of the assets. May be empty.                                                                                                                       |
-| Raw JSON  | [Text](../../../value-types.md#STRING)   | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### List friends of a user {#roblox-public-list-friends}
 
 Lists all friends of a user.
 
-**Inputs**
-
-| Name           | Type                                            | Required | Details                                                                   |
-| -------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------- |
-| Roblox user ID | [ID](../../../value-types.md#ID)                | Yes      | The number in the address of the Roblox profile of the user.              |
-| Sort           | [Whole number](../../../value-types.md#INTEGER) | No       | 0 sorts by when the friendship started, 1 by status, 2 by name. Empty: 0. |
-
-**Outputs**
-
-| Name     | Type                                                                                               | Details                                                                                                                                                    |
-| -------- | -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Results  | List of [Friend](../../../value-types.md#roblox-public-RobloxFriendsApiModelsResponseUserResponse) | The results of this page. May be empty.                                                                                                                    |
-| Raw JSON | [Text](../../../value-types.md#STRING)                                                             | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Get friend count of a user {#roblox-public-get-friend-count}
 
 Reads how many friends a user has.
-
-**Inputs**
-
-| Name           | Type                             | Required | Details                                                      |
-| -------------- | -------------------------------- | -------- | ------------------------------------------------------------ |
-| Roblox user ID | [ID](../../../value-types.md#ID) | Yes      | The number in the address of the Roblox profile of the user. |
-
-**Outputs**
-
-| Name     | Type                                            | Details                                                                                                                                                    |
-| -------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| How many | [Whole number](../../../value-types.md#INTEGER) | How many items to read. Empty: 1. May be empty.                                                                                                            |
-| Raw JSON | [Text](../../../value-types.md#STRING)          | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Find friends of a user (paged) {#roblox-public-find-friends}
 
 Lists the friends of a user page by page, with when each friendship started.
 
-**Inputs**
-
-| Name            | Type                                            | Required | Details                                                                                 |
-| --------------- | ----------------------------------------------- | -------- | --------------------------------------------------------------------------------------- |
-| Roblox user ID  | [ID](../../../value-types.md#ID)                | Yes      | The number in the address of the Roblox profile of the user.                            |
-| Sort            | [Whole number](../../../value-types.md#INTEGER) | No       | 0 sorts by when the friendship started, 1 by status, 2 by name. Empty: 0. Default: `2`. |
-| Next page       | [Text](../../../value-types.md#STRING)          | No       | The Next page output of the previous call. Empty: the first page.                       |
-| How many        | [Whole number](../../../value-types.md#INTEGER) | No       | How many results per page. Roblox allows 10, 25, 50 or 100. Empty: 10. Default: `50`.   |
-| Kind of friends | [Whole number](../../../value-types.md#INTEGER) | No       | 0 for all friends, 1 for friends who are online. Empty: 0. Default: `0`.                |
-
-**Outputs**
-
-| Name          | Type                                                                                                 | Details                                                                                                                                                    |
-| ------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Previous page | [Text](../../../value-types.md#STRING)                                                               | Pass this to the next call to go back one page. Empty on the first page. May be empty.                                                                     |
-| Results       | List of [Friend](../../../value-types.md#roblox-public-RobloxFriendsApiModelsResponseFriendResponse) | The results of this page. May be empty.                                                                                                                    |
-| Next page     | [Text](../../../value-types.md#STRING)                                                               | Pass this to the next call to get the next page. Empty on the last page. May be empty.                                                                     |
-| More pages    | [Yes/No](../../../value-types.md#BOOLEAN)                                                            | Whether there are more pages. May be empty.                                                                                                                |
-| Raw JSON      | [Text](../../../value-types.md#STRING)                                                               | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### List groups of the friends of a user {#roblox-public-list-friends-groups}
 
 Lists the groups the friends of a user are in, with their roles.
-
-**Inputs**
-
-| Name           | Type                             | Required | Details                                                      |
-| -------------- | -------------------------------- | -------- | ------------------------------------------------------------ |
-| Roblox user ID | [ID](../../../value-types.md#ID) | Yes      | The number in the address of the Roblox profile of the user. |
-
-**Outputs**
-
-| Name     | Type                                                                                                          | Details                                                                                                                                                    |
-| -------- | ------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Results  | List of [Group of a friend](../../../value-types.md#roblox-public-RobloxGroupsApiUserGroupMembershipResponse) | The results of this page. May be empty.                                                                                                                    |
-| Raw JSON | [Text](../../../value-types.md#STRING)                                                                        | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Check friendship with users {#roblox-public-get-friend-statuses}
 
 Tells for one or more users whether they are friends with a user, have a pending request or are strangers.
 
-**Inputs**
-
-| Name           | Type                                   | Required | Details                                                                                                          |
-| -------------- | -------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------- |
-| Roblox user ID | [ID](../../../value-types.md#ID)       | Yes      | The number in the address of the Roblox profile of the user.                                                     |
-| Other users    | [Text](../../../value-types.md#STRING) | Yes      | The Roblox user IDs to check against the user. Separate several IDs with commas. Maximum length: 500 characters. |
-
-**Outputs**
-
-| Name     | Type                                                                                                    | Details                                                                                                                                                    |
-| -------- | ------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Results  | List of [Friendship status](../../../value-types.md#roblox-public-RobloxFriendsApiFriendStatusResponse) | The results of this page. May be empty.                                                                                                                    |
-| Raw JSON | [Text](../../../value-types.md#STRING)                                                                  | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Get primary group of a user {#roblox-public-get-primary-group}
 
 Reads the group a user shows on their profile and their role in it. Empty when the user has no primary group.
-
-**Inputs**
-
-| Name           | Type                             | Required | Details                                                      |
-| -------------- | -------------------------------- | -------- | ------------------------------------------------------------ |
-| Roblox user ID | [ID](../../../value-types.md#ID) | Yes      | The number in the address of the Roblox profile of the user. |
-
-**Outputs**
-
-| Name            | Type                                            | Details                                                                                                                                                    |
-| --------------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Group ID        | [ID](../../../value-types.md#ID)                | The ID of the group. May be empty.                                                                                                                         |
-| Group name      | [Text](../../../value-types.md#STRING)          | The name of the group. May be empty.                                                                                                                       |
-| Group members   | [Whole number](../../../value-types.md#INTEGER) | How many members the group has. May be empty.                                                                                                              |
-| Anyone can join | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether anyone can join without a request. May be empty.                                                                                                   |
-| Role ID         | [ID](../../../value-types.md#ID)                | The ID of the role. May be empty.                                                                                                                          |
-| Role name       | [Text](../../../value-types.md#STRING)          | The name of the role. May be empty.                                                                                                                        |
-| Rank            | [Whole number](../../../value-types.md#INTEGER) | The rank number of the role, 0 to 255. May be empty.                                                                                                       |
-| Primary group   | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether this is the group shown on the profile. May be empty.                                                                                              |
-| Raw JSON        | [Text](../../../value-types.md#STRING)          | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### List groups and roles of a user (v1) {#roblox-public-list-user-group-roles}
 
 Lists all groups a user is in with their role in each. This is the older version of Get groups and ranks of a user and also shows locked groups when asked.
 
-**Inputs**
-
-| Name                          | Type                                            | Required | Details                                                                    |
-| ----------------------------- | ----------------------------------------------- | -------- | -------------------------------------------------------------------------- |
-| Roblox user ID                | [ID](../../../value-types.md#ID)                | Yes      | The number in the address of the Roblox profile of the user.               |
-| Include locked groups         | [Yes/No](../../../value-types.md#BOOLEAN)       | No       | Whether groups locked by Roblox are listed too. Empty: no.                 |
-| Include notification settings | [Yes/No](../../../value-types.md#BOOLEAN)       | No       | Whether the notification setting of each group is added. Empty: no.        |
-| Discovery type                | [Whole number](../../../value-types.md#INTEGER) | No       | Leave empty unless you know what it does. Roblox uses it for its own page. |
-
-**Outputs**
-
-| Name     | Type                                                                                                         | Details                                                                                                                                                    |
-| -------- | ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Results  | List of [Group and role](../../../value-types.md#roblox-public-RobloxGroupsApiGroupMembershipDetailResponse) | The results of this page. May be empty.                                                                                                                    |
-| Raw JSON | [Text](../../../value-types.md#STRING)                                                                       | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### List items a user owns {#roblox-public-list-owned-items}
 
 Lists the items of one kind a user owns, when the inventory is public. Item type 0 is an asset, 1 a game pass, 2 a badge, 3 a bundle.
-
-**Inputs**
-
-| Name           | Type                                            | Required | Details                                                           |
-| -------------- | ----------------------------------------------- | -------- | ----------------------------------------------------------------- |
-| Roblox user ID | [ID](../../../value-types.md#ID)                | Yes      | The number in the address of the Roblox profile of the user.      |
-| Item type      | [Whole number](../../../value-types.md#INTEGER) | Yes      | 0 for an asset, 1 for a game pass, 2 for a badge, 3 for a bundle. |
-| Item ID        | [ID](../../../value-types.md#ID)                | Yes      | The ID of the asset, game pass, badge or bundle.                  |
-
-**Outputs**
-
-| Name          | Type                                                                                           | Details                                                                                                                                                    |
-| ------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Previous page | [Text](../../../value-types.md#STRING)                                                         | Pass this to the next call to go back one page. Empty on the first page. May be empty.                                                                     |
-| Next page     | [Text](../../../value-types.md#STRING)                                                         | Pass this to the next call to get the next page. Empty on the last page. May be empty.                                                                     |
-| Results       | List of [Owned item](../../../value-types.md#roblox-public-RobloxInventoryApiModelsIItemModel) | The results of this page. May be empty.                                                                                                                    |
-| Raw JSON      | [Text](../../../value-types.md#STRING)                                                         | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### List user outfits {#roblox-public-list-user-outfits}
 
 Please use GET v2/avatar/users/\{userId\}/outfits
 
-**Inputs**
-
-| Name            | Type                                            | Required | Details                                                                      |
-| --------------- | ----------------------------------------------- | -------- | ---------------------------------------------------------------------------- |
-| User id         | [ID](../../../value-types.md#ID)                | Yes      | The user id.                                                                 |
-| Outfit type     | [Text](../../../value-types.md#STRING)          | No       | The outfit type being searched for, empty will return all outfitTypes.       |
-| Page            | [Whole number](../../../value-types.md#INTEGER) | No       | The page number of the current page of requests, default is 1. Default: `1`. |
-| Items per page  | [Whole number](../../../value-types.md#INTEGER) | No       | The max number of outfits that can be returned. Default: `25`.               |
-| Is editable     | [Yes/No](../../../value-types.md#BOOLEAN)       | No       | Whether the outfits are editable. An empty value will lead to no filtering.  |
-| Roblox place id | [ID](../../../value-types.md#ID)                | No       | The placeId of the caller, not required to be passed in.                     |
-
-**Outputs**
-
-| Name           | Type                                                                                                                    | Details                                                                                                                                                    |
-| -------------- | ----------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Filtered count | [Whole number](../../../value-types.md#INTEGER)                                                                         | Number of !:TPagedObject filtered. May be empty.                                                                                                           |
-| Data           | List of [Roblox api avatar models outfit model](../../../value-types.md#roblox-public-RobloxApiAvatarModelsOutfitModel) | Data. May be empty.                                                                                                                                        |
-| Total          | [Whole number](../../../value-types.md#INTEGER)                                                                         | Total. May be empty.                                                                                                                                       |
-| Raw JSON       | [Text](../../../value-types.md#STRING)                                                                                  | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Gets Created, MyGames, or OtherGames places inventory for a user {#roblox-public-get-user-places-inventory}
 
 Gets Created, MyGames, or OtherGames places inventory for a user
-
-**Inputs**
-
-| Name           | Type                                            | Required | Details         |
-| -------------- | ----------------------------------------------- | -------- | --------------- |
-| User id        | [ID](../../../value-types.md#ID)                | Yes      | User id.        |
-| Places tab     | [Whole number](../../../value-types.md#INTEGER) | Yes      | Places tab.     |
-| Items per page | [Whole number](../../../value-types.md#INTEGER) | Yes      | Items per page. |
-| Cursor         | [Whole number](../../../value-types.md#INTEGER) | Yes      | Cursor.         |
-
-**Outputs**
-
-| Name                 | Type                                                                                                                        | Details                                                                                                                                                    |
-| -------------------- | --------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Previous page cursor | [Text](../../../value-types.md#STRING)                                                                                      | Previous page cursor. May be empty.                                                                                                                        |
-| Next page cursor     | [Text](../../../value-types.md#STRING)                                                                                      | Next page cursor. May be empty.                                                                                                                            |
-| Data                 | List of [Roblox inventory api models place model](../../../value-types.md#roblox-public-RobloxInventoryApiModelsPlaceModel) | Data. May be empty.                                                                                                                                        |
-| Raw JSON             | [Text](../../../value-types.md#STRING)                                                                                      | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Get promotion channels for a given user ID {#roblox-public-list-user-promotion-channels}
 
 Get promotion channels for a given user ID
 
-**Inputs**
-
-| Name               | Type                                      | Required | Details                                                                           |
-| ------------------ | ----------------------------------------- | -------- | --------------------------------------------------------------------------------- |
-| User id            | [ID](../../../value-types.md#ID)          | Yes      | The ID of the user to fetch the promotion channels for.                           |
-| Always return urls | [Yes/No](../../../value-types.md#BOOLEAN) | No       | Whether all promotion channel links should be returned as full URLs. Default: No. |
-| Filter link        | [Yes/No](../../../value-types.md#BOOLEAN) | No       | Whether all promotion channel links should be filtered. Default: No.              |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                    |
-| -------- | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Facebook | [Text](../../../value-types.md#STRING) | The Facebook channel. May be empty.                                                                                                                        |
-| Twitter  | [Text](../../../value-types.md#STRING) | The Twitter channel. May be empty.                                                                                                                         |
-| Youtube  | [Text](../../../value-types.md#STRING) | The YouTube channel. May be empty.                                                                                                                         |
-| Twitch   | [Text](../../../value-types.md#STRING) | The Twitch channel. May be empty.                                                                                                                          |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### List user roblox badges {#roblox-public-list-user-roblox-badges}
 
 Returns a list of Roblox badges belonging to a user.
-
-**Inputs**
-
-| Name    | Type                             | Required | Details  |
-| ------- | -------------------------------- | -------- | -------- |
-| User id | [ID](../../../value-types.md#ID) | Yes      | User id. |
-
-**Outputs**
-
-| Name     | Type                                                                                                                                                 | Details                                                                                                                                                    |
-| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Items    | List of [Roblox account information api roblox badge response](../../../value-types.md#roblox-public-RobloxAccountInformationApiRobloxBadgeResponse) | Items.                                                                                                                                                     |
-| Raw JSON | [Text](../../../value-types.md#STRING)                                                                                                               | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Get username history {#roblox-public-get-username-history}
 
 Lists the usernames a user had before, newest first.
 
-**Inputs**
-
-| Name           | Type                                            | Required | Details                                                                                                                        |
-| -------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| Roblox user ID | [ID](../../../value-types.md#ID)                | Yes      | The number in the address of the Roblox profile of the user.                                                                   |
-| How many       | [Whole number](../../../value-types.md#INTEGER) | No       | How many results per page. Roblox allows 10, 25, 50 or 100. Empty: 10. Default: `10`.                                          |
-| Next page      | [Text](../../../value-types.md#STRING)          | No       | The Next page output of the previous call. Empty: the first page.                                                              |
-| Sort order     | [Text](../../../value-types.md#STRING)          | No       | Asc for oldest or smallest first, Desc for newest or largest first. Empty: Asc. Allowed values: `Asc`, `Desc`. Default: `Asc`. |
-
-**Outputs**
-
-| Name          | Type                                                                                                    | Details                                                                                                                                                    |
-| ------------- | ------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Previous page | [Text](../../../value-types.md#STRING)                                                                  | Pass this to the next call to go back one page. Empty on the first page. May be empty.                                                                     |
-| Next page     | [Text](../../../value-types.md#STRING)                                                                  | Pass this to the next call to get the next page. Empty on the last page. May be empty.                                                                     |
-| Results       | List of [Earlier username](../../../value-types.md#roblox-public-RobloxUsersApiUsernameHistoryResponse) | The results of this page. May be empty.                                                                                                                    |
-| Raw JSON      | [Text](../../../value-types.md#STRING)                                                                  | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Get android binary channel {#roblox-public-get-android-binary-channel}
 
 Retrieve the Android binary information for a given version and channel name.
-
-**Inputs**
-
-| Name         | Type                                   | Required | Details                                              |
-| ------------ | -------------------------------------- | -------- | ---------------------------------------------------- |
-| Version      | [Text](../../../value-types.md#STRING) | Yes      | The version text of the application. i.e. 2.660.392. |
-| Channel name | [Text](../../../value-types.md#STRING) | Yes      | The name of the channel. E.g. ZFlag, ZIntegration.   |
-
-**Outputs**
-
-| Name                      | Type                                      | Details                                                                                                                                                    |
-| ------------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Module name               | [Text](../../../value-types.md#STRING)    | The name of the Android Binary Module. May be empty.                                                                                                       |
-| Library names engine      | [Text](../../../value-types.md#STRING)    | Name of the engine library. May be empty.                                                                                                                  |
-| Supports android binaries | [Yes/No](../../../value-types.md#BOOLEAN) | True if the channel supports android binaries. False otherwise. May be empty.                                                                              |
-| Raw JSON                  | [Text](../../../value-types.md#STRING)    | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### List asset bundles v2 {#roblox-public-list-asset-bundles-v2}
 
 Lists bundles that contain the given asset (hydrated search-detail shape for marketplace).
 
-**Inputs**
-
-| Name            | Type                                            | Required | Details                                                                             |
-| --------------- | ----------------------------------------------- | -------- | ----------------------------------------------------------------------------------- |
-| Asset id        | [ID](../../../value-types.md#ID)                | Yes      | Asset id.                                                                           |
-| Roblox place id | [ID](../../../value-types.md#ID)                | Yes      | Roblox-Place-Id header.                                                             |
-| Roblox game id  | [Text](../../../value-types.md#STRING)          | Yes      | Roblox-Game-Id header.                                                              |
-| Limit           | [Whole number](../../../value-types.md#INTEGER) | No       | The number of results per request. Default: `10`.                                   |
-| Cursor          | [Text](../../../value-types.md#STRING)          | No       | The paging cursor for the previous or next page.                                    |
-| Sort order      | [Text](../../../value-types.md#STRING)          | No       | The order the results are sorted in. Allowed values: `Asc`, `Desc`. Default: `Asc`. |
-
-**Outputs**
-
-| Name                 | Type                                                                                                                                                        | Details                                                                                                                                                    |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Previous page cursor | [Text](../../../value-types.md#STRING)                                                                                                                      | Previous page cursor. May be empty.                                                                                                                        |
-| Next page cursor     | [Text](../../../value-types.md#STRING)                                                                                                                      | Next page cursor. May be empty.                                                                                                                            |
-| Data                 | List of [Roblox catalog api catalog search detailed response item](../../../value-types.md#roblox-public-RobloxCatalogApiCatalogSearchDetailedResponseItem) | Data. May be empty.                                                                                                                                        |
-| Raw JSON             | [Text](../../../value-types.md#STRING)                                                                                                                      | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### List owners of an asset {#roblox-public-list-asset-owners}
 
 Lists the users who own an asset, for example a limited item. Roblox only allows this for assets you created.
-
-**Inputs**
-
-| Name       | Type                                            | Required | Details                                                                                                                        |
-| ---------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| Asset ID   | [ID](../../../value-types.md#ID)                | Yes      | The ID of the asset, the number in its Creator Store or Studio address.                                                        |
-| How many   | [Whole number](../../../value-types.md#INTEGER) | No       | How many results per page. Roblox allows 10, 25, 50 or 100. Empty: 10. Default: `10`.                                          |
-| Next page  | [Text](../../../value-types.md#STRING)          | No       | The Next page output of the previous call. Empty: the first page.                                                              |
-| Sort order | [Text](../../../value-types.md#STRING)          | No       | Asc for oldest or smallest first, Desc for newest or largest first. Empty: Asc. Allowed values: `Asc`, `Desc`. Default: `Asc`. |
-
-**Outputs**
-
-| Name          | Type                                                                                                | Details                                                                                                                                                    |
-| ------------- | --------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Previous page | [Text](../../../value-types.md#STRING)                                                              | Pass this to the next call to go back one page. Empty on the first page. May be empty.                                                                     |
-| Next page     | [Text](../../../value-types.md#STRING)                                                              | Pass this to the next call to get the next page. Empty on the last page. May be empty.                                                                     |
-| Results       | List of [Asset owner](../../../value-types.md#roblox-public-RobloxInventoryApiV2AssetOwnerResponse) | The results of this page. May be empty.                                                                                                                    |
-| Raw JSON      | [Text](../../../value-types.md#STRING)                                                              | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### List asset versions {#roblox-public-list-asset-versions}
 
 Use OpenCloud Assets API instead.
 
-**Inputs**
-
-| Name            | Type                                            | Required | Details                                                                                  |
-| --------------- | ----------------------------------------------- | -------- | ---------------------------------------------------------------------------------------- |
-| Id              | [ID](../../../value-types.md#ID)                | Yes      | The ID of the asset.Roblox.Platform.Assets.IAsset.                                       |
-| Roblox place id | [ID](../../../value-types.md#ID)                | Yes      | The ID of the place.Roblox.Platform.Assets.IPlace.                                       |
-| Limit           | [Whole number](../../../value-types.md#INTEGER) | No       | The number of results per request. Default: `10`.                                        |
-| Cursor          | [Text](../../../value-types.md#STRING)          | No       | The paging cursor for the previous or next page.                                         |
-| Sort order      | [Text](../../../value-types.md#STRING)          | No       | Sort by version number, default is desc. Allowed values: `Asc`, `Desc`. Default: `Desc`. |
-
-**Outputs**
-
-| Name                 | Type                                                                                                           | Details                                                                                                                                                    |
-| -------------------- | -------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Previous page cursor | [Text](../../../value-types.md#STRING)                                                                         | Previous page cursor. May be empty.                                                                                                                        |
-| Next page cursor     | [Text](../../../value-types.md#STRING)                                                                         | Next page cursor. May be empty.                                                                                                                            |
-| Data                 | List of [Roblox api develop asset version](../../../value-types.md#roblox-public-RobloxApiDevelopAssetVersion) | Data. May be empty.                                                                                                                                        |
-| Raw JSON             | [Text](../../../value-types.md#STRING)                                                                         | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Get avatar user avatar {#roblox-public-get-avatar-user-avatar}
 
 Includes assets, bodycolors, and playerAvatarType. Please use GET v4/avatar/users/\{userId\}
-
-**Inputs**
-
-| Name                     | Type                                      | Required | Details                                                         |
-| ------------------------ | ----------------------------------------- | -------- | --------------------------------------------------------------- |
-| User id                  | [ID](../../../value-types.md#ID)          | Yes      | User id.                                                        |
-| Roblox place id          | [ID](../../../value-types.md#ID)          | No       | Roblox place id.                                                |
-| Check asset availability | [Yes/No](../../../value-types.md#BOOLEAN) | No       | Whether to return assets with availability status. Default: No. |
-
-**Outputs**
-
-| Name                          | Type                                                                                                                             | Details                                                                                                                                                    |
-| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Scales height                 | [Decimal number](../../../value-types.md#FLOAT)                                                                                  | Scales height. May be empty.                                                                                                                               |
-| Scales width                  | [Decimal number](../../../value-types.md#FLOAT)                                                                                  | Scales width. May be empty.                                                                                                                                |
-| Scales head                   | [Decimal number](../../../value-types.md#FLOAT)                                                                                  | Scales head. May be empty.                                                                                                                                 |
-| Scales depth                  | [Decimal number](../../../value-types.md#FLOAT)                                                                                  | Scales depth. May be empty.                                                                                                                                |
-| Scales proportion             | [Decimal number](../../../value-types.md#FLOAT)                                                                                  | Scales proportion. May be empty.                                                                                                                           |
-| Scales body type              | [Decimal number](../../../value-types.md#FLOAT)                                                                                  | Scales body type. May be empty.                                                                                                                            |
-| Player avatar type            | [Whole number](../../../value-types.md#INTEGER)                                                                                  | The avatar type. May be empty.                                                                                                                             |
-| Body color3s head color3      | [Text](../../../value-types.md#STRING)                                                                                           | The RGB hex color for head color, e.g. #FFFFFF. May be empty.                                                                                              |
-| Body color3s torso color3     | [Text](../../../value-types.md#STRING)                                                                                           | The RGB hex color for torso color, e.g. #FFFFFF. May be empty.                                                                                             |
-| Body color3s right arm color3 | [Text](../../../value-types.md#STRING)                                                                                           | The RGB hex color for right arm color, e.g. #FFFFFF. May be empty.                                                                                         |
-| Body color3s left arm color3  | [Text](../../../value-types.md#STRING)                                                                                           | The RGB hex color for left arm color, e.g. #FFFFFF. May be empty.                                                                                          |
-| Body color3s right leg color3 | [Text](../../../value-types.md#STRING)                                                                                           | The RGB hex color for right leg color, e.g. #FFFFFF. May be empty.                                                                                         |
-| Body color3s left leg color3  | [Text](../../../value-types.md#STRING)                                                                                           | The RGB hex color for left leg color, e.g. #FFFFFF. May be empty.                                                                                          |
-| Assets                        | List of [Roblox api avatar models asset model v2](../../../value-types.md#roblox-public-RobloxApiAvatarModelsAssetModelV2e75c41) | The assets worn on the character. May be empty.                                                                                                            |
-| Default shirt applied         | [Yes/No](../../../value-types.md#BOOLEAN)                                                                                        | Whether default clothing has been applied to this avatar. May be empty.                                                                                    |
-| Default pants applied         | [Yes/No](../../../value-types.md#BOOLEAN)                                                                                        | Whether default clothing has been applied to this avatar. May be empty.                                                                                    |
-| Raw JSON                      | [Text](../../../value-types.md#STRING)                                                                                           | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### List avatar user outfits {#roblox-public-list-avatar-user-outfits}
 
 Gets a list of outfits for the specified user.
 
-**Inputs**
-
-| Name             | Type                                            | Required | Details                                                                                                                                                                 |
-| ---------------- | ----------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| User id          | [ID](../../../value-types.md#ID)                | Yes      | The user id.                                                                                                                                                            |
-| Pagination token | [Text](../../../value-types.md#STRING)          | No       | The token received from the response to get the next page. For the first request, this value should be empty. Note : If no value is sent the 1st page will be returned. |
-| Outfit type      | [Text](../../../value-types.md#STRING)          | No       | The outfit type being searched for, empty will return all outfitTypes.                                                                                                  |
-| Page             | [Whole number](../../../value-types.md#INTEGER) | No       | The page number of the current page of requests, default is 1. Default: `1`.                                                                                            |
-| Items per page   | [Whole number](../../../value-types.md#INTEGER) | No       | The max number of outfits that can be returned. Default: `25`.                                                                                                          |
-| Is editable      | [Yes/No](../../../value-types.md#BOOLEAN)       | No       | Whether the outfits are editable. An empty value will lead to no filtering.                                                                                             |
-| Roblox place id  | [ID](../../../value-types.md#ID)                | No       | The placeId of the caller, not required to be passed in.                                                                                                                |
-
-**Outputs**
-
-| Name             | Type                                                                                                                    | Details                                                                                                                                                    |
-| ---------------- | ----------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Data             | List of [Roblox api avatar models outfit model](../../../value-types.md#roblox-public-RobloxApiAvatarModelsOutfitModel) | The data. May be empty.                                                                                                                                    |
-| Pagination token | [Text](../../../value-types.md#STRING)                                                                                  | A non empty text indicates that there is more data available than this response contains. An empty text indicates the last page. May be empty.             |
-| Raw JSON         | [Text](../../../value-types.md#STRING)                                                                                  | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Get current Roblox client version {#roblox-public-get-client-version}
 
 Reads the current version of a Roblox program, for example WindowsPlayer or WindowsStudio.
-
-**Inputs**
-
-| Name    | Type                                   | Required | Details                                                                        |
-| ------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------ |
-| Program | [Text](../../../value-types.md#STRING) | Yes      | The program, for example WindowsPlayer, WindowsStudio, MacPlayer or MacStudio. |
-
-**Outputs**
-
-| Name                | Type                                      | Details                                                                                                                                                    |
-| ------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Version             | [Text](../../../value-types.md#STRING)    | The current version, for example version-0123456789abcdef. May be empty.                                                                                   |
-| Version number      | [Text](../../../value-types.md#STRING)    | The version as numbers, for example 0.600.0.6000123. May be empty.                                                                                         |
-| Installer version   | [Text](../../../value-types.md#STRING)    | The version of the installer. May be empty.                                                                                                                |
-| Next version number | [Text](../../../value-types.md#STRING)    | The version that is rolled out next. Empty when none. May be empty.                                                                                        |
-| Next version        | [Text](../../../value-types.md#STRING)    | The version that is rolled out next. Empty when none. May be empty.                                                                                        |
-| Update required     | [Yes/No](../../../value-types.md#BOOLEAN) | Whether Roblox forces everyone to update. May be empty.                                                                                                    |
-| Raw JSON            | [Text](../../../value-types.md#STRING)    | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Get Roblox client version of a channel {#roblox-public-get-client-version-channel}
 
 Reads the current version of a Roblox program in one release channel, for example production.
 
-**Inputs**
-
-| Name    | Type                                   | Required | Details                                                      |
-| ------- | -------------------------------------- | -------- | ------------------------------------------------------------ |
-| Program | [Text](../../../value-types.md#STRING) | Yes      | The program, for example WindowsPlayer or WindowsStudio.     |
-| Channel | [Text](../../../value-types.md#STRING) | Yes      | The release channel, for example production or zintegration. |
-
-**Outputs**
-
-| Name                | Type                                      | Details                                                                                                                                                    |
-| ------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Version             | [Text](../../../value-types.md#STRING)    | The current version, for example version-0123456789abcdef. May be empty.                                                                                   |
-| Version number      | [Text](../../../value-types.md#STRING)    | The version as numbers, for example 0.600.0.6000123. May be empty.                                                                                         |
-| Installer version   | [Text](../../../value-types.md#STRING)    | The version of the installer. May be empty.                                                                                                                |
-| Next version number | [Text](../../../value-types.md#STRING)    | The version that is rolled out next. Empty when none. May be empty.                                                                                        |
-| Next version        | [Text](../../../value-types.md#STRING)    | The version that is rolled out next. Empty when none. May be empty.                                                                                        |
-| Update required     | [Yes/No](../../../value-types.md#BOOLEAN) | Whether Roblox forces everyone to update. May be empty.                                                                                                    |
-| Raw JSON            | [Text](../../../value-types.md#STRING)    | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### List compression dictionaries {#roblox-public-list-compression-dictionaries}
 
 Returns a listing of all known compression dictionaries, including their SHA256 and creation date. This will be sorted by creation date, with the most recent dictionaries first.
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                    |
-| -------- | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Get compression dictionary {#roblox-public-get-compression-dictionary}
 
 Returns the specified compression dictionary as a file download.
 
-**Inputs**
-
-| Name              | Type                                   | Required | Details                                           |
-| ----------------- | -------------------------------------- | -------- | ------------------------------------------------- |
-| Dictionary sha256 | [Text](../../../value-types.md#STRING) | Yes      | The SHA256 of the dictionary we wish to download. |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                    |
-| -------- | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### List servers of a place (v2) {#roblox-public-list-servers-of-place}
 
 Lists the running servers of a place with their player counts and ping. Use 0 for public servers.
-
-**Inputs**
-
-| Name              | Type                                            | Required | Details                                                                   |
-| ----------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------- |
-| Place ID          | [ID](../../../value-types.md#ID)                | Yes      | The ID of the place, the number in the address of the game.               |
-| Server type       | [Whole number](../../../value-types.md#INTEGER) | Yes      | The kind of server. Use 0 for public servers.                             |
-| Order by          | [Whole number](../../../value-types.md#INTEGER) | No       | 1 for the smallest servers first, 2 for the fullest first. Empty: 2.      |
-| How many          | [Whole number](../../../value-types.md#INTEGER) | No       | How many results per page. Roblox allows 10, 25, 50 or 100. Empty: 10.    |
-| Next page         | [Text](../../../value-types.md#STRING)          | No       | The Next page output of the previous call. Empty: the first page.         |
-| Hide full servers | [Yes/No](../../../value-types.md#BOOLEAN)       | No       | Whether servers without a free slot are left out. Empty: no. Default: No. |
-
-**Outputs**
-
-| Name          | Type                                                                                                 | Details                                                                                                                                                    |
-| ------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Previous page | [Text](../../../value-types.md#STRING)                                                               | Pass this to the next call to go back one page. Empty on the first page. May be empty.                                                                     |
-| Next page     | [Text](../../../value-types.md#STRING)                                                               | Pass this to the next call to get the next page. Empty on the last page. May be empty.                                                                     |
-| Results       | List of [Server](../../../value-types.md#roblox-public-PublicServerBrowserServiceGameServerResponse) | The results of this page. May be empty.                                                                                                                    |
-| Raw JSON      | [Text](../../../value-types.md#STRING)                                                               | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Get game media v2 {#roblox-public-get-game-media-v2}
 
 Get the game media data
 
-**Inputs**
-
-| Name                               | Type                                      | Required | Details                                                                                  |
-| ---------------------------------- | ----------------------------------------- | -------- | ---------------------------------------------------------------------------------------- |
-| Universe id                        | [ID](../../../value-types.md#ID)          | Yes      | The id of the universe we get media data from.                                           |
-| Fetch all experience related media | [Yes/No](../../../value-types.md#BOOLEAN) | No       | to tell if the API query is to fetch all related media for this experience. Default: No. |
-
-**Outputs**
-
-| Name     | Type                                                                                                                                                   | Details                                                                                                                                                    |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Data     | List of [Roblox web responses games game media item response v2](../../../value-types.md#roblox-public-RobloxWebResponsesGamesGameMediaItemResponseV2) | Data. May be empty.                                                                                                                                        |
-| Raw JSON | [Text](../../../value-types.md#STRING)                                                                                                                 | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Get groups by IDs {#roblox-public-get-groups-by-ids}
 
 Reads the name, owner and member count of one or more groups in one call.
-
-**Inputs**
-
-| Name      | Type                                   | Required | Details                                                                          |
-| --------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------- |
-| Group IDs | [Text](../../../value-types.md#STRING) | Yes      | The group IDs. Separate several IDs with commas. Maximum length: 500 characters. |
-
-**Outputs**
-
-| Name     | Type                                                                                           | Details                                                                                                                                                    |
-| -------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Results  | List of [Group](../../../value-types.md#roblox-public-RobloxWebResponsesGroupsGroupResponseV2) | The results of this page. May be empty.                                                                                                                    |
-| Raw JSON | [Text](../../../value-types.md#STRING)                                                         | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### List games of a group {#roblox-public-list-group-games}
 
 Lists the experiences of a group with their visits.
 
-**Inputs**
-
-| Name           | Type                                            | Required | Details                                                                                                                        |
-| -------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| Group ID       | [ID](../../../value-types.md#ID)                | Yes      | The ID of the Roblox group, the number in the address of the group.                                                            |
-| Who can see it | [Whole number](../../../value-types.md#INTEGER) | No       | 1 for experiences everyone can see, 2 for private ones, 4 for all. Empty: everyone can see. Default: `1`.                      |
-| How many       | [Whole number](../../../value-types.md#INTEGER) | No       | How many results per page. Roblox allows 10, 25, 50 or 100. Empty: 10. Default: `10`.                                          |
-| Next page      | [Text](../../../value-types.md#STRING)          | No       | The Next page output of the previous call. Empty: the first page.                                                              |
-| Sort order     | [Text](../../../value-types.md#STRING)          | No       | Asc for oldest or smallest first, Desc for newest or largest first. Empty: Asc. Allowed values: `Asc`, `Desc`. Default: `Asc`. |
-
-**Outputs**
-
-| Name          | Type                                                                                                             | Details                                                                                                                                                    |
-| ------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Previous page | [Text](../../../value-types.md#STRING)                                                                           | Pass this to the next call to go back one page. Empty on the first page. May be empty.                                                                     |
-| Next page     | [Text](../../../value-types.md#STRING)                                                                           | Pass this to the next call to get the next page. Empty on the last page. May be empty.                                                                     |
-| Results       | List of [Experience](../../../value-types.md#roblox-public-RobloxGroupsApiModelsResponseGroupExperienceResponse) | The results of this page. May be empty.                                                                                                                    |
-| Raw JSON      | [Text](../../../value-types.md#STRING)                                                                           | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Get group games v2 {#roblox-public-get-group-games-v2}
 
 Gets experiences created by the specified group id.
-
-**Inputs**
-
-| Name          | Type                                            | Required | Details                                                                             |
-| ------------- | ----------------------------------------------- | -------- | ----------------------------------------------------------------------------------- |
-| Group id      | [ID](../../../value-types.md#ID)                | Yes      | The group Id.                                                                       |
-| Access filter | [Whole number](../../../value-types.md#INTEGER) | No       | The access type of the experiences. Default: `1`.                                   |
-| Limit         | [Whole number](../../../value-types.md#INTEGER) | No       | The number of results per request. Default: `10`.                                   |
-| Cursor        | [Text](../../../value-types.md#STRING)          | No       | The paging cursor for the previous or next page.                                    |
-| Sort order    | [Text](../../../value-types.md#STRING)          | No       | The order the results are sorted in. Allowed values: `Asc`, `Desc`. Default: `Asc`. |
-
-**Outputs**
-
-| Name                 | Type                                                                                                             | Details                                                                                                                                                    |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Previous page cursor | [Text](../../../value-types.md#STRING)                                                                           | Previous page cursor. May be empty.                                                                                                                        |
-| Next page cursor     | [Text](../../../value-types.md#STRING)                                                                           | Next page cursor. May be empty.                                                                                                                            |
-| Data                 | List of [Experience](../../../value-types.md#roblox-public-RobloxGroupsApiModelsResponseGroupExperienceResponse) | Data. May be empty.                                                                                                                                        |
-| Raw JSON             | [Text](../../../value-types.md#STRING)                                                                           | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Get ota version {#roblox-public-get-ota-version}
 
 Get OTA information for a specific binary type with a given version on some channel. When a named channel has no OTA config for that version, the version is ignored and the channel's config is returned. Returns empty list if no updates are found or channel/application with the given version does...
 
-**Inputs**
-
-| Name        | Type                                   | Required | Details                                                                             |
-| ----------- | -------------------------------------- | -------- | ----------------------------------------------------------------------------------- |
-| Binary type | [Text](../../../value-types.md#STRING) | Yes      | Binary type of the application to get info for.                                     |
-| Channel     | [Text](../../../value-types.md#STRING) | No       | Channel name. If not provided, production is assumed.                               |
-| Version     | [Text](../../../value-types.md#STRING) | No       | Application version. Optional when a named channel is set. Required for production. |
-| Tag         | [Text](../../../value-types.md#STRING) | No       | Tag to filter results by. Only applicable to non-studio application types.          |
-| Name        | [Text](../../../value-types.md#STRING) | No       | Name to filter results by. Only applicable to non-studio application types.         |
-
-**Outputs**
-
-| Name     | Type                                                                                                                                                                     | Details                                                                                                                                                    |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Items    | List of [Roblox client settings api models response ota version response](../../../value-types.md#roblox-public-RobloxClientSettingsApiModelsResponseOtaVersionResponse) | Items.                                                                                                                                                     |
-| Raw JSON | [Text](../../../value-types.md#STRING)                                                                                                                                   | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### List search items details {#roblox-public-list-search-items-details}
 
 This endpoint is for search by item type ids.
-
-**Inputs**
-
-| Name                         | Type                                            | Required | Details                                                                                                                                                                                                                                              |
-| ---------------------------- | ----------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Taxonomy                     | [Text](../../../value-types.md#STRING)          | No       | Taxonomy.                                                                                                                                                                                                                                            |
-| Asset type ids               | [Text](../../../value-types.md#STRING)          | No       | Asset type ids. Enter one value. Maximum length: 500 characters.                                                                                                                                                                                     |
-| Bundle type ids              | [Text](../../../value-types.md#STRING)          | No       | Bundle type ids. Enter one value. Maximum length: 500 characters.                                                                                                                                                                                    |
-| Category filter              | [Whole number](../../../value-types.md#INTEGER) | No       | The category filter types, representing generic collections of catalog items requested by client. ['None' = 0, 'Featured' = 1, 'Collectibles' = 2, 'CommunityCreations' = 3, 'Landing' = 4, 'Premium' = 5, 'Recommended' = 6, 'HighDefinition' = 7]. |
-| Sort aggregation             | [Whole number](../../../value-types.md#INTEGER) | No       | ['Past12Hours' = 0, 'PastDay' = 1, 'Past3Days' = 2, 'PastWeek' = 3, 'PastMonth' = 4, 'AllTime' = 5].                                                                                                                                                 |
-| Sort type                    | [Whole number](../../../value-types.md#INTEGER) | No       | Price values to be consolidated after roll out to api site. ['Relevance' = 0, 'Favorited' = 1, 'Sales' = 2, 'Created' = 3, 'Updated' = 3, 'PriceAsc' = 4, 'PriceDesc' = 5].                                                                          |
-| Creator type                 | [Whole number](../../../value-types.md#INTEGER) | No       | ['All' = 0, 'User' = 1, 'Group' = 2].                                                                                                                                                                                                                |
-| Creator target id            | [ID](../../../value-types.md#ID)                | No       | Creator target id.                                                                                                                                                                                                                                   |
-| Creator name                 | [Text](../../../value-types.md#STRING)          | No       | Creator name.                                                                                                                                                                                                                                        |
-| Max price                    | [Whole number](../../../value-types.md#INTEGER) | No       | Max price.                                                                                                                                                                                                                                           |
-| Min price                    | [Whole number](../../../value-types.md#INTEGER) | No       | Min price.                                                                                                                                                                                                                                           |
-| Keyword                      | [Text](../../../value-types.md#STRING)          | No       | Keyword.                                                                                                                                                                                                                                             |
-| Include not for sale         | [Yes/No](../../../value-types.md#BOOLEAN)       | No       | Include not for sale.                                                                                                                                                                                                                                |
-| Triggered by topic discovery | [Yes/No](../../../value-types.md#BOOLEAN)       | No       | Triggered by topic discovery.                                                                                                                                                                                                                        |
-| Sales type filter            | [Whole number](../../../value-types.md#INTEGER) | No       | The Sales Type filter options for search. ['Unknown' = 0, 'All' = 1, 'Collectibles' = 2, 'Premium' = 3, 'TimedOptions' = 4].                                                                                                                         |
-| Topics                       | [Text](../../../value-types.md#STRING)          | No       | The input topics format is split by ",". E.g "topics=cat,hat,red".                                                                                                                                                                                   |
-| Limit                        | [Whole number](../../../value-types.md#INTEGER) | No       | The number of results per request. Default: `10`.                                                                                                                                                                                                    |
-| Cursor                       | [Text](../../../value-types.md#STRING)          | No       | The paging cursor for the previous or next page.                                                                                                                                                                                                     |
-| Sort order                   | [Text](../../../value-types.md#STRING)          | No       | The order the results are sorted in. Allowed values: `Desc`. Default: `Desc`.                                                                                                                                                                        |
-
-**Outputs**
-
-| Name                                                             | Type                                                                                                                                                             | Details                                                                                                                                                    |
-| ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Keyword                                                          | [Text](../../../value-types.md#STRING)                                                                                                                           | Keyword used for search query. May be empty.                                                                                                               |
-| Elasticsearch debug info elasticsearch query                     | [Text](../../../value-types.md#STRING)                                                                                                                           | Gets or sets the nest query that resulted from the operation. May be empty.                                                                                |
-| Elasticsearch debug info is from cache                           | [Yes/No](../../../value-types.md#BOOLEAN)                                                                                                                        | Gets or sets if the results were returned from cache. May be empty.                                                                                        |
-| Elasticsearch debug info index name                              | [Text](../../../value-types.md#STRING)                                                                                                                           | Gets or sets the index name. May be empty.                                                                                                                 |
-| Elasticsearch debug info is terminated early                     | [Yes/No](../../../value-types.md#BOOLEAN)                                                                                                                        | Gets or sets if the query was Terminated Early. May be empty.                                                                                              |
-| Elasticsearch debug info is force termination enabled by request | [Yes/No](../../../value-types.md#BOOLEAN)                                                                                                                        | Gets or sets if Force Termination was Enabled in the Request. May be empty.                                                                                |
-| Elasticsearch debug info search result data source               | [Text](../../../value-types.md#STRING)                                                                                                                           | Gets or sets the search result data source. May be empty.                                                                                                  |
-| Elasticsearch debug info search result relevance score           | [Text](../../../value-types.md#STRING)                                                                                                                           | Gets or sets the search result relevance score. May be empty.                                                                                              |
-| Elasticsearch debug info search result engagement score          | [Text](../../../value-types.md#STRING)                                                                                                                           | Gets or sets the search result engagement score. May be empty.                                                                                             |
-| Previous page cursor                                             | [Text](../../../value-types.md#STRING)                                                                                                                           | Previous page cursor. May be empty.                                                                                                                        |
-| Next page cursor                                                 | [Text](../../../value-types.md#STRING)                                                                                                                           | Next page cursor. May be empty.                                                                                                                            |
-| Data                                                             | List of [Roblox catalog api catalog search detailed response item v2](../../../value-types.md#roblox-public-RobloxCatalogApiCatalogSearchDetailedResponseItemV2) | Data. May be empty.                                                                                                                                        |
-| Raw JSON                                                         | [Text](../../../value-types.md#STRING)                                                                                                                           | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### Get supported languages game v2 {#roblox-public-get-supported-languages-game-v2}
 
 Get the supported languages for a game.
 
-**Inputs**
-
-| Name    | Type                             | Required | Details             |
-| ------- | -------------------------------- | -------- | ------------------- |
-| Game id | [ID](../../../value-types.md#ID) | Yes      | The id of the game. |
-
-**Outputs**
-
-| Name     | Type                                                                                                                                                             | Details                                                                                                                                                    |
-| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Data     | List of [Roblox game internationalization api language with locales](../../../value-types.md#roblox-public-RobloxGameInternationalizationApiLanguageWithLocales) | Data. May be empty.                                                                                                                                        |
-| Raw JSON | [Text](../../../value-types.md#STRING)                                                                                                                           | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Get channel name for currently logged in user {#roblox-public-get-user-channel}
 
 Get channel name for currently logged in user Treat as a secret: do not post it in a channel.
-
-**Inputs**
-
-| Name        | Type                                   | Required | Details      |
-| ----------- | -------------------------------------- | -------- | ------------ |
-| Binary type | [Text](../../../value-types.md#STRING) | No       | Binary type. |
-
-**Outputs**
-
-| Name                    | Type                                            | Details                                                                                                                                                                                                                                                                                             |
-| ----------------------- | ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Channel name            | [Text](../../../value-types.md#STRING)          | Name of the channel. May be empty.                                                                                                                                                                                                                                                                  |
-| Channel assignment type | [Whole number](../../../value-types.md#INTEGER) | How the user was bound to the channel. If the user is not assigned to any channel, this is omitted. ['None' = 0, 'PerMille' = 1, 'BoundToPrivateChannel' = 2, 'BoundToPublicChannel' = 3, 'OptedInToBetaProgramWithPrivateChannel' = 4, 'OptedInToBetaProgramWithPublicChannel' = 5]. May be empty. |
-| Token                   | [Text](../../../value-types.md#STRING)          | JWT token. If the channel is not private, this is omitted. May be empty.                                                                                                                                                                                                                            |
-| Program name            | [Text](../../../value-types.md#STRING)          | The display name of the beta program. May be empty.                                                                                                                                                                                                                                                 |
-| Program id              | [Text](../../../value-types.md#STRING)          | The ID of the beta program. May be empty.                                                                                                                                                                                                                                                           |
-| Is flag only            | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether the channel is flag-only. A flag-only channel uses production binaries. If the channel is not flag-only, this is omitted. May be empty.                                                                                                                                                     |
-| Raw JSON                | [Text](../../../value-types.md#STRING)          | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty.                                                                                                                                          |
 
 ### List user favorite games {#roblox-public-list-user-favorite-games}
 
 Gets users favorite games.
 
-**Inputs**
-
-| Name          | Type                                            | Required | Details                                                                              |
-| ------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------ |
-| User id       | [ID](../../../value-types.md#ID)                | Yes      | The user Id.                                                                         |
-| Access filter | [Whole number](../../../value-types.md#INTEGER) | No       | Filtering option via access level. Default: `2`.                                     |
-| Limit         | [Whole number](../../../value-types.md#INTEGER) | No       | The number of results per request. Default: `10`.                                    |
-| Cursor        | [Text](../../../value-types.md#STRING)          | No       | The paging cursor for the previous or next page.                                     |
-| Sort order    | [Text](../../../value-types.md#STRING)          | No       | The order the results are sorted in. Allowed values: `Asc`, `Desc`. Default: `Desc`. |
-
-**Outputs**
-
-| Name                 | Type                                                                                                                                                      | Details                                                                                                                                                    |
-| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Previous page cursor | [Text](../../../value-types.md#STRING)                                                                                                                    | Previous page cursor. May be empty.                                                                                                                        |
-| Next page cursor     | [Text](../../../value-types.md#STRING)                                                                                                                    | Next page cursor. May be empty.                                                                                                                            |
-| Data                 | List of [Roblox web responses games game favorite response model](../../../value-types.md#roblox-public-RobloxWebResponsesGamesGameFavoriteResponseModel) | Data. May be empty.                                                                                                                                        |
-| Raw JSON             | [Text](../../../value-types.md#STRING)                                                                                                                    | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### List experiences of a user {#roblox-public-list-user-experiences}
 
 Lists the experiences a user made.
-
-**Inputs**
-
-| Name           | Type                                            | Required | Details                                                                                                                        |
-| -------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| Roblox user ID | [ID](../../../value-types.md#ID)                | Yes      | The number in the address of the Roblox profile of the user.                                                                   |
-| Who can see it | [Whole number](../../../value-types.md#INTEGER) | No       | 1 for experiences everyone can see, 2 for private ones, 4 for all. Empty: everyone can see. Default: `2`.                      |
-| How many       | [Whole number](../../../value-types.md#INTEGER) | No       | How many results per page. Roblox allows 10, 25, 50 or 100. Empty: 10. Default: `10`.                                          |
-| Next page      | [Text](../../../value-types.md#STRING)          | No       | The Next page output of the previous call. Empty: the first page.                                                              |
-| Sort order     | [Text](../../../value-types.md#STRING)          | No       | Asc for oldest or smallest first, Desc for newest or largest first. Empty: Asc. Allowed values: `Asc`, `Desc`. Default: `Asc`. |
-
-**Outputs**
-
-| Name          | Type                                                                                              | Details                                                                                                                                                    |
-| ------------- | ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Previous page | [Text](../../../value-types.md#STRING)                                                            | Pass this to the next call to go back one page. Empty on the first page. May be empty.                                                                     |
-| Next page     | [Text](../../../value-types.md#STRING)                                                            | Pass this to the next call to get the next page. Empty on the last page. May be empty.                                                                     |
-| Results       | List of [Experience](../../../value-types.md#roblox-public-RobloxWebResponsesGamesGameResponseV2) | The results of this page. May be empty.                                                                                                                    |
-| Raw JSON      | [Text](../../../value-types.md#STRING)                                                            | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### List inventory of a user {#roblox-public-list-user-inventory}
 
 Lists the assets of the kinds you name that a user owns, when the inventory is public.
 
-**Inputs**
-
-| Name                 | Type                                            | Required | Details                                                                                                                        |
-| -------------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| Roblox user ID       | [ID](../../../value-types.md#ID)                | Yes      | The number in the address of the Roblox profile of the user.                                                                   |
-| Asset types          | [Text](../../../value-types.md#STRING)          | Yes      | The kinds of assets as names, separated by commas, for example Hat,Shirt,Pants. Maximum length: 500 characters.                |
-| Hide rejected assets | [Yes/No](../../../value-types.md#BOOLEAN)       | No       | Whether assets Roblox rejected are left out. Empty: no. Default: No.                                                           |
-| Approved only        | [Yes/No](../../../value-types.md#BOOLEAN)       | No       | Whether only approved assets are listed. Empty: no. Default: No.                                                               |
-| How many             | [Whole number](../../../value-types.md#INTEGER) | No       | How many results per page. Roblox allows 10, 25, 50 or 100. Empty: 10. Default: `10`.                                          |
-| Next page            | [Text](../../../value-types.md#STRING)          | No       | The Next page output of the previous call. Empty: the first page.                                                              |
-| Sort order           | [Text](../../../value-types.md#STRING)          | No       | Asc for oldest or smallest first, Desc for newest or largest first. Empty: Asc. Allowed values: `Asc`, `Desc`. Default: `Asc`. |
-
-**Outputs**
-
-| Name          | Type                                                                                                  | Details                                                                                                                                                    |
-| ------------- | ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Previous page | [Text](../../../value-types.md#STRING)                                                                | Pass this to the next call to go back one page. Empty on the first page. May be empty.                                                                     |
-| Next page     | [Text](../../../value-types.md#STRING)                                                                | Pass this to the next call to get the next page. Empty on the last page. May be empty.                                                                     |
-| Results       | List of [Owned asset](../../../value-types.md#roblox-public-RobloxInventoryApiV2UserAssetItemModelV2) | The results of this page. May be empty.                                                                                                                    |
-| Raw JSON      | [Text](../../../value-types.md#STRING)                                                                | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### List inventory of a user by asset type {#roblox-public-list-user-inventory-by-type}
 
 Lists the assets of one kind a user owns, with the copy and serial number, when the inventory is public.
-
-**Inputs**
-
-| Name           | Type                                            | Required | Details                                                                                                                        |
-| -------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| Roblox user ID | [ID](../../../value-types.md#ID)                | Yes      | The number in the address of the Roblox profile of the user.                                                                   |
-| Asset type     | [ID](../../../value-types.md#ID)                | Yes      | The kind of asset as a number, for example 8 for hats or 11 for shirts.                                                        |
-| How many       | [Whole number](../../../value-types.md#INTEGER) | No       | How many results per page. Roblox allows 10, 25, 50 or 100. Empty: 10. Default: `10`.                                          |
-| Next page      | [Text](../../../value-types.md#STRING)          | No       | The Next page output of the previous call. Empty: the first page.                                                              |
-| Sort order     | [Text](../../../value-types.md#STRING)          | No       | Asc for oldest or smallest first, Desc for newest or largest first. Empty: Asc. Allowed values: `Asc`, `Desc`. Default: `Asc`. |
-
-**Outputs**
-
-| Name          | Type                                                                                                         | Details                                                                                                                                                    |
-| ------------- | ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Previous page | [Text](../../../value-types.md#STRING)                                                                       | Pass this to the next call to go back one page. Empty on the first page. May be empty.                                                                     |
-| Next page     | [Text](../../../value-types.md#STRING)                                                                       | Pass this to the next call to get the next page. Empty on the last page. May be empty.                                                                     |
-| Results       | List of [Owned asset copy](../../../value-types.md#roblox-public-RobloxInventoryApiModelsInventoryItemModel) | The results of this page. May be empty.                                                                                                                    |
-| Raw JSON      | [Text](../../../value-types.md#STRING)                                                                       | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
 
 ### List outfit details v3 {#roblox-public-list-outfit-details-v3}
 
 Please use GET v4/outfits/\{outfitId\}/details
 
-**Inputs**
-
-| Name                     | Type                                      | Required | Details                                                         |
-| ------------------------ | ----------------------------------------- | -------- | --------------------------------------------------------------- |
-| User outfit id           | [ID](../../../value-types.md#ID)          | Yes      | The user outfit id.                                             |
-| Roblox place id          | [ID](../../../value-types.md#ID)          | No       | Roblox place id.                                                |
-| Check asset availability | [Yes/No](../../../value-types.md#BOOLEAN) | No       | Whether to return assets with availability status. Default: No. |
-
-**Outputs**
-
-| Name                          | Type                                                                                                                             | Details                                                                                                                                                    |
-| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Id                            | [ID](../../../value-types.md#ID)                                                                                                 | The id. May be empty.                                                                                                                                      |
-| Name                          | [Text](../../../value-types.md#STRING)                                                                                           | The name. May be empty.                                                                                                                                    |
-| Assets                        | List of [Roblox api avatar models asset model v2](../../../value-types.md#roblox-public-RobloxApiAvatarModelsAssetModelV282067d) | A list of assetIds. May be empty.                                                                                                                          |
-| Body color3s head color3      | [Text](../../../value-types.md#STRING)                                                                                           | The RGB hex color for head color, e.g. #FFFFFF. May be empty.                                                                                              |
-| Body color3s torso color3     | [Text](../../../value-types.md#STRING)                                                                                           | The RGB hex color for torso color, e.g. #FFFFFF. May be empty.                                                                                             |
-| Body color3s right arm color3 | [Text](../../../value-types.md#STRING)                                                                                           | The RGB hex color for right arm color, e.g. #FFFFFF. May be empty.                                                                                         |
-| Body color3s left arm color3  | [Text](../../../value-types.md#STRING)                                                                                           | The RGB hex color for left arm color, e.g. #FFFFFF. May be empty.                                                                                          |
-| Body color3s right leg color3 | [Text](../../../value-types.md#STRING)                                                                                           | The RGB hex color for right leg color, e.g. #FFFFFF. May be empty.                                                                                         |
-| Body color3s left leg color3  | [Text](../../../value-types.md#STRING)                                                                                           | The RGB hex color for left leg color, e.g. #FFFFFF. May be empty.                                                                                          |
-| Scale height                  | [Decimal number](../../../value-types.md#FLOAT)                                                                                  | Scale height. May be empty.                                                                                                                                |
-| Scale width                   | [Decimal number](../../../value-types.md#FLOAT)                                                                                  | Scale width. May be empty.                                                                                                                                 |
-| Scale head                    | [Decimal number](../../../value-types.md#FLOAT)                                                                                  | Scale head. May be empty.                                                                                                                                  |
-| Scale depth                   | [Decimal number](../../../value-types.md#FLOAT)                                                                                  | Scale depth. May be empty.                                                                                                                                 |
-| Scale proportion              | [Decimal number](../../../value-types.md#FLOAT)                                                                                  | Scale proportion. May be empty.                                                                                                                            |
-| Scale body type               | [Decimal number](../../../value-types.md#FLOAT)                                                                                  | Scale body type. May be empty.                                                                                                                             |
-| Player avatar type            | [Text](../../../value-types.md#STRING)                                                                                           | The player avatar type - this can be R6 or R15. May be empty.                                                                                              |
-| Outfit type                   | [Text](../../../value-types.md#STRING)                                                                                           | The outfit type of the outfit. May be empty.                                                                                                               |
-| Is editable                   | [Yes/No](../../../value-types.md#BOOLEAN)                                                                                        | Whether the outfit can be edited by the user. May be empty.                                                                                                |
-| Universe id                   | [ID](../../../value-types.md#ID)                                                                                                 | The universe id of the outfit, empty when outfit is not created in-experience. May be empty.                                                               |
-| Moderation status             | [Text](../../../value-types.md#STRING)                                                                                           | The moderation status of the outfit, not applicable when outfit is created outside experience. May be empty.                                               |
-| Bundle id                     | [ID](../../../value-types.md#ID)                                                                                                 | The bundle ID, currently only returned for in-experience created outfits. May be empty.                                                                    |
-| Inventory type                | [Text](../../../value-types.md#STRING)                                                                                           | The inventory type of the outfit. May be empty.                                                                                                            |
-| Raw JSON                      | [Text](../../../value-types.md#STRING)                                                                                           | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### Get avatar user {#roblox-public-get-avatar-user}
 
 Returns an Roblox.Api.Avatar.Models.V4.AvatarDefinition containing an Roblox.Api.Avatar.Models.V4.AvatarModelV4 and Roblox.Api.Avatar.Models.V4.AvatarConfigurations. Behavior is aligned with the V2 GET v2/avatar/users/\{userId\}/avatar endpoint.
 
-**Inputs**
-
-| Name            | Type                                   | Required | Details                                                                                         |
-| --------------- | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------- |
-| User id         | [ID](../../../value-types.md#ID)       | Yes      | The target user id.                                                                             |
-| Selection types | [Text](../../../value-types.md#STRING) | Yes      | Selection types for the avatar data to return. Enter one value. Maximum length: 500 characters. |
-| Roblox place id | [ID](../../../value-types.md#ID)       | No       | Roblox place id.                                                                                |
-
-**Outputs**
-
-| Name                            | Type                                            | Details                                                                                                                                                    |
-| ------------------------------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Avatar model player avatar type | [Whole number](../../../value-types.md#INTEGER) | The avatar type. May be empty.                                                                                                                             |
-| Raw JSON                        | [Text](../../../value-types.md#STRING)          | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |
-
 ### List outfit details v4 {#roblox-public-list-outfit-details-v4}
 
 Returns an Roblox.Api.Avatar.Models.V4.OutfitDefinition containing an Roblox.Api.Avatar.Models.V4.OutfitModelV4 and background Roblox.Api.Avatar.Models.V4.OutfitConfigurations. Behavior is aligned with the V1/V3 GET v\{1|3\}/outfits/\{userOutfitId\}/details endpoints (authentication optional).
-
-**Inputs**
-
-| Name                     | Type                                      | Required | Details                                                                                         |
-| ------------------------ | ----------------------------------------- | -------- | ----------------------------------------------------------------------------------------------- |
-| Outfit id                | [Text](../../../value-types.md#STRING)    | Yes      | The outfit id.                                                                                  |
-| Selection types          | [Text](../../../value-types.md#STRING)    | No       | Selection types for the outfit data to return. Enter one value. Maximum length: 500 characters. |
-| Check asset availability | [Yes/No](../../../value-types.md#BOOLEAN) | No       | Whether to return assets with availability status. Default: No.                                 |
-| Roblox place id          | [ID](../../../value-types.md#ID)          | No       | Roblox place id.                                                                                |
-
-**Outputs**
-
-| Name                            | Type                                            | Details                                                                                                                                                    |
-| ------------------------------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Moderation status               | [Text](../../../value-types.md#STRING)          | The moderation status of the outfit, not applicable when outfit is created outside experience. May be empty.                                               |
-| Bundle id                       | [ID](../../../value-types.md#ID)                | The bundle ID, currently only returned for in-experience created outfits. May be empty.                                                                    |
-| Outfit model universe id        | [ID](../../../value-types.md#ID)                | The universe id of the outfit, empty when outfit is not created in-experience. May be empty.                                                               |
-| Outfit model inventory type     | [Text](../../../value-types.md#STRING)          | The inventory type of the outfit. May be empty.                                                                                                            |
-| Outfit model id                 | [Text](../../../value-types.md#STRING)          | The outfit id. May be empty.                                                                                                                               |
-| Outfit model name               | [Text](../../../value-types.md#STRING)          | The outfit name. May be empty.                                                                                                                             |
-| Outfit model is editable        | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether the outfit can be modified by the user. May be empty.                                                                                              |
-| Outfit model outfit type        | [Whole number](../../../value-types.md#INTEGER) | The type of the outfit. May be empty.                                                                                                                      |
-| Outfit model player avatar type | [Whole number](../../../value-types.md#INTEGER) | The player avatar type. May be empty.                                                                                                                      |
-| Raw JSON                        | [Text](../../../value-types.md#STRING)          | The whole answer as JSON text, for fields this action does not list. It is cut at 60000 characters, and a cut value is no longer valid JSON. May be empty. |

@@ -12,27 +12,3 @@ Read Tally forms, submissions and analytics, manage forms, webhooks and workspac
 ### Form submitted {#tally-form-response}
 
 Runs when someone submits a Tally form. Add this webhook's URL as a webhook of the form in Tally, or create it with Create Tally webhook, and enter the signing secret you chose in SCNX. The trigger gives you the answers as a list with option texts already resolved, and the whole delivery as JSON text for anything else.
-
-**Settings**
-
-| Name    | Type                                   | Required | Details                                                                                                   |
-| ------- | -------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------- |
-| Webhook | [Text](../../../value-types.md#STRING) | Yes      | The Tally webhook that starts this flow. Create it right here in the trigger. Length: 1 to 64 characters. |
-
-**Provided values**
-
-| Name          | Type                                                                 | Details                                                                                                                                                                                                            |
-| ------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Event ID      | [ID](../../../value-types.md#ID)                                     | The ID of this event. Use it to skip repeats. May be empty.                                                                                                                                                        |
-| Form ID       | [ID](../../../value-types.md#ID)                                     | The form that was submitted. May be empty.                                                                                                                                                                         |
-| Form name     | [Text](../../../value-types.md#STRING)                               | The name of the form. May be empty.                                                                                                                                                                                |
-| Submission ID | [ID](../../../value-types.md#ID)                                     | The ID of the submission. Use it with Get submission to read the submission later. May be empty.                                                                                                                   |
-| Respondent ID | [ID](../../../value-types.md#ID)                                     | The ID Tally gives the person who submitted. May be empty.                                                                                                                                                         |
-| Submitted at  | [Date and time](../../../value-types.md#DATETIME)                    | When the form was submitted. May be empty.                                                                                                                                                                         |
-| Preview link  | [URL](../../../value-types.md#URL)                                   | A link to view the submission. Anyone with the link can read it. May be empty.                                                                                                                                     |
-| PDF link      | [URL](../../../value-types.md#URL)                                   | A link to the submission as PDF. Anyone with the link can read it. May be empty.                                                                                                                                   |
-| Fields        | List of [Tally field](../../../value-types.md#tally-Field)           | The fields in this delivery with key, label and type. Use Answers for the values. May be empty.                                                                                                                    |
-| Answers       | List of [Tally answer](../../../value-types.md#tally-Answer)         | The answers as text, one entry per field. Choices show the option text, a matrix shows Row: Column, files show their link, and the single checkbox flags are left out. Empty fields have empty text. May be empty. |
-| Raw JSON      | [Text](../../../value-types.md#STRING)                               | The whole delivery data as JSON text, cut at 60000 characters with a marker. Parse it to reach anything not shown in the other outputs. May be empty.                                                              |
-| Event         | [Tally submission event](../../../value-types.md#tally-FormResponse) | Everything the service sent about this event. May be empty.                                                                                                                                                        |
-| Delivery ID   | [Text](../../../value-types.md#STRING)                               | A unique ID for this delivery. A delivery can arrive twice; store this ID to skip repeats.                                                                                                                         |

@@ -13,1528 +13,238 @@ Lies Mitglieder, Rollen, Logs, Schichten, Abwesenheiten, Bewerbungen, Abteilunge
 
 Liest den Melonly-Server, zu dem das Token gehört: Name, Eigentümer, verknüpften Discord-Server und Beitrittscode. Nutze es, um die Verbindung zu prüfen und die Server-ID zu bekommen. Gefunden zeigt, ob Melonly diesen Eintrag hat. Bei falsch sind alle anderen Felder leer.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                 |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-
-**Ausgaben**
-
-| Name              | Typ                                             | Details                                                                                                                                                                                                                                            |
-| ----------------- | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Gefunden          | [Ja/Nein](../../../value-types.md#BOOLEAN)      | Ob etwas gefunden wurde. Bei falsch sind alle anderen Felder leer.                                                                                                                                                                                 |
-| ID                | [ID](../../../value-types.md#ID)                | Die ID des Servers. Kann leer sein.                                                                                                                                                                                                                |
-| Name              | [Text](../../../value-types.md#STRING)          | Der Name des Servers. Kann leer sein.                                                                                                                                                                                                              |
-| Eigentümer-ID     | [ID](../../../value-types.md#ID)                | Die Melonly-Benutzer-ID des Eigentümers. Kann leer sein.                                                                                                                                                                                           |
-| Erstellt am       | [Ganzzahl](../../../value-types.md#INTEGER)     | Wann der Server erstellt wurde. Ein Unix-Zeitstempel. Melonly sagt nicht, ob er Sekunden oder Millisekunden zählt. Kann leer sein.                                                                                                                 |
-| Discord-Server-ID | [Discord-ID](../../../value-types.md#SNOWFLAKE) | Der mit diesem Melonly-Server verknüpfte Discord-Server. Kann leer sein.                                                                                                                                                                           |
-| Beitrittscode     | [Text](../../../value-types.md#STRING)          | Der Code, mit dem Leute dem Server beitreten. Kann leer sein.                                                                                                                                                                                      |
-| Roh-JSON          | [Text](../../../value-types.md#STRING)          | Die ganze Antwort als JSON-Text, damit du die Rollen des Servers lesen kannst. Bei 60000 Zeichen mit einer Markierung gekürzt; ein gekürzter Wert ist kein gültiges JSON mehr. Sehr große Zahlen können gerundet angezeigt werden. Kann leer sein. |
-
 ### Melonly-Mitglieder auflisten {#melonly-list-members}
 
 Listet die Mitglieder des Melonly-Servers auf, Seite für Seite. Die Mitglieds-ID benutzen die Aktionen für Schichten, Abwesenheiten und Logs.
-
-**Eingaben**
-
-| Name            | Typ                                         | Pflicht | Details                                                                                                                                                                                      |
-| --------------- | ------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung      | [Text](../../../value-types.md#STRING)      | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                      |
-| Seite           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Liste geholt wird. Melonly dokumentiert nicht, wo die Zählung beginnt, und auch nicht den Standardwert. Leer: nichts wird gesendet.                                         |
-| Seitengröße     | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Einträge eine Seite enthält. Melonly dokumentiert weder den Standardwert noch die maximale Seitengröße. Halte sie bei Bewerbungen und Antworten klein. Leer: nichts wird gesendet. |
-| Limit           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Eine Begrenzung, wie viele Einträge geholt werden. Melonly führt es neben Seitengröße auf, dokumentiert aber nicht, wie sich beide unterscheiden. Leer: nichts wird gesendet.                |
-| Sortieren nach  | [Text](../../../value-types.md#STRING)      | Nein    | Das Feld, nach dem sortiert wird. Melonly dokumentiert nicht die erlaubten Feldnamen. Leer: nichts wird gesendet.                                                                            |
-| Sortierrichtung | [Text](../../../value-types.md#STRING)      | Nein    | Die Sortierrichtung. Melonly dokumentiert nicht die erlaubten Werte. Leer: nichts wird gesendet.                                                                                             |
-
-**Ausgaben**
-
-| Name          | Typ                                                                  | Details                                                                                      |
-| ------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Mitglieder    | Liste von [Melonly-Mitglied](../../../value-types.md#melonly-Member) | Die Einträge dieser Seite. Felder ohne dokumentierte Form stehen im Roh-JSON jedes Eintrags. |
-| Seite         | [Ganzzahl](../../../value-types.md#INTEGER)                          | Die Seitennummer dieser Antwort. Kann leer sein.                                             |
-| Seitengröße   | [Ganzzahl](../../../value-types.md#INTEGER)                          | Wie viele Einträge eine Seite enthält. Kann leer sein.                                       |
-| Gesamt        | [Ganzzahl](../../../value-types.md#INTEGER)                          | Wie viele Einträge es insgesamt gibt. Kann leer sein.                                        |
-| Seiten gesamt | [Ganzzahl](../../../value-types.md#INTEGER)                          | Wie viele Seiten es insgesamt gibt. Kann leer sein.                                          |
 
 ### Melonly-Mitglied abrufen {#melonly-get-member}
 
 Liest ein Mitglied des Melonly-Servers anhand der Melonly-Mitglieds-ID. Gefunden zeigt, ob Melonly diesen Eintrag hat. Bei falsch sind alle anderen Felder leer.
 
-**Eingaben**
-
-| Name         | Typ                                    | Pflicht | Details                                                                                                 |
-| ------------ | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung   | [Text](../../../value-types.md#STRING) | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Mitglieds-ID | [ID](../../../value-types.md#ID)       | Ja      | Die Melonly-Mitglieds-ID, nicht die Discord-ID. Du bekommst sie mit Melonly-Mitglieder auflisten.       |
-
-**Ausgaben**
-
-| Name        | Typ                                         | Details                                                                                                                                                                                                                                              |
-| ----------- | ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Gefunden    | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob etwas gefunden wurde. Bei falsch sind alle anderen Felder leer.                                                                                                                                                                                   |
-| ID          | [ID](../../../value-types.md#ID)            | Die ID des Mitglieds. Kann leer sein.                                                                                                                                                                                                                |
-| Server-ID   | [ID](../../../value-types.md#ID)            | Der Melonly-Server, zu dem es gehört. Kann leer sein.                                                                                                                                                                                                |
-| Erstellt am | [Ganzzahl](../../../value-types.md#INTEGER) | Wann das Mitglied erstellt wurde. Ein Unix-Zeitstempel. Melonly sagt nicht, ob er Sekunden oder Millisekunden zählt. Kann leer sein.                                                                                                                 |
-| Roh-JSON    | [Text](../../../value-types.md#STRING)      | Die ganze Antwort als JSON-Text, damit du die Rollen des Mitglieds lesen kannst. Bei 60000 Zeichen mit einer Markierung gekürzt; ein gekürzter Wert ist kein gültiges JSON mehr. Sehr große Zahlen können gerundet angezeigt werden. Kann leer sein. |
-
 ### Melonly-Mitglied per Discord-ID abrufen {#melonly-get-member-by-discord}
 
 Liest das Mitglied des Melonly-Servers, das mit einem Discord-Benutzer verknüpft ist. Nutze es, um aus einem Discord-Benutzer die Melonly-Mitglieds-ID zu machen. Gefunden zeigt, ob Melonly diesen Eintrag hat. Bei falsch sind alle anderen Felder leer.
-
-**Eingaben**
-
-| Name       | Typ                                             | Pflicht | Details                                                                                                 |
-| ---------- | ----------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING)          | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Discord-ID | [Discord-ID](../../../value-types.md#SNOWFLAKE) | Ja      | Die Discord-ID der Person.                                                                              |
-
-**Ausgaben**
-
-| Name        | Typ                                         | Details                                                                                                                                                                                                                                              |
-| ----------- | ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Gefunden    | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob etwas gefunden wurde. Bei falsch sind alle anderen Felder leer.                                                                                                                                                                                   |
-| ID          | [ID](../../../value-types.md#ID)            | Die ID des Mitglieds. Kann leer sein.                                                                                                                                                                                                                |
-| Server-ID   | [ID](../../../value-types.md#ID)            | Der Melonly-Server, zu dem es gehört. Kann leer sein.                                                                                                                                                                                                |
-| Erstellt am | [Ganzzahl](../../../value-types.md#INTEGER) | Wann das Mitglied erstellt wurde. Ein Unix-Zeitstempel. Melonly sagt nicht, ob er Sekunden oder Millisekunden zählt. Kann leer sein.                                                                                                                 |
-| Roh-JSON    | [Text](../../../value-types.md#STRING)      | Die ganze Antwort als JSON-Text, damit du die Rollen des Mitglieds lesen kannst. Bei 60000 Zeichen mit einer Markierung gekürzt; ein gekürzter Wert ist kein gültiges JSON mehr. Sehr große Zahlen können gerundet angezeigt werden. Kann leer sein. |
 
 ### Discord-ID eines Melonly-Mitglieds abrufen {#melonly-get-member-discord-id}
 
 Liest die Discord-ID, die zu einer Melonly-Mitglieds-ID gehört. Gefunden zeigt, ob Melonly diesen Eintrag hat. Bei falsch sind alle anderen Felder leer.
 
-**Eingaben**
-
-| Name         | Typ                                    | Pflicht | Details                                                                                                 |
-| ------------ | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung   | [Text](../../../value-types.md#STRING) | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Mitglieds-ID | [ID](../../../value-types.md#ID)       | Ja      | Die Melonly-Mitglieds-ID, nicht die Discord-ID. Du bekommst sie mit Melonly-Mitglieder auflisten.       |
-
-**Ausgaben**
-
-| Name       | Typ                                             | Details                                                            |
-| ---------- | ----------------------------------------------- | ------------------------------------------------------------------ |
-| Gefunden   | [Ja/Nein](../../../value-types.md#BOOLEAN)      | Ob etwas gefunden wurde. Bei falsch sind alle anderen Felder leer. |
-| Discord-ID | [Discord-ID](../../../value-types.md#SNOWFLAKE) | Die Discord-ID der Person. Kann leer sein.                         |
-
 ### Melonly-Rollen auflisten {#melonly-list-roles}
 
 Listet die Rollen des Melonly-Servers mit ihren Berechtigungen und verknüpften Discord-Rollen auf.
-
-**Eingaben**
-
-| Name            | Typ                                         | Pflicht | Details                                                                                                                                                                                      |
-| --------------- | ------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung      | [Text](../../../value-types.md#STRING)      | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                      |
-| Seite           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Liste geholt wird. Melonly dokumentiert nicht, wo die Zählung beginnt, und auch nicht den Standardwert. Leer: nichts wird gesendet.                                         |
-| Seitengröße     | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Einträge eine Seite enthält. Melonly dokumentiert weder den Standardwert noch die maximale Seitengröße. Halte sie bei Bewerbungen und Antworten klein. Leer: nichts wird gesendet. |
-| Limit           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Eine Begrenzung, wie viele Einträge geholt werden. Melonly führt es neben Seitengröße auf, dokumentiert aber nicht, wie sich beide unterscheiden. Leer: nichts wird gesendet.                |
-| Sortieren nach  | [Text](../../../value-types.md#STRING)      | Nein    | Das Feld, nach dem sortiert wird. Melonly dokumentiert nicht die erlaubten Feldnamen. Leer: nichts wird gesendet.                                                                            |
-| Sortierrichtung | [Text](../../../value-types.md#STRING)      | Nein    | Die Sortierrichtung. Melonly dokumentiert nicht die erlaubten Werte. Leer: nichts wird gesendet.                                                                                             |
-
-**Ausgaben**
-
-| Name          | Typ                                                             | Details                                                                                      |
-| ------------- | --------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Rollen        | Liste von [Melonly-Rolle](../../../value-types.md#melonly-Role) | Die Einträge dieser Seite. Felder ohne dokumentierte Form stehen im Roh-JSON jedes Eintrags. |
-| Seite         | [Ganzzahl](../../../value-types.md#INTEGER)                     | Die Seitennummer dieser Antwort. Kann leer sein.                                             |
-| Seitengröße   | [Ganzzahl](../../../value-types.md#INTEGER)                     | Wie viele Einträge eine Seite enthält. Kann leer sein.                                       |
-| Gesamt        | [Ganzzahl](../../../value-types.md#INTEGER)                     | Wie viele Einträge es insgesamt gibt. Kann leer sein.                                        |
-| Seiten gesamt | [Ganzzahl](../../../value-types.md#INTEGER)                     | Wie viele Seiten es insgesamt gibt. Kann leer sein.                                          |
 
 ### Melonly-Rolle abrufen {#melonly-get-role}
 
 Liest eine Rolle des Melonly-Servers. Gefunden zeigt, ob Melonly diesen Eintrag hat. Bei falsch sind alle anderen Felder leer.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                 |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Rollen-ID  | [ID](../../../value-types.md#ID)       | Ja      | Die ID der Rolle. Du bekommst sie mit Melonly-Rollen auflisten.                                         |
-
-**Ausgaben**
-
-| Name              | Typ                                             | Details                                                                                                                                                                                                                                                     |
-| ----------------- | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Gefunden          | [Ja/Nein](../../../value-types.md#BOOLEAN)      | Ob etwas gefunden wurde. Bei falsch sind alle anderen Felder leer.                                                                                                                                                                                          |
-| ID                | [ID](../../../value-types.md#ID)                | Die ID der Rolle. Kann leer sein.                                                                                                                                                                                                                           |
-| Server-ID         | [ID](../../../value-types.md#ID)                | Der Melonly-Server, zu dem es gehört. Kann leer sein.                                                                                                                                                                                                       |
-| Name              | [Text](../../../value-types.md#STRING)          | Der Name der Rolle. Kann leer sein.                                                                                                                                                                                                                         |
-| Berechtigungen    | [Text](../../../value-types.md#STRING)          | Die Berechtigungen der Rolle, wie Melonly sie sendet (Text). Kann leer sein.                                                                                                                                                                                |
-| Farbe             | [Text](../../../value-types.md#STRING)          | Die Farbe, wie Melonly sie speichert. Kann leer sein.                                                                                                                                                                                                       |
-| Discord-Rollen-ID | [Discord-ID](../../../value-types.md#SNOWFLAKE) | Die damit verknüpfte Discord-Rolle. Kann leer sein.                                                                                                                                                                                                         |
-| Erstellt am       | [Ganzzahl](../../../value-types.md#INTEGER)     | Wann die Rolle erstellt wurde. Ein Unix-Zeitstempel. Melonly sagt nicht, ob er Sekunden oder Millisekunden zählt. Kann leer sein.                                                                                                                           |
-| Roh-JSON          | [Text](../../../value-types.md#STRING)          | Die ganze Antwort als JSON-Text, damit du die zusätzlichen Berechtigungen lesen kannst. Bei 60000 Zeichen mit einer Markierung gekürzt; ein gekürzter Wert ist kein gültiges JSON mehr. Sehr große Zahlen können gerundet angezeigt werden. Kann leer sein. |
-
 ### Melonly-Logs auflisten {#melonly-list-logs}
 
 Listet die Moderations-Logs des Melonly-Servers auf, Seite für Seite. Ein Log sagt, wer was mit welchem Spieler gemacht hat. Der Typ ist ein Zahlencode, den Melonly nicht erklärt.
-
-**Eingaben**
-
-| Name            | Typ                                         | Pflicht | Details                                                                                                                                                                                      |
-| --------------- | ------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung      | [Text](../../../value-types.md#STRING)      | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                      |
-| Seite           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Liste geholt wird. Melonly dokumentiert nicht, wo die Zählung beginnt, und auch nicht den Standardwert. Leer: nichts wird gesendet.                                         |
-| Seitengröße     | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Einträge eine Seite enthält. Melonly dokumentiert weder den Standardwert noch die maximale Seitengröße. Halte sie bei Bewerbungen und Antworten klein. Leer: nichts wird gesendet. |
-| Limit           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Eine Begrenzung, wie viele Einträge geholt werden. Melonly führt es neben Seitengröße auf, dokumentiert aber nicht, wie sich beide unterscheiden. Leer: nichts wird gesendet.                |
-| Sortieren nach  | [Text](../../../value-types.md#STRING)      | Nein    | Das Feld, nach dem sortiert wird. Melonly dokumentiert nicht die erlaubten Feldnamen. Leer: nichts wird gesendet.                                                                            |
-| Sortierrichtung | [Text](../../../value-types.md#STRING)      | Nein    | Die Sortierrichtung. Melonly dokumentiert nicht die erlaubten Werte. Leer: nichts wird gesendet.                                                                                             |
-
-**Ausgaben**
-
-| Name          | Typ                                                          | Details                                                                                      |
-| ------------- | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
-| Logs          | Liste von [Melonly-Log](../../../value-types.md#melonly-Log) | Die Einträge dieser Seite. Felder ohne dokumentierte Form stehen im Roh-JSON jedes Eintrags. |
-| Seite         | [Ganzzahl](../../../value-types.md#INTEGER)                  | Die Seitennummer dieser Antwort. Kann leer sein.                                             |
-| Seitengröße   | [Ganzzahl](../../../value-types.md#INTEGER)                  | Wie viele Einträge eine Seite enthält. Kann leer sein.                                       |
-| Gesamt        | [Ganzzahl](../../../value-types.md#INTEGER)                  | Wie viele Einträge es insgesamt gibt. Kann leer sein.                                        |
-| Seiten gesamt | [Ganzzahl](../../../value-types.md#INTEGER)                  | Wie viele Seiten es insgesamt gibt. Kann leer sein.                                          |
 
 ### Melonly-Log abrufen {#melonly-get-log}
 
 Liest einen Moderations-Log des Melonly-Servers. Gefunden zeigt, ob Melonly diesen Eintrag hat. Bei falsch sind alle anderen Felder leer.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                 |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Log-ID     | [ID](../../../value-types.md#ID)       | Ja      | Die ID des Logs. Du bekommst sie mit Melonly-Logs auflisten.                                            |
-
-**Ausgaben**
-
-| Name              | Typ                                         | Details                                                                                                                                                                                                                                                                  |
-| ----------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Gefunden          | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob etwas gefunden wurde. Bei falsch sind alle anderen Felder leer.                                                                                                                                                                                                       |
-| ID                | [ID](../../../value-types.md#ID)            | Die ID des Logs. Kann leer sein.                                                                                                                                                                                                                                         |
-| Server-ID         | [ID](../../../value-types.md#ID)            | Der Melonly-Server, zu dem es gehört. Kann leer sein.                                                                                                                                                                                                                    |
-| Erstellt von      | [ID](../../../value-types.md#ID)            | Die ID des Teammitglieds, das den Log geschrieben hat. Kann leer sein.                                                                                                                                                                                                   |
-| Benutzername      | [Text](../../../value-types.md#STRING)      | Der Name des Spielers, um den es im Log geht. Kann leer sein.                                                                                                                                                                                                            |
-| Text              | [Text](../../../value-types.md#STRING)      | Der Text des Logs. Kann leer sein.                                                                                                                                                                                                                                       |
-| Typ               | [Ganzzahl](../../../value-types.md#INTEGER) | Der Typ des Logs. Ein Zahlencode. Melonly dokumentiert nicht, was die Zahlen bedeuten. Kann leer sein.                                                                                                                                                                   |
-| Erstellt am       | [Ganzzahl](../../../value-types.md#INTEGER) | Wann der Log erstellt wurde. Ein Unix-Zeitstempel. Melonly sagt nicht, ob er Sekunden oder Millisekunden zählt. Kann leer sein.                                                                                                                                          |
-| Beschreibung      | [Text](../../../value-types.md#STRING)      | Eine zusätzliche Beschreibung, wenn es eine gibt. Kann leer sein.                                                                                                                                                                                                        |
-| Roblox-ID         | [ID](../../../value-types.md#ID)            | Die Roblox-Benutzer-ID des Spielers, wenn bekannt. Kann leer sein.                                                                                                                                                                                                       |
-| Typ-ID            | [ID](../../../value-types.md#ID)            | Die ID des Log-Typs, wenn es einen gibt. Kann leer sein.                                                                                                                                                                                                                 |
-| Temporärer Bann   | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob der Log ein temporärer Bann ist. Kann leer sein.                                                                                                                                                                                                                      |
-| Entbannung am     | [Ganzzahl](../../../value-types.md#INTEGER) | Wann ein temporärer Bann endet. Ein Unix-Zeitstempel. Melonly sagt nicht, ob er Sekunden oder Millisekunden zählt. Kann leer sein.                                                                                                                                       |
-| Abgelaufen        | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob der Log abgelaufen ist. Kann leer sein.                                                                                                                                                                                                                               |
-| Abgelaufen am     | [Ganzzahl](../../../value-types.md#INTEGER) | Wann der Log abgelaufen ist. Ein Unix-Zeitstempel. Melonly sagt nicht, ob er Sekunden oder Millisekunden zählt. Kann leer sein.                                                                                                                                          |
-| Abgelaufen durch  | [ID](../../../value-types.md#ID)            | Wer den Log hat ablaufen lassen. Kann leer sein.                                                                                                                                                                                                                         |
-| Versteckt         | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob der Log versteckt ist. Kann leer sein.                                                                                                                                                                                                                                |
-| Versteckt von     | [ID](../../../value-types.md#ID)            | Wer den Log versteckt hat. Kann leer sein.                                                                                                                                                                                                                               |
-| Abgeschlossen von | [ID](../../../value-types.md#ID)            | Wer den Log abgeschlossen hat. Kann leer sein.                                                                                                                                                                                                                           |
-| Abgelehnt von     | [ID](../../../value-types.md#ID)            | Wer den Log abgelehnt hat. Kann leer sein.                                                                                                                                                                                                                               |
-| Roh-JSON          | [Text](../../../value-types.md#STRING)      | Die ganze Antwort als JSON-Text, damit du den Beweis und die Bearbeitungsinformationen lesen kannst. Bei 60000 Zeichen mit einer Markierung gekürzt; ein gekürzter Wert ist kein gültiges JSON mehr. Sehr große Zahlen können gerundet angezeigt werden. Kann leer sein. |
-
 ### Melonly-Logs nach Teammitglied auflisten {#melonly-list-logs-by-staff}
 
 Listet die Logs auf, die ein Teammitglied des Melonly-Servers geschrieben hat, Seite für Seite.
-
-**Eingaben**
-
-| Name            | Typ                                         | Pflicht | Details                                                                                                                                                                                      |
-| --------------- | ------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung      | [Text](../../../value-types.md#STRING)      | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                      |
-| Teammitglied-ID | [ID](../../../value-types.md#ID)            | Ja      | Die ID des Teammitglieds, der Wert Erstellt von eines Logs.                                                                                                                                  |
-| Seite           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Liste geholt wird. Melonly dokumentiert nicht, wo die Zählung beginnt, und auch nicht den Standardwert. Leer: nichts wird gesendet.                                         |
-| Seitengröße     | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Einträge eine Seite enthält. Melonly dokumentiert weder den Standardwert noch die maximale Seitengröße. Halte sie bei Bewerbungen und Antworten klein. Leer: nichts wird gesendet. |
-| Limit           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Eine Begrenzung, wie viele Einträge geholt werden. Melonly führt es neben Seitengröße auf, dokumentiert aber nicht, wie sich beide unterscheiden. Leer: nichts wird gesendet.                |
-| Sortieren nach  | [Text](../../../value-types.md#STRING)      | Nein    | Das Feld, nach dem sortiert wird. Melonly dokumentiert nicht die erlaubten Feldnamen. Leer: nichts wird gesendet.                                                                            |
-| Sortierrichtung | [Text](../../../value-types.md#STRING)      | Nein    | Die Sortierrichtung. Melonly dokumentiert nicht die erlaubten Werte. Leer: nichts wird gesendet.                                                                                             |
-
-**Ausgaben**
-
-| Name          | Typ                                                          | Details                                                                                      |
-| ------------- | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
-| Logs          | Liste von [Melonly-Log](../../../value-types.md#melonly-Log) | Die Einträge dieser Seite. Felder ohne dokumentierte Form stehen im Roh-JSON jedes Eintrags. |
-| Seite         | [Ganzzahl](../../../value-types.md#INTEGER)                  | Die Seitennummer dieser Antwort. Kann leer sein.                                             |
-| Seitengröße   | [Ganzzahl](../../../value-types.md#INTEGER)                  | Wie viele Einträge eine Seite enthält. Kann leer sein.                                       |
-| Gesamt        | [Ganzzahl](../../../value-types.md#INTEGER)                  | Wie viele Einträge es insgesamt gibt. Kann leer sein.                                        |
-| Seiten gesamt | [Ganzzahl](../../../value-types.md#INTEGER)                  | Wie viele Seiten es insgesamt gibt. Kann leer sein.                                          |
 
 ### Melonly-Logs nach Benutzername auflisten {#melonly-list-logs-by-username}
 
 Listet die Logs zu einem Spieler des Melonly-Servers anhand des im Log gespeicherten Namens auf, Seite für Seite. Nutze es, um die Vorgeschichte eines Spielers zu sehen.
 
-**Eingaben**
-
-| Name            | Typ                                         | Pflicht | Details                                                                                                                                                                                      |
-| --------------- | ------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung      | [Text](../../../value-types.md#STRING)      | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                      |
-| Benutzername    | [Text](../../../value-types.md#STRING)      | Ja      | Der Name des Spielers, um den es in den Logs geht, zum Beispiel der Roblox-Name.                                                                                                             |
-| Seite           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Liste geholt wird. Melonly dokumentiert nicht, wo die Zählung beginnt, und auch nicht den Standardwert. Leer: nichts wird gesendet.                                         |
-| Seitengröße     | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Einträge eine Seite enthält. Melonly dokumentiert weder den Standardwert noch die maximale Seitengröße. Halte sie bei Bewerbungen und Antworten klein. Leer: nichts wird gesendet. |
-| Limit           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Eine Begrenzung, wie viele Einträge geholt werden. Melonly führt es neben Seitengröße auf, dokumentiert aber nicht, wie sich beide unterscheiden. Leer: nichts wird gesendet.                |
-| Sortieren nach  | [Text](../../../value-types.md#STRING)      | Nein    | Das Feld, nach dem sortiert wird. Melonly dokumentiert nicht die erlaubten Feldnamen. Leer: nichts wird gesendet.                                                                            |
-| Sortierrichtung | [Text](../../../value-types.md#STRING)      | Nein    | Die Sortierrichtung. Melonly dokumentiert nicht die erlaubten Werte. Leer: nichts wird gesendet.                                                                                             |
-
-**Ausgaben**
-
-| Name          | Typ                                                          | Details                                                                                      |
-| ------------- | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
-| Logs          | Liste von [Melonly-Log](../../../value-types.md#melonly-Log) | Die Einträge dieser Seite. Felder ohne dokumentierte Form stehen im Roh-JSON jedes Eintrags. |
-| Seite         | [Ganzzahl](../../../value-types.md#INTEGER)                  | Die Seitennummer dieser Antwort. Kann leer sein.                                             |
-| Seitengröße   | [Ganzzahl](../../../value-types.md#INTEGER)                  | Wie viele Einträge eine Seite enthält. Kann leer sein.                                       |
-| Gesamt        | [Ganzzahl](../../../value-types.md#INTEGER)                  | Wie viele Einträge es insgesamt gibt. Kann leer sein.                                        |
-| Seiten gesamt | [Ganzzahl](../../../value-types.md#INTEGER)                  | Wie viele Seiten es insgesamt gibt. Kann leer sein.                                          |
-
 ### Melonly-Schichten auflisten {#melonly-list-shifts}
 
 Listet die Schichten des Melonly-Servers auf, Seite für Seite. Eine Schicht ohne Endzeit läuft noch.
-
-**Eingaben**
-
-| Name            | Typ                                         | Pflicht | Details                                                                                                                                                                                      |
-| --------------- | ------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung      | [Text](../../../value-types.md#STRING)      | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                      |
-| Seite           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Liste geholt wird. Melonly dokumentiert nicht, wo die Zählung beginnt, und auch nicht den Standardwert. Leer: nichts wird gesendet.                                         |
-| Seitengröße     | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Einträge eine Seite enthält. Melonly dokumentiert weder den Standardwert noch die maximale Seitengröße. Halte sie bei Bewerbungen und Antworten klein. Leer: nichts wird gesendet. |
-| Limit           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Eine Begrenzung, wie viele Einträge geholt werden. Melonly führt es neben Seitengröße auf, dokumentiert aber nicht, wie sich beide unterscheiden. Leer: nichts wird gesendet.                |
-| Sortieren nach  | [Text](../../../value-types.md#STRING)      | Nein    | Das Feld, nach dem sortiert wird. Melonly dokumentiert nicht die erlaubten Feldnamen. Leer: nichts wird gesendet.                                                                            |
-| Sortierrichtung | [Text](../../../value-types.md#STRING)      | Nein    | Die Sortierrichtung. Melonly dokumentiert nicht die erlaubten Werte. Leer: nichts wird gesendet.                                                                                             |
-
-**Ausgaben**
-
-| Name          | Typ                                                                | Details                                                                                      |
-| ------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
-| Schichten     | Liste von [Melonly-Schicht](../../../value-types.md#melonly-Shift) | Die Einträge dieser Seite. Felder ohne dokumentierte Form stehen im Roh-JSON jedes Eintrags. |
-| Seite         | [Ganzzahl](../../../value-types.md#INTEGER)                        | Die Seitennummer dieser Antwort. Kann leer sein.                                             |
-| Seitengröße   | [Ganzzahl](../../../value-types.md#INTEGER)                        | Wie viele Einträge eine Seite enthält. Kann leer sein.                                       |
-| Gesamt        | [Ganzzahl](../../../value-types.md#INTEGER)                        | Wie viele Einträge es insgesamt gibt. Kann leer sein.                                        |
-| Seiten gesamt | [Ganzzahl](../../../value-types.md#INTEGER)                        | Wie viele Seiten es insgesamt gibt. Kann leer sein.                                          |
 
 ### Melonly-Schicht abrufen {#melonly-get-shift}
 
 Liest eine Schicht des Melonly-Servers. Gefunden zeigt, ob Melonly diesen Eintrag hat. Bei falsch sind alle anderen Felder leer.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                 |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Schicht-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID der Schicht. Du bekommst sie mit Melonly-Schichten auflisten.                                    |
-
-**Ausgaben**
-
-| Name                | Typ                                         | Details                                                                                                                                                                                                                                      |
-| ------------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Gefunden            | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob etwas gefunden wurde. Bei falsch sind alle anderen Felder leer.                                                                                                                                                                           |
-| ID                  | [ID](../../../value-types.md#ID)            | Die ID der Schicht. Kann leer sein.                                                                                                                                                                                                          |
-| Server-ID           | [ID](../../../value-types.md#ID)            | Der Melonly-Server, zu dem es gehört. Kann leer sein.                                                                                                                                                                                        |
-| Mitglieds-ID        | [ID](../../../value-types.md#ID)            | Das Mitglied, das die Schicht gearbeitet hat. Kann leer sein.                                                                                                                                                                                |
-| Welle               | [Ganzzahl](../../../value-types.md#INTEGER) | Die Welle der Schicht, eine Zahl. Kann leer sein.                                                                                                                                                                                            |
-| Erstellt am         | [Ganzzahl](../../../value-types.md#INTEGER) | Wann die Schicht erstellt wurde. Ein Unix-Zeitstempel. Melonly sagt nicht, ob er Sekunden oder Millisekunden zählt. Kann leer sein.                                                                                                          |
-| Beendet am          | [Ganzzahl](../../../value-types.md#INTEGER) | Wann die Schicht beendet wurde. Leer, solange sie läuft. Ein Unix-Zeitstempel. Melonly sagt nicht, ob er Sekunden oder Millisekunden zählt. Kann leer sein.                                                                                  |
-| Beendet von         | [ID](../../../value-types.md#ID)            | Wer die Schicht beendet hat. Kann leer sein.                                                                                                                                                                                                 |
-| Typ                 | [Text](../../../value-types.md#STRING)      | Der Typ der Schicht. Kann leer sein.                                                                                                                                                                                                         |
-| Automatisch beendet | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob die Schicht automatisch beendet wird. Kann leer sein.                                                                                                                                                                                     |
-| Roh-JSON            | [Text](../../../value-types.md#STRING)      | Die ganze Antwort als JSON-Text, damit du die Pausenzeiten lesen kannst. Bei 60000 Zeichen mit einer Markierung gekürzt; ein gekürzter Wert ist kein gültiges JSON mehr. Sehr große Zahlen können gerundet angezeigt werden. Kann leer sein. |
-
 ### Melonly-Schichten eines Mitglieds auflisten {#melonly-list-member-shifts}
 
 Listet die Schichten eines Mitglieds des Melonly-Servers auf, Seite für Seite.
-
-**Eingaben**
-
-| Name            | Typ                                         | Pflicht | Details                                                                                                                                                                                      |
-| --------------- | ------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung      | [Text](../../../value-types.md#STRING)      | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                      |
-| Mitglieds-ID    | [ID](../../../value-types.md#ID)            | Ja      | Die Melonly-Mitglieds-ID, nicht die Discord-ID. Du bekommst sie mit Melonly-Mitglieder auflisten.                                                                                            |
-| Seite           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Liste geholt wird. Melonly dokumentiert nicht, wo die Zählung beginnt, und auch nicht den Standardwert. Leer: nichts wird gesendet.                                         |
-| Seitengröße     | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Einträge eine Seite enthält. Melonly dokumentiert weder den Standardwert noch die maximale Seitengröße. Halte sie bei Bewerbungen und Antworten klein. Leer: nichts wird gesendet. |
-| Limit           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Eine Begrenzung, wie viele Einträge geholt werden. Melonly führt es neben Seitengröße auf, dokumentiert aber nicht, wie sich beide unterscheiden. Leer: nichts wird gesendet.                |
-| Sortieren nach  | [Text](../../../value-types.md#STRING)      | Nein    | Das Feld, nach dem sortiert wird. Melonly dokumentiert nicht die erlaubten Feldnamen. Leer: nichts wird gesendet.                                                                            |
-| Sortierrichtung | [Text](../../../value-types.md#STRING)      | Nein    | Die Sortierrichtung. Melonly dokumentiert nicht die erlaubten Werte. Leer: nichts wird gesendet.                                                                                             |
-
-**Ausgaben**
-
-| Name          | Typ                                                                | Details                                                                                      |
-| ------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
-| Schichten     | Liste von [Melonly-Schicht](../../../value-types.md#melonly-Shift) | Die Einträge dieser Seite. Felder ohne dokumentierte Form stehen im Roh-JSON jedes Eintrags. |
-| Seite         | [Ganzzahl](../../../value-types.md#INTEGER)                        | Die Seitennummer dieser Antwort. Kann leer sein.                                             |
-| Seitengröße   | [Ganzzahl](../../../value-types.md#INTEGER)                        | Wie viele Einträge eine Seite enthält. Kann leer sein.                                       |
-| Gesamt        | [Ganzzahl](../../../value-types.md#INTEGER)                        | Wie viele Einträge es insgesamt gibt. Kann leer sein.                                        |
-| Seiten gesamt | [Ganzzahl](../../../value-types.md#INTEGER)                        | Wie viele Seiten es insgesamt gibt. Kann leer sein.                                          |
 
 ### Melonly-Abwesenheiten auflisten {#melonly-list-loas}
 
 Listet die Abwesenheiten des Melonly-Servers auf, Seite für Seite. Der Status ist ein Zahlencode, den Melonly nicht erklärt.
 
-**Eingaben**
-
-| Name            | Typ                                         | Pflicht | Details                                                                                                                                                                                      |
-| --------------- | ------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung      | [Text](../../../value-types.md#STRING)      | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                      |
-| Seite           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Liste geholt wird. Melonly dokumentiert nicht, wo die Zählung beginnt, und auch nicht den Standardwert. Leer: nichts wird gesendet.                                         |
-| Seitengröße     | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Einträge eine Seite enthält. Melonly dokumentiert weder den Standardwert noch die maximale Seitengröße. Halte sie bei Bewerbungen und Antworten klein. Leer: nichts wird gesendet. |
-| Limit           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Eine Begrenzung, wie viele Einträge geholt werden. Melonly führt es neben Seitengröße auf, dokumentiert aber nicht, wie sich beide unterscheiden. Leer: nichts wird gesendet.                |
-| Sortieren nach  | [Text](../../../value-types.md#STRING)      | Nein    | Das Feld, nach dem sortiert wird. Melonly dokumentiert nicht die erlaubten Feldnamen. Leer: nichts wird gesendet.                                                                            |
-| Sortierrichtung | [Text](../../../value-types.md#STRING)      | Nein    | Die Sortierrichtung. Melonly dokumentiert nicht die erlaubten Werte. Leer: nichts wird gesendet.                                                                                             |
-
-**Ausgaben**
-
-| Name          | Typ                                                                  | Details                                                                                      |
-| ------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Abwesenheiten | Liste von [Melonly-Abwesenheit](../../../value-types.md#melonly-Loa) | Die Einträge dieser Seite. Felder ohne dokumentierte Form stehen im Roh-JSON jedes Eintrags. |
-| Seite         | [Ganzzahl](../../../value-types.md#INTEGER)                          | Die Seitennummer dieser Antwort. Kann leer sein.                                             |
-| Seitengröße   | [Ganzzahl](../../../value-types.md#INTEGER)                          | Wie viele Einträge eine Seite enthält. Kann leer sein.                                       |
-| Gesamt        | [Ganzzahl](../../../value-types.md#INTEGER)                          | Wie viele Einträge es insgesamt gibt. Kann leer sein.                                        |
-| Seiten gesamt | [Ganzzahl](../../../value-types.md#INTEGER)                          | Wie viele Seiten es insgesamt gibt. Kann leer sein.                                          |
-
 ### Melonly-Abwesenheit abrufen {#melonly-get-loa}
 
 Liest eine Abwesenheit des Melonly-Servers. Gefunden zeigt, ob Melonly diesen Eintrag hat. Bei falsch sind alle anderen Felder leer.
-
-**Eingaben**
-
-| Name            | Typ                                    | Pflicht | Details                                                                                                 |
-| --------------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung      | [Text](../../../value-types.md#STRING) | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Abwesenheits-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID der Abwesenheit. Du bekommst sie mit Melonly-Abwesenheiten auflisten.                            |
-
-**Ausgaben**
-
-| Name               | Typ                                         | Details                                                                                                                                                                                                                                                                          |
-| ------------------ | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Gefunden           | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob etwas gefunden wurde. Bei falsch sind alle anderen Felder leer.                                                                                                                                                                                                               |
-| ID                 | [ID](../../../value-types.md#ID)            | Die ID der Abwesenheit. Kann leer sein.                                                                                                                                                                                                                                          |
-| Server-ID          | [ID](../../../value-types.md#ID)            | Der Melonly-Server, zu dem es gehört. Kann leer sein.                                                                                                                                                                                                                            |
-| Mitglieds-ID       | [ID](../../../value-types.md#ID)            | Das Mitglied, das die Abwesenheit beantragt hat. Kann leer sein.                                                                                                                                                                                                                 |
-| Status             | [Ganzzahl](../../../value-types.md#INTEGER) | Der Status der Abwesenheit. Ein Zahlencode. Melonly dokumentiert nicht, was die Zahlen bedeuten. Kann leer sein.                                                                                                                                                                 |
-| Startart           | [Ganzzahl](../../../value-types.md#INTEGER) | Wie die Abwesenheit beginnt. Ein Zahlencode. Melonly dokumentiert nicht, was die Zahlen bedeuten. Kann leer sein.                                                                                                                                                                |
-| Erstellt am        | [Ganzzahl](../../../value-types.md#INTEGER) | Wann der Antrag erstellt wurde. Ein Unix-Zeitstempel. Melonly sagt nicht, ob er Sekunden oder Millisekunden zählt. Kann leer sein.                                                                                                                                               |
-| Grund              | [Text](../../../value-types.md#STRING)      | Der Grund für die Abwesenheit. Kann leer sein.                                                                                                                                                                                                                                   |
-| Beginn geplant für | [Ganzzahl](../../../value-types.md#INTEGER) | Wann die Abwesenheit beginnen soll. Ein Unix-Zeitstempel. Melonly sagt nicht, ob er Sekunden oder Millisekunden zählt. Kann leer sein.                                                                                                                                           |
-| Ende geplant für   | [Ganzzahl](../../../value-types.md#INTEGER) | Wann die Abwesenheit enden soll. Ein Unix-Zeitstempel. Melonly sagt nicht, ob er Sekunden oder Millisekunden zählt. Kann leer sein.                                                                                                                                              |
-| Begonnen am        | [Ganzzahl](../../../value-types.md#INTEGER) | Wann die Abwesenheit tatsächlich begonnen hat. Ein Unix-Zeitstempel. Melonly sagt nicht, ob er Sekunden oder Millisekunden zählt. Kann leer sein.                                                                                                                                |
-| Beendet am         | [Ganzzahl](../../../value-types.md#INTEGER) | Wann die Abwesenheit tatsächlich geendet hat. Ein Unix-Zeitstempel. Melonly sagt nicht, ob er Sekunden oder Millisekunden zählt. Kann leer sein.                                                                                                                                 |
-| Beendet von        | [ID](../../../value-types.md#ID)            | Wer die Abwesenheit beendet hat. Kann leer sein.                                                                                                                                                                                                                                 |
-| Abgelaufen am      | [Ganzzahl](../../../value-types.md#INTEGER) | Wann die Abwesenheit abgelaufen ist. Ein Unix-Zeitstempel. Melonly sagt nicht, ob er Sekunden oder Millisekunden zählt. Kann leer sein.                                                                                                                                          |
-| Abgebrochen am     | [Ganzzahl](../../../value-types.md#INTEGER) | Wann die Abwesenheit abgebrochen wurde. Ein Unix-Zeitstempel. Melonly sagt nicht, ob er Sekunden oder Millisekunden zählt. Kann leer sein.                                                                                                                                       |
-| Geprüft am         | [Ganzzahl](../../../value-types.md#INTEGER) | Wann der Antrag geprüft wurde. Ein Unix-Zeitstempel. Melonly sagt nicht, ob er Sekunden oder Millisekunden zählt. Kann leer sein.                                                                                                                                                |
-| Geprüft von        | [ID](../../../value-types.md#ID)            | Wer den Antrag geprüft hat. Kann leer sein.                                                                                                                                                                                                                                      |
-| Ablehnungsgrund    | [Text](../../../value-types.md#STRING)      | Warum der Antrag abgelehnt wurde. Kann leer sein.                                                                                                                                                                                                                                |
-| Roh-JSON           | [Text](../../../value-types.md#STRING)      | Die ganze Antwort als JSON-Text, damit du die Verlängerungsanfragen und den Begründungsverlauf lesen kannst. Bei 60000 Zeichen mit einer Markierung gekürzt; ein gekürzter Wert ist kein gültiges JSON mehr. Sehr große Zahlen können gerundet angezeigt werden. Kann leer sein. |
 
 ### Melonly-Abwesenheiten eines Mitglieds auflisten {#melonly-list-member-loas}
 
 Listet die Abwesenheiten eines Mitglieds des Melonly-Servers auf, Seite für Seite.
 
-**Eingaben**
-
-| Name            | Typ                                         | Pflicht | Details                                                                                                                                                                                      |
-| --------------- | ------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung      | [Text](../../../value-types.md#STRING)      | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                      |
-| Mitglieds-ID    | [ID](../../../value-types.md#ID)            | Ja      | Die Melonly-Mitglieds-ID, nicht die Discord-ID. Du bekommst sie mit Melonly-Mitglieder auflisten.                                                                                            |
-| Seite           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Liste geholt wird. Melonly dokumentiert nicht, wo die Zählung beginnt, und auch nicht den Standardwert. Leer: nichts wird gesendet.                                         |
-| Seitengröße     | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Einträge eine Seite enthält. Melonly dokumentiert weder den Standardwert noch die maximale Seitengröße. Halte sie bei Bewerbungen und Antworten klein. Leer: nichts wird gesendet. |
-| Limit           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Eine Begrenzung, wie viele Einträge geholt werden. Melonly führt es neben Seitengröße auf, dokumentiert aber nicht, wie sich beide unterscheiden. Leer: nichts wird gesendet.                |
-| Sortieren nach  | [Text](../../../value-types.md#STRING)      | Nein    | Das Feld, nach dem sortiert wird. Melonly dokumentiert nicht die erlaubten Feldnamen. Leer: nichts wird gesendet.                                                                            |
-| Sortierrichtung | [Text](../../../value-types.md#STRING)      | Nein    | Die Sortierrichtung. Melonly dokumentiert nicht die erlaubten Werte. Leer: nichts wird gesendet.                                                                                             |
-
-**Ausgaben**
-
-| Name          | Typ                                                                  | Details                                                                                      |
-| ------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Abwesenheiten | Liste von [Melonly-Abwesenheit](../../../value-types.md#melonly-Loa) | Die Einträge dieser Seite. Felder ohne dokumentierte Form stehen im Roh-JSON jedes Eintrags. |
-| Seite         | [Ganzzahl](../../../value-types.md#INTEGER)                          | Die Seitennummer dieser Antwort. Kann leer sein.                                             |
-| Seitengröße   | [Ganzzahl](../../../value-types.md#INTEGER)                          | Wie viele Einträge eine Seite enthält. Kann leer sein.                                       |
-| Gesamt        | [Ganzzahl](../../../value-types.md#INTEGER)                          | Wie viele Einträge es insgesamt gibt. Kann leer sein.                                        |
-| Seiten gesamt | [Ganzzahl](../../../value-types.md#INTEGER)                          | Wie viele Seiten es insgesamt gibt. Kann leer sein.                                          |
-
 ### Melonly-Beitrittsanfragen auflisten {#melonly-list-join-requests}
 
 Listet die Anfragen auf, dem Melonly-Server beizutreten, Seite für Seite.
-
-**Eingaben**
-
-| Name            | Typ                                         | Pflicht | Details                                                                                                                                                                                      |
-| --------------- | ------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung      | [Text](../../../value-types.md#STRING)      | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                      |
-| Seite           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Liste geholt wird. Melonly dokumentiert nicht, wo die Zählung beginnt, und auch nicht den Standardwert. Leer: nichts wird gesendet.                                         |
-| Seitengröße     | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Einträge eine Seite enthält. Melonly dokumentiert weder den Standardwert noch die maximale Seitengröße. Halte sie bei Bewerbungen und Antworten klein. Leer: nichts wird gesendet. |
-| Limit           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Eine Begrenzung, wie viele Einträge geholt werden. Melonly führt es neben Seitengröße auf, dokumentiert aber nicht, wie sich beide unterscheiden. Leer: nichts wird gesendet.                |
-| Sortieren nach  | [Text](../../../value-types.md#STRING)      | Nein    | Das Feld, nach dem sortiert wird. Melonly dokumentiert nicht die erlaubten Feldnamen. Leer: nichts wird gesendet.                                                                            |
-| Sortierrichtung | [Text](../../../value-types.md#STRING)      | Nein    | Die Sortierrichtung. Melonly dokumentiert nicht die erlaubten Werte. Leer: nichts wird gesendet.                                                                                             |
-
-**Ausgaben**
-
-| Name              | Typ                                                                               | Details                                                                                      |
-| ----------------- | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Beitrittsanfragen | Liste von [Melonly-Beitrittsanfrage](../../../value-types.md#melonly-JoinRequest) | Die Einträge dieser Seite. Felder ohne dokumentierte Form stehen im Roh-JSON jedes Eintrags. |
-| Seite             | [Ganzzahl](../../../value-types.md#INTEGER)                                       | Die Seitennummer dieser Antwort. Kann leer sein.                                             |
-| Seitengröße       | [Ganzzahl](../../../value-types.md#INTEGER)                                       | Wie viele Einträge eine Seite enthält. Kann leer sein.                                       |
-| Gesamt            | [Ganzzahl](../../../value-types.md#INTEGER)                                       | Wie viele Einträge es insgesamt gibt. Kann leer sein.                                        |
-| Seiten gesamt     | [Ganzzahl](../../../value-types.md#INTEGER)                                       | Wie viele Seiten es insgesamt gibt. Kann leer sein.                                          |
 
 ### Melonly-Beitrittsanfrage abrufen {#melonly-get-join-request}
 
 Liest die Anfrage eines Benutzers, dem Melonly-Server beizutreten. Gefunden zeigt, ob Melonly diesen Eintrag hat. Bei falsch sind alle anderen Felder leer.
 
-**Eingaben**
-
-| Name        | Typ                                    | Pflicht | Details                                                                                                 |
-| ----------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung  | [Text](../../../value-types.md#STRING) | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Benutzer-ID | [ID](../../../value-types.md#ID)       | Ja      | Die Melonly-Benutzer-ID. Melonly sagt nicht, ob sie mit der Discord-ID übereinstimmt.                   |
-
-**Ausgaben**
-
-| Name          | Typ                                         | Details                                                                                                                             |
-| ------------- | ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Gefunden      | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob etwas gefunden wurde. Bei falsch sind alle anderen Felder leer.                                                                  |
-| Server-ID     | [ID](../../../value-types.md#ID)            | Der Melonly-Server, dem die Person beitreten möchte. Kann leer sein.                                                                |
-| Benutzer-ID   | [ID](../../../value-types.md#ID)            | Die Melonly-Benutzer-ID der Person. Kann leer sein.                                                                                 |
-| Beitrittscode | [Text](../../../value-types.md#STRING)      | Der Beitrittscode, den die Person genutzt hat. Kann leer sein.                                                                      |
-| Erstellt am   | [Ganzzahl](../../../value-types.md#INTEGER) | Wann die Anfrage erstellt wurde. Ein Unix-Zeitstempel. Melonly sagt nicht, ob er Sekunden oder Millisekunden zählt. Kann leer sein. |
-
 ### Melonly-Audit-Ereignisse auflisten {#melonly-list-audit-logs}
 
 Listet die Ereignisse des Audit-Logs des Melonly-Servers auf, Seite für Seite.
-
-**Eingaben**
-
-| Name            | Typ                                         | Pflicht | Details                                                                                                                                                                                      |
-| --------------- | ------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung      | [Text](../../../value-types.md#STRING)      | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                      |
-| Seite           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Liste geholt wird. Melonly dokumentiert nicht, wo die Zählung beginnt, und auch nicht den Standardwert. Leer: nichts wird gesendet.                                         |
-| Seitengröße     | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Einträge eine Seite enthält. Melonly dokumentiert weder den Standardwert noch die maximale Seitengröße. Halte sie bei Bewerbungen und Antworten klein. Leer: nichts wird gesendet. |
-| Limit           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Eine Begrenzung, wie viele Einträge geholt werden. Melonly führt es neben Seitengröße auf, dokumentiert aber nicht, wie sich beide unterscheiden. Leer: nichts wird gesendet.                |
-| Sortieren nach  | [Text](../../../value-types.md#STRING)      | Nein    | Das Feld, nach dem sortiert wird. Melonly dokumentiert nicht die erlaubten Feldnamen. Leer: nichts wird gesendet.                                                                            |
-| Sortierrichtung | [Text](../../../value-types.md#STRING)      | Nein    | Die Sortierrichtung. Melonly dokumentiert nicht die erlaubten Werte. Leer: nichts wird gesendet.                                                                                             |
-
-**Ausgaben**
-
-| Name             | Typ                                                                               | Details                                                                                      |
-| ---------------- | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Audit-Ereignisse | Liste von [Melonly-Audit-Ereignis](../../../value-types.md#melonly-AuditLogEvent) | Die Einträge dieser Seite. Felder ohne dokumentierte Form stehen im Roh-JSON jedes Eintrags. |
-| Seite            | [Ganzzahl](../../../value-types.md#INTEGER)                                       | Die Seitennummer dieser Antwort. Kann leer sein.                                             |
-| Seitengröße      | [Ganzzahl](../../../value-types.md#INTEGER)                                       | Wie viele Einträge eine Seite enthält. Kann leer sein.                                       |
-| Gesamt           | [Ganzzahl](../../../value-types.md#INTEGER)                                       | Wie viele Einträge es insgesamt gibt. Kann leer sein.                                        |
-| Seiten gesamt    | [Ganzzahl](../../../value-types.md#INTEGER)                                       | Wie viele Seiten es insgesamt gibt. Kann leer sein.                                          |
 
 ### Melonly-Bewerbungen auflisten {#melonly-list-applications}
 
 Listet die Bewerbungsformulare des Melonly-Servers auf, einschließlich Bannanträgen, Seite für Seite. Die Einträge sind wegen der Fragen groß: Halte die Seitengröße klein.
 
-**Eingaben**
-
-| Name            | Typ                                         | Pflicht | Details                                                                                                                                                                                      |
-| --------------- | ------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung      | [Text](../../../value-types.md#STRING)      | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                      |
-| Seite           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Liste geholt wird. Melonly dokumentiert nicht, wo die Zählung beginnt, und auch nicht den Standardwert. Leer: nichts wird gesendet.                                         |
-| Seitengröße     | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Einträge eine Seite enthält. Melonly dokumentiert weder den Standardwert noch die maximale Seitengröße. Halte sie bei Bewerbungen und Antworten klein. Leer: nichts wird gesendet. |
-| Limit           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Eine Begrenzung, wie viele Einträge geholt werden. Melonly führt es neben Seitengröße auf, dokumentiert aber nicht, wie sich beide unterscheiden. Leer: nichts wird gesendet.                |
-| Sortieren nach  | [Text](../../../value-types.md#STRING)      | Nein    | Das Feld, nach dem sortiert wird. Melonly dokumentiert nicht die erlaubten Feldnamen. Leer: nichts wird gesendet.                                                                            |
-| Sortierrichtung | [Text](../../../value-types.md#STRING)      | Nein    | Die Sortierrichtung. Melonly dokumentiert nicht die erlaubten Werte. Leer: nichts wird gesendet.                                                                                             |
-
-**Ausgaben**
-
-| Name          | Typ                                                                        | Details                                                                                      |
-| ------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Bewerbungen   | Liste von [Melonly-Bewerbung](../../../value-types.md#melonly-Application) | Die Einträge dieser Seite. Felder ohne dokumentierte Form stehen im Roh-JSON jedes Eintrags. |
-| Seite         | [Ganzzahl](../../../value-types.md#INTEGER)                                | Die Seitennummer dieser Antwort. Kann leer sein.                                             |
-| Seitengröße   | [Ganzzahl](../../../value-types.md#INTEGER)                                | Wie viele Einträge eine Seite enthält. Kann leer sein.                                       |
-| Gesamt        | [Ganzzahl](../../../value-types.md#INTEGER)                                | Wie viele Einträge es insgesamt gibt. Kann leer sein.                                        |
-| Seiten gesamt | [Ganzzahl](../../../value-types.md#INTEGER)                                | Wie viele Seiten es insgesamt gibt. Kann leer sein.                                          |
-
 ### Melonly-Bewerbung abrufen {#melonly-get-application}
 
 Liest ein Bewerbungsformular des Melonly-Servers. Die Fragen und die Abschnitte stehen im Roh-JSON. Gefunden zeigt, ob Melonly diesen Eintrag hat. Bei falsch sind alle anderen Felder leer.
-
-**Eingaben**
-
-| Name          | Typ                                    | Pflicht | Details                                                                                                 |
-| ------------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung    | [Text](../../../value-types.md#STRING) | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Bewerbungs-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID der Bewerbung. Du bekommst sie mit Melonly-Bewerbungen auflisten.                                |
-
-**Ausgaben**
-
-| Name                         | Typ                                         | Details                                                                                                                                                                                                                                                                              |
-| ---------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Gefunden                     | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob etwas gefunden wurde. Bei falsch sind alle anderen Felder leer.                                                                                                                                                                                                                   |
-| ID                           | [ID](../../../value-types.md#ID)            | Die ID der Bewerbung. Kann leer sein.                                                                                                                                                                                                                                                |
-| Server-ID                    | [ID](../../../value-types.md#ID)            | Der Melonly-Server, zu dem es gehört. Kann leer sein.                                                                                                                                                                                                                                |
-| Titel                        | [Text](../../../value-types.md#STRING)      | Der Titel der Bewerbung. Kann leer sein.                                                                                                                                                                                                                                             |
-| Beschreibung                 | [Text](../../../value-types.md#STRING)      | Die Beschreibung der Bewerbung. Kann leer sein.                                                                                                                                                                                                                                      |
-| Bannantrag                   | [Ganzzahl](../../../value-types.md#INTEGER) | Ob und wie die Bewerbung ein Bannantrag ist. Ein Zahlencode. Melonly dokumentiert nicht, was die Zahlen bedeuten. Kann leer sein.                                                                                                                                                    |
-| Bannantrag-Hinweis           | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob der Bannantrag-Hinweis angezeigt wird. Kann leer sein.                                                                                                                                                                                                                            |
-| Nimmt Antworten an           | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob sich noch Leute bewerben können. Kann leer sein.                                                                                                                                                                                                                                  |
-| Erstellt am                  | [Ganzzahl](../../../value-types.md#INTEGER) | Wann die Bewerbung erstellt wurde. Ein Unix-Zeitstempel. Melonly sagt nicht, ob er Sekunden oder Millisekunden zählt. Kann leer sein.                                                                                                                                                |
-| Zuletzt geändert             | [Ganzzahl](../../../value-types.md#INTEGER) | Wann die Bewerbung zuletzt geändert wurde. Ein Unix-Zeitstempel. Melonly sagt nicht, ob er Sekunden oder Millisekunden zählt. Kann leer sein.                                                                                                                                        |
-| Typ                          | [Ganzzahl](../../../value-types.md#INTEGER) | Der Typ der Bewerbung. Ein Zahlencode. Melonly dokumentiert nicht, was die Zahlen bedeuten. Kann leer sein.                                                                                                                                                                          |
-| Kurzname                     | [Text](../../../value-types.md#STRING)      | Der Kurzname, der im Link steht. Kann leer sein.                                                                                                                                                                                                                                     |
-| Farbe                        | [Text](../../../value-types.md#STRING)      | Die Farbe der Bewerbung. Kann leer sein.                                                                                                                                                                                                                                             |
-| Wartezeit                    | [Ganzzahl](../../../value-types.md#INTEGER) | Die Wartezeit vor einer neuen Bewerbung. Melonly dokumentiert die Einheit nicht. Kann leer sein.                                                                                                                                                                                     |
-| Erlaubt mehrere Einsendungen | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob eine Person sich mehr als einmal bewerben kann. Kann leer sein.                                                                                                                                                                                                                   |
-| Quiz                         | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob die Bewerbung ein Quiz ist. Kann leer sein.                                                                                                                                                                                                                                       |
-| Ergebnis-Kanal-ID            | [ID](../../../value-types.md#ID)            | Der Discord-Kanal für die Ergebnisse. Kann leer sein.                                                                                                                                                                                                                                |
-| Ereignis-Kanal-ID            | [ID](../../../value-types.md#ID)            | Der Discord-Kanal für Ereignisse. Kann leer sein.                                                                                                                                                                                                                                    |
-| Roblox-Gruppen-ID            | [ID](../../../value-types.md#ID)            | Die mit der Bewerbung verknüpfte Roblox-Gruppe. Kann leer sein.                                                                                                                                                                                                                      |
-| Nachricht bei Schließung     | [Text](../../../value-types.md#STRING)      | Die Nachricht, die bei geschlossener Bewerbung angezeigt wird. Kann leer sein.                                                                                                                                                                                                       |
-| Einsendungsnachricht         | [Text](../../../value-types.md#STRING)      | Die Nachricht, die nach dem Absenden angezeigt wird. Kann leer sein.                                                                                                                                                                                                                 |
-| Roh-JSON                     | [Text](../../../value-types.md#STRING)      | Die ganze Antwort als JSON-Text, damit du die Fragen, die Abschnitte und die übrigen Einstellungen lesen kannst. Bei 60000 Zeichen mit einer Markierung gekürzt; ein gekürzter Wert ist kein gültiges JSON mehr. Sehr große Zahlen können gerundet angezeigt werden. Kann leer sein. |
 
 ### Melonly-Bewerbungsantworten auflisten {#melonly-list-application-responses}
 
 Listet die Antworten auf, die Leute auf eine Bewerbung gesendet haben, Seite für Seite. Die Antworten selbst stehen im Roh-JSON jedes Eintrags.
 
-**Eingaben**
-
-| Name            | Typ                                         | Pflicht | Details                                                                                                                                                                                      |
-| --------------- | ------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung      | [Text](../../../value-types.md#STRING)      | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                      |
-| Bewerbungs-ID   | [ID](../../../value-types.md#ID)            | Ja      | Die ID der Bewerbung. Du bekommst sie mit Melonly-Bewerbungen auflisten.                                                                                                                     |
-| Seite           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Liste geholt wird. Melonly dokumentiert nicht, wo die Zählung beginnt, und auch nicht den Standardwert. Leer: nichts wird gesendet.                                         |
-| Seitengröße     | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Einträge eine Seite enthält. Melonly dokumentiert weder den Standardwert noch die maximale Seitengröße. Halte sie bei Bewerbungen und Antworten klein. Leer: nichts wird gesendet. |
-| Limit           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Eine Begrenzung, wie viele Einträge geholt werden. Melonly führt es neben Seitengröße auf, dokumentiert aber nicht, wie sich beide unterscheiden. Leer: nichts wird gesendet.                |
-| Sortieren nach  | [Text](../../../value-types.md#STRING)      | Nein    | Das Feld, nach dem sortiert wird. Melonly dokumentiert nicht die erlaubten Feldnamen. Leer: nichts wird gesendet.                                                                            |
-| Sortierrichtung | [Text](../../../value-types.md#STRING)      | Nein    | Die Sortierrichtung. Melonly dokumentiert nicht die erlaubten Werte. Leer: nichts wird gesendet.                                                                                             |
-
-**Ausgaben**
-
-| Name          | Typ                                                                                        | Details                                                                                      |
-| ------------- | ------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
-| Antworten     | Liste von [Melonly-Bewerbungsantwort](../../../value-types.md#melonly-ApplicationResponse) | Die Einträge dieser Seite. Felder ohne dokumentierte Form stehen im Roh-JSON jedes Eintrags. |
-| Seite         | [Ganzzahl](../../../value-types.md#INTEGER)                                                | Die Seitennummer dieser Antwort. Kann leer sein.                                             |
-| Seitengröße   | [Ganzzahl](../../../value-types.md#INTEGER)                                                | Wie viele Einträge eine Seite enthält. Kann leer sein.                                       |
-| Gesamt        | [Ganzzahl](../../../value-types.md#INTEGER)                                                | Wie viele Einträge es insgesamt gibt. Kann leer sein.                                        |
-| Seiten gesamt | [Ganzzahl](../../../value-types.md#INTEGER)                                                | Wie viele Seiten es insgesamt gibt. Kann leer sein.                                          |
-
 ### Melonly-Bewerbungsantworten eines Benutzers auflisten {#melonly-list-user-application-responses}
 
 Listet alle Bewerbungsantworten auf, die ein Benutzer gesendet hat, Seite für Seite.
-
-**Eingaben**
-
-| Name            | Typ                                         | Pflicht | Details                                                                                                                                                                                      |
-| --------------- | ------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung      | [Text](../../../value-types.md#STRING)      | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                      |
-| Benutzer-ID     | [ID](../../../value-types.md#ID)            | Ja      | Die Melonly-Benutzer-ID. Melonly sagt nicht, ob sie mit der Discord-ID übereinstimmt.                                                                                                        |
-| Seite           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Liste geholt wird. Melonly dokumentiert nicht, wo die Zählung beginnt, und auch nicht den Standardwert. Leer: nichts wird gesendet.                                         |
-| Seitengröße     | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Einträge eine Seite enthält. Melonly dokumentiert weder den Standardwert noch die maximale Seitengröße. Halte sie bei Bewerbungen und Antworten klein. Leer: nichts wird gesendet. |
-| Limit           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Eine Begrenzung, wie viele Einträge geholt werden. Melonly führt es neben Seitengröße auf, dokumentiert aber nicht, wie sich beide unterscheiden. Leer: nichts wird gesendet.                |
-| Sortieren nach  | [Text](../../../value-types.md#STRING)      | Nein    | Das Feld, nach dem sortiert wird. Melonly dokumentiert nicht die erlaubten Feldnamen. Leer: nichts wird gesendet.                                                                            |
-| Sortierrichtung | [Text](../../../value-types.md#STRING)      | Nein    | Die Sortierrichtung. Melonly dokumentiert nicht die erlaubten Werte. Leer: nichts wird gesendet.                                                                                             |
-
-**Ausgaben**
-
-| Name          | Typ                                                                                        | Details                                                                                      |
-| ------------- | ------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
-| Antworten     | Liste von [Melonly-Bewerbungsantwort](../../../value-types.md#melonly-ApplicationResponse) | Die Einträge dieser Seite. Felder ohne dokumentierte Form stehen im Roh-JSON jedes Eintrags. |
-| Seite         | [Ganzzahl](../../../value-types.md#INTEGER)                                                | Die Seitennummer dieser Antwort. Kann leer sein.                                             |
-| Seitengröße   | [Ganzzahl](../../../value-types.md#INTEGER)                                                | Wie viele Einträge eine Seite enthält. Kann leer sein.                                       |
-| Gesamt        | [Ganzzahl](../../../value-types.md#INTEGER)                                                | Wie viele Einträge es insgesamt gibt. Kann leer sein.                                        |
-| Seiten gesamt | [Ganzzahl](../../../value-types.md#INTEGER)                                                | Wie viele Seiten es insgesamt gibt. Kann leer sein.                                          |
 
 ### Melonly-Abteilungen auflisten {#melonly-list-departments}
 
 Listet die Abteilungen des Melonly-Servers auf. Die API antwortet mit 404, wenn die Abteilungsfunktion für den Server nicht verfügbar ist, was hier ein Fehler ist.
 
-**Eingaben**
-
-| Name            | Typ                                         | Pflicht | Details                                                                                                                                                                                      |
-| --------------- | ------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung      | [Text](../../../value-types.md#STRING)      | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                      |
-| Seite           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Liste geholt wird. Melonly dokumentiert nicht, wo die Zählung beginnt, und auch nicht den Standardwert. Leer: nichts wird gesendet.                                         |
-| Seitengröße     | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Einträge eine Seite enthält. Melonly dokumentiert weder den Standardwert noch die maximale Seitengröße. Halte sie bei Bewerbungen und Antworten klein. Leer: nichts wird gesendet. |
-| Limit           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Eine Begrenzung, wie viele Einträge geholt werden. Melonly führt es neben Seitengröße auf, dokumentiert aber nicht, wie sich beide unterscheiden. Leer: nichts wird gesendet.                |
-| Sortieren nach  | [Text](../../../value-types.md#STRING)      | Nein    | Das Feld, nach dem sortiert wird. Melonly dokumentiert nicht die erlaubten Feldnamen. Leer: nichts wird gesendet.                                                                            |
-| Sortierrichtung | [Text](../../../value-types.md#STRING)      | Nein    | Die Sortierrichtung. Melonly dokumentiert nicht die erlaubten Werte. Leer: nichts wird gesendet.                                                                                             |
-
-**Ausgaben**
-
-| Name          | Typ                                                                       | Details                                                                                      |
-| ------------- | ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Abteilungen   | Liste von [Melonly-Abteilung](../../../value-types.md#melonly-Department) | Die Einträge dieser Seite. Felder ohne dokumentierte Form stehen im Roh-JSON jedes Eintrags. |
-| Seite         | [Ganzzahl](../../../value-types.md#INTEGER)                               | Die Seitennummer dieser Antwort. Kann leer sein.                                             |
-| Seitengröße   | [Ganzzahl](../../../value-types.md#INTEGER)                               | Wie viele Einträge eine Seite enthält. Kann leer sein.                                       |
-| Gesamt        | [Ganzzahl](../../../value-types.md#INTEGER)                               | Wie viele Einträge es insgesamt gibt. Kann leer sein.                                        |
-| Seiten gesamt | [Ganzzahl](../../../value-types.md#INTEGER)                               | Wie viele Seiten es insgesamt gibt. Kann leer sein.                                          |
-
 ### Melonly-Abteilung abrufen {#melonly-get-department}
 
 Liest eine Abteilung des Melonly-Servers. Gefunden zeigt, ob Melonly diesen Eintrag hat. Bei falsch sind alle anderen Felder leer.
-
-**Eingaben**
-
-| Name          | Typ                                    | Pflicht | Details                                                                                                 |
-| ------------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung    | [Text](../../../value-types.md#STRING) | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Abteilungs-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID der Abteilung. Du bekommst sie mit Melonly-Abteilungen auflisten.                                |
-
-**Ausgaben**
-
-| Name              | Typ                                             | Details                                                                                                     |
-| ----------------- | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| Gefunden          | [Ja/Nein](../../../value-types.md#BOOLEAN)      | Ob etwas gefunden wurde. Bei falsch sind alle anderen Felder leer.                                          |
-| ID                | [ID](../../../value-types.md#ID)                | Die ID der Abteilung. Kann leer sein.                                                                       |
-| Server-ID         | [ID](../../../value-types.md#ID)                | Der Melonly-Server, zu dem es gehört. Kann leer sein.                                                       |
-| Name              | [Text](../../../value-types.md#STRING)          | Der Name der Abteilung. Kann leer sein.                                                                     |
-| Symbol            | [Text](../../../value-types.md#STRING)          | Das Symbol der Abteilung. Kann leer sein.                                                                   |
-| Aktiviert         | [Ja/Nein](../../../value-types.md#BOOLEAN)      | Ob die Abteilung eingeschaltet ist. Kann leer sein.                                                         |
-| Discord-Server-ID | [Discord-ID](../../../value-types.md#SNOWFLAKE) | Der Discord-Server der Abteilung. Kann leer sein.                                                           |
-| Beitrittscode     | [Text](../../../value-types.md#STRING)          | Der Code, mit dem Leute der Abteilung beitreten. Kann leer sein.                                            |
-| Typ               | [Ganzzahl](../../../value-types.md#INTEGER)     | Der Typ der Abteilung. Ein Zahlencode. Melonly dokumentiert nicht, was die Zahlen bedeuten. Kann leer sein. |
 
 ### Melonly-Abteilungs-Audit-Ereignisse auflisten {#melonly-list-department-audit-logs}
 
 Listet die Audit-Ereignisse einer Abteilung auf, Seite für Seite.
 
-**Eingaben**
-
-| Name            | Typ                                         | Pflicht | Details                                                                                                                                                                                      |
-| --------------- | ------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung      | [Text](../../../value-types.md#STRING)      | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                      |
-| Abteilungs-ID   | [ID](../../../value-types.md#ID)            | Ja      | Die ID der Abteilung. Du bekommst sie mit Melonly-Abteilungen auflisten.                                                                                                                     |
-| Seite           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Liste geholt wird. Melonly dokumentiert nicht, wo die Zählung beginnt, und auch nicht den Standardwert. Leer: nichts wird gesendet.                                         |
-| Seitengröße     | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Einträge eine Seite enthält. Melonly dokumentiert weder den Standardwert noch die maximale Seitengröße. Halte sie bei Bewerbungen und Antworten klein. Leer: nichts wird gesendet. |
-| Limit           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Eine Begrenzung, wie viele Einträge geholt werden. Melonly führt es neben Seitengröße auf, dokumentiert aber nicht, wie sich beide unterscheiden. Leer: nichts wird gesendet.                |
-| Sortieren nach  | [Text](../../../value-types.md#STRING)      | Nein    | Das Feld, nach dem sortiert wird. Melonly dokumentiert nicht die erlaubten Feldnamen. Leer: nichts wird gesendet.                                                                            |
-| Sortierrichtung | [Text](../../../value-types.md#STRING)      | Nein    | Die Sortierrichtung. Melonly dokumentiert nicht die erlaubten Werte. Leer: nichts wird gesendet.                                                                                             |
-
-**Ausgaben**
-
-| Name             | Typ                                                                               | Details                                                                                      |
-| ---------------- | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Audit-Ereignisse | Liste von [Melonly-Audit-Ereignis](../../../value-types.md#melonly-AuditLogEvent) | Die Einträge dieser Seite. Felder ohne dokumentierte Form stehen im Roh-JSON jedes Eintrags. |
-| Seite            | [Ganzzahl](../../../value-types.md#INTEGER)                                       | Die Seitennummer dieser Antwort. Kann leer sein.                                             |
-| Seitengröße      | [Ganzzahl](../../../value-types.md#INTEGER)                                       | Wie viele Einträge eine Seite enthält. Kann leer sein.                                       |
-| Gesamt           | [Ganzzahl](../../../value-types.md#INTEGER)                                       | Wie viele Einträge es insgesamt gibt. Kann leer sein.                                        |
-| Seiten gesamt    | [Ganzzahl](../../../value-types.md#INTEGER)                                       | Wie viele Seiten es insgesamt gibt. Kann leer sein.                                          |
-
 ### Melonly-Abteilungs-Beitrittsanfragen auflisten {#melonly-list-department-join-requests}
 
 Listet die Anfragen auf, einer Abteilung beizutreten, Seite für Seite.
-
-**Eingaben**
-
-| Name            | Typ                                         | Pflicht | Details                                                                                                                                                                                      |
-| --------------- | ------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung      | [Text](../../../value-types.md#STRING)      | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                      |
-| Abteilungs-ID   | [ID](../../../value-types.md#ID)            | Ja      | Die ID der Abteilung. Du bekommst sie mit Melonly-Abteilungen auflisten.                                                                                                                     |
-| Seite           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Liste geholt wird. Melonly dokumentiert nicht, wo die Zählung beginnt, und auch nicht den Standardwert. Leer: nichts wird gesendet.                                         |
-| Seitengröße     | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Einträge eine Seite enthält. Melonly dokumentiert weder den Standardwert noch die maximale Seitengröße. Halte sie bei Bewerbungen und Antworten klein. Leer: nichts wird gesendet. |
-| Limit           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Eine Begrenzung, wie viele Einträge geholt werden. Melonly führt es neben Seitengröße auf, dokumentiert aber nicht, wie sich beide unterscheiden. Leer: nichts wird gesendet.                |
-| Sortieren nach  | [Text](../../../value-types.md#STRING)      | Nein    | Das Feld, nach dem sortiert wird. Melonly dokumentiert nicht die erlaubten Feldnamen. Leer: nichts wird gesendet.                                                                            |
-| Sortierrichtung | [Text](../../../value-types.md#STRING)      | Nein    | Die Sortierrichtung. Melonly dokumentiert nicht die erlaubten Werte. Leer: nichts wird gesendet.                                                                                             |
-
-**Ausgaben**
-
-| Name              | Typ                                                                               | Details                                                                                      |
-| ----------------- | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Beitrittsanfragen | Liste von [Melonly-Beitrittsanfrage](../../../value-types.md#melonly-JoinRequest) | Die Einträge dieser Seite. Felder ohne dokumentierte Form stehen im Roh-JSON jedes Eintrags. |
-| Seite             | [Ganzzahl](../../../value-types.md#INTEGER)                                       | Die Seitennummer dieser Antwort. Kann leer sein.                                             |
-| Seitengröße       | [Ganzzahl](../../../value-types.md#INTEGER)                                       | Wie viele Einträge eine Seite enthält. Kann leer sein.                                       |
-| Gesamt            | [Ganzzahl](../../../value-types.md#INTEGER)                                       | Wie viele Einträge es insgesamt gibt. Kann leer sein.                                        |
-| Seiten gesamt     | [Ganzzahl](../../../value-types.md#INTEGER)                                       | Wie viele Seiten es insgesamt gibt. Kann leer sein.                                          |
 
 ### Melonly-Abteilungs-Beitrittsanfrage abrufen {#melonly-get-department-join-request}
 
 Liest die Anfrage eines Benutzers, einer Abteilung beizutreten. Gefunden zeigt, ob Melonly diesen Eintrag hat. Bei falsch sind alle anderen Felder leer.
 
-**Eingaben**
-
-| Name          | Typ                                    | Pflicht | Details                                                                                                 |
-| ------------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung    | [Text](../../../value-types.md#STRING) | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Abteilungs-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID der Abteilung. Du bekommst sie mit Melonly-Abteilungen auflisten.                                |
-| Benutzer-ID   | [ID](../../../value-types.md#ID)       | Ja      | Die Melonly-Benutzer-ID. Melonly sagt nicht, ob sie mit der Discord-ID übereinstimmt.                   |
-
-**Ausgaben**
-
-| Name          | Typ                                         | Details                                                                                                                             |
-| ------------- | ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Gefunden      | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob etwas gefunden wurde. Bei falsch sind alle anderen Felder leer.                                                                  |
-| Server-ID     | [ID](../../../value-types.md#ID)            | Der Melonly-Server, dem die Person beitreten möchte. Kann leer sein.                                                                |
-| Benutzer-ID   | [ID](../../../value-types.md#ID)            | Die Melonly-Benutzer-ID der Person. Kann leer sein.                                                                                 |
-| Beitrittscode | [Text](../../../value-types.md#STRING)      | Der Beitrittscode, den die Person genutzt hat. Kann leer sein.                                                                      |
-| Erstellt am   | [Ganzzahl](../../../value-types.md#INTEGER) | Wann die Anfrage erstellt wurde. Ein Unix-Zeitstempel. Melonly sagt nicht, ob er Sekunden oder Millisekunden zählt. Kann leer sein. |
-
 ### Melonly-Abteilungs-Abwesenheiten auflisten {#melonly-list-department-loas}
 
 Listet die Abwesenheiten einer Abteilung auf, Seite für Seite.
-
-**Eingaben**
-
-| Name            | Typ                                         | Pflicht | Details                                                                                                                                                                                      |
-| --------------- | ------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung      | [Text](../../../value-types.md#STRING)      | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                      |
-| Abteilungs-ID   | [ID](../../../value-types.md#ID)            | Ja      | Die ID der Abteilung. Du bekommst sie mit Melonly-Abteilungen auflisten.                                                                                                                     |
-| Seite           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Liste geholt wird. Melonly dokumentiert nicht, wo die Zählung beginnt, und auch nicht den Standardwert. Leer: nichts wird gesendet.                                         |
-| Seitengröße     | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Einträge eine Seite enthält. Melonly dokumentiert weder den Standardwert noch die maximale Seitengröße. Halte sie bei Bewerbungen und Antworten klein. Leer: nichts wird gesendet. |
-| Limit           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Eine Begrenzung, wie viele Einträge geholt werden. Melonly führt es neben Seitengröße auf, dokumentiert aber nicht, wie sich beide unterscheiden. Leer: nichts wird gesendet.                |
-| Sortieren nach  | [Text](../../../value-types.md#STRING)      | Nein    | Das Feld, nach dem sortiert wird. Melonly dokumentiert nicht die erlaubten Feldnamen. Leer: nichts wird gesendet.                                                                            |
-| Sortierrichtung | [Text](../../../value-types.md#STRING)      | Nein    | Die Sortierrichtung. Melonly dokumentiert nicht die erlaubten Werte. Leer: nichts wird gesendet.                                                                                             |
-
-**Ausgaben**
-
-| Name          | Typ                                                                  | Details                                                                                      |
-| ------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Abwesenheiten | Liste von [Melonly-Abwesenheit](../../../value-types.md#melonly-Loa) | Die Einträge dieser Seite. Felder ohne dokumentierte Form stehen im Roh-JSON jedes Eintrags. |
-| Seite         | [Ganzzahl](../../../value-types.md#INTEGER)                          | Die Seitennummer dieser Antwort. Kann leer sein.                                             |
-| Seitengröße   | [Ganzzahl](../../../value-types.md#INTEGER)                          | Wie viele Einträge eine Seite enthält. Kann leer sein.                                       |
-| Gesamt        | [Ganzzahl](../../../value-types.md#INTEGER)                          | Wie viele Einträge es insgesamt gibt. Kann leer sein.                                        |
-| Seiten gesamt | [Ganzzahl](../../../value-types.md#INTEGER)                          | Wie viele Seiten es insgesamt gibt. Kann leer sein.                                          |
 
 ### Melonly-Abteilungs-Abwesenheit abrufen {#melonly-get-department-loa}
 
 Liest eine Abwesenheit einer Abteilung. Gefunden zeigt, ob Melonly diesen Eintrag hat. Bei falsch sind alle anderen Felder leer.
 
-**Eingaben**
-
-| Name            | Typ                                    | Pflicht | Details                                                                                                 |
-| --------------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung      | [Text](../../../value-types.md#STRING) | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Abteilungs-ID   | [ID](../../../value-types.md#ID)       | Ja      | Die ID der Abteilung. Du bekommst sie mit Melonly-Abteilungen auflisten.                                |
-| Abwesenheits-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID der Abwesenheit. Du bekommst sie mit Melonly-Abwesenheiten auflisten.                            |
-
-**Ausgaben**
-
-| Name               | Typ                                         | Details                                                                                                                                                                                                                                                                          |
-| ------------------ | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Gefunden           | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob etwas gefunden wurde. Bei falsch sind alle anderen Felder leer.                                                                                                                                                                                                               |
-| ID                 | [ID](../../../value-types.md#ID)            | Die ID der Abwesenheit. Kann leer sein.                                                                                                                                                                                                                                          |
-| Server-ID          | [ID](../../../value-types.md#ID)            | Der Melonly-Server, zu dem es gehört. Kann leer sein.                                                                                                                                                                                                                            |
-| Mitglieds-ID       | [ID](../../../value-types.md#ID)            | Das Mitglied, das die Abwesenheit beantragt hat. Kann leer sein.                                                                                                                                                                                                                 |
-| Status             | [Ganzzahl](../../../value-types.md#INTEGER) | Der Status der Abwesenheit. Ein Zahlencode. Melonly dokumentiert nicht, was die Zahlen bedeuten. Kann leer sein.                                                                                                                                                                 |
-| Startart           | [Ganzzahl](../../../value-types.md#INTEGER) | Wie die Abwesenheit beginnt. Ein Zahlencode. Melonly dokumentiert nicht, was die Zahlen bedeuten. Kann leer sein.                                                                                                                                                                |
-| Erstellt am        | [Ganzzahl](../../../value-types.md#INTEGER) | Wann der Antrag erstellt wurde. Ein Unix-Zeitstempel. Melonly sagt nicht, ob er Sekunden oder Millisekunden zählt. Kann leer sein.                                                                                                                                               |
-| Grund              | [Text](../../../value-types.md#STRING)      | Der Grund für die Abwesenheit. Kann leer sein.                                                                                                                                                                                                                                   |
-| Beginn geplant für | [Ganzzahl](../../../value-types.md#INTEGER) | Wann die Abwesenheit beginnen soll. Ein Unix-Zeitstempel. Melonly sagt nicht, ob er Sekunden oder Millisekunden zählt. Kann leer sein.                                                                                                                                           |
-| Ende geplant für   | [Ganzzahl](../../../value-types.md#INTEGER) | Wann die Abwesenheit enden soll. Ein Unix-Zeitstempel. Melonly sagt nicht, ob er Sekunden oder Millisekunden zählt. Kann leer sein.                                                                                                                                              |
-| Begonnen am        | [Ganzzahl](../../../value-types.md#INTEGER) | Wann die Abwesenheit tatsächlich begonnen hat. Ein Unix-Zeitstempel. Melonly sagt nicht, ob er Sekunden oder Millisekunden zählt. Kann leer sein.                                                                                                                                |
-| Beendet am         | [Ganzzahl](../../../value-types.md#INTEGER) | Wann die Abwesenheit tatsächlich geendet hat. Ein Unix-Zeitstempel. Melonly sagt nicht, ob er Sekunden oder Millisekunden zählt. Kann leer sein.                                                                                                                                 |
-| Beendet von        | [ID](../../../value-types.md#ID)            | Wer die Abwesenheit beendet hat. Kann leer sein.                                                                                                                                                                                                                                 |
-| Abgelaufen am      | [Ganzzahl](../../../value-types.md#INTEGER) | Wann die Abwesenheit abgelaufen ist. Ein Unix-Zeitstempel. Melonly sagt nicht, ob er Sekunden oder Millisekunden zählt. Kann leer sein.                                                                                                                                          |
-| Abgebrochen am     | [Ganzzahl](../../../value-types.md#INTEGER) | Wann die Abwesenheit abgebrochen wurde. Ein Unix-Zeitstempel. Melonly sagt nicht, ob er Sekunden oder Millisekunden zählt. Kann leer sein.                                                                                                                                       |
-| Geprüft am         | [Ganzzahl](../../../value-types.md#INTEGER) | Wann der Antrag geprüft wurde. Ein Unix-Zeitstempel. Melonly sagt nicht, ob er Sekunden oder Millisekunden zählt. Kann leer sein.                                                                                                                                                |
-| Geprüft von        | [ID](../../../value-types.md#ID)            | Wer den Antrag geprüft hat. Kann leer sein.                                                                                                                                                                                                                                      |
-| Ablehnungsgrund    | [Text](../../../value-types.md#STRING)      | Warum der Antrag abgelehnt wurde. Kann leer sein.                                                                                                                                                                                                                                |
-| Roh-JSON           | [Text](../../../value-types.md#STRING)      | Die ganze Antwort als JSON-Text, damit du die Verlängerungsanfragen und den Begründungsverlauf lesen kannst. Bei 60000 Zeichen mit einer Markierung gekürzt; ein gekürzter Wert ist kein gültiges JSON mehr. Sehr große Zahlen können gerundet angezeigt werden. Kann leer sein. |
-
 ### Melonly-Abteilungs-Abwesenheiten eines Mitglieds auflisten {#melonly-list-department-member-loas}
 
 Listet die Abwesenheiten eines Mitglieds einer Abteilung auf, Seite für Seite.
-
-**Eingaben**
-
-| Name            | Typ                                         | Pflicht | Details                                                                                                                                                                                      |
-| --------------- | ------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung      | [Text](../../../value-types.md#STRING)      | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                      |
-| Abteilungs-ID   | [ID](../../../value-types.md#ID)            | Ja      | Die ID der Abteilung. Du bekommst sie mit Melonly-Abteilungen auflisten.                                                                                                                     |
-| Mitglieds-ID    | [ID](../../../value-types.md#ID)            | Ja      | Die Melonly-Mitglieds-ID, nicht die Discord-ID. Du bekommst sie mit Melonly-Mitglieder auflisten.                                                                                            |
-| Seite           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Liste geholt wird. Melonly dokumentiert nicht, wo die Zählung beginnt, und auch nicht den Standardwert. Leer: nichts wird gesendet.                                         |
-| Seitengröße     | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Einträge eine Seite enthält. Melonly dokumentiert weder den Standardwert noch die maximale Seitengröße. Halte sie bei Bewerbungen und Antworten klein. Leer: nichts wird gesendet. |
-| Limit           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Eine Begrenzung, wie viele Einträge geholt werden. Melonly führt es neben Seitengröße auf, dokumentiert aber nicht, wie sich beide unterscheiden. Leer: nichts wird gesendet.                |
-| Sortieren nach  | [Text](../../../value-types.md#STRING)      | Nein    | Das Feld, nach dem sortiert wird. Melonly dokumentiert nicht die erlaubten Feldnamen. Leer: nichts wird gesendet.                                                                            |
-| Sortierrichtung | [Text](../../../value-types.md#STRING)      | Nein    | Die Sortierrichtung. Melonly dokumentiert nicht die erlaubten Werte. Leer: nichts wird gesendet.                                                                                             |
-
-**Ausgaben**
-
-| Name          | Typ                                                                  | Details                                                                                      |
-| ------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Abwesenheiten | Liste von [Melonly-Abwesenheit](../../../value-types.md#melonly-Loa) | Die Einträge dieser Seite. Felder ohne dokumentierte Form stehen im Roh-JSON jedes Eintrags. |
-| Seite         | [Ganzzahl](../../../value-types.md#INTEGER)                          | Die Seitennummer dieser Antwort. Kann leer sein.                                             |
-| Seitengröße   | [Ganzzahl](../../../value-types.md#INTEGER)                          | Wie viele Einträge eine Seite enthält. Kann leer sein.                                       |
-| Gesamt        | [Ganzzahl](../../../value-types.md#INTEGER)                          | Wie viele Einträge es insgesamt gibt. Kann leer sein.                                        |
-| Seiten gesamt | [Ganzzahl](../../../value-types.md#INTEGER)                          | Wie viele Seiten es insgesamt gibt. Kann leer sein.                                          |
 
 ### Melonly-Abteilungsmitglieder auflisten {#melonly-list-department-members}
 
 Listet die Mitglieder einer Abteilung mit ihren Rängen auf, Seite für Seite.
 
-**Eingaben**
-
-| Name            | Typ                                         | Pflicht | Details                                                                                                                                                                                      |
-| --------------- | ------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung      | [Text](../../../value-types.md#STRING)      | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                      |
-| Abteilungs-ID   | [ID](../../../value-types.md#ID)            | Ja      | Die ID der Abteilung. Du bekommst sie mit Melonly-Abteilungen auflisten.                                                                                                                     |
-| Seite           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Liste geholt wird. Melonly dokumentiert nicht, wo die Zählung beginnt, und auch nicht den Standardwert. Leer: nichts wird gesendet.                                         |
-| Seitengröße     | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Einträge eine Seite enthält. Melonly dokumentiert weder den Standardwert noch die maximale Seitengröße. Halte sie bei Bewerbungen und Antworten klein. Leer: nichts wird gesendet. |
-| Limit           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Eine Begrenzung, wie viele Einträge geholt werden. Melonly führt es neben Seitengröße auf, dokumentiert aber nicht, wie sich beide unterscheiden. Leer: nichts wird gesendet.                |
-| Sortieren nach  | [Text](../../../value-types.md#STRING)      | Nein    | Das Feld, nach dem sortiert wird. Melonly dokumentiert nicht die erlaubten Feldnamen. Leer: nichts wird gesendet.                                                                            |
-| Sortierrichtung | [Text](../../../value-types.md#STRING)      | Nein    | Die Sortierrichtung. Melonly dokumentiert nicht die erlaubten Werte. Leer: nichts wird gesendet.                                                                                             |
-
-**Ausgaben**
-
-| Name          | Typ                                                                                      | Details                                                                                      |
-| ------------- | ---------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Mitglieder    | Liste von [Melonly-Abteilungsmitglied](../../../value-types.md#melonly-DepartmentMember) | Die Einträge dieser Seite. Felder ohne dokumentierte Form stehen im Roh-JSON jedes Eintrags. |
-| Seite         | [Ganzzahl](../../../value-types.md#INTEGER)                                              | Die Seitennummer dieser Antwort. Kann leer sein.                                             |
-| Seitengröße   | [Ganzzahl](../../../value-types.md#INTEGER)                                              | Wie viele Einträge eine Seite enthält. Kann leer sein.                                       |
-| Gesamt        | [Ganzzahl](../../../value-types.md#INTEGER)                                              | Wie viele Einträge es insgesamt gibt. Kann leer sein.                                        |
-| Seiten gesamt | [Ganzzahl](../../../value-types.md#INTEGER)                                              | Wie viele Seiten es insgesamt gibt. Kann leer sein.                                          |
-
 ### Melonly-Abteilungsmitglied abrufen {#melonly-get-department-member}
 
 Liest ein Mitglied einer Abteilung anhand der Melonly-Mitglieds-ID. Gefunden zeigt, ob Melonly diesen Eintrag hat. Bei falsch sind alle anderen Felder leer.
-
-**Eingaben**
-
-| Name          | Typ                                    | Pflicht | Details                                                                                                 |
-| ------------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung    | [Text](../../../value-types.md#STRING) | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Abteilungs-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID der Abteilung. Du bekommst sie mit Melonly-Abteilungen auflisten.                                |
-| Mitglieds-ID  | [ID](../../../value-types.md#ID)       | Ja      | Die Melonly-Mitglieds-ID, nicht die Discord-ID. Du bekommst sie mit Melonly-Mitglieder auflisten.       |
-
-**Ausgaben**
-
-| Name                               | Typ                                         | Details                                                                                                                                                                                                                                                                                       |
-| ---------------------------------- | ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Gefunden                           | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob etwas gefunden wurde. Bei falsch sind alle anderen Felder leer.                                                                                                                                                                                                                            |
-| ID                                 | [ID](../../../value-types.md#ID)            | Die ID des Abteilungsmitglieds. Kann leer sein.                                                                                                                                                                                                                                               |
-| Abteilungs-ID                      | [ID](../../../value-types.md#ID)            | Die Abteilung, zu der es gehört. Kann leer sein.                                                                                                                                                                                                                                              |
-| Rang-ID                            | [ID](../../../value-types.md#ID)            | Der Rang des Mitglieds in der Abteilung. Kann leer sein.                                                                                                                                                                                                                                      |
-| Rangposition                       | [Ganzzahl](../../../value-types.md#INTEGER) | Die Position des Rangs, eine Zahl. Kann leer sein.                                                                                                                                                                                                                                            |
-| Erstellt am                        | [Ganzzahl](../../../value-types.md#INTEGER) | Wann das Mitglied erstellt wurde. Ein Unix-Zeitstempel. Melonly sagt nicht, ob er Sekunden oder Millisekunden zählt. Kann leer sein.                                                                                                                                                          |
-| Inaktiv                            | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob das Mitglied inaktiv ist. Kann leer sein.                                                                                                                                                                                                                                                  |
-| Inaktiv seit                       | [Ganzzahl](../../../value-types.md#INTEGER) | Seit wann das Mitglied inaktiv ist. Ein Unix-Zeitstempel. Melonly sagt nicht, ob er Sekunden oder Millisekunden zählt. Kann leer sein.                                                                                                                                                        |
-| Letzte Schicht vor der Inaktivität | [Ganzzahl](../../../value-types.md#INTEGER) | Die letzte Schicht, bevor das Mitglied inaktiv wurde. Ein Unix-Zeitstempel. Melonly sagt nicht, ob er Sekunden oder Millisekunden zählt. Kann leer sein.                                                                                                                                      |
-| Roh-JSON                           | [Text](../../../value-types.md#STRING)      | Die ganze Antwort als JSON-Text, damit du die Rollen, die eigenen Spaltenwerte und die Support-Markierungen lesen kannst. Bei 60000 Zeichen mit einer Markierung gekürzt; ein gekürzter Wert ist kein gültiges JSON mehr. Sehr große Zahlen können gerundet angezeigt werden. Kann leer sein. |
 
 ### Melonly-Abteilungsmitglied per Discord-ID abrufen {#melonly-get-department-member-by-discord}
 
 Liest das Mitglied einer Abteilung, das mit einem Discord-Benutzer verknüpft ist. Gefunden zeigt, ob Melonly diesen Eintrag hat. Bei falsch sind alle anderen Felder leer.
 
-**Eingaben**
-
-| Name          | Typ                                             | Pflicht | Details                                                                                                 |
-| ------------- | ----------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung    | [Text](../../../value-types.md#STRING)          | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Abteilungs-ID | [ID](../../../value-types.md#ID)                | Ja      | Die ID der Abteilung. Du bekommst sie mit Melonly-Abteilungen auflisten.                                |
-| Discord-ID    | [Discord-ID](../../../value-types.md#SNOWFLAKE) | Ja      | Die Discord-ID der Person.                                                                              |
-
-**Ausgaben**
-
-| Name                               | Typ                                         | Details                                                                                                                                                                                                                                                                                       |
-| ---------------------------------- | ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Gefunden                           | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob etwas gefunden wurde. Bei falsch sind alle anderen Felder leer.                                                                                                                                                                                                                            |
-| ID                                 | [ID](../../../value-types.md#ID)            | Die ID des Abteilungsmitglieds. Kann leer sein.                                                                                                                                                                                                                                               |
-| Abteilungs-ID                      | [ID](../../../value-types.md#ID)            | Die Abteilung, zu der es gehört. Kann leer sein.                                                                                                                                                                                                                                              |
-| Rang-ID                            | [ID](../../../value-types.md#ID)            | Der Rang des Mitglieds in der Abteilung. Kann leer sein.                                                                                                                                                                                                                                      |
-| Rangposition                       | [Ganzzahl](../../../value-types.md#INTEGER) | Die Position des Rangs, eine Zahl. Kann leer sein.                                                                                                                                                                                                                                            |
-| Erstellt am                        | [Ganzzahl](../../../value-types.md#INTEGER) | Wann das Mitglied erstellt wurde. Ein Unix-Zeitstempel. Melonly sagt nicht, ob er Sekunden oder Millisekunden zählt. Kann leer sein.                                                                                                                                                          |
-| Inaktiv                            | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob das Mitglied inaktiv ist. Kann leer sein.                                                                                                                                                                                                                                                  |
-| Inaktiv seit                       | [Ganzzahl](../../../value-types.md#INTEGER) | Seit wann das Mitglied inaktiv ist. Ein Unix-Zeitstempel. Melonly sagt nicht, ob er Sekunden oder Millisekunden zählt. Kann leer sein.                                                                                                                                                        |
-| Letzte Schicht vor der Inaktivität | [Ganzzahl](../../../value-types.md#INTEGER) | Die letzte Schicht, bevor das Mitglied inaktiv wurde. Ein Unix-Zeitstempel. Melonly sagt nicht, ob er Sekunden oder Millisekunden zählt. Kann leer sein.                                                                                                                                      |
-| Roh-JSON                           | [Text](../../../value-types.md#STRING)      | Die ganze Antwort als JSON-Text, damit du die Rollen, die eigenen Spaltenwerte und die Support-Markierungen lesen kannst. Bei 60000 Zeichen mit einer Markierung gekürzt; ein gekürzter Wert ist kein gültiges JSON mehr. Sehr große Zahlen können gerundet angezeigt werden. Kann leer sein. |
-
 ### Discord-ID eines Melonly-Abteilungsmitglieds abrufen {#melonly-get-department-member-discord-id}
 
 Liest die Discord-ID eines Mitglieds einer Abteilung. Gefunden zeigt, ob Melonly diesen Eintrag hat. Bei falsch sind alle anderen Felder leer.
-
-**Eingaben**
-
-| Name          | Typ                                    | Pflicht | Details                                                                                                 |
-| ------------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung    | [Text](../../../value-types.md#STRING) | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Abteilungs-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID der Abteilung. Du bekommst sie mit Melonly-Abteilungen auflisten.                                |
-| Mitglieds-ID  | [ID](../../../value-types.md#ID)       | Ja      | Die Melonly-Mitglieds-ID, nicht die Discord-ID. Du bekommst sie mit Melonly-Mitglieder auflisten.       |
-
-**Ausgaben**
-
-| Name       | Typ                                             | Details                                                            |
-| ---------- | ----------------------------------------------- | ------------------------------------------------------------------ |
-| Gefunden   | [Ja/Nein](../../../value-types.md#BOOLEAN)      | Ob etwas gefunden wurde. Bei falsch sind alle anderen Felder leer. |
-| Discord-ID | [Discord-ID](../../../value-types.md#SNOWFLAKE) | Die Discord-ID der Person. Kann leer sein.                         |
 
 ### Melonly-Abteilungsränge auflisten {#melonly-list-department-ranks}
 
 Listet die Ränge einer Abteilung auf, Seite für Seite.
 
-**Eingaben**
-
-| Name            | Typ                                         | Pflicht | Details                                                                                                                                                                                      |
-| --------------- | ------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung      | [Text](../../../value-types.md#STRING)      | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                      |
-| Abteilungs-ID   | [ID](../../../value-types.md#ID)            | Ja      | Die ID der Abteilung. Du bekommst sie mit Melonly-Abteilungen auflisten.                                                                                                                     |
-| Seite           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Liste geholt wird. Melonly dokumentiert nicht, wo die Zählung beginnt, und auch nicht den Standardwert. Leer: nichts wird gesendet.                                         |
-| Seitengröße     | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Einträge eine Seite enthält. Melonly dokumentiert weder den Standardwert noch die maximale Seitengröße. Halte sie bei Bewerbungen und Antworten klein. Leer: nichts wird gesendet. |
-| Limit           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Eine Begrenzung, wie viele Einträge geholt werden. Melonly führt es neben Seitengröße auf, dokumentiert aber nicht, wie sich beide unterscheiden. Leer: nichts wird gesendet.                |
-| Sortieren nach  | [Text](../../../value-types.md#STRING)      | Nein    | Das Feld, nach dem sortiert wird. Melonly dokumentiert nicht die erlaubten Feldnamen. Leer: nichts wird gesendet.                                                                            |
-| Sortierrichtung | [Text](../../../value-types.md#STRING)      | Nein    | Die Sortierrichtung. Melonly dokumentiert nicht die erlaubten Werte. Leer: nichts wird gesendet.                                                                                             |
-
-**Ausgaben**
-
-| Name          | Typ                                                                                | Details                                                                                      |
-| ------------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Ränge         | Liste von [Melonly-Abteilungsrang](../../../value-types.md#melonly-DepartmentRank) | Die Einträge dieser Seite. Felder ohne dokumentierte Form stehen im Roh-JSON jedes Eintrags. |
-| Seite         | [Ganzzahl](../../../value-types.md#INTEGER)                                        | Die Seitennummer dieser Antwort. Kann leer sein.                                             |
-| Seitengröße   | [Ganzzahl](../../../value-types.md#INTEGER)                                        | Wie viele Einträge eine Seite enthält. Kann leer sein.                                       |
-| Gesamt        | [Ganzzahl](../../../value-types.md#INTEGER)                                        | Wie viele Einträge es insgesamt gibt. Kann leer sein.                                        |
-| Seiten gesamt | [Ganzzahl](../../../value-types.md#INTEGER)                                        | Wie viele Seiten es insgesamt gibt. Kann leer sein.                                          |
-
 ### Melonly-Abteilungsrang abrufen {#melonly-get-department-rank}
 
 Liest einen Rang einer Abteilung. Gefunden zeigt, ob Melonly diesen Eintrag hat. Bei falsch sind alle anderen Felder leer.
-
-**Eingaben**
-
-| Name          | Typ                                    | Pflicht | Details                                                                                                 |
-| ------------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung    | [Text](../../../value-types.md#STRING) | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Abteilungs-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID der Abteilung. Du bekommst sie mit Melonly-Abteilungen auflisten.                                |
-| Rang-ID       | [ID](../../../value-types.md#ID)       | Ja      | Die ID des Rangs. Du bekommst sie mit Melonly-Abteilungsränge auflisten.                                |
-
-**Ausgaben**
-
-| Name              | Typ                                             | Details                                                                      |
-| ----------------- | ----------------------------------------------- | ---------------------------------------------------------------------------- |
-| Gefunden          | [Ja/Nein](../../../value-types.md#BOOLEAN)      | Ob etwas gefunden wurde. Bei falsch sind alle anderen Felder leer.           |
-| ID                | [ID](../../../value-types.md#ID)                | Die ID des Rangs. Kann leer sein.                                            |
-| Abteilungs-ID     | [ID](../../../value-types.md#ID)                | Die Abteilung, zu der es gehört. Kann leer sein.                             |
-| Name              | [Text](../../../value-types.md#STRING)          | Der Name des Rangs. Kann leer sein.                                          |
-| Berechtigungen    | [Text](../../../value-types.md#STRING)          | Die Berechtigungen des Rangs, wie Melonly sie sendet (Text). Kann leer sein. |
-| Position          | [Ganzzahl](../../../value-types.md#INTEGER)     | Die Position des Rangs, eine Zahl. Kann leer sein.                           |
-| Farbe             | [Text](../../../value-types.md#STRING)          | Die Farbe, wie Melonly sie speichert. Kann leer sein.                        |
-| Discord-Rollen-ID | [Discord-ID](../../../value-types.md#SNOWFLAKE) | Die damit verknüpfte Discord-Rolle. Kann leer sein.                          |
 
 ### Melonly-Abteilungsschichten auflisten {#melonly-list-department-shifts}
 
 Listet die Schichten einer Abteilung auf, Seite für Seite.
 
-**Eingaben**
-
-| Name            | Typ                                         | Pflicht | Details                                                                                                                                                                                      |
-| --------------- | ------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung      | [Text](../../../value-types.md#STRING)      | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                      |
-| Abteilungs-ID   | [ID](../../../value-types.md#ID)            | Ja      | Die ID der Abteilung. Du bekommst sie mit Melonly-Abteilungen auflisten.                                                                                                                     |
-| Seite           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Liste geholt wird. Melonly dokumentiert nicht, wo die Zählung beginnt, und auch nicht den Standardwert. Leer: nichts wird gesendet.                                         |
-| Seitengröße     | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Einträge eine Seite enthält. Melonly dokumentiert weder den Standardwert noch die maximale Seitengröße. Halte sie bei Bewerbungen und Antworten klein. Leer: nichts wird gesendet. |
-| Limit           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Eine Begrenzung, wie viele Einträge geholt werden. Melonly führt es neben Seitengröße auf, dokumentiert aber nicht, wie sich beide unterscheiden. Leer: nichts wird gesendet.                |
-| Sortieren nach  | [Text](../../../value-types.md#STRING)      | Nein    | Das Feld, nach dem sortiert wird. Melonly dokumentiert nicht die erlaubten Feldnamen. Leer: nichts wird gesendet.                                                                            |
-| Sortierrichtung | [Text](../../../value-types.md#STRING)      | Nein    | Die Sortierrichtung. Melonly dokumentiert nicht die erlaubten Werte. Leer: nichts wird gesendet.                                                                                             |
-
-**Ausgaben**
-
-| Name          | Typ                                                                | Details                                                                                      |
-| ------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
-| Schichten     | Liste von [Melonly-Schicht](../../../value-types.md#melonly-Shift) | Die Einträge dieser Seite. Felder ohne dokumentierte Form stehen im Roh-JSON jedes Eintrags. |
-| Seite         | [Ganzzahl](../../../value-types.md#INTEGER)                        | Die Seitennummer dieser Antwort. Kann leer sein.                                             |
-| Seitengröße   | [Ganzzahl](../../../value-types.md#INTEGER)                        | Wie viele Einträge eine Seite enthält. Kann leer sein.                                       |
-| Gesamt        | [Ganzzahl](../../../value-types.md#INTEGER)                        | Wie viele Einträge es insgesamt gibt. Kann leer sein.                                        |
-| Seiten gesamt | [Ganzzahl](../../../value-types.md#INTEGER)                        | Wie viele Seiten es insgesamt gibt. Kann leer sein.                                          |
-
 ### Melonly-Abteilungsschicht abrufen {#melonly-get-department-shift}
 
 Liest eine Schicht einer Abteilung. Gefunden zeigt, ob Melonly diesen Eintrag hat. Bei falsch sind alle anderen Felder leer.
-
-**Eingaben**
-
-| Name          | Typ                                    | Pflicht | Details                                                                                                 |
-| ------------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung    | [Text](../../../value-types.md#STRING) | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Abteilungs-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID der Abteilung. Du bekommst sie mit Melonly-Abteilungen auflisten.                                |
-| Schicht-ID    | [ID](../../../value-types.md#ID)       | Ja      | Die ID der Schicht. Du bekommst sie mit Melonly-Schichten auflisten.                                    |
-
-**Ausgaben**
-
-| Name                | Typ                                         | Details                                                                                                                                                                                                                                      |
-| ------------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Gefunden            | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob etwas gefunden wurde. Bei falsch sind alle anderen Felder leer.                                                                                                                                                                           |
-| ID                  | [ID](../../../value-types.md#ID)            | Die ID der Schicht. Kann leer sein.                                                                                                                                                                                                          |
-| Server-ID           | [ID](../../../value-types.md#ID)            | Der Melonly-Server, zu dem es gehört. Kann leer sein.                                                                                                                                                                                        |
-| Mitglieds-ID        | [ID](../../../value-types.md#ID)            | Das Mitglied, das die Schicht gearbeitet hat. Kann leer sein.                                                                                                                                                                                |
-| Welle               | [Ganzzahl](../../../value-types.md#INTEGER) | Die Welle der Schicht, eine Zahl. Kann leer sein.                                                                                                                                                                                            |
-| Erstellt am         | [Ganzzahl](../../../value-types.md#INTEGER) | Wann die Schicht erstellt wurde. Ein Unix-Zeitstempel. Melonly sagt nicht, ob er Sekunden oder Millisekunden zählt. Kann leer sein.                                                                                                          |
-| Beendet am          | [Ganzzahl](../../../value-types.md#INTEGER) | Wann die Schicht beendet wurde. Leer, solange sie läuft. Ein Unix-Zeitstempel. Melonly sagt nicht, ob er Sekunden oder Millisekunden zählt. Kann leer sein.                                                                                  |
-| Beendet von         | [ID](../../../value-types.md#ID)            | Wer die Schicht beendet hat. Kann leer sein.                                                                                                                                                                                                 |
-| Typ                 | [Text](../../../value-types.md#STRING)      | Der Typ der Schicht. Kann leer sein.                                                                                                                                                                                                         |
-| Automatisch beendet | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob die Schicht automatisch beendet wird. Kann leer sein.                                                                                                                                                                                     |
-| Roh-JSON            | [Text](../../../value-types.md#STRING)      | Die ganze Antwort als JSON-Text, damit du die Pausenzeiten lesen kannst. Bei 60000 Zeichen mit einer Markierung gekürzt; ein gekürzter Wert ist kein gültiges JSON mehr. Sehr große Zahlen können gerundet angezeigt werden. Kann leer sein. |
 
 ### Melonly-Abteilungsschichten eines Mitglieds auflisten {#melonly-list-department-member-shifts}
 
 Listet die Schichten eines Mitglieds einer Abteilung auf, Seite für Seite.
 
-**Eingaben**
-
-| Name            | Typ                                         | Pflicht | Details                                                                                                                                                                                      |
-| --------------- | ------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung      | [Text](../../../value-types.md#STRING)      | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                      |
-| Abteilungs-ID   | [ID](../../../value-types.md#ID)            | Ja      | Die ID der Abteilung. Du bekommst sie mit Melonly-Abteilungen auflisten.                                                                                                                     |
-| Mitglieds-ID    | [ID](../../../value-types.md#ID)            | Ja      | Die Melonly-Mitglieds-ID, nicht die Discord-ID. Du bekommst sie mit Melonly-Mitglieder auflisten.                                                                                            |
-| Seite           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Liste geholt wird. Melonly dokumentiert nicht, wo die Zählung beginnt, und auch nicht den Standardwert. Leer: nichts wird gesendet.                                         |
-| Seitengröße     | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Einträge eine Seite enthält. Melonly dokumentiert weder den Standardwert noch die maximale Seitengröße. Halte sie bei Bewerbungen und Antworten klein. Leer: nichts wird gesendet. |
-| Limit           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Eine Begrenzung, wie viele Einträge geholt werden. Melonly führt es neben Seitengröße auf, dokumentiert aber nicht, wie sich beide unterscheiden. Leer: nichts wird gesendet.                |
-| Sortieren nach  | [Text](../../../value-types.md#STRING)      | Nein    | Das Feld, nach dem sortiert wird. Melonly dokumentiert nicht die erlaubten Feldnamen. Leer: nichts wird gesendet.                                                                            |
-| Sortierrichtung | [Text](../../../value-types.md#STRING)      | Nein    | Die Sortierrichtung. Melonly dokumentiert nicht die erlaubten Werte. Leer: nichts wird gesendet.                                                                                             |
-
-**Ausgaben**
-
-| Name          | Typ                                                                | Details                                                                                      |
-| ------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
-| Schichten     | Liste von [Melonly-Schicht](../../../value-types.md#melonly-Shift) | Die Einträge dieser Seite. Felder ohne dokumentierte Form stehen im Roh-JSON jedes Eintrags. |
-| Seite         | [Ganzzahl](../../../value-types.md#INTEGER)                        | Die Seitennummer dieser Antwort. Kann leer sein.                                             |
-| Seitengröße   | [Ganzzahl](../../../value-types.md#INTEGER)                        | Wie viele Einträge eine Seite enthält. Kann leer sein.                                       |
-| Gesamt        | [Ganzzahl](../../../value-types.md#INTEGER)                        | Wie viele Einträge es insgesamt gibt. Kann leer sein.                                        |
-| Seiten gesamt | [Ganzzahl](../../../value-types.md#INTEGER)                        | Wie viele Seiten es insgesamt gibt. Kann leer sein.                                          |
-
 ### Melonly-CAD-Einsätze auflisten {#melonly-list-cad-calls}
 
 Listet die Einsätze des Dispatch-Systems (CAD) auf, Seite für Seite. Antwortet mit einem Fehler, wenn der Server kein CAD hat.
-
-**Eingaben**
-
-| Name            | Typ                                         | Pflicht | Details                                                                                                                                                                                      |
-| --------------- | ------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung      | [Text](../../../value-types.md#STRING)      | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                      |
-| Seite           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Liste geholt wird. Melonly dokumentiert nicht, wo die Zählung beginnt, und auch nicht den Standardwert. Leer: nichts wird gesendet.                                         |
-| Seitengröße     | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Einträge eine Seite enthält. Melonly dokumentiert weder den Standardwert noch die maximale Seitengröße. Halte sie bei Bewerbungen und Antworten klein. Leer: nichts wird gesendet. |
-| Limit           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Eine Begrenzung, wie viele Einträge geholt werden. Melonly führt es neben Seitengröße auf, dokumentiert aber nicht, wie sich beide unterscheiden. Leer: nichts wird gesendet.                |
-| Sortieren nach  | [Text](../../../value-types.md#STRING)      | Nein    | Das Feld, nach dem sortiert wird. Melonly dokumentiert nicht die erlaubten Feldnamen. Leer: nichts wird gesendet.                                                                            |
-| Sortierrichtung | [Text](../../../value-types.md#STRING)      | Nein    | Die Sortierrichtung. Melonly dokumentiert nicht die erlaubten Werte. Leer: nichts wird gesendet.                                                                                             |
-
-**Ausgaben**
-
-| Name          | Typ                                                                      | Details                                                                                      |
-| ------------- | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
-| Einsätze      | Liste von [Melonly-CAD-Einsatz](../../../value-types.md#melonly-CadCall) | Die Einträge dieser Seite. Felder ohne dokumentierte Form stehen im Roh-JSON jedes Eintrags. |
-| Seite         | [Ganzzahl](../../../value-types.md#INTEGER)                              | Die Seitennummer dieser Antwort. Kann leer sein.                                             |
-| Seitengröße   | [Ganzzahl](../../../value-types.md#INTEGER)                              | Wie viele Einträge eine Seite enthält. Kann leer sein.                                       |
-| Gesamt        | [Ganzzahl](../../../value-types.md#INTEGER)                              | Wie viele Einträge es insgesamt gibt. Kann leer sein.                                        |
-| Seiten gesamt | [Ganzzahl](../../../value-types.md#INTEGER)                              | Wie viele Seiten es insgesamt gibt. Kann leer sein.                                          |
 
 ### Melonly-CAD-Einsatz abrufen {#melonly-get-cad-call}
 
 Liest einen Einsatz des Dispatch-Systems. Bei falsch kann auch sein, dass der Server kein CAD hat. Gefunden zeigt, ob Melonly diesen Eintrag hat. Bei falsch sind alle anderen Felder leer.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                 |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Einsatz-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID des CAD-Einsatzes. Du bekommst sie mit Melonly-CAD-Einsätze auflisten.                           |
-
-**Ausgaben**
-
-| Name           | Typ                                         | Details                                                                                                                                                                                                                                                                                                  |
-| -------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Gefunden       | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob etwas gefunden wurde. Bei falsch sind alle anderen Felder leer.                                                                                                                                                                                                                                       |
-| ID             | [ID](../../../value-types.md#ID)            | Die ID des Einsatzes. Kann leer sein.                                                                                                                                                                                                                                                                    |
-| Server-ID      | [ID](../../../value-types.md#ID)            | Der Melonly-Server, zu dem es gehört. Kann leer sein.                                                                                                                                                                                                                                                    |
-| Titel          | [Text](../../../value-types.md#STRING)      | Der Titel des Einsatzes. Kann leer sein.                                                                                                                                                                                                                                                                 |
-| Beschreibung   | [Text](../../../value-types.md#STRING)      | Die Beschreibung des Einsatzes. Kann leer sein.                                                                                                                                                                                                                                                          |
-| Typ            | [Ganzzahl](../../../value-types.md#INTEGER) | Der Typ des Einsatzes. Ein Zahlencode. Melonly dokumentiert nicht, was die Zahlen bedeuten. Kann leer sein.                                                                                                                                                                                              |
-| Status         | [Ganzzahl](../../../value-types.md#INTEGER) | Der Status des Einsatzes. Ein Zahlencode. Melonly dokumentiert nicht, was die Zahlen bedeuten. Kann leer sein.                                                                                                                                                                                           |
-| Erstellt am    | [Ganzzahl](../../../value-types.md#INTEGER) | Wann der Einsatz erstellt wurde. Ein Unix-Zeitstempel. Melonly sagt nicht, ob er Sekunden oder Millisekunden zählt. Kann leer sein.                                                                                                                                                                      |
-| Erstellt von   | [ID](../../../value-types.md#ID)            | Der Benutzer, der den Einsatz erstellt hat. Kann leer sein.                                                                                                                                                                                                                                              |
-| Adresse        | [Text](../../../value-types.md#STRING)      | Die Adresse des Einsatzes. Kann leer sein.                                                                                                                                                                                                                                                               |
-| API-ID         | [Text](../../../value-types.md#STRING)      | Die ID, die der Einsatz im Spiel hat, wenn es eine gibt. Kann leer sein.                                                                                                                                                                                                                                 |
-| Geschlossen am | [Ganzzahl](../../../value-types.md#INTEGER) | Wann der Einsatz geschlossen wurde. Leer, solange er offen ist. Ein Unix-Zeitstempel. Melonly sagt nicht, ob er Sekunden oder Millisekunden zählt. Kann leer sein.                                                                                                                                       |
-| Code           | [Text](../../../value-types.md#STRING)      | Der Einsatzcode. Kann leer sein.                                                                                                                                                                                                                                                                         |
-| Herkunft       | [Text](../../../value-types.md#STRING)      | Woher der Einsatz kam. Kann leer sein.                                                                                                                                                                                                                                                                   |
-| Postleitzahl   | [Text](../../../value-types.md#STRING)      | Die Postleitzahl des Einsatzorts. Kann leer sein.                                                                                                                                                                                                                                                        |
-| Priorität      | [Text](../../../value-types.md#STRING)      | Die Priorität des Einsatzes. Kann leer sein.                                                                                                                                                                                                                                                             |
-| Roh-JSON       | [Text](../../../value-types.md#STRING)      | Die ganze Antwort als JSON-Text, damit du die Panels, die verknüpften Einträge, die Einheiten und den Einheitenverlauf lesen kannst. Bei 60000 Zeichen mit einer Markierung gekürzt; ein gekürzter Wert ist kein gültiges JSON mehr. Sehr große Zahlen können gerundet angezeigt werden. Kann leer sein. |
-
 ### Melonly-CAD-Einsatznotizen auflisten {#melonly-list-cad-call-notes}
 
 Listet die Notizen eines CAD-Einsatzes auf, Seite für Seite.
-
-**Eingaben**
-
-| Name            | Typ                                         | Pflicht | Details                                                                                                                                                                                      |
-| --------------- | ------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung      | [Text](../../../value-types.md#STRING)      | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                      |
-| Einsatz-ID      | [ID](../../../value-types.md#ID)            | Ja      | Die ID des CAD-Einsatzes. Du bekommst sie mit Melonly-CAD-Einsätze auflisten.                                                                                                                |
-| Seite           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Liste geholt wird. Melonly dokumentiert nicht, wo die Zählung beginnt, und auch nicht den Standardwert. Leer: nichts wird gesendet.                                         |
-| Seitengröße     | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Einträge eine Seite enthält. Melonly dokumentiert weder den Standardwert noch die maximale Seitengröße. Halte sie bei Bewerbungen und Antworten klein. Leer: nichts wird gesendet. |
-| Limit           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Eine Begrenzung, wie viele Einträge geholt werden. Melonly führt es neben Seitengröße auf, dokumentiert aber nicht, wie sich beide unterscheiden. Leer: nichts wird gesendet.                |
-| Sortieren nach  | [Text](../../../value-types.md#STRING)      | Nein    | Das Feld, nach dem sortiert wird. Melonly dokumentiert nicht die erlaubten Feldnamen. Leer: nichts wird gesendet.                                                                            |
-| Sortierrichtung | [Text](../../../value-types.md#STRING)      | Nein    | Die Sortierrichtung. Melonly dokumentiert nicht die erlaubten Werte. Leer: nichts wird gesendet.                                                                                             |
-
-**Ausgaben**
-
-| Name          | Typ                                                                               | Details                                                                                      |
-| ------------- | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Notizen       | Liste von [Melonly-CAD-Einsatznotiz](../../../value-types.md#melonly-CadCallNote) | Die Einträge dieser Seite. Felder ohne dokumentierte Form stehen im Roh-JSON jedes Eintrags. |
-| Seite         | [Ganzzahl](../../../value-types.md#INTEGER)                                       | Die Seitennummer dieser Antwort. Kann leer sein.                                             |
-| Seitengröße   | [Ganzzahl](../../../value-types.md#INTEGER)                                       | Wie viele Einträge eine Seite enthält. Kann leer sein.                                       |
-| Gesamt        | [Ganzzahl](../../../value-types.md#INTEGER)                                       | Wie viele Einträge es insgesamt gibt. Kann leer sein.                                        |
-| Seiten gesamt | [Ganzzahl](../../../value-types.md#INTEGER)                                       | Wie viele Seiten es insgesamt gibt. Kann leer sein.                                          |
 
 ### Melonly-CAD-Einsatznotiz abrufen {#melonly-get-cad-call-note}
 
 Liest eine Notiz eines CAD-Einsatzes. Gefunden zeigt, ob Melonly diesen Eintrag hat. Bei falsch sind alle anderen Felder leer.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                 |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Einsatz-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID des CAD-Einsatzes. Du bekommst sie mit Melonly-CAD-Einsätze auflisten.                           |
-| Notiz-ID   | [ID](../../../value-types.md#ID)       | Ja      | Die ID der Notiz. Du bekommst sie mit Melonly-CAD-Einsatznotizen auflisten.                             |
-
-**Ausgaben**
-
-| Name                | Typ                                         | Details                                                                                                                                                                                                                                                            |
-| ------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Gefunden            | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob etwas gefunden wurde. Bei falsch sind alle anderen Felder leer.                                                                                                                                                                                                 |
-| ID                  | [ID](../../../value-types.md#ID)            | Die ID der Notiz. Kann leer sein.                                                                                                                                                                                                                                  |
-| Einsatz-ID          | [ID](../../../value-types.md#ID)            | Der Einsatz, zu dem die Notiz gehört. Kann leer sein.                                                                                                                                                                                                              |
-| Server-ID           | [ID](../../../value-types.md#ID)            | Der Melonly-Server, zu dem es gehört. Kann leer sein.                                                                                                                                                                                                              |
-| Typ                 | [Ganzzahl](../../../value-types.md#INTEGER) | Der Typ der Notiz. Ein Zahlencode. Melonly dokumentiert nicht, was die Zahlen bedeuten. Kann leer sein.                                                                                                                                                            |
-| Erstellt am         | [Ganzzahl](../../../value-types.md#INTEGER) | Wann die Notiz erstellt wurde. Ein Unix-Zeitstempel. Melonly sagt nicht, ob er Sekunden oder Millisekunden zählt. Kann leer sein.                                                                                                                                  |
-| Erstellt von        | [ID](../../../value-types.md#ID)            | Der Benutzer, der die Notiz geschrieben hat. Kann leer sein.                                                                                                                                                                                                       |
-| Zusammengeführt aus | [ID](../../../value-types.md#ID)            | Der Einsatz, aus dem die Notiz zusammengeführt wurde. Kann leer sein.                                                                                                                                                                                              |
-| Roh-JSON            | [Text](../../../value-types.md#STRING)      | Die ganze Antwort als JSON-Text, damit du den Inhalt und die erstellende Einheit lesen kannst. Bei 60000 Zeichen mit einer Markierung gekürzt; ein gekürzter Wert ist kein gültiges JSON mehr. Sehr große Zahlen können gerundet angezeigt werden. Kann leer sein. |
-
 ### Melonly-CAD-Anhörungen auflisten {#melonly-list-cad-court-hearings}
 
 Listet die Gerichtsanhörungen des Dispatch-Systems auf, Seite für Seite.
-
-**Eingaben**
-
-| Name            | Typ                                         | Pflicht | Details                                                                                                                                                                                      |
-| --------------- | ------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung      | [Text](../../../value-types.md#STRING)      | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                      |
-| Seite           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Liste geholt wird. Melonly dokumentiert nicht, wo die Zählung beginnt, und auch nicht den Standardwert. Leer: nichts wird gesendet.                                         |
-| Seitengröße     | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Einträge eine Seite enthält. Melonly dokumentiert weder den Standardwert noch die maximale Seitengröße. Halte sie bei Bewerbungen und Antworten klein. Leer: nichts wird gesendet. |
-| Limit           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Eine Begrenzung, wie viele Einträge geholt werden. Melonly führt es neben Seitengröße auf, dokumentiert aber nicht, wie sich beide unterscheiden. Leer: nichts wird gesendet.                |
-| Sortieren nach  | [Text](../../../value-types.md#STRING)      | Nein    | Das Feld, nach dem sortiert wird. Melonly dokumentiert nicht die erlaubten Feldnamen. Leer: nichts wird gesendet.                                                                            |
-| Sortierrichtung | [Text](../../../value-types.md#STRING)      | Nein    | Die Sortierrichtung. Melonly dokumentiert nicht die erlaubten Werte. Leer: nichts wird gesendet.                                                                                             |
-
-**Ausgaben**
-
-| Name               | Typ                                                                               | Details                                                                                      |
-| ------------------ | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Gerichtsanhörungen | Liste von [Melonly-CAD-Anhörung](../../../value-types.md#melonly-CadCourtHearing) | Die Einträge dieser Seite. Felder ohne dokumentierte Form stehen im Roh-JSON jedes Eintrags. |
-| Seite              | [Ganzzahl](../../../value-types.md#INTEGER)                                       | Die Seitennummer dieser Antwort. Kann leer sein.                                             |
-| Seitengröße        | [Ganzzahl](../../../value-types.md#INTEGER)                                       | Wie viele Einträge eine Seite enthält. Kann leer sein.                                       |
-| Gesamt             | [Ganzzahl](../../../value-types.md#INTEGER)                                       | Wie viele Einträge es insgesamt gibt. Kann leer sein.                                        |
-| Seiten gesamt      | [Ganzzahl](../../../value-types.md#INTEGER)                                       | Wie viele Seiten es insgesamt gibt. Kann leer sein.                                          |
 
 ### Melonly-CAD-Anhörung abrufen {#melonly-get-cad-court-hearing}
 
 Liest eine Gerichtsanhörung des Dispatch-Systems. Gefunden zeigt, ob Melonly diesen Eintrag hat. Bei falsch sind alle anderen Felder leer.
 
-**Eingaben**
-
-| Name         | Typ                                    | Pflicht | Details                                                                                                 |
-| ------------ | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung   | [Text](../../../value-types.md#STRING) | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Anhörungs-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID der Anhörung. Du bekommst sie mit Melonly-CAD-Anhörungen auflisten.                              |
-
-**Ausgaben**
-
-| Name            | Typ                                         | Details                                                                                                                                 |
-| --------------- | ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| Gefunden        | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob etwas gefunden wurde. Bei falsch sind alle anderen Felder leer.                                                                      |
-| ID              | [ID](../../../value-types.md#ID)            | Die ID der Anhörung. Kann leer sein.                                                                                                    |
-| Server-ID       | [ID](../../../value-types.md#ID)            | Der Melonly-Server, zu dem es gehört. Kann leer sein.                                                                                   |
-| Zivilisten-ID   | [ID](../../../value-types.md#ID)            | Der Zivilist der Anhörung. Melonly dokumentiert nicht mehr. Kann leer sein.                                                             |
-| CAD-Eintrags-ID | [ID](../../../value-types.md#ID)            | Der CAD-Eintrag, um den es in der Anhörung geht. Kann leer sein.                                                                        |
-| Status          | [Ganzzahl](../../../value-types.md#INTEGER) | Der Status der Anhörung. Ein Zahlencode. Melonly dokumentiert nicht, was die Zahlen bedeuten. Kann leer sein.                           |
-| Typ             | [Ganzzahl](../../../value-types.md#INTEGER) | Der Typ der Anhörung. Ein Zahlencode. Melonly dokumentiert nicht, was die Zahlen bedeuten. Kann leer sein.                              |
-| Erstellt am     | [Ganzzahl](../../../value-types.md#INTEGER) | Wann die Anhörung erstellt wurde. Ein Unix-Zeitstempel. Melonly sagt nicht, ob er Sekunden oder Millisekunden zählt. Kann leer sein.    |
-| Geschlossen am  | [Ganzzahl](../../../value-types.md#INTEGER) | Wann die Anhörung geschlossen wurde. Ein Unix-Zeitstempel. Melonly sagt nicht, ob er Sekunden oder Millisekunden zählt. Kann leer sein. |
-| Bearbeitet von  | [ID](../../../value-types.md#ID)            | Wer die Anhörung bearbeitet hat. Kann leer sein.                                                                                        |
-
 ### Melonly-CAD-Einträge auflisten {#melonly-list-cad-records}
 
 Listet die Einträge des Dispatch-Systems auf, zum Beispiel Strafzettel und Haftbefehle, Seite für Seite.
-
-**Eingaben**
-
-| Name            | Typ                                         | Pflicht | Details                                                                                                                                                                                      |
-| --------------- | ------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung      | [Text](../../../value-types.md#STRING)      | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                      |
-| Seite           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Liste geholt wird. Melonly dokumentiert nicht, wo die Zählung beginnt, und auch nicht den Standardwert. Leer: nichts wird gesendet.                                         |
-| Seitengröße     | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Einträge eine Seite enthält. Melonly dokumentiert weder den Standardwert noch die maximale Seitengröße. Halte sie bei Bewerbungen und Antworten klein. Leer: nichts wird gesendet. |
-| Limit           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Eine Begrenzung, wie viele Einträge geholt werden. Melonly führt es neben Seitengröße auf, dokumentiert aber nicht, wie sich beide unterscheiden. Leer: nichts wird gesendet.                |
-| Sortieren nach  | [Text](../../../value-types.md#STRING)      | Nein    | Das Feld, nach dem sortiert wird. Melonly dokumentiert nicht die erlaubten Feldnamen. Leer: nichts wird gesendet.                                                                            |
-| Sortierrichtung | [Text](../../../value-types.md#STRING)      | Nein    | Die Sortierrichtung. Melonly dokumentiert nicht die erlaubten Werte. Leer: nichts wird gesendet.                                                                                             |
-
-**Ausgaben**
-
-| Name          | Typ                                                                        | Details                                                                                      |
-| ------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| CAD-Einträge  | Liste von [Melonly-CAD-Eintrag](../../../value-types.md#melonly-CadRecord) | Die Einträge dieser Seite. Felder ohne dokumentierte Form stehen im Roh-JSON jedes Eintrags. |
-| Seite         | [Ganzzahl](../../../value-types.md#INTEGER)                                | Die Seitennummer dieser Antwort. Kann leer sein.                                             |
-| Seitengröße   | [Ganzzahl](../../../value-types.md#INTEGER)                                | Wie viele Einträge eine Seite enthält. Kann leer sein.                                       |
-| Gesamt        | [Ganzzahl](../../../value-types.md#INTEGER)                                | Wie viele Einträge es insgesamt gibt. Kann leer sein.                                        |
-| Seiten gesamt | [Ganzzahl](../../../value-types.md#INTEGER)                                | Wie viele Seiten es insgesamt gibt. Kann leer sein.                                          |
 
 ### Melonly-CAD-Eintrag abrufen {#melonly-get-cad-record}
 
 Liest einen Eintrag des Dispatch-Systems, zum Beispiel einen Strafzettel oder einen Haftbefehl. Gefunden zeigt, ob Melonly diesen Eintrag hat. Bei falsch sind alle anderen Felder leer.
 
-**Eingaben**
-
-| Name            | Typ                                    | Pflicht | Details                                                                                                                        |
-| --------------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| Verbindung      | [Text](../../../value-types.md#STRING) | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                        |
-| CAD-Eintrags-ID | [ID](../../../value-types.md#ID)       | Ja      | Die ID des CAD-Eintrags, zum Beispiel ein Strafzettel oder ein Haftbefehl. Du bekommst sie mit Melonly-CAD-Einträge auflisten. |
-
-**Ausgaben**
-
-| Name         | Typ                                         | Details                                                                                                                                                                                                                                                                                    |
-| ------------ | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Gefunden     | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob etwas gefunden wurde. Bei falsch sind alle anderen Felder leer.                                                                                                                                                                                                                         |
-| ID           | [ID](../../../value-types.md#ID)            | Die ID des CAD-Eintrags. Kann leer sein.                                                                                                                                                                                                                                                   |
-| Server-ID    | [ID](../../../value-types.md#ID)            | Der Melonly-Server, zu dem es gehört. Kann leer sein.                                                                                                                                                                                                                                      |
-| Bezeichnung  | [Text](../../../value-types.md#STRING)      | Die Bezeichnung des Eintrags. Kann leer sein.                                                                                                                                                                                                                                              |
-| Typ          | [Ganzzahl](../../../value-types.md#INTEGER) | Der Typ des Eintrags. Ein Zahlencode. Melonly dokumentiert nicht, was die Zahlen bedeuten. Kann leer sein.                                                                                                                                                                                 |
-| Status       | [Ganzzahl](../../../value-types.md#INTEGER) | Der Status des Eintrags. Ein Zahlencode. Melonly dokumentiert nicht, was die Zahlen bedeuten. Kann leer sein.                                                                                                                                                                              |
-| Vorlagen-ID  | [Ganzzahl](../../../value-types.md#INTEGER) | Die Vorlage des Eintrags, eine Zahl. Kann leer sein.                                                                                                                                                                                                                                       |
-| Erstellt am  | [Ganzzahl](../../../value-types.md#INTEGER) | Wann der Eintrag erstellt wurde. Ein Unix-Zeitstempel. Melonly sagt nicht, ob er Sekunden oder Millisekunden zählt. Kann leer sein.                                                                                                                                                        |
-| Erstellt von | [ID](../../../value-types.md#ID)            | Der Benutzer, der den Eintrag erstellt hat. Kann leer sein.                                                                                                                                                                                                                                |
-| Ohne Anklage | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob der Eintrag ohne Anklage ist. Kann leer sein.                                                                                                                                                                                                                                           |
-| Roh-JSON     | [Text](../../../value-types.md#STRING)      | Die ganze Antwort als JSON-Text, damit du die Daten, die Markierungen, die Objekte und die Vorschaudaten lesen kannst. Bei 60000 Zeichen mit einer Markierung gekürzt; ein gekürzter Wert ist kein gültiges JSON mehr. Sehr große Zahlen können gerundet angezeigt werden. Kann leer sein. |
-
 ### Melonly-CAD-Einheitengruppen auflisten {#melonly-list-cad-unit-groups}
 
 Listet die Einheitengruppen des Dispatch-Systems auf, Seite für Seite.
-
-**Eingaben**
-
-| Name            | Typ                                         | Pflicht | Details                                                                                                                                                                                      |
-| --------------- | ------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung      | [Text](../../../value-types.md#STRING)      | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                      |
-| Seite           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Liste geholt wird. Melonly dokumentiert nicht, wo die Zählung beginnt, und auch nicht den Standardwert. Leer: nichts wird gesendet.                                         |
-| Seitengröße     | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Einträge eine Seite enthält. Melonly dokumentiert weder den Standardwert noch die maximale Seitengröße. Halte sie bei Bewerbungen und Antworten klein. Leer: nichts wird gesendet. |
-| Limit           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Eine Begrenzung, wie viele Einträge geholt werden. Melonly führt es neben Seitengröße auf, dokumentiert aber nicht, wie sich beide unterscheiden. Leer: nichts wird gesendet.                |
-| Sortieren nach  | [Text](../../../value-types.md#STRING)      | Nein    | Das Feld, nach dem sortiert wird. Melonly dokumentiert nicht die erlaubten Feldnamen. Leer: nichts wird gesendet.                                                                            |
-| Sortierrichtung | [Text](../../../value-types.md#STRING)      | Nein    | Die Sortierrichtung. Melonly dokumentiert nicht die erlaubten Werte. Leer: nichts wird gesendet.                                                                                             |
-
-**Ausgaben**
-
-| Name             | Typ                                                                                   | Details                                                                                      |
-| ---------------- | ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Einheitengruppen | Liste von [Melonly-CAD-Einheitengruppe](../../../value-types.md#melonly-CadUnitGroup) | Die Einträge dieser Seite. Felder ohne dokumentierte Form stehen im Roh-JSON jedes Eintrags. |
-| Seite            | [Ganzzahl](../../../value-types.md#INTEGER)                                           | Die Seitennummer dieser Antwort. Kann leer sein.                                             |
-| Seitengröße      | [Ganzzahl](../../../value-types.md#INTEGER)                                           | Wie viele Einträge eine Seite enthält. Kann leer sein.                                       |
-| Gesamt           | [Ganzzahl](../../../value-types.md#INTEGER)                                           | Wie viele Einträge es insgesamt gibt. Kann leer sein.                                        |
-| Seiten gesamt    | [Ganzzahl](../../../value-types.md#INTEGER)                                           | Wie viele Seiten es insgesamt gibt. Kann leer sein.                                          |
 
 ### Melonly-CAD-Einheitengruppe abrufen {#melonly-get-cad-unit-group}
 
 Liest eine Einheitengruppe des Dispatch-Systems. Gefunden zeigt, ob Melonly diesen Eintrag hat. Bei falsch sind alle anderen Felder leer.
 
-**Eingaben**
-
-| Name                | Typ                                         | Pflicht | Details                                                                                                 |
-| ------------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung          | [Text](../../../value-types.md#STRING)      | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Einheitengruppen-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die ID der Einheitengruppe, eine Zahl. Du bekommst sie mit Melonly-CAD-Einheitengruppen auflisten.      |
-
-**Ausgaben**
-
-| Name                   | Typ                                         | Details                                                                                                                                                                                                                                              |
-| ---------------------- | ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Gefunden               | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob etwas gefunden wurde. Bei falsch sind alle anderen Felder leer.                                                                                                                                                                                   |
-| ID                     | [Ganzzahl](../../../value-types.md#INTEGER) | Die ID der Einheitengruppe, eine Zahl. Kann leer sein.                                                                                                                                                                                               |
-| Server-ID              | [ID](../../../value-types.md#ID)            | Der Melonly-Server, zu dem es gehört. Kann leer sein.                                                                                                                                                                                                |
-| Name                   | [Text](../../../value-types.md#STRING)      | Der Name der Gruppe. Kann leer sein.                                                                                                                                                                                                                 |
-| Panik                  | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob die Gruppe einen Panikalarm aktiv hat. Kann leer sein.                                                                                                                                                                                            |
-| Vorgefertigt           | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob die Gruppe eine vorgefertigte Gruppe ist. Kann leer sein.                                                                                                                                                                                         |
-| Status                 | [Ganzzahl](../../../value-types.md#INTEGER) | Der Status der Gruppe. Ein Zahlencode. Melonly dokumentiert nicht, was die Zahlen bedeuten. Kann leer sein.                                                                                                                                          |
-| Maximale Einheiten     | [Ganzzahl](../../../value-types.md#INTEGER) | Wie viele Einheiten die Gruppe aufnehmen kann. Kann leer sein.                                                                                                                                                                                       |
-| Auf Behörde beschränkt | [Text](../../../value-types.md#STRING)      | Die Behörde, auf die die Gruppe beschränkt ist. Kann leer sein.                                                                                                                                                                                      |
-| Eigene Status-ID       | [Text](../../../value-types.md#STRING)      | Der eigene Status der Gruppe. Kann leer sein.                                                                                                                                                                                                        |
-| Roh-JSON               | [Text](../../../value-types.md#STRING)      | Die ganze Antwort als JSON-Text, damit du die Einheiten der Gruppe lesen kannst. Bei 60000 Zeichen mit einer Markierung gekürzt; ein gekürzter Wert ist kein gültiges JSON mehr. Sehr große Zahlen können gerundet angezeigt werden. Kann leer sein. |
-
 ### Melonly-CAD-Einheiten auflisten {#melonly-list-cad-units}
 
 Listet die Einheiten des Dispatch-Systems auf, Seite für Seite.
-
-**Eingaben**
-
-| Name            | Typ                                         | Pflicht | Details                                                                                                                                                                                      |
-| --------------- | ------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verbindung      | [Text](../../../value-types.md#STRING)      | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                      |
-| Seite           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Welche Seite der Liste geholt wird. Melonly dokumentiert nicht, wo die Zählung beginnt, und auch nicht den Standardwert. Leer: nichts wird gesendet.                                         |
-| Seitengröße     | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Wie viele Einträge eine Seite enthält. Melonly dokumentiert weder den Standardwert noch die maximale Seitengröße. Halte sie bei Bewerbungen und Antworten klein. Leer: nichts wird gesendet. |
-| Limit           | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Eine Begrenzung, wie viele Einträge geholt werden. Melonly führt es neben Seitengröße auf, dokumentiert aber nicht, wie sich beide unterscheiden. Leer: nichts wird gesendet.                |
-| Sortieren nach  | [Text](../../../value-types.md#STRING)      | Nein    | Das Feld, nach dem sortiert wird. Melonly dokumentiert nicht die erlaubten Feldnamen. Leer: nichts wird gesendet.                                                                            |
-| Sortierrichtung | [Text](../../../value-types.md#STRING)      | Nein    | Die Sortierrichtung. Melonly dokumentiert nicht die erlaubten Werte. Leer: nichts wird gesendet.                                                                                             |
-
-**Ausgaben**
-
-| Name          | Typ                                                                      | Details                                                                                      |
-| ------------- | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
-| Einheiten     | Liste von [Melonly-CAD-Einheit](../../../value-types.md#melonly-CadUnit) | Die Einträge dieser Seite. Felder ohne dokumentierte Form stehen im Roh-JSON jedes Eintrags. |
-| Seite         | [Ganzzahl](../../../value-types.md#INTEGER)                              | Die Seitennummer dieser Antwort. Kann leer sein.                                             |
-| Seitengröße   | [Ganzzahl](../../../value-types.md#INTEGER)                              | Wie viele Einträge eine Seite enthält. Kann leer sein.                                       |
-| Gesamt        | [Ganzzahl](../../../value-types.md#INTEGER)                              | Wie viele Einträge es insgesamt gibt. Kann leer sein.                                        |
-| Seiten gesamt | [Ganzzahl](../../../value-types.md#INTEGER)                              | Wie viele Seiten es insgesamt gibt. Kann leer sein.                                          |
 
 ### Melonly-CAD-Einheit abrufen {#melonly-get-cad-unit}
 
 Liest eine Einheit des Dispatch-Systems. Gefunden zeigt, ob Melonly diesen Eintrag hat. Bei falsch sind alle anderen Felder leer.
 
-**Eingaben**
-
-| Name         | Typ                                         | Pflicht | Details                                                                                                 |
-| ------------ | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung   | [Text](../../../value-types.md#STRING)      | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Einheiten-ID | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Die ID der Einheit, eine Zahl. Du bekommst sie mit Melonly-CAD-Einheiten auflisten.                     |
-
-**Ausgaben**
-
-| Name             | Typ                                         | Details                                                                                                                                                                                                                                                            |
-| ---------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Gefunden         | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob etwas gefunden wurde. Bei falsch sind alle anderen Felder leer.                                                                                                                                                                                                 |
-| ID               | [Ganzzahl](../../../value-types.md#INTEGER) | Die ID der Einheit, eine Zahl. Kann leer sein.                                                                                                                                                                                                                     |
-| Server-ID        | [ID](../../../value-types.md#ID)            | Der Melonly-Server, zu dem es gehört. Kann leer sein.                                                                                                                                                                                                              |
-| Benutzer-ID      | [ID](../../../value-types.md#ID)            | Der Benutzer, der die Einheit spielt. Kann leer sein.                                                                                                                                                                                                              |
-| Behörde          | [Text](../../../value-types.md#STRING)      | Die Behörde der Einheit. Kann leer sein.                                                                                                                                                                                                                           |
-| Rufzeichen       | [Text](../../../value-types.md#STRING)      | Die Nummer oder das Rufzeichen der Einheit. Kann leer sein.                                                                                                                                                                                                        |
-| Panik            | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob die Einheit einen Panikalarm aktiv hat. Kann leer sein.                                                                                                                                                                                                         |
-| Status           | [Ganzzahl](../../../value-types.md#INTEGER) | Der Status der Einheit. Ein Zahlencode. Melonly dokumentiert nicht, was die Zahlen bedeuten. Kann leer sein.                                                                                                                                                       |
-| Name             | [Text](../../../value-types.md#STRING)      | Der Name der Einheit. Kann leer sein.                                                                                                                                                                                                                              |
-| Rang             | [Text](../../../value-types.md#STRING)      | Der Rang der Einheit. Kann leer sein.                                                                                                                                                                                                                              |
-| Unterabteilung   | [Text](../../../value-types.md#STRING)      | Die Unterabteilung der Einheit. Kann leer sein.                                                                                                                                                                                                                    |
-| Standort         | [Text](../../../value-types.md#STRING)      | Der Standort der Einheit als Text. Kann leer sein.                                                                                                                                                                                                                 |
-| Eigene Status-ID | [Text](../../../value-types.md#STRING)      | Der eigene Status der Einheit. Kann leer sein.                                                                                                                                                                                                                     |
-| Roh-JSON         | [Text](../../../value-types.md#STRING)      | Die ganze Antwort als JSON-Text, damit du die Gegenstände und die Positionsdaten lesen kannst. Bei 60000 Zeichen mit einer Markierung gekürzt; ein gekürzter Wert ist kein gültiges JSON mehr. Sehr große Zahlen können gerundet angezeigt werden. Kann leer sein. |
-
 ### Roblox-Konto eines Discord-Benutzers abrufen {#melonly-get-roblox-by-discord}
 
 Liest das Roblox-Konto, das ein Discord-Benutzer in Melonly verknüpft hat. Nutze es, um herauszufinden, wer ein Discord-Mitglied im Spiel ist. Gefunden zeigt, ob Melonly diesen Eintrag hat. Bei falsch sind alle anderen Felder leer.
-
-**Eingaben**
-
-| Name       | Typ                                             | Pflicht | Details                                                                                                 |
-| ---------- | ----------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING)          | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Discord-ID | [Discord-ID](../../../value-types.md#SNOWFLAKE) | Ja      | Die Discord-ID der Person.                                                                              |
-
-**Ausgaben**
-
-| Name                     | Typ                                         | Details                                                                                                                                             |
-| ------------------------ | ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Gefunden                 | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob etwas gefunden wurde. Bei falsch sind alle anderen Felder leer.                                                                                  |
-| Benutzer-ID              | [ID](../../../value-types.md#ID)            | Die Melonly-Benutzer-ID der Person. Kann leer sein.                                                                                                 |
-| Roblox-ID                | [ID](../../../value-types.md#ID)            | Die Roblox-Benutzer-ID des verknüpften Kontos. Kann leer sein.                                                                                      |
-| Erstellt am              | [Ganzzahl](../../../value-types.md#INTEGER) | Wann die Verknüpfung erstellt wurde. Ein Unix-Zeitstempel. Melonly sagt nicht, ob er Sekunden oder Millisekunden zählt. Kann leer sein.             |
-| Zuletzt aktualisiert am  | [Ganzzahl](../../../value-types.md#INTEGER) | Wann die Verknüpfung zuletzt aktualisiert wurde. Ein Unix-Zeitstempel. Melonly sagt nicht, ob er Sekunden oder Millisekunden zählt. Kann leer sein. |
-| Roblox-Name              | [Text](../../../value-types.md#STRING)      | Der Roblox-Benutzername. Kann leer sein.                                                                                                            |
-| Spitzname                | [Text](../../../value-types.md#STRING)      | Der Spitzname des Kontos. Kann leer sein.                                                                                                           |
-| Bevorzugter Benutzername | [Text](../../../value-types.md#STRING)      | Der bevorzugte Benutzername des Kontos. Kann leer sein.                                                                                             |
-| Profil-Link              | [Text](../../../value-types.md#STRING)      | Der Link zum Roblox-Profil. Kann leer sein.                                                                                                         |
-| Kopfbild                 | [Text](../../../value-types.md#STRING)      | Der Link zum Kopfbild. Kann leer sein.                                                                                                              |
-| Roblox-Konto erstellt am | [Ganzzahl](../../../value-types.md#INTEGER) | Wann das Roblox-Konto erstellt wurde. Ein Unix-Zeitstempel. Melonly sagt nicht, ob er Sekunden oder Millisekunden zählt. Kann leer sein.            |
 
 ### Discord-Konto eines Roblox-Benutzers abrufen {#melonly-get-discord-by-roblox}
 
 Liest das Discord-Konto, das in Melonly mit einem Roblox-Benutzer verknüpft ist. Nutze es, um das Discord-Mitglied hinter einem Spieler zu finden. Gefunden zeigt, ob Melonly diesen Eintrag hat. Bei falsch sind alle anderen Felder leer.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                 |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Roblox-ID  | [ID](../../../value-types.md#ID)       | Ja      | Die Roblox-Benutzer-ID, die Zahl im Link des Roblox-Profils.                                            |
-
-**Ausgaben**
-
-| Name        | Typ                                             | Details                                                            |
-| ----------- | ----------------------------------------------- | ------------------------------------------------------------------ |
-| Gefunden    | [Ja/Nein](../../../value-types.md#BOOLEAN)      | Ob etwas gefunden wurde. Bei falsch sind alle anderen Felder leer. |
-| Discord-ID  | [Discord-ID](../../../value-types.md#SNOWFLAKE) | Die mit dem Roblox-Konto verknüpfte Discord-ID. Kann leer sein.    |
-| Benutzer-ID | [ID](../../../value-types.md#ID)                | Die Melonly-Benutzer-ID, wenn Melonly eine hat. Kann leer sein.    |
-
 ### Melonly-Tokens auflisten {#melonly-list-tokens}
 
 Listet die API-Tokens des Melonly-Servers mit Name, Status und Ablauf auf. Die Token-Geheimnisse gibt diese Aktion nie zurück.
-
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                 |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-
-**Ausgaben**
-
-| Name   | Typ                                                                  | Details                  |
-| ------ | -------------------------------------------------------------------- | ------------------------ |
-| Tokens | Liste von [Melonly-API-Token](../../../value-types.md#melonly-Token) | Alle Tokens des Servers. |
 
 ### Melonly-Token erstellen {#melonly-create-token}
 
 Erstellt ein neues API-Token für den Melonly-Server und gibt sein Geheimnis einmal zurück. Das wirkt auf die API-Tokens deines Servers: Jeder mit dem neuen Token kann deine Serverdaten lesen und Tokens verwalten. Gib ihm nach Möglichkeit ein kurzes Ablaufdatum.
 
-**Eingaben**
-
-| Name              | Typ                                         | Pflicht | Details                                                                                                                                                                                    |
-| ----------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Verbindung        | [Text](../../../value-types.md#STRING)      | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen.                                                                                    |
-| Name              | [Text](../../../value-types.md#STRING)      | Ja      | Der Name des neuen Tokens, damit du es in Melonly wiedererkennst.                                                                                                                          |
-| Läuft ab in Tagen | [Ganzzahl](../../../value-types.md#INTEGER) | Nein    | Nach wie vielen Tagen das Token nicht mehr funktioniert. Die Spezifikation markiert es als optional; Melonly dokumentiert nicht, was ein leerer Wert bedeutet. Leer: nichts wird gesendet. |
-
-**Ausgaben**
-
-| Name        | Typ                                         | Details                                                                                                                                 |
-| ----------- | ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| ID          | [ID](../../../value-types.md#ID)            | Die ID des Tokens.                                                                                                                      |
-| Server-ID   | [ID](../../../value-types.md#ID)            | Der Melonly-Server, zu dem es gehört.                                                                                                   |
-| Name        | [Text](../../../value-types.md#STRING)      | Der Name des Tokens.                                                                                                                    |
-| Token       | [Text](../../../value-types.md#STRING)      | Das neue Token. Melonly zeigt es nur einmal an, speichere es also sofort und behandle es wie ein Passwort: Poste es nie in einem Kanal. |
-| Aktiv       | [Ja/Nein](../../../value-types.md#BOOLEAN)  | Ob das Token noch funktioniert.                                                                                                         |
-| Erstellt am | [Ganzzahl](../../../value-types.md#INTEGER) | Wann das Token erstellt wurde. Ein Unix-Zeitstempel. Melonly sagt nicht, ob er Sekunden oder Millisekunden zählt.                       |
-| Läuft ab am | [Ganzzahl](../../../value-types.md#INTEGER) | Wann das Token abläuft. Ein Unix-Zeitstempel. Melonly sagt nicht, ob er Sekunden oder Millisekunden zählt. Kann leer sein.              |
-| Meldung     | [Text](../../../value-types.md#STRING)      | Was Melonly geantwortet hat.                                                                                                            |
-
 ### Aktuelles Melonly-Token abrufen {#melonly-get-current-token}
 
 Liest, welchen Server und welches Token die Verbindung benutzt. Das ist eine günstige Möglichkeit, die Verbindung zu testen.
-
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                 |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-
-**Ausgaben**
-
-| Name       | Typ                                    | Details                                        |
-| ---------- | -------------------------------------- | ---------------------------------------------- |
-| Server-ID  | [ID](../../../value-types.md#ID)       | Der Melonly-Server des Tokens.                 |
-| Token-ID   | [ID](../../../value-types.md#ID)       | Die ID des Tokens, das die Verbindung benutzt. |
-| Token-Name | [Text](../../../value-types.md#STRING) | Der Name des Tokens.                           |
 
 ### Melonly-Token deaktivieren {#melonly-deactivate-token}
 
 Destruktiv: Deaktiviert ein API-Token des Melonly-Servers, sodass es nicht mehr funktioniert. Das wirkt auf die API-Tokens deines Servers: Wenn du das Token deaktivierst, das diese Verbindung benutzt, sperrt sich die Verbindung aus.
 
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                 |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Token-ID   | [ID](../../../value-types.md#ID)       | Ja      | Die ID des Tokens. Du bekommst sie mit Melonly-Tokens auflisten.                                        |
-
-**Ausgaben**
-
-| Name    | Typ                                    | Details                      |
-| ------- | -------------------------------------- | ---------------------------- |
-| Meldung | [Text](../../../value-types.md#STRING) | Was Melonly geantwortet hat. |
-
 ### Melonly-Anfragelimit abrufen {#melonly-get-rate-limit}
 
 Liest, wie viele der monatlichen API-Anfragen der Melonly-Server verbraucht hat. Der Free-Tarif erlaubt 100 pro Monat, Melonly Plus ist unbegrenzt. Nutze die Server-ID aus Melonly-Serverinfo abrufen.
-
-**Eingaben**
-
-| Name       | Typ                                    | Pflicht | Details                                                                                                 |
-| ---------- | -------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------- |
-| Verbindung | [Text](../../../value-types.md#STRING) | Nein    | Die Melonly-Verbindung von der Seite Integrationen, die diese Aktion nutzt. Maximale Länge: 64 Zeichen. |
-| Server-ID  | [ID](../../../value-types.md#ID)       | Ja      | Die ID des Melonly-Servers. Du bekommst sie mit Melonly-Serverinfo abrufen.                             |
-
-**Ausgaben**
-
-| Name                         | Typ                                          | Details                                            |
-| ---------------------------- | -------------------------------------------- | -------------------------------------------------- |
-| Server-ID                    | [ID](../../../value-types.md#ID)             | Der Melonly-Server.                                |
-| Verbraucht                   | [Ganzzahl](../../../value-types.md#INTEGER)  | Wie viele Anfragen diesen Monat verbraucht wurden. |
-| Limit                        | [Ganzzahl](../../../value-types.md#INTEGER)  | Wie viele Anfragen der Tarif pro Monat erlaubt.    |
-| Übrig                        | [Ganzzahl](../../../value-types.md#INTEGER)  | Wie viele Anfragen diesen Monat noch übrig sind.   |
-| Stunden bis zum Zurücksetzen | [Dezimalzahl](../../../value-types.md#FLOAT) | Wie viele Stunden, bis die Zählung neu beginnt.    |
-| Minuten bis zum Zurücksetzen | [Ganzzahl](../../../value-types.md#INTEGER)  | Wie viele Minuten, bis die Zählung neu beginnt.    |

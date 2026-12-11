@@ -13,946 +13,186 @@ Read Steam profiles, what someone is playing, their games, achievements and stat
 
 Reads a Steam profile, its online status and the game being played.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                                                      |
-| ---------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Steam connection from the Integrations page that this action uses. Maximum length: 64 characters.                                        |
-| Steam ID   | [ID](../../../value-types.md#ID)       | Yes      | The 17-digit Steam ID, for example 76561197960435530. Get it from a custom profile name with "Find Steam ID". Maximum length: 20 characters. |
-
-**Outputs**
-
-| Name           | Type                                              | Details                                                                                                          |
-| -------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Found          | [Yes/No](../../../value-types.md#BOOLEAN)         | Whether the profile exists. When not, everything else is empty.                                                  |
-| Name           | [Text](../../../value-types.md#STRING)            | The profile name. May be empty.                                                                                  |
-| Profile link   | [URL](../../../value-types.md#URL)                | The Steam profile page. May be empty.                                                                            |
-| Avatar         | [URL](../../../value-types.md#URL)                | The profile picture. May be empty.                                                                               |
-| Status         | [Whole number](../../../value-types.md#INTEGER)   | 0 offline (or private), 1 online, 2 busy, 3 away, 4 snooze, 5 looking to trade, 6 looking to play. May be empty. |
-| Public profile | [Yes/No](../../../value-types.md#BOOLEAN)         | Whether the profile is public. May be empty.                                                                     |
-| Playing        | [Text](../../../value-types.md#STRING)            | The game being played right now. Empty when none or private. May be empty.                                       |
-| Playing app ID | [ID](../../../value-types.md#ID)                  | The app ID of the game being played. May be empty.                                                               |
-| Country        | [Text](../../../value-types.md#STRING)            | The two-letter country code, when shown. May be empty.                                                           |
-| Created at     | [Date and time](../../../value-types.md#DATETIME) | When the account was created, when shown. May be empty.                                                          |
-| Last online    | [Date and time](../../../value-types.md#DATETIME) | When the user was last online, when shown. May be empty.                                                         |
-
 ### Find Steam ID {#steam-find-steam-id}
 
 Turns a custom profile name (the part after steamcommunity.com/id/) into the Steam ID.
-
-**Inputs**
-
-| Name                | Type                                   | Required | Details                                                                                               |
-| ------------------- | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection          | [Text](../../../value-types.md#STRING) | No       | The Steam connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Custom profile name | [Text](../../../value-types.md#STRING) | Yes      | The custom name in the profile address, for example gabelogannewell. Maximum length: 32 characters.   |
-
-**Outputs**
-
-| Name     | Type                                      | Details                                                           |
-| -------- | ----------------------------------------- | ----------------------------------------------------------------- |
-| Found    | [Yes/No](../../../value-types.md#BOOLEAN) | Whether a profile has this name. When not, the Steam ID is empty. |
-| Steam ID | [ID](../../../value-types.md#ID)          | The 17-digit Steam ID. May be empty.                              |
 
 ### Get owned games {#steam-get-owned-games}
 
 Lists the games of a Steam user, most played first. Only works for public game details.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                                                      |
-| ---------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Steam connection from the Integrations page that this action uses. Maximum length: 64 characters.                                        |
-| Steam ID   | [ID](../../../value-types.md#ID)       | Yes      | The 17-digit Steam ID, for example 76561197960435530. Get it from a custom profile name with "Find Steam ID". Maximum length: 20 characters. |
-
-**Outputs**
-
-| Name      | Type                                                     | Details                                                                                  |
-| --------- | -------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| Visible   | [Yes/No](../../../value-types.md#BOOLEAN)                | Whether the game list could be read. False for private profiles; then the rest is empty. |
-| Games     | [Whole number](../../../value-types.md#INTEGER)          | How many games the user owns. May be empty.                                              |
-| Game list | List of [Steam game](../../../value-types.md#steam-Game) | The games, most played first. May be empty.                                              |
-
 ### Get several Steam profiles {#steam-list-players}
 
 Reads up to 100 Steam profiles in one call: name, picture, status and the game being played.
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                               |
-| ---------- | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Steam connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Steam IDs  | [Text](../../../value-types.md#STRING) | Yes      | The 17-digit Steam IDs, separated by commas. Steam allows up to 100. Maximum length: 2100 characters. |
-
-**Outputs**
-
-| Name           | Type                                                          | Details                                                 |
-| -------------- | ------------------------------------------------------------- | ------------------------------------------------------- |
-| Profiles found | [Whole number](../../../value-types.md#INTEGER)               | How many of the Steam IDs have a profile.               |
-| Profiles       | List of [Steam profile](../../../value-types.md#steam-Player) | The profiles. A Steam ID without a profile is left out. |
 
 ### Get recently played games {#steam-get-recently-played-games}
 
 Lists the games a Steam user played in the last two weeks, with the playtime of each. When Steam sends no data, for example for a private profile, the outputs are empty.
 
-**Inputs**
-
-| Name       | Type                                            | Required | Details                                                                                                                                      |
-| ---------- | ----------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING)          | No       | The Steam connection from the Integrations page that this action uses. Maximum length: 64 characters.                                        |
-| Steam ID   | [ID](../../../value-types.md#ID)                | Yes      | The 17-digit Steam ID, for example 76561197960435530. Get it from a custom profile name with "Find Steam ID". Maximum length: 20 characters. |
-| How many   | [Whole number](../../../value-types.md#INTEGER) | No       | How many games to return. Empty: all of them. Minimum: 1.                                                                                    |
-
-**Outputs**
-
-| Name      | Type                                                     | Details                                                                                 |
-| --------- | -------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| Visible   | [Yes/No](../../../value-types.md#BOOLEAN)                | Whether the answer holds game data. False for private profiles; then the rest is empty. |
-| Games     | [Whole number](../../../value-types.md#INTEGER)          | How many games were played in the last two weeks. May be empty.                         |
-| Game list | List of [Steam game](../../../value-types.md#steam-Game) | The games, in the order Steam sends them. May be empty.                                 |
-
 ### Get Steam level {#steam-get-steam-level}
 
 Reads the Steam level of a user. The level is empty when Steam sends none.
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                                                      |
-| ---------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Steam connection from the Integrations page that this action uses. Maximum length: 64 characters.                                        |
-| Steam ID   | [ID](../../../value-types.md#ID)       | Yes      | The 17-digit Steam ID, for example 76561197960435530. Get it from a custom profile name with "Find Steam ID". Maximum length: 20 characters. |
-
-**Outputs**
-
-| Name  | Type                                            | Details                        |
-| ----- | ----------------------------------------------- | ------------------------------ |
-| Level | [Whole number](../../../value-types.md#INTEGER) | The Steam level. May be empty. |
 
 ### Get Steam badges {#steam-get-badges}
 
 Lists the badges of a Steam user with the level and the experience of the account. When Steam sends no data, for example for a private profile, the outputs are empty.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                                                      |
-| ---------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Steam connection from the Integrations page that this action uses. Maximum length: 64 characters.                                        |
-| Steam ID   | [ID](../../../value-types.md#ID)       | Yes      | The 17-digit Steam ID, for example 76561197960435530. Get it from a custom profile name with "Find Steam ID". Maximum length: 20 characters. |
-
-**Outputs**
-
-| Name                     | Type                                                       | Details                                                  |
-| ------------------------ | ---------------------------------------------------------- | -------------------------------------------------------- |
-| Level                    | [Whole number](../../../value-types.md#INTEGER)            | The Steam level of the account. May be empty.            |
-| Experience               | [Whole number](../../../value-types.md#INTEGER)            | The experience points of the account. May be empty.      |
-| Experience to next level | [Whole number](../../../value-types.md#INTEGER)            | How many more points the next level needs. May be empty. |
-| Badges                   | List of [Steam badge](../../../value-types.md#steam-Badge) | The badges the user owns. May be empty.                  |
-
 ### Get badge progress {#steam-get-community-badge-progress}
 
 Lists the quests of a Steam badge and which of them a user completed. When Steam sends no data, for example for a private profile, the outputs are empty.
-
-**Inputs**
-
-| Name       | Type                                            | Required | Details                                                                                                                                      |
-| ---------- | ----------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING)          | No       | The Steam connection from the Integrations page that this action uses. Maximum length: 64 characters.                                        |
-| Steam ID   | [ID](../../../value-types.md#ID)                | Yes      | The 17-digit Steam ID, for example 76561197960435530. Get it from a custom profile name with "Find Steam ID". Maximum length: 20 characters. |
-| Badge ID   | [Whole number](../../../value-types.md#INTEGER) | Yes      | The number of the badge, as shown by "Get Steam badges". Minimum: 1.                                                                         |
-
-**Outputs**
-
-| Name   | Type                                                            | Details                                |
-| ------ | --------------------------------------------------------------- | -------------------------------------- |
-| Quests | List of [Badge quest](../../../value-types.md#steam-BadgeQuest) | The quests of the badge. May be empty. |
 
 ### Check Steam bans {#steam-get-player-bans}
 
 Reads the ban status of several Steam accounts in one call: VAC bans, game bans, community ban and trade ban.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                               |
-| ---------- | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Steam connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Steam IDs  | [Text](../../../value-types.md#STRING) | Yes      | The 17-digit Steam IDs, separated by commas. Maximum length: 2100 characters.                         |
-
-**Outputs**
-
-| Name       | Type                                                                | Details                                                |
-| ---------- | ------------------------------------------------------------------- | ------------------------------------------------------ |
-| Ban status | List of [Steam ban status](../../../value-types.md#steam-PlayerBan) | One entry for each Steam ID Steam knows. May be empty. |
-
 ### Get Steam friends {#steam-get-friend-list}
 
 Lists the friends of a Steam user. Steam answers a private friend list with status 401, so the call then fails with a message about the connection.
-
-**Inputs**
-
-| Name         | Type                                   | Required | Details                                                                                                                                      |
-| ------------ | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection   | [Text](../../../value-types.md#STRING) | No       | The Steam connection from the Integrations page that this action uses. Maximum length: 64 characters.                                        |
-| Steam ID     | [ID](../../../value-types.md#ID)       | Yes      | The 17-digit Steam ID, for example 76561197960435530. Get it from a custom profile name with "Find Steam ID". Maximum length: 20 characters. |
-| Relationship | [Text](../../../value-types.md#STRING) | No       | The kind of relationship, for example friend. Empty: Steam decides. Maximum length: 20 characters.                                           |
-
-**Outputs**
-
-| Name    | Type                                                         | Details                                                       |
-| ------- | ------------------------------------------------------------ | ------------------------------------------------------------- |
-| Friends | List of [Steam friend](../../../value-types.md#steam-Friend) | The friends with the date the friendship began. May be empty. |
 
 ### Get player achievements {#steam-get-player-achievements}
 
 Lists the achievements of a game for one Steam user and which of them are unlocked. Steam refuses a private profile with an error.
 
-**Inputs**
-
-| Name       | Type                                            | Required | Details                                                                                                                                      |
-| ---------- | ----------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING)          | No       | The Steam connection from the Integrations page that this action uses. Maximum length: 64 characters.                                        |
-| Steam ID   | [ID](../../../value-types.md#ID)                | Yes      | The 17-digit Steam ID, for example 76561197960435530. Get it from a custom profile name with "Find Steam ID". Maximum length: 20 characters. |
-| App ID     | [Whole number](../../../value-types.md#INTEGER) | Yes      | The number in the game's store address, for example 730. Value: 1 to 4294967295.                                                             |
-| Language   | [Text](../../../value-types.md#STRING)          | No       | The language of the texts, as a Steam language name such as english or german. Empty: english. Maximum length: 20 characters.                |
-
-**Outputs**
-
-| Name             | Type                                                                   | Details                                                  |
-| ---------------- | ---------------------------------------------------------------------- | -------------------------------------------------------- |
-| Success          | [Yes/No](../../../value-types.md#BOOLEAN)                              | Whether Steam could read the achievements. May be empty. |
-| Message          | [Text](../../../value-types.md#STRING)                                 | The reason when Steam could not read them. May be empty. |
-| Game name        | [Text](../../../value-types.md#STRING)                                 | The name of the game. May be empty.                      |
-| Unlocked         | [Whole number](../../../value-types.md#INTEGER)                        | How many achievements are unlocked. May be empty.        |
-| Achievements     | [Whole number](../../../value-types.md#INTEGER)                        | How many achievements the game has. May be empty.        |
-| Achievement list | List of [Steam achievement](../../../value-types.md#steam-Achievement) | All achievements of the game. May be empty.              |
-
 ### Get player stats {#steam-get-user-stats-for-game}
 
 Lists the stats of a game for one Steam user and the achievements the user unlocked. Steam refuses a private profile with an error.
-
-**Inputs**
-
-| Name       | Type                                            | Required | Details                                                                                                                                      |
-| ---------- | ----------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING)          | No       | The Steam connection from the Integrations page that this action uses. Maximum length: 64 characters.                                        |
-| Steam ID   | [ID](../../../value-types.md#ID)                | Yes      | The 17-digit Steam ID, for example 76561197960435530. Get it from a custom profile name with "Find Steam ID". Maximum length: 20 characters. |
-| App ID     | [Whole number](../../../value-types.md#INTEGER) | Yes      | The number in the game's store address, for example 730. Value: 1 to 4294967295.                                                             |
-
-**Outputs**
-
-| Name                  | Type                                                                   | Details                                                                                                           |
-| --------------------- | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Success               | [Yes/No](../../../value-types.md#BOOLEAN)                              | Whether Steam could read the stats. May be empty.                                                                 |
-| Message               | [Text](../../../value-types.md#STRING)                                 | The reason when Steam could not read them. May be empty.                                                          |
-| Game name             | [Text](../../../value-types.md#STRING)                                 | The name of the game. May be empty.                                                                               |
-| Stats                 | List of [Steam stat](../../../value-types.md#steam-Stat)               | The stats of the user. May be empty.                                                                              |
-| Unlocked achievements | List of [Steam achievement](../../../value-types.md#steam-Achievement) | The achievements Steam lists for the user. Only the internal name and the unlocked flag are filled. May be empty. |
 
 ### Get global achievement rates {#steam-get-global-achievement-percentages}
 
 Lists how many percent of all players unlocked each achievement of a game. Steam answers an unknown game with status 403.
 
-**Inputs**
-
-| Name       | Type                                            | Required | Details                                                                                               |
-| ---------- | ----------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING)          | No       | The Steam connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| App ID     | [Whole number](../../../value-types.md#INTEGER) | Yes      | The number in the game's store address, for example 730. Value: 1 to 4294967295.                      |
-
-**Outputs**
-
-| Name              | Type                                                                               | Details                                                                                                      |
-| ----------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| Achievement rates | List of [Global achievement rate](../../../value-types.md#steam-GlobalAchievement) | The achievements with their percentage, in the order Steam sends them (the most common first). May be empty. |
-
 ### Get game achievements and stats {#steam-get-schema-for-game}
 
 Lists the achievements and stats a game defines, with names, descriptions and icons. Needs no user.
-
-**Inputs**
-
-| Name       | Type                                            | Required | Details                                                                                                                       |
-| ---------- | ----------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING)          | No       | The Steam connection from the Integrations page that this action uses. Maximum length: 64 characters.                         |
-| App ID     | [Whole number](../../../value-types.md#INTEGER) | Yes      | The number in the game's store address, for example 730. Value: 1 to 4294967295.                                              |
-| Language   | [Text](../../../value-types.md#STRING)          | No       | The language of the texts, as a Steam language name such as english or german. Empty: english. Maximum length: 20 characters. |
-
-**Outputs**
-
-| Name         | Type                                                                        | Details                                                                   |
-| ------------ | --------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| Game name    | [Text](../../../value-types.md#STRING)                                      | The name of the game. May be empty.                                       |
-| Achievements | List of [Game achievement](../../../value-types.md#steam-SchemaAchievement) | The achievements of the game. Empty when the game has none. May be empty. |
-| Stats        | List of [Game stat](../../../value-types.md#steam-SchemaStat)               | The stats of the game. Empty when the game has none. May be empty.        |
 
 ### Get players online now (with key) {#steam-get-current-player-count}
 
 Reads how many players are in a game right now. It does not count players who are not connected to Steam. Steam may serve this from a cache for a few minutes. The Steam store collection has the same call and needs no key.
 
-**Inputs**
-
-| Name       | Type                                            | Required | Details                                                                                               |
-| ---------- | ----------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING)          | No       | The Steam connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| App ID     | [Whole number](../../../value-types.md#INTEGER) | Yes      | The number in the game's store address, for example 730. Value: 1 to 4294967295.                      |
-
-**Outputs**
-
-| Name        | Type                                            | Details                                                                           |
-| ----------- | ----------------------------------------------- | --------------------------------------------------------------------------------- |
-| Players now | [Whole number](../../../value-types.md#INTEGER) | The number of players now. Empty when Steam does not know the game. May be empty. |
-
 ### Get news of a game (with key) {#steam-get-news-for-app}
 
 Reads the news posts of a game, newest first. Steam answers an unknown game with status 403. The Steam store collection has the same call and needs no key.
-
-**Inputs**
-
-| Name        | Type                                              | Required | Details                                                                                                                                |
-| ----------- | ------------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection  | [Text](../../../value-types.md#STRING)            | No       | The Steam connection from the Integrations page that this action uses. Maximum length: 64 characters.                                  |
-| App ID      | [Whole number](../../../value-types.md#INTEGER)   | Yes      | The number in the game's store address, for example 730. Value: 1 to 4294967295.                                                       |
-| How many    | [Whole number](../../../value-types.md#INTEGER)   | No       | How many posts to read, 1 to 100. Empty: 10. Value: 1 to 100. Default: `10`.                                                           |
-| Text length | [Whole number](../../../value-types.md#INTEGER)   | No       | How long each post text may be before it is cut short, in characters. 0 gives the full text. Empty: 1000. Minimum: 0. Default: `1000`. |
-| Before      | [Date and time](../../../value-types.md#DATETIME) | No       | Only posts published before this moment. Empty: the newest.                                                                            |
-| Feeds       | [Text](../../../value-types.md#STRING)            | No       | Feed names separated by commas, to read only those feeds. The feed name is part of each post. Maximum length: 200 characters.          |
-
-**Outputs**
-
-| Name           | Type                                                              | Details                                                                            |
-| -------------- | ----------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| Posts in total | [Whole number](../../../value-types.md#INTEGER)                   | How many posts Steam holds for the game, not only the ones returned. May be empty. |
-| News posts     | List of [Steam news post](../../../value-types.md#steam-NewsItem) | The posts, newest first. May be empty.                                             |
 
 ### Get reviews of a game (with key) {#steam-get-app-reviews}
 
 Reads a page of public reviews of a game with the review score. Steam gives calls with a key that is not tied to the game a lower rate limit and answers status 429 when it is reached. Steam says anonymous answers may be cached for up to 10 minutes. The Steam store collection has the same call and needs no key.
 
-**Inputs**
-
-| Name          | Type                                            | Required | Details                                                                                                                                                |
-| ------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Connection    | [Text](../../../value-types.md#STRING)          | No       | The Steam connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                  |
-| App ID        | [Whole number](../../../value-types.md#INTEGER) | Yes      | The number in the game's store address, for example 730. Value: 1 to 4294967295.                                                                       |
-| Sort by       | [Whole number](../../../value-types.md#INTEGER) | No       | 0 most helpful, 1 newest, 2 most recently updated, 3 funniest. Empty: Steam decides. Value: 0 to 3.                                                    |
-| Review type   | [Whole number](../../../value-types.md#INTEGER) | No       | 0 all, 1 only positive, 2 only negative. Empty: all. Value: 0 to 2.                                                                                    |
-| Purchase type | [Whole number](../../../value-types.md#INTEGER) | No       | 0 only users who bought on Steam, 1 all, 2 only users who did not buy on Steam. Empty: Steam decides. Value: 0 to 2.                                   |
-| Languages     | List of [Text](../../../value-types.md#STRING)  | No       | Steam language names such as english or german, or all for every language. Up to 20. Empty: english. Maximum length: 20 characters. Maximum items: 20. |
-| Days          | [Whole number](../../../value-types.md#INTEGER) | No       | Only for sorting by most helpful: how many days back to look, up to 365. 0 means no limit. Value: 0 to 365.                                            |
-| How many      | [Whole number](../../../value-types.md#INTEGER) | No       | How many reviews per page, 1 to 100. Empty: 20. Value: 1 to 100. Default: `20`.                                                                        |
-| Cursor        | [Text](../../../value-types.md#STRING)          | No       | The next cursor of the last answer, to read the next page. Empty: the first page. Maximum length: 200 characters.                                      |
-
-**Outputs**
-
-| Name             | Type                                                         | Details                                                                                                      |
-| ---------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
-| Found            | [Yes/No](../../../value-types.md#BOOLEAN)                    | Whether Steam answered with review data. False for an unknown game; then the rest is empty.                  |
-| Score            | [Whole number](../../../value-types.md#INTEGER)              | The review score as a number from Steam. Only on the first page and only for all review types. May be empty. |
-| Score text       | [Text](../../../value-types.md#STRING)                       | The review score in words, for example Very Positive. Same conditions as the score. May be empty.            |
-| Positive reviews | [Whole number](../../../value-types.md#INTEGER)              | The number of positive reviews. Same conditions as the score. May be empty.                                  |
-| Negative reviews | [Whole number](../../../value-types.md#INTEGER)              | The number of negative reviews. Same conditions as the score. May be empty.                                  |
-| Matching reviews | [Whole number](../../../value-types.md#INTEGER)              | How many reviews match the filters. May be empty.                                                            |
-| Next cursor      | [Text](../../../value-types.md#STRING)                       | Pass it as the cursor to read the next page. May be empty.                                                   |
-| Reviews          | List of [Steam review](../../../value-types.md#steam-Review) | The reviews of this page. May be empty.                                                                      |
-
 ### List Steam apps {#steam-get-app-list}
 
 Lists apps of the Steam store by app ID, with the date of the last change. By default only games. Read all pages by passing the last app ID of one page as "After app ID". Up to 5000 apps per call.
-
-**Inputs**
-
-| Name                 | Type                                              | Required | Details                                                                                                                      |
-| -------------------- | ------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Connection           | [Text](../../../value-types.md#STRING)            | No       | The Steam connection from the Integrations page that this action uses. Maximum length: 64 characters.                        |
-| Include games        | [Yes/No](../../../value-types.md#BOOLEAN)         | No       | Whether to include games. Empty: Steam includes them.                                                                        |
-| Include DLC          | [Yes/No](../../../value-types.md#BOOLEAN)         | No       | Whether to include downloadable content.                                                                                     |
-| Include software     | [Yes/No](../../../value-types.md#BOOLEAN)         | No       | Whether to include software.                                                                                                 |
-| Include videos       | [Yes/No](../../../value-types.md#BOOLEAN)         | No       | Whether to include videos and series.                                                                                        |
-| Include hardware     | [Yes/No](../../../value-types.md#BOOLEAN)         | No       | Whether to include hardware.                                                                                                 |
-| Changed since        | [Date and time](../../../value-types.md#DATETIME) | No       | Only apps changed or added since this moment.                                                                                |
-| Description language | [Text](../../../value-types.md#STRING)            | No       | Only apps that have a description in this language, as a Steam language name such as english. Maximum length: 20 characters. |
-| After app ID         | [Whole number](../../../value-types.md#INTEGER)   | No       | To continue: the last app ID of the previous page. Empty: from the start. Value: 0 to 4294967295.                            |
-| How many             | [Whole number](../../../value-types.md#INTEGER)   | No       | How many apps per call, 1 to 5000. Empty: 1000. Value: 1 to 5000. Default: `1000`.                                           |
-
-**Outputs**
-
-| Name         | Type                                                            | Details                                                                                 |
-| ------------ | --------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| Apps         | List of [Steam app](../../../value-types.md#steam-AppListEntry) | The apps, in order of app ID. May be empty.                                             |
-| More results | [Yes/No](../../../value-types.md#BOOLEAN)                       | Whether there are more apps after this page. May be empty.                              |
-| Last app ID  | [ID](../../../value-types.md#ID)                                | The last app ID of this page. Use it as "After app ID" for the next page. May be empty. |
 
 ### Get Workshop item {#steam-get-workshop-item}
 
 Reads one item of the Steam Workshop: title, description, creator, size and counters. Steam answers an unknown item with result 9, so Found is false.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                               |
-| ---------- | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Steam connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Item ID    | [ID](../../../value-types.md#ID)       | Yes      | The number in the address of the Workshop item, for example 160250458. Maximum length: 20 characters. |
-
-**Outputs**
-
-| Name                 | Type                                              | Details                                                      |
-| -------------------- | ------------------------------------------------- | ------------------------------------------------------------ |
-| Found                | [Yes/No](../../../value-types.md#BOOLEAN)         | Whether the item exists. When not, everything else is empty. |
-| Title                | [Text](../../../value-types.md#STRING)            | The title. May be empty.                                     |
-| Description          | [Text](../../../value-types.md#STRING)            | The description, with Steam formatting codes. May be empty.  |
-| Creator Steam ID     | [ID](../../../value-types.md#ID)                  | The Steam ID of the creator. May be empty.                   |
-| App ID               | [ID](../../../value-types.md#ID)                  | The app ID of the game the item is for. May be empty.        |
-| File size in bytes   | [Whole number](../../../value-types.md#INTEGER)   | The size of the item in bytes. May be empty.                 |
-| Preview image        | [Text](../../../value-types.md#STRING)            | The address of the preview image. May be empty.              |
-| Created at           | [Date and time](../../../value-types.md#DATETIME) | When the item was created. May be empty.                     |
-| Updated at           | [Date and time](../../../value-types.md#DATETIME) | When the item was last updated. May be empty.                |
-| Subscribers          | [Whole number](../../../value-types.md#INTEGER)   | How many users are subscribed now. May be empty.             |
-| Favorites            | [Whole number](../../../value-types.md#INTEGER)   | How many users have it as a favorite now. May be empty.      |
-| Subscribers in total | [Whole number](../../../value-types.md#INTEGER)   | How many users subscribed over time. May be empty.           |
-| Views                | [Whole number](../../../value-types.md#INTEGER)   | How often the item was viewed. May be empty.                 |
-| Banned               | [Yes/No](../../../value-types.md#BOOLEAN)         | Whether the item is banned. May be empty.                    |
-| Tags                 | List of [Text](../../../value-types.md#STRING)    | The tags of the item. May be empty.                          |
-
 ### Get Workshop collection {#steam-get-workshop-collection}
 
 Lists the items of a Steam Workshop collection. Steam answers an unknown collection with result 9, so Found is false.
-
-**Inputs**
-
-| Name          | Type                                   | Required | Details                                                                                               |
-| ------------- | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection    | [Text](../../../value-types.md#STRING) | No       | The Steam connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Collection ID | [ID](../../../value-types.md#ID)       | Yes      | The number in the address of the Workshop collection. Maximum length: 20 characters.                  |
-
-**Outputs**
-
-| Name  | Type                                                                              | Details                                                     |
-| ----- | --------------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| Found | [Yes/No](../../../value-types.md#BOOLEAN)                                         | Whether the collection exists. When not, the list is empty. |
-| Items | List of [Workshop collection entry](../../../value-types.md#steam-CollectionItem) | The items of the collection. May be empty.                  |
 
 ### Search Workshop items {#steam-search-workshop}
 
 Searches the Workshop of a game by text and tags, ranked as you choose. Read more pages by passing the next cursor.
 
-**Inputs**
-
-| Name           | Type                                            | Required | Details                                                                                                                                                                                          |
-| -------------- | ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Connection     | [Text](../../../value-types.md#STRING)          | No       | The Steam connection from the Integrations page that this action uses. Maximum length: 64 characters.                                                                                            |
-| App ID         | [Whole number](../../../value-types.md#INTEGER) | Yes      | The number in the game's store address, for example 730. Value: 1 to 4294967295.                                                                                                                 |
-| Ranking        | [Whole number](../../../value-types.md#INTEGER) | Yes      | 0 most voted, 1 newest, 3 trending, 9 most subscribed, 11 most upvoted, 12 best text match (needs search text), 21 most recently updated. Steam documents more numbers up to 21. Value: 0 to 21. |
-| Search text    | [Text](../../../value-types.md#STRING)          | No       | Text to find in the title or description. Maximum length: 200 characters.                                                                                                                        |
-| Required tags  | List of [Text](../../../value-types.md#STRING)  | No       | Tags the items must have. Up to 20. Maximum length: 100 characters. Maximum items: 20.                                                                                                           |
-| Excluded tags  | List of [Text](../../../value-types.md#STRING)  | No       | Tags the items must not have. Up to 20. Maximum length: 100 characters. Maximum items: 20.                                                                                                       |
-| Match all tags | [Yes/No](../../../value-types.md#BOOLEAN)       | No       | If on, items need all required tags. If off, at least one.                                                                                                                                       |
-| Days           | [Whole number](../../../value-types.md#INTEGER) | No       | For the trending ranking: how many days of votes count, 1 to 7. Value: 1 to 7.                                                                                                                   |
-| How many       | [Whole number](../../../value-types.md#INTEGER) | No       | How many items per page. Empty: Steam decides. Minimum: 1.                                                                                                                                       |
-| Cursor         | [Text](../../../value-types.md#STRING)          | No       | The next cursor of the last answer, to read the next page. Empty: the first page. Maximum length: 200 characters. Default: `*`.                                                                  |
-
-**Outputs**
-
-| Name        | Type                                                                | Details                                                                                                                                                                              |
-| ----------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Items found | [Whole number](../../../value-types.md#INTEGER)                     | How many items match. May be empty.                                                                                                                                                  |
-| Next cursor | [Text](../../../value-types.md#STRING)                              | Pass it as the cursor to read the next page. May be empty.                                                                                                                           |
-| Items       | List of [Workshop item](../../../value-types.md#steam-WorkshopFile) | The items of this page. May be empty.                                                                                                                                                |
-| Raw JSON    | [Text](../../../value-types.md#STRING)                              | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Check game version {#steam-up-to-date-check}
 
 Checks whether an installed version of a game is the current one and tells the required version. Mostly for game servers.
-
-**Inputs**
-
-| Name              | Type                                            | Required | Details                                                                                               |
-| ----------------- | ----------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection        | [Text](../../../value-types.md#STRING)          | No       | The Steam connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| App ID            | [Whole number](../../../value-types.md#INTEGER) | Yes      | The number in the game's store address, for example 730. Value: 1 to 4294967295.                      |
-| Installed version | [Whole number](../../../value-types.md#INTEGER) | Yes      | The version number of the installed game. Value: 0 to 4294967295.                                     |
-
-**Outputs**
-
-| Name             | Type                                            | Details                                                         |
-| ---------------- | ----------------------------------------------- | --------------------------------------------------------------- |
-| Success          | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether Steam could check. May be empty.                        |
-| Up to date       | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether the installed version is the current one. May be empty. |
-| Required version | [Whole number](../../../value-types.md#INTEGER) | The version number the game needs. May be empty.                |
-| Message          | [Text](../../../value-types.md#STRING)          | The message of Steam. May be empty.                             |
 
 ### Get trade offers {#steam-get-trade-offers}
 
 Lists sent and received trade offers. Steam documents no answer shape: the outputs follow what Steam is known to send, and the Raw JSON holds everything. Steam does not document whose trades these are; they most likely belong to the account that owns the key.
 
-**Inputs**
-
-| Name              | Type                                              | Required | Details                                                                                                                       |
-| ----------------- | ------------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| Connection        | [Text](../../../value-types.md#STRING)            | No       | The Steam connection from the Integrations page that this action uses. Maximum length: 64 characters.                         |
-| Sent offers       | [Yes/No](../../../value-types.md#BOOLEAN)         | No       | Whether to list the offers sent. Empty: yes. Default: Yes.                                                                    |
-| Received offers   | [Yes/No](../../../value-types.md#BOOLEAN)         | No       | Whether to list the offers received. Empty: yes. Default: Yes.                                                                |
-| Only active       | [Yes/No](../../../value-types.md#BOOLEAN)         | No       | Only offers that are still active, or that changed state since the cutoff.                                                    |
-| Only finished     | [Yes/No](../../../value-types.md#BOOLEAN)         | No       | Only offers that are not active.                                                                                              |
-| Cutoff            | [Date and time](../../../value-types.md#DATETIME) | No       | With "Only active": offers updated since this moment are listed too.                                                          |
-| With item details | [Yes/No](../../../value-types.md#BOOLEAN)         | No       | Also return the display data of the items in the offers.                                                                      |
-| Language          | [Text](../../../value-types.md#STRING)            | No       | The language of the texts, as a Steam language name such as english or german. Empty: english. Maximum length: 20 characters. |
-
-**Outputs**
-
-| Name            | Type                                                            | Details                                                                                                                                                                              |
-| --------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Sent offers     | List of [Trade offer](../../../value-types.md#steam-TradeOffer) | The offers sent. May be empty.                                                                                                                                                       |
-| Received offers | List of [Trade offer](../../../value-types.md#steam-TradeOffer) | The offers received. May be empty.                                                                                                                                                   |
-| Raw JSON        | [Text](../../../value-types.md#STRING)                          | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Get trade offer {#steam-get-trade-offer}
 
 Reads one trade offer by its ID. Steam documents no answer shape: the outputs follow what Steam is known to send, and the Raw JSON holds everything. Steam does not document whose trades these are; they most likely belong to the account that owns the key.
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                                       |
-| ---------- | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Steam connection from the Integrations page that this action uses. Maximum length: 64 characters.                         |
-| Offer ID   | [ID](../../../value-types.md#ID)       | Yes      | The ID of the trade offer. Maximum length: 20 characters.                                                                     |
-| Language   | [Text](../../../value-types.md#STRING) | No       | The language of the texts, as a Steam language name such as english or german. Empty: english. Maximum length: 20 characters. |
-
-**Outputs**
-
-| Name     | Type                                                    | Details                                                                                                                                                                              |
-| -------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Offer    | [Trade offer](../../../value-types.md#steam-TradeOffer) | The trade offer. May be empty.                                                                                                                                                       |
-| Raw JSON | [Text](../../../value-types.md#STRING)                  | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Get trade history {#steam-get-trade-history}
 
 Reads a page of finished trades. To read the next page pass the time and ID of the last trade of this page. Steam documents no answer shape: the outputs follow what Steam is known to send, and the Raw JSON holds everything. Steam does not document whose trades these are; they most likely belong to the account that owns the key.
 
-**Inputs**
-
-| Name              | Type                                              | Required | Details                                                                                                                       |
-| ----------------- | ------------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| Connection        | [Text](../../../value-types.md#STRING)            | No       | The Steam connection from the Integrations page that this action uses. Maximum length: 64 characters.                         |
-| How many          | [Whole number](../../../value-types.md#INTEGER)   | No       | How many trades to read. Empty: 10. Minimum: 1. Default: `10`.                                                                |
-| After time        | [Date and time](../../../value-types.md#DATETIME) | No       | The time of the last trade of the previous page.                                                                              |
-| After trade ID    | [ID](../../../value-types.md#ID)                  | No       | The ID of the last trade of the previous page. Maximum length: 20 characters.                                                 |
-| Go back           | [Yes/No](../../../value-types.md#BOOLEAN)         | No       | Read the page before the given time and ID instead of the one after.                                                          |
-| With item details | [Yes/No](../../../value-types.md#BOOLEAN)         | No       | Also return the display data of the items.                                                                                    |
-| Include failed    | [Yes/No](../../../value-types.md#BOOLEAN)         | No       | Also list trades that failed.                                                                                                 |
-| Include total     | [Yes/No](../../../value-types.md#BOOLEAN)         | No       | Also return how many trades the account took part in.                                                                         |
-| Language          | [Text](../../../value-types.md#STRING)            | No       | The language of the texts, as a Steam language name such as english or german. Empty: english. Maximum length: 20 characters. |
-
-**Outputs**
-
-| Name            | Type                                            | Details                                                                                                                                                                              |
-| --------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Trades in total | [Whole number](../../../value-types.md#INTEGER) | How many trades the account took part in. Only with "Include total". May be empty.                                                                                                   |
-| More trades     | [Yes/No](../../../value-types.md#BOOLEAN)       | Whether there are more trades after this page. May be empty.                                                                                                                         |
-| Raw JSON        | [Text](../../../value-types.md#STRING)          | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Get trade offer counts {#steam-get-trade-offers-summary}
 
 Counts pending and new trade offers. Steam documents no answer shape: the outputs follow what Steam is known to send, and the Raw JSON holds everything. Steam does not document whose trades these are; they most likely belong to the account that owns the key.
-
-**Inputs**
-
-| Name       | Type                                              | Required | Details                                                                                               |
-| ---------- | ------------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING)            | No       | The Steam connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Last visit | [Date and time](../../../value-types.md#DATETIME) | No       | Offers newer than this moment count as new. Empty: since the last visit of the trade offer page.      |
-
-**Outputs**
-
-| Name             | Type                                            | Details                                                                                                                                                                              |
-| ---------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Pending received | [Whole number](../../../value-types.md#INTEGER) | Received offers waiting for an answer. May be empty.                                                                                                                                 |
-| New received     | [Whole number](../../../value-types.md#INTEGER) | Received offers that are new. May be empty.                                                                                                                                          |
-| Pending sent     | [Whole number](../../../value-types.md#INTEGER) | Sent offers waiting for an answer. May be empty.                                                                                                                                     |
-| Raw JSON         | [Text](../../../value-types.md#STRING)          | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Get item shop prices {#steam-get-asset-prices}
 
 Lists the prices and categories of the items users can buy in a game. Works only for games with the Steam Economy. Steam documents no answer shape, so read the Raw JSON.
 
-**Inputs**
-
-| Name       | Type                                            | Required | Details                                                                                                                       |
-| ---------- | ----------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING)          | No       | The Steam connection from the Integrations page that this action uses. Maximum length: 64 characters.                         |
-| App ID     | [Whole number](../../../value-types.md#INTEGER) | Yes      | The number in the game's store address, for example 730. Value: 1 to 4294967295.                                              |
-| Currency   | [Text](../../../value-types.md#STRING)          | No       | The currency to filter for, for example EUR. Maximum length: 10 characters.                                                   |
-| Language   | [Text](../../../value-types.md#STRING)          | No       | The language of the texts, as a Steam language name such as english or german. Empty: english. Maximum length: 20 characters. |
-
-**Outputs**
-
-| Name     | Type                                      | Details                                                                                                                                                                              |
-| -------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Success  | [Yes/No](../../../value-types.md#BOOLEAN) | Whether Steam could read the prices. May be empty.                                                                                                                                   |
-| Raw JSON | [Text](../../../value-types.md#STRING)    | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Get item class info {#steam-get-asset-class-info}
 
 Reads the display data of one item class of a game with the Steam Economy. Steam documents no answer shape, so read the Raw JSON.
-
-**Inputs**
-
-| Name        | Type                                            | Required | Details                                                                                                                       |
-| ----------- | ----------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| Connection  | [Text](../../../value-types.md#STRING)          | No       | The Steam connection from the Integrations page that this action uses. Maximum length: 64 characters.                         |
-| App ID      | [Whole number](../../../value-types.md#INTEGER) | Yes      | The number in the game's store address, for example 730. Value: 1 to 4294967295.                                              |
-| Class ID    | [ID](../../../value-types.md#ID)                | Yes      | The ID of the item class. Maximum length: 20 characters.                                                                      |
-| Instance ID | [ID](../../../value-types.md#ID)                | No       | The ID of the instance of the class, when you need one. Maximum length: 20 characters.                                        |
-| Language    | [Text](../../../value-types.md#STRING)          | No       | The language of the texts, as a Steam language name such as english or german. Empty: english. Maximum length: 20 characters. |
-
-**Outputs**
-
-| Name     | Type                                      | Details                                                                                                                                                                              |
-| -------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Success  | [Yes/No](../../../value-types.md#BOOLEAN) | Whether Steam could read the class. May be empty.                                                                                                                                    |
-| Raw JSON | [Text](../../../value-types.md#STRING)    | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Get user file details {#steam-get-ugc-file-details}
 
 Reads the details of a file users shared in a game, by its file ID. Steam documents no answer shape: the outputs follow what Steam is known to send, and the Raw JSON holds everything.
 
-**Inputs**
-
-| Name           | Type                                            | Required | Details                                                                                               |
-| -------------- | ----------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection     | [Text](../../../value-types.md#STRING)          | No       | The Steam connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| File ID        | [ID](../../../value-types.md#ID)                | Yes      | The ID of the shared file. Maximum length: 20 characters.                                             |
-| App ID         | [Whole number](../../../value-types.md#INTEGER) | Yes      | The number in the game's store address, for example 730. Value: 1 to 4294967295.                      |
-| Owner Steam ID | [ID](../../../value-types.md#ID)                | No       | If set, details come back only when this user owns the file. Maximum length: 20 characters.           |
-
-**Outputs**
-
-| Name             | Type                                            | Details                                                                                                                                                                              |
-| ---------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| File name        | [Text](../../../value-types.md#STRING)          | The name of the file. May be empty.                                                                                                                                                  |
-| Download address | [Text](../../../value-types.md#STRING)          | The address the file can be downloaded from. May be empty.                                                                                                                           |
-| Size in bytes    | [Whole number](../../../value-types.md#INTEGER) | The size of the file in bytes. May be empty.                                                                                                                                         |
-| Raw JSON         | [Text](../../../value-types.md#STRING)          | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Get Workshop votes {#steam-get-workshop-vote-summary}
 
 Reads the vote summary of up to 20 Workshop items. Needs a key. Steam documents no answer shape, so read the Raw JSON.
-
-**Inputs**
-
-| Name       | Type                                     | Required | Details                                                                                               |
-| ---------- | ---------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING)   | No       | The Steam connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Item IDs   | List of [ID](../../../value-types.md#ID) | Yes      | The IDs of the Workshop items. Up to 20. Maximum length: 20 characters. Maximum items: 20.            |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Get global game stat {#steam-get-global-game-stat}
 
 Reads one global stat of a game, the total over all players, and with a start and end date its history. Only stats the game publishes as global work; for any other name Steam answers with result 8 and an error text. The call works without a key. Steam documents no answer shape, so read the Raw JSON.
 
-**Inputs**
-
-| Name       | Type                                              | Required | Details                                                                                               |
-| ---------- | ------------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING)            | No       | The Steam connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| App ID     | [Whole number](../../../value-types.md#INTEGER)   | Yes      | The number in the game's store address, for example 730. Value: 1 to 4294967295.                      |
-| Stat name  | [Text](../../../value-types.md#STRING)            | Yes      | The internal name of the global stat. Maximum length: 200 characters.                                 |
-| Start      | [Date and time](../../../value-types.md#DATETIME) | No       | With an end, the history starts at this moment.                                                       |
-| End        | [Date and time](../../../value-types.md#DATETIME) | No       | With a start, the history ends at this moment.                                                        |
-
-**Outputs**
-
-| Name       | Type                                            | Details                                                                                                                                                                              |
-| ---------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Result     | [Whole number](../../../value-types.md#INTEGER) | The result number of Steam, 1 for success. Steam answers 8 for a stat it does not have. May be empty.                                                                                |
-| Error text | [Text](../../../value-types.md#STRING)          | The error text of Steam, when there is one. May be empty.                                                                                                                            |
-| Raw JSON   | [Text](../../../value-types.md#STRING)          | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### List game server accounts {#steam-get-game-server-accounts}
 
 Lists the persistent game server accounts of the key's Steam account. Login tokens are replaced by [hidden] in the Raw JSON.
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                               |
-| ---------- | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Steam connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-
-**Outputs**
-
-| Name       | Type                                                                           | Details                                                                                                                                                                              |
-| ---------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Accounts   | List of [Game server account](../../../value-types.md#steam-GameServerAccount) | The game server accounts. May be empty.                                                                                                                                              |
-| Banned     | [Yes/No](../../../value-types.md#BOOLEAN)                                      | Whether Steam banned the account that owns the game servers. May be empty.                                                                                                           |
-| Expires at | [Date and time](../../../value-types.md#DATETIME)                              | When the accounts expire, when Steam says. May be empty.                                                                                                                             |
-| Raw JSON   | [Text](../../../value-types.md#STRING)                                         | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Create game server account {#steam-create-game-server-account}
 
 Creates a persistent game server account for a game and returns its login token. Login tokens are replaced by [hidden] in the Raw JSON.
 
-**Inputs**
-
-| Name       | Type                                            | Required | Details                                                                                               |
-| ---------- | ----------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING)          | No       | The Steam connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| App ID     | [Whole number](../../../value-types.md#INTEGER) | Yes      | The number of the game the account is for, for example 730. Minimum: 1.                               |
-| Memo       | [Text](../../../value-types.md#STRING)          | Yes      | A note that reminds you what the account is for.                                                      |
-
-**Outputs**
-
-| Name        | Type                                   | Details                                                                                                                                                                              |
-| ----------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Steam ID    | [ID](../../../value-types.md#ID)       | The Steam ID of the new account. May be empty.                                                                                                                                       |
-| Login token | [Text](../../../value-types.md#STRING) | The login token of the new account. Treat as a secret: do not post it in a channel. May be empty.                                                                                    |
-| Raw JSON    | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Delete game server account {#steam-delete-game-server-account}
 
 Destructive: deletes a persistent game server account.
-
-**Inputs**
-
-| Name                 | Type                                   | Required | Details                                                                                               |
-| -------------------- | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection           | [Text](../../../value-types.md#STRING) | No       | The Steam connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Game server Steam ID | [ID](../../../value-types.md#ID)       | Yes      | The Steam ID of the game server account to delete. Maximum length: 20 characters.                     |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Set game server memo {#steam-set-game-server-memo}
 
 Changes the memo of a game server account. The memo has no effect on the account, it only reminds you what it is for.
 
-**Inputs**
-
-| Name                 | Type                                   | Required | Details                                                                                               |
-| -------------------- | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection           | [Text](../../../value-types.md#STRING) | No       | The Steam connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Game server Steam ID | [ID](../../../value-types.md#ID)       | Yes      | The Steam ID of the game server account. Maximum length: 20 characters.                               |
-| Memo                 | [Text](../../../value-types.md#STRING) | Yes      | The new memo.                                                                                         |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Reset game server login token {#steam-reset-game-server-login-token}
 
 Destructive: generates a new login token for a game server account and returns it. Login tokens are replaced by [hidden] in the Raw JSON.
-
-**Inputs**
-
-| Name                 | Type                                   | Required | Details                                                                                               |
-| -------------------- | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection           | [Text](../../../value-types.md#STRING) | No       | The Steam connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Game server Steam ID | [ID](../../../value-types.md#ID)       | Yes      | The Steam ID of the game server account to reset the token of. Maximum length: 20 characters.         |
-
-**Outputs**
-
-| Name        | Type                                   | Details                                                                                                                                                                              |
-| ----------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Login token | [Text](../../../value-types.md#STRING) | The new login token. Treat as a secret: do not post it in a channel. May be empty.                                                                                                   |
-| Raw JSON    | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Get game server account info {#steam-get-game-server-account-info}
 
 Reads the public information about one game server account. Steam documents no answer shape, so read the Raw JSON.
 
-**Inputs**
-
-| Name                 | Type                                   | Required | Details                                                                                               |
-| -------------------- | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection           | [Text](../../../value-types.md#STRING) | No       | The Steam connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Game server Steam ID | [ID](../../../value-types.md#ID)       | Yes      | The Steam ID of the game server account. Maximum length: 20 characters.                               |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Check game server login token {#steam-check-game-server-login-token}
 
 Asks Steam for the status of a login token. The token must belong to you. Steam documents no answer shape, so read the Raw JSON.
-
-**Inputs**
-
-| Name        | Type                                   | Required | Details                                                                                               |
-| ----------- | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection  | [Text](../../../value-types.md#STRING) | No       | The Steam connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Login token | [Text](../../../value-types.md#STRING) | Yes      | The login token to check. Maximum length: 200 characters.                                             |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Get game server addresses {#steam-get-game-server-addresses}
 
 Looks up the IP addresses of up to 20 game servers by their Steam IDs. Steam documents no answer shape, so read the Raw JSON.
 
-**Inputs**
-
-| Name                  | Type                                     | Required | Details                                                                                               |
-| --------------------- | ---------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection            | [Text](../../../value-types.md#STRING)   | No       | The Steam connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| Game server Steam IDs | List of [ID](../../../value-types.md#ID) | Yes      | The Steam IDs of the game servers. Up to 20. Maximum length: 20 characters. Maximum items: 20.        |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Get game server IDs by address {#steam-get-game-server-ids-by-address}
 
 Looks up the Steam IDs of up to 20 game servers by their IP addresses. Steam documents no answer shape, so read the Raw JSON.
-
-**Inputs**
-
-| Name         | Type                                           | Required | Details                                                                                               |
-| ------------ | ---------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection   | [Text](../../../value-types.md#STRING)         | No       | The Steam connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-| IP addresses | List of [Text](../../../value-types.md#STRING) | Yes      | The IP addresses of the game servers. Up to 20. Maximum length: 60 characters. Maximum items: 20.     |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Find game servers at an address {#steam-get-servers-at-address}
 
 Lists the game servers running at an IP address. Steam asks not to call this more than once per minute for an IP address and answers with success false and a message when that is exceeded.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                |
-| ---------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------ |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Steam connection from the Integrations page that this action uses. Maximum length: 64 characters.  |
-| Address    | [Text](../../../value-types.md#STRING) | Yes      | The IP address, or IP address and query port such as 203.0.113.5:27015. Maximum length: 60 characters. |
-
-**Outputs**
-
-| Name     | Type                                      | Details                                                                                                                                                                              |
-| -------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Success  | [Yes/No](../../../value-types.md#BOOLEAN) | Whether Steam could answer. May be empty.                                                                                                                                            |
-| Message  | [Text](../../../value-types.md#STRING)    | The message of Steam, for example that no servers were found. May be empty.                                                                                                          |
-| Raw JSON | [Text](../../../value-types.md#STRING)    | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Get wishlist {#steam-get-wishlist}
 
 Lists the games on the wishlist of a Steam user. A private wishlist gives an empty result without a reason. This call is not in the written Steam reference, only in the public method list of Steam.
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                                                      |
-| ---------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Steam connection from the Integrations page that this action uses. Maximum length: 64 characters.                                        |
-| Steam ID   | [ID](../../../value-types.md#ID)       | Yes      | The 17-digit Steam ID, for example 76561197960435530. Get it from a custom profile name with "Find Steam ID". Maximum length: 20 characters. |
-
-**Outputs**
-
-| Name     | Type                                                                 | Details                                                                                                                                                                              |
-| -------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Visible  | [Yes/No](../../../value-types.md#BOOLEAN)                            | Whether the answer holds a wishlist. False for a private wishlist; then the rest is empty.                                                                                           |
-| Games    | [Whole number](../../../value-types.md#INTEGER)                      | How many games are on the wishlist. May be empty.                                                                                                                                    |
-| Wishlist | List of [Wishlist entry](../../../value-types.md#steam-WishlistItem) | The games on the wishlist. May be empty.                                                                                                                                             |
-| Raw JSON | [Text](../../../value-types.md#STRING)                               | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Get wishlist size {#steam-get-wishlist-count}
 
 Reads how many games are on the wishlist of a Steam user. A private wishlist gives an empty result. This call is not in the written Steam reference, only in the public method list of Steam.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                                                      |
-| ---------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Steam connection from the Integrations page that this action uses. Maximum length: 64 characters.                                        |
-| Steam ID   | [ID](../../../value-types.md#ID)       | Yes      | The 17-digit Steam ID, for example 76561197960435530. Get it from a custom profile name with "Find Steam ID". Maximum length: 20 characters. |
-
-**Outputs**
-
-| Name     | Type                                            | Details                                                                                                                                                                              |
-| -------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Games    | [Whole number](../../../value-types.md#INTEGER) | How many games are on the wishlist. May be empty.                                                                                                                                    |
-| Raw JSON | [Text](../../../value-types.md#STRING)          | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Get followed games {#steam-get-followed-games}
 
 Lists the games a Steam user follows. A private profile gives an empty result. This call is not in the written Steam reference, only in the public method list of Steam. The answer shape is not known, read the Raw JSON.
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                                                      |
-| ---------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Steam connection from the Integrations page that this action uses. Maximum length: 64 characters.                                        |
-| Steam ID   | [ID](../../../value-types.md#ID)       | Yes      | The 17-digit Steam ID, for example 76561197960435530. Get it from a custom profile name with "Find Steam ID". Maximum length: 20 characters. |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
 
 ### Get followed games count {#steam-get-followed-games-count}
 
 Counts the games a Steam user follows. A private profile gives an empty result. This call is not in the written Steam reference, only in the public method list of Steam. The answer shape is not known, read the Raw JSON.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                                                                      |
-| ---------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Steam connection from the Integrations page that this action uses. Maximum length: 64 characters.                                        |
-| Steam ID   | [ID](../../../value-types.md#ID)       | Yes      | The 17-digit Steam ID, for example 76561197960435530. Get it from a custom profile name with "Find Steam ID". Maximum length: 20 characters. |
-
-**Outputs**
-
-| Name     | Type                                   | Details                                                                                                                                                                              |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Raw JSON | [Text](../../../value-types.md#STRING) | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
-
 ### Get Steam server time {#steam-get-server-time}
 
 Reads the time of the Steam servers. It works without a key, so it only shows that Steam can be reached; use "Get Steam profile" to test a key.
 
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                               |
-| ---------- | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Steam connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-
-**Outputs**
-
-| Name                | Type                                              | Details                                      |
-| ------------------- | ------------------------------------------------- | -------------------------------------------- |
-| Server time         | [Date and time](../../../value-types.md#DATETIME) | The time of the Steam servers. May be empty. |
-| Server time as text | [Text](../../../value-types.md#STRING)            | The time as Steam writes it. May be empty.   |
-
 ### List Steam API methods {#steam-get-supported-api-list}
 
 Lists Steam Web API methods with their parameters. Steam says the list is used to build its own documentation.
-
-**Inputs**
-
-| Name       | Type                                   | Required | Details                                                                                               |
-| ---------- | -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| Connection | [Text](../../../value-types.md#STRING) | No       | The Steam connection from the Integrations page that this action uses. Maximum length: 64 characters. |
-
-**Outputs**
-
-| Name       | Type                                            | Details                                                                                                                                                                              |
-| ---------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Interfaces | [Whole number](../../../value-types.md#INTEGER) | How many interfaces the list holds. May be empty.                                                                                                                                    |
-| Methods    | [Whole number](../../../value-types.md#INTEGER) | How many methods the list holds. May be empty.                                                                                                                                       |
-| Raw JSON   | [Text](../../../value-types.md#STRING)          | The whole answer as JSON text, cut at 60000 characters with a marker (a cut value is no longer valid JSON). Parse it to reach any value the other outputs do not show. May be empty. |
