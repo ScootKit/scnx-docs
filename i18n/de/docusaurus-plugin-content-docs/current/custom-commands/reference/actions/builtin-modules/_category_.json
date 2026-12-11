@@ -1,0 +1,9 @@
+{
+  "label": "Bot-Module",
+  "key": "ccv3-reference-actions-builtin-modules",
+  "position": 6,
+  "collapsed": true,
+  "customProps": {
+    "generated": "ccv3-reference"
+  }
+}

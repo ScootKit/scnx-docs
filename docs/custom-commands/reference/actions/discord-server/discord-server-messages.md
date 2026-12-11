@@ -17,10 +17,10 @@ Required permissions: View channel, Send messages.
 
 **Inputs**
 
-| Name    | Type                                                       | Required | Details                         |
-| ------- | ---------------------------------------------------------- | -------- | ------------------------------- |
-| Channel | [Text channel](../../../value-types.md#GUILD_TEXT_CHANNEL) | Yes      | Channel to send the message to. |
-| Message | [Message content](../../../value-types.md#MESSAGE_CONTENT) | Yes      | Content of the message.         |
+| Name    | Type                                                                  | Required | Details                         |
+| ------- | --------------------------------------------------------------------- | -------- | ------------------------------- |
+| Channel | [Text channel or thread](../../../value-types.md#MESSAGEABLE_CHANNEL) | Yes      | Channel to send the message to. |
+| Message | [Message content](../../../value-types.md#MESSAGE_CONTENT)            | Yes      | Content of the message.         |
 
 **Outputs**
 
@@ -36,12 +36,12 @@ Required permissions: View channel, Send messages.
 
 **Inputs**
 
-| Name             | Type                                                               | Required | Details                                                                                                                                                                                                                       |
-| ---------------- | ------------------------------------------------------------------ | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Channel          | [Text channel](../../../value-types.md#GUILD_TEXT_CHANNEL)         | Yes      | Channel to send the paginated message to.                                                                                                                                                                                     |
-| Pages            | List of [Message content](../../../value-types.md#MESSAGE_CONTENT) | Yes      | The list of pages (message contents) to page through, e.g. built with Create message pages and Add message page. Max 100. Maximum items: 100.                                                                                 |
-| Restrict to user | [User](../../../value-types.md#DISCORD_USER)                       | No       | By default, only the user who triggered the flow can page through the message. Set a user here to lock paging to someone else instead. On flows with no triggering user (e.g. scheduled or automatic flows), anyone can page. |
-| Timeout          | [Duration](../../../value-types.md#DURATION)                       | No       | How long the buttons stay active before the paginated message expires. Defaults to 24 hours; capped at 7 days. Value: 60000 to 604800000.                                                                                     |
+| Name             | Type                                                                  | Required | Details                                                                                                                                                                                                                       |
+| ---------------- | --------------------------------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Channel          | [Text channel or thread](../../../value-types.md#MESSAGEABLE_CHANNEL) | Yes      | Channel to send the paginated message to.                                                                                                                                                                                     |
+| Pages            | List of [Message content](../../../value-types.md#MESSAGE_CONTENT)    | Yes      | The list of pages (message contents) to page through, e.g. built with Create message pages and Add message page. Max 100. Maximum items: 100.                                                                                 |
+| Restrict to user | [User](../../../value-types.md#DISCORD_USER)                          | No       | By default, only the user who triggered the flow can page through the message. Set a user here to lock paging to someone else instead. On flows with no triggering user (e.g. scheduled or automatic flows), anyone can page. |
+| Timeout          | [Duration](../../../value-types.md#DURATION)                          | No       | How long the buttons stay active before the paginated message expires. Defaults to 24 hours; capped at 7 days. Value: 60000 to 604800000.                                                                                     |
 
 **Outputs**
 
@@ -134,12 +134,12 @@ Required permissions: Manage messages.
 
 **Inputs**
 
-| Name                | Type                                                       | Required | Details                                                                                        |
-| ------------------- | ---------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------- |
-| Channel             | [Text channel](../../../value-types.md#GUILD_TEXT_CHANNEL) | Yes      | Channel to clear messages from.                                                                |
-| Count               | [Whole number](../../../value-types.md#INTEGER)            | No       | Number of recent messages to delete (2-100). Value: 2 to 100. Use only one of these: Messages. |
-| Messages            | List of [Message](../../../value-types.md#MESSAGE)         | No       | Specific messages to delete (1-100). Items: 1 to 100. Use only one of these: Count.            |
-| Filter Old Messages | [Yes/No](../../../value-types.md#BOOLEAN)                  | No       | Skip messages older than 14 days instead of erroring. Default: Yes.                            |
+| Name                | Type                                                                  | Required | Details                                                                                        |
+| ------------------- | --------------------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------- |
+| Channel             | [Text channel or thread](../../../value-types.md#MESSAGEABLE_CHANNEL) | Yes      | Channel to clear messages from.                                                                |
+| Count               | [Whole number](../../../value-types.md#INTEGER)                       | No       | Number of recent messages to delete (2-100). Value: 2 to 100. Use only one of these: Messages. |
+| Messages            | List of [Message](../../../value-types.md#MESSAGE)                    | No       | Specific messages to delete (1-100). Items: 1 to 100. Use only one of these: Count.            |
+| Filter Old Messages | [Yes/No](../../../value-types.md#BOOLEAN)                             | No       | Skip messages older than 14 days instead of erroring. Default: Yes.                            |
 
 **Outputs**
 
@@ -155,13 +155,13 @@ Required permissions: View channel, Read message history.
 
 **Inputs**
 
-| Name    | Type                                                       | Required | Details                                                                        |
-| ------- | ---------------------------------------------------------- | -------- | ------------------------------------------------------------------------------ |
-| Channel | [Text channel](../../../value-types.md#GUILD_TEXT_CHANNEL) | Yes      | Channel to read messages from.                                                 |
-| Limit   | [Whole number](../../../value-types.md#INTEGER)            | No       | How many messages to fetch (1-100). Value: 1 to 100. Default: `50`.            |
-| Before  | [Message](../../../value-types.md#MESSAGE)                 | No       | Fetch messages older than this message. Use only one of these: After, Around.  |
-| After   | [Message](../../../value-types.md#MESSAGE)                 | No       | Fetch messages newer than this message. Use only one of these: Before, Around. |
-| Around  | [Message](../../../value-types.md#MESSAGE)                 | No       | Fetch messages around this message. Use only one of these: Before, After.      |
+| Name    | Type                                                                  | Required | Details                                                                        |
+| ------- | --------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------ |
+| Channel | [Text channel or thread](../../../value-types.md#MESSAGEABLE_CHANNEL) | Yes      | Channel to read messages from.                                                 |
+| Limit   | [Whole number](../../../value-types.md#INTEGER)                       | No       | How many messages to fetch (1-100). Value: 1 to 100. Default: `50`.            |
+| Before  | [Message](../../../value-types.md#MESSAGE)                            | No       | Fetch messages older than this message. Use only one of these: After, Around.  |
+| After   | [Message](../../../value-types.md#MESSAGE)                            | No       | Fetch messages newer than this message. Use only one of these: Before, Around. |
+| Around  | [Message](../../../value-types.md#MESSAGE)                            | No       | Fetch messages around this message. Use only one of these: Before, After.      |
 
 **Outputs**
 
@@ -177,11 +177,11 @@ Required permissions: View channel, Read message history.
 
 **Inputs**
 
-| Name          | Type                                                       | Required | Details                                                            |
-| ------------- | ---------------------------------------------------------- | -------- | ------------------------------------------------------------------ |
-| Channel       | [Text channel](../../../value-types.md#GUILD_TEXT_CHANNEL) | Yes      | Channel that owns the message.                                     |
-| Message ID    | [Discord ID](../../../value-types.md#SNOWFLAKE)            | Yes      | ID of the message to fetch.                                        |
-| Force Refresh | [Yes/No](../../../value-types.md#BOOLEAN)                  | No       | Bypass the cache and request fresh data from Discord. Default: No. |
+| Name          | Type                                                                  | Required | Details                                                            |
+| ------------- | --------------------------------------------------------------------- | -------- | ------------------------------------------------------------------ |
+| Channel       | [Text channel or thread](../../../value-types.md#MESSAGEABLE_CHANNEL) | Yes      | Channel that owns the message.                                     |
+| Message ID    | [Discord ID](../../../value-types.md#SNOWFLAKE)                       | Yes      | ID of the message to fetch.                                        |
+| Force Refresh | [Yes/No](../../../value-types.md#BOOLEAN)                             | No       | Bypass the cache and request fresh data from Discord. Default: No. |
 
 **Outputs**
 
@@ -197,9 +197,9 @@ Required permissions: View channel, Read message history.
 
 **Inputs**
 
-| Name    | Type                                                       | Required | Details             |
-| ------- | ---------------------------------------------------------- | -------- | ------------------- |
-| Channel | [Text channel](../../../value-types.md#GUILD_TEXT_CHANNEL) | Yes      | Channel to inspect. |
+| Name    | Type                                                                  | Required | Details             |
+| ------- | --------------------------------------------------------------------- | -------- | ------------------- |
+| Channel | [Text channel or thread](../../../value-types.md#MESSAGEABLE_CHANNEL) | Yes      | Channel to inspect. |
 
 **Outputs**
 
@@ -303,7 +303,7 @@ Required permissions: Send messages.
 
 ### Fetch message reference {#fetch-message-reference}
 
-Returns the message that another message replied to or referenced, if any.
+Returns the message that another message replied to or referenced, if any. A forwarded or crossposted message from another server returns an empty value.
 
 Required permissions: Read message history.
 

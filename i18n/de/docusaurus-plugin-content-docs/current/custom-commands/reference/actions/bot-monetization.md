@@ -1,5 +1,5 @@
 ---
-sidebar_position: 6
+sidebar_position: 8
 title: "Custom Commands: Aktionen zur Monetarisierung"
 sidebar_label: "Monetarisierung"
 description: "Monetarisierungs-Aktionen: SKUs, Lizenzen und Abonnements der Bot-Anwendung abrufen, Test-Lizenzen erstellen und löschen, einmalige Lizenzen einlösen."
@@ -37,7 +37,7 @@ Ruft eine einzelne SKU nach ID ab.
 
 ### Anwendungs-Lizenzen abrufen {#fetch-application-entitlements}
 
-Ruft Lizenzen für die Anwendung ab, optional gefiltert nach Benutzer, SKU oder Server.
+Ruft Lizenzen für die Anwendung ab, optional gefiltert nach Benutzer, SKU oder Server. Zurückgegeben werden nur Benutzer-Lizenzen und Lizenzen dieses Servers.
 
 **Eingaben**
 

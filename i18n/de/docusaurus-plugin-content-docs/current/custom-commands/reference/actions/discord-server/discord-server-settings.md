@@ -734,7 +734,7 @@ Gibt die URL des Server-Widget-Bilds im angeforderten Stil zurück.
 
 ### Server-Template nach Code abrufen {#fetch-guild-template-by-code}
 
-Ruft ein Server-Template nach seinem öffentlichen Code ab.
+Ruft ein Template dieses Servers nach seinem öffentlichen Code ab. Ein Template eines anderen Servers ergibt einen leeren Wert.
 
 **Eingaben**
 

@@ -15,11 +15,11 @@ Pausiert den Flow, bis eine zu einem Antwort-Zweig passende Nachricht im Kanal g
 
 **Eingaben**
 
-| Name                     | Typ                                                     | Pflicht | Details                                                                                                                                          |
-| ------------------------ | ------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Kanal                    | [Textkanal](../../../value-types.md#GUILD_TEXT_CHANNEL) | Ja      | Der Kanal, in dem auf eine Antwort gewartet wird.                                                                                                |
-| Zeitlimit                | [Dauer](../../../value-types.md#DURATION)               | Ja      | Wie lange auf eine Nachricht gewartet wird (5 Sekunden bis maximal 30 Tage; Standard 10 Minuten). Wert: 5000 bis 2592000000. Standard: `600000`. |
-| Auf Benutzer beschränken | [Benutzer](../../../value-types.md#DISCORD_USER)        | Nein    | Nur Nachrichten dieses Benutzers werden berücksichtigt; alle anderen werden ignoriert.                                                           |
+| Name                     | Typ                                                                  | Pflicht | Details                                                                                                                                          |
+| ------------------------ | -------------------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Kanal                    | [Textkanal oder Thread](../../../value-types.md#MESSAGEABLE_CHANNEL) | Ja      | Der Kanal, in dem auf eine Antwort gewartet wird.                                                                                                |
+| Zeitlimit                | [Dauer](../../../value-types.md#DURATION)                            | Ja      | Wie lange auf eine Nachricht gewartet wird (5 Sekunden bis maximal 30 Tage; Standard 10 Minuten). Wert: 5000 bis 2592000000. Standard: `600000`. |
+| Auf Benutzer beschränken | [Benutzer](../../../value-types.md#DISCORD_USER)                     | Nein    | Nur Nachrichten dieses Benutzers werden berücksichtigt; alle anderen werden ignoriert.                                                           |
 
 **Zweige**
 

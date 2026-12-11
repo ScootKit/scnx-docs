@@ -118,7 +118,7 @@ Delete a message previously posted via webhook.
 
 ### Fetch webhook by ID {#fetch-webhook-by-id}
 
-Look up a webhook by its Discord ID.
+Look up a webhook of this server by its Discord ID. A webhook of another server returns an empty value.
 
 **Inputs**
 

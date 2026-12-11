@@ -1,5 +1,5 @@
 ---
-sidebar_position: 5
+sidebar_position: 7
 title: "Anwendungsbefehle: Aktionen, Ein- und Ausgaben"
 sidebar_label: "Anwendungsbefehle"
 description: "Registriere, aktualisiere und entferne die Slash- und Kontextmenü-Befehle des Bots, sowohl serverbezogen als auch global."

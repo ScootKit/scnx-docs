@@ -1,5 +1,5 @@
 ---
-sidebar_position: 9
+sidebar_position: 11
 title: "Custom Commands: Aktionen für den Kontrollfluss"
 sidebar_label: "Kontrollfluss"
 description: "Referenz aller Kontrollfluss-Aktionen mit Eingaben: Wenn, Switch, Schleifen über Listen und Zuordnungen, Warten, Versuchen, Zufälliger Zweig und Flow stoppen."

@@ -362,11 +362,11 @@ Kürzt Text auf eine Höchstlänge und hängt beim Abschneiden ein Auslassungsze
 
 **Eingaben**
 
-| Name               | Typ                                         | Pflicht | Details                                                                                                                       |
-| ------------------ | ------------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| Text               | [Text](../../../value-types.md#STRING)      | Ja      | Der zu kürzende Text.                                                                                                         |
-| Höchstlänge        | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Größte erlaubte Ergebnislänge, inklusive Auslassungszeichen. Wert: 1 bis 100000.                                              |
-| Auslassungszeichen | [Text](../../../value-types.md#STRING)      | Nein    | Wird beim Abschneiden angehängt (Standard ist ein einzelnes Auslassungszeichen). Maximale Länge: 32 Zeichen. Standard: `...`. |
+| Name               | Typ                                         | Pflicht | Details                                                                                                                     |
+| ------------------ | ------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Text               | [Text](../../../value-types.md#STRING)      | Ja      | Der zu kürzende Text.                                                                                                       |
+| Höchstlänge        | [Ganzzahl](../../../value-types.md#INTEGER) | Ja      | Größte erlaubte Ergebnislänge, inklusive Auslassungszeichen. Wert: 1 bis 100000.                                            |
+| Auslassungszeichen | [Text](../../../value-types.md#STRING)      | Nein    | Wird beim Abschneiden angehängt (Standard ist ein einzelnes Auslassungszeichen). Maximale Länge: 32 Zeichen. Standard: `…`. |
 
 **Ausgaben**
 

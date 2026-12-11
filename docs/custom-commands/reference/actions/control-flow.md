@@ -1,5 +1,5 @@
 ---
-sidebar_position: 9
+sidebar_position: 11
 title: "Custom Commands: control flow actions"
 sidebar_label: "Control flow"
 description: "Lists the control flow actions with inputs and branches: If, Switch, For each item, Repeat, Try, Random branch, Wait, Stop flow, Break loop and Continue loop."
