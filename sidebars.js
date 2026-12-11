@@ -414,6 +414,20 @@ const sidebars = {
                         {type: 'doc', id: 'custom-commands/variables', label: 'Values, variables & messages'},
                         {type: 'doc', id: 'custom-commands/modules', label: 'Modules & templates'},
                         {type: 'doc', id: 'custom-commands/integrations', label: 'Integrations'},
+                        {type: 'doc', id: 'custom-commands/bot-modules', label: 'Bot modules'},
+                        {
+                            type: 'category',
+                            label: 'SCNX services',
+                            link: {type: 'doc', id: 'custom-commands/scnx-services'},
+                            collapsed: true,
+                            items: [
+                                {type: 'doc', id: 'custom-commands/scnx-support', label: 'Support bot'},
+                                {type: 'doc', id: 'custom-commands/scnx-voice', label: 'Voice support'},
+                                {type: 'doc', id: 'custom-commands/scnx-linked-roles', label: 'Linked roles'},
+                                {type: 'doc', id: 'custom-commands/scnx-sites', label: 'Sites'}
+                            ]
+                        },
+                        {type: 'doc', id: 'custom-commands/csv-import', label: 'Import CSV files'},
                         {type: 'doc', id: 'custom-commands/google-forms', label: 'Google Forms responses'},
                         {type: 'doc', id: 'custom-commands/ai-actions', label: 'AI actions'},
                         {type: 'doc', id: 'custom-commands/shopify', label: 'Shopify'},

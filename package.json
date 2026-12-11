@@ -15,7 +15,6 @@
     "write-translations": "docusaurus write-translations --locale de",
     "fix-tables": "npx markdown-table-formatter \"docs/**/*.{md,mdx}\"",
     "write-heading-ids": "docusaurus write-heading-ids",
-    "generate:ccv3-reference": "node bin/generate-ccv3-reference.js",
     "test": "node --test testing/unit/*.test.js",
     "audit:frontmatter": "node bin/audit-frontmatter.js"
   },
