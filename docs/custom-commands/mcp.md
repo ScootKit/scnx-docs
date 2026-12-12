@@ -82,8 +82,9 @@ For **Support bots**:
 ## Connecting {#connecting}
 
 The connector is an OAuth 2.1 server, so connecting always goes through your browser - no API key to copy. In ChatGPT,
-the easiest way is the [official SCNX plugin](#chatgpt-plugin), which needs no URL. In Claude and Gemini, and for the
-[manual setup in ChatGPT](#chatgpt-manual), the flow looks like this:
+the easiest way is the [official SCNX plugin](#chatgpt-plugin), which needs no URL. In Claude, the easiest way is the
+[official SCNX connector](#claude-directory) from the Claude plugin directory, which needs no URL either. In Gemini,
+and for the manual setups in [ChatGPT](#chatgpt-manual) and [Claude](#claude-manual), the flow looks like this:
 
 1. Add a custom connector (in ChatGPT and Gemini: a custom MCP server) and paste the server URL: **`https://mcp.scnx.app/mcp`**.
 2. Your client opens a browser tab and sends you to log in to SCNX (if you aren't already).
@@ -148,9 +149,32 @@ You can also add SCNX yourself as a custom MCP server. ChatGPT calls connectors 
 
 5. ChatGPT sends you to SCNX. Log in and approve access on the consent screen described above.
 
-### In Claude
+### In Claude {#claude}
 
-To add SCNX in Claude:
+#### Add the official SCNX connector {#claude-directory}
+
+SCNX is listed in the Claude plugin directory. It is the easiest way to connect Claude: you don't need to copy the
+connector URL. In Claude's menus these are called "Plugins", and on the SCNX plugin page SCNX shows up as a
+connector.
+
+1. Open the [SCNX plugin page](https://claude.ai/plugins/id/plugin_017fJyeQ3bKQnEmLwvxokeXH) and click **Add** at the
+   top right.
+2. In the **Connectors** list, find the SCNX row and click **Connect**.
+
+   ![The SCNX plugin page in Claude with the Add button at the top right and the SCNX connector row with the Connect button.](@site/docs/assets/scnx/guilds/mcp/claude-plugin-listing.webp)
+
+3. Claude sends you to SCNX. Log in and approve access on the consent screen described in
+   [Connecting](#connecting). There you pick your servers, what each area may do (read only, or read and make
+   changes) and how long the access lasts.
+4. In a chat, click **+**, then **Plugins**, and switch **SCNX** on. Then describe what you want.
+
+   ![The plus menu in a Claude chat with the Plugins submenu open and SCNX switched on.](@site/docs/assets/scnx/guilds/mcp/claude-plugin-in-chat.webp)
+
+The [requirements](#requirements) are the same as for every other way of connecting.
+
+#### Set up manually {#claude-manual}
+
+You can also add SCNX yourself as a custom connector. This works the same as before and stays available. To add SCNX:
 
 1. Open [claude.ai/plugins](https://claude.ai/plugins) and stay on the **Connectors** tab.
 2. Click **Add** at the top right, then **Add custom connector**.

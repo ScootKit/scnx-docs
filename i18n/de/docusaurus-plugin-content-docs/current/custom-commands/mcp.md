@@ -51,7 +51,7 @@ Für **Support-Bots**:
 
 ## Verbinden {#connecting}
 
-Der Connector ist ein OAuth-2.1-Server, die Verbindung läuft also immer über deinen Browser - es gibt keinen API-Schlüssel zu kopieren. In ChatGPT geht es am einfachsten mit dem [offiziellen SCNX-Plugin](#chatgpt-plugin), dafür brauchst du keine URL. In Claude und Gemini sowie bei der [manuellen Einrichtung in ChatGPT](#chatgpt-manual) läuft es so ab:
+Der Connector ist ein OAuth-2.1-Server, die Verbindung läuft also immer über deinen Browser - es gibt keinen API-Schlüssel zu kopieren. In ChatGPT geht es am einfachsten mit dem [offiziellen SCNX-Plugin](#chatgpt-plugin), dafür brauchst du keine URL. In Claude geht es am einfachsten mit dem [offiziellen SCNX-Connector](#claude-directory) aus dem Claude-Plugin-Verzeichnis, auch dafür brauchst du keine URL. In Gemini sowie bei der manuellen Einrichtung in [ChatGPT](#chatgpt-manual) und [Claude](#claude-manual) läuft es so ab:
 
 1. Füge einen benutzerdefinierten Connector hinzu (in ChatGPT und Gemini: einen benutzerdefinierten MCP-Server) und füge die Server-URL ein: **`https://mcp.scnx.app/mcp`**.
 2. Dein Client öffnet einen Browser-Tab und leitet dich zum Login bei SCNX weiter (falls du nicht bereits eingeloggt bist).
@@ -104,9 +104,27 @@ Du kannst SCNX auch selbst als benutzerdefinierten MCP-Server hinzufügen. ChatG
 
 5. ChatGPT leitet dich zu SCNX weiter. Logge dich ein und bestätige den Zugriff auf der oben beschriebenen Zustimmungsseite.
 
-### In Claude
+### In Claude {#claude}
 
-So fügst du SCNX in Claude hinzu:
+#### Den offiziellen SCNX-Connector hinzufügen {#claude-directory}
+
+SCNX steht im Claude-Plugin-Verzeichnis. Das ist der einfachste Weg, Claude zu verbinden: Du musst die Connector-URL nicht kopieren. In den Menüs von Claude heißt das "Plugins". Auf der SCNX-Seite taucht SCNX als Connector auf.
+
+1. Öffne die [SCNX-Plugin-Seite](https://claude.ai/plugins/id/plugin_017fJyeQ3bKQnEmLwvxokeXH) und klicke oben rechts auf **Add**.
+2. Suche in der Liste **Connectors** die Zeile SCNX und klicke auf **Connect**.
+
+   ![Die SCNX-Plugin-Seite in Claude mit dem Button "Add" oben rechts und der Connector-Zeile SCNX mit dem Button "Connect".](@site/docs/assets/scnx/guilds/mcp/claude-plugin-listing.webp)
+
+3. Claude leitet dich zu SCNX weiter. Logge dich ein und bestätige den Zugriff auf der Zustimmungsseite, die unter [Verbinden](#connecting) beschrieben ist. Dort wählst du deine Server, was jeder Bereich darf (nur lesen oder lesen und ändern) und wie lange der Zugriff gilt.
+4. Klicke in einem Chat auf **+**, dann auf **Plugins** und schalte **SCNX** ein. Schreib dann, was du brauchst.
+
+   ![Das Plus-Menü in einem Claude-Chat mit geöffnetem Untermenü "Plugins". SCNX ist eingeschaltet.](@site/docs/assets/scnx/guilds/mcp/claude-plugin-in-chat.webp)
+
+Es gelten dieselben [Voraussetzungen](#requirements) wie bei jeder anderen Art der Verbindung.
+
+#### Manuell einrichten {#claude-manual}
+
+Du kannst SCNX auch selbst als benutzerdefinierten Connector hinzufügen. Das geht weiterhin wie bisher. So geht es:
 
 1. Öffne [claude.ai/plugins](https://claude.ai/plugins) und bleib auf dem Tab **Connectors**.
 2. Klicke oben rechts auf **Add** und dann auf **Add custom connector**.
