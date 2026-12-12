@@ -15,7 +15,7 @@ Sucht ein Twitch-Konto über seinen Login-Namen oder seine Twitch-ID. Ohne beide
 
 ### Stream abrufen {#twitch-get-stream}
 
-Prüft, ob ein Kanal live ist, und liest seinen Stream. Fülle genau eines von Login-Name, Twitch-ID oder Spiel-ID aus. Mit einer Spiel-ID liest es den Livestream mit den meisten Zuschauern in diesem Spiel. Wenn es keinen Livestream gibt, ist alles außer „Ist live“ leer.
+Prüft, ob ein Kanal live ist, und liest seinen Stream. Fülle genau eines von Login-Name, Twitch-ID oder Spiel-ID aus. Mit einer Spiel-ID liest es den Livestream mit den meisten Zuschauern in diesem Spiel. Wenn es keinen Livestream gibt, ist alles außer „Ist live" leer.
 
 ### Kanalinfos abrufen {#twitch-get-channel-info}
 

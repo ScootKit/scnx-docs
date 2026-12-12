@@ -362,11 +362,11 @@ Shortens text to a maximum length, appending an ellipsis when it is cut. The res
 
 **Inputs**
 
-| Name           | Type                                            | Required | Details                                                                                                                     |
-| -------------- | ----------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------- |
-| Text           | [Text](../../../value-types.md#STRING)          | Yes      | The text to shorten.                                                                                                        |
-| Maximum length | [Whole number](../../../value-types.md#INTEGER) | Yes      | Longest allowed result, including the ellipsis. Value: 1 to 100000.                                                         |
-| Ellipsis       | [Text](../../../value-types.md#STRING)          | No       | Text appended when the input is cut (defaults to a single ellipsis character). Maximum length: 32 characters. Default: `…`. |
+| Name           | Type                                            | Required | Details                                                                                                                       |
+| -------------- | ----------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Text           | [Text](../../../value-types.md#STRING)          | Yes      | The text to shorten.                                                                                                          |
+| Maximum length | [Whole number](../../../value-types.md#INTEGER) | Yes      | Longest allowed result, including the ellipsis. Value: 1 to 100000.                                                           |
+| Ellipsis       | [Text](../../../value-types.md#STRING)          | No       | Text appended when the input is cut (defaults to a single ellipsis character). Maximum length: 32 characters. Default: `...`. |
 
 **Outputs**
 

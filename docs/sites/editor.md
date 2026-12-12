@@ -430,7 +430,7 @@ If the live preview is unavailable, the editor drops into a fallback mode. You s
 There is no Save button. The editor saves the current page on its own a couple of seconds after you stop typing. The chip in the top bar tells you where things stand:
 
 - **Saved** - everything is stored.
-- **Saving…** - a save is in progress.
+- **Saving...** - a save is in progress.
 - **Needs attention** - a save could not go through. Click the chip to see why.
 - **Conflict** - the page was changed somewhere else. See [Changed somewhere else](#save-conflict).
 

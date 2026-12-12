@@ -22,10 +22,10 @@ Makes this flow callable from other flows via "Call another flow". Declared para
 
 **Provided values**
 
-| Name               | Type                                               | Details                                                                             |
-| ------------------ | -------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Caller flow        | [Flow](../../../value-types.md#FLOW_REFERENCE)     | Flow that called this one (if any). May be empty.                                   |
-| Caller interaction | [Interaction](../../../value-types.md#INTERACTION) | Interaction that triggered this flow (button click, modal submit, …). May be empty. |
+| Name               | Type                                               | Details                                                                               |
+| ------------------ | -------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Caller flow        | [Flow](../../../value-types.md#FLOW_REFERENCE)     | Flow that called this one (if any). May be empty.                                     |
+| Caller interaction | [Interaction](../../../value-types.md#INTERACTION) | Interaction that triggered this flow (button click, modal submit, ...). May be empty. |
 
 ### Custom event received {#custom-event-received}
 
