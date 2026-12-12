@@ -259,7 +259,7 @@ Findet ein Geheimnis im Geheimnisspeicher anhand von Name und Geltungsbereich.
 
 ### Alle Guthabentransaktionen auflisten {#stripe-get-balance-history}
 
-Gibt eine Liste der Transaktionen zurück, die zum Guthaben des Stripe-Kontos beigetragen haben (zum Beispiel Belastungen, Transfers usw.). Die Transaktionen werden sortiert zurückgegeben, die neuesten zuerst. Der frühere Name dieses Endpunkts war „Balance history“, und er verwendete die...
+Gibt eine Liste der Transaktionen zurück, die zum Guthaben des Stripe-Kontos beigetragen haben (zum Beispiel Belastungen, Transfers usw.). Die Transaktionen werden sortiert zurückgegeben, die neuesten zuerst. Der frühere Name dieses Endpunkts war „Balance history", und er verwendete die...
 
 ### Guthabentransaktion abrufen {#stripe-get-balance-history-id}
 
@@ -955,7 +955,7 @@ Ruft eine Rechnungsvorlage mit der angegebenen ID ab. Standardmäßig wird die n
 
 ### Rechnungsvorlage archivieren {#stripe-post-invoice-rendering-templates-template-archive}
 
-Destruktiv: Setzt den Status einer Rechnungsvorlage auf „archiviert“, sodass keine neuen Stripe-Objekte (Kunden, Rechnungen usw.) mehr auf sie verweisen können. Die Vorlage kann auch nicht mehr aktualisiert werden. Ist die Vorlage aber schon bei einem Stripe-Objekt gesetzt, wird sie weiterhin auf die damit erzeugten Rechnungen angewendet.
+Destruktiv: Setzt den Status einer Rechnungsvorlage auf „archiviert", sodass keine neuen Stripe-Objekte (Kunden, Rechnungen usw.) mehr auf sie verweisen können. Die Vorlage kann auch nicht mehr aktualisiert werden. Ist die Vorlage aber schon bei einem Stripe-Objekt gesetzt, wird sie weiterhin auf die damit erzeugten Rechnungen angewendet.
 
 ### Rechnungsvorlage wiederherstellen {#stripe-post-invoice-rendering-templates-template-unarchive}
 
@@ -2083,7 +2083,7 @@ Setzt den Versandstatus des angegebenen Issuing-Karten-Objekts auf shipped.
 
 ### Eine Testmodus-Karte als übermittelt markieren {#stripe-post-test-helpers-issuing-cards-card-shipping-submit}
 
-Setzt den Versandstatus des angegebenen Issuing-Karten-Objekts auf submitted. Diese Methode erfordert Stripe-Version ‘2024-09-30.acacia’ oder neuer.
+Setzt den Versandstatus des angegebenen Issuing-Karten-Objekts auf submitted. Diese Methode erfordert Stripe-Version '2024-09-30.acacia' oder neuer.
 
 ### Ein Testmodus-Personalisierungsdesign aktivieren {#stripe-post-test-helpers-issuing-personalization-designs-808249}
 

@@ -11,19 +11,19 @@ Für Spiele-Publisher mit einem Steamworks-Publisher-Schlüssel: Käufe und Erst
 
 ### Steam-Kauf starten {#steam-partner-init-purchase}
 
-Bewegt Geld: Erstellt einen Kauf mit einem Gegenstand für einen Spieler. Steam zeigt dem Spieler den Preis und bittet um Zustimmung, im Steam-Client oder im Browser. Es wird erst etwas abgebucht, wenn du den Kauf mit „Steam-Kauf abschließen“ abschließt. Bei „web“ gibst du dem Spieler den Steam-Link aus der Antwort. Nach einer Zeitüberschreitung rät Steam, die Bestellung aufzugeben und eine neue zu starten. Diese Aktion bietet einen Gegenstand pro Kauf an. Braucht einen Schlüssel mit der Berechtigung Microtransactions.
+Bewegt Geld: Erstellt einen Kauf mit einem Gegenstand für einen Spieler. Steam zeigt dem Spieler den Preis und bittet um Zustimmung, im Steam-Client oder im Browser. Es wird erst etwas abgebucht, wenn du den Kauf mit „Steam-Kauf abschließen" abschließt. Bei „web" gibst du dem Spieler den Steam-Link aus der Antwort. Nach einer Zeitüberschreitung rät Steam, die Bestellung aufzugeben und eine neue zu starten. Diese Aktion bietet einen Gegenstand pro Kauf an. Braucht einen Schlüssel mit der Berechtigung Microtransactions.
 
 ### Steam-Kauf abschließen {#steam-partner-finalize-purchase}
 
-Bewegt Geld: Schließt einen Kauf ab, der mit „Steam-Kauf starten“ begonnen wurde, und bucht das Geld ab. Rufe es erst auf, wenn der Spieler dem Kauf zugestimmt hat. Steam antwortet mit dem Ergebnis OK oder Failure: Lies „Ergebnis“, bevor du etwas vergibst. Schlägt der Aufruf mit einem Fehler über eine unlesbare Antwort fehl, prüfe den Status, bevor du es erneut versuchst. Prüfe nach einer Zeitüberschreitung den Status mit „Status eines Steam-Kaufs abrufen“, bevor du es erneut versuchst. Braucht einen Schlüssel mit der Berechtigung Microtransactions.
+Bewegt Geld: Schließt einen Kauf ab, der mit „Steam-Kauf starten" begonnen wurde, und bucht das Geld ab. Rufe es erst auf, wenn der Spieler dem Kauf zugestimmt hat. Steam antwortet mit dem Ergebnis OK oder Failure: Lies „Ergebnis", bevor du etwas vergibst. Schlägt der Aufruf mit einem Fehler über eine unlesbare Antwort fehl, prüfe den Status, bevor du es erneut versuchst. Prüfe nach einer Zeitüberschreitung den Status mit „Status eines Steam-Kaufs abrufen", bevor du es erneut versuchst. Braucht einen Schlüssel mit der Berechtigung Microtransactions.
 
 ### Steam-Kauf erstatten {#steam-partner-refund-purchase}
 
-Bewegt Geld: Weist Steam an, einen Kauf an den Spieler zu erstatten. Erstattet werden kann nur der volle Wert der ursprünglichen Bestellung. Steam antwortet mit dem Ergebnis OK oder Failure: Lies „Ergebnis“, bevor du etwas vergibst. Schlägt der Aufruf mit einem Fehler über eine unlesbare Antwort fehl, prüfe den Status, bevor du es erneut versuchst. Braucht einen Schlüssel mit der Berechtigung Microtransactions.
+Bewegt Geld: Weist Steam an, einen Kauf an den Spieler zu erstatten. Erstattet werden kann nur der volle Wert der ursprünglichen Bestellung. Steam antwortet mit dem Ergebnis OK oder Failure: Lies „Ergebnis", bevor du etwas vergibst. Schlägt der Aufruf mit einem Fehler über eine unlesbare Antwort fehl, prüfe den Status, bevor du es erneut versuchst. Braucht einen Schlüssel mit der Berechtigung Microtransactions.
 
 ### Status eines Steam-Kaufs abrufen {#steam-partner-get-purchase-status}
 
-Liest den Status eines Kaufs, der mit „Steam-Kauf starten“ begonnen wurde. Gib die Bestell-ID, die Steam-Transaktions-ID oder beides an. Braucht einen Schlüssel mit der Berechtigung Microtransactions.
+Liest den Status eines Kaufs, der mit „Steam-Kauf starten" begonnen wurde. Gib die Bestell-ID, die Steam-Transaktions-ID oder beides an. Braucht einen Schlüssel mit der Berechtigung Microtransactions.
 
 ### Steam-Kaufbericht abrufen {#steam-partner-get-purchase-report}
 
@@ -39,7 +39,7 @@ Liest die aktuelle Abo-Vereinbarung eines Spielers: ID, Gegenstand, Status (akti
 
 ### Steam-Abo abbuchen {#steam-partner-process-subscription-payment}
 
-Bewegt Geld: Startet eine Zahlung für das Abo eines Spielers. Eine erfolgreiche Antwort heißt nur, dass Steam eine Abrechnungsrunde beginnt, nicht dass der Spieler gezahlt hat: Prüfe das Ergebnis mit „Steam-Abo-Vereinbarung abrufen“ oder dem Kaufbericht. Steam antwortet mit dem Ergebnis OK oder Failure: Lies „Ergebnis“, bevor du etwas vergibst. Schlägt der Aufruf mit einem Fehler über eine unlesbare Antwort fehl, prüfe den Status, bevor du es erneut versuchst. Braucht einen Schlüssel mit der Berechtigung Microtransactions.
+Bewegt Geld: Startet eine Zahlung für das Abo eines Spielers. Eine erfolgreiche Antwort heißt nur, dass Steam eine Abrechnungsrunde beginnt, nicht dass der Spieler gezahlt hat: Prüfe das Ergebnis mit „Steam-Abo-Vereinbarung abrufen" oder dem Kaufbericht. Steam antwortet mit dem Ergebnis OK oder Failure: Lies „Ergebnis", bevor du etwas vergibst. Schlägt der Aufruf mit einem Fehler über eine unlesbare Antwort fehl, prüfe den Status, bevor du es erneut versuchst. Braucht einen Schlüssel mit der Berechtigung Microtransactions.
 
 ### Steam-Abo verlängern {#steam-partner-extend-subscription}
 
@@ -51,19 +51,19 @@ Destruktiv: Kündigt eine wiederkehrende Abrechnungsvereinbarung (ein Abo) eines
 
 ### Steam-Testkauf starten {#steam-partner-sandbox-init-purchase}
 
-Testmodus, es wird kein echtes Geld bewegt: Erstellt einen Kauf mit einem Gegenstand für einen Spieler. Steam zeigt dem Spieler den Preis und bittet um Zustimmung, im Steam-Client oder im Browser. Es wird erst etwas abgebucht, wenn du den Kauf mit „Steam-Kauf abschließen“ abschließt. Bei „web“ gibst du dem Spieler den Steam-Link aus der Antwort. Nach einer Zeitüberschreitung rät Steam, die Bestellung aufzugeben und eine neue zu starten. Diese Aktion bietet einen Gegenstand pro Kauf an. Braucht einen Schlüssel mit der Berechtigung Microtransactions. Das ist die Testvariante der Kaufaufrufe: Laut Steam arbeitet sie wie die echte mit einer Dummy-Datenbank, und es findet keine echte Transaktion statt.
+Testmodus, es wird kein echtes Geld bewegt: Erstellt einen Kauf mit einem Gegenstand für einen Spieler. Steam zeigt dem Spieler den Preis und bittet um Zustimmung, im Steam-Client oder im Browser. Es wird erst etwas abgebucht, wenn du den Kauf mit „Steam-Kauf abschließen" abschließt. Bei „web" gibst du dem Spieler den Steam-Link aus der Antwort. Nach einer Zeitüberschreitung rät Steam, die Bestellung aufzugeben und eine neue zu starten. Diese Aktion bietet einen Gegenstand pro Kauf an. Braucht einen Schlüssel mit der Berechtigung Microtransactions. Das ist die Testvariante der Kaufaufrufe: Laut Steam arbeitet sie wie die echte mit einer Dummy-Datenbank, und es findet keine echte Transaktion statt.
 
 ### Steam-Testkauf abschließen {#steam-partner-sandbox-finalize-purchase}
 
-Testmodus, es wird kein echtes Geld bewegt: Schließt einen Kauf ab, der mit „Steam-Kauf starten“ begonnen wurde, und bucht das Geld ab. Rufe es erst auf, wenn der Spieler dem Kauf zugestimmt hat. Steam antwortet mit dem Ergebnis OK oder Failure: Lies „Ergebnis“, bevor du etwas vergibst. Schlägt der Aufruf mit einem Fehler über eine unlesbare Antwort fehl, prüfe den Status, bevor du es erneut versuchst. Prüfe nach einer Zeitüberschreitung den Status mit „Status eines Steam-Kaufs abrufen“, bevor du es erneut versuchst. Braucht einen Schlüssel mit der Berechtigung Microtransactions. Das ist die Testvariante der Kaufaufrufe: Laut Steam arbeitet sie wie die echte mit einer Dummy-Datenbank, und es findet keine echte Transaktion statt.
+Testmodus, es wird kein echtes Geld bewegt: Schließt einen Kauf ab, der mit „Steam-Kauf starten" begonnen wurde, und bucht das Geld ab. Rufe es erst auf, wenn der Spieler dem Kauf zugestimmt hat. Steam antwortet mit dem Ergebnis OK oder Failure: Lies „Ergebnis", bevor du etwas vergibst. Schlägt der Aufruf mit einem Fehler über eine unlesbare Antwort fehl, prüfe den Status, bevor du es erneut versuchst. Prüfe nach einer Zeitüberschreitung den Status mit „Status eines Steam-Kaufs abrufen", bevor du es erneut versuchst. Braucht einen Schlüssel mit der Berechtigung Microtransactions. Das ist die Testvariante der Kaufaufrufe: Laut Steam arbeitet sie wie die echte mit einer Dummy-Datenbank, und es findet keine echte Transaktion statt.
 
 ### Steam-Testkauf erstatten {#steam-partner-sandbox-refund-purchase}
 
-Testmodus, es wird kein echtes Geld bewegt: Weist Steam an, einen Kauf an den Spieler zu erstatten. Erstattet werden kann nur der volle Wert der ursprünglichen Bestellung. Steam antwortet mit dem Ergebnis OK oder Failure: Lies „Ergebnis“, bevor du etwas vergibst. Schlägt der Aufruf mit einem Fehler über eine unlesbare Antwort fehl, prüfe den Status, bevor du es erneut versuchst. Braucht einen Schlüssel mit der Berechtigung Microtransactions. Das ist die Testvariante der Kaufaufrufe: Laut Steam arbeitet sie wie die echte mit einer Dummy-Datenbank, und es findet keine echte Transaktion statt.
+Testmodus, es wird kein echtes Geld bewegt: Weist Steam an, einen Kauf an den Spieler zu erstatten. Erstattet werden kann nur der volle Wert der ursprünglichen Bestellung. Steam antwortet mit dem Ergebnis OK oder Failure: Lies „Ergebnis", bevor du etwas vergibst. Schlägt der Aufruf mit einem Fehler über eine unlesbare Antwort fehl, prüfe den Status, bevor du es erneut versuchst. Braucht einen Schlüssel mit der Berechtigung Microtransactions. Das ist die Testvariante der Kaufaufrufe: Laut Steam arbeitet sie wie die echte mit einer Dummy-Datenbank, und es findet keine echte Transaktion statt.
 
 ### Status eines Steam-Testkaufs abrufen {#steam-partner-sandbox-get-purchase-status}
 
-Testmodus, es wird kein echtes Geld bewegt: Liest den Status eines Kaufs, der mit „Steam-Kauf starten“ begonnen wurde. Gib die Bestell-ID, die Steam-Transaktions-ID oder beides an. Braucht einen Schlüssel mit der Berechtigung Microtransactions. Das ist die Testvariante der Kaufaufrufe: Laut Steam arbeitet sie wie die echte mit einer Dummy-Datenbank, und es findet keine echte Transaktion statt.
+Testmodus, es wird kein echtes Geld bewegt: Liest den Status eines Kaufs, der mit „Steam-Kauf starten" begonnen wurde. Gib die Bestell-ID, die Steam-Transaktions-ID oder beides an. Braucht einen Schlüssel mit der Berechtigung Microtransactions. Das ist die Testvariante der Kaufaufrufe: Laut Steam arbeitet sie wie die echte mit einer Dummy-Datenbank, und es findet keine echte Transaktion statt.
 
 ### Steam-Testkaufbericht abrufen {#steam-partner-sandbox-get-purchase-report}
 
@@ -79,7 +79,7 @@ Testmodus, es wird kein echtes Geld bewegt: Liest die aktuelle Abo-Vereinbarung 
 
 ### Steam-Testabo abbuchen {#steam-partner-sandbox-process-subscription-payment}
 
-Testmodus, es wird kein echtes Geld bewegt: Startet eine Zahlung für das Abo eines Spielers. Eine erfolgreiche Antwort heißt nur, dass Steam eine Abrechnungsrunde beginnt, nicht dass der Spieler gezahlt hat: Prüfe das Ergebnis mit „Steam-Abo-Vereinbarung abrufen“ oder dem Kaufbericht. Steam antwortet mit dem Ergebnis OK oder Failure: Lies „Ergebnis“, bevor du etwas vergibst. Schlägt der Aufruf mit einem Fehler über eine unlesbare Antwort fehl, prüfe den Status, bevor du es erneut versuchst. Braucht einen Schlüssel mit der Berechtigung Microtransactions. Das ist die Testvariante der Kaufaufrufe: Laut Steam arbeitet sie wie die echte mit einer Dummy-Datenbank, und es findet keine echte Transaktion statt.
+Testmodus, es wird kein echtes Geld bewegt: Startet eine Zahlung für das Abo eines Spielers. Eine erfolgreiche Antwort heißt nur, dass Steam eine Abrechnungsrunde beginnt, nicht dass der Spieler gezahlt hat: Prüfe das Ergebnis mit „Steam-Abo-Vereinbarung abrufen" oder dem Kaufbericht. Steam antwortet mit dem Ergebnis OK oder Failure: Lies „Ergebnis", bevor du etwas vergibst. Schlägt der Aufruf mit einem Fehler über eine unlesbare Antwort fehl, prüfe den Status, bevor du es erneut versuchst. Braucht einen Schlüssel mit der Berechtigung Microtransactions. Das ist die Testvariante der Kaufaufrufe: Laut Steam arbeitet sie wie die echte mit einer Dummy-Datenbank, und es findet keine echte Transaktion statt.
 
 ### Steam-Testabo verlängern {#steam-partner-sandbox-extend-subscription}
 
@@ -91,7 +91,7 @@ Testmodus, es wird kein echtes Geld bewegt: Kündigt eine wiederkehrende Abrechn
 
 ### Tage mit geänderten Steam-Verkäufen auflisten {#steam-partner-list-changed-sales-dates}
 
-Listet die Tage, für die Finanzdaten neu sind oder neu berechnet wurden, seit einer Markierung. Gib jeden Tag an „Detaillierte Steam-Verkäufe abrufen“ weiter und merke dir die Markierung der Antwort für den nächsten Aufruf. Beginne mit 0. Steam-Daten in diesen Berichten verwenden die Zeitzone Pacific. Braucht den Schlüssel einer Financial API Group, einer eigenen Gruppe nur für Finanzdaten mit eigenem Schlüssel: Lege für die Finanzberichte eine zweite Verbindung mit diesem Schlüssel an. Dieser Schlüssel gilt nur für diese Berichte.
+Listet die Tage, für die Finanzdaten neu sind oder neu berechnet wurden, seit einer Markierung. Gib jeden Tag an „Detaillierte Steam-Verkäufe abrufen" weiter und merke dir die Markierung der Antwort für den nächsten Aufruf. Beginne mit 0. Steam-Daten in diesen Berichten verwenden die Zeitzone Pacific. Braucht den Schlüssel einer Financial API Group, einer eigenen Gruppe nur für Finanzdaten mit eigenem Schlüssel: Lege für die Finanzberichte eine zweite Verbindung mit diesem Schlüssel an. Dieser Schlüssel gilt nur für diese Berichte.
 
 ### Detaillierte Steam-Verkäufe abrufen {#steam-partner-get-detailed-sales}
 
@@ -107,11 +107,11 @@ Prüft, ob ein Spieler in einem Spiel, das die Steam-Wirtschaft nutzt, einen Han
 
 ### Steam-Gegenstandskauf starten {#steam-partner-start-asset-transaction}
 
-Bewegt Geld: Startet den Kauf eines Gegenstands (Assets) für einen Spieler in einem Spiel, das die Steam-Wirtschaft nutzt. Steam zeigt dem Spieler den Kauf zur Zustimmung auf einer Webseite oder, mit der Option für den Steam-Client, im Overlay. Schließe ihn mit „Steam-Gegenstandskauf abschließen“ ab. Diese Aktion bietet einen Gegenstand pro Kauf an. Braucht einen Publisher-Schlüssel.
+Bewegt Geld: Startet den Kauf eines Gegenstands (Assets) für einen Spieler in einem Spiel, das die Steam-Wirtschaft nutzt. Steam zeigt dem Spieler den Kauf zur Zustimmung auf einer Webseite oder, mit der Option für den Steam-Client, im Overlay. Schließe ihn mit „Steam-Gegenstandskauf abschließen" ab. Diese Aktion bietet einen Gegenstand pro Kauf an. Braucht einen Publisher-Schlüssel.
 
 ### Steam-Gegenstandskauf abschließen {#steam-partner-finalize-asset-transaction}
 
-Bewegt Geld: Schließt einen Gegenstandskauf ab, der mit „Steam-Gegenstandskauf starten“ begonnen wurde. Braucht einen Publisher-Schlüssel.
+Bewegt Geld: Schließt einen Gegenstandskauf ab, der mit „Steam-Gegenstandskauf starten" begonnen wurde. Braucht einen Publisher-Schlüssel.
 
 ### Exportierte Steam-Gegenstände abrufen {#steam-partner-get-exported-assets}
 
@@ -147,7 +147,7 @@ Destruktiv: Fasst die Gegenstände der angegebenen Definitionen im Inventar eine
 
 ### Werte von Steam-Inventargegenständen ändern {#steam-partner-modify-inventory-item-properties}
 
-Destruktiv: Fügt dynamische Werte von Gegenständen eines Spielers hinzu, ändert oder entfernt sie. Steam erlaubt höchstens 100 Gegenstände pro Aufruf und begrenzt die Aufrufe je Spieler. Du gibst die Anfrage als JSON-Text an, mit dem Eigentümer als „steamid“, einem „timestamp“ (Unix-Sekunden; Steam lehnt den Aufruf ab, wenn sich die Gegenstände nach diesem Zeitpunkt geändert haben) und „updates“, einer Liste von Objekten mit „itemid“, „property_name“ und einem von „property_value_string“, „property_value_bool“, „property_value_int“ oder „property_value_float“, oder „remove_property“: true. Beispiel: \{"steamid":"76561197970323416","timestamp":1513274037,"updates":[\{"itemid":"1","property_name":"fx","property_value_string":"blue_flames"\}]\} Braucht einen Schlüssel mit der Berechtigung Economy.
+Destruktiv: Fügt dynamische Werte von Gegenständen eines Spielers hinzu, ändert oder entfernt sie. Steam erlaubt höchstens 100 Gegenstände pro Aufruf und begrenzt die Aufrufe je Spieler. Du gibst die Anfrage als JSON-Text an, mit dem Eigentümer als „steamid", einem „timestamp" (Unix-Sekunden; Steam lehnt den Aufruf ab, wenn sich die Gegenstände nach diesem Zeitpunkt geändert haben) und „updates", einer Liste von Objekten mit „itemid", „property_name" und einem von „property_value_string", „property_value_bool", „property_value_int" oder „property_value_float", oder „remove_property": true. Beispiel: \{"steamid":"76561197970323416","timestamp":1513274037,"updates":[\{"itemid":"1","property_name":"fx","property_value_string":"blue_flames"\}]\} Braucht einen Schlüssel mit der Berechtigung Economy.
 
 ### Steam-Inventar eines Spielers abrufen {#steam-partner-get-inventory}
 
@@ -179,7 +179,7 @@ Liest den Verlauf eines einzelnen Gegenstands (Assets) für die Support-Arbeit. 
 
 ### Steam-Gegenstandsdefinitionen aktualisieren {#steam-partner-update-item-definitions}
 
-Destruktiv: Legt Gegenstandsdefinitionen eines Spiels aus einer JSON-Liste an oder aktualisiert sie. Hast du das Markt- oder Handelsflag geändert, führe danach „Steam-Anzeigecache für Gegenstände leeren“ aus, damit der Markt die Änderung sofort zeigt. Braucht einen Publisher-Schlüssel. Steam beschreibt keine Antwortform, lies deshalb das Roh-JSON.
+Destruktiv: Legt Gegenstandsdefinitionen eines Spiels aus einer JSON-Liste an oder aktualisiert sie. Hast du das Markt- oder Handelsflag geändert, führe danach „Steam-Anzeigecache für Gegenstände leeren" aus, damit der Markt die Änderung sofort zeigt. Braucht einen Publisher-Schlüssel. Steam beschreibt keine Antwortform, lies deshalb das Roh-JSON.
 
 ### Steam-Marktzugang prüfen {#steam-partner-get-market-eligibility}
 
@@ -211,7 +211,7 @@ Leert den Cache der Inventarinhalte eines Spiels. Steam lädt die Daten beim nä
 
 ### Steam-Workshop-Zahlungsregeln festlegen {#steam-partner-set-workshop-payment-rules}
 
-Bewegt Geld: Legt die Regeln fest, die den Umsatz eines Spielgegenstands auf Workshop-Mitwirkende und Partnerkonten aufteilen. Schalte „Nur prüfen“ ein, damit Steam die Regeln prüft, ohne sie zu speichern. Die Referenz von Steam beschreibt die Felder dieses JSON nicht, baue es also so, wie die Steamworks-Dokumentation deines Spiels es erklärt. Braucht einen Publisher-Schlüssel.
+Bewegt Geld: Legt die Regeln fest, die den Umsatz eines Spielgegenstands auf Workshop-Mitwirkende und Partnerkonten aufteilen. Schalte „Nur prüfen" ein, damit Steam die Regeln prüft, ohne sie zu speichern. Die Referenz von Steam beschreibt die Felder dieses JSON nicht, baue es also so, wie die Steamworks-Dokumentation deines Spiels es erklärt. Braucht einen Publisher-Schlüssel.
 
 ### Steam-Workshop-Mitwirkende abrufen {#steam-partner-get-workshop-contributors}
 
@@ -231,7 +231,7 @@ Destruktiv: Legt die Entwicklerdaten eines Workshop-Inhalts fest, einen Text, de
 
 ### Benutzer vom Steam-Workshop sperren {#steam-partner-ban-workshop-user}
 
-Destruktiv: Sperrt einen Benutzer bis zum angegebenen Zeitpunkt für das Erstellen von Inhalten für ein Spiel. Steam zeigt dem Benutzer den Grund. Eine Sperre hebst du mit „Workshop-Sperre eines Steam-Benutzers aufheben“ auf. Braucht einen Publisher-Schlüssel.
+Destruktiv: Sperrt einen Benutzer bis zum angegebenen Zeitpunkt für das Erstellen von Inhalten für ein Spiel. Steam zeigt dem Benutzer den Grund. Eine Sperre hebst du mit „Workshop-Sperre eines Steam-Benutzers aufheben" auf. Braucht einen Publisher-Schlüssel.
 
 ### Workshop-Sperre eines Steam-Benutzers aufheben {#steam-partner-unban-workshop-user}
 
@@ -355,11 +355,11 @@ Destruktiv: Löscht eine Rangliste mit allen ihren Werten. Braucht einen Publish
 
 ### Steam-Benachrichtigungssitzung erstellen {#steam-partner-create-notification-session}
 
-Erstellt eine neue asynchrone Spielsitzung mit den angegebenen Spielern. Speichere die Sitzungs-ID im Spielstand deines Spiels: Alle späteren Aufrufe nutzen sie. Du gibst die Anfrage als JSON-Text an, mit „context“ (einer Zahl, mit der dein Spiel die Sitzung verknüpft), „title“ und „users“. Titel und Nachrichten sind Objekte mit einem „token“ (einem Text-Token deines Spiels) und „variables“, einer Liste aus \{"key":"username","value":"Bob"\}. Ein Benutzer-Objekt hat eine „steamid“ (als Text in Anführungszeichen), einen „state“, einen „title“ und eine „message“. Braucht einen Publisher-Schlüssel.
+Erstellt eine neue asynchrone Spielsitzung mit den angegebenen Spielern. Speichere die Sitzungs-ID im Spielstand deines Spiels: Alle späteren Aufrufe nutzen sie. Du gibst die Anfrage als JSON-Text an, mit „context" (einer Zahl, mit der dein Spiel die Sitzung verknüpft), „title" und „users". Titel und Nachrichten sind Objekte mit einem „token" (einem Text-Token deines Spiels) und „variables", einer Liste aus \{"key":"username","value":"Bob"\}. Ein Benutzer-Objekt hat eine „steamid" (als Text in Anführungszeichen), einen „state", einen „title" und eine „message". Braucht einen Publisher-Schlüssel.
 
 ### Steam-Benachrichtigungssitzung aktualisieren {#steam-partner-update-notification-session}
 
-Destruktiv: Aktualisiert eine Spielsitzung, wenn sich der Zustand des Spiels ändert. Benutzer, die in der Sitzung waren und nicht in der Anfrage stehen, werden entfernt, neue Benutzer werden hinzugefügt. Du gibst die Anfrage als JSON-Text an, mit „title“ und „users“. Titel und Nachrichten sind Objekte mit einem „token“ (einem Text-Token deines Spiels) und „variables“, einer Liste aus \{"key":"username","value":"Bob"\}. Ein Benutzer-Objekt hat eine „steamid“ (als Text in Anführungszeichen), einen „state“, einen „title“ und eine „message“. Braucht einen Publisher-Schlüssel.
+Destruktiv: Aktualisiert eine Spielsitzung, wenn sich der Zustand des Spiels ändert. Benutzer, die in der Sitzung waren und nicht in der Anfrage stehen, werden entfernt, neue Benutzer werden hinzugefügt. Du gibst die Anfrage als JSON-Text an, mit „title" und „users". Titel und Nachrichten sind Objekte mit einem „token" (einem Text-Token deines Spiels) und „variables", einer Liste aus \{"key":"username","value":"Bob"\}. Ein Benutzer-Objekt hat eine „steamid" (als Text in Anführungszeichen), einen „state", einen „title" und eine „message". Braucht einen Publisher-Schlüssel.
 
 ### Steam-Benachrichtigungssitzung löschen {#steam-partner-delete-notification-session}
 
@@ -443,7 +443,7 @@ Liest die Newsbeiträge eines Spiels, auch für ein Spiel, das noch nicht veröf
 
 ### Steam-App-Besitz prüfen {#steam-partner-check-app-ownership}
 
-Prüft, ob ein Spieler eine App besitzt. Für eine gültige Lizenz ist der Wert „Besitzt die App“ der richtige. Die anderen Werte sind wichtig, wenn nur der Käufer eines Spiels etwas bekommen soll, etwa Spielwährung. Braucht einen Schlüssel, dessen Gruppe das Spiel besitzt.
+Prüft, ob ein Spieler eine App besitzt. Für eine gültige Lizenz ist der Wert „Besitzt die App" der richtige. Die anderen Werte sind wichtig, wenn nur der Käufer eines Spiels etwas bekommen soll, etwa Spielwährung. Braucht einen Schlüssel, dessen Gruppe das Spiel besitzt.
 
 ### Steam-Apps eines Spielers abrufen {#steam-partner-get-publisher-app-ownership}
 

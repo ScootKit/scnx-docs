@@ -27,7 +27,7 @@ Listet eine Seite der Mitglieder einer Roblox-Gruppe mit ihrer Rolle.
 
 ### Erlebnis abrufen {#roblox-get-universe}
 
-Liest ein Roblox-Erlebnis (Universum) über die Universum-ID. Die Universum-ID eines Ortes bekommst du mit „Universum-ID abrufen“ von Roblox (öffentliche Daten).
+Liest ein Roblox-Erlebnis (Universum) über die Universum-ID. Die Universum-ID eines Ortes bekommst du mit „Universum-ID abrufen" von Roblox (öffentliche Daten).
 
 ### Gruppenmitglied über den Benutzer finden {#roblox-find-group-member}
 

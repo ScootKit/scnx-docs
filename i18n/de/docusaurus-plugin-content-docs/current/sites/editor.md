@@ -431,7 +431,7 @@ Wenn die Live-Vorschau nicht verfügbar ist, wechselt der Editor in einen Ersatz
 Es gibt keinen Speichern-Button. Der Editor speichert die aktuelle Seite von selbst, ein paar Sekunden nachdem du aufgehört hast zu tippen. Das Abzeichen in der oberen Leiste zeigt dir den Stand:
 
 - **Gespeichert** - alles ist gespeichert.
-- **Speichert…** - gerade wird gespeichert.
+- **Speichert...** - gerade wird gespeichert.
 - **Bitte prüfen** - ein Speichervorgang hat nicht geklappt. Klick auf das Abzeichen, um zu sehen, warum.
 - **Konflikt** - die Seite wurde woanders geändert. Siehe [Woanders geändert](#save-conflict).
 
