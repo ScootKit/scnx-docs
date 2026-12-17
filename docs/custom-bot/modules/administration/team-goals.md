@@ -62,7 +62,7 @@ Context menu commands are turned off by default. See [Setting up context menu co
 
 This configuration file allows you to configure how this module will behave and the goal itself.
 Open it in
-your [dashboard](https://scnx.app/glink?page=bot/configuration?query=goal&file=team-goals%7Cconfig).
+your [dashboard](https://scnx.app/glink?page=bot/configuration?query=goal%26file=team-goals%7Cconfig).
 
 :::info
 The weekly summary now fires on the configured "Weekly Summary Day" and "Weekly Summary Hour", in your bot's

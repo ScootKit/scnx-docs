@@ -40,7 +40,7 @@ Das ist nützlich für andere Bots, die Original-Nachrichten durch Webhook-Nachr
 
 ## Konfiguration {#configuration}
 
-Du kannst einige Optionen (unter anderem die Erkennungs-Nachricht) in der [Konfiguration](https://scnx.app/de/glink?page=bot/configuration?query=anti&file=anti-ghostping|config) dieses Moduls einstellen:
+Du kannst einige Optionen (unter anderem die Erkennungs-Nachricht) in der [Konfiguration](https://scnx.app/de/glink?page=bot/configuration?query=anti%26file=anti-ghostping|config) dieses Moduls einstellen:
 
 | Option                  | Beschreibung                                                                                                                                                                                                                |
 | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

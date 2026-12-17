@@ -25,14 +25,14 @@ Add a countdown to Christmas, create an advent calendar and run a Christmas cand
 
 ### Christmas Countdown
 
-1. Enable the module in [your SCNX dashboard](https://scnx.app/glink?page=bot/modules?query=holidays&ref=scnx-app-docs).
+1. Enable the module in [your SCNX dashboard](https://scnx.app/glink?page=bot/modules?query=holidays%26ref=scnx-app-docs).
 2. Open the [Countdown configuration](#config-countdown) and enable it.
 3. Create a voice channel or category on your server and set it in the configuration. The bot will rename this channel to show the countdown.
 4. The bot needs the "Manage Channels" permission for the countdown channel.
 
 ### Advent Calendar
 
-1. Enable the module in [your SCNX dashboard](https://scnx.app/glink?page=bot/modules?query=holidays&ref=scnx-app-docs).
+1. Enable the module in [your SCNX dashboard](https://scnx.app/glink?page=bot/modules?query=holidays%26ref=scnx-app-docs).
 2. Open the [Advent Calendar configuration](#config-calendar) and enable it.
 3. Create an empty text channel and set it in the configuration.
 4. Customize the message for each of the 24 days and optionally configure role rewards.
@@ -45,7 +45,7 @@ The Christmas event lives in the [Christmas Event configuration](#config-event) 
 
 **Advent calendar with candy cane rewards and a shop only**
 
-1. Enable the module in [your SCNX dashboard](https://scnx.app/glink?page=bot/modules?query=holidays&ref=scnx-app-docs).
+1. Enable the module in [your SCNX dashboard](https://scnx.app/glink?page=bot/modules?query=holidays%26ref=scnx-app-docs).
 2. Open the [Christmas Event configuration](#config-event) and enable "Enable Christmas Event" and "Enable Gift Shop".
 3. Leave "Enable Daily Claim" off, and leave the "Gift Spawn Channels", "Boss Channel" and "Leaderboard Channel" empty.
 4. Add your items in [Candy Cane Shop Items](#config-shop-items).
@@ -53,7 +53,7 @@ The Christmas event lives in the [Christmas Event configuration](#config-event) 
 
 **The full event**
 
-1. Enable the module in [your SCNX dashboard](https://scnx.app/glink?page=bot/modules?query=holidays&ref=scnx-app-docs).
+1. Enable the module in [your SCNX dashboard](https://scnx.app/glink?page=bot/modules?query=holidays%26ref=scnx-app-docs).
 2. Open the [Christmas Event configuration](#config-event) and enable "Enable Christmas Event", "Enable Daily Claim" and "Enable Gift Shop".
 3. Choose a "Currency Name" and "Currency Emoji", or keep the default Candy Canes.
 4. Set "Gift Spawn Channels" to let gifts appear, "Boss Channel" to enable the boss event and "Leaderboard Channel" to post the self-updating leaderboard. Each of these is off while its channel is empty.

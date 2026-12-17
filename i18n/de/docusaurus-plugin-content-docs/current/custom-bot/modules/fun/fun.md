@@ -18,7 +18,7 @@ Einige Spaß-Befehle, wie /hug oder /random.
 
 ## Einrichtung {#setup}
 
-1. Aktiviere das Modul in [deinem SCNX-Dashboard](https://scnx.app/de/glink?page=bot/modules?query=fun&ref=scnx-app-docs).
+1. Aktiviere das Modul in [deinem SCNX-Dashboard](https://scnx.app/de/glink?page=bot/modules?query=fun%26ref=scnx-app-docs).
 2. Passe optional die Nachrichten und Bilder in der [Konfiguration](#configuration) an.
 
 ## Nutzung {#usage}

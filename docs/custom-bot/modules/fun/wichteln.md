@@ -29,7 +29,7 @@ If you'd rather watch than read, here's the video:
 
 ## Setup {#setup}
 
-1. Enable the module in [your SCNX dashboard](https://scnx.app/glink?page=bot/modules?query=wichteln&ref=scnx-app-docs).
+1. Enable the module in [your SCNX dashboard](https://scnx.app/glink?page=bot/modules?query=wichteln%26ref=scnx-app-docs).
 2. Open the [configuration](#configuration-config) and select the "Secret Santa Channel". The bot needs the "View Channel", "Send Messages" and "Embed Links" permissions there.
 3. Optionally set the [dates](#dates), a "Log Channel", "Reveal gift senders" with a "Reveal channel" if you want the sender list published, and the texts in the [messages](#configuration-messages) (for example the optional budget in "Budget Text").
 4. Start a round with `/secret-santa start`, or set the "Start" date and the bot opens the sign-up by itself. The bot posts the signup message in the Secret Santa channel.

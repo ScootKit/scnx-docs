@@ -59,7 +59,7 @@ Die folgenden Aktionen sind auch verfügbar, indem du mit der rechten Maustaste 
 
 ## Konfiguration {#configuration}
 
-Nutze diese Konfiguration, um einen Log-Kanal festzulegen - [öffne die Seite in deinem Dashboard](https://scnx.app/de/glink?page=bot/configuration?query=invit&file=invite-tracking|config).
+Nutze diese Konfiguration, um einen Log-Kanal festzulegen - [öffne die Seite in deinem Dashboard](https://scnx.app/de/glink?page=bot/configuration?query=invit%26file=invite-tracking|config).
 
 | Feld      | Beschreibung                                                                                                                                                                                                                                                                                                                                 |
 | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

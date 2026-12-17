@@ -25,14 +25,14 @@ Füge einen Countdown bis Weihnachten hinzu, erstelle einen Adventskalender und 
 
 ### Weihnachts-Countdown
 
-1. Aktiviere das Modul in [deinem SCNX-Dashboard](https://scnx.app/de/glink?page=bot/modules?query=holidays&ref=scnx-app-docs).
+1. Aktiviere das Modul in [deinem SCNX-Dashboard](https://scnx.app/de/glink?page=bot/modules?query=holidays%26ref=scnx-app-docs).
 2. Öffne die [Countdown-Konfiguration](#config-countdown) und aktiviere sie.
 3. Erstelle einen Sprachkanal oder eine Kategorie auf deinem Server und lege sie in der Konfiguration fest. Der Bot benennt diesen Kanal um, um den Countdown anzuzeigen.
 4. Der Bot benötigt die Berechtigung "Kanäle verwalten" für den Countdown-Kanal.
 
 ### Adventskalender
 
-1. Aktiviere das Modul in [deinem SCNX-Dashboard](https://scnx.app/de/glink?page=bot/modules?query=holidays&ref=scnx-app-docs).
+1. Aktiviere das Modul in [deinem SCNX-Dashboard](https://scnx.app/de/glink?page=bot/modules?query=holidays%26ref=scnx-app-docs).
 2. Öffne die [Adventskalender-Konfiguration](#config-calendar) und aktiviere sie.
 3. Erstelle einen leeren Textkanal und lege ihn in der Konfiguration fest.
 4. Passe die Nachricht für jeden der 24 Tage an und konfiguriere optional Rollenbelohnungen.
@@ -45,7 +45,7 @@ Das Weihnachts-Event wird in der [Konfiguration des Weihnachts-Events](#config-e
 
 **Nur Adventskalender mit Zuckerstangen-Belohnungen und Shop**
 
-1. Aktiviere das Modul in [deinem SCNX-Dashboard](https://scnx.app/de/glink?page=bot/modules?query=holidays&ref=scnx-app-docs).
+1. Aktiviere das Modul in [deinem SCNX-Dashboard](https://scnx.app/de/glink?page=bot/modules?query=holidays%26ref=scnx-app-docs).
 2. Öffne die [Konfiguration des Weihnachts-Events](#config-event) und aktiviere "Weihnachts-Event aktivieren" und "Geschenk-Shop aktivieren".
 3. Lass "Tägliches Abholen aktivieren" aus und lass "Geschenk-Spawn-Kanäle", "Boss-Kanal" und "Bestenlisten-Kanal" leer.
 4. Lege deine Artikel in den [Zuckerstangen-Shop-Artikeln](#config-shop-items) an.
@@ -53,7 +53,7 @@ Das Weihnachts-Event wird in der [Konfiguration des Weihnachts-Events](#config-e
 
 **Das komplette Event**
 
-1. Aktiviere das Modul in [deinem SCNX-Dashboard](https://scnx.app/de/glink?page=bot/modules?query=holidays&ref=scnx-app-docs).
+1. Aktiviere das Modul in [deinem SCNX-Dashboard](https://scnx.app/de/glink?page=bot/modules?query=holidays%26ref=scnx-app-docs).
 2. Öffne die [Konfiguration des Weihnachts-Events](#config-event) und aktiviere "Weihnachts-Event aktivieren", "Tägliches Abholen aktivieren" und "Geschenk-Shop aktivieren".
 3. Wähle einen "Name der Währung" und ein "Emoji der Währung" oder behalte die Standard-Zuckerstangen.
 4. Lege "Geschenk-Spawn-Kanäle" fest, damit Geschenke erscheinen, den "Boss-Kanal" für das Boss-Event und den "Bestenlisten-Kanal" für die sich selbst aktualisierende Bestenliste. Jede dieser Funktionen ist aus, solange ihr Kanal leer ist.

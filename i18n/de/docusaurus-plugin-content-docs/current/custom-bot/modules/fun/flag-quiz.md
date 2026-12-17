@@ -23,7 +23,7 @@ Lege einen Kanal als Flaggen-Raten-Kanal fest und lasse deine Benutzer Flaggen v
 
 ## Einrichtung {#setup}
 
-1. Aktiviere das Modul in [deinem SCNX-Dashboard](https://scnx.app/de/glink?page=bot/modules?query=flag-quiz&ref=scnx-app-docs).
+1. Aktiviere das Modul in [deinem SCNX-Dashboard](https://scnx.app/de/glink?page=bot/modules?query=flag-quiz%26ref=scnx-app-docs).
 2. Erstelle einen leeren Textkanal auf deinem Server für das Quiz.
 3. Öffne die [Konfiguration](#configuration) und setze den "Spiel-Kanal" auf den leeren Kanal.
 4. Der Bot benötigt die Berechtigungen "Manage Messages", "Manage Channels" und "Read Message History" im Spiel-Kanal.

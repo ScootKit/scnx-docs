@@ -21,7 +21,7 @@ Automatically reacts with selected emojis in selected channels or if a user gets
 
 ## Setup {#setup}
 
-1. Enable the module in [your SCNX dashboard](https://scnx.app/glink?page=bot/modules?query=auto-react&ref=scnx-app-docs).
+1. Enable the module in [your SCNX dashboard](https://scnx.app/glink?page=bot/modules?query=auto-react%26ref=scnx-app-docs).
 2. Configure the module as described in the [configuration section](#configuration) to set up your reactions and replies.
 3. The bot needs the "Add Reactions" permission in any channel where you want it to react.
 

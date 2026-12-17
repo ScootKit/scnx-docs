@@ -52,7 +52,7 @@ neue Nickname den aktuellen Stand wider und nicht einen veralteten Snapshot vom 
 ## Konfiguration {#configuration}
 
 Bearbeite Informations- und Befehlantwortnachrichten in der
-[Modulkonfigurationsdatei](https://scnx.app/de/glink?page=bot/configuration?query=afk&file=afk-system|config).
+[Modulkonfigurationsdatei](https://scnx.app/de/glink?page=bot/configuration?query=afk%26file=afk-system|config).
 
 | Feld                              | Beschreibung                                                                                                                                                                                                  |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

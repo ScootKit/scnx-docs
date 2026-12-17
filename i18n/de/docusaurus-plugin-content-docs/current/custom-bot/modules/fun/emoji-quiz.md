@@ -22,7 +22,7 @@ Bestimme einen Kanal als Emoji-Quiz-Kanal und lass deine Benutzer Emoji-Kombinat
 
 ## Einrichtung {#setup}
 
-1. Aktiviere das Modul in [deinem SCNX-Dashboard](https://scnx.app/de/glink?page=bot/modules?query=emoji-quiz&ref=scnx-app-docs).
+1. Aktiviere das Modul in [deinem SCNX-Dashboard](https://scnx.app/de/glink?page=bot/modules?query=emoji-quiz%26ref=scnx-app-docs).
 2. Erstelle einen leeren Textkanal auf deinem Server für das Quiz.
 3. Öffne die [Konfiguration](#configuration) und setze den "Spiel-Kanal" auf den leeren Kanal.
 4. Der Bot benötigt die Berechtigungen "Nachrichten verwalten", "Kanäle verwalten" und "Nachrichtenverlauf anzeigen" im Spiel-Kanal.

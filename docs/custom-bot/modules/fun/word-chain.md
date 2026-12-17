@@ -26,7 +26,7 @@ Word-association game (Szólánc / letzter-Buchstabe-Spiel) where each new word 
 
 ## Setup {#setup}
 
-1. Enable the module in [your SCNX dashboard](https://scnx.app/glink?page=bot/modules?query=word-chain&ref=scnx-app-docs).
+1. Enable the module in [your SCNX dashboard](https://scnx.app/glink?page=bot/modules?query=word-chain%26ref=scnx-app-docs).
 2. In the [configuration](#configuration), add at least one channel to the "Channels" list.
 3. The bot needs the "Send Messages", "Add Reactions", "Manage Messages", and "Manage Channels" permissions in the configured channels (the last one is required for the channel topic feature).
 4. Optionally configure a moderator role - members with this role (or with the "Manage Messages" permission, if no role is set) can run the `/word-chain reset` command.

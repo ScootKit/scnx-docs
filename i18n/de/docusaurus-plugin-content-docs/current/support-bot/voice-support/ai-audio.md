@@ -7,7 +7,7 @@ sidebar_label: "KI-Audio-Generierung"
 
 # KI-Audio-Generierung
 
-Statt eigene Audiodateien zu beschaffen und zu hosten, kannst du **Text-to-Speech-Ansagen** und **Hintergrundmusik** für Sprachsupport direkt im [Sprachsupport](https://scnx.app/glink?page=support-system/voice-support)-Dashboard erzeugen. Erzeugte Clips werden in der Dateibibliothek deines Servers gespeichert, erscheinen in der Audioauswahl für deine Wartemusik- und Geschlossen-Playlists und werden in [AI Coins](https://faq.scnx.app/ki-auf-scnx/) vom Guthaben deines Servers abgerechnet.
+Statt eigene Audiodateien zu beschaffen und zu hosten, kannst du **Text-to-Speech-Ansagen** und **Hintergrundmusik** für Sprachsupport direkt im [Sprachsupport](https://scnx.app/glink?page=support-system/voice-support/configuration)-Dashboard erzeugen. Erzeugte Clips werden in der Dateibibliothek deines Servers gespeichert, erscheinen in der Audioauswahl für deine Wartemusik- und Geschlossen-Playlists und werden in [AI Coins](https://faq.scnx.app/ki-auf-scnx/) vom Guthaben deines Servers abgerechnet.
 
 ## Wo du es findest {#where-to-find-it}
 

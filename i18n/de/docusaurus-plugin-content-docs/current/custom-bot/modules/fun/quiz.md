@@ -18,7 +18,7 @@ Quizfragen können optional ein Bild (über den Antwortmöglichkeiten angezeigt,
 
 ## Einrichtung {#setup}
 
-Aktiviere das Modul [in deinem SCNX-Dashboard](https://scnx.app/de/glink?page=bot/modules?query=quiz&ref=scnx-app-docs) und [konfiguriere](#configuration) es.
+Aktiviere das Modul [in deinem SCNX-Dashboard](https://scnx.app/de/glink?page=bot/modules?query=quiz%26ref=scnx-app-docs) und [konfiguriere](#configuration) es.
 
 ## Verwendung {#usage}
 

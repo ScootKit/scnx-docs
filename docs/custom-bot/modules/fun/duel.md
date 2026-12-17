@@ -19,7 +19,7 @@ Let users play the game "Duel" on your Discord.
 
 ## Setup {#setup}
 
-1. Enable the module in [your SCNX dashboard](https://scnx.app/glink?page=bot/modules?query=duel&ref=scnx-app-docs).
+1. Enable the module in [your SCNX dashboard](https://scnx.app/glink?page=bot/modules?query=duel%26ref=scnx-app-docs).
 2. No further configuration is needed. The module has no configuration file.
 
 ## Usage {#usage}

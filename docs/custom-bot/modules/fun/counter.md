@@ -22,7 +22,7 @@ Allow your users to count together.
 
 ## Setup {#setup}
 
-1. Enable the module in [your SCNX dashboard](https://scnx.app/glink?page=bot/modules?query=counter&ref=scnx-app-docs).
+1. Enable the module in [your SCNX dashboard](https://scnx.app/glink?page=bot/modules?query=counter%26ref=scnx-app-docs).
 2. Open the [configuration](#configuration) and set up at least one counting channel.
 3. The bot needs the "Manage Messages", "Add Reactions", and "Manage Channels" permissions in the counting channels.
 

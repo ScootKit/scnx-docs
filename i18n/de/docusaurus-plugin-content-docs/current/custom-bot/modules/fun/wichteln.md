@@ -29,7 +29,7 @@ Wer lieber zuschaut statt liest, hier ist das Video:
 
 ## Einrichtung {#setup}
 
-1. Aktiviere das Modul in [deinem SCNX-Dashboard](https://scnx.app/de/glink?page=bot/modules?query=wichteln&ref=scnx-app-docs).
+1. Aktiviere das Modul in [deinem SCNX-Dashboard](https://scnx.app/de/glink?page=bot/modules?query=wichteln%26ref=scnx-app-docs).
 2. Öffne die [Konfiguration](#configuration-config) und wähle den "Wichtel-Kanal". Der Bot benötigt dort die Berechtigungen "Kanal ansehen", "Nachrichten senden" und "Links einbetten".
 3. Lege optional die [Termine](#dates), einen "Log-Kanal", "Auflösung veröffentlichen" mit einem "Auflösungs-Kanal", wenn die Liste der Wichtel veröffentlicht werden soll, und die Texte in den [Nachrichten](#configuration-messages) fest (zum Beispiel das optionale Budget im "Budget-Text").
 4. Starte eine Runde mit `/wichteln start`, oder lege den "Rundenstart" fest, dann öffnet der Bot die Anmeldung selbst. Der Bot postet die Anmeldenachricht im Wichtel-Kanal.

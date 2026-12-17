@@ -26,7 +26,7 @@ Wortassoziationsspiel (Szólánc / Letzter-Buchstabe-Spiel), bei dem jedes neue 
 
 ## Einrichtung {#setup}
 
-1. Aktiviere das Modul in [deinem SCNX-Dashboard](https://scnx.app/de/glink?page=bot/modules?query=word-chain&ref=scnx-app-docs).
+1. Aktiviere das Modul in [deinem SCNX-Dashboard](https://scnx.app/de/glink?page=bot/modules?query=word-chain%26ref=scnx-app-docs).
 2. Füge in der [Konfiguration](#configuration) mindestens einen Kanal zur Liste "Kanäle" hinzu.
 3. Der Bot benötigt in den konfigurierten Kanälen die Berechtigungen "Nachrichten senden", "Reaktionen hinzufügen", "Nachrichten verwalten" und "Kanäle verwalten" (letztere wird für die Kanalthema-Funktion benötigt).
 4. Optional kannst du eine Moderator-Rolle festlegen. Mitglieder mit dieser Rolle (oder mit der Berechtigung "Nachrichten verwalten", falls keine Rolle festgelegt ist) können den Befehl `/word-chain reset` nutzen.
