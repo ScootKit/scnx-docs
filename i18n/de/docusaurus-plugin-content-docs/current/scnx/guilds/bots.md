@@ -148,7 +148,7 @@ Um die Sprache deines Bots zu ändern,
 
 1. Öffne das [Modmail-](https://scnx.app/glink?page=modmail/manage)
    oder das [eigene Bot-](https://scnx.app/glink?page=bot/manage) Dashboard.
-2. Klicke unter "Bot-Status" bei der Sprache deines Bots auf "Wechseln".
+2. Klicke im "Status"-Bereich neben der Sprache deines Bots auf "Wechseln".
 3. Wähle die Sprache aus, zu welcher du wechseln möchtest.
 4. Speichere die Änderungen. Dein Bot wird automatisch neustarten, um die Änderungen anzunehmen.
 

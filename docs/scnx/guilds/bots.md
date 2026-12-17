@@ -171,7 +171,7 @@ To change the language of your bot, please
 
 1. Open the [Support-Bot-](https://scnx.app/glink?page=support-system/manage)
    or [CustomBot-](https://scnx.app/glink?page=bot/manage) Dashboard.
-2. Next, click "Change" next to "Server" in the "Status"-Section.
+2. Next, click "Change" next to "Language" in the "Status"-Section.
 3. Select the new language you want to switch to.
 4. Save the changes. Your bot will automatically restart to apply the changes.
 
