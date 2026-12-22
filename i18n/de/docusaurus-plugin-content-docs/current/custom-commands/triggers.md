@@ -107,7 +107,7 @@ Diese Trigger richtest du nicht im Trigger selbst ein. Du verknüpfst den Button
 1. Öffne die Nachricht, die den Button tragen soll, im Nachrichten-Editor, zum Beispiel in einem Schritt **Nachricht senden** eines anderen Flows oder in einer Moduleinstellung vom Typ **Nachricht**.
 2. Füge einen Button hinzu und wähle **Flow starten** als seine Aktion.
 3. Wähle unter **Flow** deinen Flow aus. Die Liste zeigt nur Flows, deren Trigger passt, ein Button bietet also nur Flows mit **Button angeklickt** an.
-4. Optional: Wenn mehrere Buttons denselben Flow starten, gib jedem unter **Erweitert** einen anderen **Status (State)**. Der Flow kann ihn auslesen, um zu erkennen, welcher Button geklickt wurde.
+4. Optional: Wenn du dem Flow einen Wert mitgeben willst, zum Beispiel die ID eines Mitglieds, baust du den Button mit einem Schritt **Button erstellen** und füllst seine **Custom-ID**. Der Flow liest sie als **Status**. Siehe [Beispiel: ein Button, der weiß, um welches Mitglied es geht](#example-button-state).
 5. Speichere und sende die Nachricht erneut, damit der Button in Discord existiert.
 
 Sobald er verknüpft ist, zeigt der Trigger "Wird von 1 verknüpften Komponente gestartet" und die Flow-Karte zeigt die Anzahl der Komponenten. Ein Flow, den noch nichts startet, zeigt "Noch nichts startet diesen Flow."
@@ -206,6 +206,62 @@ Zwei Flows: Einer postet eine Nachricht mit einem Button, der andere vergibt ein
 5. Führe `/post-rules` einmal aus. Der Button gibt jetzt allen, die darauf klicken, die Rolle.
 
 Wenn das Klicken auf den Button wegen einer fehlenden Berechtigung fehlschlägt, muss die Rolle deines Bots über der Rolle stehen, die er vergibt, und er braucht die Berechtigung **Rollen verwalten**.
+
+## Beispiel: ein Button, der weiß, um welches Mitglied es geht {#example-button-state}
+
+Wenn jemand einen Button anklickt, weiß dein Flow, wer geklickt hat. Er weiß nicht, um wen es bei dem Button geht. Damit er dieses Mitglied kennt, legst du seine ID beim Bauen des Buttons in die **Custom-ID**. Der Flow liest sie dann als **Status** wieder aus.
+
+Das Beispiel ist ein Wartezimmer. Ein Mitglied betritt den Sprachkanal "Warten". Dein Bot postet in deinem Team-Kanal eine Nachricht mit den Buttons "Support 1", "Support 2" und "Support 3". Ein Teammitglied klickt auf einen davon, und das wartende Mitglied wird in diesen Kanal verschoben. Wer klickt, ist nicht das Mitglied, das verschoben wird. Deshalb muss die ID mit dem Button mitreisen.
+
+Baue zuerst den Klick-Flow, denn die Buttons brauchen einen Flow, den sie starten.
+
+**Flow 1: das Mitglied verschieben.** Nenne ihn "Zu Support 1 verschieben".
+
+1. Wähle den Trigger **Button angeklickt** und lass das **Custom-ID-Muster** leer.
+2. Füge **Mitglied hat Rolle** hinzu. Setze **Mitglied** auf **Klickendes Mitglied** und **Rolle** auf die Rolle deines Support-Teams.
+3. Füge **Wenn** hinzu und setze **Bedingung** auf **Hat Rolle** aus Schritt 2. Füge in **Sonst** **Auf Interaktion antworten** mit "Diesen Button darf nur das Support-Team benutzen." hinzu und schalte **Ephemer** ein. Alle weiteren Schritte kommen in **Wenn wahr**.
+4. Füge in **Wenn wahr** den Schritt **Versuchen** hinzu.
+5. Füge in **Diese Schritte versuchen** **Discord-ID aus Text** hinzu und setze **Text** auf den **Status** der **Interaktion** des Triggers.
+6. Füge **Mitglied nach ID abrufen** hinzu und setze **Benutzer-ID** auf die **Discord-ID** aus Schritt 5.
+7. Füge **Mitglied in Sprache verschieben** hinzu. Setze **Mitglied** auf das **Mitglied** aus Schritt 6 und **Sprachkanal** auf deinen ersten Support-Kanal. Wähle bei der Warnung **Kann leer sein** die Option **Ignorieren, ein leerer Wert ist hier in Ordnung**. Hat das Mitglied den Server verlassen, schlägt der Schritt fehl, und **Versuchen** fängt das ab.
+8. Füge **Auf Interaktion antworten** mit "Verschoben." hinzu und schalte **Ephemer** ein.
+9. Füge in **Wenn ein Schritt fehlschlägt** **Auf Interaktion antworten** mit "Das hat nicht geklappt: " hinzu, füge die **Fehlermeldung** ein und schalte **Ephemer** ein.
+10. Speichere und schalte den Flow ein. Nutze dann im Menü der Flow-Karte zweimal **Als Entwurf duplizieren**. Benenne die Kopien "Zu Support 2 verschieben" und "Zu Support 3 verschieben", ändere in jeder den **Sprachkanal** und schalte sie ein.
+
+**Flow 2: die Buttons posten.** Nenne ihn "Wartezimmer-Meldung".
+
+1. Wähle den Trigger **Sprachzustand aktualisiert**. Er läuft bei jeder Sprachänderung auf dem Server, deshalb grenzt du ihn in den nächsten Schritten ein.
+2. Füge **Gleich** hinzu. Setze **A** auf die **ID** des **Kanals** vom **Aktuellen Zustand**. Tippe die ID deines Kanals "Warten" in **B**. Schalte dafür in Discord den Entwicklermodus ein, klicke den Kanal mit der rechten Maustaste an und wähle **Kanal-ID kopieren**.
+3. Füge **Nicht gleich** hinzu. Setze **A** auf die **ID** des **Kanals** vom **Vorherigen Zustand** und **B** auf dieselbe Kanal-ID. So gibt es keine zweite Nachricht, wenn jemand sich beim Warten stummschaltet oder die Stummschaltung aufhebt.
+4. Füge **Logisches UND** hinzu. Klicke bei **Werte** zweimal auf **Eintrag hinzufügen**. Klicke bei jedem Eintrag auf **Wert verwenden** und wähle das **Ergebnis** aus Schritt 2 und aus Schritt 3.
+5. Füge **Wenn** hinzu und setze **Bedingung** auf das **Ergebnis** aus Schritt 4. Alle weiteren Schritte kommen in **Wenn wahr**.
+6. Füge dreimal **Button erstellen** hinzu. Setze **Label** auf "Support 1", "Support 2" und "Support 3". Setze **Ziel-Flow** auf den passenden Flow "Zu Support ... verschieben". Klicke bei **Custom-ID** auf **Wert einfügen** und wähle die **ID** des **Mitglieds** vom **Aktuellen Zustand**. Schreibe sonst nichts in das Feld.
+7. Füge **Nachricht erstellen** hinzu. Schreibe "wartet auf Support." und setze mit **Wert einfügen** die **Erwähnung** des **Mitglieds** vom **Aktuellen Zustand** davor.
+8. Füge **Nachricht-Buttons setzen** hinzu. Setze **Nachricht** auf die **Nachricht** aus Schritt 7. Klicke bei **Buttons** dreimal auf **Eintrag hinzufügen** und wähle mit **Wert verwenden** den **Button** jedes Schritts **Button erstellen**.
+9. Füge **Nachricht senden** hinzu. Wähle deinen Team-Kanal als **Kanal** und setze **Nachricht** auf die **Nachricht** aus Schritt 8.
+10. Speichere und schalte den Flow ein.
+
+Betritt jetzt "Warten" mit einem Testaccount. Die Nachricht erscheint in deinem Team-Kanal, und die Buttons verschieben dich.
+
+**Wer klicken darf.** Discord erlaubt allen, die die Nachricht sehen, auf ihre Buttons zu klicken, und der Trigger hat dafür keine Einstellung. Mach beides:
+
+- Poste die Nachricht in einen Kanal, den nur dein Team sehen kann.
+- Prüfe die Rolle im Klick-Flow, wie in den Schritten 2 und 3 von Flow 1.
+
+**Wenn das Mitglied den Sprachkanal schon verlassen hat.** Discord verschiebt niemanden, der in keinem Sprachkanal ist. Der Schritt **Mitglied in Sprache verschieben** schlägt dann fehl, und **Versuchen** antwortet dem Teammitglied mit dem Grund von Discord. Ohne **Versuchen** erscheint die Ausführung im [Ausführungsverlauf](/de/docs/custom-commands/executions) als **Fehlgeschlagen**, und der Klick bekommt von diesem Flow keine Antwort. Dasselbe passiert, wenn das Mitglied den Server verlassen hat.
+
+**Was dein Bot braucht:**
+
+- Im Team-Kanal: **Kanal ansehen** und **Nachrichten senden**.
+- Zum Verschieben: **Mitglieder verschieben**, dazu **Kanal ansehen** und **Verbinden** in den Kanälen, in die er Mitglieder verschiebt.
+
+Häufige Probleme mit diesen Flows:
+
+- **Der Klick-Flow kann das Mitglied nicht lesen.** Der **Status** ist leer, wenn der Button im Nachrichten-Editor gebaut wurde. Baue ihn mit **Button erstellen** und prüfe, ob die **Custom-ID** die ID des Mitglieds enthält.
+- **Der Button tut nichts.** Der Klick-Flow ist noch ein Entwurf. Schalte ihn ein.
+- **Support 2 verschiebt das Mitglied zu Support 1.** Der **Ziel-Flow** des Buttons zeigt auf den falschen Flow, oder der duplizierte Flow hat noch den alten **Sprachkanal**.
+
+Voice Support im Support-Bot bringt ein fertiges Wartezimmer mit, du musst das also nicht selbst bauen. Siehe [Voice Support](/de/docs/support-bot/voice-support/intro).
 
 ## Interaktionen rechtzeitig beantworten {#interactions}
 

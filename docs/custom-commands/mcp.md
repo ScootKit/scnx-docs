@@ -213,6 +213,10 @@ refuse at call time on a read-only connection.
 
 ## Custom Commands {#custom-commands}
 
+:::note This area covers V3 only
+The Custom Commands area covers [Custom Commands V3](/docs/custom-commands/intro): your flows and modules. It does not cover your old V2 custom commands. The assistant can't list, read, change or turn off a V2 command, and the other areas don't reach them either. They keep running as they are. To bring a V2 command over, tell your assistant what it does and let it build the flow. See [Moving from V2](/docs/custom-commands/migrating-from-v2#carry-over).
+:::
+
 ### Read your setup
 
 Look up your server's channels and roles, the bot's actual Discord permissions, and its remaining Custom Commands
@@ -522,6 +526,7 @@ The connector covers Custom Commands v3 (the flows and modules you build yoursel
 settings of your bot's built-in modules and your support bots. It is **not** a general SCNX control surface. It cannot:
 
 - Change the bot's **own settings** (status, language and the like), or start, stop or restart a bot.
+- Read, change or turn off your **V2 custom commands**. You find them under **Legacy V2 commands** in the dashboard.
 - Change a **bot token**.
 - Edit built-in module messages that use embeds or buttons, or switch on modules that ask for an agreement. Do
   those in the SCNX Dashboard.
