@@ -74,9 +74,8 @@ sidebar_label: "Fehlerbehebung"
 
 ### Die `/voice`-Befehle werden nicht angezeigt {#voice-commands-missing}
 
-- Sprachsupport ist eine Early-Access-Preview. Die `/voice`-Befehle werden nur registriert, solange der Serverinhaber den Early-Access-Perk der [ScootKit-Mitgliedschaft](https://membership.scootkit.com) besitzt.
 - Stelle sicher, dass Sprachsupport in deinem Dashboard [aktiviert](/de/docs/support-bot/voice-support/configuration#main-configuration-configuration) ist.
-- Lade den Bot nach dem Umschalten der Early-Access- oder „Sprachsupport aktivieren"-Schalter neu - die Slash-Befehlsliste wird erst beim Neustart des Bots aktualisiert.
+- Lade den Bot neu, nachdem du „Sprachsupport aktivieren" eingeschaltet hast - die Slash-Befehlsliste wird erst beim Neustart des Bots aktualisiert.
 
 ### Sprachsupport bleibt offline {#voice-support-offline}
 

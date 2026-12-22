@@ -83,7 +83,7 @@ const articleCategories = [
             {title: <Translate id="home.a.slashcmds">Slash Commands Overview</Translate>, link: '/docs/custom-bot/slash-commands', desc: <Translate id="home.a.slashcmds.d">Understand how slash commands work on SCNX.</Translate>},
             {title: <Translate id="home.a.botmanage">Bot Status & Management</Translate>, link: '/docs/scnx/guilds/bots', desc: <Translate id="home.a.botmanage.d">Start, stop, restart your bot and understand the status panel.</Translate>},
             {title: <Translate id="home.a.images">Guild File Storage</Translate>, link: '/docs/scnx/guilds/files', desc: <Translate id="home.a.images.d">Upload, generate, and manage files for your bot configurations.</Translate>},
-            {title: <Translate id="home.a.voice">Voice Support (Early Access)</Translate>, link: '/docs/support-bot/voice-support/intro', desc: <Translate id="home.a.voice.d">Live voice queue - users join a channel to wait, staff pull them into private support calls.</Translate>},
+            {title: <Translate id="home.a.voice">Voice Support</Translate>, link: '/docs/support-bot/voice-support/intro', desc: <Translate id="home.a.voice.d">Live voice queue - users join a channel to wait, staff pull them into private support calls.</Translate>},
         ],
     },
     {

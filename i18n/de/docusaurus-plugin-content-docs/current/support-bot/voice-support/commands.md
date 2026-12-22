@@ -7,7 +7,7 @@ sidebar_label: "Befehle"
 
 # Sprachsupport-Befehle
 
-Die gesamte Verwaltung von Sprachsupport läuft über den Slash-Befehl `/voice`. Die Befehle sind nur sichtbar, wenn Sprachsupport [aktiviert](/de/docs/support-bot/voice-support/configuration#main-configuration-configuration) ist und der Server-Besitzer das Perk [ScootKit Membership Early Access](https://membership.scootkit.com) besitzt.
+Die gesamte Verwaltung von Sprachsupport läuft über den Slash-Befehl `/voice`. Die Befehle sind nur sichtbar, wenn Sprachsupport [aktiviert](/de/docs/support-bot/voice-support/configuration#main-configuration-configuration) ist.
 
 <SlashCommandExplanation />
 

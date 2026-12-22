@@ -74,9 +74,8 @@ sidebar_label: "Troubleshooting"
 
 ### The `/voice` commands don't show up {#voice-commands-missing}
 
-- Voice Support is an early-access preview. The `/voice` commands only register while the server owner holds the [ScootKit Membership](https://membership.scootkit.com) Early Access perk.
 - Make sure Voice Support is [enabled](/docs/support-bot/voice-support/configuration#main-configuration-configuration) in your dashboard.
-- Reload the bot after flipping the Early Access or Enable Voice Support toggles - the slash-command list only refreshes on bot restart.
+- Reload the bot after switching on Enable Voice Support - the slash-command list only refreshes on bot restart.
 
 ### Voice Support is stuck offline {#voice-support-offline}
 

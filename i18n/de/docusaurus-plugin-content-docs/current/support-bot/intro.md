@@ -21,8 +21,8 @@ Egal ob du eine kleine Community oder einen großen Server mit tausenden Mitglie
 
 Alle vier Systeme teilen sich [allgemeine Funktionen](/de/docs/support-bot/general/bot-configuration) wie Öffnungszeiten, Formulare, Statistiken, Ticketauslastung, geschätzte Wartezeiten und mehr. Nicht sicher, welches System das richtige ist? Schau dir den [Feature-Vergleich](/de/docs/support-bot/feature-comparison) an.
 
-:::info Forum-Support & Sprachsupport sind Early Access
-Forum-Support und Sprachsupport sind Early-Access-Previews, die durch den Early-Access-Perk der [ScootKit-Mitgliedschaft](https://membership.scootkit.com) freigeschaltet werden - ein eigenes Abonnement, unabhängig von deinem SCNX-Plan. Details findest du in den Einführungen zu [Forum-Support](/de/docs/support-bot/forum-support/intro) und [Sprachsupport](/de/docs/support-bot/voice-support/intro).
+:::info Forum-Support ist Early Access
+Forum-Support ist eine Early-Access-Preview, die durch den Early-Access-Perk der [ScootKit-Mitgliedschaft](https://membership.scootkit.com) freigeschaltet wird - ein eigenes Abonnement, unabhängig von deinem SCNX-Plan. Details findest du in der Einführung zu [Forum-Support](/de/docs/support-bot/forum-support/intro).
 :::
 
 ## Funktionen auf einen Blick {#key-features}
@@ -43,7 +43,7 @@ Forum-Support und Sprachsupport sind Early-Access-Previews, die durch den Early-
 - **Wartungsmodus** - Deaktiviere die Ticket-Erstellung vorübergehend, wenn dein Team nicht verfügbar ist.
 - **[Eigenes Branding](/de/docs/support-bot/general/bot-configuration)** - Lege deine eigene Embed-Fußzeile und ein eigenes Bild fest, passend zur Identität deines Servers.
 - **[Forum-Support](/de/docs/support-bot/forum-support/intro)** (Early Access) - Verwandle einen öffentlichen Discord-Forum-Kanal in eine strukturierte Support-Warteschlange. Mitglieder posten Threads, die KI kann zuerst antworten, und dein Team beansprucht und löst sie öffentlich - mit SLAs, Transkripten, Feedback und Statistiken.
-- **[Sprachsupport](/de/docs/support-bot/voice-support/intro)** (Early Access) - Biete Live-Sprachsupport an. Nutzer treten einem Sprachkanal bei, um in die Warteschlange zu kommen; Teammitglieder holen sie einzeln in ihre eigenen Sprachkanäle - mit optionaler Wartemusik, Notizen pro Anruf, Anruf-Threads, Debrief-Formularen und Nutzer-Feedback.
+- **[Sprachsupport](/de/docs/support-bot/voice-support/intro)** - Biete Live-Sprachsupport an. Nutzer treten einem Sprachkanal bei, um in die Warteschlange zu kommen; Teammitglieder holen sie einzeln in ihre eigenen Sprachkanäle - mit optionaler Wartemusik, Notizen pro Anruf, Anruf-Threads, Debrief-Formularen und Nutzer-Feedback.
 
 ## Erste Schritte {#getting-started}
 
