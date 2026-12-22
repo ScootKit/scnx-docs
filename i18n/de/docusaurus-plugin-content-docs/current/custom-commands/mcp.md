@@ -162,6 +162,10 @@ Der Assistent sieht nur die Tools der Bereiche, die du freigegeben hast. Bei ein
 
 ## Custom Commands {#custom-commands}
 
+:::note Dieser Bereich deckt nur V3 ab
+Der Bereich Custom Commands deckt [Custom Commands V3](/de/docs/custom-commands/intro) ab: deine Flows und Module. Deine alten V2-Befehle gehören nicht dazu. Der Assistent kann einen V2-Befehl weder auflisten noch lesen, ändern oder ausschalten, und auch die anderen Bereiche kommen nicht an sie heran. Sie laufen unverändert weiter. Um einen V2-Befehl nach V3 zu holen, sagst du deinem Assistenten, was er tut, und lässt ihn den Flow bauen. Siehe [Umstieg von V2](/de/docs/custom-commands/migrating-from-v2#carry-over).
+:::
+
 ### Deine Einrichtung lesen
 
 Schlage die Kanäle und Rollen deines Servers nach, die tatsächlichen Discord-Berechtigungen des Bots sowie das verbleibende Custom-Commands-Budget und das Deploy-/Aktivierungs-Kontingent (einschließlich des noch verfügbaren stündlichen Schreibbudgets) - nützliche Vorabprüfungen, bevor du etwas erstellst.
@@ -385,6 +389,7 @@ zugestimmt hast, siehe [Gespeichert heißt nicht live](#bot-modules).
 Der Connector deckt Custom Commands v3 (die Flows und Module, die du selbst baust), deine SCNX Site, die Einstellungen der eingebauten Module deines Bots und deine Support-Bots ab. Er ist **keine** allgemeine Steuerungsoberfläche für SCNX. Er kann nicht:
 
 - Die **eigenen Einstellungen** des Bots (Status, Sprache und Ähnliches) ändern oder einen Bot starten, stoppen bzw. neu starten.
+- Deine **V2-Befehle** lesen, ändern oder ausschalten. Du findest sie im Dashboard unter **Bisherige V2-Befehle**.
 - Einen **Bot-Token** ändern.
 - Nachrichten eingebauter Module mit Embeds oder Buttons bearbeiten oder Module einschalten, die eine Zustimmung verlangen. Das machst du im SCNX-Dashboard.
 - **Tickets**, **Nachrichten**, **Transkripte** oder **Feedback** deiner Support-Bots lesen oder **Backups**, **Analytics** oder **Abrechnung** anfassen.

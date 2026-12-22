@@ -76,7 +76,7 @@ Flows also start as a draft. A new flow does nothing until you switch it from **
 
 ## What carries over {#carry-over}
 
-**Your V2 commands are not converted.** They keep running in V2 exactly as they are, and V3 starts empty. To move a command to V3, build it again as a flow. The [templates](/docs/custom-commands/modules) and the [quickstart](/docs/custom-commands/quickstart) are a good starting point, or ask an AI assistant to rebuild it for you with the [MCP connector](/docs/custom-commands/mcp).
+**Your V2 commands are not converted.** They keep running in V2 exactly as they are, and V3 starts empty. To move a command to V3, build it again as a flow. The [templates](/docs/custom-commands/modules) and the [quickstart](/docs/custom-commands/quickstart) are a good starting point, or tell an AI assistant what the command does and let it build the flow for you with the [MCP connector](/docs/custom-commands/mcp). The assistant can't see your V2 commands, so it needs your description.
 
 A few things work the same in both, because they belong to your bot and server rather than to custom commands:
 

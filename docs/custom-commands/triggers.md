@@ -107,7 +107,7 @@ You don't set these triggers up in the trigger itself. You link the button to th
 1. Open the message that should carry the button in the message editor, for example in a **Send message** step of another flow or in a module setting of the type **Message**.
 2. Add a button and choose **Start a flow** as its action.
 3. Under **Flow**, pick your flow. The list only shows flows whose trigger fits, so a button only offers flows with **Button clicked**.
-4. Optional: if several buttons start the same flow, give each a different **State** under **Advanced**. The flow can read it to tell which button was clicked.
+4. Optional: to hand a value to the flow, like the ID of a member, make the button with a **Create button** step and fill its **Custom ID**. The flow reads it as **State**. See [Example: a button that knows which member it is about](#example-button-state).
 5. Save, and send the message again so the button exists in Discord.
 
 Once linked, the trigger shows "Started by 1 linked component" and the flow card shows the number of components. A flow that nothing starts yet shows "Nothing starts this flow yet."
@@ -206,6 +206,62 @@ Two flows: one posts a message with a button, the other gives a role when someon
 5. Run `/post-rules` once. The button now gives everyone who clicks it the role.
 
 If clicking the button fails with a missing permission, your bot's role has to be above the role it gives, and it needs the **Manage Roles** permission.
+
+## Example: a button that knows which member it is about {#example-button-state}
+
+When someone clicks a button, your flow knows who clicked. It does not know who the button is about. To pass that member on, put their ID into the button's **Custom ID** when you build the button. The flow reads it back as **State**.
+
+This example is a waiting room. A member joins the voice channel "Waiting". Your bot posts in your team channel with the buttons "Support 1", "Support 2" and "Support 3". A supporter clicks one, and the waiting member is moved into that channel. The supporter who clicks is not the member who is moved, which is why the ID has to travel with the button.
+
+Build the click flow first, because the buttons need a flow to start.
+
+**Flow 1: move the member.** Name it "Move to Support 1".
+
+1. Pick the **Button clicked** trigger and leave **Custom ID Pattern** empty.
+2. Add **Member has role**. Set **Member** to **Clicking member** and **Role** to your support team role.
+3. Add **If** and set **Condition** to **Has role** from step 2. In **Otherwise**, add **Reply to interaction** with "Only the support team can use this button." and turn on **Ephemeral**. Do all remaining steps in **If true**.
+4. In **If true**, add **Try**.
+5. In **Try these steps**, add **Discord ID from text** and set **Text** to the **State** of the trigger's **Interaction**.
+6. Add **Fetch member by ID** and set **User ID** to the **Discord ID** from step 5.
+7. Add **Move member in voice**. Set **Member** to the **Member** from step 6 and **Voice Channel** to your first support channel. On the **May be empty** warning, pick **Ignore - an empty value is fine here**. If the member left the server, the step fails and **Try** catches it.
+8. Add **Reply to interaction** with "Moved." and turn on **Ephemeral**.
+9. In **If a step fails**, add **Reply to interaction** with "That didn't work: ", insert the **Error message**, and turn on **Ephemeral**.
+10. Save and turn the flow on. Then use **Duplicate as draft** in the flow card's menu twice. Rename the copies "Move to Support 2" and "Move to Support 3", change **Voice Channel** in each and turn them on.
+
+**Flow 2: post the buttons.** Name it "Waiting room alert".
+
+1. Pick the **Voice state updated** trigger. It runs for every voice change on the server, so narrow it down in the next steps.
+2. Add **Equals**. Set **A** to the **ID** of the **Channel** of **Current state**. Type the ID of your "Waiting" channel into **B**. In Discord, turn on Developer Mode, then right-click the channel and choose **Copy Channel ID**.
+3. Add **Not equals**. Set **A** to the **ID** of the **Channel** of **Previous state** and **B** to the same channel ID. This stops a second message when someone mutes or unmutes while they wait.
+4. Add **Logical AND**. In **Values**, click **Add entry** twice. For each entry, click **Use value** and pick the **Result** of step 2 and of step 3.
+5. Add **If** and set **Condition** to the **Result** of step 4. Do all remaining steps in **If true**.
+6. Add **Create button** three times. Set **Label** to "Support 1", "Support 2" and "Support 3". Set **Target flow** to the matching "Move to Support" flow. In **Custom ID**, click **Insert a value** and pick the **ID** of the **Member** of **Current state**. Add nothing else to the field.
+7. Add **Create message**. Write "is waiting for support." and put the **Mention** of the **Member** of **Current state** in front with **Insert value**.
+8. Add **Set message buttons**. Set **Message** to the **Message** from step 7. In **Buttons**, click **Add entry** three times and use **Use value** to pick the **Button** of each **Create button**.
+9. Add **Send message**. Pick your team channel as **Channel** and set **Message** to the **Message** from step 8.
+10. Save and turn the flow on.
+
+Now join "Waiting" with a test account. The message shows up in your team channel, and the buttons move you.
+
+**Who can click.** Discord lets everyone who can see the message click its buttons, and the trigger has no setting for it. Do both of these:
+
+- Post the message in a channel that only your team can see.
+- Check the role in the click flow, as in steps 2 and 3 of flow 1.
+
+**If the member left the voice channel.** Discord refuses to move someone who isn't in a voice channel. The **Move member in voice** step fails, and **Try** answers the supporter with Discord's reason. Without **Try**, the run shows as **Failed** in the [run history](/docs/custom-commands/executions) and the click gets no answer from this flow. The same happens when the member left the server.
+
+**What your bot needs:**
+
+- In your team channel: **View channel** and **Send messages**.
+- To move members: **Move members**, plus **View channel** and **Connect** on the channels it moves them into.
+
+Common problems with these flows:
+
+- **The click flow can't read the member.** **State** is empty when the button was made in the message editor. Make it with **Create button**, and check that **Custom ID** holds the member's ID.
+- **The button does nothing.** The click flow is still a draft. Turn it on.
+- **Support 2 moves the member to Support 1.** The button's **Target flow** points at the wrong flow, or the duplicated flow still has the old **Voice Channel**.
+
+Voice Support in the Support Bot offers a ready-made waiting room, so you don't have to build this yourself. See [Voice Support](/docs/support-bot/voice-support/intro).
 
 ## Answer interactions in time {#interactions}
 

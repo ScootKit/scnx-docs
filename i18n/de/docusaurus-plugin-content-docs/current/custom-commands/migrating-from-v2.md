@@ -76,7 +76,7 @@ Flows starten außerdem als Entwurf. Ein neuer Flow tut nichts, bis du ihn von *
 
 ## Was übernommen wird {#carry-over}
 
-**Deine V2-Befehle werden nicht umgewandelt.** Sie laufen in V2 genau so weiter, wie sie sind, und V3 startet leer. Um einen Befehl nach V3 zu holen, baust du ihn als Flow neu. Die [Vorlagen](/de/docs/custom-commands/modules) und der [Schnellstart](/de/docs/custom-commands/quickstart) sind ein guter Ausgangspunkt, oder du lässt ihn dir von einem KI-Assistenten mit dem [MCP Connector](/de/docs/custom-commands/mcp) nachbauen.
+**Deine V2-Befehle werden nicht umgewandelt.** Sie laufen in V2 genau so weiter, wie sie sind, und V3 startet leer. Um einen Befehl nach V3 zu holen, baust du ihn als Flow neu. Die [Vorlagen](/de/docs/custom-commands/modules) und der [Schnellstart](/de/docs/custom-commands/quickstart) sind ein guter Ausgangspunkt, oder du sagst einem KI-Assistenten, was der Befehl tut, und lässt ihn den Flow mit dem [MCP Connector](/de/docs/custom-commands/mcp) für dich bauen. Der Assistent kann deine V2-Befehle nicht sehen, er braucht also deine Beschreibung.
 
 Ein paar Dinge funktionieren in beiden gleich, weil sie zu deinem Bot und Server gehören und nicht zu den eigenen Befehlen:
 
