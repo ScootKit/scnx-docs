@@ -148,7 +148,7 @@ Um die Sprache deines Bots zu ändern,
 
 1. Öffne das [Modmail-](https://scnx.app/glink?page=modmail/manage)
    oder das [eigene Bot-](https://scnx.app/glink?page=bot/manage) Dashboard.
-2. Klicke unter "Bot-Status" bei der Sprache deines Bots auf "Wechseln".
+2. Klicke im "Status"-Bereich neben der Sprache deines Bots auf "Wechseln".
 3. Wähle die Sprache aus, zu welcher du wechseln möchtest.
 4. Speichere die Änderungen. Dein Bot wird automatisch neustarten, um die Änderungen anzunehmen.
 
@@ -231,9 +231,9 @@ Dein Bot **wird nicht auf anderen Servern funktionieren**, als auf dem Server, f
 
 1. Öffne das [Modmail-](https://scnx.app/glink?page=modmail/manage)
    oder das [eigene Bot-](https://scnx.app/glink?page=bot/manage) Dashboard.
-2. Klicke anschließend in der Bot-Statuskarte auf „Erweiterte Optionen".
-3. Klicke auf "Invite-URL anzeigen" und klicke dann auf "Invite-URL kopieren".
-4. Klicke auf "Abbrechen".
+2. Wenn dein Bot noch nicht auf deinem Server ist, zeigt der "Status"-Bereich "Dein Bot läuft, ist aber noch nicht auf deinem Server".
+   Klicke dort auf "Lade den Bot ein". Wenn du nur "So behebst du das" siehst, klicke darauf und dann auf der folgenden Seite auf "Lade den Bot ein".
+3. Discord öffnet sich in einem neuen Tab. Wähle deinen Server aus und bestätige. Der Hinweis verschwindet von selbst, sobald der Bot auf dem Server ist.
 
 ## Logs teilen {#sharing-logs}
 
@@ -252,7 +252,7 @@ So kannst du die Bot Logs teilen:
 1. Öffne das [Modmail-](https://scnx.app/de/glink?page=modmail/manage)
    oder das [eigene Bot-](https://scnx.app/de/glink?page=bot/manage) Dashboard.
 2. Als Nächstes klicke auf "Mehr Optionen" in deinem Bot-Status-Panel.
-3. Klicke auf "Teile deine Bot-Logs" und danach auf "Logs teilen". Dein Bot-Host wird nun die Logs auf [paste.scootkit.net](https://paste.scootkit.net) hochladen, dies kann ein paar Sekunden dauern.
+3. Klicke auf "Teile deine Bot Logs" und danach auf "Logs teilen". Dein Bot-Host wird nun die Logs auf [paste.scootkit.net](https://paste.scootkit.net) hochladen, dies kann ein paar Sekunden dauern.
 4. Kopiere **beide** Log-URLs (Log und Fehler-Log) und sende **beide** an unser Team. Wenn du technische Erfahrung hast, kannst eventuell Fehler durch die Logs selbst beheben.
 
 ![](@site/docs/assets/scnx/guilds/bots/share-logs.png)
@@ -310,7 +310,7 @@ Um deinen Bot (für immer) zu löschen, folge dieser Anleitung:
    oder das [eigene Bot-](https://scnx.app/de/glink?page=bot/manage) Dashboard.
 2. Als Nächstes, klicke auf "Mehr Optionen" in dem Bot-Status-Panel.
 3. Wähle "Bot löschen" aus.
-4. Du wirst aufgefordert, einen Grund für die Löschung anzugeben (du musst ihn nicht näher erläutern). Als Nächstes starte deine Anfrage mit dem „Bot-Löschanfrage initiieren"-Knopf.
+4. Du wirst aufgefordert, einen Grund für die Löschung anzugeben (du musst ihn nicht näher erläutern). Als Nächstes starte deine Anfrage mit dem Knopf „Anfrage zum Löschen des Bots einleiten".
 5. Du wirst eine PN erhalten, um deine Löschanfrage zu bestätigen. Nutze den Knopf unterhalb der Nachricht, um die Datenlöschung durchzuführen.
 6. Nach der Bestätigung löscht unser System deinen Bot von SCNX. Dies kann 1–5 Minuten dauern.
 7. Du wirst eine Bestätigung erhalten, sobald wir deinen Bot aus SCNX gelöscht haben.

@@ -19,7 +19,7 @@ Lasse Benutzer das Spiel "Duell" auf deinem Discord spielen.
 
 ## Einrichtung {#setup}
 
-1. Aktiviere das Modul in [deinem SCNX-Dashboard](https://scnx.app/de/glink?page=bot/modules?query=duel&ref=scnx-app-docs).
+1. Aktiviere das Modul in [deinem SCNX-Dashboard](https://scnx.app/de/glink?page=bot/modules?query=duel%26ref=scnx-app-docs).
 2. Keine weitere Konfiguration erforderlich. Das Modul besitzt keine Konfigurationsdatei.
 
 ## Nutzung {#usage}

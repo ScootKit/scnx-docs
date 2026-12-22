@@ -68,7 +68,7 @@ The following actions are also available by right-clicking a user (or long-press
 ## Configuration {#configuration}
 
 Use this configuration file to set up a
-Logging-Channel - [open the file in your Dashboard](https://scnx.app/glink?page=bot/configuration?query=invit&file=invite-tracking|config).
+Logging-Channel - [open the file in your Dashboard](https://scnx.app/glink?page=bot/configuration?query=invit%26file=invite-tracking|config).
 
 | Field       | Description                                                                                                                                                                                                                                    |
 | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

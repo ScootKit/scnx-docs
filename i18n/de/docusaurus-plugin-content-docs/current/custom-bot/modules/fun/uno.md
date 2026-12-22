@@ -18,7 +18,7 @@ Jeder Spieler beginnt mit sieben Karten. Die anderen Spieler können nur die Anz
 
 ## Einrichtung {#setup}
 
-Die Einrichtung ist wirklich einfach – aktiviere einfach das Modul in [deinem SCNX-Dashboard](https://scnx.app/de/glink?page=bot/modules?query=uno&ref=scnx-app-docs) und schon kann es losgehen!
+Die Einrichtung ist wirklich einfach – aktiviere einfach das Modul in [deinem SCNX-Dashboard](https://scnx.app/de/glink?page=bot/modules?query=uno%26ref=scnx-app-docs) und schon kann es losgehen!
 
 ## Verwendung {#usage}
 

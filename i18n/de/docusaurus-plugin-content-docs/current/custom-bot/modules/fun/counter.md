@@ -22,7 +22,7 @@ Ermögliche es deinen Benutzern, gemeinsam zu zählen.
 
 ## Einrichtung {#setup}
 
-1. Aktiviere das Modul in [deinem SCNX-Dashboard](https://scnx.app/de/glink?page=bot/modules?query=counter&ref=scnx-app-docs).
+1. Aktiviere das Modul in [deinem SCNX-Dashboard](https://scnx.app/de/glink?page=bot/modules?query=counter%26ref=scnx-app-docs).
 2. Öffne die [Konfiguration](#configuration) und richte mindestens einen Zählkanal ein.
 3. Der Bot benötigt die Berechtigungen "Nachrichten verwalten", "Reaktionen hinzufügen" und "Kanal verwalten" in den Zählkanälen.
 

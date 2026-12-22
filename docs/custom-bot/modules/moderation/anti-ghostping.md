@@ -51,7 +51,7 @@ messages sent by webhooks.
 ## Configuration {#configuration}
 
 You can configure a few aspects of this module, including customizing the detection message, in
-the [configuration](https://scnx.app/glink?page=bot/configuration?query=anti&file=anti-ghostping|config).
+the [configuration](https://scnx.app/glink?page=bot/configuration?query=anti%26file=anti-ghostping|config).
 
 | Field                 | Description                                                                                                                                                                                                                                                              |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |

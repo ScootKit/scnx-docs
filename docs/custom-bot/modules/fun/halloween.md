@@ -27,7 +27,7 @@ Run a yearly Halloween event on your server: your members collect candy, spook e
 
 ## Setup {#setup}
 
-1. Enable the module in [your SCNX dashboard](https://scnx.app/glink?page=bot/modules?query=halloween&ref=scnx-app-docs).
+1. Enable the module in [your SCNX dashboard](https://scnx.app/glink?page=bot/modules?query=halloween%26ref=scnx-app-docs).
 2. Open the [configuration](#configuration-config) and set the channels and roles for the features you want. Everything else already works with the default values.
 3. Add the items your members can buy to the [Candy Shop Items](#configuration-shop-items) configuration.
 4. Make sure the bot has the permissions listed below.

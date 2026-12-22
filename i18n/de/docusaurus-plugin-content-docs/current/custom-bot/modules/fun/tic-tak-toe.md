@@ -20,7 +20,7 @@ Lasse deine Nutzer gegeneinander Tic Tac Toe spielen!
 
 ## Einrichtung {#setup}
 
-1. Aktiviere das Modul in [deinem SCNX-Dashboard](https://scnx.app/de/glink?page=bot/modules?query=tic-tak-toe&ref=scnx-app-docs).
+1. Aktiviere das Modul in [deinem SCNX-Dashboard](https://scnx.app/de/glink?page=bot/modules?query=tic-tak-toe%26ref=scnx-app-docs).
 2. Es ist keine weitere Konfiguration nötig. Das Modul hat keine Konfigurationsdatei.
 
 ## Nutzung {#usage}

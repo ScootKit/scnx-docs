@@ -18,7 +18,7 @@ Quiz questions can optionally include an image (displayed above the answer choic
 
 ## Setup {#setup}
 
-First step is to simply enable the module in [your SCNX dashboard](https://scnx.app/glink?page=bot/modules?query=quiz&ref=scnx-app-docs) and [configure the module](#configuration).
+First step is to simply enable the module in [your SCNX dashboard](https://scnx.app/glink?page=bot/modules?query=quiz%26ref=scnx-app-docs) and [configure the module](#configuration).
 
 ## Usage {#usage}
 

@@ -171,7 +171,7 @@ To change the language of your bot, please
 
 1. Open the [Support-Bot-](https://scnx.app/glink?page=support-system/manage)
    or [CustomBot-](https://scnx.app/glink?page=bot/manage) Dashboard.
-2. Next, click "Change" next to "Server" in the "Status"-Section.
+2. Next, click "Change" next to "Language" in the "Status"-Section.
 3. Select the new language you want to switch to.
 4. Save the changes. Your bot will automatically restart to apply the changes.
 
@@ -225,7 +225,7 @@ To remove the "Powered by scnx.xyz ⚡" from _every_ embed of your bot, please f
 
 You can change the Profile-Picture and username of your bot without ever leaving SCNX:
 
-1. Open the [Support-Bot-](https://scnx.app/glink?page=support-bot/manage?showEditProfile=true)
+1. Open the [Support-Bot-](https://scnx.app/glink?page=support-system/manage?showEditProfile=true)
    or [CustomBot-](https://scnx.app/glink?page=bot/manage?showEditProfile=true) Dashboard.
 2. Next, click on the username of your bot in the Bot-Status-Panel (if you used the links above you can skip this steps,
    the modal will open automatically).
@@ -262,11 +262,11 @@ server, please follow the [transfer SCNX data guide](/docs/scnx/guilds/faq#trans
 server, please first [add your server to SCNX](/docs/setup) and then [set up the Custom-Bot](/docs/custom-bot).
 :::
 
-1. Open the [Support-Bot-](https://scnx.app/glink?page=support-bot/manage)
+1. Open the [Support-Bot-](https://scnx.app/glink?page=support-system/manage)
    or [CustomBot-](https://scnx.app/glink?page=bot/manage) Dashboard.
-2. Next, click on "Advanced options" in the bot status card.
-3. Click on "View Invite-URL" and click on "Copy Invite-URL to clipboard".
-4. Click on "Cancel".
+2. If your bot is not on your server yet, the "Status"-Section shows "Your bot is running, but it is not on your server yet".
+   Click "Invite the bot" there. If you only see "See how to fix this", click it and then "Invite the bot" on the page that opens.
+3. Discord opens in a new tab. Select your server and confirm. The notice disappears on its own once the bot has joined.
 
 ## Sharing Logs {#sharing-logs}
 
@@ -321,7 +321,7 @@ You can change the token of your Bot easily without needing to delete your Bot f
 1. Open the [Discord Developer Panel](https://discord.com/developers/applications) and obtain a new token: First select
    your application, go to
    the "Bot"-Site and then click on "Regenerate token", and copy the result.
-2. Open the [Support-Bot-](https://scnx.app/glink?page=support-bot/manage)
+2. Open the [Support-Bot-](https://scnx.app/glink?page=support-system/manage)
    or [CustomBot-](https://scnx.app/glink?page=bot/manage) Dashboard.
 3. Click on "More options" in the "Status"-Panel of your bot.
 4. Click on "Change Bot-Token".
@@ -358,7 +358,7 @@ To permanently delete your bot, please follow these instructions:
 1. Open the [Support-Bot-](https://scnx.app/glink?page=support-system/manage)
    or [CustomBot-](https://scnx.app/glink?page=bot/manage) Dashboard.
 2. Next, click on "More options" in the Bot-Status-Panel.
-3. Select "Delete a bot".
+3. Select "Delete bot".
 4. You'll be asked to select a reason (you won't need to elaborate) for deletion. Next, start your request using the "
    Initiate Bot-Deletion request"-Button.
 5. You'll receive a DM to confirm your deletion request. Use the button below the message to execute the data deletion.

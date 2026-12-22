@@ -18,7 +18,7 @@ Some random fun commands like /hug or /random.
 
 ## Setup {#setup}
 
-1. Enable the module in [your SCNX dashboard](https://scnx.app/glink?page=bot/modules?query=fun&ref=scnx-app-docs).
+1. Enable the module in [your SCNX dashboard](https://scnx.app/glink?page=bot/modules?query=fun%26ref=scnx-app-docs).
 2. Optionally, customize the messages and images in the [configuration](#configuration).
 
 ## Usage {#usage}

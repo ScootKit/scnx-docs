@@ -54,7 +54,7 @@ reflects the new state instead of restoring a stale snapshot.
 ## Configuration {#configuration}
 
 Customize notification and command response messages with
-the [module configuration file](https://scnx.app/glink?page=bot/configuration?query=afk&file=afk-system|config).
+the [module configuration file](https://scnx.app/glink?page=bot/configuration?query=afk%26file=afk-system|config).
 
 | Field                            | Description                                                                                                                                                                               |
 | -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

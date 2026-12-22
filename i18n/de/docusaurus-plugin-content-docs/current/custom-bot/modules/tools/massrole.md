@@ -19,7 +19,7 @@ Einfaches Modul, um die Rollen vieler Mitglieder gleichzeitig zu verwalten.
 
 ## Einrichtung {#setup}
 
-1. [Aktiviere das Modul](https://scnx.app/de/glink?page=bot/modules?query=massrole&ref=scnx-app-docs) auf deinem Server.
+1. [Aktiviere das Modul](https://scnx.app/de/glink?page=bot/modules?query=massrole%26ref=scnx-app-docs) auf deinem Server.
 2. Öffne die [Modulkonfiguration](https://scnx.app/de/glink?page=bot/configuration?file=massrole%7Cconfigs/config) und füge die Rollen, die den Befehl `/massrole` verwenden dürfen, im Feld "Adminrollen" hinzu.
 3. Stelle sicher, dass der Bot die Berechtigung **Rollen verwalten** hat und dass die höchste Rolle des Bots über den Rollen steht, die du verwalten möchtest.
 4. Stelle in deinen Discord-Servereinstellungen sicher, dass Nutzer mit den konfigurierten Admin-Rollen den Befehl `/massrole` verwenden dürfen (der Befehl erfordert standardmäßig die Administrator-Berechtigung).

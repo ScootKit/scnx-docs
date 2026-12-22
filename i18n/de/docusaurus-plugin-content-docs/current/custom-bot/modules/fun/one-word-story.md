@@ -25,7 +25,7 @@ Kollaboratives Erzählspiel, bei dem jedes Mitglied immer genau ein Wort hinzuf�
 
 ## Einrichtung {#setup}
 
-1. Aktiviere das Modul in [deinem SCNX-Dashboard](https://scnx.app/de/glink?page=bot/modules?query=one-word-story&ref=scnx-app-docs).
+1. Aktiviere das Modul in [deinem SCNX-Dashboard](https://scnx.app/de/glink?page=bot/modules?query=one-word-story%26ref=scnx-app-docs).
 2. Füge in der [Konfiguration](#configuration) mindestens einen Kanal zur Liste "Kanäle" hinzu.
 3. Der Bot benötigt in den konfigurierten Kanälen die Berechtigungen "Nachrichten senden", "Reaktionen hinzufügen", "Nachrichten verwalten" und "Kanäle verwalten" (letztere wird für die Kanalthema-Funktion benötigt). Wenn du einen Archivkanal konfigurierst, benötigt der Bot dort außerdem "Nachrichten senden" und "Nachrichten verwalten" (zum Anheften).
 4. Optional kannst du eine Moderatorrolle festlegen. Mitglieder mit dieser Rolle (oder mit der Berechtigung "Nachrichten verwalten", falls keine Rolle festgelegt ist) können die Befehle nutzen, die nur für Moderatoren gedacht sind.

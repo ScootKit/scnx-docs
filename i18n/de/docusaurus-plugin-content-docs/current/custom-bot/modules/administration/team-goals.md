@@ -57,7 +57,7 @@ Kontextmenü-Befehle sind standardmäßig ausgeschaltet. Siehe [Kontextmenü-Bef
 
 Diese Konfigurationsdatei ermöglicht es dir, die Funktionsweise des Moduls und das Ziel selbst zu konfigurieren.
 Öffne sie in
-deinem [Dashboard](https://scnx.app/de/glink?page=bot/configuration?query=goal&file=team-goals%7Cconfig).
+deinem [Dashboard](https://scnx.app/de/glink?page=bot/configuration?query=goal%26file=team-goals%7Cconfig).
 
 :::info
 Die wöchentliche Zusammenfassung wird jetzt an dem eingestellten "Wöchentlicher Zusammenfassungstag" und der

@@ -6,7 +6,7 @@ description: "Reference for generating text-to-speech announcements and waiting 
 
 # AI Audio Generation
 
-Instead of sourcing and hosting your own audio files, you can generate **text-to-speech announcements** and **background music** for voice support directly from the [Voice Support](https://scnx.app/glink?page=support-system/voice-support) dashboard. Generated clips are stored in your server's file library, show up in the audio picker for your waiting and closed-state playlists, and are charged in [AI Coins](https://faq.scnx.app/ki-auf-scnx/) from your server's balance.
+Instead of sourcing and hosting your own audio files, you can generate **text-to-speech announcements** and **background music** for voice support directly from the [Voice Support](https://scnx.app/glink?page=support-system/voice-support/configuration) dashboard. Generated clips are stored in your server's file library, show up in the audio picker for your waiting and closed-state playlists, and are charged in [AI Coins](https://faq.scnx.app/ki-auf-scnx/) from your server's balance.
 
 ## Where to find it {#where-to-find-it}
 

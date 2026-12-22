@@ -22,7 +22,7 @@ Select a number and let your users guess.
 
 ## Setup {#setup}
 
-1. Enable the module in [your SCNX dashboard](https://scnx.app/glink?page=bot/modules?query=guess-the-number&ref=scnx-app-docs).
+1. Enable the module in [your SCNX dashboard](https://scnx.app/glink?page=bot/modules?query=guess-the-number%26ref=scnx-app-docs).
 2. Open the [configuration](#config-main) and add admin roles that are allowed to create and manage game sessions.
 3. Make sure the bot has the "Manage Channels", "Manage Roles", "Add Reactions", and "Read Message History" permissions in the channels where games will be played.
 4. Optionally, enable the [game channel mode](#config-channel) for automatic game restarts.

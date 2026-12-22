@@ -27,7 +27,7 @@ Veranstalte jedes Jahr ein Halloween-Event auf deinem Server: Deine Mitglieder s
 
 ## Einrichtung {#setup}
 
-1. Aktiviere das Modul in [deinem SCNX-Dashboard](https://scnx.app/de/glink?page=bot/modules?query=halloween&ref=scnx-app-docs).
+1. Aktiviere das Modul in [deinem SCNX-Dashboard](https://scnx.app/de/glink?page=bot/modules?query=halloween%26ref=scnx-app-docs).
 2. Öffne die [Konfiguration](#configuration-config) und lege die Kanäle und Rollen für die Funktionen fest, die du nutzen möchtest. Alles andere funktioniert bereits mit den Standardwerten.
 3. Trage die Artikel, die deine Mitglieder kaufen können, in die Konfiguration [Süßigkeiten-Shop-Artikel](#configuration-shop-items) ein.
 4. Stelle sicher, dass der Bot die unten aufgeführten Berechtigungen hat.

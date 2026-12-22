@@ -61,7 +61,7 @@ Kontextmenü-Befehle sind standardmäßig ausgeschaltet. Siehe [Kontextmenü-Bef
 ### Konfiguration {#configuration-config}
 
 In dieser Datei kannst du die Emojis neben den Abstimmungsoptionen anpassen. Öffnen sie es in
-deinem [Dashboard](https://scnx.app/de/glink?page=bot/configuration?query=poll&file=polls|configs/config).
+deinem [Dashboard](https://scnx.app/de/glink?page=bot/configuration?query=poll%26file=polls|configs/config).
 
 | Feld   | Beschreibung                                                                                                                                                                                                                                                                        |
 | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -70,7 +70,7 @@ deinem [Dashboard](https://scnx.app/de/glink?page=bot/configuration?query=poll&f
 ### Nachrichten {#configuration-strings}
 
 In dieser Datei kannst du anpassen, wie das Umfrage-Embed in Discord angezeigt wird. Öffne sie in deinem
-[Dashboard](https://scnx.app/de/glink?page=bot/configuration?query=poll&file=polls|configs/strings).
+[Dashboard](https://scnx.app/de/glink?page=bot/configuration?query=poll%26file=polls|configs/strings).
 
 | Feld  | Beschreibung                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |

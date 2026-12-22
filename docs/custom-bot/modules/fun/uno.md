@@ -18,7 +18,7 @@ Each player starts with seven cards. The other players can only see the amount o
 
 ## Setup {#setup}
 
-The setup is really simple - just enable the module in [your SCNX dashboard](https://scnx.app/glink?page=bot/modules?query=uno&ref=scnx-app-docs) and you're good to go!
+The setup is really simple - just enable the module in [your SCNX dashboard](https://scnx.app/glink?page=bot/modules?query=uno%26ref=scnx-app-docs) and you're good to go!
 
 ## Usage {#usage}
 

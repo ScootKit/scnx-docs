@@ -16,7 +16,7 @@ Connect Four is a really old game - you can find more information about it on [W
 
 ## Setup {#setup}
 
-The setup is really simple - just enable the module in [your SCNX dashboard](https://scnx.app/glink?page=bot/modules?query=connect-four&ref=scnx-app-docs) and you're good to go!
+The setup is really simple - just enable the module in [your SCNX dashboard](https://scnx.app/glink?page=bot/modules?query=connect-four%26ref=scnx-app-docs) and you're good to go!
 
 ## Usage {#usage}
 
