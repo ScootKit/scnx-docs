@@ -213,6 +213,8 @@ When someone clicks a button, your flow knows who clicked. It does not know who 
 
 This example is a waiting room. A member joins the voice channel "Waiting". Your bot posts in your team channel with the buttons "Support 1", "Support 2" and "Support 3". A supporter clicks one, and the waiting member is moved into that channel. The supporter who clicks is not the member who is moved, which is why the ID has to travel with the button.
 
+Voice Support in the Support Bot offers a ready-made waiting room, so you don't have to build this yourself. See [Voice Support](/docs/support-bot/voice-support/intro).
+
 Build the click flow first, because the buttons need a flow to start.
 
 **Flow 1: move the member.** Name it "Move to Support 1".
@@ -260,8 +262,6 @@ Common problems with these flows:
 - **The click flow can't read the member.** **State** is empty when the button was made in the message editor. Make it with **Create button**, and check that **Custom ID** holds the member's ID.
 - **The button does nothing.** The click flow is still a draft. Turn it on.
 - **Support 2 moves the member to Support 1.** The button's **Target flow** points at the wrong flow, or the duplicated flow still has the old **Voice Channel**.
-
-Voice Support in the Support Bot offers a ready-made waiting room, so you don't have to build this yourself. See [Voice Support](/docs/support-bot/voice-support/intro).
 
 ## Answer interactions in time {#interactions}
 

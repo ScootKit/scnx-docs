@@ -213,6 +213,8 @@ Wenn jemand einen Button anklickt, weiß dein Flow, wer geklickt hat. Er weiß n
 
 Das Beispiel ist ein Wartezimmer. Ein Mitglied betritt den Sprachkanal "Warten". Dein Bot postet in deinem Team-Kanal eine Nachricht mit den Buttons "Support 1", "Support 2" und "Support 3". Ein Teammitglied klickt auf einen davon, und das wartende Mitglied wird in diesen Kanal verschoben. Wer klickt, ist nicht das Mitglied, das verschoben wird. Deshalb muss die ID mit dem Button mitreisen.
 
+Voice Support im Support-Bot bringt ein fertiges Wartezimmer mit, du musst das also nicht selbst bauen. Siehe [Voice Support](/de/docs/support-bot/voice-support/intro).
+
 Baue zuerst den Klick-Flow, denn die Buttons brauchen einen Flow, den sie starten.
 
 **Flow 1: das Mitglied verschieben.** Nenne ihn "Zu Support 1 verschieben".
@@ -260,8 +262,6 @@ Häufige Probleme mit diesen Flows:
 - **Der Klick-Flow kann das Mitglied nicht lesen.** Der **Status** ist leer, wenn der Button im Nachrichten-Editor gebaut wurde. Baue ihn mit **Button erstellen** und prüfe, ob die **Custom-ID** die ID des Mitglieds enthält.
 - **Der Button tut nichts.** Der Klick-Flow ist noch ein Entwurf. Schalte ihn ein.
 - **Support 2 verschiebt das Mitglied zu Support 1.** Der **Ziel-Flow** des Buttons zeigt auf den falschen Flow, oder der duplizierte Flow hat noch den alten **Sprachkanal**.
-
-Voice Support im Support-Bot bringt ein fertiges Wartezimmer mit, du musst das also nicht selbst bauen. Siehe [Voice Support](/de/docs/support-bot/voice-support/intro).
 
 ## Interaktionen rechtzeitig beantworten {#interactions}
 
