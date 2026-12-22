@@ -21,8 +21,8 @@ Whether you're running a small community or a large server with thousands of mem
 
 All four systems share [general features](/docs/support-bot/general/bot-configuration) like opening hours, forms, analytics, ticket utilization, estimated wait times, and more. Not sure which is right for you? Check the [Feature Comparison](/docs/support-bot/feature-comparison).
 
-:::info Forum Support & Voice Support are early access
-Forum Support and Voice Support are early-access previews unlocked by the [ScootKit Membership](https://membership.scootkit.com) Early Access perk - a separate subscription from your SCNX plan. See the [Forum Support](/docs/support-bot/forum-support/intro) and [Voice Support](/docs/support-bot/voice-support/intro) introductions for details.
+:::info Forum Support is early access
+Forum Support is an early-access preview unlocked by the [ScootKit Membership](https://membership.scootkit.com) Early Access perk - a separate subscription from your SCNX plan. See the [Forum Support](/docs/support-bot/forum-support/intro) introduction for details.
 :::
 
 ## Key features at a glance {#key-features}
@@ -43,7 +43,7 @@ Forum Support and Voice Support are early-access previews unlocked by the [Scoot
 - **Maintenance Mode** - Temporarily disable ticket creation while your team is unavailable.
 - **[Custom Branding](/docs/support-bot/general/bot-configuration)** - Set your own embed footer and image to match your server's identity.
 - **[Forum Support](/docs/support-bot/forum-support/intro)** (early access) - Turn a public Discord forum channel into a structured support queue. Members post threads, AI can answer first, and your team claims and resolves them in the open, with SLAs, transcripts, feedback, and analytics.
-- **[Voice Support](/docs/support-bot/voice-support/intro)** (early access) - Offer live voice support. Users queue by joining a voice channel; staff pull them into their own voice channel one at a time, with optional waiting music, per-call notes, call threads, debrief forms, and user feedback.
+- **[Voice Support](/docs/support-bot/voice-support/intro)** - Offer live voice support. Users queue by joining a voice channel; staff pull them into their own voice channel one at a time, with optional waiting music, per-call notes, call threads, debrief forms, and user feedback.
 
 ## Getting started {#getting-started}
 

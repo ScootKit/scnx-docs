@@ -11,18 +11,18 @@ The SCNX Support Bot offers four support systems. You can enable any combination
 
 ## At a glance {#at-a-glance}
 
-|                                | Modmail               | Ticket System              | Forum Support            | Voice Support        |
-| ------------------------------ | --------------------- | -------------------------- | ------------------------ | -------------------- |
-| **How members reach you**      | DM the bot            | Click a button             | Post in a public forum   | Join a voice channel |
-| **Visibility**                 | Private               | Private channel            | **Public thread**        | Private voice        |
-| **Conversation style**         | Text (relayed)        | Text (in a channel)        | Text (in the open)       | Live voice           |
-| **Built-in AI first answer**   | ➖ (via AI FAQ)       | ➖ (via AI FAQ)            | ✅                       | ❌                   |
-| **Shared queue & claiming**    | ✅                    | ✅                         | ✅                       | ✅ (pull next)       |
-| **Auto-close & SLA reminders** | ✅                    | ✅                         | ✅                       | ➖                   |
-| **Feedback & star ratings**    | ✅                    | ✅                         | ✅                       | ✅                   |
-| **Analytics & wait-time**      | ✅                    | ✅                         | ✅                       | ✅                   |
-| **Best for**                   | Private 1:1 help      | Structured private tickets | Public, reusable answers | Real-time voice help |
-| **Availability**               | All Support Bot plans | All Support Bot plans      | Early-access preview     | Early-access preview |
+|                                | Modmail               | Ticket System              | Forum Support            | Voice Support         |
+| ------------------------------ | --------------------- | -------------------------- | ------------------------ | --------------------- |
+| **How members reach you**      | DM the bot            | Click a button             | Post in a public forum   | Join a voice channel  |
+| **Visibility**                 | Private               | Private channel            | **Public thread**        | Private voice         |
+| **Conversation style**         | Text (relayed)        | Text (in a channel)        | Text (in the open)       | Live voice            |
+| **Built-in AI first answer**   | ➖ (via AI FAQ)       | ➖ (via AI FAQ)            | ✅                       | ❌                    |
+| **Shared queue & claiming**    | ✅                    | ✅                         | ✅                       | ✅ (pull next)        |
+| **Auto-close & SLA reminders** | ✅                    | ✅                         | ✅                       | ➖                    |
+| **Feedback & star ratings**    | ✅                    | ✅                         | ✅                       | ✅                    |
+| **Analytics & wait-time**      | ✅                    | ✅                         | ✅                       | ✅                    |
+| **Best for**                   | Private 1:1 help      | Structured private tickets | Public, reusable answers | Real-time voice help  |
+| **Availability**               | All Support Bot plans | All Support Bot plans      | Early-access preview     | All Support Bot plans |
 
 :::info Legend
 ✅ supported &nbsp;·&nbsp; ❌ not supported &nbsp;·&nbsp; ➖ not applicable to how this system works

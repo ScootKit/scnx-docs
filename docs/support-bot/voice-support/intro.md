@@ -7,13 +7,7 @@ sidebar_label: "Voice Support"
 
 # Voice Support
 
-<EarlyAccessBanner
-    feature="Voice Support"
-    description="Voice support is an early-access preview - live for servers whose owner has the ScootKit Membership Early Access perk. The feature is still evolving based on feedback, and Membership is what unlocks it. Your SCNX plan is separate and unchanged." />
-
-<IncludedInPlan data={{PROFESSIONAL: true, UNLIMITED: true, STARTER: false}} additionalDetails={{
-UNLIMITED: "Requires the ScootKit Membership Early Access perk while in preview.",
-PROFESSIONAL: "Requires the ScootKit Membership Early Access perk while in preview."}} />
+<IncludedInPlan data={{PROFESSIONAL: true, UNLIMITED: true, STARTER: false}} />
 
 ## What is Voice Support? {#what-is-it}
 
@@ -75,8 +69,8 @@ While voice support is offline, you can optionally leave the channel unlocked an
 
 ## Getting started {#getting-started}
 
-1. Pick up the **Early Access** perk on [ScootKit Membership](https://membership.scootkit.com) - it unlocks voice support (and future preview features) across every server you manage.
-2. Open **Voice Support** in your [Support Bot dashboard](https://scnx.app/glink?page=support-system/manage).
+1. Set up your Support Bot on the [SCNX dashboard](https://scnx.app/glink?page=support-system/manage) if you haven't already - see the [Support Bot introduction](/docs/support-bot/intro).
+2. Open **Voice Support** in your Support Bot dashboard.
 3. Follow the [configuration guide](/docs/support-bot/voice-support/configuration) - at minimum, you'll need a queue channel, a support category, a dashboard channel, and at least one staff role.
 4. Click the **Enable Voice Support** button.
 5. Use the [`/voice` commands](/docs/support-bot/voice-support/commands) from any support channel to manage calls.

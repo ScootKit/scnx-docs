@@ -22,7 +22,7 @@ Der SCNX Support-Bot bietet vier Support-Systeme. Du kannst beliebige Kombinatio
 | **Feedback & Sternebewertungen**        | ✅                     | ✅                            | ✅                                       | ✅                          |
 | **Statistiken & Wartezeit**             | ✅                     | ✅                            | ✅                                       | ✅                          |
 | **Am besten für**                       | Privater 1:1-Support   | Strukturierte private Tickets | Öffentliche, wiederverwendbare Antworten | Echtzeit-Sprachsupport      |
-| **Verfügbarkeit**                       | Alle Support-Bot-Pläne | Alle Support-Bot-Pläne        | Early-Access-Vorschau                    | Early-Access-Vorschau       |
+| **Verfügbarkeit**                       | Alle Support-Bot-Pläne | Alle Support-Bot-Pläne        | Early-Access-Vorschau                    | Alle Support-Bot-Pläne      |
 
 :::info Legende
 ✅ unterstützt &nbsp;·&nbsp; ❌ nicht unterstützt &nbsp;·&nbsp; ➖ für die Funktionsweise dieses Systems nicht relevant

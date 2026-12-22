@@ -7,13 +7,7 @@ sidebar_label: "Sprachsupport"
 
 # Sprachsupport
 
-<EarlyAccessBanner
-    feature="Sprachsupport"
-    description="Sprachsupport ist eine Early-Access-Vorschau - verfügbar für Server, deren Besitzer das Early-Access-Perk der ScootKit Membership besitzt. Die Funktion wird anhand von Feedback weiterentwickelt, und die Membership schaltet sie frei. Dein SCNX-Tarif ist davon unabhängig und bleibt unverändert." />
-
-<IncludedInPlan data={{PROFESSIONAL: true, UNLIMITED: true, STARTER: false}} additionalDetails={{
-UNLIMITED: "Erfordert während der Vorschau das Early-Access-Perk der ScootKit Membership.",
-PROFESSIONAL: "Erfordert während der Vorschau das Early-Access-Perk der ScootKit Membership."}} />
+<IncludedInPlan data={{PROFESSIONAL: true, UNLIMITED: true, STARTER: false}} />
 
 ## Was ist Sprachsupport? {#what-is-it}
 
@@ -75,8 +69,8 @@ Solange Sprachsupport offline ist, kannst du den Kanal optional entsperrt lassen
 
 ## Erste Schritte {#getting-started}
 
-1. Hole dir das **Early-Access**-Perk in der [ScootKit Membership](https://membership.scootkit.com) - es schaltet Sprachsupport (und zukünftige Vorschau-Funktionen) für jeden Server frei, den du verwaltest.
-2. Öffne **Sprachsupport** in deinem [Support-Bot-Dashboard](https://scnx.app/glink?page=support-system/manage).
+1. Richte deinen Support-Bot im [SCNX-Dashboard](https://scnx.app/glink?page=support-system/manage) ein, falls das noch nicht geschehen ist - siehe die [Einführung zum Support-Bot](/de/docs/support-bot/intro).
+2. Öffne **Sprachsupport** in deinem Support-Bot-Dashboard.
 3. Folge der [Konfigurationsanleitung](/de/docs/support-bot/voice-support/configuration) - mindestens benötigst du einen Warteschlangen-Kanal, eine Support-Kategorie, einen Dashboard-Kanal und mindestens eine Team-Rolle.
 4. Klicke auf **Sprachsupport aktivieren**.
 5. Nutze die [`/voice`-Befehle](/de/docs/support-bot/voice-support/commands) in einem beliebigen Support-Kanal, um Gespräche zu verwalten.

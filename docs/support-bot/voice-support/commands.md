@@ -7,7 +7,7 @@ sidebar_label: "Commands"
 
 # Voice Support Commands
 
-All voice support management happens under the `/voice` slash command. Commands are only visible if voice support is [enabled](/docs/support-bot/voice-support/configuration#main-configuration-configuration) and the server owner holds the [ScootKit Membership Early Access](https://membership.scootkit.com) perk.
+All voice support management happens under the `/voice` slash command. Commands are only visible if voice support is [enabled](/docs/support-bot/voice-support/configuration#main-configuration-configuration).
 
 <SlashCommandExplanation />
 
