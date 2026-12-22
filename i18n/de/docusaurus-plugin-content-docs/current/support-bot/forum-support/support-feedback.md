@@ -38,4 +38,4 @@ Die Nachrichten für die Bewertungsanfrage und nach dem Absenden kannst du direk
 
 ## Bewertungen ansehen {#reviews}
 
-Diese Seite zeigt auch deine **aktuellen Bewertungen**: den Durchschnitt und eine Liste der neuesten Einsendungen (mit allen Antworten) der letzten 30 Tage - dieselbe Bewertungsansicht wie bei Modmail und dem Ticket-System.
+Alle Bewertungen findest du auf der Seite [Feedback](/de/docs/support-bot/general/feedback) in deinem Dashboard.

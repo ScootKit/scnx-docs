@@ -14,6 +14,10 @@ sidebar_label: "Ticket Claiming"
 - Lock the channel before a ticket is claimed.
 - Send assignment notifications to a channel to inform team members about new tickets.
 
+:::tip
+Do you want your staff to work through tickets in order? Use the [ticket queue](/docs/support-bot/general/ticket-queue).
+:::
+
 ## Setup {#setup}
 
 - Create a private text channel for assignment notifications on your Discord server.

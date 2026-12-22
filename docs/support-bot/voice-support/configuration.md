@@ -31,15 +31,15 @@ Then visit the [Voice Support](https://scnx.app/glink?page=support-system/voice-
 
 ### Configuration {#main-configuration-configuration}
 
-| Field                                       | Description                                                                                                                                                                                                                                                              |
-| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Enable Voice Support                        | Enables or disables the voice support feature for your server. While disabled, the `/voice` commands are hidden, no DMs are sent, and the dashboard embed is not updated.                                                                                                |
-| Use opening hours instead of staff presence | Controls when voice support is open. `staff-presence` (default): open whenever at least one staff member is in a support channel. `opening-hours`: open during your bot's [opening hours](/docs/support-bot/general/opening-hours), regardless of staff presence.        |
-| Queue Channel                               | The voice channel users join to queue up. It can live inside or outside the support category. Users in this channel get a DM with their position and estimated wait time.                                                                                                |
-| Support Category                            | The Discord category that contains your staff support voice channels. Every voice channel in this category (except the queue channel) is treated as a support channel - staff sitting in one is considered available, and users pulled from the queue are moved into it. |
-| Dashboard Channel                           | The text channel where the live status embed is posted. See [Dashboard channel](#dashboard-channel).                                                                                                                                                                     |
-| Staff Roles                                 | Members with any of these roles are treated as voice support staff. Only staff can pull users, add notes, view history, and use the other `/voice` commands.                                                                                                             |
-| Priority Roles                              | See [Priority roles](#priority-roles).                                                                                                                                                                                                                                   |
+| Field                                       | Description                                                                                                                                                                                                                                                                                                                                                 |
+| ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Enable Voice Support                        | Enables or disables the voice support feature for your server. While disabled, the `/voice` commands are hidden, no DMs are sent, and the dashboard embed is not updated.                                                                                                                                                                                   |
+| Use opening hours instead of staff presence | Controls when voice support is open. `staff-presence` (default): open whenever at least one staff member is in a support channel. `opening-hours`: open during your bot's [opening hours](/docs/support-bot/general/opening-hours), regardless of staff presence.                                                                                           |
+| Queue Channel                               | The voice channel users join to queue up. It can live inside or outside the support category. Users in this channel get a DM with their position and estimated wait time.                                                                                                                                                                                   |
+| Support Category                            | The Discord category that contains your staff support voice channels. Every voice channel in this category (except the queue channel) is treated as a support channel - staff sitting in one is considered available, and users pulled from the queue are moved into it. Optional when [temporary support rooms](#temp-rooms) have their own room category. |
+| Dashboard Channel                           | The text channel where the live status embed is posted. See [Dashboard channel](#dashboard-channel).                                                                                                                                                                                                                                                        |
+| Staff Roles                                 | Members with any of these roles are treated as voice support staff. Only staff can pull users, add notes, view history, and use the other `/voice` commands.                                                                                                                                                                                                |
+| Priority Roles                              | See [Priority roles](#priority-roles).                                                                                                                                                                                                                                                                                                                      |
 
 ## Dashboard channel {#dashboard-channel}
 
@@ -127,13 +127,13 @@ A message sent into a configured channel when users are waiting in the queue, so
 - **Only when nobody from your team is around (needs opening hours)**: pings once when at least one user is waiting and no staff member is connected to a support voice channel. This only works in **opening-hours** state mode (in staff-presence mode, no staff connected means voice support is closed, so the queue can't fill up). The bot fires the ping once per "queue non-empty but no staff" episode - no spam if staff briefly disconnect. It re-arms when staff rejoin or the queue drains.
 - **On every queue join**: posts an announcement whenever somebody joins the queue, limited by the cooldown. Works both with opening hours and with staff presence.
 
-| Field                                    | Description                                                                                                                                                                                                                                                                                                                                                                                      |
-| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Ping staff when users are waiting        | If enabled, the bot sends a message to the ping channel while users sit in the queue (see **When to ping**).                                                                                                                                                                                                                                                                                     |
-| When to ping                             | `Only when nobody from your team is around (needs opening hours)` or `On every queue join`, as described above.<br/><small><details><summary>Requirement</summary><blockquote>_The "nobody from your team is around" option never fires in "staff-presence" state mode. Switch to "On every queue join" or turn on opening hours._</blockquote></details></small>                                |
-| Ping channel                             | The text channel the message is posted into. This field only picks the channel. To ping a role, add it to the [Queue join announcement](#staff-summon) message with the **@** button above the text field.<br/><small><details><summary>Requirement</summary><blockquote>_Only used if "Ping staff when users are waiting" is enabled._</blockquote></details></small>                                                                                                           |
-| Cooldown between announcements (seconds) | Shortest time between two join announcements. Joins that happen during the cooldown are skipped. Set this to `0` to disable the cooldown and announce every single join.<br/><small><details><summary>Requirement</summary><blockquote>_Only used if "When to ping" is set to "On every queue join"._</blockquote></details></small>                                                             |
-| Staff summon message                     | The embed template posted in "nobody from your team is around" mode. Role mentions are added automatically before the message content. Supports the placeholders `%queueSize%`, `%priorityQueueSize%`, `%normalQueueSize%`, `%firstWaiterMention%`, `%firstWaiterTag%` plus all [global placeholders](/docs/support-bot/general/global-placeholders).                                            |
+| Field                                    | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Ping staff when users are waiting        | If enabled, the bot sends a message to the ping channel while users sit in the queue (see **When to ping**).                                                                                                                                                                                                                                                                                                                                                                                               |
+| When to ping                             | `Only when nobody from your team is around (needs opening hours)` or `On every queue join`, as described above.<br/><small><details><summary>Requirement</summary><blockquote>_The "nobody from your team is around" option never fires in "staff-presence" state mode. Switch to "On every queue join" or turn on opening hours._</blockquote></details></small>                                                                                                                                          |
+| Ping channel                             | The text channel the message is posted into. This field only picks the channel. To ping a role, add it to the [Queue join announcement](#staff-summon) message with the **@** button above the text field.<br/><small><details><summary>Requirement</summary><blockquote>_Only used if "Ping staff when users are waiting" is enabled._</blockquote></details></small>                                                                                                                                     |
+| Cooldown between announcements (seconds) | Shortest time between two join announcements. Joins that happen during the cooldown are skipped. Set this to `0` to disable the cooldown and announce every single join.<br/><small><details><summary>Requirement</summary><blockquote>_Only used if "When to ping" is set to "On every queue join"._</blockquote></details></small>                                                                                                                                                                       |
+| Staff summon message                     | The embed template posted in "nobody from your team is around" mode. Role mentions are added automatically before the message content. Supports the placeholders `%queueSize%`, `%priorityQueueSize%`, `%normalQueueSize%`, `%firstWaiterMention%`, `%firstWaiterTag%` plus all [global placeholders](/docs/support-bot/general/global-placeholders).                                                                                                                                                      |
 | Queue join announcement                  | The embed template posted in "On every queue join" mode. To ping a role or mention a channel, click the **@** button above the message text (the mention picker), search for it and pick it, so you never have to type IDs. Supports the placeholders `%userMention%`, `%userTag%`, `%userID%`, `%queuePosition%`, `%queueSize%`, `%priorityQueueSize%`, `%normalQueueSize%` plus all [global placeholders](/docs/support-bot/general/global-placeholders). Nothing is posted while this message is empty. |
 
 ## Thread mode {#thread-mode}
@@ -161,6 +161,99 @@ Lets staff pull someone who is waiting in the queue into their active call - han
 | Field                       | Description                                                                                                                                                                                                                                                                                                                |
 | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Add waiting users to a call | If enabled, the in-call controls gain an **Add User to Call** button and staff can run [`/voice add`](/docs/support-bot/voice-support/commands). Only users currently waiting in the queue can be added. The added user receives the [Added to Call](#customizable-messages) message in their queue DM. Default: disabled. |
+
+## Temporary support rooms {#temp-rooms}
+
+Your bot can create a separate voice channel for each call and delete it afterwards. This way, you don't need permanent support channels, and your staff can take calls from wherever they are.
+
+Temporary rooms are turned off by default. You can find all settings in the **Channels & Roles** section of the dashboard.
+
+:::info
+If the dashboard asks you to update your bot, update and restart it to use temporary rooms.
+:::
+
+### How it works {#temp-rooms-how-it-works}
+
+1. A staff member clicks **Pull Next User** or uses [`/voice next`](/docs/support-bot/voice-support/commands).
+2. The bot creates a new room and moves the staff member and the user into it.
+3. When the call ends, the bot moves the staff member back to their previous channel and deletes the room. You can choose [what happens to the user](#call-end-action).
+
+If a staff member is already in a permanent support channel, the user is moved there instead and no room is created.
+
+The call buttons are posted in the text chat of the room. Notes, [threads](#thread-mode), [debriefs](#debrief), [feedback](#user-feedback) and [adding users to a call](#add-users-to-call) work as usual.
+
+### Settings {#temp-rooms-settings}
+
+| Field                                 | Description                                                                                                                                                                                                                                                                                                                  |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Create a temporary room for each call | Turns temporary rooms on or off. Default: disabled.                                                                                                                                                                                                                                                                          |
+| Room category                         | The category for temporary rooms. If you leave this empty, the support category is used. If you choose a room category, the [Support Category](#main-configuration-configuration) is optional. The bot needs certain [permissions](#temp-rooms-permissions) in this category.                                                |
+| Room name                             | The name of the temporary rooms, up to 100 characters. The name does not change during a call. Default: `Support - %username%`. You can use the placeholders below.                                                                                                                                                          |
+| Private rooms                         | If enabled, only the user, the staff member who took the call and the bot can see and join the room. Default: enabled.                                                                                                                                                                                                       |
+| Allow other staff members to join     | If enabled, members with one of your staff roles can see and join the room during a call, for example to help or listen in. Default: enabled.<br/><small><details><summary>Requirement</summary><blockquote>_"Private rooms" must be enabled. If it is disabled, everyone can join the room._</blockquote></details></small> |
+| User limit                            | The maximum number of people in a room. Enter `0` for no limit. Default: `0`.                                                                                                                                                                                                                                                |
+| Where staff wait for calls            | Decides who counts as available and how staff take a call. See [Where staff wait for calls](#temp-rooms-waiting-channels).                                                                                                                                                                                                   |
+
+**Placeholders for the room name:**
+
+| Placeholder          | Description                                    |
+| -------------------- | ---------------------------------------------- |
+| `%username%`         | Username of the user                           |
+| `%displayName%`      | The user's display name on your server         |
+| `%userID%`           | ID of the user                                 |
+| `%staffUsername%`    | Username of the staff member who took the call |
+| `%staffDisplayName%` | The staff member's display name on your server |
+| `%ticketID%`         | Number of the call                             |
+
+You can also use all [global placeholders](/docs/support-bot/general/global-placeholders).
+
+![Settings for temporary support rooms](@site/docs/assets/support-bot/voice-temp-rooms-en.png)
+
+### Where staff wait for calls {#temp-rooms-waiting-channels}
+
+| Option                     | How it works                                                                                                                                                                                                                                                               |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| In selected voice channels | Staff count as available while they are in one of the **Staff waiting channels** you select. The channels must be outside the support category and the room category. This is the default.                                                                                 |
+| In any voice channel       | Staff count as available in every voice channel on your server, except the queue channel and your server's AFK channel.                                                                                                                                                    |
+| Not in voice               | Staff don't need to be in a voice channel. When they click **Pull Next User**, the bot creates a room and waits for them to join. The user stays in the queue channel until then. This option requires [opening hours](/docs/support-bot/voice-support/intro#state-modes). |
+
+If you choose **Not in voice**, you can use **Time to join the room** to set how long the bot waits for the staff member. The default is 2 minutes. If they don't join in time, the room is deleted and the user returns to the front of the queue.
+
+If voice support opens based on [staff presence](/docs/support-bot/voice-support/intro#state-modes) and you use selected voice channels, add at least one waiting channel. Otherwise, the queue doesn't open while your staff wait outside a support channel.
+
+### Bot permissions {#temp-rooms-permissions}
+
+In the room category, the bot needs these permissions: View Channel, Manage Channels, Manage Permissions, Connect, Speak and Move Members.
+
+It also needs **Move Members** in the lobby channel and in all channels that staff and users are moved back to after a call.
+
+### Channel limits {#temp-rooms-limits}
+
+Discord allows up to 50 channels per category and 500 channels per server. If one of these limits is reached, the bot can't create a room. The staff member is informed, and the user stays in the queue.
+
+### Taking the next call {#temp-rooms-end-next}
+
+If a staff member clicks **Pull Next User** during a call, they can choose **End current call and take next**.
+
+By default, the bot creates a new room for the next user, because the room name contains the name of the previous user. To use the same room for several calls, choose a [room name](#temp-rooms-settings) without `%username%`, `%displayName%`, `%userID%` or `%ticketID%`, for example `Support room`.
+
+### Troubleshooting {#temp-rooms-troubleshooting}
+
+- **The bot can't create a room:** Check the [permissions](#temp-rooms-permissions) in the room category and the number of channels in the category and on your server.
+- **A room was not deleted after a call:** The bot tries again every 10 minutes and after each restart. If the bot crashed while it was creating the room, you may need to delete the channel yourself.
+
+## After a call {#call-end-action}
+
+Choose what happens to the user and everyone who was added to the call. These settings apply to all calls, including calls in permanent support channels.
+
+| Field            | Description                                                                                                                                                                                                                                                                      |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| When a call ends | `Disconnect the user` (default), `Move the user to the lobby channel` or `Move the user back to their previous channel`.                                                                                                                                                         |
+| Lobby channel    | The voice channel users are moved to. It can't be the queue channel or a channel in the support category or room category.<br/><small><details><summary>Requirement</summary><blockquote>_"Move the user to the lobby channel" must be selected._</blockquote></details></small> |
+
+If a user can't be moved, they are disconnected. This also happens with **Move the user back to their previous channel** if the user joined the queue channel directly, because there is no previous channel to move them to.
+
+Everyone else in a temporary room is moved back to their previous channel when the call ends, or disconnected if that isn't possible.
 
 ## Debrief {#debrief}
 

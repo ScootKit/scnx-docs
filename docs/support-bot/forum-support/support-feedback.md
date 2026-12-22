@@ -36,6 +36,6 @@ Collect a quick star rating from members after their thread closes, so you can m
 
 The rate-request and post-submission messages are customizable right on this page.
 
-## Seeing your reviews {#reviews}
+## View ratings {#reviews}
 
-This page also shows your **recent reviews**: the average rating and a list of the latest submissions (with any answers), pulled from the last 30 days - the same review view you get for Modmail and the Ticket System.
+You can find all ratings on the [Feedback](/docs/support-bot/general/feedback) page in your dashboard.

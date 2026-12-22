@@ -15,6 +15,10 @@ sidebar_label: "Ticket Claiming"
 - Lock the channel before a ticket is claimed so only the assigned team member can respond.
 - Configure whether non-assigned team members can view or write in claimed tickets.
 
+:::tip
+Do you want your staff to work through tickets in order? Use the [ticket queue](/docs/support-bot/general/ticket-queue).
+:::
+
 ## Setup {#setup}
 
 - Visit the [Ticket Claiming](https://scnx.app/glink?page=support-system/modmail/claiming) page in your dashboard.

@@ -16,12 +16,12 @@ sidebar_label: "Global Placeholders"
 
 ## Setup {#setup}
 
-- Bot, server, timestamp, and opening-hours placeholders are always available - no configuration required.
+- Bot, server, timestamp, opening-hours, and calendar placeholders are always available - no configuration required.
 - For ticket metric placeholders: enable [Ticket Utilization](/docs/support-bot/general/ticket-utilization) and/or [Estimated Wait Time](/docs/support-bot/general/estimated-wait-time) in your dashboard.
 - Use the placeholders below in any customizable message field (ticket opening messages, welcome messages, [statistics channel](/docs/support-bot/modmail/configuration#statistics-channels) names, etc.).
 
 :::info
-Not every placeholder is available in every context. Bot, server, timestamp, and opening-hours placeholders work in any customizable message. Ticket metric placeholders work in ticket opening messages, welcome messages, utilization/EWT messages, and statistics channels. Feature-specific placeholders (for example `%staffUser%` or `%estimatedWaitTime%`) are only available in the messages documented on their respective feature pages.
+Not every placeholder is available in every context. Bot, server, timestamp, opening-hours, and calendar placeholders work in any customizable message. Ticket metric placeholders work in ticket opening messages, welcome messages, utilization/EWT messages, and statistics channels. Feature-specific placeholders (for example `%staffUser%` or `%estimatedWaitTime%`) are only available in the messages documented on their respective feature pages.
 :::
 
 ## Available placeholders {#available-placeholders}
@@ -65,6 +65,18 @@ Timestamp placeholders use [Discord's native timestamp formatting](https://disco
 | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `%openingHours%` | A formatted representation of your configured [opening hours](/docs/support-bot/general/opening-hours). Empty if opening hours are not configured. |
 
+### Calendar {#calendar-placeholders}
+
+Use these placeholders to show entries from your [Calendar](/docs/support-bot/general/calendar), for example closures or notices.
+
+| Placeholder                | Description                                                                                                                 |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `%currentEvents%`          | All entries that are currently active. Shows "No current events." if there are none.                                        |
+| `%upcomingEvents%`         | The next 5 entries within 90 days. Shows "No upcoming events." if there are none. Weekly entries can appear more than once. |
+| `%event-1%` to `%event-5%` | One entry each, starting with active entries. Empty if there are not enough entries.                                        |
+
+Welcome messages, panels, Forum Support messages and Voice Support queue messages only show entries for their own support system. All other messages show the entries of all systems.
+
 ### Global metrics {#global-metrics}
 
 These placeholders show metrics across all tickets in the system.
@@ -95,7 +107,7 @@ If a placeholder's required feature is not enabled or no data is available, the 
 
 ## Where to use them {#where-to-use}
 
-Bot, server, timestamp, and opening-hours placeholders can be used in **any** customizable message field (the examples below also apply to them).
+Bot, server, timestamp, opening-hours, and calendar placeholders can be used in **any** customizable message field (the examples below also apply to them).
 
 Ticket metric placeholders can be used in:
 

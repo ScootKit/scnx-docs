@@ -14,6 +14,10 @@ sidebar_label: "Ticket-Claiming"
 - Sperre den Kanal vor dem Claimen eines Tickets.
 - Sende Zuweisungsbenachrichtigungen in einen Kanal, um Teammitglieder über neue Tickets zu informieren.
 
+:::tip
+Soll dein Team Tickets der Reihe nach bearbeiten? Verwende die [Ticket-Warteschlange](/de/docs/support-bot/general/ticket-queue).
+:::
+
 ## Einrichtung {#setup}
 
 - Erstelle einen privaten Textkanal für Zuweisungsbenachrichtigungen auf deinem Discord-Server.

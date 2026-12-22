@@ -53,14 +53,15 @@ KI-Antworten und -Zusammenfassungen nutzen das [KI-Guthaben](https://faq.scnx.ap
 
 Halte Threads in Bewegung und schließe diejenigen, die still geworden sind.
 
-| Einstellung                                         | Beschreibung                                                                                                                                 |
-| --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Erinnerung für unbeantwortete geclaimte Threads** | Wenn ein Teammitglied einen Thread beansprucht, aber innerhalb dieser Zeit nicht antwortet, erhält es eine Erinnerung. Beispiel: `24h`.      |
-| **Erinnerung für ungeclaimte Threads**              | Wenn ein neuer Thread so lange unbeansprucht in der Warteschlange liegt, wird dein Team erinnert. Beispiel: `6h`.                            |
-| **Auto-Schließen**                                  | Wenn aktiviert, werden Threads ohne Aktivität automatisch geschlossen.                                                                       |
-| **Benachrichtigung vor dem Schließen**              | Nach wie viel Stille das Mitglied eine Warnung "Dieser Thread wird bald geschlossen" erhält. Beispiel: `24h`.                                |
-| **Zeitraum bis zum Auto-Schließen**                 | Nach wie viel Stille der Thread tatsächlich geschlossen wird. Beispiel: `48h`.                                                               |
-| **Team über neue Threads benachrichtigen**          | Erwähne optional deine Team-Rollen in einem Kanal, sobald ein neuer Thread eröffnet wird. Siehe [Team-Benachrichtigung](#team-notification). |
+| Einstellung                                                               | Beschreibung                                                                                                                                 |
+| ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Erinnerung für unbeantwortete geclaimte Threads**                       | Wenn ein Teammitglied einen Thread beansprucht, aber innerhalb dieser Zeit nicht antwortet, erhält es eine Erinnerung. Beispiel: `24h`.      |
+| **Erinnerung für ungeclaimte Threads**                                    | Wenn ein neuer Thread so lange unbeansprucht in der Warteschlange liegt, wird dein Team erinnert. Beispiel: `6h`.                            |
+| **Auto-Schließen**                                                        | Wenn aktiviert, werden Threads ohne Aktivität automatisch geschlossen.                                                                       |
+| **Benachrichtigung vor dem Schließen**                                    | Nach wie viel Stille das Mitglied eine Warnung "Dieser Thread wird bald geschlossen" erhält. Beispiel: `24h`.                                |
+| **Zeitraum bis zum Auto-Schließen**                                       | Nach wie viel Stille der Thread tatsächlich geschlossen wird. Beispiel: `48h`.                                                               |
+| **Team darf das automatische Schließen für einzelne Threads ausschalten** | Wenn aktiviert, kann dein Team mit `/forum autoclose` verhindern, dass ein Thread wegen Inaktivität geschlossen wird.                        |
+| **Team über neue Threads benachrichtigen**                                | Erwähne optional deine Team-Rollen in einem Kanal, sobald ein neuer Thread eröffnet wird. Siehe [Team-Benachrichtigung](#team-notification). |
 
 :::tip Zeitangaben
 Zeitfelder akzeptieren einfache Werte wie `30m`, `6h` oder `48h` (Minuten, Stunden, Tage).

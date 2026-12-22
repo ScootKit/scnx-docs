@@ -53,14 +53,15 @@ AI answers and summaries use your server's AI Coins. The AI section only appears
 
 Keep threads moving and close out the ones that have gone quiet.
 
-| Setting                               | What it does                                                                                                            |
-| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| **Unanswered claimed reminder**       | If a staff member claims a thread but doesn't reply within this time, they get a nudge. Example: `24h`.                 |
-| **Unclaimed thread reminder**         | If a new thread sits in the queue unclaimed for this long, your team is reminded. Example: `6h`.                        |
-| **Auto-close**                        | When on, threads with no activity are closed automatically.                                                             |
-| **Notification before close**         | How long of silence before the member gets a "this will close soon" warning. Example: `24h`.                            |
-| **Auto-close timeframe**              | How long of silence before the thread is actually closed. Example: `48h`.                                               |
-| **Notify the team about new threads** | Optionally ping your staff roles in a channel whenever a new thread opens. See [Team notification](#team-notification). |
+| Setting                                                       | What it does                                                                                                            |
+| ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| **Unanswered claimed reminder**                               | If a staff member claims a thread but doesn't reply within this time, they get a nudge. Example: `24h`.                 |
+| **Unclaimed thread reminder**                                 | If a new thread sits in the queue unclaimed for this long, your team is reminded. Example: `6h`.                        |
+| **Auto-close**                                                | When on, threads with no activity are closed automatically.                                                             |
+| **Notification before close**                                 | How long of silence before the member gets a "this will close soon" warning. Example: `24h`.                            |
+| **Auto-close timeframe**                                      | How long of silence before the thread is actually closed. Example: `48h`.                                               |
+| **Allow staff to turn off auto-close for individual threads** | When on, staff can use `/forum autoclose` to keep a thread from being closed due to inactivity.                         |
+| **Notify the team about new threads**                         | Optionally ping your staff roles in a channel whenever a new thread opens. See [Team notification](#team-notification). |
 
 :::tip Time values
 Time fields accept friendly values like `30m`, `6h`, or `48h` (minutes, hours, days).

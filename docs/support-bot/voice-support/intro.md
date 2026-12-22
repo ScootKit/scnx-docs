@@ -32,6 +32,8 @@ Users with any of the configured [priority roles](/docs/support-bot/voice-suppor
 4. During the call, staff can add notes, view the user's prior voice-support history, or end the call - all from buttons posted into the voice channel's text chat.
 5. When the call ends, staff optionally fills out a [debrief form](/docs/support-bot/voice-support/configuration#debrief) and the user is optionally sent a [feedback request](/docs/support-bot/voice-support/configuration#user-feedback).
 
+The bot can also create a [temporary room](/docs/support-bot/voice-support/configuration#temp-rooms) for each call, so you don't need permanent support channels. You can then choose where your staff wait for calls.
+
 ## When voice support is "open" {#state-modes}
 
 Voice support can be in one of two states: **open** (users can queue) or **offline** (users can't reach your team). Two state modes decide which it is:

@@ -16,12 +16,12 @@ sidebar_label: "Globale Platzhalter"
 
 ## Einrichtung {#setup}
 
-- Bot-, Server-, Zeitstempel- und Öffnungszeiten-Platzhalter sind immer verfügbar - keine Konfiguration erforderlich.
+- Bot-, Server-, Zeitstempel-, Öffnungszeiten- und Kalender-Platzhalter sind immer verfügbar - keine Konfiguration erforderlich.
 - Für Ticket-Metrik-Platzhalter: Aktiviere [Ticket-Auslastung](/de/docs/support-bot/general/ticket-utilization) und/oder [Geschätzte Wartezeit](/de/docs/support-bot/general/estimated-wait-time) in deinem Dashboard.
 - Verwende die folgenden Platzhalter in jedem anpassbaren Nachrichtenfeld (Ticketöffnungsnachrichten, Willkommensnachrichten, Namen von [Statistik-Kanälen](/de/docs/support-bot/modmail/configuration#statistics-channels) usw.).
 
 :::info
-Nicht jeder Platzhalter ist in jedem Kontext verfügbar. Bot-, Server-, Zeitstempel- und Öffnungszeiten-Platzhalter funktionieren in jeder anpassbaren Nachricht. Ticket-Metrik-Platzhalter funktionieren in Ticketöffnungsnachrichten, Willkommensnachrichten, Auslastungs-/Wartezeit-Nachrichten und Statistik-Kanälen. Funktionsspezifische Platzhalter (zum Beispiel `%staffUser%` oder `%estimatedWaitTime%`) sind nur in den Nachrichten verfügbar, die auf den jeweiligen Funktionsseiten dokumentiert sind.
+Nicht jeder Platzhalter ist in jedem Kontext verfügbar. Bot-, Server-, Zeitstempel-, Öffnungszeiten- und Kalender-Platzhalter funktionieren in jeder anpassbaren Nachricht. Ticket-Metrik-Platzhalter funktionieren in Ticketöffnungsnachrichten, Willkommensnachrichten, Auslastungs-/Wartezeit-Nachrichten und Statistik-Kanälen. Funktionsspezifische Platzhalter (zum Beispiel `%staffUser%` oder `%estimatedWaitTime%`) sind nur in den Nachrichten verfügbar, die auf den jeweiligen Funktionsseiten dokumentiert sind.
 :::
 
 ## Verfügbare Platzhalter {#available-placeholders}
@@ -65,6 +65,18 @@ Zeitstempel-Platzhalter verwenden die [native Zeitstempel-Formatierung von Disco
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `%openingHours%` | Eine formatierte Darstellung deiner konfigurierten [Öffnungszeiten](/de/docs/support-bot/general/opening-hours). Leer, wenn keine Öffnungszeiten konfiguriert sind. |
 
+### Kalender {#calendar-placeholders}
+
+Mit diesen Platzhaltern zeigst du Einträge aus deinem [Kalender](/de/docs/support-bot/general/calendar) an, zum Beispiel Schließungen oder Hinweise.
+
+| Platzhalter                 | Beschreibung                                                                                                                                             |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `%currentEvents%`           | Alle Einträge, die gerade aktiv sind. Gibt es keine, steht dort "Keine aktuellen Termine.".                                                              |
+| `%upcomingEvents%`          | Die nächsten 5 Einträge innerhalb von 90 Tagen. Gibt es keine, steht dort "Keine anstehenden Termine.". Wöchentliche Einträge können mehrmals vorkommen. |
+| `%event-1%` bis `%event-5%` | Jeweils ein Eintrag, zuerst die aktiven. Leer, wenn es nicht genug Einträge gibt.                                                                        |
+
+Willkommensnachrichten, Panels, Nachrichten im Forum-Support und Warteschlangen-Nachrichten im Voice-Support zeigen nur Einträge für ihr eigenes Support-System an. Alle anderen Nachrichten zeigen die Einträge aller Systeme an.
+
 ### Globale Metriken {#global-metrics}
 
 Diese Platzhalter zeigen Metriken über alle Tickets im System.
@@ -95,7 +107,7 @@ Ist die für einen Platzhalter erforderliche Funktion nicht aktiviert oder sind 
 
 ## Wo du sie verwenden kannst {#where-to-use}
 
-Bot-, Server-, Zeitstempel- und Öffnungszeiten-Platzhalter können in **jedem** anpassbaren Nachrichtenfeld verwendet werden (die Beispiele unten gelten auch für sie).
+Bot-, Server-, Zeitstempel-, Öffnungszeiten- und Kalender-Platzhalter können in **jedem** anpassbaren Nachrichtenfeld verwendet werden (die Beispiele unten gelten auch für sie).
 
 Ticket-Metrik-Platzhalter können verwendet werden in:
 

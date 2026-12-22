@@ -47,3 +47,7 @@ sidebar_label: "Support-Bewertungen"
 | Ist dieses Feld notwendig? | Wenn aktiviert, müssen Nutzer dieses Feld ausfüllen.                                                        |
 | Minimale Eingabelänge      | Diese Anzahl an Zeichen müssen Nutzer zum Absenden mindestens eingeben.                                     |
 | Maximale Eingabelänge      | Diese Anzahl an Zeichen dürfen Nutzer zum Absenden maximal eingeben.                                        |
+
+## Bewertungen ansehen {#view-ratings}
+
+Alle Bewertungen findest du auf der Seite [Feedback](/de/docs/support-bot/general/feedback) in deinem Dashboard.

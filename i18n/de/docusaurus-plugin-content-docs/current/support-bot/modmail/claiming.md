@@ -15,6 +15,10 @@ sidebar_label: "Ticket-Claiming"
 - Sperre den Kanal, bevor ein Ticket geclaimed wurde, sodass nur das zugewiesene Teammitglied antworten kann.
 - Konfiguriere, ob nicht zugewiesene Teammitglieder geclaimte Tickets einsehen oder darin schreiben können.
 
+:::tip
+Soll dein Team Tickets der Reihe nach bearbeiten? Verwende die [Ticket-Warteschlange](/de/docs/support-bot/general/ticket-queue).
+:::
+
 ## Einrichtung {#setup}
 
 - Besuche die Seite [Ticket-Claiming](https://scnx.app/glink?page=support-system/modmail/claiming) in deinem Dashboard.

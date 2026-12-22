@@ -57,9 +57,12 @@ Sollte ein Befehl im Ticket-Kanal nicht angezeigt werden, besitzt du entweder ke
 | `/blocklist remove`      | Entfernt einen Nutzer von der Blockierungsliste.                                                                      |
 | `/blocklist status`      | Zeigt den Blockierungsstatus des ausgewählten Nutzers.                                                                |
 | `/ticket admin-open`     | Öffnet ein neues Ticket mit dem ausgewählten Nutzer.                                                                  |
+| `/ticket autoclose`      | Schaltet das automatische Schließen für das Ticket ein oder aus.                                                      |
 | `/ticket close`          | Schließt das Ticket. Alternativ kannst du auch den Knopf unter der Ticket-Nachricht verwenden.                        |
 | `/ticket form`           | Sendet ein Formular in das Ticket.                                                                                    |
 | `/ticket hold`           | Aktiviert/Deaktiviert die Pausierung für das Ticket.                                                                  |
+| `/ticket queue next`     | Beansprucht das nächste Ticket aus der [Ticket-Warteschlange](/de/docs/support-bot/general/ticket-queue).             |
+| `/ticket queue view`     | Zeigt die wartenden Tickets, die du beanspruchen kannst.                                                              |
 | `/ticket rename`         | Bearbeitet den Namen des Tickets.                                                                                     |
 | `/ticket schedule-close` | Plant die Schließung eines Tickets.                                                                                   |
 | `/ticket transfer`       | Verschiebt ein Ticket in ein anderes Thema. Alternativ kannst du auch den Knopf unter der Ticket-Nachricht verwenden. |

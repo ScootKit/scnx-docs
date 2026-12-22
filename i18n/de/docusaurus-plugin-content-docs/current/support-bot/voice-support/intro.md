@@ -32,6 +32,8 @@ Nutzer mit einer der konfigurierten [Prioritätsrollen](/de/docs/support-bot/voi
 4. Während des Gesprächs kann das Team Notizen hinzufügen, den bisherigen Sprachsupport-Verlauf des Nutzers einsehen oder das Gespräch beenden - alles über Knöpfe im Text-Chat des Sprachkanals.
 5. Nach dem Gespräch füllt das Team optional ein [Nachbesprechungs-Formular](/de/docs/support-bot/voice-support/configuration#debrief) aus, und der Nutzer erhält optional eine [Feedback-Anfrage](/de/docs/support-bot/voice-support/configuration#user-feedback).
 
+Der Bot kann auch für jeden Anruf einen [temporären Raum](/de/docs/support-bot/voice-support/configuration#temp-rooms) erstellen, sodass du keine festen Support-Kanäle brauchst. Du kannst dann festlegen, wo dein Team auf Anrufe wartet.
+
 ## Wann Sprachsupport „geöffnet" ist {#state-modes}
 
 Sprachsupport kann zwei Zustände haben: **geöffnet** (Nutzer können sich einreihen) oder **offline** (Nutzer erreichen dein Team nicht). Zwei Status-Modi legen fest, welcher Zustand gilt:

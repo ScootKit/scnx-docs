@@ -59,9 +59,12 @@ If a command is not shown in the ticket channel, you either don't have permissio
 | `/blocklist remove`      | Removes a user from the blocklist.                                                                    |
 | `/blocklist status`      | Shows the block status of the selected user.                                                          |
 | `/ticket admin-open`     | Opens a new ticket with the selected user.                                                            |
+| `/ticket autoclose`      | Turns automatic closing on or off for the ticket.                                                     |
 | `/ticket close`          | Closes the ticket. Alternatively, you can also use the button under the ticket message.               |
 | `/ticket form`           | Sends a form into the ticket.                                                                         |
 | `/ticket hold`           | Enables/disables pausing for the ticket.                                                              |
+| `/ticket queue next`     | Claims the next ticket from the [ticket queue](/docs/support-bot/general/ticket-queue).               |
+| `/ticket queue view`     | Shows the waiting tickets you can claim.                                                              |
 | `/ticket rename`         | Edits the ticket name.                                                                                |
 | `/ticket schedule-close` | Schedules closing a ticket.                                                                           |
 | `/ticket transfer`       | Moves a ticket to another topic. Alternatively, you can also use the button under the ticket message. |

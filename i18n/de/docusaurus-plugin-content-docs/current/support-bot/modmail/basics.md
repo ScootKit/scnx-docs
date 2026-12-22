@@ -63,28 +63,31 @@ Obwohl die Identität von Teammitgliedern dem Nutzer bei anonymen Nachrichten ni
 Modmail beinhaltet eine Reihe von Befehlen, die je nach Konfiguration verschiedene Aktionen ermöglichen.
 Wenn ein Befehl nicht im Ticket-Kanal angezeigt wird, hast du entweder keine Berechtigung für diesen Befehl, oder die Funktion wurde nicht konfiguriert.
 
-| Befehl                   | Beschreibung                                                              |
-| ------------------------ | ------------------------------------------------------------------------- |
-| `/blocklist add`         | Fügt einen Nutzer zur Blockierungsliste hinzu.                            |
-| `/blocklist list`        | Zeigt alle aktuell blockierten Nutzer an.                                 |
-| `/blocklist remove`      | Entfernt einen Nutzer von der Blockierungsliste.                          |
-| `/blocklist status`      | Zeigt den Blockierungsstatus des ausgewählten Nutzers an.                 |
-| `/modmail new-thread`    | Öffnet ein neues Ticket mit dem ausgewählten Nutzer.                      |
-| `/modmail claim`         | Claimt das aktuelle Ticket.                                               |
-| `/modmail remove-claim`  | Entfernt deine Zuweisung vom aktuellen Ticket.                            |
-| `/modmail assign`        | Weist einem bestimmten Teammitglied das aktuelle Ticket zu.               |
-| `/modmail close`         | Schließt das aktuelle Ticket.                                             |
-| `/modmail transfer`      | Verschiebt ein Ticket in ein anderes Thema.                               |
-| `/modmail rename`        | Benennt den aktuellen Ticket-Kanal um.                                    |
-| `/modmail form`          | Sendet ein Formular in das aktuelle Ticket.                               |
-| `/modmail s`             | Sendet ein Snippet in das aktuelle Ticket.                                |
-| `/modmail as`            | Sendet ein Snippet anonym in das aktuelle Ticket.                         |
-| `/modmail edit`          | Bearbeitet eine zuvor gesendete Nachricht anhand der Team-Nachrichten-ID. |
-| `/modmail delete`        | Löscht eine zuvor gesendete Nachricht anhand der Team-Nachrichten-ID.     |
-| `/ticket hold`           | Aktiviert/deaktiviert die Pausierung für das Ticket.                      |
-| `/ticket close-schedule` | Plant das Schließen eines Tickets.                                        |
-| `/ticket users add`      | Fügt einen neuen Nutzer zum Ticket hinzu.                                 |
-| `/ticket users remove`   | Entfernt einen zuvor hinzugefügten Nutzer vom Ticket.                     |
+| Befehl                   | Beschreibung                                                                                              |
+| ------------------------ | --------------------------------------------------------------------------------------------------------- |
+| `/blocklist add`         | Fügt einen Nutzer zur Blockierungsliste hinzu.                                                            |
+| `/blocklist list`        | Zeigt alle aktuell blockierten Nutzer an.                                                                 |
+| `/blocklist remove`      | Entfernt einen Nutzer von der Blockierungsliste.                                                          |
+| `/blocklist status`      | Zeigt den Blockierungsstatus des ausgewählten Nutzers an.                                                 |
+| `/modmail new-thread`    | Öffnet ein neues Ticket mit dem ausgewählten Nutzer.                                                      |
+| `/modmail claim`         | Claimt das aktuelle Ticket.                                                                               |
+| `/modmail remove-claim`  | Entfernt deine Zuweisung vom aktuellen Ticket.                                                            |
+| `/modmail assign`        | Weist einem bestimmten Teammitglied das aktuelle Ticket zu.                                               |
+| `/modmail queue next`    | Beansprucht das nächste Ticket aus der [Ticket-Warteschlange](/de/docs/support-bot/general/ticket-queue). |
+| `/modmail queue view`    | Zeigt die wartenden Tickets, die du beanspruchen kannst.                                                  |
+| `/modmail autoclose`     | Schaltet das automatische Schließen für das aktuelle Ticket ein oder aus.                                 |
+| `/modmail close`         | Schließt das aktuelle Ticket.                                                                             |
+| `/modmail transfer`      | Verschiebt ein Ticket in ein anderes Thema.                                                               |
+| `/modmail rename`        | Benennt den aktuellen Ticket-Kanal um.                                                                    |
+| `/modmail form`          | Sendet ein Formular in das aktuelle Ticket.                                                               |
+| `/modmail s`             | Sendet ein Snippet in das aktuelle Ticket.                                                                |
+| `/modmail as`            | Sendet ein Snippet anonym in das aktuelle Ticket.                                                         |
+| `/modmail edit`          | Bearbeitet eine zuvor gesendete Nachricht anhand der Team-Nachrichten-ID.                                 |
+| `/modmail delete`        | Löscht eine zuvor gesendete Nachricht anhand der Team-Nachrichten-ID.                                     |
+| `/ticket hold`           | Aktiviert/deaktiviert die Pausierung für das Ticket.                                                      |
+| `/ticket close-schedule` | Plant das Schließen eines Tickets.                                                                        |
+| `/ticket users add`      | Fügt einen neuen Nutzer zum Ticket hinzu.                                                                 |
+| `/ticket users remove`   | Entfernt einen zuvor hinzugefügten Nutzer vom Ticket.                                                     |
 
 ### Blockierungsliste {#blocklist}
 
