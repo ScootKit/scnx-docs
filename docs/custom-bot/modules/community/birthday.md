@@ -19,7 +19,7 @@ Let users set their birthday and congratulate them when they have a birthday.
 - If a user provides their birth year, the congratulation message can include their age.
 - Optional pre-birthday notifications posted a configurable number of days before a user's birthday. Multiple lead times can be configured (e.g. both 7 days and 1 day before), and they can optionally be routed to their own channel, separate from the actual congratulation messages.
 - `/birthday upcoming` lets any member preview the next N days of upcoming birthdays without browsing the embed.
-- Members who left the server no longer appear in the birthday embed. To delete a stored entry, use `/birthday delete` or, with admin birthday management enabled, `/manage-birthday remove`.
+- When a member leaves the server, their birthday is deleted. To delete an entry yourself, use `/birthday delete` or, with admin birthday management enabled, `/manage-birthday remove`.
 - Optional admin birthday management: admins can set, remove, lock, and unlock user birthdays.
 
 ## Setup {#setup}

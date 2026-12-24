@@ -34,7 +34,7 @@ Ein neuer Account postet Scam-Links, und du willst wissen, über wessen Einladun
 
 - Gib deinem Bot die Berechtigung "Server verwalten". Nur damit darf er laut Discord die Einladungen des Servers lesen.
 - Aktiviere das Modul, um Einladungen zu verfolgen - möglicherweise musst du deinen Bot anschließend einmal neustarten.
-- Standardmäßig dürfen nur Mitglieder mit der Berechtigung "Mitglieder moderieren" [`/trace-invites`](#commands) nutzen. Ändern kannst du das in den [Befehlsberechtigungen](/de/docs/custom-bot/slash-commands). Wer den Befehl nutzen darf, kann auch mit dessen Knopf alle Einladungen eines Nutzers widerrufen.
+- Standardmäßig dürfen nur Mitglieder mit der Berechtigung "Mitglieder moderieren" [`/trace-invites`](#commands) nutzen. Ändern kannst du das in den [Befehlsberechtigungen](/de/docs/custom-bot/slash-commands). Für den Knopf, mit dem man alle Einladungen eines Nutzers widerruft, braucht man die Berechtigung "Server verwalten".
 - Um Beitritte und Austritte zu protokollieren, lege einen Log-Kanal in deiner [Konfiguration](#configuration) fest. Der Bot braucht dort "Kanal ansehen", "Nachrichten senden" und "Links einbetten". Mitglieder mit der Berechtigung "Server verwalten" können eine Einladung mit dem Knopf "Diesen Invite entfernen" unter der Beitrittsmeldung entfernen.
 
 ## Verwendung {#usage}

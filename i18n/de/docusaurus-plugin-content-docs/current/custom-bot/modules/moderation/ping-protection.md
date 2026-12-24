@@ -80,6 +80,8 @@ Ist **Geschützten Mitgliedern erlauben, ihren Schutzstatus vorübergehend umzus
 
 ### Geschützte und freigestellte Listen {#lists}
 
+Die Listen können Moderatoren und Admins ansehen.
+
 Mit `/ping-protection list protected` siehst du alle **geschützten Nutzer und Rollen**.
 Mit `/ping-protection list whitelisted` siehst du alle **freigestellten Nutzer, Rollen und Kanäle**.
 

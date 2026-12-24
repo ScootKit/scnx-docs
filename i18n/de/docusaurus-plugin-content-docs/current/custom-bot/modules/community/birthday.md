@@ -19,7 +19,7 @@ Ermögliche es Nutzern, ihren Geburtstag festzulegen, und sich gegenseitig zu gr
 - Gibt ein Nutzer sein Geburtsjahr an, kann die Geburtstags-Nachricht auch sein Alter enthalten.
 - Optionale Vor-Geburtstags-Benachrichtigungen, die eine konfigurierbare Anzahl an Tagen vor dem Geburtstag eines Nutzers gepostet werden. Es können mehrere Vorlaufzeiten konfiguriert werden (z. B. sowohl 7 Tage als auch 1 Tag vor dem Geburtstag), und sie können optional in einen eigenen Kanal geleitet werden, getrennt von den eigentlichen Glückwunsch-Nachrichten.
 - `/birthday upcoming` ermöglicht es jedem Mitglied, eine Vorschau der Geburtstage in den nächsten N Tagen anzusehen, ohne durch das Embed scrollen zu müssen.
-- Mitglieder, die den Server verlassen haben, tauchen im Geburtstags-Embed nicht mehr auf. Einen gespeicherten Eintrag löschst du mit `/birthday delete` oder, bei aktivierter Geburtstagsverwaltung für Admins, mit `/manage-birthday remove`.
+- Verlässt ein Mitglied den Server, wird sein Geburtstag gelöscht. Selbst löschst du einen Eintrag mit `/birthday delete` oder, bei aktivierter Geburtstagsverwaltung für Admins, mit `/manage-birthday remove`.
 - Optionale Geburtstagsverwaltung für Admins: Administratoren können Geburtstage von Nutzern festlegen, entfernen, sperren und entsperren.
 
 ## Einrichtung {#setup}

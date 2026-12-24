@@ -37,8 +37,8 @@ A new account posts scam links and you want to know whose invite it used, so you
 1. Give your bot the "Manage Server" permission. Discord only lets a bot read a server's invites with it.
 2. Enable the module to start tracking invites - you might need to restart your bot to initiate the required hook.
 3. By default, only members with the "Moderate Members" permission can use [`/trace-invites`](#commands). You can change
-   this in the [command permissions](/docs/custom-bot/slash-commands). Anyone who may run it can also use its button that
-   revokes all of a user's invites.
+   this in the [command permissions](/docs/custom-bot/slash-commands). Its button that revokes all of
+   a user's invites needs the "Manage Server" permission.
 4. To log joins and leaves, [configure](#configuration) a log channel. The bot needs "View Channel", "Send Messages" and
    "Embed Links" there. Members with the "Manage Server" permission can revoke an invite with the "Revoke this invite"
    button below a join entry.

@@ -66,7 +66,7 @@ Boost-Nachrichten werden gesendet, wenn ein Nutzer deinen Server _das erste mal_
 
 ### Verlassens-Nachrichten einrichten {#setup-leave-messages}
 
-Verlassens-Nachrichten werden jedes mal gesendet, wenn ein Nutzer deinen Server verlässt.
+Verlassens-Nachrichten werden gesendet, wenn ein Nutzer deinen Server verlässt. Soll jeder Abschied gemeldet werden, auch von Mitgliedern, die innerhalb von sieben Tagen wieder gehen, schalte **Delete welcome message** aus.
 
 1. Erstelle oder wähle einen deiner Kanäle, in welchen der Bot deine Nachricht schicken soll, wenn ein Nutzer deinen Server verlässt. Der Bot benötigt
    die Rechte "Kanal anzeigen" ("View channel"), "Nachrichten senden" ("Send messages") und "Nachrichtenverlauf anzeigen" ("View message history") auf diesen Kanal.

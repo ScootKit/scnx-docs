@@ -85,6 +85,8 @@ command can be used once per minute.
 
 ### Protected and whitelisted lists {#lists}
 
+Moderators and administrators can view the lists.
+
 Use `/ping-protection list protected` to see all **protected users and roles**.
 Use `/ping-protection list whitelisted` to see all **whitelisted users, roles, and channels**.
 

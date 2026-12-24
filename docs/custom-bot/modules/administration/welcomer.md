@@ -73,7 +73,7 @@ a [Discord API limitation](https://github.com/discord/discord-api-docs/discussio
 
 ### Set up Leave Messages {#setup-leave-messages}
 
-Leave messages are sent every time a user leaves your server.
+Leave messages are sent when a user leaves your server. If you want every departure announced, also of members who leave within seven days of joining, turn **Delete welcome message** off.
 
 1. Create or select one of your channels in which the bot should send when a member leaves your server. The bot has
    to have the "View channel", "Send messages" and "View message history" permissions on it.
