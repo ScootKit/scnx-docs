@@ -160,7 +160,7 @@ Browse the rest by category: [Server messages](/docs/custom-commands/reference/t
 3. Fill in the fields that appear, like the time, the day of the week or the day of the month. A sentence like "Runs every day at 09:00." confirms what you picked.
 4. If you know cron expressions, **Advanced (raw cron)** lets you type one instead.
 
-Schedules use your bot's timezone, which you set in your bot's configuration. A schedule that runs too often is refused when you save. Inside a module, **Use module setting** lets the schedule come from a module setting that holds a schedule, so admins can change it without opening the flow.
+Schedules use your bot's timezone, which you set in your bot's configuration. The shortest interval is **every 5 minutes**. A schedule that runs more often, such as every 30 seconds, is refused when you save. For a live countdown, send a Discord timestamp once instead of editing a message over and over: Discord updates it by itself. Inside a module, **Use module setting** lets the schedule come from a module setting that holds a schedule, so admins can change it without opening the flow.
 
 A schedule has no person attached to it. Steps that need a member or a channel must get them some other way, for example from a fixed value, a module setting or a step that fetches them.
 

@@ -38,7 +38,7 @@ Teilnehmen kann, wer die Rolle @Aktiv hat **und** seit dem Start 20 Nachrichten 
 `/gmanage start` kennt zwei Bedingungen: eine Pflichtrolle und eine Zahl neuer Nachrichten. Keine Befehlsoption gibt es für:
 
 - **Ein Mindestlevel.** Nutze eine [Level-Belohnungsrolle](/docs/custom-bot/modules/community/levels#configuration-config) und verlange diese Rolle.
-- **Kontoalter, Beitrittsdatum oder Einladungen.** Verlange eine Rolle, die dein Team oder ein anderes System vergibt. Zusatzlose für Einladungen verstoßen gegen die Regeln von Discord, siehe Hinweis weiter unten.
+- **Kontoalter, Beitrittsdatum oder Einladungen.** Eine Einladungs-Bedingung gibt es nicht. Du kannst eine Rolle verlangen, die dein Team oder ein anderes System vergibt. Vergib keine Zusatzlose für Einladungen: Das verstößt gegen die Regeln von Discord, siehe Hinweis weiter unten.
 - **Mehrere Pflichtrollen.** Der Befehl nimmt genau eine Rolle.
 - **Laufende Gewinnspiele ändern oder zeitversetzt starten.** Beende das Gewinnspiel mit `/gmanage end` und starte ein neues. Für Starts nach Zeitplan gibt es in einem [Custom-Commands-Flow](/docs/custom-commands/bot-modules) einen Schritt, der Gewinnspiele erstellt.
 

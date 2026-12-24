@@ -46,7 +46,7 @@ Members ask for help or report others in public chat. With tickets, each case ge
   button below the first message sent in the ticket by the bot (will also be pinned).
 - Ticket participants (your staff and the user who opened the ticket) can attach files and embed links inside the ticket
   channel.
-- Once a ticket has been closed, the bot will generate a ticket transcript containing all messages sent. This transcript
+- Once a ticket has been closed, the bot will generate a [ticket transcript](#transcript-limits) with the latest messages. This transcript
   will be sent
   in the configured log channel (or the bot's general log channel if none is set) and to the user (if enabled). The
   ticket channel is deleted 20 seconds after closing.
@@ -101,6 +101,14 @@ A support and a report category:
 | Send user DM after ticket is closed | Enabled        |
 
 Add a second category named `Report` with its own channel and roles.
+
+## What does the ticket transcript contain? {#transcript-limits}
+
+- **Only the last 100 messages** of the ticket. Older messages of a longer ticket are not in the transcript.
+- **Text only.** Attachments, images and embeds are not included.
+- The link expires **after one year**.
+
+The ticket channel is deleted 20 seconds after closing, and there is no option to keep it. If you need the full history of a long ticket, for example for a dispute, save it before you close the ticket. Our [Support Bot](/docs/support-bot/ticket-system/intro) has its own ticket logs.
 
 ## What can it not do? {#limits}
 

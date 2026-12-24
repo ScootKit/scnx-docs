@@ -39,7 +39,7 @@ Mitglieder fragen im öffentlichen Chat um Hilfe oder melden dort andere. Mit Ti
 - Wenn ein Ticket erstellt wird, erstellt der Bot einen neuen Kanal in der eingestellten Kategorie mit den eingestellten Berechtigungen und Erwähnungen.
 - Teammitglieder und der Nutzer, der das Ticket erstellt hat, kann das Ticket mit dem Knopf "Ticket schließen" unter der ersten (und angepinnten) Nachricht des Kanals schließen.
 - Ticket-Teilnehmer (dein Team und der Nutzer, der das Ticket geöffnet hat) können im Ticket-Kanal Dateien anhängen und Links einbetten.
-- Nachdem das Ticket geschlossen wurde, wird der Bot ein Protokoll mit allen gesendeten Nachrichten erstellen. Es wird in den eingestellten Log-Kanal (sonst in den allgemeinen Log-Kanal des Bots) und an den Nutzer gesendet (falls aktiviert). Der Ticket-Kanal wird 20 Sekunden nach dem Schließen gelöscht.
+- Nachdem das Ticket geschlossen wurde, wird der Bot ein [Protokoll](#transcript-limits) mit den letzten Nachrichten erstellen. Es wird in den eingestellten Log-Kanal (sonst in den allgemeinen Log-Kanal des Bots) und an den Nutzer gesendet (falls aktiviert). Der Ticket-Kanal wird 20 Sekunden nach dem Schließen gelöscht.
 
 ## Befehle {#commands}
 
@@ -86,6 +86,14 @@ Eine Support- und eine Melde-Kategorie:
 | Nach Schließen des Tickets PN an Nutzer senden | Aktiviert        |
 
 Lege eine zweite Kategorie `Meldung` mit eigenem Kanal und eigenen Rollen an.
+
+## Was steht im Ticket-Protokoll? {#transcript-limits}
+
+- **Nur die letzten 100 Nachrichten** des Tickets. Ältere Nachrichten eines längeren Tickets fehlen im Protokoll.
+- **Nur Text.** Anhänge, Bilder und Embeds sind nicht enthalten.
+- Der Link läuft **nach einem Jahr** ab.
+
+Der Ticket-Kanal wird 20 Sekunden nach dem Schließen gelöscht, eine Option dagegen gibt es nicht. Brauchst du den ganzen Verlauf eines langen Tickets, etwa für einen Streitfall, sichere ihn, bevor du das Ticket schließt. Unser [Support Bot](/de/docs/support-bot/ticket-system/intro) hat eigene Ticket-Logs.
 
 ## Was kann das Modul nicht? {#limits}
 

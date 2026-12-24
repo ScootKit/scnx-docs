@@ -160,7 +160,7 @@ Den Rest findest du nach Kategorie: [Server-Nachrichten](/de/docs/custom-command
 3. Fülle die Felder aus, die erscheinen, zum Beispiel die Uhrzeit, den Wochentag oder den Tag im Monat. Ein Satz wie "Läuft jeden Tag um 09:00." bestätigt, was du ausgewählt hast.
 4. Wenn du Cron-Ausdrücke kennst, kannst du mit **Erweitert (Cron direkt bearbeiten)** stattdessen einen eintippen.
 
-Zeitpläne verwenden die Zeitzone deines Bots, die du in der Konfiguration deines Bots festlegst. Ein Zeitplan, der zu oft läuft, wird beim Speichern abgelehnt. In einem Modul kann der Zeitplan mit **Moduleinstellung verwenden** aus einer Moduleinstellung kommen, die einen Zeitplan enthält, sodass Admins ihn ändern können, ohne den Flow zu öffnen.
+Zeitpläne verwenden die Zeitzone deines Bots, die du in der Konfiguration deines Bots festlegst. Das kürzeste Intervall ist **alle 5 Minuten**. Ein Zeitplan, der öfter läuft, etwa alle 30 Sekunden, wird beim Speichern abgelehnt. Für einen Live-Countdown schickst du besser einmal einen Discord-Zeitstempel, statt ständig eine Nachricht zu bearbeiten: Discord aktualisiert ihn selbst. In einem Modul kann der Zeitplan mit **Moduleinstellung verwenden** aus einer Moduleinstellung kommen, die einen Zeitplan enthält, sodass Admins ihn ändern können, ohne den Flow zu öffnen.
 
 An einem Zeitplan hängt keine Person. Schritte, die ein Mitglied oder einen Kanal brauchen, müssen diese auf anderem Weg bekommen, zum Beispiel aus einem festen Wert, einer Moduleinstellung oder einem Schritt, der sie abruft.
 

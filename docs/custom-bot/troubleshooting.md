@@ -27,6 +27,8 @@ box at the top. Then check the "Issues" page of your bot. Most problems are name
   </ul>
 </details>
 
+Want to hear about it when your bot goes down? Set up [offline alerts](/docs/scnx/guilds/bots#notifications).
+
 ### The dashboard shows why your bot can't run {#blocked}
 
 <details>
@@ -35,13 +37,17 @@ box at the top. Then check the "Issues" page of your bot. Most problems are name
 | Message | What to do |
 | --- | --- |
 | "Your bot is running, but it is not on your server yet" | Click "Invite the bot" and select your server. |
-| "Discord rejected your bot token" | Reset the token in the [Discord Developer Portal](https://discord.com/developers/applications) under "Bot", then use "Change bot token" and start the bot. See [Change Bot-Token](/docs/scnx/guilds/bots#change-token). |
-| "Discord refused to start your bot" | In the Developer Portal under "Bot", enable "Presence Intent", "Server Members Intent" and "Message Content Intent", save and start the bot. |
+| "Your bot can't log in to Discord" or "Discord rejected your bot token" | The saved token is wrong or was reset. Reset the token in the [Discord Developer Portal](https://discord.com/developers/applications) under "Bot", then use "Change bot token" and start the bot. See [Change Bot-Token](/docs/scnx/guilds/bots#change-token). |
+| "Discord refused to start your bot", or "Bot could not log in because the intents were not enabled correctly" in the log | In the Developer Portal under "Bot", enable "Presence Intent", "Server Members Intent" and "Message Content Intent", save and start the bot. |
 | "Your bot was removed from your server" | Invite the bot again, then start it. |
 | "SCNX no longer accepts your bot" | Click "Re-sync access token and start". If it stops again right away, [contact support](https://scnx.app/help). |
 | "Your bot's configuration is invalid" | Open the "Issues" page, fix the named setting, then start the bot. |
 
 </details>
+
+### I can't invite my bot: "code grant" error {#invite-code-grant}
+
+If Discord asks for a code grant, or the dashboard says your bot can't be invited, the option "Requires OAuth2 Code Grant" is switched on for your application. Open the [Discord Developer Portal](https://discord.com/developers/applications), select your application, go to "Bot", turn "Requires OAuth2 Code Grant" **off**, save and [invite the bot](/docs/scnx/guilds/bots#invite-bot) again.
 
 ### Bot is not responding to commands {#not-responding}
 

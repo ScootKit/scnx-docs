@@ -38,7 +38,7 @@ Members can enter once they have the @Active role **and** have written 20 messag
 `/gmanage start` offers two requirements: one required role and a number of new messages. There is no command option for:
 
 - **A minimum level.** Use a [level reward role](/docs/custom-bot/modules/community/levels#configuration-config) and require that role.
-- **Account age, server join date or invites.** Require a role that your team or another system gives out. Rewarding invites with extra entries is against Discord's rules, see the caution below.
+- **Account age, server join date or invites.** There is no invite condition. You can require a role that your team or another system gives out. Don't give extra entries for invites: that is against Discord's rules, see the caution below.
 - **Several required roles.** The command takes one role.
 - **Editing a running giveaway or starting one later.** End it with `/gmanage end` and start a new one. To start giveaways on a schedule, a [Custom Commands flow](/docs/custom-commands/bot-modules) has a step that creates giveaways.
 

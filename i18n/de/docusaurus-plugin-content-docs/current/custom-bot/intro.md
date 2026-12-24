@@ -73,6 +73,10 @@ rund um die Uhr kostenlos gehostet und vollständig verwaltet über das [SCNX Da
 - **Als Bot anmelden** - Sende Nachrichten und Embeds als dein Bot und erstelle Self-Role-Nachrichten – alles direkt über das Dashboard. Entdecke die
   [Versende Nachrichten / Embeds, Self-Rollen & mehr Dokumentation](/de/docs/custom-bot/login-as-bot/) für Details.
 
+## Gibt es ein Musik- oder Instagram-Modul? {#not-available}
+
+Nein. Der Eigene Bot hat weder ein Modul, das Musik in Sprachkanälen abspielt, noch Instagram-Benachrichtigungen. Die Wartemusik im [Voice-Support](/docs/support-bot/voice-support/intro) des Support-Bots läuft nur für Leute in der Support-Warteschlange. Für Benachrichtigungen gibt es unter anderem Module für [YouTube](/docs/custom-bot/modules/integrations/youtube-notifications), [Twitch](/docs/custom-bot/modules/integrations/twitch-notifications) und [RSS-Feeds](/docs/custom-bot/modules/integrations/rss-notifications).
+
 ## Erste Schritte {#getting-started}
 
 1. **Richte deinen Bot ein** - Folge der [Eigenen Bot einrichten](/de/docs/custom-bot/) Dokumentation, um deine Discord-Applikation zu erstellen, ein Token zu generieren und deinen Bot mit SCNX zu verbinden.

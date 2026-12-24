@@ -81,6 +81,10 @@ managed entirely through the [SCNX Dashboard](https://scnx.app).
 - **Bot Log-In** - Send messages and embeds as your bot, create self-role messages - all from the dashboard. See the
   [Bot Log-In documentation](/docs/custom-bot/login-as-bot) for details.
 
+## Is there a music or Instagram module? {#not-available}
+
+No. The Custom Bot has no module that plays music in voice channels, and no Instagram notification module. The waiting music in the Support Bot's [Voice Support](/docs/support-bot/voice-support/intro) only plays for people in the support queue. For notifications there are modules for [YouTube](/docs/custom-bot/modules/integrations/youtube-notifications), [Twitch](/docs/custom-bot/modules/integrations/twitch-notifications) and [RSS feeds](/docs/custom-bot/modules/integrations/rss-notifications), among others.
+
 ## Getting started {#getting-started}
 
 1. **Set up your bot** - Follow the [setup guide](/docs/custom-bot) to create your Discord application, generate a
