@@ -22,6 +22,8 @@ Each entry is either **active** (the AI uses it) or **archived** (hidden from th
 Don't keyword-stuff. Write the entry like you're answering one of your members in chat. Cover the question phrasing real members use, plus the concrete answer they need. The AI is much better at finding the right entry when both the question and the answer are clearly written out.
 :::
 
+![The FAQ entries page with four entries that are ready, plus the buttons Bulk import and Add entry](@site/docs/assets/support-bot/ai-faq-entries-en.png)
+
 ## What makes a good entry {#good-entry}
 
 A few habits that consistently produce entries the AI uses well:

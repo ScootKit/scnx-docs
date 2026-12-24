@@ -40,6 +40,8 @@ For **Second level**, turn off **Users can open tickets with this topic**. Give 
 
 Create a [form](/docs/support-bot/general/forms) on the [Forms page](https://scnx.app/glink?page=support-system/forms), for example "Order number" as a required short field. In the topic, turn on **Require form-submission before open** and select the form. Do not ask for passwords or payment details.
 
+![The form editor with the question settings on the left and a preview of the bug report form on the right](@site/docs/assets/support-bot/form-editor-en.png)
+
 ### 4. Set your opening hours {#hours}
 
 On the [Opening Hours page](https://scnx.app/glink?page=support-system/opening-hours), turn on **Enable Opening-Hours?**, fill the weekly schedule and write the **Currently closed message**. Say when you answer again, for example "We answer on weekdays from 09:00 to 17:00." Plan holidays in the [calendar](/docs/support-bot/general/calendar).
@@ -52,6 +54,8 @@ On the [Opening Hours page](https://scnx.app/glink?page=support-system/opening-h
 4. Check the answers in **Test chat**.
 
 The gatekeeper only runs on tickets with a topic. A customer can always click **I still need help**.
+
+![The FAQ entries page with four entries that are ready, plus the buttons Bulk import and Add entry](@site/docs/assets/support-bot/ai-faq-entries-en.png)
 
 ### 6. Set up escalation {#escalation}
 

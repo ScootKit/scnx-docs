@@ -45,6 +45,8 @@ Der Gatekeeper läuft nur, wenn ein Ticket mit einem Thema geöffnet wird. Hast 
 6. Wähle, welche Themen der Gatekeeper prüft - ein globaler Standard plus eine Überschreibung pro Thema - siehe [Auswahl der zu prüfenden Themen](#per-topic-opt-out).
 7. Speichere und lade den Bot neu.
 
+![Die Einstellungen des Pre-Ticket-Gatekeepers mit den Schaltern für Modmail- und Ticket-System-Tickets, dem Verhalten bei Formularen, dem Standard für Themen und den Texten des Pop-ups](@site/docs/assets/support-bot/ai-faq-gatekeeper-de.png)
+
 ## Was Mitglieder erleben {#flow}
 
 Wenn ein Mitglied ein Ticket öffnet, sieht es Folgendes:

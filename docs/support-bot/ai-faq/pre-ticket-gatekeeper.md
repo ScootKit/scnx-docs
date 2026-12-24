@@ -45,6 +45,8 @@ The gatekeeper only runs when a ticket is opened with a topic. If you have no [M
 6. Choose which topics the gatekeeper screens - a global default plus a per-topic override on each topic - see [Choosing which topics to screen](#per-topic-opt-out).
 7. Save and reload the bot.
 
+![The Pre-ticket gatekeeper settings with the switches for Modmail and Ticket System tickets, form behavior, default for topics and the texts of the pop-up](@site/docs/assets/support-bot/ai-faq-gatekeeper-en.png)
+
 ## What members experience {#flow}
 
 When a member opens a ticket, here's what they see:

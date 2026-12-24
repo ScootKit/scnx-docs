@@ -64,6 +64,8 @@ sidebar_label: "Formulare"
 | Minimale Eingabelänge      | Diese Anzahl an Zeichen muss der Nutzer mindestens eingeben, um den Dialog absenden zu können. |
 | Maximale Eingabelänge      | Diese Anzahl an Zeichen darf der Nutzer maximal eingeben, um den Dialog absenden zu können.    |
 
+![Der Formular-Editor mit den Einstellungen der Fragen links und einer Vorschau des Fehlerbericht-Formulars rechts](@site/docs/assets/support-bot/form-editor-de.png)
+
 ## Welche Feldtypen kann ein Formular haben? {#question-types}
 
 | Feldtyp                                                    | Wofür                                                          | Grenzen                                |

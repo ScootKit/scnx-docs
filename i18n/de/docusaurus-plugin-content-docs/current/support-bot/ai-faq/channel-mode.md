@@ -27,6 +27,8 @@ Du kannst die KI Fragen direkt in ausgewählten Kanälen beantworten lassen - n�
 4. Passe die unten beschriebenen Filter an deine Community an.
 5. Speichere und lade den Bot neu.
 
+![Die Einstellungen unter Automatisch in Kanälen antworten: Kanalliste, Cooldown, Mindest-Fragelänge, ignorierte Präfixe, Feedback-Buttons und Nachrichten](@site/docs/assets/support-bot/ai-faq-channels-de.png)
+
 ## Was Mitglieder erleben {#answer-flow}
 
 Wenn ein Mitglied in einem deiner ausgewählten Kanäle eine Frage stellt, antwortet der Bot fast sofort mit einem kurzen Platzhalter "Die KI prüft die FAQ…". Ein paar Sekunden später wird genau diese Nachricht **direkt bearbeitet** und enthält die eigentliche KI-Antwort. Wenn du die Daumen-hoch-/Daumen-runter-Buttons aktiviert hast, erscheinen sie darunter.

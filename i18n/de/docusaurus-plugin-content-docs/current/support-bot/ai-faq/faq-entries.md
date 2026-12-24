@@ -22,6 +22,8 @@ Jeder Eintrag ist entweder **aktiv** (die KI nutzt ihn) oder **archiviert** (fü
 Stopfe keine Schlüsselwörter hinein. Schreibe den Eintrag so, als würdest du einem deiner Mitglieder im Chat antworten. Decke die Formulierungen ab, die echte Mitglieder verwenden, plus die konkrete Antwort, die sie brauchen. Die KI findet den richtigen Eintrag deutlich besser, wenn sowohl die Frage als auch die Antwort klar ausgeschrieben sind.
 :::
 
+![Die Seite FAQ-Einträge mit vier bereiten Einträgen und den Buttons Mehrere importieren und Eintrag hinzufügen](@site/docs/assets/support-bot/ai-faq-entries-de.png)
+
 ## Was einen guten Eintrag ausmacht {#good-entry}
 
 Einige Gewohnheiten, die zuverlässig zu Einträgen führen, die die KI gut nutzt:

@@ -64,6 +64,8 @@ sidebar_label: "Forms"
 | Minimum input length    | The minimum number of characters the user must enter to submit the dialog.          |
 | Maximum input length    | The maximum number of characters the user is allowed to enter to submit the dialog. |
 
+![The form editor with the question settings on the left and a preview of the bug report form on the right](@site/docs/assets/support-bot/form-editor-en.png)
+
 ## Which question types can a form have? {#question-types}
 
 | Field type                                   | Use it for                                              | Limits                   |

@@ -27,6 +27,8 @@ You can let the AI answer questions directly in selected channels - useful for h
 4. Adjust the filters below to suit your community.
 5. Save and reload the bot.
 
+![The settings under Auto-answer in channels: channel list, cooldown, minimum question length, ignored prefixes, feedback buttons and messages](@site/docs/assets/support-bot/ai-faq-channels-en.png)
+
 ## What members experience {#answer-flow}
 
 When a member posts a question in one of your selected channels, the bot replies with a short "Looking that up..." placeholder almost instantly. A few seconds later, that same message is **edited in place** with the actual AI answer. If you've turned on the thumbs-up / thumbs-down buttons, they appear underneath.

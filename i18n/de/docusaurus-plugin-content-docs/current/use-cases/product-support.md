@@ -40,6 +40,8 @@ Bei **Zweite Stufe** schaltest du die Option aus, mit der Mitglieder ein Ticket 
 
 Erstelle auf der [Formular-Seite](https://scnx.app/de/glink?page=support-system/forms) ein [Formular](/de/docs/support-bot/general/forms), etwa mit "Bestellnummer" als kurzem Pflichtfeld. Aktiviere im Thema **Absendung eines Formulars vor Öffnen verlangen** und wähle das Formular aus. Frage keine Passwörter oder Zahlungsdaten ab.
 
+![Der Formular-Editor mit den Einstellungen der Fragen links und einer Vorschau des Fehlerbericht-Formulars rechts](@site/docs/assets/support-bot/form-editor-de.png)
+
 ### 4. Öffnungszeiten festlegen {#hours}
 
 Aktiviere auf der Seite [Öffnungszeiten](https://scnx.app/de/glink?page=support-system/opening-hours) **Öffnungszeiten aktivieren?**, fülle den Wochenplan aus und schreibe die **Nachricht außerhalb Öffnungszeiten**. Sag darin, wann du wieder antwortest, zum Beispiel "Wir antworten werktags von 09:00 bis 17:00 Uhr." Feiertage planst du im [Kalender](/de/docs/support-bot/general/calendar).
@@ -52,6 +54,8 @@ Aktiviere auf der Seite [Öffnungszeiten](https://scnx.app/de/glink?page=support
 4. Prüfe die Antworten im **Test-Chat**.
 
 Die KI springt nur bei Tickets mit Thema an. Mit **Ich brauche weiterhin Hilfe** kommt jede Person trotzdem zum Ticket.
+
+![Die Seite FAQ-Einträge mit vier bereiten Einträgen und den Buttons Mehrere importieren und Eintrag hinzufügen](@site/docs/assets/support-bot/ai-faq-entries-de.png)
 
 ### 6. Eskalation einrichten {#escalation}
 
