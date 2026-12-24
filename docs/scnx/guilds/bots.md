@@ -176,7 +176,7 @@ To change the language of your bot, please
 3. Select the new language you want to switch to.
 4. Save the changes. Your bot will automatically restart to apply the changes.
 
-![](@site/docs/assets/scnx/guilds/bots/change-language.png)
+![Dialog to change the bot language with English and German to choose from and the buttons Cancel and Confirm](@site/docs/assets/scnx/guilds/bots/change-language.png)
 
 <details>
     <summary>The language of my server is not supported</summary>
@@ -235,7 +235,7 @@ You can change the Profile-Picture and username of your bot without ever leaving
 4. Save the changes.
 5. It might take a few minutes for the changes to propagate to Discord, so please be patient.
 
-![](@site/docs/assets/scnx/guilds/bots/edit-profile.png)
+![Dialog to customize the bot user with fields for name, profile picture, banner and About Me, next to a live preview](@site/docs/assets/scnx/guilds/bots/edit-profile.png)
 
 <details>
     <summary>An issue occurred when I tried changing my bot's profile</summary>
@@ -307,7 +307,7 @@ Here's how you can share the logs of your bot:
 4. Copy **both** the log URL and error log and send them **both** to our staff to investigate. If you have technical
    experience, you might also be able to use the logs to diagnose the issue yourself.
 
-![](@site/docs/assets/scnx/guilds/bots/share-logs.png)
+![Advanced options of the bot with Share your bot's logs opened and the Share logs button marked](@site/docs/assets/scnx/guilds/bots/share-logs.png)
 
 ## How do I change my bot token? {#change-token}
 
@@ -339,7 +339,7 @@ You can change the token of your Bot easily without needing to delete your Bot f
 5. Enter your new Bot-Token and confirm it by pressing "Change token".
 6. Your token will be saved and your bot will restart to apply the changes.
 
-![](@site/docs/assets/scnx/guilds/bots/change-token.png)
+![Advanced options of the bot with Change Bot-Token opened, the field for the new token and the Change token button marked](@site/docs/assets/scnx/guilds/bots/change-token.png)
 
 Use a new token from the same application. SCNX switches the privileged intents on when a bot is set up, not when you change the token. If you enter the token of a different application, switch on **Presence Intent**, **Server Members Intent** and **Message Content Intent** for it yourself in the Discord Developer Portal ("Bot" page), restart your bot and invite the new application to your server.
 

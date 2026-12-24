@@ -153,7 +153,7 @@ Um die Sprache deines Bots zu ändern,
 3. Wähle die Sprache aus, zu welcher du wechseln möchtest.
 4. Speichere die Änderungen. Dein Bot wird automatisch neustarten, um die Änderungen anzunehmen.
 
-![](@site/docs/assets/scnx/guilds/bots/change-language.png)
+![Dialog zum Wechseln der Bot-Sprache mit Englisch und Deutsch zur Auswahl und den Buttons Abbrechen und Bestätigen](@site/docs/assets/scnx/guilds/bots/change-language-de.png)
 
 <details>
     <summary>Die Sprache von meinem Server wird nicht unterstützt</summary>
@@ -206,7 +206,7 @@ So kannst du das Profil-Bild und den Nutzernamen deines Bots ändern, ohne SCNX 
 4. Speichere die Änderungen.
 5. Es kann ein paar Minuten dauern, bis deine Änderungen auch auf Discord angezeigt werden, also gedulde dich bitte.
 
-![](@site/docs/assets/scnx/guilds/bots/edit-profile.png)
+![Dialog zum Anpassen des Bot-Nutzers mit Feldern für Name, Profilbild, Banner und "Über mich" neben einer Live-Vorschau](@site/docs/assets/scnx/guilds/bots/edit-profile-de.png)
 
 <details>
     <summary>Ein Fehler erscheint, wenn ich versuche, das Profil meines Bots zu ändern</summary>
@@ -267,7 +267,7 @@ So kannst du die Bot Logs teilen:
 3. Klicke auf "Teile deine Bot Logs" und danach auf "Logs teilen". Dein Bot-Host wird nun die Logs auf [paste.scootkit.com](https://paste.scootkit.com) hochladen, dies kann ein paar Sekunden dauern.
 4. Kopiere **beide** Log-URLs (Log und Fehler-Log) und sende **beide** an unser Team. Wenn du technische Erfahrung hast, kannst eventuell Fehler durch die Logs selbst beheben.
 
-![](@site/docs/assets/scnx/guilds/bots/share-logs.png)
+![Erweiterte Optionen des Bots mit geöffnetem Punkt Teile deine Bot Logs und markiertem Button Logs teilen](@site/docs/assets/scnx/guilds/bots/share-logs-de.png)
 
 ## Wie ändere ich den Bot-Token? {#change-token}
 
@@ -291,10 +291,10 @@ Du kannst den Bot Token ändern, ohne deinen Bot von SCNX löschen zu müssen. B
    oder das [eigene Bot-](https://scnx.app/de/glink?page=bot/manage) Dashboard.
 3. Klicke auf "Mehr Optionen" in dem "Status"-Panel von deinem Bot.
 4. Klicke auf "Bot-Token ändern".
-5. Füge deinen neuen Bot-Token ein und bestätige die Änderung, indem du auf "Token ändern" klickst.
+5. Füge deinen neuen Bot-Token ein und bestätige die Änderung, indem du auf "Bot-Token ändern" klickst.
 6. Dein Bot Token wird gespeichert und dein Bot wird neu gestartet, um die Änderungen zu speichern.
 
-![](@site/docs/assets/scnx/guilds/bots/change-token.png)
+![Erweiterte Optionen des Bots mit geöffnetem Punkt Bot-Token ändern, dem Feld für den neuen Token und markiertem Button Bot-Token ändern](@site/docs/assets/scnx/guilds/bots/change-token-de.png)
 
 Nimm einen neuen Token derselben Applikation. SCNX schaltet die privilegierten Intents beim Einrichten eines Bots ein, nicht beim Ändern des Tokens. Gibst du den Token einer anderen Applikation ein, schalte für sie **Presence Intent**, **Server Members Intent** und **Message Content Intent** selbst im Discord Developer Portal ein (Seite "Bot"), starte deinen Bot neu und lade die neue Applikation auf deinen Server ein.
 
