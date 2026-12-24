@@ -15,6 +15,10 @@
     "message": "Lege ganz einfach auf SCNX los - hier sind alle Anleitungen, die du brauchst.",
     "description": "The generated-index page description for category 'Getting Started' in sidebar 'startSidebar'"
   },
+  "sidebar.startSidebar.category.Use cases": {
+    "message": "Anwendungsbeispiele",
+    "description": "The label for category 'Use cases' in sidebar 'startSidebar'"
+  },
   "sidebar.startSidebar.category.Detailed documentation": {
     "message": "Detaillierte Dokumentation",
     "description": "The label for category 'Detailed documentation' in sidebar 'startSidebar'"
@@ -466,5 +470,61 @@
   "sidebar.customCommandsSidebar.doc.Bot modules": {
     "message": "Bot-Module",
     "description": "The label for the doc item 'Bot modules' in sidebar 'customCommandsSidebar'"
+  },
+  "sidebar.sitesSidebar.doc.Overview & getting started": {
+    "message": "Überblick & Einstieg",
+    "description": "The label for the doc item 'Overview & getting started' in sidebar 'sitesSidebar'"
+  },
+  "sidebar.sitesSidebar.doc.The editor workspace": {
+    "message": "Der Editor",
+    "description": "The label for the doc item 'The editor workspace' in sidebar 'sitesSidebar'"
+  },
+  "sidebar.sitesSidebar.doc.Pages & navigation menu": {
+    "message": "Seiten & Navigationsmenü",
+    "description": "The label for the doc item 'Pages & navigation menu' in sidebar 'sitesSidebar'"
+  },
+  "sidebar.sitesSidebar.doc.Videos, maps & other services": {
+    "message": "Videos, Karten & andere Dienste",
+    "description": "The label for the doc item 'Videos, maps & other services' in sidebar 'sitesSidebar'"
+  },
+  "sidebar.sitesSidebar.doc.Custom domains": {
+    "message": "Eigene Domains",
+    "description": "The label for the doc item 'Custom domains' in sidebar 'sitesSidebar'"
+  },
+  "sidebar.sitesSidebar.doc.Forms": {
+    "message": "Formulare",
+    "description": "The label for the doc item 'Forms' in sidebar 'sitesSidebar'"
+  },
+  "sidebar.sitesSidebar.doc.Blog & announcements": {
+    "message": "Blog & Ankündigungen",
+    "description": "The label for the doc item 'Blog & announcements' in sidebar 'sitesSidebar'"
+  },
+  "sidebar.sitesSidebar.doc.Events": {
+    "message": "Events",
+    "description": "The label for the doc item 'Events' in sidebar 'sitesSidebar'"
+  },
+  "sidebar.sitesSidebar.doc.Announcement bar, redirects & link-in-bio": {
+    "message": "Ankündigungsleiste, Weiterleitungen & Link-in-Bio",
+    "description": "The label for the doc item 'Announcement bar, redirects & link-in-bio' in sidebar 'sitesSidebar'"
+  },
+  "sidebar.sitesSidebar.doc.Settings": {
+    "message": "Einstellungen",
+    "description": "The label for the doc item 'Settings' in sidebar 'sitesSidebar'"
+  },
+  "sidebar.sitesSidebar.doc.Analytics": {
+    "message": "Statistiken",
+    "description": "The label for the doc item 'Analytics' in sidebar 'sitesSidebar'"
+  },
+  "sidebar.sitesSidebar.doc.Search on your site": {
+    "message": "Suche auf deiner Website",
+    "description": "The label for the doc item 'Search on your site' in sidebar 'sitesSidebar'"
+  },
+  "sidebar.sitesSidebar.doc.Content rules & legal": {
+    "message": "Inhaltsregeln & Rechtliches",
+    "description": "The label for the doc item 'Content rules & legal' in sidebar 'sitesSidebar'"
+  },
+  "sidebar.sitesSidebar.doc.Publishing & going live": {
+    "message": "Veröffentlichen & live gehen",
+    "description": "The label for the doc item 'Publishing & going live' in sidebar 'sitesSidebar'"
   }
 }

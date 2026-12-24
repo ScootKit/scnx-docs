@@ -45,6 +45,56 @@ const sidebars = {
         },
         {
             type: 'category',
+            label: 'Use cases',
+            link: {
+                type: 'doc',
+                id: 'use-cases/index'
+            },
+            items: [
+                {
+                    type: 'doc',
+                    id: 'use-cases/product-support'
+                },
+                {
+                    type: 'doc',
+                    id: 'use-cases/support-team-workflow'
+                },
+                {
+                    type: 'doc',
+                    id: 'use-cases/staff-applications'
+                },
+                {
+                    type: 'doc',
+                    id: 'use-cases/game-studio'
+                },
+                {
+                    type: 'doc',
+                    id: 'use-cases/creator-community'
+                },
+                {
+                    type: 'doc',
+                    id: 'use-cases/minecraft-server'
+                },
+                {
+                    type: 'doc',
+                    id: 'use-cases/member-onboarding'
+                },
+                {
+                    type: 'doc',
+                    id: 'use-cases/raid-and-spam-protection'
+                },
+                {
+                    type: 'doc',
+                    id: 'use-cases/switching-bots'
+                },
+                {
+                    type: 'doc',
+                    id: 'use-cases/before-big-changes'
+                }
+            ]
+        },
+        {
+            type: 'category',
             label: 'Discord',
             collapsed: false,
             items: [
@@ -503,6 +553,16 @@ const sidebars = {
                 },
                 {
                     type: 'doc',
+                    label: 'Pages & navigation menu',
+                    id: 'sites/pages-and-navigation'
+                },
+                {
+                    type: 'doc',
+                    label: 'Videos, maps & other services',
+                    id: 'sites/embeds-and-integrations'
+                },
+                {
+                    type: 'doc',
                     label: 'Custom domains',
                     id: 'sites/custom-domains'
                 },
@@ -535,6 +595,11 @@ const sidebars = {
                     type: 'doc',
                     label: 'Analytics',
                     id: 'sites/analytics'
+                },
+                {
+                    type: 'doc',
+                    label: 'Search on your site',
+                    id: 'sites/search'
                 },
                 {
                     type: 'doc',
@@ -625,7 +690,7 @@ const sidebars = {
             link: {
                 type: 'generated-index',
                 title: 'AI FAQ',
-                description: 'Let an AI answer common questions from a staff-authored FAQ - in channels and before tickets are opened. Currently available as an early-access feature.',
+                description: 'Let an AI answer common questions from a staff-authored FAQ - in channels and before tickets are opened. Currently in beta.',
                 slug: 'support-bot/ai-faq'
             },
             items: [
@@ -676,7 +741,7 @@ const sidebars = {
             link: {
                 type: 'generated-index',
                 title: 'Voice Support',
-                description: 'Offer live voice support on Discord - users queue in a voice channel, staff pull them into private support channels one at a time. Currently available as an early-access feature.',
+                description: 'Offer live voice support on Discord - users queue in a voice channel, staff pull them into private support channels one at a time.',
                 slug: 'support-bot/voice-support'
             },
             items: [
