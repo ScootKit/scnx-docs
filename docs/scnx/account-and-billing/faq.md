@@ -113,6 +113,8 @@ You'll be assigned a custom IBAN on a virtual bank account. Every payment arrivi
 
 Wired too much money? Don't worry - your balance will be automatically used for future payments.
 
+**How long does a bank transfer take?** Standard transfers usually arrive within 1-3 business days, instant transfers (SEPA Instant) within minutes. After the money arrives, crediting it can take up to 24 hours. Your purchase then activates on its own, so don't send the money twice. If it takes longer, [contact our billing team](https://scnx.app/help).
+
 ## Billing & Invoices
 
 :::warning
@@ -125,9 +127,19 @@ Visit your [payment page](https://scnx.app/user/payments) to review and cancel r
 
 If you subscribed on Discord, manage your subscription in your Discord account settings.
 
+### What happens after I cancel? {#after-cancel}
+
+Your subscription isn't renewed, and you keep your plan until the end of the period you've paid for. The cancel dialog shows that date. If there is an open balance for the current period, it is still charged.
+
+**My server was downgraded right away:** this happens when the latest invoice wasn't paid yet at the time of cancelling. Then the subscription ends immediately. If you had already started a payment for it, such as a bank transfer, give it up to 4 business days to arrive before you cancel. If you did pay and your server was downgraded anyway, [contact our billing team](https://scnx.app/help).
+
+Deleting your bot or kicking it from your server doesn't cancel anything.
+
 ### How do I set my billing address? {#billing-details}
 
 Visit the [payment page](https://scnx.app/user/payments) and find the invoice data section. Your details will only be used for new invoices. We may ask you to verify details as required by law.
+
+Need an invoice that has already been issued to show different details, for example your company? [Contact our billing team](https://scnx.app/help) with the invoice number.
 
 ### I am VAT exempt {#vat}
 
@@ -136,6 +148,10 @@ Contact [billing@scnx.xyz](mailto:billing@scnx.xyz) to verify your account.
 ### How do I get a refund? {#refund}
 
 [Contact our team](https://scnx.app/help) to request a refund. Refunds are handled on a case-by-case basis per our [Terms of Service](https://scootk.it/scnx-tos).
+
+**Bought the upgrade for the wrong server?** The purchase dialog states that upgrades can't be transferred or refunded after you confirm them. If it happened anyway, [contact our billing team](https://scnx.app/help) before you change or delete anything.
+
+**Thinking about a chargeback?** Contact us first and ask for a refund. A chargeback or dispute filed without asking for a refund can get your account disabled.
 
 ### My card was declined {#no-reason-decline}
 
@@ -173,6 +189,12 @@ See [Account Security - Losing Access](/docs/scnx/account-and-billing/account-se
 [Contact our team](https://scnx.app/help) to request deletion of your SCNX account and all associated data. As we are based in the European Union, we comply with the [GDPR](https://gdpr-info.eu/) and will process your request promptly.
 
 After our team has started the deletion, you get an email with the subject "Confirm Account Deletion". Nothing is deleted until you open the link in it. The link is valid for 7 days, and the email lists what gets deleted and what has to be kept. You get another email once the deletion is complete.
+
+The confirmation page and email say what stays: invoices and payment records are kept for 10 years because tax law requires it, and a few anonymized or pseudonymized records for up to 3 years. Deleting a server or bot doesn't delete your account. Questions about a deletion: [user-deletion@scnx.xyz](mailto:user-deletion@scnx.xyz).
+
+### How do I get a copy of my data? {#data-copy}
+
+There is no download button in the dashboard. Email [compliance@scnx.xyz](mailto:compliance@scnx.xyz) and ask for a copy of your data. You get a download link, and the password for it through a separate channel. Data your bot collected on a Discord server is managed by that server's team. Details about how we process data are in our [privacy policy](https://scootkit.net/privacy).
 
 ## Privacy & Discord Access
 

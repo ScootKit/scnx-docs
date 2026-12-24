@@ -24,6 +24,8 @@ Checkin-Anzeigen werden Nutzern angezeigt, wenn sie ihren kostenlosen Serverplan
 
 Dashboard-Anzeigen werden als kleine Banner in der unteren rechten Ecke des SCNX-Dashboards angezeigt, während Nutzer ihre Server durchsuchen.
 
+Server mit unserem Unlimited- oder Professional-Plan zeigen diese Anzeigen auf ihren Serverseiten nicht.
+
 - **Format:** Text + Bild
 - **Zielgruppe:** Wird Dashboard-Nutzern ungefähr alle 30 Sekunden angezeigt
 - **Abrechnung:** Pro 1.000 Aufrufe und pro Klick abgerechnet

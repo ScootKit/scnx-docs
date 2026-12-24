@@ -88,6 +88,8 @@ Wenn du per Banküberweisung bezahlst, wird dir eine individuelle IBAN auf einem
 
 Aus Versehen zu viel Geld überwiesen? Keine Sorge: Dein Guthaben wird automatisch für zukünftige Zahlungen verwendet.
 
+**Wie lange dauert eine Überweisung?** Normale Überweisungen sind meist nach 1-3 Werktagen da, Echtzeitüberweisungen (SEPA Instant) nach wenigen Minuten. Nach dem Geldeingang kann die Gutschrift noch bis zu 24 Stunden dauern. Danach wird dein Kauf von selbst freigeschaltet, überweise also nicht doppelt. Dauert es länger, [melde dich beim Billing-Team](https://scnx.app/help).
+
 ## Abrechnung & Rechnungen
 
 ### Wie verwalte ich mein Abonnement? {#manage-subscription}
@@ -96,13 +98,31 @@ Um dein Abonnement zu verwalten, besuche die [Zahlungsseite](https://scnx.app/de
 
 Wenn du auf Discord abonniert hast, musst du dein Abo auf Discord verwalten. Wir können dir bei Problemen mit einem Abo auf Discord nicht helfen.
 
+### Was passiert nach der Kündigung? {#after-cancel}
+
+Dein Abo wird nicht verlängert, und dein Plan bleibt bis zum Ende des bezahlten Zeitraums. Das Datum steht im Kündigungsdialog. Ist für den laufenden Zeitraum noch ein Betrag offen, wird er trotzdem abgebucht.
+
+**Mein Server wurde sofort herabgestuft:** Das passiert, wenn die letzte Rechnung beim Kündigen noch nicht bezahlt war. Dann endet das Abo sofort. Hast du die Zahlung schon angestoßen, etwa per Überweisung, warte bis zu 4 Werktage, bevor du kündigst. Hast du bezahlt und dein Server wurde trotzdem herabgestuft, [melde dich beim Billing-Team](https://scnx.app/help).
+
+Den Bot zu löschen oder vom Server zu kicken kündigt nichts.
+
 ### Wie lege ich meine Rechnungsadresse fest? {#billing-details}
 
 Um deine Rechnungsadresse festzulegen, gehe zur [Zahlungsseite](https://scnx.app/de/user/payments) in deinem Dashboard. Dort findest du einen Abschnitt „Rechnungsdaten", in dem du deine Angaben eingeben kannst. Abhängig von deinen Eingaben werden wir dich ggf. um eine Überprüfung der Angaben bitten (in manchen Fällen gesetzlich vorgeschrieben). Wenn wir feststellen, dass du dies missbraucht hast, können wir diese Funktion für dein Konto deaktivieren.
 
+Soll eine bereits ausgestellte Rechnung andere Angaben zeigen, zum Beispiel deine Firma? [Melde dich mit der Rechnungsnummer beim Billing-Team](https://scnx.app/help).
+
 ### Ich bin von der Mehrwertsteuer befreit {#vat}
 
 Kontaktiere [billing@scnx.xyz](mailto:billing@scnx.xyz), um dies zu prüfen.
+
+### Wie bekomme ich eine Erstattung? {#refund}
+
+[Melde dich bei unserem Team](https://scnx.app/de/help), um eine Erstattung anzufragen. Erstattungen werden im Einzelfall nach unseren [Nutzungsbedingungen](https://scootk.it/scnx-tos) geprüft.
+
+**Upgrade für den falschen Server gekauft?** Im Kaufdialog steht, dass Upgrades nach dem Bestätigen weder übertragen noch erstattet werden können. Ist es trotzdem passiert, [melde dich beim Billing-Team](https://scnx.app/help), bevor du etwas änderst oder löschst.
+
+**Du denkst an eine Rückbuchung (Chargeback)?** Melde dich zuerst bei uns und bitte um Erstattung. Eine Rückbuchung oder Zahlungsanfechtung ohne vorherige Erstattungsanfrage kann dazu führen, dass dein Konto deaktiviert wird.
 
 ### Meine Karte wurde abgelehnt, aber alle meine Daten sind gültig {#no-reason-decline}
 
@@ -143,6 +163,12 @@ Weitere Details findest du in der [Konto-Sicherheits-Dokumentation](/docs/scnx/a
 [Kontaktiere unser Team](https://scnx.app/de/help), um die Löschung deines SCNX-Kontos und aller zugehörigen Daten zu beantragen. Wir sitzen in der Europäischen Union, halten uns an die [DSGVO](https://dsgvo-gesetz.de/) und bearbeiten deine Anfrage zügig.
 
 Sobald unser Team die Löschung angestoßen hat, bekommst du eine E-Mail mit dem Betreff "Kontolöschung bestätigen". Gelöscht wird erst, wenn du den Link darin öffnest. Er ist 7 Tage gültig, und in der E-Mail steht, was gelöscht wird und was aufbewahrt werden muss. Ist die Löschung abgeschlossen, bekommst du eine weitere E-Mail.
+
+Auf der Bestätigungsseite und in der E-Mail steht, was bleibt: Rechnungen und Zahlungsdaten werden wegen steuerrechtlicher Pflichten 10 Jahre aufbewahrt, einige anonymisierte oder pseudonymisierte Einträge bis zu 3 Jahre. Das Löschen eines Servers oder Bots löscht dein Konto nicht. Fragen zur Löschung: [user-deletion@scnx.xyz](mailto:user-deletion@scnx.xyz).
+
+### Wie bekomme ich eine Kopie meiner Daten? {#data-copy}
+
+Einen Download-Knopf im Dashboard gibt es nicht. Schreib an [compliance@scnx.xyz](mailto:compliance@scnx.xyz) und bitte um eine Kopie deiner Daten. Du bekommst einen Download-Link und das Passwort dazu auf einem getrennten Weg. Daten, die dein Bot auf einem Discord-Server gesammelt hat, verwaltet das Team dieses Servers. Wie wir Daten verarbeiten, steht in unserer [Datenschutzerklärung](https://scootkit.net/privacy).
 
 ## Datenschutz & Discord-Zugriff
 

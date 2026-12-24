@@ -24,6 +24,8 @@ Checkin ads are shown to users when they extend their free server plan (weekly c
 
 Dashboard ads are displayed as small banners in the bottom-right corner of the SCNX dashboard while users browse their servers.
 
+Servers on our Unlimited or Professional plan don't show these ads on their server pages.
+
 - **Format:** Text + image
 - **Targeting:** Shown to dashboard users approximately every 30 seconds
 - **Pricing:** Charged per 1,000 views and per click
