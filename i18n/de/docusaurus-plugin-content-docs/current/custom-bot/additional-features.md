@@ -39,7 +39,7 @@ So setzt du deine Modul-Konfiguration zurück:
 4. Bestätige die Aktion. Dein Bot lädt mit den Standardwerten neu. Ist er offline, gelten sie ab dem nächsten Start.
 5. Wähle die Pflicht-Kanäle wieder aus. Module, die einen brauchen (zum Beispiel für Logs), funktionieren sonst nicht.
 
-![](@site/docs/assets/custom-bot/additional-features/reset-configuration.png)
+![Konfigurationsseite mit den geöffneten erweiterten Optionen eines Moduls (1) und dem markierten Button Modul Konfiguration zurücksetzen (2)](@site/docs/assets/custom-bot/additional-features/reset-configuration-de.png)
 
 ## Modul-Datenbank löschen {#reset-module-database}
 
@@ -60,7 +60,7 @@ So löschst du die Modul-Datenbank (dein Bot muss dafür online sein):
 4. Bestätige die Aktion.
 5. Starte deinen Bot neu, um die Änderungen zu übernehmen.
 
-![](@site/docs/assets/custom-bot/additional-features/purge-database.png)
+![Konfigurationsseite mit den geöffneten erweiterten Optionen eines Moduls (1) und dem markierten Button Modul-Datenbank löschen (2)](@site/docs/assets/custom-bot/additional-features/purge-database-de.png)
 
 ## Zeitangaben eingeben {#durations}
 

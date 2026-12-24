@@ -41,7 +41,7 @@ To reset your Module-Configuration, follow these instructions:
 4. Confirm your request. Your bot reloads with the default values. If it is offline, they apply on its next start.
 5. Pick the required channels again. Modules that need one, for example for logs, don't work until you do.
 
-![](@site/docs/assets/custom-bot/additional-features/reset-configuration.png)
+![Configuration page with the advanced options of a module opened (1) and the Reset module configuration button marked (2)](@site/docs/assets/custom-bot/additional-features/reset-configuration.png)
 
 ## Purge Module-Database {#reset-module-database}
 
@@ -62,7 +62,7 @@ To reset your Module-Database, follow these instructions (your bot needs to be o
 4. Confirm your request.
 5. Restart your bot to apply changes.
 
-![](@site/docs/assets/custom-bot/additional-features/purge-database.png)
+![Configuration page with the advanced options of a module opened (1) and the Purge module database button marked (2)](@site/docs/assets/custom-bot/additional-features/purge-database.png)
 
 ## Enter durations {#durations}
 
