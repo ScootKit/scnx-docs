@@ -1,8 +1,9 @@
 ---
 sidebar_position: 1
-title: "Modmail overview: DM tickets and key features"
-description: Everything you need to know about the SCNX Support-Bot Modmail system.
+title: "Discord Modmail: DM tickets and features"
+description: "What Discord Modmail is and how it works: members message your bot, your team answers in a ticket channel. With features, plan and first setup steps."
 sidebar_label: "About Modmail"
+inline_guides: [discord-modmail-bot]
 ---
 
 # About Modmail
@@ -11,7 +12,9 @@ sidebar_label: "About Modmail"
 For a quick and easy introduction to Modmail for you and your team members, we recommend our [Starter Guide (Modmail 101)](/docs/support-bot/modmail/basics).
 :::
 
-## How does Modmail work?
+## What is Modmail and how does it work? {#how-does-modmail-work}
+
+Modmail is a support inbox for a Discord server: members write to a bot in private, and your team answers together.
 
 The Modmail system of the SCNX Support-Bot allows users to create support tickets by sending a direct message to your bot. When a user messages the bot, a ticket channel is created on your server where team members can view and respond to the message. All replies from team members are relayed back to the user via DM, creating a seamless conversation without the user needing to join a specific channel.
 
@@ -19,6 +22,10 @@ To give you a better overview, we've split the individual features in this artic
 Of course, you'll also find every feature explained in detail on the respective documentation pages.
 
 Members need direct messages from your server to be open. If you would rather have them open tickets with a button and write in a channel, use the Ticket System, see [which support system should I use?](/docs/support-bot/feature-comparison#which-system)
+
+## How do I contact a server's Modmail as a member? {#contact-modmail}
+
+Send a direct message to the server's Modmail bot, or use the button or menu the server has posted for it. If your message does not go through, [open your direct messages](/docs/direct-messages) for that server. Which bot a server uses and how fast it answers is decided by that server's team.
 
 ## Key features {#key-features}
 
@@ -38,3 +45,7 @@ Members need direct messages from your server to be open. If you would rather ha
 1. Enable Modmail in the [configuration](/docs/support-bot/modmail/configuration#main-configuration).
 2. Set up your ticket category, log channel, and team roles.
 3. Share the [Starter Guide](/docs/support-bot/modmail/basics) with your team so they know how to use Modmail.
+
+:::tip Step-by-step guide
+Deciding how to run Modmail on your server? Read our [Discord modmail bot guide](https://scnx.xyz/guides/discord-modmail-bot).
+:::

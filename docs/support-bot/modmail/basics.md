@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
-title: "Modmail for team members: tickets and commands"
-description: "Reference for team members using Modmail: every staff command, snippets and their variables, anonymous replies, claiming, ticket logs."
+title: "Modmail commands for staff: reply and close"
+description: "Every SCNX Modmail command for your team: reply to DMs, send anonymous answers and snippets, claim, pause and close tickets, read ticket logs."
 sidebar_label: "Starter Guide"
 ---
 
@@ -18,6 +18,8 @@ That's exactly why this page is written from a team member's perspective, so you
 In general, every server can enable different features for their Modmail system, so some features may not be available in your server's setup.
 
 But now we'll leave the reading to you and wish you the best of luck!
+
+These are the commands of the SCNX Support-Bot's Modmail. Other modmail bots have their own commands. Looking for a way to contact a server's team as a member? See [how to contact a server's Modmail](/docs/support-bot/modmail/intro#contact-modmail).
 
 ## Create tickets {#create-tickets}
 

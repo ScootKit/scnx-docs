@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
-title: "Modmail-Grundlagen: Tickets, Befehle, Snippets"
-description: "Modmail aus Sicht des Teams: Tickets erstellen, claimen, beantworten und schließen, dazu die Befehle, Snippets mit Variablen und Ticket-Logs."
+title: "Modmail-Befehle: antworten, claimen, schließen"
+description: "Alle Befehle im SCNX-Modmail fürs Team: auf DMs antworten, anonym schreiben, Snippets nutzen, Tickets claimen, pausieren, schließen und Logs lesen."
 sidebar_label: "Starter-Guide"
 ---
 
@@ -18,6 +18,8 @@ Genau deshalb ist diese Seite aus der Perspektive eines Teammitglieds geschriebe
 Generell kann jeder Server unterschiedliche Funktionen für sein Modmail-System aktivieren, daher sind manche Funktionen möglicherweise nicht in deinem Server verfügbar.
 
 Aber jetzt überlassen wir dir das Lesen und wünschen dir viel Erfolg!
+
+Das sind die Befehle des Modmail im SCNX Support-Bot. Andere Modmail-Bots haben eigene Befehle. Du bist Mitglied und willst das Team eines Servers erreichen? Siehe [wie du das Modmail eines Servers anschreibst](/docs/support-bot/modmail/intro#contact-modmail).
 
 ## Tickets erstellen {#create-tickets}
 
