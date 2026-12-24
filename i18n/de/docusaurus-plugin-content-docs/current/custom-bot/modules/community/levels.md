@@ -1,14 +1,19 @@
 ---
-title: "Level-System-Modul: XP, Befehle, Konfiguration"
+title: "Discord Level-System: XP, Rollen und Rangliste"
 sidebar_label: "Level-System"
-description: "Referenz zum Level-System: XP für Nachrichten und Sprachkanäle, Levelkurven, Belohnungen, Multiplikatoren, Live-Rangliste sowie Nutzer- und Adminbefehle."
+description: "XP für Nachrichten und Sprachzeit, Rollen pro Level, Live-Rangliste und Levelaufstiegs-Nachrichten: alle Einstellungen und Befehle."
+inline_guides: [discord-level-bot]
 ---
 
 import LevelSimulator from '/src/components/LevelSimulator';
 
 # Level-System
 
-Einfach zu bedienendes Level-System mit vielen Anpassungsmöglichkeiten!
+Das Level-System gibt Mitgliedern XP für Nachrichten und für Zeit im Sprachkanal, lässt sie aufsteigen, kann ab bestimmten Leveln Rollen vergeben und zeigt eine Rangliste auf deinem Server.
+
+:::tip Schritt-für-Schritt-Anleitung
+Du legst XP-Tempo und Level-Rollen zum ersten Mal fest? Lies unseren [Ratgeber zum Level-Bot für Discord](https://scnx.xyz/de/guides/discord-level-bot).
+:::
 
 <ModuleOverview moduleName="levels" />
 

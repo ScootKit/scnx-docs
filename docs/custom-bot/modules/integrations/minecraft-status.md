@@ -1,12 +1,14 @@
 ---
-title: "Discord Minecraft server status: player count channel"
+title: "Minecraft server status in Discord channels"
 sidebar_label: "Minecraft Server Status"
-description: "Show the online players of a Java or Bedrock Minecraft server in a Discord channel name and a status message, and fix a server that shows offline."
+description: "A Discord bot for your Minecraft server status: player count as a channel name, a status message for Java or Bedrock, and offline fixes."
 ---
 
 # Minecraft Server Status
 
-Show the amount of players on your Minecraft server in a channel and display your MOTD and more in a message.
+Your Discord bot checks your Minecraft server and shows the player count in a channel name, plus MOTD and version in a message that updates itself.
+
+This is not an online server checker: there is no field on this page to test an address. To see a status, set up the module for your own Discord server.
 
 <ModuleOverview moduleName="minecraft-status" />
 

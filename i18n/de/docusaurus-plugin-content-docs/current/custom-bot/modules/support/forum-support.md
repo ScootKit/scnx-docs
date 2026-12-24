@@ -1,7 +1,7 @@
 ---
-title: "Forum-Support-Modul: Kanäle, Tags und Schließen"
+title: "Discord-Forum-Bot: Gelöst-Knopf und Tags"
 sidebar_label: "Forum-Support"
-description: "Felder für Forum-Kanäle im Eigenen Bot: Nachricht bei Posterstellung, Schließen-Knopf, Team-Rollen, Tags und Prioritätsrollen, plus Kontextbefehl Close Thread."
+description: "Bot für Discord-Forumkanäle: erste Nachricht in jedem neuen Beitrag, Knopf für \"gelöst\", Gelöst-Tags, Sperren des Beitrags und Prioritätsrollen."
 ---
 
 # Forum-Support
@@ -91,6 +91,8 @@ Lege den Tag `Gelöst` vorher in den Forumseinstellungen in Discord an.
 - Beiträge bleiben für alle sichtbar, die das Forum sehen. Für private Anliegen gibt es [Tickets](/de/docs/custom-bot/modules/support/tickets).
 - Es funktioniert in Forumkanälen, nicht in Threads normaler Textkanäle.
 - Es erstellt kein Transkript und beantwortet selbst keine Fragen.
+
+Du brauchst eine Warteschlange fürs Team mit Claiming, Transkripten oder KI-Antworten im Forum? Das ist der [Forum-Support im Support-Bot](/docs/support-bot/forum-support/intro), eine Early-Access-Vorschau in unseren bezahlten Plänen.
 
 ## Fehlerbehebung {#troubleshooting}
 

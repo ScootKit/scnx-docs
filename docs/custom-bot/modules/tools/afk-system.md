@@ -1,12 +1,14 @@
 ---
-title: "AFK-System module: commands and settings"
+title: "Discord AFK bot: /afk status and nickname tag"
 sidebar_label: "AFK-System"
-description: "Lists the /afk start and /afk end commands, the [AFK] nickname prefix, automatic session end, the editable notification messages and the data stored."
+description: "Set an AFK status with /afk start: the bot adds [AFK] to the nickname and tells anyone who pings you why you are away. With setup and fixes."
 ---
 
 # AFK-System
 
-Allow users to set their AFK-Status and notify other users if they try to reach them.
+Members run `/afk start`, the bot puts `[AFK]` in front of their nickname and answers anyone who pings them with their reason.
+
+Looking for a way to move idle members to an AFK voice channel? That is Discord's own "Inactive channel" setting in your server settings, this module does not move anyone.
 
 <ModuleOverview moduleName="afk-system" />
 

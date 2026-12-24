@@ -1,12 +1,14 @@
 ---
-title: "Discord Minecraft-Serverstatus: Spielerzahl als Kanalname"
+title: "Minecraft-Serverstatus in Discord anzeigen"
 sidebar_label: "Minecraft-Serverstatus"
-description: "Spielerzahl eines Java- oder Bedrock-Servers als Discord-Kanalname und Statusnachricht anzeigen und beheben, warum ein Server als offline erscheint."
+description: "Bot für deinen Minecraft-Serverstatus in Discord: Spielerzahl als Kanalname, Statusnachricht für Java und Bedrock, Hilfe bei \"offline\"."
 ---
 
 # Minecraft-Serverstatus
 
-Zeige die Spielerzahl deines Minecraft-Servers in einem Kanal an und zeige deine MOTD und mehr in einer Nachricht.
+Dein Discord-Bot prüft deinen Minecraft-Server und zeigt die Spielerzahl als Kanalname, dazu MOTD und Version in einer Nachricht, die sich selbst aktualisiert.
+
+Das ist kein Online-Servercheck: Auf dieser Seite kannst du keine Adresse testen. Um den Status zu sehen, richtest du das Modul für deinen eigenen Discord-Server ein.
 
 <ModuleOverview moduleName="minecraft-status" />
 

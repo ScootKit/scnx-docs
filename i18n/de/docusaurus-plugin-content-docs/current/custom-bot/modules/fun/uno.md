@@ -1,12 +1,12 @@
 ---
-title: "Uno-Modul: Befehle, Karten und Spielablauf"
+title: "UNO auf Discord spielen: /uno und Regeln"
 sidebar_label: "Uno"
-description: "Referenz zum Uno-Modul: Start mit /uno, Beitritt per Knopf, Umgang mit inaktiven Spielern, Zahlen- und Sonderkarten sowie Hilfe zum Uno!-Knopf."
+description: "UNO direkt im Discord-Kanal spielen: mit /uno starten, beitreten, was die Karten machen, der Uno!-Knopf und was mit inaktiven Spielern passiert."
 ---
 
 # Uno
 
-Lasse deine Nutzer gegeneinander Uno spielen!
+Mit dem Uno-Modul spielen deine Mitglieder direkt im Kanal gegeneinander UNO: `/uno` eingeben, die anderen klicken auf den Beitreten-Knopf, und der Bot verteilt die Karten. Ohne App oder Website.
 
 <ModuleOverview moduleName="uno" />
 
@@ -32,7 +32,7 @@ Inaktive Spieler werden nach 60 Sekunden, nachdem sie an die Reihe gekommen sind
 
 Eine Partie kann bis zu 30 Minuten dauern. Danach funktionieren die Knöpfe nicht mehr.
 
-### Wie man spielt {#how-to-play}
+### Wie spiele ich UNO auf Discord? {#how-to-play}
 
 Spieler können nur Karten spielen, die dem aktuellen Wert oder der aktuellen Farbe der zuletzt gespielten Karte entsprechen. Ausnahmen gelten für die Sonderkarten „Farbwahl".
 

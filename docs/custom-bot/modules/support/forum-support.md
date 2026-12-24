@@ -1,7 +1,7 @@
 ---
-title: "Custom-Bot Forum Support module: settings"
+title: "Discord forum bot: close button and solved tags"
 sidebar_label: "Forum Support"
-description: "Settings for support in forum channels: the post creation message, close button, staff roles, thread locking, closed tags, priority roles and Close Thread."
+description: "A bot for Discord forum channels: first message in every new post, a button to mark it solved, solved tags, thread locking and priority roles."
 ---
 
 # Forum Support
@@ -91,6 +91,8 @@ Create the `Solved` tag in the forum settings in Discord first.
 - Posts stay visible to everyone who can see the forum. For private cases use [Tickets](/docs/custom-bot/modules/support/tickets).
 - It works on forum channels, not on threads in normal text channels.
 - It creates no transcript and does not answer questions itself.
+
+Need a staff queue with claiming, transcripts or AI answers in your forum? That is [Forum Support in the Support-Bot](/docs/support-bot/forum-support/intro), an early-access preview on our paid plans.
 
 ## Troubleshooting {#troubleshooting}
 

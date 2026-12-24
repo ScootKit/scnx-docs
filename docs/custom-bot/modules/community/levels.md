@@ -1,14 +1,19 @@
 ---
-title: "Level System module: XP, rewards and settings"
+title: "Discord level system: XP, roles, leaderboard"
 sidebar_label: "Level System"
-description: "Reference for the Level System: message and voice XP, level curves, role rewards, multiplicators, the live leaderboard, level up messages and all commands."
+description: "Give XP for messages and voice time, hand out roles per level, show a live leaderboard and level up messages. All settings and commands."
+inline_guides: [discord-level-bot]
 ---
 
 import LevelSimulator from '/src/components/LevelSimulator';
 
 # Level System
 
-Easy to use levelling system with a lot of customization!
+The Level System gives members XP for chatting and for time in voice channels, raises their level, can hand out roles at set levels and shows a leaderboard on your server.
+
+:::tip Step-by-step guide
+Planning XP speed and level roles for the first time? Read our [Discord level bot guide](https://scnx.xyz/guides/discord-level-bot).
+:::
 
 <ModuleOverview moduleName="levels" />
 

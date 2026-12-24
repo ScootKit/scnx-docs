@@ -1,12 +1,12 @@
 ---
-title: "Uno module: game rules, cards and commands"
+title: "Discord UNO bot: /uno command and card rules"
 sidebar_label: "Uno"
-description: "Explains the /uno command and context menu, how players join and take turns, what the special cards do, the inactivity kick and the Uno! button."
+description: "Play UNO in a Discord channel with /uno: how to join and start, what the cards do, the Uno! button and what happens to inactive players."
 ---
 
 # Uno
 
-Let your users play Uno against each other!
+With the Uno module, members play UNO against each other right in a channel: run `/uno`, others click "Join game", and the bot deals the cards. No app or website is needed.
 
 <ModuleOverview moduleName="uno" />
 
@@ -32,7 +32,7 @@ Inactive players are warned after it being their turn for 60 seconds and kicked 
 
 A game can run for up to 30 minutes. After that, the buttons stop working.
 
-### How to play {#how-to-play}
+### How do I play UNO on Discord? {#how-to-play}
 
 Players can only play cards that match the current value or color of the last played card. Exceptions apply to the "Color choice" special cards.
 

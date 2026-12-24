@@ -1,12 +1,12 @@
 ---
-title: "Starboard-Modul: Einstellungen und Datennutzung"
+title: "Discord-Starboard: einrichten und einstellen"
 sidebar_label: "Starboard"
-description: "Alle Felder der Starboard-Konfiguration: Kanal, Emoji, Mindestanzahl Sterne, ausgenommene Kanäle und Rollen. Dazu Bildarchivierung und gespeicherte Daten."
+description: "Was ein Starboard auf Discord ist und wie du es einrichtest: Kanal, Emoji, Mindestanzahl Sterne, Ausnahmen und Bilder, die erhalten bleiben."
 ---
 
 # Starboard
 
-Lass Nutzer Nachrichten in einen Starboard-Kanal hervorheben, indem sie darauf reagieren.
+Ein Starboard ist ein Kanal, der die besten Nachrichten deines Servers sammelt: Reagieren genug Mitglieder mit dem Stern (oder einem Emoji deiner Wahl) auf eine Nachricht, postet der Bot sie dort.
 
 <ModuleOverview moduleName="starboard" />
 

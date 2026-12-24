@@ -1,12 +1,14 @@
 ---
-title: "AFK-System-Modul: Befehle und Nachrichten"
+title: "Discord-AFK-Bot: /afk-Status mit [AFK]-Tag"
 sidebar_label: "AFK-System"
-description: "Erklärt /afk start und /afk end, das [AFK]-Präfix im Nickname, die anpassbaren Informationsnachrichten und gespeicherte Daten einer AFK-Sitzung."
+description: "Mit /afk start abwesend melden: Der Bot setzt [AFK] vor den Nickname und erklärt jedem, der dich pingt, warum du weg bist. Mit Einrichtung."
 ---
 
 # AFK-System
 
-Erlaube Nutzern einen AFK-Status zu setzen, der anderen Nutzern automatisch mitgeteilt wird, wenn sie versuchen ihn/sie zu erreichen.
+Mitglieder geben `/afk start` ein, der Bot setzt `[AFK]` vor ihren Nickname und antwortet jedem, der sie pingt, mit ihrem Grund.
+
+Du willst Untätige in einen AFK-Sprachkanal verschieben? Dafür hat Discord in den Servereinstellungen eine eigene Einstellung für den AFK-Kanal, dieses Modul verschiebt niemanden.
 
 <ModuleOverview moduleName="afk-system" />
 

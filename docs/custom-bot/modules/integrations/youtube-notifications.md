@@ -1,12 +1,17 @@
 ---
-title: "Discord YouTube notifications: new videos and livestreams"
+title: "Discord YouTube notifications for new videos"
 sidebar_label: "YouTube-Notifications"
-description: "Post a Discord message for new YouTube videos and livestreams, ping a role, filter Shorts, add a live role and create Discord events."
+description: "A bot that posts new YouTube videos and livestreams in Discord: ping a role, filter Shorts, give a live role and create Discord events."
+inline_guides: [discord-twitch-youtube-notifications]
 ---
 
 # YouTube-Notifications
 
-Send a message to a channel when a YouTube channel publishes a new video or starts a livestream.
+Your bot posts a message in a Discord channel when a YouTube channel uploads a video or goes live. It only sends notifications, it does not play videos or music in voice channels.
+
+:::tip Step-by-step guide
+Setting up Twitch and YouTube alerts together? Read our [guide to Twitch and YouTube notifications](https://scnx.xyz/guides/discord-twitch-youtube-notifications).
+:::
 
 <ModuleOverview moduleName="youtube-notifications" />
 

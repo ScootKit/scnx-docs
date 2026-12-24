@@ -1,16 +1,16 @@
 ---
-title: "Starboard module: setup, settings and data"
+title: "Discord starboard bot: setup and settings"
 sidebar_label: "Starboard"
-description: "Reference for the Starboard module: channel, emoji, minimum stars, excluded roles and channels, image archival, the Star Message command and stored data."
+description: "What a Discord starboard is and how to set one up: channel, emoji, minimum stars, excluded roles and channels, and images that stay visible."
 ---
 
 # Starboard
 
-Let users highlight messages into a starboard channel by reacting.
+A starboard is a channel that collects the best messages of your server: when enough members react to a message with the star emoji (or one you choose), the bot posts it there.
 
 <ModuleOverview moduleName="starboard" />
 
-## What is a starboard good for? {#use-case}
+## What is a Discord starboard good for? {#use-case}
 
 A starboard collects the messages your members like best, such as screenshots on a gaming server or artwork on a creative server. For a mid-sized server, "Minimum stars" `5` and "Stars per user per hour" `5` are a good start: a post needs real support, and one member cannot push many messages at once. Turn "Self-Star" off if authors should not count for their own message. With [Custom Commands](/docs/custom-commands/bot-modules), a flow can react when a message reaches the board, for example to give the author a role.
 
