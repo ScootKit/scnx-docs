@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
-description: Linked Roles allow you to easily display the role of a user next to their username in your chat.
-title: "Linked Roles: concept and SCNX features"
+description: "What Linked Roles on Discord are, how members claim them and what SCNX offers: roles your team assigns or public roles, shown next to the name."
+title: "Linked Roles on Discord: what they are"
 sidebar_label: "About Linked Roles"
 ---
 
@@ -15,6 +15,10 @@ glance that they are talking to a staff member, to a moderator or to an admin.
 Here's how Linked-Roles could look on your server:
 
 ![SCNX Linked Roles usage shown on a Discord server, the position of the user is displayed next to their username](https://scnx.app/img/linked-roles-example.png)
+
+## Can Linked Roles check Steam, Twitch or other accounts? {#connected-accounts}
+
+Not with SCNX. A SCNX Linked Role goes to members your team assigns in the dashboard, or to everyone if you make it public. It does not check connected accounts, follower counts or game stats. If you are a member and want to get a role, see [how to claim a Linked Role](/docs/linked-roles/claim-roles).
 
 ## How it works {#how-it-works}
 

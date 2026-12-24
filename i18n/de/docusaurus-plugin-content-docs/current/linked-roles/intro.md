@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
-description: Verknüpfte Rollen ermöglichen es dir, die Rolle eines Nutzers direkt neben seinem Benutzernamen im Chat anzuzeigen.
-title: "Verknüpfte Rollen: Überblick und Funktionsweise"
+description: "Was verknüpfte Rollen (Linked Roles) sind, wie Mitglieder sie beanspruchen und was SCNX bietet: vom Team vergebene oder öffentliche Rollen neben dem Namen."
+title: "Linked Roles bei Discord: was sie sind"
 sidebar_label: "Über verknüpfte Rollen"
 ---
 
@@ -12,6 +12,10 @@ Verknüpfte Rollen ermöglichen es dir, die Rolle eines Nutzers neben seinem Nam
 So könnten verknüpfte Rollen auf deinem Server aussehen:
 
 ![SCNX-Beispiel für verknüpfte Rollen auf einem Discord-Server, die Position des Nutzers wird neben dem Namen angezeigt](https://scnx.app/img/linked-roles-example.png)
+
+## Prüfen Linked Roles auch Steam-, Twitch- oder andere Konten? {#connected-accounts}
+
+Mit SCNX nicht. Eine verknüpfte Rolle von SCNX bekommen Mitglieder, denen dein Team sie im Dashboard zuweist, oder alle, wenn du sie öffentlich machst. Verbundene Konten, Followerzahlen oder Spielstatistiken werden nicht geprüft. Du bist Mitglied und willst eine Rolle holen? Siehe [verknüpfte Rolle beanspruchen](/docs/linked-roles/claim-roles).
 
 ## So funktioniert es {#how-it-works}
 

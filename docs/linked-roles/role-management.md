@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
-description: "Reference for creating a Linked Role on SCNX, linking it to a Discord role, showing it in chat, making it public and deleting it."
-title: "Linked Roles management: create, display, delete"
+description: "Create a Linked Role on SCNX, add it as a requirement to a Discord role, make it show next to names in chat, make it public or delete it."
+title: "Create Linked Roles and show them next to names"
 sidebar_label: "Manage Linked Roles"
 ---
 
@@ -44,7 +44,7 @@ to [setup permissions correctly](#display-in-chat).
 
 ![This screenshots shows how to add the role requirement on Discord](@site/docs/assets/linked-roles/role-managment/role-discord-settings.png)
 
-## Display Linked Role in chat {#display-in-chat}
+## Why does my Linked Role not show next to the name? {#display-in-chat}
 
 By default, Linked Roles won't show up next to usernames in the chat. To display the Linked Role, you'll need to create
 a channel overwrite on **every channel**. This can be done by going into the channel settings of any channel, going to

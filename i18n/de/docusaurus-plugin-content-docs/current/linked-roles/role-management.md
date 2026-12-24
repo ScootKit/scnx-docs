@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
-description: Erfahre, wie du verknüpfte Rollen erstellen, löschen und konfigurieren kannst.
-title: "Verknüpfte Rollen: Erstellen, Anzeigen, Löschen"
+description: "Verknüpfte Rolle auf SCNX anlegen, als Anforderung zur Discord-Rolle hinzufügen, neben dem Namen im Chat anzeigen, öffentlich machen oder löschen."
+title: "Verknüpfte Rollen erstellen und anzeigen"
 sidebar_label: "Verknüpfte Rollen verwalten"
 ---
 
@@ -43,7 +43,7 @@ die [Berechtigungen korrekt einrichten](#display-in-chat).
 
 ![Dieser Screenshot zeigt, wie die Rollenanforderung auf Discord hinzugefügt wird](@site/docs/assets/linked-roles/role-managment/role-discord-settings.png)
 
-## Verknüpfte Rolle im Chat anzeigen {#display-in-chat}
+## Warum steht meine verknüpfte Rolle nicht neben dem Namen? {#display-in-chat}
 
 Standardmäßig werden verknüpfte Rollen nicht neben Benutzernamen im Chat angezeigt. Um die verknüpfte Rolle anzuzeigen, musst du
 eine Kanalüberschreibung auf **jedem Kanal** erstellen. Dies kannst du tun, indem du in die Kanaleinstellungen eines beliebigen Kanals gehst,

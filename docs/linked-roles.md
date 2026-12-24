@@ -1,6 +1,6 @@
 ---
-description: Setting up Linked Roles might take a few minutes, but by following this guide, you can get started easily.
-title: "Linked Roles setup: requirements and steps"
+description: "Set up Linked Roles for your Discord server: bot token, redirect URL and client secret. SCNX fills in the Linked Roles Verification URL for you."
+title: "Set up Linked Roles: steps and verification URL"
 sidebar_label: "Setup Linked Roles on your Discord"
 ---
 
@@ -79,6 +79,10 @@ Once done, please **copy the token of your bot and enter it on SCNX**.
 
 Once done, SCNX will check your token and synchronize data with Discord. Once done, you can continue
 with [the next step](#step-3).
+
+### Where do I put the Linked Roles Verification URL? {#verification-url}
+
+Nowhere. When SCNX checks your bot token, it saves the "Linked Roles Verification URL" in your Discord application itself. Don't change that field in the Developer Portal. The only URL you copy by hand is the redirect URL in the next step.
 
 ## 3. Save redirect URL {#step-3}
 

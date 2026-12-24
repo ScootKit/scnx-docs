@@ -1,6 +1,6 @@
 ---
-description: Das Einrichten von Verknüpften Rollen kann ein paar Minuten dauern, aber mit dieser Anleitung kannst du ganz einfach loslegen.
-title: "Verknüpfte Rollen: Schritte der Einrichtung"
+description: "Linked Roles für deinen Discord-Server einrichten: Bot-Token, Redirect-URL und Client Secret. Die Verification URL trägt SCNX selbst bei Discord ein."
+title: "Verknüpfte Rollen (Linked Roles) einrichten"
 sidebar_label: "Verknüpfte Rollen auf deinem Discord einrichten"
 ---
 
@@ -80,6 +80,10 @@ Sobald das erledigt ist, **kopiere bitte den Token deines Bots und gib ihn bei S
 
 Sobald das erledigt ist, überprüft SCNX deinen Token und synchronisiert Daten mit Discord. Danach kannst du
 mit [dem nächsten Schritt](#step-3) fortfahren.
+
+### Wo trage ich die Linked Roles Verification URL ein? {#verification-url}
+
+Nirgends. Sobald SCNX deinen Bot-Token prüft, speichert es die "Linked Roles Verification URL" selbst in deiner Discord-Applikation. Ändere dieses Feld im Developer Portal nicht. Von Hand kopierst du nur die Redirect-URL im nächsten Schritt.
 
 ## 3. Redirect-URL speichern {#step-3}
 
