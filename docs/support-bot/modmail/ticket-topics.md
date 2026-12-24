@@ -34,9 +34,9 @@ _If you want to override (certain) settings:_
 
 <SlashCommandExplanation />
 
-| Command            | Description                                                                                                                                                                |
-| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/ticket transfer` | _Only available if "Team members can transfer tickets to another topic" is <a href="#main-configuration">enabled</a>._<br/>Moves the current ticket to the selected topic. |
+| Command             | Description                                                                                                                                                                |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/modmail transfer` | _Only available if "Team members can transfer tickets to another topic" is <a href="#main-configuration">enabled</a>._<br/>Moves the current ticket to the selected topic. |
 
 ## Configuration {#configuration}
 

@@ -26,32 +26,38 @@ description: Automatically calculate and display estimated wait times for your D
 
 ### Main configuration {#main-configuration}
 
-| Field                      | Description                                                                                                                                                                                             |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Enable estimated wait time | Enables or disables the estimated wait time feature. When enabled, your bot calculates wait times based on past ticket data and can display them to users.                                              |
-| Lookback days              | The number of days (1–365) of historical ticket data used to calculate the estimated wait time. A longer period provides more stable estimates, while a shorter period reacts faster to recent changes. |
-| Minimum sample size        | The minimum number of tickets (1–100) required within the lookback period before an estimated wait time is shown. If there isn't enough data, no estimated wait time is displayed.                      |
-| Maximum hours to display   | The maximum number of hours (1–168) that can be shown as an estimated wait time. If the calculated wait time exceeds this value, it is capped at this number.                                           |
+| Field                       | Description                                                   |
+| --------------------------- | ------------------------------------------------------------- |
+| Enable Estimated Wait Time? | Calculates wait times from past tickets.                      |
+| Lookback Period (days)      | How far back closed tickets are sampled (1 to 365).           |
+| Minimum Sample Size         | Response times needed before an estimate is shown (1 to 100). |
+| Maximum Estimate (hours)    | The estimate is capped at this value (1 to 168).              |
 
 ### Ticket Topics {#ticket-topics}
 
 For each ticket topic (in both Modmail and the Ticket System), you can override the global estimated wait time settings.
 
-| Field                                       | Description                                                                                                                                                                                                                                                                             |
-| ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Disable estimated wait time for this topic  | If enabled, no estimated wait time is shown for tickets created with this topic.                                                                                                                                                                                                        |
-| Override estimated wait time for this topic | If enabled, you can set a fixed estimated wait time for this topic instead of using the calculated value.<br/><small><details><summary>Requirement</summary><blockquote>_Only available if "Disable estimated wait time for this topic" is not enabled._</blockquote></details></small> |
-| Overridden wait time (minutes)              | The fixed estimated wait time in minutes to display for this topic.<br/><small><details><summary>Requirement</summary><blockquote>_Only available if "Override estimated wait time for this topic" is enabled._</blockquote></details></small>                                          |
+| Field                                         | Description                                                              |
+| --------------------------------------------- | ------------------------------------------------------------------------ |
+| Disable Estimated Wait Time for this topic?   | No estimate for this topic.                                              |
+| Overwrite estimated wait time for this topic? | Shows a fixed value instead of the calculated one. Only if not disabled. |
+| Fixed wait time (minutes)                     | The fixed value in minutes.                                              |
 
 :::info Hold time excluded
 Time that a ticket spent on hold is automatically excluded from the historical data used to compute estimated wait times. Intentional pauses don't inflate the estimate shown to users.
 :::
 
+While your support is closed according to the [opening hours](/docs/support-bot/general/opening-hours), the time until you open again is added to the estimate.
+
 ### Message configuration {#message-configuration}
 
 These settings are configured separately for each enabled system (Modmail and Ticket System).
 
-| Field                            | Description                                                                                                                                                                                                                                                                                                                                                                                                  |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Send estimated wait time message | If enabled, your bot sends an estimated wait time message to users when they open a ticket.<br/><small><details><summary>Note</summary><blockquote>_The message is only sent if enough historical data is available (based on the configured minimum sample size)._</blockquote></details></small>                                                                                                           |
-| Estimated wait time message      | This message is sent to users when they open a ticket. You can use the following placeholders: `%estimatedWaitTime%` (formatted wait time), `%estimatedWaitTimeMinutes%` (wait time in minutes), `%topicName%` (name of the selected topic).<br/><small><details><summary>Requirement</summary><blockquote>_Only available if "Send estimated wait time message" is enabled._</blockquote></details></small> |
+| Field                                            | Description                                                                       |
+| ------------------------------------------------ | --------------------------------------------------------------------------------- |
+| Send estimated wait time message in new tickets? | Sends the message when a ticket is opened and an estimate is available.           |
+| Estimated wait time message                      | Placeholders: `%estimatedWaitTime%`, `%estimatedWaitTimeMinutes%`, `%topicName%`. |
+
+## Common problems {#common-problems}
+
+- **No estimate is shown:** There are not enough closed tickets in the lookback period yet, or the topic has estimates disabled. Lower the minimum sample size or wait for more tickets.

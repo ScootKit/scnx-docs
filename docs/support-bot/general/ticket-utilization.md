@@ -11,7 +11,7 @@ sidebar_label: "Ticket Utilization"
 
 - Monitor the current utilization of your support systems and inform users about potential waiting times.
 - Set warning levels that trigger customizable messages when ticket capacity reaches certain thresholds.
-- Configure global open ticket limits for each system (Modmail and Ticket System).
+- Set how many open tickets your team can handle, per system (Modmail and Ticket System). This is a capacity value: tickets are still created above it.
 - Override utilization settings per ticket topic for more granular control.
 
 ## Setup {#setup}
@@ -25,31 +25,34 @@ sidebar_label: "Ticket Utilization"
 
 ### Main configuration {#main-configuration}
 
-| Field                                  | Description                                                                                                                                                                                                                                                                    |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Enable ticket utilization              | Enables or disables the ticket utilization feature.                                                                                                                                                                                                                            |
-| Warning level 1 limit                  | The utilization percentage at which warning level 1 is triggered (1–100).                                                                                                                                                                                                      |
-| Warning level 2 limit                  | The utilization percentage at which warning level 2 is triggered. Must be higher than the warning level 1 limit.<br/><small><details><summary>Requirement</summary><blockquote>_Only available if the warning level 1 limit is not set to 100._</blockquote></details></small> |
-| Global Modmail open ticket limit       | The maximum number of Modmail tickets that can be open at the same time.<br/><small><details><summary>Requirement</summary><blockquote>_Only available if Modmail is enabled._</blockquote></details></small>                                                                  |
-| Global Ticket System open ticket limit | The maximum number of Ticket System tickets that can be open at the same time.<br/><small><details><summary>Requirement</summary><blockquote>_Only available if the Ticket System is enabled._</blockquote></details></small>                                                  |
+| Field                                            | Description                                                                                                                                                                     |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Enable Ticket Utilization?                       | Turns utilization on and makes its placeholders available.                                                                                                                      |
+| Warning Level 1 Limit                            | Percentage of utilization above which warning level 1 applies (1 to 100).                                                                                                       |
+| Warning Level 2 Limit                            | The same for level 2. Must be higher than level 1. Only shown if level 1 is not 100.                                                                                            |
+| Global Modmail / Ticket System open ticket limit | How many open tickets your team can handle. Used to calculate the utilization. Closed tickets and tickets on hold don't count. Enter 0 to turn utilization off for that system. |
 
 ### Ticket Topics {#ticket-topics}
 
-For each ticket topic (in both Modmail and the Ticket System), you can override the global utilization settings.
+You can override the global settings per ticket topic. Tickets in topics with their own limit or with utilization disabled don't count towards the global limit.
 
-| Field                                      | Description                                                                                                                                                                                                                                       |
-| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Disable ticket utilization for this topic  | If enabled, this topic is excluded from the utilization calculation.                                                                                                                                                                              |
-| Override ticket open limits for this topic | If enabled, you can set a separate open ticket limit for this topic.<br/><small><details><summary>Requirement</summary><blockquote>_Only available if "Disable ticket utilization for this topic" is not enabled._</blockquote></details></small> |
-| Open ticket limit for this topic           | The maximum number of tickets that can be open for this topic.<br/><small><details><summary>Requirement</summary><blockquote>_Only available if "Override ticket open limits for this topic" is enabled._</blockquote></details></small>          |
+| Field                                        | Description                                                                                             |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Disable Ticket Utilization for this topic?   | No utilization and no warning messages for this topic.                                                  |
+| Overwrite ticket open limits for this topic? | Calculates this topic separately with its own limit. Only if utilization is not disabled for the topic. |
+| Open Ticket Limit for this topic             | How many open tickets your team can handle in this topic.                                               |
 
 ### Advanced message configuration {#advanced-message-configuration}
 
-These settings are configured separately for each enabled system (Modmail and Ticket System).
+Set up separately for Modmail and the Ticket System. The message is sent into a new ticket when the level is reached, not counting the new ticket. You can use `%utilization%`, `%openTicketCount%` and `%topicName%`.
 
-| Field                            | Description                                                                                                                                                                                                                                        |
-| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Send level 1 utilization message | If enabled, a message is sent to users when the utilization reaches warning level 1.                                                                                                                                                               |
-| Level 1 utilization message      | This message is sent when the utilization reaches warning level 1.<br/><small><details><summary>Requirement</summary><blockquote>_Only available if "Send level 1 utilization message" is enabled._</blockquote></details></small>                 |
-| Send level 2 utilization message | If enabled, a message is sent to users when the utilization reaches warning level 2.<br/><small><details><summary>Requirement</summary><blockquote>_Only available if the warning level 1 limit is not set to 100._</blockquote></details></small> |
-| Level 2 utilization message      | This message is sent when the utilization reaches warning level 2.<br/><small><details><summary>Requirement</summary><blockquote>_Only available if "Send level 2 utilization message" is enabled._</blockquote></details></small>                 |
+| Field                                                                    | Description                                                               |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------- |
+| Send information message in new tickets when Warning Level 1 is reached? | Turns the level 1 message on.                                             |
+| Warning Level 1 information message                                      | The level 1 message.                                                      |
+| Send information message in new tickets when Warning Level 2 is reached? | Turns the level 2 message on. Only shown if the level 1 limit is not 100. |
+| Warning Level 2 information message                                      | The level 2 message.                                                      |
+
+## Common problems {#common-problems}
+
+- **No warning message is sent:** Check that the limit is not 0, the message is switched on, and the topic doesn't have utilization disabled. Save and reload your bot.

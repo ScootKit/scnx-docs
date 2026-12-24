@@ -23,11 +23,12 @@ AI FAQ is currently in beta. Things may still change without notice, and SLA doe
 
 ## Access {#access}
 
-AI FAQ is rolling out gradually. To use it on your server you'll need:
+AI FAQ is open to every server. There is no waitlist and nothing to request. It is still labelled beta. To use it you need:
 
-- The AI FAQ section visible in your dashboard. If you don't see it, your server isn't in the beta yet - reach out via the [contact form](https://scnx.app/user/support/new?topic=cmp0a46s300e9yxcfspiqvgc0) and we'll get you onboarded.
-- A Support Bot already set up and running for your server. AI FAQ runs on top of Modmail and the Ticket System - if neither is configured yet, set one up first.
-- A paid plan (or a free trial) so your server has AI credits to spend. Each tier comes with a monthly grant - see [Credits and pricing](/docs/support-bot/ai-faq/credits-and-pricing) for the numbers.
+- A Support Bot that is set up and running, with [Modmail](/docs/support-bot/modmail/intro) or the [Ticket System](/docs/support-bot/ticket-system/intro) configured. AI FAQ runs on top of them.
+- AI credits. Paid plans and free trials include a monthly grant - see [Credits and pricing](/docs/support-bot/ai-faq/credits-and-pricing).
+
+You find it in the dashboard sidebar under **AI Support**: FAQ entries, AI settings, AI analytics, AI insights and Test chat.
 
 ## Next steps {#next-steps}
 
@@ -35,7 +36,3 @@ AI FAQ is rolling out gradually. To use it on your server you'll need:
 - Learn how to [write FAQ entries](/docs/support-bot/ai-faq/faq-entries) the AI can use.
 - Decide where the AI should answer: [in channels](/docs/support-bot/ai-faq/channel-mode), [before tickets](/docs/support-bot/ai-faq/pre-ticket-gatekeeper), or both.
 - Get a feel for the [credits and pricing](/docs/support-bot/ai-faq/credits-and-pricing) before flipping the switch.
-
-:::tip Enterprise
-Once your FAQ is running and you have a sense of the volume, larger teams can ask about scheduled docs ingestion (so you don't have to maintain entries by hand) and custom credit quotas. See [Enterprise & Docs Sync](/docs/support-bot/ai-faq/enterprise-and-docs-sync) or [contact sales](https://scnx.app/user/support/new?topic=cmp0a46s300e9yxcfspiqvgc0).
-:::

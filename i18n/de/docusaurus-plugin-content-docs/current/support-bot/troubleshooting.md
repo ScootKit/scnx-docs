@@ -26,6 +26,28 @@ sidebar_label: "Fehlerbehebung"
 - Überprüfe, ob der Bot die Berechtigungen "Nachrichten senden" und "Links einbetten" in den entsprechenden Kanälen hat.
 - Wenn du Ticket-Kategorien verwendest, stelle sicher, dass der Bot die Berechtigung hat, Kanäle in der Kategorie zu verwalten.
 
+### Das Dashboard meldet eingeschränkte Funktionen {#limited-features}
+
+Dein Bot wurde ohne **Server Members Intent** oder **Message Content Intent** gestartet. Öffne deine Applikation im [Discord Developer Portal](https://discord.com/developers/applications), geh zu **Bot → Privileged Gateway Intents**, aktiviere beide, speichere und starte den Bot neu. Sehr große Server brauchen dafür erst eine Freigabe von Discord. Bis dahin antwortet dein Team in Modmail zum Beispiel mit `/modmail reply`.
+
+## Fehlermeldungen, die Mitglieder und Team sehen {#member-messages}
+
+Das sind die Standardtexte des Support-Bots. Hast du deine Nachrichten geändert oder wurden sie in einer anderen Sprache eingerichtet, können deine abweichen.
+
+| Meldung                                                                                                              | Warum sie erscheint                                                                                                      | Was tun                                                                                                                                                                                                                  |
+| -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| "❌ Du hast bereits ein Ticket offen"                                                                                | **Insgesamt nur ein Ticket pro Nutzer erlauben** oder ein Limit offener Tickets je Thema ist im Ticket-System erreicht   | Im offenen Ticket weiterschreiben oder es schließen, oder das Limit ändern                                                                                                                                               |
+| "📆 Wir haben gerade geschlossen"                                                                                    | Deine [Öffnungszeiten](/de/docs/support-bot/general/opening-hours) oder ein Kalendereintrag schließen den Support gerade | Siehe [Warum meldet der Bot "geschlossen"?](/de/docs/support-bot/general/opening-hours#wrongly-closed)                                                                                                                   |
+| "Um ein Ticket in diesem Thema öffnen zu können, werden Rollen benötigt, die du nicht hast."                         | Das Ticket-Thema ist auf bestimmte Rollen beschränkt                                                                     | Dem Mitglied eine Rolle geben oder die Rollen des Themas ändern                                                                                                                                                          |
+| "Entschuldige, aber wir konnten kein Ticket für dich erstellen. Bitte aktiviere Privatnachrichten für diesen Server" | Das Mitglied blockiert Direktnachrichten von Servermitgliedern                                                           | Das Mitglied aktiviert in den Privatsphäre-Einstellungen des Servers **Privatnachrichten von Servermitgliedern erlauben**                                                                                                |
+| "Du bist aktuell kein Mitglied von ... und kannst dem Bot deswegen nicht schreiben."                                 | Jemand, der nicht auf deinem Server ist, hat Modmail geschrieben                                                         | **Nutzern, die nicht auf deinem Discord sind, erlauben, dem Bot zu schreiben** aktivieren, wenn du das willst                                                                                                            |
+| "... du wurdest auf die Blockierliste gesetzt ..."                                                                   | Das Mitglied steht auf der [Blockierliste](/de/docs/support-bot/modmail/basics#blocklist)                                | Von der Liste entfernen, falls es ein Versehen war                                                                                                                                                                       |
+| "Mir fehlen die Berechtigungen, um deinen Ticket-Kanal zu erstellen."                                                | Dem Bot fehlen Rechte in der Ticket-Kategorie                                                                            | In der Kategorie "Kanäle ansehen", "Kanäle verwalten", "Berechtigungen verwalten", "Nachrichten senden", "Nachrichtenverlauf anzeigen", "Dateien anhängen" und "Links einbetten" vergeben und Timeouts des Bots aufheben |
+| "Kanal konnte nicht erstellt werden. ... das Limit von 500 Serverkanälen erreicht."                                  | Fehlende Rechte oder dein Server ist voll                                                                                | Rechte prüfen oder nicht mehr benötigte Kanäle [löschen](/de/docs/support-bot/general/ticket-deletion) oder archivieren                                                                                                  |
+| "Dieses Thema erfordert, dass du ein Formular ausfüllst ..., aber das Formular fehlt oder wurde gelöscht."           | Das Thema verlangt ein Formular, das es nicht mehr gibt                                                                  | Im Thema ein vorhandenes Formular wählen oder **Absendung eines Formulars vor Öffnen verlangen** ausschalten                                                                                                             |
+| "Es tut mir leid, aber du bist diesem Ticket nicht zugewiesen."                                                      | Jemand anderes aus dem Team hat das Modmail-Ticket übernommen                                                            | Nachfragen, die Zuweisung übernehmen oder eine interne Notiz mit `!` schreiben                                                                                                                                           |
+| "Konnte keine Nachricht an den User senden."                                                                         | Das Mitglied hat den Bot blockiert oder DMs deaktiviert, oder deine Nachrichtenvorlage ist fehlerhaft                    | Das Mitglied bitten, DMs zu öffnen, und die Vorlage prüfen                                                                                                                                                               |
+
 ## Modmail-Probleme {#modmail}
 
 ### Nutzer können keine Tickets per DM öffnen {#dm-tickets-not-working}
@@ -34,7 +56,7 @@ sidebar_label: "Fehlerbehebung"
 - Stelle sicher, dass der Wartungsmodus nicht aktiviert ist.
 - Überprüfe, ob der Nutzer nicht auf der [Blockierungsliste](/de/docs/support-bot/modmail/basics#blocklist) steht.
 - Stelle sicher, dass der Nutzer einen gemeinsamen Server mit dem Bot hat und DMs aktiviert sind.
-- Wenn [Öffnungszeiten](/de/docs/support-bot/general/opening-hours) konfiguriert und "Nachrichten-Verarbeitung außerhalb Öffnungszeiten komplett deaktivieren" aktiviert ist, können außerhalb der Öffnungszeiten keine Tickets erstellt werden.
+- Wenn [Öffnungszeiten](/de/docs/support-bot/general/opening-hours) konfiguriert und **Während der Support geschlossen ist** auf **Nichts verarbeiten** steht, können währenddessen keine Tickets erstellt werden.
 
 ### Ticket-Kanäle werden nicht erstellt {#no-ticket-channels}
 
@@ -43,6 +65,8 @@ sidebar_label: "Fehlerbehebung"
 
 ### Nachrichten werden nicht weitergeleitet {#messages-not-relayed}
 
+- Ist **Antworten nur mit einem Präfix senden (Notizen standardmäßig)** an, bleiben Nachrichten ohne eines deiner Antwort-Präfixe interne Notizen und erreichen den Nutzer nie.
+- Nachrichten, die mit `!` beginnen, sind ebenfalls interne Notizen.
 - Überprüfe, ob der Ticket-Kanal noch existiert und der Bot die Berechtigung hat, dort Nachrichten zu senden.
 - Stelle sicher, dass der Wartungsmodus nicht aktiviert ist.
 - Überprüfe, ob der Nutzer nicht blockiert wurde.
@@ -54,7 +78,7 @@ sidebar_label: "Fehlerbehebung"
 - Überprüfe, ob das Ticket-System in deinem Dashboard [aktiviert](/de/docs/support-bot/ticket-system/configuration#main-configuration-configuration) ist.
 - Stelle sicher, dass der Wartungsmodus nicht aktiviert ist.
 - Überprüfe, ob der Nutzer nicht auf der Blockierungsliste steht.
-- Wenn "Nur ein Ticket pro Nutzer erlauben" aktiviert ist, hat der Nutzer möglicherweise bereits ein offenes Ticket.
+- Wenn **Insgesamt nur ein Ticket pro Nutzer erlauben** aktiviert ist, hat der Nutzer möglicherweise bereits ein offenes Ticket.
 - Wenn Ticket-Themen mit benötigten Rollen konfiguriert sind, überprüfe, ob der Nutzer die erforderlichen Rollen hat.
 - Wenn [Öffnungszeiten](/de/docs/support-bot/general/opening-hours) konfiguriert sind, überprüfe, ob der Support-Bot gerade geschlossen ist.
 
@@ -79,8 +103,8 @@ sidebar_label: "Fehlerbehebung"
 
 ### Sprachsupport bleibt offline {#voice-support-offline}
 
-- Prüfe den **Status-Modus**. Im Modus `staff-presence` ist Sprachsupport geschlossen, bis mindestens ein Teammitglied einem Kanal in der Support-Kategorie beitritt. Im Modus `opening-hours` ist er außerhalb der konfigurierten [Öffnungszeiten](/de/docs/support-bot/general/opening-hours) geschlossen.
-- Stelle sicher, dass ein Mitglied einer [Team-Rolle](/de/docs/support-bot/voice-support/configuration#main-configuration-configuration) in einem Sprachkanal **innerhalb der Support-Kategorie** verbunden ist (nicht im Warteschlangen-Kanal selbst).
+- Standardmäßig ist Sprachsupport geschlossen, bis mindestens ein Teammitglied in einem Support-Sprachkanal ist. Ist **Öffnungszeiten statt Mitarbeiter-Anwesenheit verwenden** (Abschnitt **Öffnungszeiten & geschlossener Zustand**) an, richtet er sich stattdessen nach deinen [Öffnungszeiten](/de/docs/support-bot/general/opening-hours).
+- Stelle im Standardmodus sicher, dass ein Mitglied einer [Team-Rolle](/de/docs/support-bot/voice-support/configuration#main-configuration-configuration) in einem Sprachkanal **innerhalb der Support-Kategorie** verbunden ist (nicht im Warteschlangen-Kanal selbst).
 - Wenn du Sprachsupport gerade aktiviert hast, warte bis zu 60 Sekunden auf die Aktualisierung des Dashboard-Embeds - der Status-Ticker läuft einmal pro Minute.
 
 ### Nutzer erhalten keine Positions-DMs {#no-position-dms}
@@ -148,8 +172,8 @@ sidebar_label: "Fehlerbehebung"
 
 ### Der AI-FAQ-Bereich fehlt in meinem Dashboard {#ai-faq-missing}
 
-- AI FAQ ist eine Early-Access-Beta. Wenn du den Bereich nicht siehst, ist dein Server noch nicht in der Beta - fordere Zugang über das [Kontaktformular](https://scnx.app/user/support/new?topic=cmp0a46s300e9yxcfspiqvgc0) an.
-- Dein Support-Bot muss v3 oder neuer sein - ältere Versionen enthalten AI FAQ nicht.
+- AI FAQ steht jedem Server offen. Du findest die Funktion in der Seitenleiste des Dashboards unter **KI-Support**.
+- Dein Support-Bot muss eingerichtet und Modmail oder das Ticket-System konfiguriert sein.
 
 ### Die KI beantwortet keine Fragen {#ai-not-answering}
 
@@ -157,6 +181,8 @@ sidebar_label: "Fehlerbehebung"
 - Der Hauptschalter allein bewirkt nichts - du musst der KI auch sagen, **wo** sie antworten soll. Aktiviere die [Kanal-Auto-Antwort](/de/docs/support-bot/ai-faq/channel-mode) und/oder den [Pre-Ticket-Gatekeeper](/de/docs/support-bot/ai-faq/pre-ticket-gatekeeper).
 - Die KI antwortet aus deiner Wissensdatenbank. Wenn du noch keine [FAQ-Einträge](/de/docs/support-bot/ai-faq/faq-entries) geschrieben hast, hat sie nichts, worauf sie antworten kann.
 - Stelle sicher, dass du noch KI-Credits hast (siehe unten).
+- Für Antworten in Kanälen braucht der Bot den **Message Content Intent**.
+- Vor Tickets greift die KI nur ein, wenn das Ticket mit einem [Ticket-Thema](/de/docs/support-bot/ai-faq/pre-ticket-gatekeeper#setup) geöffnet wird.
 
 ### Die KI hat plötzlich aufgehört zu antworten {#ai-out-of-credits}
 

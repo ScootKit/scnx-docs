@@ -11,7 +11,7 @@ Sammle nach dem Schließen eines Threads eine schnelle Sternebewertung von Mitgl
 
 ## Funktionen {#features}
 
-- Eine **Sternebewertungs**-Anfrage (ein Dialog mit einem ⭐-Bewertungsmenü), die an das Mitglied gesendet wird, wenn sein Thread geschlossen wird.
+- Eine **Sternebewertung**: Der Bot schickt dem Mitglied beim Schließen seines Threads eine Direktnachricht mit einem Bewertungsmenü.
 - Optionale **eigene Folgefragen** im selben Dialog.
 - Optionales **anonymes** Feedback (die Identität des Mitglieds wird nicht gespeichert).
 - Optional **Feedback in einen Kanal senden**, damit dein Team sie sehen kann.
@@ -39,3 +39,7 @@ Die Nachrichten für die Bewertungsanfrage und nach dem Absenden kannst du direk
 ## Bewertungen ansehen {#reviews}
 
 Alle Bewertungen findest du auf der Seite [Feedback](/de/docs/support-bot/general/feedback) in deinem Dashboard.
+
+## Häufige Probleme {#common-problems}
+
+- **Es kommt keine Bewertungsanfrage an:** Vielleicht sind die Direktnachrichten des Mitglieds deaktiviert, oder der Thread war kürzer offen als die Mindestdauer.

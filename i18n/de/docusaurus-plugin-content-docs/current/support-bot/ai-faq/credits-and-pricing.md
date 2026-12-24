@@ -10,23 +10,22 @@ AI FAQ verbraucht die **KI-Guthaben** deines Servers, sobald der Bot eine Antwor
 
 ## Monatliches kostenloses Kontingent {#monthly-grant}
 
-Jede kostenpflichtige Plan-Stufe enthält ein kostenloses monatliches Kontingent an KI-Credits, das am **25. jedes Monats** aufgefüllt wird. Nicht verbrauchte Credits werden in den nächsten Monat übertragen - du verlierst also nie, was du nicht ausgegeben hast.
+Kostenpflichtige Pläne enthalten ein monatliches Kontingent an KI-Guthaben. Am **25. jedes Monats** wird dein Guthaben auf den Betrag deines Plans aufgefüllt. Hast du schon so viel oder mehr, kommt nichts dazu, die Kontingente sammeln sich also nicht an. Vorhandenes Guthaben wird beim Auffüllen nie gekürzt.
 
-| Plan-Stufe   | Monatliche Credits |
-| ------------ | ------------------ |
-| STARTER      | 25                 |
-| ACTIVE_GUILD | 100                |
-| PRO          | 250                |
-| UNLIMITED    | 300                |
-| PROFESSIONAL | 600                |
+| Plan                    | Guthaben nach dem Auffüllen |
+| ----------------------- | --------------------------- |
+| Unser Starter-Plan      | 25                          |
+| Unser Pro-Plan          | 250                         |
+| Unser Unlimited-Plan    | 300                         |
+| Unser Professional-Plan | 600                         |
 
-Wenn dir die Credits regelmäßig vor der monatlichen Auffüllung ausgehen, kannst du auf der Seite [**Preise**](https://scnx.app/glink?page=pricing) in deinem Dashboard aufladen.
+Geht dir das Guthaben regelmäßig vor dem nächsten Auffüllen aus, kannst du auf der Seite [**Preise**](https://scnx.app/glink?page=pricing) in deinem Dashboard nachkaufen.
 
 ## Was eine Antwort kostet {#per-answer}
 
 Jede KI-Antwort kostet eine kleine Menge Credits. Die genauen Kosten hängen davon ab, was die KI tatsächlich tun musste:
 
-- **Abgewiesene Nachricht** kostet **1 Credit**. Das passiert, wenn die KI die Antwort verweigert hat (z. B. bei beleidigenden Inhalten) oder die Frage herausgefiltert wurde, bevor die KI lief.
+- **Abgewiesene Nachricht** kostet **1 Credit**. Das passiert, wenn die KI die Antwort verweigert hat (z. B. bei beleidigenden Inhalten) oder die Nachricht zu kurz für eine Frage war.
 - **Smalltalk oder Off-Topic-Geplauder** kostet **3 Credits**. Das passiert, wenn die KI ein kurzes „Danke" oder „Hi" beantwortet hat, ohne deine FAQ zu durchsuchen.
 - **Echte FAQ-Antwort** kostet **15 Credits**. Das ist der häufigste Fall: Die KI hat deine FAQ-Einträge durchsucht, den passenden Eintrag (oder mehrere) gefunden und darauf basierend eine Antwort geschrieben.
 
@@ -58,7 +57,7 @@ Eine kleine Community, in der die KI etwa 30 Fragen pro Monat sieht, von denen d
 - ~10 echte FAQ-Antworten × 15 Credits = 150 Credits
 - **Gesamt: etwa 200 Credits / Monat**
 
-Das wird problemlos vom monatlichen Kontingent von **PRO** (250) oder **UNLIMITED** (300) abgedeckt. Bei **ACTIVE_GUILD** (100) wäre in den meisten Monaten eine kleine Aufladung nötig.
+Das deckt das monatliche Kontingent unseres Pro- oder Unlimited-Plans ab.
 
 ### Aktiver Support-Server
 
@@ -68,7 +67,7 @@ Ein ausgelasteter Support-Server, auf dem die KI ~150 Fragen pro Monat bearbeite
 - ~120 echte FAQ-Antworten × 15 Credits = 1.800 Credits
 - **Gesamt: etwa 1.900 Credits / Monat**
 
-Deutlich über dem monatlichen Kontingent jedes Plans - du wirst regelmäßig aufladen. Wenn du dauerhaft in diesem Bereich liegst, sprich uns gerne auf Enterprise-Mengenpreise an.
+Deutlich über dem monatlichen Kontingent jedes Plans - du wirst regelmäßig aufladen. Wenn du dauerhaft in diesem Bereich liegst, kannst du uns nach einem [individuellen Enterprise-Plan](/de/docs/support-bot/ai-faq/enterprise-and-docs-sync#when) fragen.
 
 ### Server mit hohem Aufkommen
 
@@ -78,23 +77,21 @@ Ein größerer Server mit ~500 Fragen pro Monat, hauptsächlich echte FAQ-Abfrag
 - ~400 echte FAQ-Antworten × 15 Credits = 6.000 Credits
 - **Gesamt: etwa 6.300 Credits / Monat**
 
-Weit jenseits der Plan-Kontingente. Lade regelmäßig auf oder nutze einen Enterprise-Plan mit mengenbasierten Credit-Preisen - siehe [Enterprise & Docs Sync](/de/docs/support-bot/ai-faq/enterprise-and-docs-sync).
+Weit jenseits der Plan-Kontingente. Lade regelmäßig auf oder frag uns nach einem [individuellen Enterprise-Plan](/de/docs/support-bot/ai-faq/enterprise-and-docs-sync#when).
 
 ## Credits aufladen {#top-ups}
 
-Credit-Aufladungen sind auf der Seite **Preise** in deinem SCNX-Dashboard verfügbar. Aufgeladene Credits kommen zu deinem monatlichen Kontingent hinzu und werden übertragen, bis du sie verbrauchst.
-
-:::tip Enterprise
-Aufladungen kosten pauschal pro Credit. Wenn dein Server regelmäßig deutlich mehr als das monatliche Kontingent verbraucht, sind auf Enterprise-Plänen Mengenpreise und feste monatliche Budgets verfügbar - siehe [Enterprise & Docs Sync](/de/docs/support-bot/ai-faq/enterprise-and-docs-sync) oder [kontaktiere den Vertrieb](https://scnx.app/user/support/new?topic=cmp0a46s300e9yxcfspiqvgc0).
-:::
+Credit-Aufladungen sind auf der Seite **Preise** in deinem SCNX-Dashboard verfügbar. Gekauftes Guthaben wird deinem Stand gutgeschrieben und bleibt, bis du es verbrauchst. Solange dein Guthaben mindestens so hoch ist wie der Betrag deines Plans, kommt beim monatlichen Auffüllen nichts dazu.
 
 ## Wenn die Credits aufgebraucht sind {#out-of-credits-behavior}
 
-Wenn das Guthaben deines Servers null erreicht, kann die KI nichts mehr beantworten, bis du auflädst. Was Mitglieder in dieser Zeit erleben, steuerst du unter **KI-Einstellungen → Fallback-Verhalten → Wenn das KI-Guthaben aufgebraucht ist**:
+Ist das Guthaben deines Servers bei null, kann die KI nichts beantworten, bis wieder Guthaben da ist. Was Mitglieder in dieser Zeit in Kanälen sehen, legst du unter **KI-Einstellungen → Fallback-Verhalten → Wenn das KI-Guthaben aufgebraucht ist** fest:
 
-- **Mitgliedern sagen, dass der Server kein KI-Guthaben mehr hat** (empfohlen, Standard) - der Bot sendet eine kurze Nachricht, dass die KI vorübergehend nicht verfügbar ist. Das hält das Mitglied auf dem Laufenden und gibt dem Team ein sichtbares Signal zum Aufladen.
-- **Stattdessen anbieten, ein Ticket zu öffnen** - der Bot zeigt einen Knopf an, damit das Mitglied weiterhin das Team erreichen kann. Der Grund wird nicht genannt.
+- **Mitgliedern sagen, dass der Server kein KI-Guthaben mehr hat** (empfohlen, Standard) - der Bot schreibt kurz, dass dem Server das KI-Guthaben ausgegangen ist, und bittet das Team, es aufzuladen.
+- **Stattdessen anbieten, ein Ticket zu öffnen** - der Bot schreibt, dass das KI-Guthaben ausgegangen ist, und schlägt vor, ein Ticket zu öffnen. Die Nachricht hat keinen Button, sorge also dafür, dass Mitglieder dein Ticket-Panel finden.
 - **Stillschweigen (nichts tun)** - der Bot sagt gar nichts. Mitglieder könnten denken, der Bot sei defekt. Nutze das nur, wenn du dein Guthaben aktiv überwachst.
+
+Auf den [Pre-Ticket-Gatekeeper](/de/docs/support-bot/ai-faq/pre-ticket-gatekeeper) wirkt diese Einstellung nicht: Ohne Guthaben wird das Ticket einfach geöffnet.
 
 ## Credit-Verbrauch senken {#reducing-spend}
 

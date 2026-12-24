@@ -102,7 +102,7 @@ These placeholders show metrics for a specific ticket topic. Replace `{topicID}`
 | `%topicEstimatedWaitTimeMinutes-{topicID}%` | The estimated wait time for the specified topic in minutes.<br/><small><details><summary>Requirement</summary><blockquote>_Requires [Estimated Wait Time](/docs/support-bot/general/estimated-wait-time) to be enabled._</blockquote></details></small>                                                   |
 
 :::info
-If a placeholder's required feature is not enabled or no data is available, the placeholder resolves to "Not available".
+If a placeholder's required feature is not enabled or no data is available, the placeholder resolves to "Not available". The utilization emoji placeholders stay empty instead.
 :::
 
 ## Where to use them {#where-to-use}

@@ -37,7 +37,7 @@ Forum Support is an early-access preview unlocked by the [ScootKit Membership](h
 - **[Estimated Wait Time](/docs/support-bot/general/estimated-wait-time)** - Automatically calculate and display estimated wait times based on historical ticket data.
 - **[Ticket Utilization](/docs/support-bot/general/ticket-utilization)** - Monitor ticket capacity with a two-level warning system and inform users when capacity is high.
 - **AI Ticket Summaries** - Get an AI-generated summary of every closed ticket, sent directly to your log channel.
-- **[AI FAQ](/docs/support-bot/ai-faq/intro)** (early access) - Let an AI answer common questions from a staff-authored FAQ, both in channels and before tickets are opened.
+- **[AI FAQ](/docs/support-bot/ai-faq/intro)** (beta) - Let an AI answer common questions from a staff-authored FAQ, both in channels and before tickets are opened.
 - **[modmail.net Integration](/docs/support-bot/general/modmail-net)** - View ticket transcripts in a clean web interface instead of plain text files.
 - **Blocklist** - Block abusive users from opening tickets, with optional duration and reason.
 - **Maintenance Mode** - Temporarily disable ticket creation while your team is unavailable.
@@ -47,11 +47,13 @@ Forum Support is an early-access preview unlocked by the [ScootKit Membership](h
 
 ## Getting started {#getting-started}
 
-1. Set up your Support Bot on the [SCNX dashboard](https://scnx.app/glink?page=support-system/manage).
-2. Configure shared settings in the [Bot Configuration](/docs/support-bot/general/bot-configuration).
-3. Enable [Modmail](/docs/support-bot/modmail/configuration) and/or the [Ticket System](/docs/support-bot/ticket-system/configuration).
-4. Set up [ticket topics](/docs/support-bot/modmail/ticket-topics), [forms](/docs/support-bot/general/forms), and [opening hours](/docs/support-bot/general/opening-hours).
-5. Share the [Modmail Starter Guide](/docs/support-bot/modmail/basics) or [Ticket System 101](/docs/support-bot/ticket-system/basics) with your team.
+The Support Bot needs our Unlimited or Professional plan. To get from zero to a first working ticket, follow [Set up your Support Bot](/docs/support-bot). It covers creating the bot in Discord, the permissions it needs, the guided setup in the dashboard, your first ticket panel and a test ticket.
+
+After that:
+
+1. Set up [ticket topics](/docs/support-bot/ticket-system/ticket-topics), [forms](/docs/support-bot/general/forms) and [opening hours](/docs/support-bot/general/opening-hours).
+2. Fine-tune [Modmail](/docs/support-bot/modmail/configuration), the [Ticket System](/docs/support-bot/ticket-system/configuration) and the shared [bot configuration](/docs/support-bot/general/bot-configuration).
+3. Share the [Modmail Starter Guide](/docs/support-bot/modmail/basics) or [Ticket System 101](/docs/support-bot/ticket-system/basics) with your team.
 
 ## Need help? {#need-help}
 

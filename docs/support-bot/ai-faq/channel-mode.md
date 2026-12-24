@@ -11,7 +11,7 @@ You can let the AI answer questions directly in selected channels - useful for h
 
 ## Features {#features}
 
-- Pick any combination of text or forum channels for the AI to watch.
+- Pick one or more text channels for the AI to watch.
 - A cooldown per member so one person can't trigger answer after answer.
 - A minimum length filter so the AI doesn't react to "hi" or one-word messages.
 - A prefix filter so bot commands (anything starting with `!`, `?`, or `/`) are ignored.
@@ -21,17 +21,19 @@ You can let the AI answer questions directly in selected channels - useful for h
 
 ## Setup {#setup}
 
+Channel mode reads messages, so your Support Bot needs the **Message Content** intent in the Discord Developer Portal. The dashboard shows a notice when it is missing.
+
 1. In your dashboard, open [**AI FAQ → Settings → Where the AI answers**](https://scnx.app/glink?page=support-system/ai-faq/settings).
 2. Turn **Auto-answer in channels** on.
-3. Add the channels the AI should watch (text channels and forum channels both work).
+3. Add the text channels the AI should watch. It reads messages posted directly in those channels, not in their threads and not in forum posts.
 4. Adjust the filters below to suit your community.
 5. Save and reload the bot.
 
 ## What members experience {#answer-flow}
 
-When a member posts a question in one of your selected channels, the bot replies with a short "Looking that up..." placeholder almost instantly. A second later, that same message is **edited in place** with the actual AI answer. If you've turned on the thumbs-up / thumbs-down buttons, they appear underneath.
+When a member posts a question in one of your selected channels, the bot replies with a short "Looking that up..." placeholder almost instantly. A few seconds later, that same message is **edited in place** with the actual AI answer. If you've turned on the thumbs-up / thumbs-down buttons, they appear underneath.
 
-If the AI can't find a good match in your FAQ, the placeholder is replaced with a short "I couldn't find an answer for that" message, optionally with an **Open a ticket** button (see [Fallback when the AI can't answer](#fallback-ticket-system) below).
+If your FAQ does not cover the question, the AI says so in its own words, optionally with an **Open a ticket** button (see [Fallback when the AI can't answer](#fallback-ticket-system) below).
 
 The member sees one tidy message that goes from "Looking that up..." to the final answer - no awkward double-posting.
 
@@ -39,7 +41,7 @@ The member sees one tidy message that goes from "Looking that up..." to the fina
 
 The settings below all live on the same page as the channel list. Each one is there to help you keep the AI from running on messages where it can't add value, which keeps credit usage predictable.
 
-**Cooldown** - the **Cooldown** setting controls how long a single member has to wait before the AI will answer them again in the same channel. The default is 30 seconds; raise it if conversations feel noisy, or lower it for high-traffic help channels where multiple quick answers are expected.
+**Cooldown** - the **Cooldown** setting controls how long a single member has to wait before the AI will answer them again in the same channel. The default is 30 seconds. A member who writes again too early gets a short "please wait" notice that deletes itself. Raise the cooldown if conversations feel noisy, or lower it for high-traffic help channels where multiple quick answers are expected.
 
 **Minimum question length** - the **Minimum question length** setting (in characters, default 8) hides very short messages from the AI. "Hi" and "anyone here?" don't trigger an answer. The exception is short replies that look like a follow-up to the bot - see [Follow-up replies](#follow-up-replies) below.
 
@@ -73,7 +75,7 @@ Customize them in **Settings → Where the AI answers**. For the full reference 
 
 ## Fallback when the AI can't answer {#fallback-ticket-system}
 
-When the AI can't find a good match in your FAQ, the answer message includes an **Open a ticket** button. Where that button takes the member is up to you - configure it under **Settings → Fallback behavior → Escalation button after AI answer**:
+When the AI recommends talking to your team, for example because your FAQ does not cover the question, the answer message includes an **Open a ticket** button. Where that button takes the member is up to you - configure it under **Settings → Fallback behavior → Escalation button after AI answer**:
 
 - **Don't show an Open Ticket button** - the AI just says it can't help. Pick this if you'd rather members not be routed into tickets automatically.
 - **Open a modmail DM** - the button starts a Modmail conversation. Only available if [Modmail](/docs/support-bot/modmail/intro) is enabled.
@@ -81,7 +83,27 @@ When the AI can't find a good match in your FAQ, the answer message includes an 
 
 If you later disable whichever subsystem you picked, the dashboard automatically switches the fallback back to "Don't show an Open Ticket button" so members aren't routed into something that isn't running.
 
-By default the **Open a ticket** button only appears when the AI couldn't answer well. If you'd rather give members a way out on **every** answer, turn on **Always show the open-ticket button** - the button is then shown under every AI reply, not just the "I couldn't find an answer" ones. This still requires an escalation target (modmail or ticket system) to be selected above; with the target set to "Don't show an Open Ticket button", no button is shown.
+By default the **Open a ticket** button only appears when the AI couldn't answer well. If you'd rather give members a way out on **every** answer, turn on **Always show the open-ticket button** - the button is then shown under every AI reply, not just the ones where the AI recommends your team. This still requires an escalation target (modmail or ticket system) to be selected above; with the target set to "Don't show an Open Ticket button", no button is shown.
+
+## Why does the AI not answer in my channel? {#not-answering}
+
+Channel auto-answer stays silent on purpose in many cases. Check these in order on the [AI settings page](https://scnx.app/glink?page=support-system/ai-faq/settings):
+
+| What you see                                   | Cause                                                                                                                                            | Fix                                                                                                                                  |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| The bot never replies in any channel           | **Enable AI FAQ on this server** is off, **Auto-answer in channels** is off, or the Support Bot has no **Message Content** intent                | Turn both settings on, enable the intent in the Discord Developer Portal, then restart the bot                                       |
+| No reply in a forum post or thread             | Channel auto-answer only reads messages posted directly in a selected text channel                                                               | Ask members to write in the channel, or use [Forum Support](/docs/support-bot/forum-support/ai-deflection) (early access) for forums |
+| No reply to short messages                     | The message is shorter than **Minimum question length**                                                                                          | Lower the value, or leave it: this is what keeps "hi" from costing credits                                                           |
+| No reply to some members                       | The message starts with a prefix listed under **Ignore messages starting with**, or the account is younger than **Ignore accounts younger than** | Adjust the filter                                                                                                                    |
+| "Please wait" notice instead of an answer      | The member is still inside the **Cooldown**                                                                                                      | Wait, or lower the cooldown                                                                                                          |
+| "Looking that up..." appears and disappears    | There is no active, indexed FAQ entry, the message is too short to be a question (under 5 characters), or the AI request failed                  | Add or save an entry on the [FAQ entries page](https://scnx.app/glink?page=support-system/ai-faq/manage) and try again               |
+| A message about missing AI credits, or silence | The server has no AI credits left                                                                                                                | Top up, see [out-of-credits behaviour](/docs/support-bot/ai-faq/credits-and-pricing#out-of-credits-behavior)                         |
+
+Messages inside Ticket System ticket channels and from other bots are never answered.
+
+## Why does the AI answer in English (or another language)? {#language}
+
+In channel auto-answer, the AI replies in your server's primary language as set in Discord (a Community server setting), not in the language of the individual message. Set that language to the one your community speaks. The [pre-ticket gatekeeper](/docs/support-bot/ai-faq/pre-ticket-gatekeeper) uses the Discord language of the member who asks.
 
 ## What it costs {#cost}
 
@@ -121,15 +143,4 @@ When a help channel is busy enough that the default settings would trigger the A
 
 ### Forum-channel support
 
-Forum posts are usually self-contained questions, so the AI rarely needs to interrupt mid-thread. You want a longer cooldown so the AI only answers the first message and stays quiet in replies.
-
-- **Channels:** the forum channel itself (one entry per forum you want covered).
-- **Cooldown:** 300 seconds (5 minutes).
-- **Minimum question length:** 20 characters (forum posts are typically longer).
-- **Ignore messages starting with:** `!`, `?`, `/`.
-- **Ignore accounts younger than:** 0 days.
-- **Feedback buttons:** on.
-
-:::tip Enterprise
-Channel-mode credit usage scales with how many questions get answered. If you're running busy support channels and consistently spending above your monthly grant, volume-rate pricing usually works out better than per-credit top-ups - see [Enterprise & Docs Sync](/docs/support-bot/ai-faq/enterprise-and-docs-sync) or [contact sales](https://scnx.app/user/support/new?topic=cmp0a46s300e9yxcfspiqvgc0).
-:::
+Channel auto-answer does not answer in forum channels, because every forum post is its own thread. For AI answers in a forum, use [AI deflection in Forum Support](/docs/support-bot/forum-support/ai-deflection) (early access). It uses the same FAQ entries.

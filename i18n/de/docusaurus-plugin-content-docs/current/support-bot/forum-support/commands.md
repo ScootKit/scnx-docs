@@ -14,13 +14,15 @@ Befehle und Team-Knöpfe funktionieren nur für Mitglieder mit einer deiner konf
 
 ## Slash-Befehle {#commands}
 
-| Befehl                  | Beschreibung                                                                                                                                                                 |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/forum next`           | Beansprucht den nächsten verfügbaren Thread in der Warteschlange und weist ihn dir zu - der schnellste Weg, Arbeit zu übernehmen.                                            |
-| `/forum step-away`      | Gibt den Thread, in dem du dich gerade befindest, zurück in die Warteschlange, damit ein anderes Teammitglied übernehmen kann. Nutze ihn, wenn du nicht weitermachen kannst. |
-| `/forum my-assignments` | Listet die Threads auf, die dir aktuell zugewiesen sind, damit du den Überblick behältst.                                                                                    |
-| `/forum autoclose`      | Schaltet das automatische Schließen für den aktuellen Thread ein oder aus. Nur verfügbar, wenn Auto-Schließen aktiviert ist.                                                 |
-| `/forum close`          | Schließt den aktuellen Thread (markiert ihn als gelöst, setzt den Gelöst-Tag, falls konfiguriert, und führt die Schließ-Schritte aus).                                       |
+| Befehl                  | Beschreibung                                                                                                                                                                                                                                            |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/forum next`           | Beansprucht den nächsten verfügbaren Thread in der Warteschlange und weist ihn dir zu - der schnellste Weg, Arbeit zu übernehmen.                                                                                                                       |
+| `/forum step-away`      | Gibt den Thread, in dem du dich gerade befindest, zurück in die Warteschlange, damit ein anderes Teammitglied übernehmen kann. Nutze ihn, wenn du nicht weitermachen kannst.                                                                            |
+| `/forum hold`           | Setzt den aktuellen Thread auf Warten. Auto-Schließen und Erinnerungen pausieren, zum Beispiel während du auf jemand anderen wartest. Nur verfügbar, wenn [das Pausieren von Threads](/docs/support-bot/forum-support/configuration#queue) erlaubt ist. |
+| `/forum resume`         | Setzt einen wartenden Thread wieder fort.                                                                                                                                                                                                               |
+| `/forum my-assignments` | Listet die Threads auf, die dir aktuell zugewiesen sind, damit du den Überblick behältst.                                                                                                                                                               |
+| `/forum autoclose`      | Schaltet das automatische Schließen für den aktuellen Thread ein oder aus. Nur verfügbar, wenn Auto-Schließen aktiviert ist.                                                                                                                            |
+| `/forum close`          | Schließt den aktuellen Thread (markiert ihn als gelöst, setzt den Gelöst-Tag, falls konfiguriert, und führt die Schließ-Schritte aus).                                                                                                                  |
 
 ## Knöpfe {#buttons}
 

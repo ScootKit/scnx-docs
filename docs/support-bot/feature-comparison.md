@@ -31,8 +31,19 @@ The SCNX Support Bot offers four support systems. You can enable any combination
 The detailed tables below compare the three **text-based** systems in depth. **Voice Support** is a live-voice flow rather than a text-ticket flow, so it's covered in the at-a-glance table above and its own [introduction](/docs/support-bot/voice-support/intro) rather than row-by-row here.
 
 :::info AI FAQ
-[AI FAQ](/docs/support-bot/ai-faq/intro) is an early-access feature that layers across Modmail and the Ticket System (Forum Support has its own [built-in AI answers](/docs/support-bot/forum-support/ai-deflection)). It uses a staff-authored knowledge base to answer questions and deflect easy ones before a ticket is opened, so it isn't a competing system - see the [AI FAQ introduction](/docs/support-bot/ai-faq/intro).
+[AI FAQ](/docs/support-bot/ai-faq/intro) is a beta feature, open to every server, that layers across Modmail and the Ticket System (Forum Support has its own [built-in AI answers](/docs/support-bot/forum-support/ai-deflection)). It uses a staff-authored knowledge base to answer questions and deflect easy ones before a ticket is opened, so it isn't a competing system - see the [AI FAQ introduction](/docs/support-bot/ai-faq/intro).
 :::
+
+## Which support system should I use? {#which-system}
+
+| Your situation                                                       | Use                                                                   | Why                                                                |
+| -------------------------------------------------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| Members have private questions and should not need to find a channel | [Modmail](/docs/support-bot/modmail/intro)                            | They send your bot a DM. This needs open direct messages           |
+| You want one channel per request, with buttons or a menu to open it  | [Ticket System](/docs/support-bot/ticket-system/intro)                | The member and your team write in the same channel                 |
+| The same questions come up again and others should find the answers  | [Forum Support](/docs/support-bot/forum-support/intro) (early access) | Threads are public and searchable. Not for anything confidential   |
+| Problems are easier to solve by talking                              | [Voice Support](/docs/support-bot/voice-support/intro)                | Members wait in a voice queue and your team pulls them into a call |
+
+You can combine them, for example the Ticket System for account problems, Forum Support for how-to questions and Voice Support at set hours. To reduce repeat questions in any of them, add the [AI FAQ](/docs/support-bot/ai-faq/intro).
 
 ## How members start support
 
@@ -41,7 +52,7 @@ The detailed tables below compare the three **text-based** systems in depth. **V
 | Post in a public forum channel                 |   ❌    |      ❌       |      ✅       |
 | Create tickets via DM                          |   ✅    |      ❌       |      ➖       |
 | Create tickets in a channel (buttons/dropdown) |   ✅    |      ✅       |      ➖       |
-| Open tickets via slash command                 |   ✅    |      ✅       |      ❌       |
+| Open tickets via slash command                 |   ❌    |      ✅       |      ❌       |
 | Staff can open tickets on behalf of users      |   ✅    |      ✅       |      ❌       |
 | Staff-specific welcome message                 |   ✅    |      ❌       |      ❌       |
 
@@ -64,12 +75,12 @@ The detailed tables below compare the three **text-based** systems in depth. **V
 | Topics / categories                      |   ✅    |      ✅       |      ✅       |
 | Claiming / assignment                    |   ✅    |      ✅       |      ✅       |
 | Hand a claimed item back to the queue    |   ➖    |      ➖       |      ✅       |
-| Hold / pause                             |   ✅    |      ✅       |      ❌       |
+| Hold / pause                             |   ❌    |      ✅       |      ✅       |
 | Rename                                   |   ✅    |      ✅       |      ➖       |
-| Additional members                       |   ✅    |      ✅       |      ➖       |
-| Scheduled closing                        |   ✅    |      ✅       |      ❌       |
-| Close requests (user/staff confirmation) |   ✅    |      ✅       |      ❌       |
-| Close reasons (custom & predefined)      |   ✅    |      ❌       |      ❌       |
+| Additional members                       |   ❌    |      ✅       |      ➖       |
+| Scheduled closing                        |   ❌    |      ✅       |      ❌       |
+| Close requests (user/staff confirmation) |   ❌    |      ✅       |      ❌       |
+| Close reasons (custom & predefined)      |   ✅    |      ✅       |      ❌       |
 | One ticket per user limit                |   ✅    |      ✅       |      ✅       |
 | Per-topic priority                       |   ❌    |      ❌       |      ✅       |
 | Priority by member role                  |   ❌    |      ❌       |      ✅       |

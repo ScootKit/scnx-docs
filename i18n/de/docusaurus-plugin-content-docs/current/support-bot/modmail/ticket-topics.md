@@ -34,9 +34,9 @@ _Falls du (bestimmte) Einstellungen überschreiben möchtest:_
 
 <SlashCommandExplanation />
 
-| Befehl             | Beschreibung                                                                                                                                                                                   |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/ticket transfer` | _Nur verfügbar, wenn "Teammitglieder können Tickets auf ein anderes Thema übertragen" [aktiviert](#main-configuration) ist._<br/>Verschiebt das entsprechende Ticket in das ausgewählte Thema. |
+| Befehl              | Beschreibung                                                                                                                                                                                   |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/modmail transfer` | _Nur verfügbar, wenn "Teammitglieder können Tickets auf ein anderes Thema übertragen" [aktiviert](#main-configuration) ist._<br/>Verschiebt das entsprechende Ticket in das ausgewählte Thema. |
 
 ## Konfiguration {#configuration}
 

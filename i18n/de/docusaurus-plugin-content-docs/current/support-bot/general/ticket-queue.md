@@ -103,3 +103,7 @@ Schreibe die geschätzte Wartezeit in eine eigene Zeile. Gibt es keine Schätzun
 ## Statistiken {#statistics}
 
 Auf der Seite [Analytics](/de/docs/support-bot/general/analytics) siehst du, wie viele Tickets gerade warten, wie lange Tickets im Durchschnitt gewartet haben und wie viele über die Warteschlange oder durch Überspringen beansprucht wurden.
+
+## Anwendungsbeispiel {#use-cases}
+
+- [Arbeitsablauf im Support-Team mit Zuweisung, Warteschlange und Feedback](/de/docs/use-cases/support-team-workflow)

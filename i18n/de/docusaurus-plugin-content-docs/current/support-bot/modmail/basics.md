@@ -63,35 +63,36 @@ Obwohl die Identität von Teammitgliedern dem Nutzer bei anonymen Nachrichten ni
 Modmail beinhaltet eine Reihe von Befehlen, die je nach Konfiguration verschiedene Aktionen ermöglichen.
 Wenn ein Befehl nicht im Ticket-Kanal angezeigt wird, hast du entweder keine Berechtigung für diesen Befehl, oder die Funktion wurde nicht konfiguriert.
 
-| Befehl                   | Beschreibung                                                                                              |
-| ------------------------ | --------------------------------------------------------------------------------------------------------- |
-| `/blocklist add`         | Fügt einen Nutzer zur Blockierungsliste hinzu.                                                            |
-| `/blocklist list`        | Zeigt alle aktuell blockierten Nutzer an.                                                                 |
-| `/blocklist remove`      | Entfernt einen Nutzer von der Blockierungsliste.                                                          |
-| `/blocklist status`      | Zeigt den Blockierungsstatus des ausgewählten Nutzers an.                                                 |
-| `/modmail new-thread`    | Öffnet ein neues Ticket mit dem ausgewählten Nutzer.                                                      |
-| `/modmail claim`         | Claimt das aktuelle Ticket.                                                                               |
-| `/modmail remove-claim`  | Entfernt deine Zuweisung vom aktuellen Ticket.                                                            |
-| `/modmail assign`        | Weist einem bestimmten Teammitglied das aktuelle Ticket zu.                                               |
-| `/modmail queue next`    | Beansprucht das nächste Ticket aus der [Ticket-Warteschlange](/de/docs/support-bot/general/ticket-queue). |
-| `/modmail queue view`    | Zeigt die wartenden Tickets, die du beanspruchen kannst.                                                  |
-| `/modmail autoclose`     | Schaltet das automatische Schließen für das aktuelle Ticket ein oder aus.                                 |
-| `/modmail close`         | Schließt das aktuelle Ticket.                                                                             |
-| `/modmail transfer`      | Verschiebt ein Ticket in ein anderes Thema.                                                               |
-| `/modmail rename`        | Benennt den aktuellen Ticket-Kanal um.                                                                    |
-| `/modmail form`          | Sendet ein Formular in das aktuelle Ticket.                                                               |
-| `/modmail s`             | Sendet ein Snippet in das aktuelle Ticket.                                                                |
-| `/modmail as`            | Sendet ein Snippet anonym in das aktuelle Ticket.                                                         |
-| `/modmail edit`          | Bearbeitet eine zuvor gesendete Nachricht anhand der Team-Nachrichten-ID.                                 |
-| `/modmail delete`        | Löscht eine zuvor gesendete Nachricht anhand der Team-Nachrichten-ID.                                     |
-| `/ticket hold`           | Aktiviert/deaktiviert die Pausierung für das Ticket.                                                      |
-| `/ticket close-schedule` | Plant das Schließen eines Tickets.                                                                        |
-| `/ticket users add`      | Fügt einen neuen Nutzer zum Ticket hinzu.                                                                 |
-| `/ticket users remove`   | Entfernt einen zuvor hinzugefügten Nutzer vom Ticket.                                                     |
+| Befehl                        | Beschreibung                                                                                                        |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `/blocklist add`              | Fügt einen Nutzer zur Blockierungsliste hinzu.                                                                      |
+| `/blocklist list`             | Zeigt alle aktuell blockierten Nutzer an.                                                                           |
+| `/blocklist remove`           | Entfernt einen Nutzer von der Blockierungsliste.                                                                    |
+| `/blocklist status`           | Zeigt den Blockierungsstatus des ausgewählten Nutzers an.                                                           |
+| `/modmail new-thread`         | Öffnet ein neues Ticket mit dem ausgewählten Nutzer.                                                                |
+| `/modmail claim`              | Claimt das aktuelle Ticket.                                                                                         |
+| `/modmail remove-claim`       | Entfernt deine Zuweisung vom aktuellen Ticket.                                                                      |
+| `/modmail assign`             | Weist einem bestimmten Teammitglied das aktuelle Ticket zu.                                                         |
+| `/modmail queue next`         | Beansprucht das nächste Ticket aus der [Ticket-Warteschlange](/de/docs/support-bot/general/ticket-queue).           |
+| `/modmail queue view`         | Zeigt die wartenden Tickets, die du beanspruchen kannst.                                                            |
+| `/modmail autoclose`          | Schaltet das automatische Schließen für das aktuelle Ticket ein oder aus.                                           |
+| `/modmail close`              | Schließt das aktuelle Ticket.                                                                                       |
+| `/modmail transfer`           | Verschiebt ein Ticket in ein anderes Thema.                                                                         |
+| `/modmail rename`             | Benennt den aktuellen Ticket-Kanal um.                                                                              |
+| `/modmail form`               | Sendet ein Formular in das aktuelle Ticket.                                                                         |
+| `/modmail s`                  | Sendet ein Snippet in das aktuelle Ticket.                                                                          |
+| `/modmail as`                 | Sendet ein Snippet anonym in das aktuelle Ticket.                                                                   |
+| `/modmail edit`               | Bearbeitet eine zuvor gesendete Nachricht anhand der Team-Nachrichten-ID.                                           |
+| `/modmail delete`             | Löscht eine zuvor gesendete Nachricht anhand der Team-Nachrichten-ID.                                               |
+| `/modmail summary`            | Erstellt eine KI-Zusammenfassung des aktuellen Tickets (falls aktiviert).                                           |
+| `/modmail escalate`           | Gibt das Ticket an ein anderes Thema oder Team weiter. Siehe [Eskalation](/de/docs/support-bot/general/escalation). |
+| `/modmail assistance`         | Holt eine weitere Rolle zur Hilfe ins Ticket.                                                                       |
+| `/modmail snippets`           | Erstellt, bearbeitet, listet und zeigt [Snippets](#snippets) an.                                                    |
+| `/ticket-history user:<User>` | Zeigt frühere Modmail-Tickets eines Nutzers. Braucht die Berechtigung Administrator.                                |
 
 ### Blockierungsliste {#blocklist}
 
-Mit der Blockierungsliste kannst du Nutzer vom gesamten Support-Bot sperren. Diese Sperrung gilt sowohl für das Modmail- als auch das Ticket-System (falls genutzt).
+Mit der Blockierungsliste kannst du Nutzer vom gesamten Support-Bot sperren. Diese Sperre gilt für alle Support-Systeme.
 
 Wenn du einen Nutzer blockieren möchtest, verwende den Befehl [`/blocklist add`](#use-commands) und wähle den entsprechenden Nutzer aus - optional kannst du den Grund und die Dauer der Sperre angeben.
 Wenn du einen Nutzer von der Blockierungsliste entfernen möchtest, verwende den Befehl [`/blocklist remove`](#use-commands).
@@ -203,9 +204,7 @@ Wenn kein Formular in der Liste angezeigt wird oder ein bestimmtes Formular fehl
 
 ### Tickets pausieren {#hold-tickets}
 
-Wenn ein Ticket weitergeleitet werden muss oder auf eine Antwort einer anderen Partei wartet, kannst du das Ticket mit dem Befehl [`/ticket hold`](#use-commands) pausieren,
-sodass das automatische Ticket-Schließen deaktiviert wird und der Kanal gesperrt ist, was bedeutet, dass keine Nachrichten gesendet werden können, bis die Pausierung aufgehoben wird.
-Um die Pausierung aufzuheben, verwende den Befehl [`/ticket hold`](#use-commands) erneut.
+Modmail hat keinen Pausieren-Befehl, das gibt es nur im [Ticket-System](/de/docs/support-bot/ticket-system/basics). Muss ein Ticket warten, verhindert `/modmail autoclose`, dass es wegen Inaktivität geschlossen wird (falls dein Server das erlaubt).
 
 ### Tickets umbenennen {#rename-tickets}
 
@@ -223,9 +222,7 @@ Der Name wird automatisch aktualisiert und das Ticket wird erneut zum Claimen fr
 
 ### Nutzer hinzufügen und entfernen {#add-and-remove-users}
 
-Um bestimmte Anfragen, die mehrere Personen betreffen, einfacher zu bearbeiten, kannst du die betreffenden Nutzer mit dem Befehl [`/ticket users add`](#use-commands) zum Ticket hinzufügen,
-wodurch sie Zugriff auf den Ticket-Kanal erhalten (zusätzlich zum Teammitglied und dem Ticket-Ersteller).
-Wenn du Nutzer entfernen möchtest, verwende den Befehl [`/ticket users remove`](#use-commands).
+Ein Modmail-Ticket gehört zu einem Nutzer, weitere Nutzer kannst du nicht hinzufügen. Alle Teammitglieder mit Zugriff auf den Kanal können mithelfen.
 
 ### Nachrichten bearbeiten und löschen {#edit-delete-messages}
 
@@ -234,8 +231,7 @@ Um eine Nachricht zu löschen, verwende [`/modmail delete`](#use-commands). Wenn
 
 ## Tickets schließen {#close-tickets}
 
-Nachdem die Anfrage eines Nutzers gelöst wurde, kannst du das Ticket entweder mit dem Befehl [`/modmail close`](#use-commands) oder dem Knopf unter der Ticket-Nachricht schließen.
-Du kannst das Schließen auch mit [`/ticket close-schedule`](#use-commands) nach einer bestimmten Zeitspanne planen.
+Ist das Anliegen geklärt, schließe das Ticket mit [`/modmail close`](#use-commands). Je nach Einstellung kannst du einen Grund angeben oder leise schließen, ohne den Nutzer zu benachrichtigen. Geplantes Schließen gibt es nur im Ticket-System.
 
 ## Support-Feedback {#support-feedback}
 

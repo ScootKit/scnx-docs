@@ -26,7 +26,13 @@ Forum-Support kann bei jedem neuen Thread zuerst eine KI antworten lassen und so
 
 ## Aktivieren {#setup}
 
-Die KI-Autoantwort findest du im Bereich **KI** der Seite [Konfiguration](/de/docs/support-bot/forum-support/configuration#ai). Der Bereich erscheint nur, wenn KI für deinen Server verfügbar ist.
+Du brauchst alles davon:
+
+- [AI FAQ](/de/docs/support-bot/ai-faq/setup), eingeschaltet mit "AI FAQ auf diesem Server aktivieren", und mindestens einen FAQ-Eintrag. Die Antworten stammen aus deinen Einträgen.
+- **KI-Auto-Antworten aktivieren** im KI-Abschnitt der [Konfiguration](/de/docs/support-bot/forum-support/configuration#ai).
+- KI-Guthaben auf deinem Server.
+
+Speichere dann, lade deinen Bot neu und erstelle zum Test einen Beitrag, der zu einem deiner FAQ-Einträge passt.
 
 | Einstellung                         | Beschreibung                                                                                           |
 | ----------------------------------- | ------------------------------------------------------------------------------------------------------ |
@@ -38,3 +44,11 @@ Die Bestätigungsnachrichten für die Knöpfe **Ja** und **Nein** kannst du im B
 :::info KI-Nutzung
 KI-Antworten und -Zusammenfassungen nutzen das [KI-Guthaben](https://faq.scnx.app/ki-auf-scnx/) deines Servers, genau wie andere SCNX-KI-Funktionen.
 :::
+
+Einzelne [Themen](/de/docs/support-bot/forum-support/topics) kannst du mit "KI für dieses Topic aktivieren" ausnehmen.
+
+## Häufige Probleme {#common-problems}
+
+- **Es erscheint keine KI-Antwort:** Der Bot bleibt still, wenn AI FAQ aus ist, kein Eintrag zur Frage passt, dein Server kein KI-Guthaben hat oder die KI für das Thema aus ist. Der Thread landet wie gewohnt in der Team-Warteschlange.
+- **Die Knöpfe reagieren bei dir nicht:** Nur wer den Thread eröffnet hat, kann sie benutzen.
+- **Die Antwort ist falsch oder zu ungenau:** Verbessere den passenden FAQ-Eintrag, siehe [Warum antwortet die KI falsch?](/de/docs/support-bot/ai-faq/faq-entries#wrong-answers)

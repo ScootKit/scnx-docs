@@ -20,30 +20,54 @@ Soll dein Team Tickets der Reihe nach bearbeiten? Verwende die [Ticket-Warteschl
 
 ## Einrichtung {#setup}
 
-- Erstelle einen privaten Textkanal für Zuweisungsbenachrichtigungen auf deinem Discord-Server.
-- Besuche die Seite [Ticket-Claiming](https://scnx.app/glink?page=support-system/ticket-system/claiming) in deinem Dashboard.
-- [Konfiguriere](#configuration) verfügbare Optionen.
+Du brauchst ein eingerichtetes [Ticket-System](/de/docs/support-bot/ticket-system/intro#getting-started). Für Benachrichtigungen über neue Tickets legst du zusätzlich einen privaten Textkanal an, den nur dein Team sieht.
+
+1. Öffne die Seite [Ticket-Claiming](https://scnx.app/glink?page=support-system/ticket-system/claiming) in deinem Dashboard.
+2. Aktiviere "Ticket-Claiming aktivieren?".
+3. Wähle unter "Kanal für Ticket-Zuweisungsbenachrichtigungen" deinen Kanal aus.
+4. Speichere und lass das Dashboard deinen Bot neu laden.
+5. Öffne ein Testticket und klicke auf "Ticket beanspruchen".
+
+## So übernimmt dein Team ein Ticket {#claim}
+
+- Klicke unter der Benachrichtigung im Benachrichtigungskanal auf den Zuweisungsknopf. Die Benachrichtigung wird danach gelöscht.
+- Oder klicke im Ticket unter der Ausstehend-Nachricht auf den Knopf, wenn "Zuweisungsknopf im Ticket anzeigen" aktiv ist.
+- Wenn das Zuweisen anderer Teammitglieder erlaubt ist, weist `/ticket assign` mit einem Mitglied dieses Teammitglied zu. Ohne Mitglied entfernt `/ticket assign` die Zuweisung.
+
+Nur Teammitglieder des Tickets können es übernehmen.
 
 ## Konfiguration {#configuration}
 
 ### Hauptkonfiguration {#main-configuration}
 
-| Feld                                                                                                     | Beschreibung                                                                                                                                                                                                                                  |
-| -------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ticket-Claiming aktivieren?                                                                              | Aktiviert oder deaktiviert die Funktion für das Ticket-System.                                                                                                                                                                                |
-| Ticket-Zuweisungsbenachrichtigung                                                                        | In diesen Kanal wird die Zuweisungsbenachrichtigung bei Erstellung eines neuen Tickets gesendet.                                                                                                                                              |
-| Ticket-Kanal sperren, bevor ein Ticket zugewiesen wird?                                                  | Wenn aktiviert, wird der Ticket-Kanal vor Zuweisen eines Tickets gesperrt.                                                                                                                                                                    |
-| Tickets, die einem Teammitglied nicht zugewiesen sind, ausblenden                                        | Wenn aktiviert, werden Teammitgliedern nur zugewiesene Tickets angezeigt.                                                                                                                                                                     |
-| Teammitgliedern erlauben, zugewiesene Teammitglieder zu entfernen oder andere Teammitglieder zuzuweisen? | Wenn aktiviert, können Teammitglieder andere Teammitglieder mit dem Befehl `/ticket assign` dem Ticket zuweisen oder die Zuweisung entfernen.                                                                                                 |
-| Tickets umbenennen, wenn sie geclaimt werden?                                                            | Wenn aktiviert, wird der Name des Ticket-Kanals nach einer erfolgreichen Zuweisung umbenannt.                                                                                                                                                 |
-| Name, zu welchem das Ticket beim Claim umbenannt werden soll                                             | Dieser Text wird als Name für den Ticket-Kanal verwendet.<br/><small><details><summary>Voraussetzung</summary><blockquote>_Nur verfügbar, wenn "Tickets umbenennen, wenn sie geclaimt werden?" aktiviert ist._</blockquote></details></small> |
+| Feld                                                                                                     | Beschreibung                                                                                                                                                                                                       |
+| -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Ticket-Claiming aktivieren?                                                                              | Aktiviert das Claiming für das Ticket-System.                                                                                                                                                                      |
+| Kanal für Ticket-Zuweisungsbenachrichtigungen                                                            | Hier werden neue Tickets mit einem Zuweisungsknopf angekündigt. Leer lassen, um Benachrichtigungen abzuschalten. Wird bei aktiver [Ticket-Warteschlange](/de/docs/support-bot/general/ticket-queue) nicht genutzt. |
+| Ticket-Kanal sperren, bevor ein Ticket zugewiesen wird?                                                  | Das Mitglied kann erst schreiben, wenn ein Teammitglied das Ticket übernommen hat.                                                                                                                                 |
+| Tickets, die einem Teammitglied nicht zugewiesen sind, ausblenden                                        | Teammitglieder sehen nur ihnen zugewiesene Tickets. Ohne Warteschlange brauchst du einen Benachrichtigungskanal, damit sie neue Tickets übernehmen können.                                                         |
+| Teammitgliedern erlauben, zugewiesene Teammitglieder zu entfernen oder andere Teammitglieder zuzuweisen? | Fügt den Befehl `/ticket assign` hinzu.                                                                                                                                                                            |
+| Tickets umbenennen, wenn sie geclaimt werden?                                                            | Benennt den Ticket-Kanal nach der Übernahme um.                                                                                                                                                                    |
+| Name, zu welchem das Ticket beim Claim umbenannt werden soll                                             | Der neue Kanalname. Nur sichtbar, wenn das Umbenennen aktiv ist.                                                                                                                                                   |
 
 ### Erweiterte Nachrichten-Konfiguration {#advanced-message-configuration}
 
-| Feld                                                | Beschreibung                                                                                                                                                                                                                                            |
-| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Zuweisung Ausstehend Nachricht                      | Diese Nachricht wird bei ausstehender Zuweisung in den Ticket-Kanal gesendet.                                                                                                                                                                           |
-| Zuweisungsknopf im Ticket anzeigen                  | Wenn aktiviert, wird ein Knopf zum Zuweisen zur Ticket-Nachricht hinzugefügt.                                                                                                                                                                           |
-| Zuweisungsknopf-Text                                | Dieser Text wird auf dem Zuweisungsknopf unter der Ticket-Nachricht angezeigt.<br/><small><details><summary>Voraussetzung</summary><blockquote>_Nur verfügbar, wenn „Zuweisungsknopf im Ticket anzeigen" aktiviert ist._</blockquote></details></small> |
-| Zuweisungsnachricht                                 | Diese Nachricht wird bei erfolgreicher Zuweisung in den Ticket-Kanal gesendet.                                                                                                                                                                          |
-| Ticketbenachrichtigungsnachricht für Teammitglieder | Diese Nachricht wird bei Erstellung eines neuen Tickets in den [konfigurierten](#main-configuration) Kanal gesendet.                                                                                                                                    |
+| Feld                                            | Beschreibung                                                                                                 |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Zuweisung Ausstehend Nachricht                  | Wird im Ticket gesendet, während das Mitglied auf ein Teammitglied wartet.                                   |
+| Zuweisungsknopf im Ticket anzeigen              | Fügt den Zuweisungsknopf unter der Ausstehend-Nachricht hinzu. Wird bei aktiver Warteschlange nicht genutzt. |
+| Zuweisungsnachricht                             | Wird nach der Übernahme im Ticket gesendet.                                                                  |
+| Teammitglieder Ticketbenachrichtigungsnachricht | Wird in den Benachrichtigungskanal gesendet. Nur sichtbar, wenn ein Kanal ausgewählt ist.                    |
+
+## Häufige Probleme {#common-problems}
+
+- **Keine Benachrichtigung bei neuen Tickets:** Prüfe, ob ein Benachrichtigungskanal ausgewählt ist und der Bot ihn sehen und darin schreiben kann. Mit aktiver [Ticket-Warteschlange](/de/docs/support-bot/general/ticket-queue) werden Tickets stattdessen über die Warteschlange verteilt.
+- **`/ticket assign` fehlt:** Aktiviere die Zuweisungs-Einstellung oben, speichere und lade deinen Bot neu.
+- **Teammitglieder sehen neue Tickets nicht:** Das ist mit dem Ausblenden nicht zugewiesener Tickets gewollt. Sie übernehmen Tickets über den Benachrichtigungskanal.
+- **Der Kanal wird nicht umbenannt:** Discord begrenzt, wie oft ein Kanal umbenannt werden kann. Der neue Name kann daher später erscheinen.
+
+## Verwandte Seiten {#related}
+
+- [Ticket-Warteschlange](/de/docs/support-bot/general/ticket-queue)
+- [Ticket-Themen](/de/docs/support-bot/ticket-system/ticket-topics)
+- [Starter-Guide für dein Team](/de/docs/support-bot/ticket-system/basics)

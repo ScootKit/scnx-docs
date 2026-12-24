@@ -15,6 +15,10 @@ Nutze sie, um **Lücken in deiner FAQ** zu finden - jeder wiederkehrende Eskalat
 
 Öffne in deinem SCNX-Dashboard [**KI-FAQ → KI-Insights**](https://scnx.app/glink?page=support-system/ai-faq/insights). Sie ist von der allgemeineren Seite [Support-Bot-Analysen](/de/docs/support-bot/general/analytics) getrennt, weil die Fragen, die du an diese Daten stellst, andere sind.
 
+## KI-Analytics {#analytics}
+
+Die Seite **KI-Analytics** daneben zeigt das Volumen der letzten 7, 30 oder 90 Tage: Deflection-Rate, gegebene Antworten, verbrauchtes KI-Guthaben, Volumen nach Kanal-Modus und Pre-Ticket-Gatekeeper, die am häufigsten zitierten FAQ-Einträge und unbeantwortete Fragen. Mit **FAQ-Eintrag erstellen** neben einer offenen Frage legst du daraus direkt einen neuen Eintrag an.
+
 ## Zeitraum {#window}
 
 Über ein Dropdown oben kannst du zwischen **Letzte 7 Tage**, **Letzte 30 Tage** und **Letzte 90 Tage** wechseln. Jedes Diagramm auf der Seite richtet sich nach dem gewählten Zeitraum.
@@ -90,8 +94,4 @@ Eine lockere wöchentliche Routine, die die drei obigen Abläufe kombiniert:
 
 :::tip Insights ist für FAQ-Lücken, nicht für die Leistung des Teams
 Für Team-Kennzahlen, Antwortzeiten und Ticket-Trends gehe zur Seite [Support-Bot-Analysen](/de/docs/support-bot/general/analytics). Insights konzentriert sich auf die Qualität der KI-Antworten und die FAQ-Abdeckung.
-:::
-
-:::tip Enterprise
-Insights reicht höchstens 90 Tage zurück. Längere Aufbewahrung, individuelle Analysen und exportierbare Berichte sind auf Enterprise-Plänen verfügbar - siehe [Enterprise & Docs Sync](/de/docs/support-bot/ai-faq/enterprise-and-docs-sync) oder [kontaktiere den Vertrieb](https://scnx.app/user/support/new?topic=cmp0a46s300e9yxcfspiqvgc0).
 :::

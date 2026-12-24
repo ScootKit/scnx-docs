@@ -102,7 +102,7 @@ Diese Platzhalter zeigen Metriken für ein bestimmtes Ticket-Thema. Ersetze `{to
 | `%topicEstimatedWaitTimeMinutes-{topicID}%` | Die geschätzte Wartezeit für das angegebene Thema in Minuten.<br/><small><details><summary>Voraussetzung</summary><blockquote>_Erfordert, dass [Geschätzte Wartezeit](/de/docs/support-bot/general/estimated-wait-time) aktiviert ist._</blockquote></details></small>                                                   |
 
 :::info
-Ist die für einen Platzhalter erforderliche Funktion nicht aktiviert oder sind keine Daten verfügbar, wird der Platzhalter zu „Not available" aufgelöst.
+Ist die für einen Platzhalter erforderliche Funktion nicht aktiviert oder sind keine Daten verfügbar, wird der Platzhalter zu "Nicht verfügbar" aufgelöst (Sprache deines Bots). Die Emoji-Platzhalter der Auslastung bleiben stattdessen leer.
 :::
 
 ## Wo du sie verwenden kannst {#where-to-use}

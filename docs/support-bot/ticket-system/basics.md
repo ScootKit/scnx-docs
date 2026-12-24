@@ -73,7 +73,7 @@ If a command is not shown in the ticket channel, you either don't have permissio
 
 ### Blocklist {#blocklist}
 
-Using the blocklist, you can have users blocked from the entire Support-Bot. This block applies to both the ticket and modmail system (if used).
+Using the blocklist, you can have users blocked from the entire Support-Bot. This block applies to all support systems.
 
 If you want to block a user, use the command [`/blocklist add`](#use-commands) and select the relevant user - optionally, you can provide the reason and the duration of the block.
 If you want to remove a user from the blocklist, use the command [`/blocklist remove`](#use-commands).

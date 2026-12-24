@@ -1,48 +1,47 @@
 ---
 sidebar_position: 9
-title: Enterprise & Docs Sync
-description: Individuelle AI-FAQ-Kontingente, Mengenpreise und das Docs-Sync-Add-on für die geplante Übernahme aus externen Quellen.
+title: "AI FAQ: Dokumentation übernehmen und Enterprise"
+description: "Wie du deine Dokumentation in die AI FAQ bekommst, warum es keine automatische Synchronisierung gibt und wann ein individueller Enterprise-Plan sinnvoll ist."
 ---
 
-# Enterprise-Pläne und Docs Sync
+# Dokumentation übernehmen und Enterprise-Pläne
 
-Das Standard-Feature AI FAQ passt für die meisten Communities. Enterprise-Pläne schalten die nächste Stufe frei: größere Wissensdatenbanken, geplante Übernahme aus deiner bestehenden Dokumentation und Credits mit Mengenpreisen.
+Die AI FAQ antwortet aus den Einträgen, die du in SCNX speicherst. Deine Website, dein Wiki oder dein Repository liest sie nicht von selbst.
+
+## Kann die AI FAQ meine Dokumentation automatisch synchronisieren? {#docs-sync}
+
+Nein. Eine automatische Synchronisierung mit externen Quellen gibt es derzeit nicht. Ändert sich deine Dokumentation, passt du die betroffenen FAQ-Einträge selbst an.
+
+Brauchst du eine Synchronisierung mit deiner eigenen Quelle, können wir sie auf Anfrage im Rahmen eines individuellen Enterprise-Plans bauen. Beschreib uns deine Quelle im [Enterprise-Kontaktformular](https://scnx.app/user/support/new?topic=cmp0a46s300e9yxcfspiqvgc0).
+
+## Wie bekomme ich vorhandene Dokumentation in die AI FAQ? {#import}
+
+Diese Werkzeuge findest du im Dashboard unter [AI FAQ](https://scnx.app/glink?page=support-system/ai-faq/manage):
+
+- **Schreib oder kopiere** den Text in einen [neuen Eintrag](https://scnx.app/glink?page=support-system/ai-faq/entries/new).
+- Der Import aus `.md` oder `.txt` im Editor [füllt einen Eintrag aus einer Datei](/de/docs/support-bot/ai-faq/faq-entries#file-import).
+- Der Massenimport legt [viele Einträge auf einmal](/de/docs/support-bot/ai-faq/faq-entries#bulk-import) aus `.md`-, `.mdx`- oder `.zip`-Dateien an. Kann dein Dokumentationswerkzeug Markdown exportieren, ist das der richtige Weg.
+
+Du kannst auch deinen KI-Assistenten über den [SCNX MCP Connector](/de/docs/custom-commands/mcp) verbinden und ihn Einträge schreiben und aktualisieren lassen.
+
+Ein Import ist eine einmalige Kopie. Der Massenimport legt neue Einträge an. Archiviere oder bearbeite also den alten Eintrag, wenn du eine neuere Fassung eines Dokuments übernimmst.
 
 ## Wann Enterprise sinnvoll ist {#when}
 
-Melde dich über das [Enterprise-Kontaktformular](https://scnx.app/user/support/new?topic=cmp0a46s300e9yxcfspiqvgc0), wenn du eines der folgenden Dinge brauchst:
+Nutze das [Enterprise-Kontaktformular](https://scnx.app/user/support/new?topic=cmp0a46s300e9yxcfspiqvgc0), wenn:
 
-- **Mehr als 100 aktive FAQ-Einträge.** Die Standard-Fair-Use-Grenze liegt bei 100 Einträgen pro Server. Enterprise-Pläne können diese Grenze für Produktdokumentation, mehrsprachige Wissensdatenbanken und große Support-Organisationen anheben.
-- **Hohes Aufkommen an KI-Antworten.** Wenn du regelmäßig Credits aufbrauchst und lieber eine planbare monatliche Abrechnung statt Aufladungen möchtest, passt meist eine Mengenvereinbarung besser als der Kauf einzelner Credits.
-- **Docs Sync.** Geplante Übernahme von Wissen aus externen Quellen, die du bereits pflegst.
+- du mehr als 100 aktive FAQ-Einträge brauchst, so viele sind pro Server möglich,
+- du so viel KI-Guthaben verbrauchst, dass du über eine individuelle Lösung sprechen möchtest,
+- du eine Synchronisierung mit deiner eigenen Dokumentationsquelle gebaut haben möchtest.
 
-## Docs Sync {#docs-sync}
+## Was hier nicht steht {#not-covered}
 
-Docs Sync ist ein Add-on, das deine FAQ-Einträge im Gleichschritt mit Dokumentation hält, die **außerhalb** von SCNX liegt. Statt Inhalte manuell in Einträge zu kopieren, verweist du Docs Sync auf die Quelle und es holt Aktualisierungen nach Zeitplan.
-
-Aktuell unterstützte Quellen:
-
-- **GitHub**-Repositories (Markdown-Dateien, geplante Übernahme).
-- **Notion**-Workspaces.
-- **Confluence**-Spaces.
-- **Help-Center-Artikel** gängiger Help-Desk-Plattformen.
-
-Jeder Konnektor übernimmt Authentifizierung, Änderungserkennung und Aufteilung in Abschnitte, sodass die Einträge, die die KI durchsucht, aktuell bleiben, wenn du deine zentrale Quelle aktualisierst. Der Scan-Rhythmus ist pro Quelle konfigurierbar.
-
-Docs Sync gibt es noch nicht als Self-Service-Add-on - es wird pro Server im Rahmen eines Enterprise-Projekts aktiviert, zusammen mit der Konnektor-Konfiguration und eventuellen individuellen Zuordnungsregeln. [Kontaktiere uns](https://scnx.app/user/support/new?topic=cmp0a46s300e9yxcfspiqvgc0), um deine Quellen und Zugänge zu besprechen.
-
-## Was wir hier nicht behandeln {#not-covered}
-
-- **Konkrete Preise.** Enterprise-Pläne werden anhand deines Volumens, deiner Quellen und deines Support-Bedarfs bepreist - das Kontaktformular ist der richtige Startpunkt für dieses Gespräch.
-- **Konnektoren, die oben nicht aufgeführt sind.** Neue Konnektoren werden nach Kundennachfrage hinzugefügt. Sag uns, was du brauchst, und wir teilen dir mit, ob es auf der Roadmap steht.
+Preise findest du auf dieser Seite nicht. Ein individueller Enterprise-Plan wird einzeln vereinbart.
 
 ## Kontakt aufnehmen {#contact}
 
-Nutze das [Enterprise-Kontaktformular](https://scnx.app/user/support/new?topic=cmp0a46s300e9yxcfspiqvgc0) und gib Folgendes an:
+Nutze das [Enterprise-Kontaktformular](https://scnx.app/user/support/new?topic=cmp0a46s300e9yxcfspiqvgc0) und gib an:
 
-- Deinen Server (die Server-ID genügt).
-- Eine Schätzung der Größe deiner Wissensdatenbank und wo sie heute liegt.
-- Ungefähres Fragenaufkommen (pro Tag oder pro Monat), falls du es kennst.
-- Alles Weitere, was für deinen Anwendungsfall relevant ist.
-
-Wir melden uns mit den nächsten Schritten bei dir.
+- deinen Server (die Server-ID reicht),
+- wie umfangreich deine Dokumentation ist und wo sie liegt,
+- wie viele Fragen du ungefähr pro Tag oder Monat bekommst.

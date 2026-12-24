@@ -13,7 +13,7 @@ sidebar_label: "Sprachsupport"
 
 Mit Sprachsupport können deine Nutzer per Sprache mit deinem Team sprechen - statt oder zusätzlich zu Text-Tickets. Nutzer betreten einen einzelnen **Warteschlangen-Sprachkanal**; das Team sitzt in eigenen **Support-Kanälen** und holt Nutzer nacheinander aus der Warteschlange. Der Bot verwaltet die Warteschlange, hält Nutzer per DM auf dem Laufenden, spielt Wartemusik ab und protokolliert optional jedes Gespräch mit Notizen, einem privaten Thread, einer Team-Nachbesprechung und Nutzer-Feedback.
 
-Sprachsupport läuft als drittes System neben [Modmail](/de/docs/support-bot/modmail/intro) und dem [Ticket-System](/de/docs/support-bot/ticket-system/intro) - du kannst beliebige Kombinationen der drei aktivieren.
+Sprachsupport läuft neben [Modmail](/de/docs/support-bot/modmail/intro), dem [Ticket-System](/de/docs/support-bot/ticket-system/intro) und dem [Forum-Support](/de/docs/support-bot/forum-support/intro) - du kannst sie beliebig kombinieren.
 
 ## So läuft es für Nutzer ab {#user-flow}
 
@@ -27,7 +27,7 @@ Nutzer mit einer der konfigurierten [Prioritätsrollen](/de/docs/support-bot/voi
 ## So läuft es für das Team ab {#staff-flow}
 
 1. Ein Teammitglied betritt einen beliebigen Sprachkanal innerhalb der konfigurierten **Support-Kategorie** (außer dem Warteschlangen-Kanal selbst).
-2. Der Bot erkennt es als verfügbar - im Status-Modus `staff-presence` öffnet dies außerdem Sprachsupport für Nutzer.
+2. Der Bot erkennt es als verfügbar - standardmäßig öffnet dies außerdem Sprachsupport für Nutzer.
 3. Wartet ein Nutzer, klickt das Teammitglied im [Dashboard](/de/docs/support-bot/voice-support/configuration#dashboard-channel) auf **Pull Next User** oder führt in seinem Support-Kanal `/voice next` aus. Der Nutzer wird verschoben.
 4. Während des Gesprächs kann das Team Notizen hinzufügen, den bisherigen Sprachsupport-Verlauf des Nutzers einsehen oder das Gespräch beenden - alles über Knöpfe im Text-Chat des Sprachkanals.
 5. Nach dem Gespräch füllt das Team optional ein [Nachbesprechungs-Formular](/de/docs/support-bot/voice-support/configuration#debrief) aus, und der Nutzer erhält optional eine [Feedback-Anfrage](/de/docs/support-bot/voice-support/configuration#user-feedback).
@@ -36,12 +36,12 @@ Der Bot kann auch für jeden Anruf einen [temporären Raum](/de/docs/support-bot
 
 ## Wann Sprachsupport „geöffnet" ist {#state-modes}
 
-Sprachsupport kann zwei Zustände haben: **geöffnet** (Nutzer können sich einreihen) oder **offline** (Nutzer erreichen dein Team nicht). Zwei Status-Modi legen fest, welcher Zustand gilt:
+Sprachsupport kann zwei Zustände haben: **geöffnet** (Nutzer können sich einreihen) oder **offline** (Nutzer erreichen dein Team nicht). Der Schalter **Öffnungszeiten statt Mitarbeiter-Anwesenheit verwenden** (Abschnitt **Öffnungszeiten & geschlossener Zustand**) entscheidet, welcher gilt:
 
-| Modus            | Wann geöffnet ist                                                                                                                                                                                                                                                                                                                                    |
-| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `staff-presence` | Immer dann, wenn mindestens ein Teammitglied in einem Support-Kanal sitzt. Dies ist die Standardeinstellung - sobald alle Teammitglieder den Sprachkanal verlassen, schließt die Warteschlange automatisch.                                                                                                                                          |
-| `opening-hours`  | Während der für deinen Bot konfigurierten [Öffnungszeiten](/de/docs/support-bot/general/opening-hours), unabhängig davon, ob Teammitglieder im Sprachkanal sind. Kombiniere dies mit [Team-Benachrichtigung](/de/docs/support-bot/voice-support/configuration#staff-summon), um dein Team zu pingen, wenn Nutzer warten, aber niemand verbunden ist. |
+| Schalter       | Wann geöffnet ist                                                                                                                                                                                                                                                                                                                                    |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Aus (Standard) | Immer dann, wenn mindestens ein Teammitglied in einem Support-Kanal sitzt. Dies ist die Standardeinstellung - sobald alle Teammitglieder den Sprachkanal verlassen, schließt die Warteschlange automatisch.                                                                                                                                          |
+| An             | Während der für deinen Bot konfigurierten [Öffnungszeiten](/de/docs/support-bot/general/opening-hours), unabhängig davon, ob Teammitglieder im Sprachkanal sind. Kombiniere dies mit [Team-Benachrichtigung](/de/docs/support-bot/voice-support/configuration#staff-summon), um dein Team zu pingen, wenn Nutzer warten, aber niemand verbunden ist. |
 
 Solange Sprachsupport offline ist, kannst du den Kanal optional entsperrt lassen und [Musik für den geschlossenen Zustand](/de/docs/support-bot/voice-support/configuration#closed-music) abspielen, damit Nutzer im Kanal warten können, bis du wieder öffnest.
 
@@ -53,7 +53,7 @@ Solange Sprachsupport offline ist, kannst du den Kanal optional entsperrt lassen
 | **Support-Kategorie**     | Eine Discord-Kategorie, deren Sprachkanäle (außer dem Warteschlangen-Kanal) als Support-Kanäle für das Team behandelt werden. Nutzer werden in diese Kanäle geholt.                                                                            |
 | **Dashboard-Kanal**       | Ein Textkanal, in dem der Bot ein Live-Status-Embed postet - geöffnet/offline, Anzahl Teammitglieder, aktuelle Warteschlange, aktive Gespräche und ein **Pull Next User**-Knopf.                                                               |
 | **Thread-Modus**          | Optional: Wenn ein Teammitglied einen Nutzer holt, erstellt der Bot einen privaten Thread unter dem Dashboard-Kanal mit Gesprächsdaten, bisherigem Verlauf und Knöpfen. Notizen, Nachbesprechungen und Feedback werden in den Thread gepostet. |
-| **Team-Benachrichtigung** | Optional: Der Bot postet einen Ping in einen konfigurierten Kanal, entweder wenn Nutzer warten, aber kein Teammitglied verbunden ist (nur im Modus „opening-hours"), oder bei jedem Eintritt in die Warteschlange.                             |
+| **Team-Benachrichtigung** | Optional: Der Bot postet einen Ping in einen konfigurierten Kanal, entweder wenn Nutzer warten, aber kein Teammitglied verbunden ist (nur mit Öffnungszeiten), oder bei jedem Eintritt in die Warteschlange.                                   |
 
 ## Wichtige Funktionen {#features}
 
@@ -67,7 +67,7 @@ Solange Sprachsupport offline ist, kannst du den Kanal optional entsperrt lassen
 - **Warteschlangen-Kanal sperren, wenn der Support geschlossen ist** - verweigere optional die Berechtigung `Connect` im Warteschlangen-Kanal, solange Sprachsupport offline ist.
 - **Team-Debrief** - konfigurierbares Formular, das das Team am Ende eines Gesprächs ausfüllt; die Antworten werden im Thread und optional in einem Nachbesprechungs-Kanal protokolliert.
 - **Nutzer-Feedback** - optionale Sterne-Bewertung per DM nach einem Gespräch, mit eigenen Nachfragen und einer Option für Anonymität.
-- **Geschätzte Wartezeit** - adaptive Schätzung auf Basis eines gleitenden Fensters der letzten Gespräche (und im Modus `opening-hours` zusätzlich eines gleitenden Durchschnitts der „Zeit, bis Teammitglieder online sind").
+- **Geschätzte Wartezeit** - adaptive Schätzung auf Basis eines gleitenden Fensters der letzten Gespräche (und mit Öffnungszeiten zusätzlich eines gleitenden Durchschnitts der „Zeit, bis Teammitglieder online sind").
 
 ## Erste Schritte {#getting-started}
 

@@ -20,7 +20,22 @@ Mitglieder werden nie daran gehindert, dein Team zu erreichen - der Knopf „Ich
 - Die Knöpfe „Das hat geholfen" / „Ich brauche weiterhin Hilfe" lassen das Mitglied entscheiden, was als Nächstes passiert.
 - Eigene Modal-Beschriftungen, Willkommensnachricht und Antwort-Wrapper.
 
+## Gatekeeper oder Kanal-Auto-Antwort: Was passt? {#compare}
+
+Beide antworten aus denselben [FAQ-Einträgen](/de/docs/support-bot/ai-faq/faq-entries), und beide können gleichzeitig laufen.
+
+|                       | Pre-Ticket-Gatekeeper                                                 | [Kanal-Auto-Antwort](/de/docs/support-bot/ai-faq/channel-mode) |
+| --------------------- | --------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Wann sie greift       | Wenn ein Mitglied ein Modmail- oder Ticket-System-Ticket öffnet       | Wenn ein Mitglied in einem ausgewählten Textkanal schreibt     |
+| Wer die Antwort sieht | Nur das fragende Mitglied (per DM oder als private Antwort)           | Alle im Kanal                                                  |
+| Ziel                  | Weniger Tickets                                                       | Schnellere Hilfe in öffentlichen Hilfe-Kanälen                 |
+| Passt, wenn           | Mitglieder Tickets für Fragen öffnen, die deine FAQ schon beantwortet | Mitglieder ihre Fragen zuerst in einem Hilfe-Kanal stellen     |
+
 ## Einrichtung {#setup}
+
+:::info Du brauchst mindestens ein Ticket-Thema
+Der Gatekeeper läuft nur, wenn ein Ticket mit einem Thema geöffnet wird. Hast du keine [Modmail-Themen](/de/docs/support-bot/modmail/ticket-topics) oder [Ticket-System-Themen](/de/docs/support-bot/ticket-system/ticket-topics), werden Tickets ohne den KI-Schritt geöffnet. Ein allgemeines Thema reicht. Ausnahme ist die Modmail-Option [Die erste Nachricht des Nutzers als Frage verwenden](#modmail-options), die vor der Themenwahl läuft.
+:::
 
 1. Öffne in deinem Dashboard [**KI-FAQ → KI-Einstellungen → Wo die KI antwortet**](https://scnx.app/glink?page=support-system/ai-faq/settings).
 2. Aktiviere unter **Pre-Ticket-Gatekeeper** die Option **KI vor dem Öffnen eines Modmail-Tickets ausprobieren**, **KI vor dem Öffnen eines Ticket-System-Tickets ausprobieren** oder beide.
@@ -34,14 +49,16 @@ Mitglieder werden nie daran gehindert, dein Team zu erreichen - der Knopf „Ich
 
 Wenn ein Mitglied ein Ticket öffnet, sieht es Folgendes:
 
-1. Eine kurze Willkommensnachricht in seinen DMs oder in Discord (nur, wenn du eine eingerichtet hast).
-2. Ein Pop-up, in das es seine Frage tippen soll. (Bei Modmail übersprungen, wenn du **Die erste Nachricht des Nutzers als Frage verwenden (nur Modmail)** aktiviert hast - dann nutzt der Bot einfach das, was bereits in der DM steht.)
-3. Eine kurze Pause, während der Bot die Antwort nachschlägt.
-4. Die Antwort der KI mit zwei Knöpfen:
+1. Ein Pop-up, in das es seine Frage tippen soll. Hast du eine Pre-Modal-Willkommensnachricht eingerichtet, sieht nur das Mitglied sie, zusammen mit dem Pop-up.
+   (Bei Modmail übersprungen, wenn du **Die erste Nachricht des Nutzers als Frage verwenden (nur Modmail)** aktiviert hast - dann nutzt der Bot einfach das, was bereits in der DM steht.)
+2. Eine kurze Pause, während der Bot die Antwort nachschlägt.
+3. Die Antwort der KI mit zwei Knöpfen:
    - **Das hat geholfen, danke** - der Bot sendet eine freundliche Abschlussnachricht und es wird kein Ticket geöffnet.
    - **Ich brauche weiterhin Hilfe** - das Ticket wird wie gewohnt geöffnet, inklusive eines eventuell eingerichteten Formulars oder einer themenspezifischen Willkommensnachricht.
 
-Wenn die KI die Frage nicht beantworten kann - oder deinem Server die KI-Credits ausgegangen sind - teilt der Bot das mit und bietet entweder ein Ticket an oder hält sich zurück, je nachdem, wie du das [Verhalten bei aufgebrauchten Credits](/de/docs/support-bot/ai-faq/credits-and-pricing#out-of-credits-behavior) konfiguriert hast.
+Kann der Bot keine Antwort liefern - das KI-Guthaben ist aufgebraucht, es gibt keine FAQ-Einträge, die Frage wurde abgelehnt oder etwas ging schief - wird das Ticket direkt geöffnet. Die [Einstellung für aufgebrauchtes Guthaben](/de/docs/support-bot/ai-faq/credits-and-pricing#out-of-credits-behavior) wirkt nur auf Antworten in Kanälen.
+
+Mit **Die erste Nachricht des Nutzers als Frage verwenden** öffnen Nachrichten unter 8 Zeichen das Ticket ohne den KI-Schritt. Die Auswahl pro Thema weiter unten gilt für diese erste Prüfung nicht, weil noch kein Thema gewählt wurde.
 
 ## Häufige Szenarien {#scenarios}
 
@@ -60,6 +77,17 @@ Wenn deine Mitglieder meist gleich in der ersten DM eine klare Frage stellen, ak
 ### Das Formular als Hürde beibehalten
 
 Wenn du bei einem Thema bereits ein erforderliches Formular nutzt, um vorab strukturierte Informationen zu sammeln, willst du wahrscheinlich nicht, dass die KI vor diesem Formular eingreift. Siehe [Themen mit Formularen](#form-behavior) weiter unten - wähle **Themen mit Formular nicht abfangen**, um den formularbasierten Ablauf unverändert zu lassen.
+
+## Warum erscheint vor dem Ticket kein KI-Schritt? {#not-appearing}
+
+Das Ticket wird sofort und ohne Fragen-Pop-up geöffnet, wenn:
+
+- der Hauptschalter der KI FAQ aus ist oder **KI vor dem Öffnen eines Modmail-Tickets ausprobieren** bzw. **KI vor dem Öffnen eines Ticket-System-Tickets ausprobieren** für das genutzte System aus ist.
+- das Ticket kein Thema hat, weil du keine [Ticket-Themen](#setup) angelegt hast.
+- das Thema so eingestellt ist, dass es nie geprüft wird, oder standardmäßig keine Themen geprüft werden und das Thema nicht ausdrücklich auf Prüfung steht.
+- das Thema ein Pflichtformular hat und du Themen mit Formular vom Gatekeeper ausgenommen hast.
+
+Erscheint das Pop-up, aber das Ticket öffnet sich danach ohne KI-Antwort, konnte die KI keine erzeugen: Es gibt keinen aktiven FAQ-Eintrag, dein Server hat keine AI-Credits mehr, die Frage wurde abgelehnt oder die KI-Anfrage ist fehlgeschlagen. Im **Test-Chat** auf der Seite der KI FAQ siehst du, was die KI mit einer Frage macht.
 
 ## Modmail-spezifische Optionen {#modmail-options}
 
@@ -148,8 +176,4 @@ Der Gatekeeper funktioniert am besten bei Themen, bei denen Mitglieder immer wie
 
 :::tip Vor dem Rollout testen
 Nutze den Tab **Test-Chat** auf deiner AI-FAQ-Seite, um der KI Testfragen zu stellen und genau zu sehen, wie sie deinen echten Mitgliedern antworten würde. Er nutzt dieselben FAQ-Einträge und verbraucht Credits zum selben Satz wie Live-Antworten.
-:::
-
-:::tip Enterprise
-Der Gatekeeper fängt Routinefragen von Haus aus ab. Größere Organisationen mit individuellen SLAs, dediziertem Setup oder persönlichem Onboarding können sich nach unserer Enterprise-Stufe erkundigen - siehe [Enterprise & Docs Sync](/de/docs/support-bot/ai-faq/enterprise-and-docs-sync) oder [kontaktiere den Vertrieb](https://scnx.app/user/support/new?topic=cmp0a46s300e9yxcfspiqvgc0).
 :::

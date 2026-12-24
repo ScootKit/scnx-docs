@@ -18,24 +18,24 @@ sidebar_label: "Support-Bewertungen"
 
 - Besuche die Seite [Support-Bewertungen](https://scnx.app/glink?page=support-system/modmail/support-feedback) in deinem Dashboard.
 - [Konfiguriere](#main-configuration) verfügbare Optionen.
-- Erstelle eine neue Feedback-Frage, indem du in der [Konfiguration](#main-configuration) auf den Knopf "Fragen bearbeiten" und anschließend auf "Feld hinzufügen" klickst.
+- Erstelle eine neue Feedback-Frage, indem du in der [Konfiguration](#main-configuration) auf den Knopf "Feedback-Fragen bearbeiten" und anschließend auf "Feld hinzufügen" klickst.
 - [Konfiguriere](#manage-feedback-questions) verfügbare Optionen für die entsprechende Feedback-Frage.
 
 ## Konfiguration {#configuration}
 
 ### Hauptkonfiguration {#main-configuration}
 
-| Feld                                               | Beschreibung                                                                                                                                                                                       |
-| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Aktiviere Support-Bewertungen                      | Aktiviert oder deaktiviert die Funktion für dein Modmail-System.                                                                                                                                   |
-| Feedback-Nachricht                                 | Diese Nachricht wird dein Bot an den Nutzer senden, nachdem sein Ticket geschlossen wurde.                                                                                                         |
-| Eingereichte Nachricht                             | Diese Nachricht wird aus der Feedback-Nachricht editiert, nachdem der Nutzer seine Bewertung abgegeben hat.                                                                                        |
-| Feedback-Fragen bearbeiten                         | Diese Fragen werden im Bewertungs-Dialog angezeigt. Mehr Infos zum Einstellen der Feedback-Fragen findest du [hier](#manage-feedback-questions).                                                   |
-| Feedback anonymisieren                             | Wenn aktiviert, wird dein Bot Bewertungen nicht mit Nutzer-IDs verknüpfen.                                                                                                                         |
-| Antworten in einen Kanal senden                    | Wenn aktiviert, werden Bewertungen in einen Kanal gesendet. Alle Bewertungen findest du jederzeit auf der Seite [Feedback](/de/docs/support-bot/general/feedback).                                 |
-| Kanal, in den die Antworten gesendet werden sollen | _Nur verfügbar, wenn "Antworten in einen Kanal senden" aktiviert ist._<br/>In diesen Kanal wird dein Bot eingereichte Bewertungen senden.                                                          |
-| Benachrichtigungsnachricht anpassen?               | _Nur verfügbar, wenn "Antworten in einen Kanal senden" aktiviert ist._<br/>Wenn aktiviert, kannst du die Benachrichtigungsnachricht für neue Bewertungen anpassen.                                 |
-| Feedback-Benachrichtigungsnachricht                | _Nur verfügbar, wenn "Antworten in einen Kanal senden" und "Benachrichtigungsnachricht anpassen?" aktiviert sind._<br/>Diese Nachricht wird dein Bot bei einer neu eingereichten Bewertung senden. |
+| Feld                                              | Beschreibung                                                                                                   |
+| ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Aktiviere Support-Bewertungen                     | Fragt Mitglieder nach dem Schließen ihres Tickets nach einer Bewertung. Die Anfrage kommt als Direktnachricht. |
+| Feedback-Nachricht                                | Die Direktnachricht mit dem Bewertungsmenü (1 bis 5 Sterne).                                                   |
+| Einreichungsnachricht                             | Ersetzt die Feedback-Nachricht, nachdem bewertet wurde.                                                        |
+| Feedback-Fragen bearbeiten                        | Fragen im Dialog, bevor die Bewertung abgeschickt wird. Ein Discord-Dialog fasst bis zu 5 Felder.              |
+| Anonymisiere Feedback                             | Der Bot speichert nicht, wer bewertet hat, und postet Antworten in Zehnerpaketen in deinen Kanal.              |
+| Antworten in einen Kanal senden                   | Postet Antworten in einen Kanal.                                                                               |
+| Kanal in den die Antworten gesendet werden sollen | Nur sichtbar, wenn das Senden aktiv ist.                                                                       |
+| Benachrichtigungsnachricht anpassen?              | Eigene Nachricht statt der automatisch erzeugten.                                                              |
+| Feedback-Benachrichtigungsnachricht               | Deine Nachricht für neue Bewertungen.                                                                          |
 
 ### Feedback-Fragen verwalten {#manage-feedback-questions}
 
@@ -51,3 +51,8 @@ sidebar_label: "Support-Bewertungen"
 ## Bewertungen ansehen {#view-ratings}
 
 Alle Bewertungen findest du auf der Seite [Feedback](/de/docs/support-bot/general/feedback) in deinem Dashboard.
+
+## Häufige Probleme {#common-problems}
+
+- **Ein Mitglied hat keine Bewertungsanfrage bekommen:** Wahrscheinlich sind seine Direktnachrichten deaktiviert.
+- **Im Kanal erscheint nichts:** Bei anonymem Feedback werden Antworten erst gepostet, wenn zehn zusammengekommen sind. Prüfe auch, ob der Bot im Kanal schreiben darf.

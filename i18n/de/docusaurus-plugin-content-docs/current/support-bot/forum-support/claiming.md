@@ -16,6 +16,12 @@ Forum-Support gibt deinem gesamten Team eine gemeinsame Warteschlange. Threads w
 - Optional **Sperren bis geclaimt**, damit ein Thread ruhig wartet, bis ihn ein Mensch übernimmt.
 - Optional **KI-Zusammenfassung beim Claimen** - der Bot sendet dem beanspruchenden Teammitglied per DM eine Zusammenfassung, damit es sofort auf dem Laufenden ist.
 
+## Einrichtung {#setup}
+
+1. Richte den [Forum-Support](/de/docs/support-bot/forum-support/basics) mit deinen **Team-Rollen** ein.
+2. Empfohlen: Wähle einen **Team-Panel-Kanal**, den nur dein Team sieht. Ohne ihn wird das Panel im Forum-Kanal gepostet.
+3. Speichere und lade deinen Bot neu, erstelle dann einen Testbeitrag und claime ihn über das Panel.
+
 ## Das Warteschlangen-Panel {#panel}
 
 Das Panel ist eine Live-Nachricht, die der Bot in deinem [Kanal für das Team-Warteschlangen-Panel](/de/docs/support-bot/forum-support/configuration#main) aktuell hält. Es gruppiert Threads in:
@@ -51,3 +57,9 @@ Aktiviere **Sperren bis geclaimt** für einen [Forum-Kanal](/de/docs/support-bot
 ## Befehle {#commands}
 
 Alle oben genannten Knöpfe haben Slash-Befehl-Entsprechungen - siehe die vollständige Referenz [Befehle & Knöpfe](/de/docs/support-bot/forum-support/commands).
+
+## Häufige Probleme {#common-problems}
+
+- **Du kannst nicht claimen:** Du brauchst eine der eingestellten Team-Rollen. Kanal oder Thema können eigene Rollen haben.
+- **Das Mitglied wird beim Claim nicht benachrichtigt:** Setze `%userMention%` in den Nachrichtentext der Claim-Nachricht. Eine Erwähnung in einem Embed benachrichtigt niemanden.
+- **Kein Panel:** Prüfe, ob der Bot den Panel-Kanal sehen und darin schreiben kann.

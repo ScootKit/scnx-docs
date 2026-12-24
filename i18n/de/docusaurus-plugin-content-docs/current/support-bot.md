@@ -39,6 +39,8 @@ Als Erstes besuche das [Discord-Developer-Portal](https://discord.com/developers
 Füge deinen Token **nur** im SCNX-Dashboard ein. Sende **niemals** einen Token an einen anderen Nutzer, Trusted Admins oder eines unserer Teammitglieder. Geh mit Tokens wie mit einem Passwort um - Nutzer mit Zugriff auf deinen Token können deinen Bot verwenden, um schädliche Aktionen auszuführen.
 :::
 
+Scrolle auf derselben "Bot"-Seite zu **Privileged Gateway Intents**, aktiviere **Server Members Intent** und **Message Content Intent** und speichere. Ohne sie ist der Support-Bot eingeschränkt, zum Beispiel fehlen Transkripte und du kannst nicht einfach im Ticket-Kanal tippen, um zu antworten. Das Dashboard warnt dich, wenn einer fehlt.
+
 ## 2. Bot auf SCNX einrichten {#step-2}
 
 Öffne die [Support-Bot-Einrichtung](https://scnx.app/de/glink?page=support-system/onboarding) in deinem SCNX-Dashboard. Du wirst aufgefordert, den Token einzugeben, den du in [Schritt 1](#step-1) erhalten hast. Füge ihn ein und klicke auf "Token überprüfen & Bot erstellen". SCNX prüft nun deinen Token und richtet das Hosting ein - das kann einige Sekunden dauern.
@@ -47,7 +49,7 @@ Falls du die Einrichtung bereits abgeschlossen hast, kannst du stattdessen direk
 
 ## 3. Bot auf deinen Server einladen {#step-3}
 
-Bevor du etwas konfigurieren kannst, muss der Bot auf deinem Server sein. Klicke auf den **Bot einladen**-Button. Damit öffnest du Discords OAuth2-Autorisierungsseite - wähle deinen Server aus, klicke auf "Weiter" und dann auf "Autorisieren".
+Bevor du etwas konfigurieren kannst, muss der Bot auf deinem Server sein. Klicke auf den **Bot einladen**-Button. Damit öffnest du Discords OAuth2-Autorisierungsseite - wähle deinen Server aus, klicke auf "Weiter" und dann auf "Autorisieren". Die Einladung fragt die Berechtigung **Administrator** an, damit der Bot Ticket-Kanäle anlegen und verwalten kann.
 
 Sobald der Bot deinem Server beitritt, erkennt die Einrichtung dies automatisch und geht zum nächsten Schritt über. Falls der Bot nicht erkannt wird, klicke auf **Erneut versuchen** oder **Bot einladen**.
 
@@ -59,20 +61,20 @@ Falls du Probleme beim Einladen des Bots hast, stelle sicher, dass du die "Serve
 
 ## 4. Support-Modus wählen {#step-4}
 
-Du wirst gefragt: **"Wie möchtest du deine Community unterstützen?"**. Du kannst zwischen zwei Systemen wählen - oder beide aktivieren:
+Du wirst gefragt: **"Wie möchtest du deine Community unterstützen?"**. Du kannst zwischen drei Systemen wählen und sie kombinieren. Für [Voice Support](/de/docs/support-bot/voice-support/intro) fragt die Einrichtung nach Warteschlangen-Kanal, Kategorie für Gespräche, Team-Warteschlangen-Kanal und Team-Rollen.
 
-|                       | Modmail                                                                                                                            | Ticket-System                                                                                                                         |
-| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| **So funktioniert's** | Nutzer senden eine DM an deinen Bot. Nachrichten werden zwischen den DMs des Nutzers und einem privaten Team-Kanal weitergeleitet. | Nutzer klicken auf einen Button in einem Kanal, um ein Ticket zu öffnen. Ein neuer privater Kanal wird für die Konversation erstellt. |
-| **Am besten für**     | Persönliche, private Support-Gespräche                                                                                             | Strukturierter Support mit mehreren Kategorien                                                                                        |
-| **Ablauf**            | Nutzer schreibt DM → Team-Kanal erstellt → Nachrichten weitergeleitet → Team schließt → Log gespeichert                            | Nutzer klickt Button → Kanal erstellt → Direkte Konversation → Ticket geschlossen → Log gespeichert                                   |
+|                       | Modmail                                                                                                                            | Ticket-System                                                                                                                         | Voice Support |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | --- |
+| **So funktioniert's** | Nutzer senden eine DM an deinen Bot. Nachrichten werden zwischen den DMs des Nutzers und einem privaten Team-Kanal weitergeleitet. | Nutzer klicken auf einen Button in einem Kanal, um ein Ticket zu öffnen. Ein neuer privater Kanal wird für die Konversation erstellt. | Nutzer treten einem Warteschlangen-Sprachkanal bei und erhalten eine DM mit ihrer Position. Dein Team holt sie in einen privaten Sprachraum. |
+| **Am besten für**     | Persönliche, private Support-Gespräche                                                                                             | Strukturierter Support mit mehreren Kategorien                                                                                        | Live-Hilfe, wenn Reden schneller geht als Tippen |
+| **Ablauf**            | Nutzer schreibt DM → Team-Kanal erstellt → Nachrichten weitergeleitet → Team schließt → Log gespeichert                            | Nutzer klickt Button → Kanal erstellt → Direkte Konversation → Ticket geschlossen → Log gespeichert                                   | Nutzer tritt Warteschlange bei → Position per DM → Team holt Nutzer dazu → Anruf endet |
 
-Wähle einen oder beide Modi aus und klicke auf **Weiter**.
+Wähle einen oder mehrere Modi aus und klicke auf **Weiter**.
 
 ![Der Modus-Auswahlbildschirm mit Karten für Modmail und Ticket-System, jeweils mit Beschreibung und Ablaufdiagramm](@site/docs/assets/setup/support-bot-2.png)
 
 :::info
-Du kannst beide Systeme aktivieren - sie funktionieren hervorragend zusammen. Nicht sicher, welches du wählen sollst? Schau dir den [Feature-Vergleich](/de/docs/support-bot/feature-comparison) an.
+Du kannst mehrere Systeme aktivieren - sie funktionieren hervorragend zusammen. Nicht sicher, welches du wählen sollst? Schau dir den [Feature-Vergleich](/de/docs/support-bot/feature-comparison) an.
 :::
 
 ## 5. Modmail konfigurieren {#step-5}
@@ -129,6 +131,12 @@ Klicke auf **Speichern & Weiter**, wenn du fertig bist.
 Du musst mindestens einen Kanal für die Ticket-Öffnen-Nachricht konfigurieren, damit das Ticket-System funktioniert. Die Einrichtung hebt dieses Feld hervor, falls es fehlt.
 :::
 
+### Sprachsupport {#step-voice}
+
+Hast du **Sprachsupport** ausgewählt, legst du außerdem fest, über welchen Kanal Nutzer in die Warteschlange kommen, wo
+die Support-Anrufe stattfinden, wo dein Team die Warteschlange sieht und wer Anrufe annehmen darf. Alle vier Felder sind
+Pflicht. Klicke auf **Speichern & Weiter**, wenn du fertig bist.
+
 ## 7. Erweiterte Funktionen (optional) {#step-7}
 
 Der nächste Bildschirm fragt: **"Möchtest du noch mehr herausholen?"**. Hier kannst du optional erweiterte Funktionen einrichten, um dein Support-Erlebnis zu verbessern. Du kannst diese jetzt konfigurieren oder später jederzeit über das Dashboard nachholen.
@@ -152,12 +160,23 @@ Funktionen, die bereits konfiguriert sind, zeigen ein **"Bereits konfiguriert"**
 
 Sobald du die Einrichtung abgeschlossen hast, siehst du einen Bestätigungsbildschirm, der alles zeigt, was konfiguriert wurde. Klicke auf **Zum Dashboard**, um deine [Support-Bot-Verwaltungsseite](https://scnx.app/de/glink?page=support-system/manage) zu öffnen.
 
+### Teste dein erstes Ticket {#test-ticket}
+
+Öffne selbst ein Ticket, bevor du deinen Support ankündigst:
+
+1. Ticket-System: Geh in den Kanal mit deiner Öffnen-Nachricht und klicke auf den Button. Modmail: Schreib deinem Bot eine Direktnachricht.
+2. Prüfe, ob in deiner Ticket-Kategorie ein neuer Kanal entsteht und deine Team-Rollen ihn sehen.
+3. Antworte in diesem Kanal. Bei Modmail sollte die Antwort in deinen Direktnachrichten ankommen.
+4. Schließe das Ticket mit `/ticket close` (Ticket-System) oder `/modmail close` (Modmail) und prüfe, ob der Eintrag im Log-Kanal angekommen ist.
+
+Klappt etwas nicht, hilft die [Fehlerbehebung](/de/docs/support-bot/troubleshooting).
+
 Hier sind einige Dinge, die du als Nächstes tun kannst:
 
 - Teile den [Modmail-Leitfaden](/de/docs/support-bot/modmail/basics) oder das [Ticket-System 101](/de/docs/support-bot/ticket-system/basics) mit deinem Team.
 - Richte [Ticket-Themen](https://scnx.app/de/glink?page=support-system/modmail/ticket-topics) ein, um eingehende Tickets zu organisieren.
 - Aktiviere [Formulare](https://scnx.app/de/glink?page=support-system/forms), um strukturierte Informationen von Nutzern zu sammeln.
-- Konfiguriere [Öffnungszeiten](https://scnx.app/de/glink?page=support-system/bot-configuration?show=opening-hours), damit Nutzer wissen, wann dein Team verfügbar ist.
+- Konfiguriere [Öffnungszeiten](https://scnx.app/de/glink?page=support-system/opening-hours), damit Nutzer wissen, wann dein Team verfügbar ist.
 - Schau dir das [Analytics-Dashboard](https://scnx.app/de/glink?page=support-system/analytics) an, um die Leistung deines Teams zu verfolgen.
 - Entdecke alle Optionen in der [Support-Bot-Dokumentation](/de/docs/support-bot/intro).
 

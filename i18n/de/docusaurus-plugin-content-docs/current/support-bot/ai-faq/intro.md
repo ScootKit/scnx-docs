@@ -23,11 +23,12 @@ AI FAQ befindet sich derzeit in der Beta. Dinge können sich ohne Vorankündigun
 
 ## Zugang {#access}
 
-AI FAQ wird schrittweise ausgerollt. Um es auf deinem Server zu nutzen, brauchst du:
+AI FAQ steht jedem Server offen. Es gibt keine Warteliste und du musst nichts beantragen. Die Funktion ist weiterhin als Beta gekennzeichnet. Du brauchst:
 
-- Den Bereich AI FAQ in deinem Dashboard. Wenn du ihn nicht siehst, ist dein Server noch nicht Teil der Beta - melde dich über das [Kontaktformular](https://scnx.app/user/support/new?topic=cmp0a46s300e9yxcfspiqvgc0), und wir nehmen dich auf.
-- Einen bereits eingerichteten und laufenden Support-Bot auf deinem Server. AI FAQ baut auf Modmail und dem Ticket-System auf - ist keines von beiden konfiguriert, richte zuerst eines davon ein.
-- Einen kostenpflichtigen Plan (oder eine kostenlose Testphase), damit dein Server AI-Credits zur Verfügung hat. Jede Stufe enthält ein monatliches Kontingent - die genauen Zahlen findest du unter [Credits und Preise](/de/docs/support-bot/ai-faq/credits-and-pricing).
+- Einen eingerichteten und laufenden Support-Bot, bei dem [Modmail](/de/docs/support-bot/modmail/intro) oder das [Ticket-System](/de/docs/support-bot/ticket-system/intro) konfiguriert ist. AI FAQ baut darauf auf.
+- KI-Guthaben. Kostenpflichtige Pläne und kostenlose Testphasen enthalten ein monatliches Kontingent - siehe [Credits und Preise](/de/docs/support-bot/ai-faq/credits-and-pricing).
+
+Du findest die Funktion in der Seitenleiste des Dashboards unter **KI-Support**: FAQ-Einträge, KI-Einstellungen, KI-Analytics, KI-Insights und Test-Chat.
 
 ## Nächste Schritte {#next-steps}
 
@@ -35,7 +36,3 @@ AI FAQ wird schrittweise ausgerollt. Um es auf deinem Server zu nutzen, brauchst
 - Lerne, wie du [FAQ-Einträge schreibst](/de/docs/support-bot/ai-faq/faq-entries), die die KI nutzen kann.
 - Entscheide, wo die KI antworten soll: [in Kanälen](/de/docs/support-bot/ai-faq/channel-mode), [vor Tickets](/de/docs/support-bot/ai-faq/pre-ticket-gatekeeper) oder beides.
 - Verschaffe dir einen Überblick über [Credits und Preise](/de/docs/support-bot/ai-faq/credits-and-pricing), bevor du den Schalter umlegst.
-
-:::tip Enterprise
-Sobald deine FAQ läuft und du ein Gefühl für das Volumen hast, können größere Teams nach geplantem Docs-Import (damit du Einträge nicht von Hand pflegen musst) und individuellen Credit-Kontingenten fragen. Siehe [Enterprise & Docs Sync](/de/docs/support-bot/ai-faq/enterprise-and-docs-sync) oder [kontaktiere den Vertrieb](https://scnx.app/user/support/new?topic=cmp0a46s300e9yxcfspiqvgc0).
-:::

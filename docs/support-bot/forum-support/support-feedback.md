@@ -11,7 +11,7 @@ Collect a quick star rating from members after their thread closes, so you can m
 
 ## Features {#features}
 
-- A **star-rating** request (a modal with a ⭐ rating menu) sent to the member when their thread closes.
+- A **star-rating** request: the bot sends the member a direct message with a rating menu when their thread closes.
 - Optional **custom follow-up questions** asked in the same modal.
 - Optional **anonymous** feedback (the member's identity isn't stored).
 - Optionally **post results to a channel** for your team to see.
@@ -39,3 +39,7 @@ The rate-request and post-submission messages are customizable right on this pag
 ## View ratings {#reviews}
 
 You can find all ratings on the [Feedback](/docs/support-bot/general/feedback) page in your dashboard.
+
+## Common problems {#common-problems}
+
+- **No rating request arrives:** The member's direct messages may be closed, or the thread was open for less than the minimum duration.

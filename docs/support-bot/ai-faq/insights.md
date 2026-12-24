@@ -15,6 +15,10 @@ Use it to find **gaps in your FAQ** - every recurring escalation reason is a hin
 
 In your SCNX dashboard, open [**AI FAQ → Insights**](https://scnx.app/glink?page=support-system/ai-faq/insights). It's separate from the broader [Support Bot Analytics](/docs/support-bot/general/analytics) page because the questions you ask of this data are different.
 
+## AI analytics {#analytics}
+
+The **AI analytics** page next to it shows the volume side for the last 7, 30 or 90 days: deflection rate, answers given, credits spent, volume by channel mode and pre-ticket gatekeeper, the most cited FAQ entries, and unanswered questions. **Create FAQ entry** next to an unanswered question starts a new entry from it.
+
 ## Time range {#window}
 
 A dropdown at the top lets you switch between **Last 7 days**, **Last 30 days**, or **Last 90 days**. Every chart on the page reflects the range you pick.
@@ -90,8 +94,4 @@ A loose weekly routine that combines the three workflows above:
 
 :::tip Insights is for FAQ gaps, not staff performance
 For staff metrics, response times, and ticket trends, head to the [Support Bot Analytics](/docs/support-bot/general/analytics) page. Insights is focused on AI answer quality and FAQ coverage.
-:::
-
-:::tip Enterprise
-Insights tops out at a 90-day window. Longer retention, custom analytics, and exportable reports are available on enterprise plans - see [Enterprise & Docs Sync](/docs/support-bot/ai-faq/enterprise-and-docs-sync) or [contact sales](https://scnx.app/user/support/new?topic=cmp0a46s300e9yxcfspiqvgc0).
 :::

@@ -1,12 +1,12 @@
 ---
 sidebar_position: 6
 title: Nachrichten & Vorlagen
-description: Passe jede Nachricht an, die AI FAQ sendet, darunter die Lade-Antwort, die Antwortvorlage, das Gatekeeper-Modal und die Nachrichten bei aufgebrauchten Credits.
+description: Bearbeite Lade-Antwort, Antwortvorlage und Gatekeeper-Nachrichten von AI FAQ und sieh, welche Platzhalter du nutzen kannst.
 ---
 
 # Nachrichten und Vorlagen
 
-Jede Nachricht, die das AI-FAQ-Feature sendet, ist in deinem Dashboard bearbeitbar. Diese Seite listet jede einzelne auf, zeigt, wo sie erscheint, und welche Platzhalter du darin verwenden kannst.
+Die wichtigsten Nachrichten von AI FAQ kannst du in deinem Dashboard bearbeiten. Diese Seite listet sie auf, zeigt, wo sie erscheinen, und welche Platzhalter du darin verwenden kannst. Ein paar kurze Hinweise, etwa bei einer abgelehnten Frage oder aufgebrauchtem Guthaben, sind feste Texte.
 
 ## So funktionieren Standardwerte {#defaults}
 
@@ -54,32 +54,18 @@ Diese werden verwendet, wenn der [Pre-Ticket-Gatekeeper](/de/docs/support-bot/ai
 - **Pre-Modal-Willkommensnachricht** - wird direkt vor dem Erscheinen des Fragen-Pop-ups gesendet. Standardmäßig leer. Nutze sie, um Mitgliedern mitzuteilen „Wir versuchen zuerst, mit KI zu antworten", damit das Pop-up nicht überrascht.
 - **Vorlage für Gatekeeper-Antwort** - der Wrapper um die Gatekeeper-Antwort der KI. **Muss `%aiAnswer%` enthalten.** Die Knöpfe „Das hat geholfen" und „Ich brauche weiterhin Hilfe" werden automatisch unter deinem Wrapper hinzugefügt.
 - **„Das hat geholfen"-Antwort** - wird gesendet, wenn das Mitglied auf **Das hat geholfen** klickt. Der Standard ist ein freundliches Dankeschön. Es wird kein Ticket geöffnet.
-- **Ablehnungsnachricht** - wird gesendet, wenn die KI die Antwort auf die Frage verweigert (außerhalb des Rahmens, beleidigend oder es gibt schlicht keinen passenden FAQ-Eintrag).
-- **Nachrichten bei aufgebrauchten Credits** - werden gesendet, wenn dein KI-Credit-Guthaben leer ist. Es gibt zwei Versionen: eine, die dem Mitglied nur mitteilt, dass die KI nicht verfügbar ist, und eine, die das mitteilt und einen Ticket-Knopf anbietet. Welche verwendet wird, hängt von deiner [Einstellung für das Verhalten bei aufgebrauchten Credits](/de/docs/support-bot/ai-faq/credits-and-pricing#out-of-credits-behavior) ab.
+
+Die Hinweise bei einer abgelehnten Frage und bei aufgebrauchtem Guthaben kannst du nicht bearbeiten. Was bei leerem Guthaben passiert, legst du unter [Wenn das KI-Guthaben aufgebraucht ist](/de/docs/support-bot/ai-faq/credits-and-pricing#out-of-credits-behavior) fest.
 
 ## Beispiel-Anpassungen {#examples}
 
-Drei Anpassungen, die häufig vorkommen. Alle lassen sich direkt im Nachrichten-Editor des genannten Felds einstellen.
+Eine häufige Anpassung, direkt im Nachrichten-Editor des genannten Felds.
 
 ### Willkommensnachricht vor dem Modal im eigenen Stil
 
-Wird im Kanal direkt vor dem Erscheinen des KI-Pop-ups gesendet. Setzt Erwartungen und macht die Erfahrung angenehmer.
+Erscheint zusammen mit dem KI-Pop-up. Sie setzt Erwartungen und macht den Ablauf angenehmer.
 
-> Hey %mention%! Ich bin **%botName%**, der Helfer-Bot von **%guildName%**. Bevor ich dich mit unserem Team verbinde, schaue ich kurz in unsere FAQ - vielleicht kann ich deine Frage sofort beantworten. (Du erreichst jederzeit einen Menschen, falls ich daneben liege.)
-
-### Freundlichere Übergabe bei „Ich brauche weiterhin Hilfe"
-
-Die Standardnachricht bei aufgebrauchten Credits mit Ticket-Knopf kann abrupt wirken. Eine wärmere Formulierung für dieses Feld:
-
-> Entschuldige, unser KI-Helfer ist gerade nicht verfügbar. Klicke auf den Knopf unten, und jemand aus unserem Team hilft dir direkt weiter. Während unserer Arbeitszeiten antworten wir in der Regel innerhalb weniger Stunden.
-
-### Hinweis bei aufgebrauchten Credits, der auf das Team verweist
-
-Wenn die Nachricht bei aufgebrauchten Credits Mitglieder an einen bestimmten Team-Kanal verweisen soll, statt nur „KI nicht verfügbar" zu sagen:
-
-> Unser KI-Helfer ist vorübergehend nicht verfügbar. Bitte poste deine Frage vorerst in `<#YOUR_HELP_CHANNEL_ID>`, und jemand aus unserem Team meldet sich bei dir. Entschuldige die Unannehmlichkeiten.
-
-Ersetze `YOUR_HELP_CHANNEL_ID` durch die ID deines Kanals. Der Bot füllt diesen Wert nicht automatisch aus - es ist eine wörtliche Discord-Kanalerwähnung, die du einfügst.
+> Hey %mention%! Ich bin der Helfer von **%guildName%**. Bevor ich dich mit unserem Team verbinde, schaue ich kurz in unsere FAQ - vielleicht kann ich deine Frage sofort beantworten. (Du erreichst jederzeit einen Menschen, falls ich daneben liege.)
 
 ## Die Nachrichten bearbeiten {#editing}
 
@@ -90,8 +76,4 @@ Ersetze `YOUR_HELP_CHANNEL_ID` durch die ID deines Kanals. Der Bot füllt diesen
 
 :::tip KI-Hinweis beibehalten
 Die Standard-Antwort-Wrapper enthalten einen kleinen Hinweis „KI-generierte Antwort. Kann falsch sein." Wir empfehlen, in deiner eigenen Formulierung eine gleichwertige Zeile beizubehalten, damit Mitglieder die Antwort der KI nicht für die eines Menschen halten.
-:::
-
-:::tip Enterprise
-Diese Nachrichten werden pro Server konfiguriert. Wenn du mehrere Server betreibst und zentrale Nachrichtenverwaltung oder Massen-Überschreibungen über sie hinweg möchtest, sind diese Abläufe auf Enterprise-Plänen verfügbar - siehe [Enterprise & Docs Sync](/de/docs/support-bot/ai-faq/enterprise-and-docs-sync) oder [kontaktiere den Vertrieb](https://scnx.app/user/support/new?topic=cmp0a46s300e9yxcfspiqvgc0).
 :::

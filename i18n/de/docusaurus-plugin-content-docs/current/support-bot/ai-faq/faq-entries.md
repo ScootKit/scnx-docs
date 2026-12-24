@@ -13,7 +13,7 @@ Jeder FAQ-Eintrag ist eine Frage, die deine Mitglieder stellen könnten, plus di
 
 Ein Eintrag besteht aus zwei Teilen:
 
-- **Ein Titel.** Das ist eine interne Bezeichnung, damit dein Team den Eintrag im Dashboard findet - Mitglieder sehen ihn nie, und die KI nutzt ihn nicht, um Fragen zuzuordnen. Halte ihn kurz und beschreibend, z. B. "Rückerstattungsrichtlinie" oder "So erhalte ich meine Rolle".
+- **Ein Titel.** Damit findet dein Team den Eintrag im Dashboard, Mitglieder sehen ihn nie. Der Titel wird zusammen mit der Antwort indexiert. Ein beschreibender Titel wie "Rückerstattungsrichtlinie" oder "So erhalte ich meine Rolle" hilft der KI also auch, den richtigen Eintrag zu finden.
 - **Eine Antwort.** Das liest die KI tatsächlich, wenn ein Mitglied eine Frage stellt. Schreibe sie so, wie du einem Mitglied das Thema im Chat erklären würdest - nimm Wörter auf, die ein Mitglied natürlicherweise verwenden würde, sowie die Schritte oder Fakten, die es mitnehmen soll. Einfaches Markdown funktioniert (Aufzählungen, Links, fetter Text). Antworten dürfen bis zu **50.000 Zeichen** lang sein.
 
 Jeder Eintrag ist entweder **aktiv** (die KI nutzt ihn) oder **archiviert** (für die KI ausgeblendet, aber in deiner Datenbank behalten).
@@ -64,17 +64,47 @@ You'll get a confirmation email within a few minutes. If you don't see it, check
 
 Ein paar Dinge, die man beachten sollte:
 
-- Der Titel ist kurz und nur für dein Team - Mitglieder sehen ihn nie.
+- Der Titel ist kurz und benennt das Thema. Mitglieder sehen ihn nie.
 - Die Antwort deckt die **Frage** (Kündigen, Rückerstattung, erneut abonnieren) **und** die tatsächlichen Schritte ab, denen ein Mitglied folgen würde.
 - Die Überschriften (`## ...`, `### ...`) teilen die Antwort in klare Unterthemen. Die KI nutzt diese Überschriften als natürliche Trennpunkte.
 - "Common questions" am Ende fängt die Variationen ein, die Mitglieder tippen. Es ist viel einfacher, einen Eintrag zu pflegen, der vier verwandte Fragen abdeckt, als vier einzelne Einträge.
 - Die Länge liegt deutlich unter dem Limit von 50.000 Zeichen - dieser Eintrag hat etwa 800 Zeichen.
 
+## Vorher und nachher: So verbesserst du einen schwachen Eintrag {#before-after}
+
+**Zu knapp, um etwas zu beantworten**
+
+| Vorher                                         | Nachher                                                                                                                                                                                                                                   |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Titel: `Rollen`<br/>Antwort: "Nutz das Panel." | Titel: `Wie bekomme ich die Gamer-Rolle?`<br/>Antwort: "Öffne #rollen und klicke unter der Rollen-Nachricht auf **Gamer**. Ein zweiter Klick entfernt die Rolle wieder. Passiert nichts, hast du die Serverregeln noch nicht akzeptiert." |
+
+**Interne Begriffe, die kein Mitglied tippt**
+
+| Vorher                                    | Nachher                                                                                                                                                         |
+| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| "T2-Upgrades laufen über Billing-Ticket." | "Für das Upgrade auf Pro+ (die zweite Premium-Stufe) öffnest du ein Ticket mit dem Thema **Zahlungen**. Schreib uns deine aktuelle und deine gewünschte Stufe." |
+
+Die besseren Fassungen nutzen die Wörter der Mitglieder, nennen Kanal, Button oder Thema genau und sagen, was zu tun ist, wenn es nicht klappt.
+
+## Warum antwortet die KI falsch oder weiß etwas nicht? {#wrong-answers}
+
+Die KI hat die Vorgabe, nur aus deinen aktiven Einträgen zu antworten. Stell das Problem im **Test-Chat** auf der Seite der KI FAQ nach und prüfe dann:
+
+- **Das Thema fehlt.** Lege einen Eintrag an. Die [Insights](/de/docs/support-bot/ai-faq/insights) zeigen, bei welchen Fragen die KI an dein Team verwiesen hat.
+- **Die Wortwahl ist zu verschieden.** Ergänze die Wörter, die Mitglieder wirklich benutzen.
+- **Der Eintrag mischt mehrere Themen.** Teile ihn auf, damit der richtige Abschnitt gefunden wird.
+- **Zwei Einträge widersprechen sich**, etwa eine alte und eine neue Rückerstattungsregel. Archiviere oder korrigiere den alten.
+- **Der Eintrag wurde nicht indexiert**, zum Beispiel weil beim Speichern keine AI-Credits da waren. Die KI überspringt so einen Eintrag. Die Indexierung wird automatisch etwa alle 30 Minuten erneut versucht: Lade dein Guthaben auf und teste später noch einmal.
+
 ## Aus einer Datei importieren {#file-import}
 
 Im [Eintrags-Editor](https://scnx.app/glink?page=support-system/ai-faq/manage) gibt es einen Button **Aus .md oder .txt importieren**. Ziehe eine Markdown- oder Textdatei hinein, und sie landet im Antwortfeld, damit du sie prüfen und speichern kannst. Ist die Datei länger als 50.000 Zeichen, wird sie mit einem Hinweis passend gekürzt.
 
-Für größere oder sich ständig ändernde Inhalte (ganze GitHub-Repositories, Notion-Seiten, Help-Center-Artikel) siehe [Enterprise & Docs Sync](/de/docs/support-bot/ai-faq/enterprise-and-docs-sync).
+Eine automatische Synchronisierung mit externen Quellen gibt es nicht. Für viele Dateien auf einmal nutzt du den [Massenimport](#bulk-import), mehr dazu unter [Kann die AI FAQ meine Dokumentation synchronisieren?](/de/docs/support-bot/ai-faq/enterprise-and-docs-sync#docs-sync)
+
+## Mehrere Einträge importieren {#bulk-import}
+
+Mit **Mehrere importieren** auf der Seite der FAQ-Einträge legst du viele Einträge auf einmal aus `.md`-, `.mdx`- oder `.zip`-Dateien an. Bevor etwas gespeichert wird, zeigt das Dashboard, wie viele Dateien importiert werden, was das Indexieren an KI-Guthaben kostet und ob du das Eintragslimit überschreiten würdest. Dateien mit mehr als 50.000 Zeichen werden übersprungen.
 
 ## Archivieren oder löschen {#archive-vs-delete}
 
@@ -110,9 +140,7 @@ Eine gute Faustregel: Wenn dein Entwurf unter einem Titel mehr als drei oder vie
 
 Du kannst bis zu **100 aktive Einträge** pro Server haben. Archivierte zählen nicht. Das Dashboard warnt dich, wenn du dich dem Limit näherst, und erneut, wenn du es erreicht hast - brauchst du mehr, archiviere Einträge, die du nicht mehr nutzt.
 
-:::tip Enterprise
-Das Limit von 100 Einträgen reicht für die meisten Server, aber Produktdokumentation, mehrsprachige Wissensdatenbanken und größere Support-Teams brauchen oft mehr Platz. Individuelle Kontingente und automatisierter Docs-Import sind in Enterprise-Plänen verfügbar - siehe [Enterprise & Docs Sync](/de/docs/support-bot/ai-faq/enterprise-and-docs-sync) oder [kontaktiere den Vertrieb](https://scnx.app/user/support/new?topic=cmp0a46s300e9yxcfspiqvgc0).
-:::
+Brauchst du mehr als 100 aktive Einträge, kann ein individueller Enterprise-Plan das Limit anheben, siehe [Enterprise-Pläne](/de/docs/support-bot/ai-faq/enterprise-and-docs-sync#when).
 
 ## Mehrere Einträge gleichzeitig archivieren {#bulk-archive}
 

@@ -63,35 +63,36 @@ While the identity of staff members won't be displayed to users when using anony
 Modmail includes a set of commands that allow different actions depending on your configuration.
 If a command is not shown in the ticket channel, you either don't have permission for that command or the feature hasn't been configured.
 
-| Command                  | Description                                                                             |
-| ------------------------ | --------------------------------------------------------------------------------------- |
-| `/blocklist add`         | Adds a user to the blocklist.                                                           |
-| `/blocklist list`        | Shows all currently blocked users.                                                      |
-| `/blocklist remove`      | Removes a user from the blocklist.                                                      |
-| `/blocklist status`      | Shows the block status of the selected user.                                            |
-| `/modmail new-thread`    | Opens a new ticket with the selected user.                                              |
-| `/modmail claim`         | Claims the current ticket.                                                              |
-| `/modmail remove-claim`  | Removes your assignment from the current ticket.                                        |
-| `/modmail assign`        | Assigns a specific team member to the current ticket.                                   |
-| `/modmail queue next`    | Claims the next ticket from the [ticket queue](/docs/support-bot/general/ticket-queue). |
-| `/modmail queue view`    | Shows the waiting tickets you can claim.                                                |
-| `/modmail autoclose`     | Turns automatic closing on or off for the current ticket.                               |
-| `/modmail close`         | Closes the current ticket.                                                              |
-| `/modmail transfer`      | Moves a ticket to another topic.                                                        |
-| `/modmail rename`        | Renames the current ticket channel.                                                     |
-| `/modmail form`          | Sends a form into the current ticket.                                                   |
-| `/modmail s`             | Sends a snippet into the current ticket.                                                |
-| `/modmail as`            | Sends a snippet anonymously into the current ticket.                                    |
-| `/modmail edit`          | Edits a previously sent message by team message ID.                                     |
-| `/modmail delete`        | Deletes a previously sent message by team message ID.                                   |
-| `/ticket hold`           | Enables/disables pausing for the ticket.                                                |
-| `/ticket close-schedule` | Schedules closing a ticket.                                                             |
-| `/ticket users add`      | Adds a new user to the ticket.                                                          |
-| `/ticket users remove`   | Removes a previously added user from the ticket.                                        |
+| Command                       | Description                                                                                        |
+| ----------------------------- | -------------------------------------------------------------------------------------------------- |
+| `/blocklist add`              | Adds a user to the blocklist.                                                                      |
+| `/blocklist list`             | Shows all currently blocked users.                                                                 |
+| `/blocklist remove`           | Removes a user from the blocklist.                                                                 |
+| `/blocklist status`           | Shows the block status of the selected user.                                                       |
+| `/modmail new-thread`         | Opens a new ticket with the selected user.                                                         |
+| `/modmail claim`              | Claims the current ticket.                                                                         |
+| `/modmail remove-claim`       | Removes your assignment from the current ticket.                                                   |
+| `/modmail assign`             | Assigns a specific team member to the current ticket.                                              |
+| `/modmail queue next`         | Claims the next ticket from the [ticket queue](/docs/support-bot/general/ticket-queue).            |
+| `/modmail queue view`         | Shows the waiting tickets you can claim.                                                           |
+| `/modmail autoclose`          | Turns automatic closing on or off for the current ticket.                                          |
+| `/modmail close`              | Closes the current ticket.                                                                         |
+| `/modmail transfer`           | Moves a ticket to another topic.                                                                   |
+| `/modmail rename`             | Renames the current ticket channel.                                                                |
+| `/modmail form`               | Sends a form into the current ticket.                                                              |
+| `/modmail s`                  | Sends a snippet into the current ticket.                                                           |
+| `/modmail as`                 | Sends a snippet anonymously into the current ticket.                                               |
+| `/modmail edit`               | Edits a previously sent message by team message ID.                                                |
+| `/modmail delete`             | Deletes a previously sent message by team message ID.                                              |
+| `/modmail summary`            | Creates an AI summary of the current ticket (if enabled).                                          |
+| `/modmail escalate`           | Hands the ticket to another topic or team. See [Escalation](/docs/support-bot/general/escalation). |
+| `/modmail assistance`         | Calls another role to help with the ticket.                                                        |
+| `/modmail snippets`           | Creates, edits, lists and previews [snippets](#snippets).                                          |
+| `/ticket-history user:<User>` | Shows past Modmail tickets of a user. Needs the Administrator permission.                          |
 
 ### Blocklist {#blocklist}
 
-Using the blocklist, you can have users blocked from the entire Support-Bot. This block applies to both the Modmail and Ticket System (if used).
+Using the blocklist, you can have users blocked from the entire Support-Bot. This block applies to all support systems.
 
 If you want to block a user, use the command [`/blocklist add`](#use-commands) and select the relevant user - optionally, you can provide the reason and the duration of the block.
 If you want to remove a user from the blocklist, use the command [`/blocklist remove`](#use-commands).
@@ -204,9 +205,7 @@ If no form is in the list or a specific form isn't shown, it has either not been
 
 ### Pause tickets {#hold-tickets}
 
-If a ticket needs to be forwarded or is waiting for a response from another party, you can pause the ticket using the command [`/ticket hold`](#use-commands)
-so automatic ticket closing is disabled and the channel is locked, which means no messages can be sent until pausing is disabled.
-To disable pausing, use the command [`/ticket hold`](#use-commands) again.
+Modmail has no hold command; that is a [Ticket System](/docs/support-bot/ticket-system/basics) feature. If a ticket has to wait, `/modmail autoclose` keeps it from being closed for inactivity (if your server allows it).
 
 ### Rename tickets {#rename-tickets}
 
@@ -224,9 +223,7 @@ The name is updated automatically and the ticket is released for claiming again.
 
 ### Add and remove users {#add-and-remove-users}
 
-To handle certain requests that involve multiple people more easily, you can add the relevant users to the ticket using the command [`/ticket users add`](#use-commands),
-which gives them access to the ticket channel (in addition to the team member and the ticket creator).
-If you want to remove users, use the command [`/ticket users remove`](#use-commands).
+A Modmail ticket belongs to one user, so you cannot add further users. Your team members with access to the ticket channel can all help.
 
 ### Edit and delete messages {#edit-delete-messages}
 
@@ -235,8 +232,7 @@ To delete a message, use [`/modmail delete`](#use-commands). If configured, staf
 
 ## Close tickets {#close-tickets}
 
-After a user's request has been resolved, you can close the ticket either with the command [`/modmail close`](#use-commands) or the button under the ticket message.
-You can also schedule closing with [`/ticket close-schedule`](#use-commands) after a certain period of time.
+After a user's request has been resolved, close the ticket with [`/modmail close`](#use-commands). Depending on your server settings you can add a reason or close silently without notifying the user. Scheduled closing is a Ticket System feature.
 
 ## Support feedback {#support-feedback}
 

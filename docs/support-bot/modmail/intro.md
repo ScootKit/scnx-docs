@@ -18,6 +18,8 @@ The Modmail system of the SCNX Support-Bot allows users to create support ticket
 To give you a better overview, we've split the individual features in this article into different sections.
 Of course, you'll also find every feature explained in detail on the respective documentation pages.
 
+Members need direct messages from your server to be open. If you would rather have them open tickets with a button and write in a channel, use the Ticket System, see [which support system should I use?](/docs/support-bot/feature-comparison#which-system)
+
 ## Key features {#key-features}
 
 - **DM-based tickets**: Users create tickets simply by messaging the bot - no need for buttons or commands.
@@ -29,7 +31,7 @@ Of course, you'll also find every feature explained in detail on the respective 
 - **Forms**: Collect structured information from users using custom forms.
 - **Auto-close**: Automatically close inactive tickets to keep your ticket list tidy.
 - **Support feedback**: Collect ratings and feedback from users after tickets are closed.
-- **And much more**: Opening hours, ticket hold, additional members, statistics channels, and more.
+- **And much more**: Opening hours, ticket reminders, statistics channels, and more.
 
 ## Getting started {#getting-started}
 

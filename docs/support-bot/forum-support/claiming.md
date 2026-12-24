@@ -16,6 +16,12 @@ Forum Support gives your whole team one shared queue. Threads are claimed by a s
 - Optional **lock until claimed** so a thread waits quietly until a human picks it up.
 - Optional **AI summary on claim** - the bot DMs the claiming staff member a recap so they catch up instantly.
 
+## Setup {#setup}
+
+1. Set up [Forum Support](/docs/support-bot/forum-support/basics) with your **staff member roles**.
+2. Recommended: select a **Staff panel channel** that only your team can see. Without one, the panel is posted in the forum channel.
+3. Save and reload your bot, then create a test post and claim it from the panel.
+
 ## The queue panel {#panel}
 
 The panel is a live message the bot keeps up to date in your [staff panel channel](/docs/support-bot/forum-support/configuration#main). It groups threads into:
@@ -51,3 +57,9 @@ Enable **Lock until claimed** on a [forum channel](/docs/support-bot/forum-suppo
 ## Commands {#commands}
 
 The buttons above all have slash-command equivalents - see the full [Commands & Buttons](/docs/support-bot/forum-support/commands) reference.
+
+## Common problems {#common-problems}
+
+- **You can't claim:** You need one of the configured staff member roles. The channel or topic may use its own roles.
+- **The member isn't notified about the claim:** Put `%userMention%` in the message text of the claimed message. A mention inside an embed doesn't notify anyone.
+- **No panel:** Check that the bot can see and write in the panel channel.

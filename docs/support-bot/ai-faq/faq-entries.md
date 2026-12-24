@@ -13,7 +13,7 @@ Each FAQ entry is a question your members might ask, plus the answer you want th
 
 An entry has two parts:
 
-- **A title.** This is an internal label so your staff can find the entry in the dashboard - members never see it, and the AI doesn't use it to match questions. Keep it short and descriptive, like "Refund policy" or "How to claim my role".
+- **A title.** Your staff use it to find the entry in the dashboard, and members never see it. The title is indexed together with the answer, so a descriptive one like "Refund policy" or "How to claim my role" also helps the AI find the right entry.
 - **An answer.** This is what the AI actually reads when a member asks a question. Write it the way you'd explain the topic to a member in chat - include the words a member would naturally use, plus the steps or facts you want them to walk away with. Plain Markdown works (bullet points, links, bold text). Answers can be up to **50,000 characters** long.
 
 Each entry is either **active** (the AI uses it) or **archived** (hidden from the AI but kept in your database).
@@ -64,17 +64,47 @@ You'll get a confirmation email within a few minutes. If you don't see it, check
 
 A few things worth noting:
 
-- The title is short and only for staff - members never see it.
+- The title is short and names the topic. Members never see it.
 - The answer covers the **question** (cancelling, refunds, resubscribing) **and** the actual steps a member would follow.
 - The headings (`## ...`, `### ...`) split the answer into clear sub-topics. The AI uses those headings as natural breakpoints.
 - "Common questions" near the end captures the variations members type. It's much easier to keep one entry that covers four related questions than to maintain four separate entries.
 - Length sits comfortably under the 50,000-character cap - this entry is around 800 characters.
 
+## Before and after: how to improve a weak entry {#before-after}
+
+**Too short to answer anything**
+
+| Before                                      | After                                                                                                                                                                                                          |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Title: `Roles`<br/>Answer: "Use the panel." | Title: `How do I get the gamer role?`<br/>Answer: "Open #roles and click **Gamer** under the role message. Click it again to remove the role. If nothing happens, you have not accepted the server rules yet." |
+
+**Internal language members never type**
+
+| Before                                        | After                                                                                                                                     |
+| --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| "T2 upgrades are handled via billing ticket." | "To upgrade to Pro+ (the second premium tier), open a ticket with the topic **Billing**. Tell us your current tier and the one you want." |
+
+The better versions use the member's words, name the exact channel, button or topic, and say what to do when it does not work.
+
+## Why does the AI answer wrongly or say it does not know? {#wrong-answers}
+
+The AI is told to answer only from your active entries. Use the **Test chat** on the AI FAQ page to reproduce the problem, then check:
+
+- **The topic is missing.** Add an entry. [Insights](/docs/support-bot/ai-faq/insights) shows the questions where the AI pointed members to your team.
+- **The wording is too different.** Add the words members actually use to the entry.
+- **The entry mixes several topics.** Split it, so the right part is found.
+- **Two entries contradict each other**, for example an old and a new refund rule. Archive or update the old one.
+- **The entry was not indexed**, for example because the server had no AI credits when you saved it. The AI skips such an entry. Indexing is retried automatically about every 30 minutes, so top up your credits and test again later.
+
 ## Importing from a file {#file-import}
 
 In the [entry editor](https://scnx.app/glink?page=support-system/ai-faq/manage) there's an **Import from .md or .txt** button. Drop in a Markdown or plain-text file and it lands in the answer field for you to review and save. If the file is longer than 50,000 characters, it'll be trimmed to fit with a heads-up.
 
-For pulling in larger or constantly-changing content (whole GitHub repos, Notion pages, help-center articles), see [Enterprise & Docs Sync](/docs/support-bot/ai-faq/enterprise-and-docs-sync).
+There is no automatic sync with external sources. For many files at once, use [bulk import](#bulk-import), and see [Can the AI FAQ sync my documentation?](/docs/support-bot/ai-faq/enterprise-and-docs-sync#docs-sync)
+
+## Bulk import {#bulk-import}
+
+The **Bulk import** button on the FAQ entries page creates many entries at once from `.md`, `.mdx` or `.zip` files. Before anything is saved, the dashboard shows how many files will be imported, what the indexing costs in AI credits and whether you would pass the entry limit. Files longer than 50,000 characters are skipped.
 
 ## Archive vs delete {#archive-vs-delete}
 
@@ -110,9 +140,7 @@ A good rule of thumb: if your draft has more than three or four loosely-related 
 
 You can have up to **100 active entries** per server. Archived ones don't count. The dashboard warns you as you get close to the limit and again when you've reached it - if you need more, archive entries you no longer use.
 
-:::tip Enterprise
-The 100-entry limit suits most servers, but product documentation, multi-language knowledge bases, and larger support orgs often need more room. Custom quotas and automated docs ingestion are available on enterprise plans - see [Enterprise & Docs Sync](/docs/support-bot/ai-faq/enterprise-and-docs-sync) or [contact sales](https://scnx.app/user/support/new?topic=cmp0a46s300e9yxcfspiqvgc0).
-:::
+If you need more than 100 active entries, a custom Enterprise plan can raise the limit, see [Enterprise plans](/docs/support-bot/ai-faq/enterprise-and-docs-sync#when).
 
 ## Archiving several entries at once {#bulk-archive}
 

@@ -39,6 +39,8 @@ Next, open the "Bot" settings in the navigation bar on the left-hand side. Then 
 **Only** paste your token in the SCNX Dashboard. **Never** send a token to another user, trusted admins, or a member of our staff. Treat tokens like a password - users with access to your token are able to use your bot to perform harmful actions.
 :::
 
+Still on the "Bot" page, scroll to **Privileged Gateway Intents** and switch on **Server Members Intent** and **Message Content Intent**, then save. Without them parts of the Support Bot stay limited, for example transcripts and replying by typing in a ticket channel. The dashboard warns you if one is missing.
+
 ## 2. Set up the bot on SCNX {#step-2}
 
 Open the [Support Bot setup](https://scnx.app/glink?page=support-system/onboarding) on your SCNX Dashboard. You'll be asked to enter the token you obtained in [step 1](#step-1). Paste it and click "Check my token & create bot". SCNX will verify your token and set up hosting - this might take a few seconds.
@@ -47,7 +49,7 @@ If you've already completed the setup, you can access the [Support Bot dashboard
 
 ## 3. Invite the bot to your server {#step-3}
 
-Before you can configure anything, the bot needs to be on your server. Click the **Invite Bot to Server** button. This will open Discord's OAuth2 authorization screen - select your server, click "Continue", and then "Authorize".
+Before you can configure anything, the bot needs to be on your server. Click the **Invite Bot to Server** button. This will open Discord's OAuth2 authorization screen - select your server, click "Continue", and then "Authorize". The invite asks for the **Administrator** permission so the bot can create and manage ticket channels.
 
 Once the bot joins your server, the setup will detect it automatically and move to the next step. If the bot isn't detected, click **Retry** or **Invite Bot** again.
 
@@ -59,20 +61,20 @@ If you run into issues inviting the bot, make sure you have the "Manage Server" 
 
 ## 4. Choose your support mode {#step-4}
 
-You'll be asked: **"How would you like to support your community?"**. You can choose between two systems - or enable both:
+You'll be asked: **"How would you like to support your community?"**. You can choose between three systems and combine them. For [Voice Support](/docs/support-bot/voice-support/intro), the setup asks for a queue channel, a channel category for calls, a staff queue channel and your staff roles.
 
-|                  | Modmail                                                                                               | Ticket System                                                                                              |
-| ---------------- | ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| **How it works** | Users send a DM to your bot. Messages are relayed between the user's DMs and a private staff channel. | Users click a button in a channel to open a ticket. A new private channel is created for the conversation. |
-| **Best for**     | Personal, private support conversations                                                               | Structured support with multiple categories                                                                |
-| **Flow**         | User DMs Bot → Staff Channel Created → Messages Relayed → Staff Closes → Log Saved                    | User Clicks Button → Channel Created → Direct Conversation → Ticket Closed → Log Saved                     |
+|                  | Modmail                                                                                               | Ticket System                                                                                              | Voice Support |
+| ---------------- | ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | --- |
+| **How it works** | Users send a DM to your bot. Messages are relayed between the user's DMs and a private staff channel. | Users click a button in a channel to open a ticket. A new private channel is created for the conversation. | Users join a queue voice channel and get a DM with their place in line. Staff pull them into a private voice room. |
+| **Best for**     | Personal, private support conversations                                                               | Structured support with multiple categories                                                                | Live help where talking is faster than typing |
+| **Flow**         | User DMs Bot → Staff Channel Created → Messages Relayed → Staff Closes → Log Saved                    | User Clicks Button → Channel Created → Direct Conversation → Ticket Closed → Log Saved                     | User Joins Queue → Position Sent via DM → Staff Pulls User In → Call Ends |
 
-Select one or both modes, then click **Continue**.
+Select one or more modes, then click **Continue**.
 
 ![The mode selection screen with cards for Modmail and Ticket System, each showing a description and flow diagram](@site/docs/assets/setup/support-bot-2.png)
 
 :::info
-You can enable both systems - they work great together. Not sure which one to pick? Check the [Feature Comparison](/docs/support-bot/feature-comparison).
+You can enable several systems - they work great together. Not sure which one to pick? Check the [Feature Comparison](/docs/support-bot/feature-comparison).
 :::
 
 ## 5. Configure Modmail {#step-5}
@@ -129,6 +131,11 @@ Click **Save & Continue** when you're done.
 You must configure at least one open message channel for the ticket system to work. The setup will highlight this field if it's missing.
 :::
 
+### Voice Support {#step-voice}
+
+If you selected **Voice Support**, you also choose the channel users join to queue, where support calls happen, where
+your staff see the queue and who can take calls. All four fields are required. Click **Save & Continue** when you're done.
+
 ## 7. Advanced features (optional) {#step-7}
 
 The next screen asks: **"Want to take it further?"**. Here you can optionally set up advanced features to enhance your support experience. You can configure any of these now or come back to them later from the dashboard.
@@ -152,12 +159,23 @@ Features you've already configured will show an **"Already configured"** badge. 
 
 Once you've completed the setup, you'll see a confirmation screen showing everything you've configured. Click **Go to Dashboard** to open your [Support Bot management page](https://scnx.app/glink?page=support-system/manage).
 
+### Test your first ticket {#test-ticket}
+
+Before you announce your support, open one ticket yourself:
+
+1. Ticket System: go to the channel with your open message and click the button. Modmail: send your bot a direct message.
+2. Check that a new channel appears in your ticket category and that your staff roles can see it.
+3. Reply in that channel. With Modmail, the reply should arrive in your direct messages.
+4. Close the ticket with `/ticket close` (Ticket System) or `/modmail close` (Modmail) and check that your log channel received the entry.
+
+If something does not happen, see [Troubleshooting](/docs/support-bot/troubleshooting).
+
 Here are a few things you can do next:
 
 - Share the [Modmail Starter Guide](/docs/support-bot/modmail/basics) or [Ticket System 101](/docs/support-bot/ticket-system/basics) with your team.
 - Set up [ticket topics](https://scnx.app/glink?page=support-system/modmail/ticket-topics) to organize incoming tickets.
 - Enable [forms](https://scnx.app/glink?page=support-system/forms) to collect structured information from users.
-- Configure [opening hours](https://scnx.app/glink?page=support-system/bot-configuration?show=opening-hours) so users know when your team is available.
+- Configure [opening hours](https://scnx.app/glink?page=support-system/opening-hours) so users know when your team is available.
 - Check out the [analytics dashboard](https://scnx.app/glink?page=support-system/analytics) to track your team's performance.
 - Explore all options in the [Support Bot documentation](/docs/support-bot/intro).
 

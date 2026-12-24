@@ -18,24 +18,24 @@ sidebar_label: "Support Feedback"
 
 - Visit the [Support Feedback](https://scnx.app/glink?page=support-system/ticket-system/support-feedback) page in your dashboard.
 - <a href="#main-configuration">Configure</a> the available options.
-- Create a new feedback question by clicking "Edit questions" in the <a href="#main-configuration">main configuration</a> and then clicking "Add field".
+- Create a new feedback question by clicking "Edit feedback-questions" in the <a href="#main-configuration">main configuration</a> and then clicking "Add field".
 - <a href="#manage-feedback-questions">Configure</a> the available options for the respective feedback question.
 
 ## Configuration {#configuration}
 
 ### Main configuration {#main-configuration}
 
-| Field                           | Description                                                                                                                                                                                                                       |
-| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Enable support feedback         | Enables or disables the feature for your ticket system.                                                                                                                                                                           |
-| Feedback message                | This message will be sent to the user after their ticket has been closed.                                                                                                                                                         |
-| Submitted message               | This message is edited from the feedback message after the user has submitted their rating.                                                                                                                                       |
-| Edit feedback questions         | These questions are shown in the rating dialog.<br/><small><details><summary>Note</summary><blockquote>_How to edit feedback questions can be found [here](#manage-feedback-questions)._ </blockquote></details></small>          |
-| Anonymize feedback              | If enabled, your bot will not link ratings to user IDs.                                                                                                                                                                           |
-| Send answers to a channel       | If enabled, ratings are sent to a channel.                                                                                                                                                                                        |
-| Channel to send answers to      | Submitted ratings will be sent to this channel.<br/><small><details><summary>Prerequisite</summary><blockquote>_Only available if "Send answers to a channel" is enabled._</blockquote></details></small>                         |
-| Customize notification message? | If enabled, you can customize the notification message for new ratings.<br/><small><details><summary>Prerequisite</summary><blockquote>_Only available if "Send answers to a channel" is enabled._</blockquote></details></small> |
-| Feedback notification message   | This message will be sent when a new rating is submitted.<br/><small><details><summary>Prerequisite</summary><blockquote>_Only available if "Customize notification message?" is enabled._</blockquote></details></small>         |
+| Field                           | Description                                                                                            |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Enable Support-Feedback         | Asks members for a rating after their ticket is closed. The bot sends the request as a direct message. |
+| Feedback-Message                | The direct message with the rating menu (1 to 5 stars).                                                |
+| Submitted-Message               | Replaces the feedback message after the member rated.                                                  |
+| Edit feedback-questions         | Questions asked in the dialog before the rating is submitted. A Discord dialog holds up to 5 fields.   |
+| Anonymize Feedback              | The bot does not save who rated, and posts responses to your channel in packs of ten.                  |
+| Send responses to channel       | Posts responses to a channel.                                                                          |
+| Channel to send responses into  | Only shown if sending is on.                                                                           |
+| Customize notification message? | Use your own message instead of the generated one.                                                     |
+| Feedback notification message   | Your own message for new ratings.                                                                      |
 
 ### Manage feedback questions {#manage-feedback-questions}
 
@@ -51,3 +51,8 @@ sidebar_label: "Support Feedback"
 ## View ratings {#view-ratings}
 
 You can find all ratings on the [Feedback](/docs/support-bot/general/feedback) page in your dashboard.
+
+## Common problems {#common-problems}
+
+- **A member got no rating request:** Their direct messages from server members are probably closed, or the ticket was closed silently.
+- **Nothing shows up in the channel:** With anonymized feedback, responses are posted only once ten have been collected. Also check that the bot can write in the channel.

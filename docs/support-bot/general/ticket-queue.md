@@ -103,3 +103,7 @@ Put the estimated wait time on a separate line. The bot removes this line if no 
 ## Statistics {#statistics}
 
 On the [Analytics](/docs/support-bot/general/analytics) page, you can see how many tickets are waiting, how long tickets waited on average and how many were claimed through the queue or by skipping it.
+
+## Use case {#use-cases}
+
+- [Support team workflow with claiming, queue and feedback](/docs/use-cases/support-team-workflow)

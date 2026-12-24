@@ -1,7 +1,7 @@
 ---
 sidebar_position: 4
-title: "Support Bot forms: questions and settings"
-description: Create custom forms and modal dialogs for your Discord support tickets  - collect structured information from users before or during a ticket.
+title: "Support Bot forms: ticket questions, dropdowns, file upload"
+description: Ask members questions before or during a Discord support ticket with forms, including text fields, dropdowns, checkboxes and file uploads.
 sidebar_label: "Forms"
 ---
 
@@ -21,16 +21,16 @@ sidebar_label: "Forms"
 - [Configure](#main-configuration) the available options.
 - Create a new form by clicking the "Create new form" button.
 - [Configure](#manage-forms) the available options for the respective form.
-- Create a new form question by clicking "Edit form" in the [configuration](#main-configuration) and then clicking "Add field".
+- Create a new form question by clicking "Edit form" in the [configuration](#main-configuration) and then clicking "Add a field".
 - [Configure](#manage-forms-questions) the available options for the respective form question.
 
 ## Commands {#commands}
 
 <SlashCommandExplanation />
 
-| Command                        | Description                                 |
-| ------------------------------ | ------------------------------------------- |
-| `/ticket form form:<FormName>` | Sends a form into the corresponding ticket. |
+| Command                                                            | Description                                 |
+| ------------------------------------------------------------------ | ------------------------------------------- |
+| `/ticket form form:<FormName>`<br/>`/modmail form form:<FormName>` | Sends a form into the corresponding ticket. |
 
 ## Configuration {#configuration}
 
@@ -55,11 +55,43 @@ sidebar_label: "Forms"
 
 ### Manage form questions {#manage-forms-questions}
 
-| Field                   | Description                                                                                          |
-| ----------------------- | ---------------------------------------------------------------------------------------------------- |
-| Label                   | This text is shown as the title of your question.                                                    |
-| Field type              | Depending on the selection, the user gets a small or large field (allows line breaks) to enter text. |
-| Placeholder             | This text is used as the placeholder in the input field.                                             |
-| Is this field required? | If enabled, the user must fill out this field.                                                       |
-| Minimum input length    | The minimum number of characters the user must enter to submit the dialog.                           |
-| Maximum input length    | The maximum number of characters the user is allowed to enter to submit the dialog.                  |
+| Field                   | Description                                                                         |
+| ----------------------- | ----------------------------------------------------------------------------------- |
+| Label                   | This text is shown as the title of your question.                                   |
+| Field type              | What the member fills in, see [Question types](#question-types).                    |
+| Placeholder             | This text is used as the placeholder in the input field.                            |
+| Is this field required? | If enabled, the user must fill out this field.                                      |
+| Minimum input length    | The minimum number of characters the user must enter to submit the dialog.          |
+| Maximum input length    | The maximum number of characters the user is allowed to enter to submit the dialog. |
+
+## Which question types can a form have? {#question-types}
+
+| Field type                                   | Use it for                                              | Limits                   |
+| -------------------------------------------- | ------------------------------------------------------- | ------------------------ |
+| Text input                                   | Short answers or longer descriptions                    |                          |
+| Dropdown                                     | Picking from your own list, for example a product       | Up to 25 options         |
+| Radio group                                  | Exactly one choice, shown directly in the form          | Up to 10 options         |
+| Checkbox group                               | Several choices                                         | Up to 10 options         |
+| Checkbox                                     | A single yes or no, for example "I have read the rules" | Cannot be made required  |
+| User, role, channel or "user or role" select | Picking someone or something on your server             | See the note below       |
+| File upload                                  | Screenshots, invoices or log files                      | Up to 10 files per field |
+| Text display                                 | An explanation between your questions, no answer        |                          |
+
+A form can have up to five fields, including text displays. This is a Discord limit. If you need more, send a second form into the ticket with `/ticket form` or `/modmail form`.
+
+In a Modmail DM there is no server to pick from, so user, role and channel selects appear as a simple text field there.
+
+## Example: a bug report form {#example}
+
+1. On the [Forms](https://scnx.app/glink?page=support-system/forms) page, create a form called `Bug report`.
+2. Add a **Dropdown** "Where does it happen?" with the options `Game`, `Website` and `Discord`, and make it required.
+3. Add a **Text input** "What happened?" (long field, required).
+4. Add a **File upload** "Screenshot" (not required).
+5. Attach the form to your "Bug report" [ticket topic](/docs/support-bot/ticket-system/ticket-topics) and turn on **Require form-submission before open**, so members fill it in while opening the ticket.
+6. Save and reload your bot.
+
+## Why does the form not appear? {#form-not-appearing}
+
+- **The topic does not ask for it:** A form is only shown when a ticket is opened if the topic has the form selected **and** **Require form-submission before open** turned on. Otherwise send it with `/ticket form` or `/modmail form`.
+- **A field is missing:** A dropdown, radio group or checkbox group without options is left out, and so is everything after the fifth field.
+- **Changes do not show up:** Save and reload your bot.

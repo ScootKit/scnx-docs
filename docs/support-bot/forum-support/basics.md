@@ -29,10 +29,10 @@ Open **Forum Support** in your [Support Bot dashboard](https://scnx.app/glink?pa
 
 On the [Configuration](/docs/support-bot/forum-support/configuration) page set:
 
-- A **Staff panel channel** - a text channel where your team picks up threads.
+- A **Staff panel channel** - a text channel only your team sees, where they pick up threads. Recommended: if you leave it empty, the panel is posted in the forum channel itself.
 - One or more **staff member roles** - who's allowed to claim and answer.
 
-That's the minimum. Everything else (AI answers, auto-close, wait-time estimates, feedback, log channel, close DM) is optional and covered in the [configuration guide](/docs/support-bot/forum-support/configuration).
+Only the staff member roles are required. Everything else (AI answers, auto-close, wait-time estimates, feedback, log channel, close DM) is optional and covered in the [configuration guide](/docs/support-bot/forum-support/configuration).
 
 ## 4. Turn it on {#enable}
 

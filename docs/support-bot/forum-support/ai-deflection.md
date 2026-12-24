@@ -26,7 +26,13 @@ Forum Support can let AI take a first pass at every new thread, answering common
 
 ## Turning it on {#setup}
 
-AI auto-answer lives in the **AI** section of the [Configuration](/docs/support-bot/forum-support/configuration#ai) page. The section only appears when AI is available for your server.
+You need all of the following:
+
+- [AI FAQ](/docs/support-bot/ai-faq/setup) switched on with "Enable AI FAQ on this server", and at least one FAQ entry. The answers come from your entries.
+- **Enable AI auto-answers** in the AI section of the [Configuration](/docs/support-bot/forum-support/configuration#ai) page.
+- AI credits on your server.
+
+Then save, reload your bot and create a test post that matches one of your FAQ entries.
 
 | Setting                    | What it does                                                              |
 | -------------------------- | ------------------------------------------------------------------------- |
@@ -36,5 +42,13 @@ AI auto-answer lives in the **AI** section of the [Configuration](/docs/support-
 You can customize the acknowledgement messages for the **Yes** and **No** buttons in the [Messages](/docs/support-bot/forum-support/configuration#messages) section.
 
 :::info AI usage
-AI answers and summaries use your server's AI Coins, the same as other SCNX AI features.
+AI answers and summaries use your server's AI credits, like other SCNX AI features.
 :::
+
+You can also exclude single [topics](/docs/support-bot/forum-support/topics) with "Enable AI for this topic".
+
+## Common problems {#common-problems}
+
+- **No AI answer appears:** The bot stays silent if AI FAQ is off, no entry matches the question, your server has no AI credits or the topic has AI turned off. The thread goes to your staff queue as usual.
+- **The buttons do nothing for you:** Only the person who opened the thread can use them.
+- **The answer is wrong or too vague:** Improve the FAQ entry behind it, see [why the AI answers wrongly](/docs/support-bot/ai-faq/faq-entries#wrong-answers).

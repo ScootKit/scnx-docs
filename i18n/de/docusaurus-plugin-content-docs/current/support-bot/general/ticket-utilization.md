@@ -9,10 +9,10 @@ sidebar_label: "Ticketauslastung"
 
 ## Funktionen {#features}
 
-- Überwache die aktuelle Auslastung deiner Support-Systeme und informiere Nutzer über mögliche Wartezeiten.
-- Lege Warnstufen fest, die anpassbare Nachrichten auslösen, wenn die Ticket-Kapazität bestimmte Schwellenwerte erreicht.
-- Konfiguriere globale Limits für offene Tickets für jedes System (Modmail und Ticket-System).
-- Überschreibe Auslastungs-Einstellungen pro Ticket-Thema für eine genauere Kontrolle.
+- Behalte die Auslastung deiner Support-Systeme im Blick und informiere Mitglieder über mögliche Wartezeiten.
+- Lege Warnstufen fest, die ab einer bestimmten Auslastung eigene Nachrichten auslösen.
+- Lege je System (Modmail und Ticket-System) fest, wie viele offene Tickets dein Team bearbeiten kann. Das ist ein Kapazitätswert: Tickets werden auch darüber hinaus erstellt.
+- Überschreibe die Einstellungen für einzelne Ticket-Themen.
 
 ## Einrichtung {#setup}
 
@@ -25,31 +25,34 @@ sidebar_label: "Ticketauslastung"
 
 ### Hauptkonfiguration {#main-configuration}
 
-| Feld                                            | Beschreibung                                                                                                                                                                                                                                                                                     |
-| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Ticketauslastung aktivieren                     | Aktiviert oder deaktiviert die Ticketauslastungs-Funktion.                                                                                                                                                                                                                                       |
-| Warnstufe 1 Grenzwert                           | Der Auslastungsprozentsatz, bei dem Warnstufe 1 ausgelöst wird (1–100).                                                                                                                                                                                                                          |
-| Warnstufe 2 Grenzwert                           | Der Auslastungsprozentsatz, bei dem Warnstufe 2 ausgelöst wird. Muss höher als der Grenzwert der Warnstufe 1 sein.<br/><small><details><summary>Voraussetzung</summary><blockquote>_Nur verfügbar, wenn der Grenzwert der Warnstufe 1 nicht auf 100 gesetzt ist._</blockquote></details></small> |
-| Globales Modmail-Limit für offene Tickets       | Die maximale Anzahl an Modmail-Tickets, die gleichzeitig geöffnet sein können.<br/><small><details><summary>Voraussetzung</summary><blockquote>_Nur verfügbar, wenn Modmail aktiviert ist._</blockquote></details></small>                                                                       |
-| Globales Ticket-System-Limit für offene Tickets | Die maximale Anzahl an Ticket-System-Tickets, die gleichzeitig geöffnet sein können.<br/><small><details><summary>Voraussetzung</summary><blockquote>_Nur verfügbar, wenn das Ticket-System aktiviert ist._</blockquote></details></small>                                                       |
+| Feld                                                           | Beschreibung                                                                                                                                                                            |
+| -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Ticketauslastung aktivieren?                                   | Schaltet die Auslastung ein und stellt ihre Platzhalter bereit.                                                                                                                         |
+| Grenzwert der Warnstufe 1                                      | Auslastung in Prozent, ab der Warnstufe 1 gilt (1 bis 100).                                                                                                                             |
+| Grenzwert der Warnstufe 2                                      | Dasselbe für Stufe 2. Muss höher als Stufe 1 sein. Nur sichtbar, wenn Stufe 1 nicht 100 ist.                                                                                            |
+| Globales Limit für offene Tickets (Modmail bzw. Ticket-System) | Wie viele offene Tickets dein Team bearbeiten kann. Daraus wird die Auslastung berechnet. Geschlossene und pausierte Tickets zählen nicht. 0 schaltet die Auslastung für das System ab. |
 
 ### Ticket-Themen {#ticket-topics}
 
-Für jedes Ticket-Thema (sowohl in Modmail als auch im Ticket-System) kannst du die globalen Auslastungs-Einstellungen überschreiben.
+Du kannst die globalen Einstellungen je Ticket-Thema überschreiben. Tickets in Themen mit eigenem Limit oder deaktivierter Auslastung zählen nicht zum globalen Limit.
 
-| Feld                                           | Beschreibung                                                                                                                                                                                                                                                                            |
-| ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ticketauslastung für dieses Thema deaktivieren | Wenn aktiviert, wird dieses Thema von der Auslastungsberechnung ausgeschlossen.                                                                                                                                                                                                         |
-| Ticket-Limits für dieses Thema überschreiben   | Wenn aktiviert, kannst du ein separates Limit für offene Tickets für dieses Thema festlegen.<br/><small><details><summary>Voraussetzung</summary><blockquote>_Nur verfügbar, wenn "Ticketauslastung für dieses Thema deaktivieren" nicht aktiviert ist._</blockquote></details></small> |
-| Limit für offene Tickets für dieses Thema      | Die maximale Anzahl an Tickets, die für dieses Thema geöffnet sein können.<br/><small><details><summary>Voraussetzung</summary><blockquote>_Nur verfügbar, wenn "Ticket-Limits für dieses Thema überschreiben" aktiviert ist._</blockquote></details></small>                           |
+| Feld                                                          | Beschreibung                                                                                                 |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Ticketauslastung für dieses Thema deaktivieren?               | Keine Auslastung und keine Warnnachrichten für dieses Thema.                                                 |
+| Die Limits für offene Tickets für dieses Thema überschreiben? | Berechnet das Thema separat mit eigenem Limit. Nur, wenn die Auslastung für das Thema nicht deaktiviert ist. |
+| Ticketlimit für dieses Thema überschreiben                    | Wie viele offene Tickets dein Team in diesem Thema bearbeiten kann.                                          |
 
 ### Erweiterte Nachrichten-Konfiguration {#advanced-message-configuration}
 
-Diese Einstellungen werden separat für jedes aktivierte System (Modmail und Ticket-System) konfiguriert.
+Wird für Modmail und das Ticket-System getrennt eingestellt. Die Nachricht wird in ein neues Ticket gesendet, wenn die Stufe erreicht ist, ohne das neue Ticket mitzuzählen. Du kannst `%utilization%`, `%openTicketCount%` und `%topicName%` verwenden.
 
-| Feld                                        | Beschreibung                                                                                                                                                                                                                                                                    |
-| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Auslastungsnachricht bei Warnstufe 1 senden | Wenn aktiviert, wird eine Nachricht an Nutzer gesendet, wenn die Auslastung Warnstufe 1 erreicht.                                                                                                                                                                               |
-| Auslastungsnachricht bei Warnstufe 1        | Diese Nachricht wird gesendet, wenn die Auslastung Warnstufe 1 erreicht.<br/><small><details><summary>Voraussetzung</summary><blockquote>_Nur verfügbar, wenn "Auslastungsnachricht bei Warnstufe 1 senden" aktiviert ist._</blockquote></details></small>                      |
-| Auslastungsnachricht bei Warnstufe 2 senden | Wenn aktiviert, wird eine Nachricht an Nutzer gesendet, wenn die Auslastung Warnstufe 2 erreicht.<br/><small><details><summary>Voraussetzung</summary><blockquote>_Nur verfügbar, wenn der Grenzwert der Warnstufe 1 nicht auf 100 gesetzt ist._</blockquote></details></small> |
-| Auslastungsnachricht bei Warnstufe 2        | Diese Nachricht wird gesendet, wenn die Auslastung Warnstufe 2 erreicht.<br/><small><details><summary>Voraussetzung</summary><blockquote>_Nur verfügbar, wenn "Auslastungsnachricht bei Warnstufe 2 senden" aktiviert ist._</blockquote></details></small>                      |
+| Feld                                                                             | Beschreibung                                                                                        |
+| -------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Informationsnachricht in neue Tickets senden, wenn die Warnstufe 1 erreicht ist? | Schaltet die Nachricht für Stufe 1 ein.                                                             |
+| Informationsmeldung zur Warnstufe 1                                              | Die Nachricht für Stufe 1.                                                                          |
+| Informationsnachricht in neue Tickets senden, wenn die Warnstufe 2 erreicht ist? | Schaltet die Nachricht für Stufe 2 ein. Nur sichtbar, wenn der Grenzwert der Stufe 1 nicht 100 ist. |
+| Informationsmeldung zur Warnstufe 2                                              | Die Nachricht für Stufe 2.                                                                          |
+
+## Häufige Probleme {#common-problems}
+
+- **Es wird keine Warnnachricht gesendet:** Prüfe, ob das Limit nicht 0 ist, die Nachricht eingeschaltet ist und die Auslastung für das Thema nicht deaktiviert wurde. Speichere und lade deinen Bot neu.

@@ -13,7 +13,7 @@ sidebar_label: "Voice Support"
 
 Voice support lets your users talk to your staff over voice instead of (or in addition to) text tickets. Users join a single **queue voice channel**; staff sit in their own **support channels** and pull users out of the queue one at a time. The bot manages the queue, keeps users informed via DMs, plays waiting music, and optionally tracks each call with notes, a private thread, a staff debrief and user feedback.
 
-Voice support runs as a third system alongside [Modmail](/docs/support-bot/modmail/intro) and the [Ticket System](/docs/support-bot/ticket-system/intro) - you can enable any combination of the three.
+Voice support runs alongside [Modmail](/docs/support-bot/modmail/intro), the [Ticket System](/docs/support-bot/ticket-system/intro) and [Forum Support](/docs/support-bot/forum-support/intro) - you can enable any combination of them.
 
 ## How the user flow works {#user-flow}
 
@@ -27,7 +27,7 @@ Users with any of the configured [priority roles](/docs/support-bot/voice-suppor
 ## How the staff flow works {#staff-flow}
 
 1. A staff member joins any voice channel inside the configured **support category** (except the queue channel itself).
-2. The bot recognizes them as available - if the state mode is `staff-presence`, this is also what opens voice support for users.
+2. The bot recognizes them as available - by default, this is also what opens voice support for users.
 3. When a user is waiting, staff clicks **Pull Next User** on the [dashboard](/docs/support-bot/voice-support/configuration#dashboard-channel) or runs `/voice next` from their support channel. The user is moved in.
 4. During the call, staff can add notes, view the user's prior voice-support history, or end the call - all from buttons posted into the voice channel's text chat.
 5. When the call ends, staff optionally fills out a [debrief form](/docs/support-bot/voice-support/configuration#debrief) and the user is optionally sent a [feedback request](/docs/support-bot/voice-support/configuration#user-feedback).
@@ -36,12 +36,12 @@ The bot can also create a [temporary room](/docs/support-bot/voice-support/confi
 
 ## When voice support is "open" {#state-modes}
 
-Voice support can be in one of two states: **open** (users can queue) or **offline** (users can't reach your team). Two state modes decide which it is:
+Voice support can be in one of two states: **open** (users can queue) or **offline** (users can't reach your team). The toggle **Use opening hours instead of staff presence** (section **Hours & Closed State**) decides which it is:
 
-| Mode             | When it's open                                                                                                                                                                                                                                                                                 |
-| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `staff-presence` | Whenever at least one staff member is sitting in a support channel. This is the default - when all staff leave voice, the queue closes automatically.                                                                                                                                          |
-| `opening-hours`  | During the [opening hours](/docs/support-bot/general/opening-hours) configured for your bot, regardless of whether staff are in voice. Combine with [staff summon](/docs/support-bot/voice-support/configuration#staff-summon) to ping your team when users arrive but nobody's connected yet. |
+| Toggle        | When it's open                                                                                                                                                                                                                                                                                 |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Off (default) | Whenever at least one staff member is sitting in a support channel. This is the default - when all staff leave voice, the queue closes automatically.                                                                                                                                          |
+| On            | During the [opening hours](/docs/support-bot/general/opening-hours) configured for your bot, regardless of whether staff are in voice. Combine with [staff summon](/docs/support-bot/voice-support/configuration#staff-summon) to ping your team when users arrive but nobody's connected yet. |
 
 While voice support is offline, you can optionally leave the channel unlocked and play [closed-state music](/docs/support-bot/voice-support/configuration#closed-music) so users can wait inside the channel until you reopen.
 
@@ -53,7 +53,7 @@ While voice support is offline, you can optionally leave the channel unlocked an
 | **Support category**  | A Discord category whose voice channels (except the queue channel) are treated as staff support channels. Users get pulled into these.                                                                             |
 | **Dashboard channel** | A text channel where the bot posts a live status embed - open/offline, staff count, current queue, active calls, and a **Pull Next User** button.                                                                  |
 | **Thread mode**       | Optional: when a staff member pulls a user, the bot creates a private thread under the dashboard channel with call metadata, prior history, and buttons. Notes, debriefs, and feedback are posted into the thread. |
-| **Staff summon**      | Optional: the bot posts a ping into a configured channel, either when users are waiting but no staff are connected (opening-hours mode only) or on every queue join.                                               |
+| **Staff summon**      | Optional: the bot posts a ping into a configured channel, either when users are waiting but no staff are connected (only with opening hours) or on every queue join.                                               |
 
 ## Key features {#features}
 
@@ -67,7 +67,7 @@ While voice support is offline, you can optionally leave the channel unlocked an
 - **Lock queue channel when support is closed** - optionally deny the `Connect` permission on the queue channel while voice support is offline.
 - **Debrief form** - configurable modal that staff fills out at call end; answers logged to the thread and optionally a debrief channel.
 - **User feedback** - optional star-rating DM sent to users after a call, with custom follow-up questions and an anonymity toggle.
-- **Estimated wait time** - adaptive estimate based on a rolling window of recent calls (and, in `opening-hours` mode, a rolling "time to get staff online" average).
+- **Estimated wait time** - adaptive estimate based on a rolling window of recent calls (and, with opening hours, a rolling "time to get staff online" average).
 
 ## Getting started {#getting-started}
 

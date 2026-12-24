@@ -14,13 +14,15 @@ Commands and staff buttons only work for members with one of your configured [st
 
 ## Slash commands {#commands}
 
-| Command                 | What it does                                                                                                                 |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `/forum next`           | Claims the next available thread in the queue and assigns it to you - the quickest way to pick up work.                      |
-| `/forum step-away`      | Hands the thread you're currently in back to the queue so another team member can take over. Use it when you can't continue. |
-| `/forum my-assignments` | Lists the threads currently assigned to you, so you can keep track of what's on your plate.                                  |
-| `/forum autoclose`      | Turns automatic closing on or off for the current thread. Only available if auto-close is enabled.                           |
-| `/forum close`          | Closes the current thread (marks it solved, applies the solved tag if configured, and runs the close steps).                 |
+| Command                 | What it does                                                                                                                                                                                                                |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/forum next`           | Claims the next available thread in the queue and assigns it to you - the quickest way to pick up work.                                                                                                                     |
+| `/forum step-away`      | Hands the thread you're currently in back to the queue so another team member can take over. Use it when you can't continue.                                                                                                |
+| `/forum hold`           | Puts the current thread on hold. Its auto-close and reminder timers pause, for example while you wait on someone else. Only available if [holding threads](/docs/support-bot/forum-support/configuration#queue) is allowed. |
+| `/forum resume`         | Takes the current thread off hold again.                                                                                                                                                                                    |
+| `/forum my-assignments` | Lists the threads currently assigned to you, so you can keep track of what's on your plate.                                                                                                                                 |
+| `/forum autoclose`      | Turns automatic closing on or off for the current thread. Only available if auto-close is enabled.                                                                                                                          |
+| `/forum close`          | Closes the current thread (marks it solved, applies the solved tag if configured, and runs the close steps).                                                                                                                |
 
 ## Buttons {#buttons}
 

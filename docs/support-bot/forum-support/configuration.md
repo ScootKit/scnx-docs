@@ -27,14 +27,14 @@ If you don't have a forum channel yet, create one in Discord first (**Create Cha
 
 The main **Configuration** page holds your overall settings. The most important ones:
 
-| Setting                                | What it does                                                                                                                                                           |
-| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Enable Forum Support**               | Turns the whole system on or off. While off, the bot ignores your forum channels and the `/forum` commands are hidden.                                                 |
-| **Maintenance mode**                   | Temporarily pauses handling of new threads without fully disabling the system.                                                                                         |
-| **Staff panel channel**                | The text channel where the live queue panel is posted. Your team claims and picks up threads from here.                                                                |
-| **Staff member roles**                 | Anyone with one of these roles is treated as support staff - they can claim threads, use the buttons, and run the `/forum` commands.                                   |
-| **No reminders outside opening hours** | When on, staff/inactivity reminders are only sent during your [opening hours](/docs/support-bot/general/opening-hours), so your team isn't pinged overnight.           |
-| **Enable transcripts**                 | When on, a full transcript of each closed thread is saved to [modmail.net](/docs/support-bot/general/modmail-net) and can be attached to the log channel and close DM. |
+| Setting                                | What it does                                                                                                                                                            |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Enable Forum Support**               | Turns the whole system on or off. While off, the bot ignores your forum channels and the `/forum` commands are hidden.                                                  |
+| **Maintenance mode**                   | Temporarily pauses handling of new threads without fully disabling the system.                                                                                          |
+| **Staff panel channel**                | The text channel where the live queue panel is posted. Your team claims and picks up threads from here. If left empty, the panel is posted in the forum channel itself. |
+| **Staff member roles**                 | Anyone with one of these roles is treated as support staff - they can claim threads, use the buttons, and run the `/forum` commands.                                    |
+| **No reminders outside opening hours** | When on, staff/inactivity reminders are only sent during your [opening hours](/docs/support-bot/general/opening-hours), so your team isn't pinged overnight.            |
+| **Enable transcripts**                 | When on, a full transcript of each closed thread is saved to [modmail.net](/docs/support-bot/general/modmail-net) and can be attached to the log channel and close DM.  |
 
 ### AI auto-answers {#ai}
 
@@ -53,15 +53,16 @@ AI answers and summaries use your server's AI Coins. The AI section only appears
 
 Keep threads moving and close out the ones that have gone quiet.
 
-| Setting                                                       | What it does                                                                                                            |
-| ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| **Unanswered claimed reminder**                               | If a staff member claims a thread but doesn't reply within this time, they get a nudge. Example: `24h`.                 |
-| **Unclaimed thread reminder**                                 | If a new thread sits in the queue unclaimed for this long, your team is reminded. Example: `6h`.                        |
-| **Auto-close**                                                | When on, threads with no activity are closed automatically.                                                             |
-| **Notification before close**                                 | How long of silence before the member gets a "this will close soon" warning. Example: `24h`.                            |
-| **Auto-close timeframe**                                      | How long of silence before the thread is actually closed. Example: `48h`.                                               |
-| **Allow staff to turn off auto-close for individual threads** | When on, staff can use `/forum autoclose` to keep a thread from being closed due to inactivity.                         |
-| **Notify the team about new threads**                         | Optionally ping your staff roles in a channel whenever a new thread opens. See [Team notification](#team-notification). |
+| Setting                                                       | What it does                                                                                                                                                                                             |
+| ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Unanswered claimed reminder**                               | If a staff member claims a thread but doesn't reply within this time, they get a nudge. Example: `24h`.                                                                                                  |
+| **Unclaimed thread reminder**                                 | If a new thread sits in the queue unclaimed for this long, your team is reminded. Example: `6h`.                                                                                                         |
+| **Auto-close**                                                | When on, threads with no activity are closed automatically.                                                                                                                                              |
+| **Notification before close**                                 | How long of silence before the member gets a "this will close soon" warning. Example: `24h`.                                                                                                             |
+| **Auto-close timeframe**                                      | How long of silence before the thread is actually closed. Example: `48h`.                                                                                                                                |
+| **Allow staff to turn off auto-close for individual threads** | When on, staff can use `/forum autoclose` to keep a thread from being closed due to inactivity.                                                                                                          |
+| **Allow staff to put threads on hold**                        | When on (default), staff can pause a thread's auto-close and reminders with `/forum hold` and continue with `/forum resume`. The messages posted in the thread are editable under [Messages](#messages). |
+| **Notify the team about new threads**                         | Optionally ping your staff roles in a channel whenever a new thread opens. See [Team notification](#team-notification).                                                                                  |
 
 :::tip Time values
 Time fields accept friendly values like `30m`, `6h`, or `48h` (minutes, hours, days).

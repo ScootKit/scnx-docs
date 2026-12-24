@@ -20,7 +20,22 @@ Members are never blocked from reaching your team - the "I still need help" butt
 - "That solved it" / "I still need help" buttons let the member decide what happens next.
 - Custom modal labels, welcome message, and answer wrapper.
 
+## Gatekeeper or channel auto-answer: which one? {#compare}
+
+Both answer from the same [FAQ entries](/docs/support-bot/ai-faq/faq-entries) and both can run at the same time.
+
+|                     | Pre-ticket gatekeeper                                       | [Channel auto-answer](/docs/support-bot/ai-faq/channel-mode) |
+| ------------------- | ----------------------------------------------------------- | ------------------------------------------------------------ |
+| When it runs        | When a member opens a Modmail or Ticket System ticket       | When a member writes in a selected text channel              |
+| Who sees the answer | Only the member who asks (in a DM or a private reply)       | Everyone in the channel                                      |
+| Goal                | Fewer tickets                                               | Faster help in public help channels                          |
+| Pick it if          | Members open tickets for questions your FAQ already answers | Members ask their questions in a help channel first          |
+
 ## Setup {#setup}
+
+:::info You need at least one ticket topic
+The gatekeeper only runs when a ticket is opened with a topic. If you have no [Modmail topics](/docs/support-bot/modmail/ticket-topics) or [Ticket System topics](/docs/support-bot/ticket-system/ticket-topics), tickets open without the AI step. One general topic is enough. The exception is the Modmail option [Use the user's initial message as the question](#modmail-options), which runs before a topic is picked.
+:::
 
 1. In your dashboard, open [**AI FAQ → Settings → Where the AI answers**](https://scnx.app/glink?page=support-system/ai-faq/settings).
 2. Under **Pre-ticket gatekeeper**, switch on **Try AI before opening a modmail ticket**, **Try AI before opening a ticket-system ticket**, or both.
@@ -34,14 +49,16 @@ Members are never blocked from reaching your team - the "I still need help" butt
 
 When a member opens a ticket, here's what they see:
 
-1. A short welcome message in their DMs or in Discord (only if you've set one).
-2. A pop-up asking them to type their question. (Skipped on Modmail if you turned on **Use the user's initial message as the question** - in that case the bot just uses whatever they already typed in their DM.)
-3. A short pause while the bot looks the answer up.
-4. The AI's answer, with two buttons:
+1. A pop-up asking them to type their question. If you set a pre-modal welcome message, only they see it, together with the pop-up.
+   (Skipped on Modmail if you turned on **Use the user's initial message as the question** - in that case the bot just uses whatever they already typed in their DM.)
+2. A short pause while the bot looks the answer up.
+3. The AI's answer, with two buttons:
    - **That solved it, thanks** - the bot sends a friendly closer and no ticket is opened.
    - **I still need help** - the ticket opens like normal, including any form or topic-specific welcome message you've set up.
 
-If the AI can't answer the question - or your server is out of AI credits - the bot says so and either offers a ticket or steps aside, depending on how you've configured the [out-of-credits behavior](/docs/support-bot/ai-faq/credits-and-pricing#out-of-credits-behavior).
+If the bot cannot produce an answer - the AI credits are used up, there are no FAQ entries, the question was rejected or something went wrong - the ticket opens directly. The [out-of-credits setting](/docs/support-bot/ai-faq/credits-and-pricing#out-of-credits-behavior) only affects channel answers.
+
+With **Use the user's initial message as the question**, messages shorter than 8 characters open the ticket without the AI step, and the per-topic choice below does not apply to that first check because no topic has been picked yet.
 
 ## Common scenarios {#scenarios}
 
@@ -60,6 +77,17 @@ If your members usually lead with a clear question in their first DM, turn on **
 ### Letting the form stay the gate
 
 If you already use a required form on a topic to collect structured info up front, you probably don't want the AI to chime in before that form. See [Topics with forms](#form-behavior) below - pick **Don't gate topics that have a form** to keep the form-based flow exactly as it is.
+
+## Why is there no AI step before a ticket opens? {#not-appearing}
+
+The ticket opens straight away, without a question pop-up, when:
+
+- **Enable AI FAQ on this server** is off, or **Try AI before opening a modmail ticket** / **Try AI before opening a ticket-system ticket** is off for the system the member uses.
+- The ticket has no topic, because you have not set up any [ticket topics](#setup).
+- The topic is set to **Never screen (straight to a human)**, or the default is **Don't screen topics by default** and the topic is not set to **Always screen with AI**.
+- The topic has a required form and you picked **Don't gate topics that have a form**.
+
+If the pop-up appears but the ticket then opens without an AI answer, the AI could not produce one: there is no active FAQ entry, the server is out of AI credits, the question was rejected or the AI request failed. Use the **Test chat** on the AI FAQ page to see what the AI does with a question.
 
 ## Modmail-specific options {#modmail-options}
 
@@ -148,8 +176,4 @@ The gatekeeper works best on topics where members ask the same questions over an
 
 :::tip Test before rolling out
 Use the **Test chat** tab on your AI FAQ page to ask the AI test questions and see exactly how it would answer your real members. It uses the same FAQ entries and consumes credits at the same rate as live answers.
-:::
-
-:::tip Enterprise
-The gatekeeper deflects routine questions out of the box. Larger organizations with custom SLAs, dedicated provisioning, or white-glove onboarding can ask about our enterprise tier - see [Enterprise & Docs Sync](/docs/support-bot/ai-faq/enterprise-and-docs-sync) or [contact sales](https://scnx.app/user/support/new?topic=cmp0a46s300e9yxcfspiqvgc0).
 :::

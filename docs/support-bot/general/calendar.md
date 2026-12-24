@@ -173,7 +173,7 @@ Welcome messages, panels, Forum Support messages and Voice Support queue message
 2. Choose your **Country** and, if available, your region.
 3. If your support is open on a holiday, turn off that day in the list. You can also enter a custom name, which your members see instead of the official one.
 
-With **Show in placeholders**, you decide whether holidays appear in the calendar placeholders and in `/calendar`. New holidays are added automatically. The data is provided by [OpenHolidays](https://www.openholidaysapi.org/en/).
+With **Show in placeholders**, you decide whether holidays appear in the calendar placeholders and in `/calendar`. New holidays are added automatically. The data is mostly provided by [OpenHolidays](https://www.openholidaysapi.org/en/). For the USA, Canada, the United Kingdom, Australia, New Zealand, Japan, India, Brazil and Mexico, only nationwide holidays are available.
 
 :::info
 Your support only closes on public holidays while [opening hours](/docs/support-bot/general/opening-hours) are enabled.

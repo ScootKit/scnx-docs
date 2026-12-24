@@ -10,23 +10,22 @@ AI FAQ uses your server's **AI credits** every time the bot generates an answer 
 
 ## Monthly free grant {#monthly-grant}
 
-Each paid plan tier comes with a free monthly grant of AI credits, topped up on the **25th of each month**. Unused credits roll over into the next month - you never lose what you didn't spend.
+Paid plans include a monthly grant of AI credits. On the **25th of each month** your balance is topped up to your plan's amount. If you already have that much or more, nothing is added, so grants do not pile up from month to month. Credits you have are never taken away by the refill.
 
-| Plan tier    | Monthly credits |
-| ------------ | --------------- |
-| STARTER      | 25              |
-| ACTIVE_GUILD | 100             |
-| PRO          | 250             |
-| UNLIMITED    | 300             |
-| PROFESSIONAL | 600             |
+| Plan                  | Balance after the refill |
+| --------------------- | ------------------------ |
+| Our Starter plan      | 25                       |
+| Our Pro plan          | 250                      |
+| Our Unlimited plan    | 300                      |
+| Our Professional plan | 600                      |
 
-If you regularly run out before the monthly refresh, you can top up from the [**Pricing**](https://scnx.app/glink?page=pricing) page in your dashboard.
+If you regularly run out before the monthly refill, you can buy more on the [**Pricing**](https://scnx.app/glink?page=pricing) page in your dashboard.
 
 ## What each answer costs {#per-answer}
 
 Every AI answer charges a small amount of credits. The exact cost depends on what the AI actually had to do:
 
-- **A rejected message** costs **1 credit**. This happens when the AI refused to answer (e.g. abusive content) or the question was filtered out before it ran.
+- **A rejected message** costs **1 credit**. This happens when the AI refused to answer (e.g. abusive content) or the message was too short to be a question.
 - **Small talk or off-topic chatter** costs **3 credits**. This happens when the AI handled a quick "thanks" or "hi" without needing to search your FAQ.
 - **A real FAQ answer** costs **15 credits**. This is the most common case: the AI searched your FAQ entries, found the right one(s), and wrote an answer based on them.
 
@@ -58,7 +57,7 @@ A small community where the AI sees around 30 questions a month, most of which a
 - ~10 real FAQ answers × 15 credits = 150 credits
 - **Total: roughly 200 credits / month**
 
-Easily covered by the **PRO** (250) or **UNLIMITED** (300) monthly grant. **ACTIVE_GUILD** (100) would need a small top-up most months.
+Covered by the monthly grant of our Pro or Unlimited plan.
 
 ### Active support server
 
@@ -68,7 +67,7 @@ A busy support server where the AI handles ~150 questions a month, mostly real F
 - ~120 real FAQ answers × 15 credits = 1,800 credits
 - **Total: roughly 1,900 credits / month**
 
-Well above any plan's monthly grant - you'll be topping up regularly. If you're consistently here, consider talking to us about enterprise volume pricing.
+Well above any plan's monthly grant - you'll be topping up regularly. If you're consistently here, you can ask us about a [custom Enterprise plan](/docs/support-bot/ai-faq/enterprise-and-docs-sync#when).
 
 ### High-traffic server
 
@@ -78,23 +77,21 @@ A larger server with ~500 questions a month, mostly real FAQ lookups.
 - ~400 real FAQ answers × 15 credits = 6,000 credits
 - **Total: roughly 6,300 credits / month**
 
-Well beyond plan grants. Top up regularly, or move to an enterprise plan with volume-priced credits - see [Enterprise & Docs Sync](/docs/support-bot/ai-faq/enterprise-and-docs-sync).
+Well beyond plan grants. Top up regularly, or ask us about a [custom Enterprise plan](/docs/support-bot/ai-faq/enterprise-and-docs-sync#when).
 
 ## Topping up credits {#top-ups}
 
-Credit top-ups are available on the **Pricing** page in your SCNX dashboard. Top-up credits stack on top of your monthly grant and roll over until you use them.
-
-:::tip Enterprise
-Top-up rates are flat per credit. If your server regularly spends well above its monthly grant, volume-rate pricing and fixed monthly budgets are available on enterprise plans - see [Enterprise & Docs Sync](/docs/support-bot/ai-faq/enterprise-and-docs-sync) or [contact sales](https://scnx.app/user/support/new?topic=cmp0a46s300e9yxcfspiqvgc0).
-:::
+Credit top-ups are available on the **Pricing** page in your SCNX dashboard. Bought credits are added to your balance and stay until you use them. As long as your balance is at or above your plan's amount, the monthly refill adds nothing.
 
 ## When credits run out {#out-of-credits-behavior}
 
-When your server's balance hits zero, the AI can't answer anything until you top up. You control what members experience during that window under **Settings → Fallback behavior → When credits run out**:
+When your server's balance hits zero, the AI can't answer anything until the balance is refilled. You control what members see in channels during that time under **Settings → Fallback behavior → When credits run out**:
 
-- **Tell members the server is out of AI credits** (recommended, default) - the bot sends a short note explaining the AI is temporarily unavailable. Keeps the member in the loop and gives staff a visible signal to top up.
-- **Offer to open a ticket instead** - the bot shows a button so the member can still reach staff. They aren't told why.
+- **Tell members the server is out of AI credits** (recommended, default) - the bot posts a short note that the server is out of AI credits and asks staff to top up.
+- **Offer to open a ticket instead** - the bot posts a note that the server is out of AI credits and suggests opening a ticket. The note has no button, so make sure members know where your ticket panel is.
 - **Stay silent (do nothing)** - the bot says nothing at all. Members might think the bot is broken. Only use this if you actively monitor your balance.
+
+This setting does not affect the [pre-ticket gatekeeper](/docs/support-bot/ai-faq/pre-ticket-gatekeeper): without credits, the ticket simply opens.
 
 ## Cutting credit spend {#reducing-spend}
 

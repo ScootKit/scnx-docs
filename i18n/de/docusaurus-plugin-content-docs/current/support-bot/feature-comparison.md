@@ -31,8 +31,19 @@ Der SCNX Support-Bot bietet vier Support-Systeme. Du kannst beliebige Kombinatio
 Die ausführlichen Tabellen unten vergleichen die drei **textbasierten** Systeme im Detail. Der **Sprachsupport** ist ein Live-Sprach-Flow statt eines Text-Ticket-Flows und wird daher in der Übersicht oben sowie in seiner eigenen [Einführung](/de/docs/support-bot/voice-support/intro) behandelt, nicht Zeile für Zeile hier.
 
 :::info AI FAQ
-[AI FAQ](/de/docs/support-bot/ai-faq/intro) ist ein Early-Access-Feature, das sich über Modmail und das Ticket-System legt (Forum-Support hat seine eigenen [eingebauten KI-Antworten](/de/docs/support-bot/forum-support/ai-deflection)). Es nutzt eine vom Team gepflegte Wissensdatenbank, um Fragen zu beantworten und einfache Anfragen abzufangen, bevor ein Ticket geöffnet wird - es ist also kein konkurrierendes System. Siehe die [AI-FAQ-Einführung](/de/docs/support-bot/ai-faq/intro).
+[AI FAQ](/de/docs/support-bot/ai-faq/intro) ist eine Beta-Funktion für alle Server, die sich über Modmail und das Ticket-System legt (Forum-Support hat seine eigenen [eingebauten KI-Antworten](/de/docs/support-bot/forum-support/ai-deflection)). Es nutzt eine vom Team gepflegte Wissensdatenbank, um Fragen zu beantworten und einfache Anfragen abzufangen, bevor ein Ticket geöffnet wird - es ist also kein konkurrierendes System. Siehe die [AI-FAQ-Einführung](/de/docs/support-bot/ai-faq/intro).
 :::
+
+## Welches Support-System soll ich nehmen? {#which-system}
+
+| Deine Situation                                                             | Nimm                                                                     | Warum                                                                               |
+| --------------------------------------------------------------------------- | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
+| Mitglieder haben private Fragen und sollen keinen Kanal suchen müssen       | [Modmail](/de/docs/support-bot/modmail/intro)                            | Sie schreiben deinem Bot eine DM. Dafür müssen Direktnachrichten offen sein         |
+| Du willst einen Kanal pro Anliegen, geöffnet per Knopf oder Menü            | [Ticket-System](/de/docs/support-bot/ticket-system/intro)                | Mitglied und Team schreiben im selben Kanal                                         |
+| Dieselben Fragen kommen immer wieder und andere sollen die Antworten finden | [Forum-Support](/de/docs/support-bot/forum-support/intro) (Early Access) | Die Threads sind öffentlich und durchsuchbar. Nichts für Vertrauliches              |
+| Probleme lassen sich im Gespräch leichter lösen                             | [Voice Support](/de/docs/support-bot/voice-support/intro)                | Mitglieder warten in einer Sprach-Warteschlange und dein Team holt sie ins Gespräch |
+
+Du kannst die Systeme kombinieren, zum Beispiel das Ticket-System für Probleme mit Konten, Forum-Support für Anleitungsfragen und Voice Support zu festen Zeiten. Gegen wiederkehrende Fragen hilft in allen Fällen die [KI FAQ](/de/docs/support-bot/ai-faq/intro).
 
 ## Wie Mitglieder Support starten
 
@@ -41,7 +52,7 @@ Die ausführlichen Tabellen unten vergleichen die drei **textbasierten** Systeme
 | In einem öffentlichen Forum-Kanal posten                  |   ❌    |      ❌       |      ✅       |
 | Tickets per DM erstellen                                  |   ✅    |      ❌       |      ➖       |
 | Tickets in einem Kanal erstellen (Knöpfe/Dropdown)        |   ✅    |      ✅       |      ➖       |
-| Tickets per Slash-Befehl öffnen                           |   ✅    |      ✅       |      ❌       |
+| Tickets per Slash-Befehl öffnen                           |   ❌    |      ✅       |      ❌       |
 | Teammitglieder können Tickets im Namen von Nutzern öffnen |   ✅    |      ✅       |      ❌       |
 | Eigene Willkommensnachricht bei Team-eröffnetem Ticket    |   ✅    |      ❌       |      ❌       |
 
@@ -64,12 +75,12 @@ Die ausführlichen Tabellen unten vergleichen die drei **textbasierten** Systeme
 | Themen / Kategorien                        |   ✅    |      ✅       |      ✅       |
 | Claiming / Zuweisung                       |   ✅    |      ✅       |      ✅       |
 | Beanspruchtes zurück in die Warteschlange  |   ➖    |      ➖       |      ✅       |
-| Halten / pausieren                         |   ✅    |      ✅       |      ❌       |
+| Halten / pausieren                         |   ❌    |      ✅       |      ✅       |
 | Umbenennen                                 |   ✅    |      ✅       |      ➖       |
-| Zusätzliche Mitglieder                     |   ✅    |      ✅       |      ➖       |
-| Geplantes Schließen                        |   ✅    |      ✅       |      ❌       |
-| Schließanfragen (Bestätigung Nutzer/Team)  |   ✅    |      ✅       |      ❌       |
-| Schließgründe (eigene & vordefinierte)     |   ✅    |      ❌       |      ❌       |
+| Zusätzliche Mitglieder                     |   ❌    |      ✅       |      ➖       |
+| Geplantes Schließen                        |   ❌    |      ✅       |      ❌       |
+| Schließanfragen (Bestätigung Nutzer/Team)  |   ❌    |      ✅       |      ❌       |
+| Schließgründe (eigene & vordefinierte)     |   ✅    |      ✅       |      ❌       |
 | Limit: ein Ticket pro Nutzer               |   ✅    |      ✅       |      ✅       |
 | Priorität pro Thema                        |   ❌    |      ❌       |      ✅       |
 | Priorität nach Mitglieder-Rolle            |   ❌    |      ❌       |      ✅       |

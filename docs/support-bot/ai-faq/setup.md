@@ -11,8 +11,8 @@ Setting up AI FAQ takes about 10 minutes. Here's the order to do things in.
 
 ## Before you start {#prerequisites}
 
-- AI FAQ must be unlocked for your server. If you don't see the AI FAQ section in your dashboard, you're not in the beta yet - reach out via the [contact form](https://scnx.app/user/support/new?topic=cmp0a46s300e9yxcfspiqvgc0).
-- Your Support Bot must be running v3 or newer. Older builds don't include AI FAQ.
+- Your Support Bot is set up and running, and Modmail or the Ticket System is configured.
+- For the pre-ticket gatekeeper you need at least one **ticket topic** ([Modmail](/docs/support-bot/modmail/ticket-topics) or [Ticket System](/docs/support-bot/ticket-system/ticket-topics)). Without topics, tickets open without the AI step.
 - The bot uses AI credits whenever it answers a question or when you save a new FAQ entry. Skim [Credits and pricing](/docs/support-bot/ai-faq/credits-and-pricing) so there are no surprises.
 
 ## Recommended order {#recommended-order}
@@ -33,7 +33,7 @@ The fastest way to get something useful running, without over-spending credits w
 
 ### 1. Open the AI FAQ section
 
-In your SCNX dashboard, find **AI FAQ** in the Support Bot menu.
+In your SCNX dashboard, find the **AI Support** section in the sidebar.
 
 ### 2. Turn on the master switch
 
@@ -56,7 +56,7 @@ You can run both at the same time, or just one.
 
 ### 5. Customize the messages (optional)
 
-The bot ships with friendly defaults for the loading reply, the answer wrapper, the gatekeeper modal, and the "you're out of credits" message. If you want to change the wording or the embed style, see [Messages and templates](/docs/support-bot/ai-faq/messages-and-templates).
+The bot ships with friendly defaults for the loading reply, the answer wrapper, and the gatekeeper modal. If you want to change the wording or the embed style, see [Messages and templates](/docs/support-bot/ai-faq/messages-and-templates).
 
 ### 6. Save and reload the bot
 
@@ -72,9 +72,7 @@ If indexing fails (usually a transient hiccup with the AI provider), the bot ret
 We recommend starting with 5-10 well-written FAQ entries and turning the pre-ticket gatekeeper on for one or two topics first. Once you see what kinds of questions the AI handles well on your server, you can write more entries and switch on channel auto-answer.
 :::
 
-:::tip Enterprise
-Hand-writing entries is the right place to start. If you already maintain documentation in GitHub, Notion, or Confluence, scheduled ingestion is available on enterprise plans so you don't have to copy content over by hand - see [Enterprise & Docs Sync](/docs/support-bot/ai-faq/enterprise-and-docs-sync) or [contact sales](https://scnx.app/user/support/new?topic=cmp0a46s300e9yxcfspiqvgc0).
-:::
+There is no automatic sync with external documentation. If you already have Markdown files, use [Bulk import](/docs/support-bot/ai-faq/faq-entries#bulk-import). See [Can the AI FAQ sync my documentation?](/docs/support-bot/ai-faq/enterprise-and-docs-sync#docs-sync)
 
 ## Turning AI FAQ off {#disabling}
 

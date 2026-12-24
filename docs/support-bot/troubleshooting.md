@@ -26,6 +26,28 @@ sidebar_label: "Troubleshooting"
 - Check that the bot has the "Send Messages" and "Embed Links" permissions in the relevant channels.
 - If using ticket categories, make sure the bot has permission to manage channels in the category.
 
+### The dashboard says a feature runs with limited features {#limited-features}
+
+Your bot was started without **Server Members Intent** or **Message Content Intent**. Open your application in the [Discord Developer Portal](https://discord.com/developers/applications), go to **Bot → Privileged Gateway Intents**, switch both on, save and restart the bot. Very large servers need Discord's approval for these intents first. Until then, for example, staff reply to Modmail with `/modmail reply`.
+
+## Error messages members and staff see {#member-messages}
+
+These are the default texts of the Support Bot. If you changed your messages or messages were set up in another language, yours may differ.
+
+| Message                                                                                                                       | Why it appears                                                                                               | What to do                                                                                                                                                                      |
+| ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| "❌ You already have one ticket open"                                                                                         | **Only allow one ticket per user in total** or a per-topic open ticket limit is reached in the Ticket System | Continue in the open ticket or close it, or change the limit                                                                                                                    |
+| "📆 We're closed"                                                                                                             | Your [opening hours](/docs/support-bot/general/opening-hours) or a calendar entry close support right now    | See [Why does the bot say support is closed?](/docs/support-bot/general/opening-hours#wrongly-closed)                                                                           |
+| "You are missing required roles to open a ticket in this topic."                                                              | The ticket topic is limited to certain roles                                                                 | Give the member a role, or change the topic's roles                                                                                                                             |
+| "Sorry, but we could not create a ticket for you. Please enable your DMs for this server"                                     | The member blocks direct messages from server members                                                        | The member enables **Allow direct messages from server members** in the server's privacy settings                                                                               |
+| "You are not currently a member of ... and can not message this bot"                                                          | Someone who is not on your server wrote to Modmail                                                           | Turn on **Allow messages from users that are not on your server** if you want this                                                                                              |
+| "Sorry, but you got blocklisted from contacting us via this method."                                                          | The member is on the [blocklist](/docs/support-bot/modmail/basics#blocklist)                                 | Remove them from the blocklist if it was a mistake                                                                                                                              |
+| "I'm missing permissions to create your ticket channel."                                                                      | The bot lacks permissions in the ticket category                                                             | In that category, grant View Channel, Manage Channels, Manage Permissions, Send Messages, Read Message History, Attach Files and Embed Links, and remove any timeout on the bot |
+| "Unable to create channel. The bot might not have enough permissions or the server has reached the 500 server channel limit." | Missing permissions, or your server is full                                                                  | Check permissions, or [delete](/docs/support-bot/general/ticket-deletion) or archive channels you no longer need                                                                |
+| "This topic requires you to fill out a form before opening a ticket, but the form is missing or has been deleted."            | The topic requires a form that no longer exists                                                              | Select an existing form on the topic, or turn off **Require form-submission before open**                                                                                       |
+| "Sorry, but you are not assigned to this ticket."                                                                             | Another staff member has claimed this Modmail ticket                                                         | Ask them, take over the assignment, or write an internal note starting with `!`                                                                                                 |
+| "Could not send message to user."                                                                                             | The member blocked the bot or closed their DMs, or your message template is broken                           | Ask the member to open their DMs, and check the message template                                                                                                                |
+
 ## Modmail issues {#modmail}
 
 ### Users cannot open tickets via DM {#dm-tickets-not-working}
@@ -34,7 +56,7 @@ sidebar_label: "Troubleshooting"
 - Check that maintenance mode is not enabled.
 - Ensure the user is not on the [blocklist](/docs/support-bot/modmail/basics#blocklist).
 - Make sure the user shares a server with the bot and has DMs enabled.
-- If [opening hours](/docs/support-bot/general/opening-hours) are configured and "completely disable message processing outside opening hours" is enabled, tickets cannot be created outside your opening hours.
+- If [opening hours](/docs/support-bot/general/opening-hours) are configured and **While support is closed** is set to **Process nothing**, tickets cannot be created while you are closed.
 
 ### Ticket channels are not being created {#no-ticket-channels}
 
@@ -43,6 +65,8 @@ sidebar_label: "Troubleshooting"
 
 ### Messages are not being relayed {#messages-not-relayed}
 
+- If **Only send replies with a prefix (notes by default)** is on, messages without one of your reply prefixes stay internal notes and never reach the user.
+- Messages that start with `!` are internal notes too.
 - Check that the ticket channel still exists and the bot has permission to send messages in it.
 - Make sure maintenance mode is not enabled.
 - Verify that the user has not been blocked.
@@ -54,7 +78,7 @@ sidebar_label: "Troubleshooting"
 - Verify that the Ticket System is [enabled](/docs/support-bot/ticket-system/configuration#main-configuration-configuration) in your dashboard.
 - Check that maintenance mode is not enabled.
 - Ensure the user is not on the blocklist.
-- If "Allow only one ticket per user" is enabled, the user may already have an open ticket.
+- If **Only allow one ticket per user in total** is enabled, the user may already have an open ticket.
 - If ticket topics with required roles are configured, verify the user has the necessary roles.
 - If [opening hours](/docs/support-bot/general/opening-hours) are configured, check whether the support bot is currently closed.
 
@@ -79,8 +103,8 @@ sidebar_label: "Troubleshooting"
 
 ### Voice Support is stuck offline {#voice-support-offline}
 
-- Check the **State mode**. In `staff-presence` mode, Voice Support is closed until at least one staff member joins a channel in the support category. In `opening-hours` mode, it's closed outside your configured [opening hours](/docs/support-bot/general/opening-hours).
-- Make sure a member of a [staff role](/docs/support-bot/voice-support/configuration#main-configuration-configuration) is connected to a voice channel **inside the support category** (not the queue channel itself).
+- By default, Voice Support is closed until at least one staff member is connected to a support voice channel. If **Use opening hours instead of staff presence** (section **Hours & Closed State**) is on, it follows your [opening hours](/docs/support-bot/general/opening-hours) instead.
+- In the default mode, make sure a member of a [staff role](/docs/support-bot/voice-support/configuration#main-configuration-configuration) is connected to a voice channel **inside the support category** (not the queue channel itself).
 - If you just toggled Voice Support on, give the dashboard embed up to 60 seconds to re-render - the status ticker runs once a minute.
 
 ### Users aren't getting position DMs {#no-position-dms}
@@ -148,8 +172,8 @@ sidebar_label: "Troubleshooting"
 
 ### The AI FAQ section isn't in my dashboard {#ai-faq-missing}
 
-- AI FAQ is an early-access beta. If you don't see the section, your server isn't in the beta yet - request access via the [contact form](https://scnx.app/user/support/new?topic=cmp0a46s300e9yxcfspiqvgc0).
-- Your Support Bot must be running v3 or newer - older builds don't include AI FAQ.
+- AI FAQ is open to every server. You find it in the dashboard sidebar under **AI Support**.
+- Your Support Bot needs to be set up, with Modmail or the Ticket System configured.
 
 ### The AI isn't answering questions {#ai-not-answering}
 
@@ -157,6 +181,8 @@ sidebar_label: "Troubleshooting"
 - The master switch alone does nothing - you also have to tell it **where** to answer. Enable [channel auto-answer](/docs/support-bot/ai-faq/channel-mode) and/or the [pre-ticket gatekeeper](/docs/support-bot/ai-faq/pre-ticket-gatekeeper).
 - The AI answers from your knowledge base. If you haven't written any [FAQ entries](/docs/support-bot/ai-faq/faq-entries) yet, it has nothing to answer from.
 - Make sure you have AI credits left (see below).
+- For channel answers, the bot needs the **Message Content Intent**.
+- Before tickets, the AI only steps in if the ticket is opened with a [ticket topic](/docs/support-bot/ai-faq/pre-ticket-gatekeeper#setup).
 
 ### The AI suddenly stopped answering {#ai-out-of-credits}
 

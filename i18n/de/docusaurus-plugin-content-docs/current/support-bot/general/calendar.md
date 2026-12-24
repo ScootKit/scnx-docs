@@ -173,7 +173,7 @@ Willkommensnachrichten, Panels, Nachrichten im Forum-Support und Warteschlangen-
 2. Wähle dein **Land** und, falls verfügbar, deine Region aus.
 3. Wenn dein Support an einem Feiertag geöffnet ist, schalte diesen Tag in der Liste aus. Du kannst auch einen eigenen Namen eingeben, den deine Mitglieder statt des offiziellen Namens sehen.
 
-Mit **In Platzhaltern anzeigen** legst du fest, ob Feiertage in den Kalender-Platzhaltern und in `/calendar` erscheinen. Neue Feiertage werden automatisch hinzugefügt. Die Daten stammen von [OpenHolidays](https://www.openholidaysapi.org/en/).
+Mit **In Platzhaltern anzeigen** legst du fest, ob Feiertage in den Kalender-Platzhaltern und in `/calendar` erscheinen. Neue Feiertage werden automatisch hinzugefügt. Die Daten stammen größtenteils von [OpenHolidays](https://www.openholidaysapi.org/en/). Für die USA, Kanada, das Vereinigte Königreich, Australien, Neuseeland, Japan, Indien, Brasilien und Mexiko gibt es nur landesweite Feiertage.
 
 :::info
 Dein Support schließt an Feiertagen nur, solange [Öffnungszeiten](/de/docs/support-bot/general/opening-hours) aktiviert sind.

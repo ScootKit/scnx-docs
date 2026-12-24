@@ -71,7 +71,7 @@ Sollte ein Befehl im Ticket-Kanal nicht angezeigt werden, besitzt du entweder ke
 
 ### Blockierungsliste {#blocklist}
 
-Mithilfe der Blockierungsliste kannst du Nutzer vom gesamten Support-Bot sperren lassen. Diese Sperre gilt daher sowohl für das Ticket- als auch für das Modmail-System (falls verwendet).
+Mithilfe der Blockierungsliste kannst du Nutzer vom gesamten Support-Bot sperren lassen. Diese Sperre gilt für alle Support-Systeme.
 
 Wenn du einen Nutzer sperren möchtest, verwende den Befehl [`/blocklist add`](#use-commands) und wähle den entsprechenden Nutzer - optional kannst du den Grund und die Dauer der Sperre angeben.
 Solltest du einen Nutzer aus der Blockierungsliste entfernen wollen, verwende den Befehl [`/blocklist remove`](#use-commands).

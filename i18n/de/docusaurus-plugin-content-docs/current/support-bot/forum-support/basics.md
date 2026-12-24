@@ -29,10 +29,10 @@ Füge deinem Forum-Kanal in Discord ein paar **Tags** hinzu (z. B. "Frage", "Bug
 
 Lege auf der Seite [Konfiguration](/de/docs/support-bot/forum-support/configuration) Folgendes fest:
 
-- Einen **Team-Panel-Kanal** - ein Textkanal, in dem dein Team Threads übernimmt.
+- Einen **Team-Panel-Kanal** - ein Textkanal, den nur dein Team sieht und in dem es Threads übernimmt. Empfohlen: Lässt du ihn leer, wird das Panel direkt im Forum-Kanal gepostet.
 - Eine oder mehrere **Team-Rollen** - wer Threads beanspruchen und beantworten darf.
 
-Das ist das Minimum. Alles andere (KI-Antworten, Auto-Close, Wartezeit-Schätzungen, Feedback, Log-Kanal, Schließ-DM) ist optional und in der [Konfigurationsanleitung](/de/docs/support-bot/forum-support/configuration) beschrieben.
+Pflicht sind nur die Team-Rollen. Alles andere (KI-Antworten, Auto-Close, Wartezeit-Schätzungen, Feedback, Log-Kanal, Schließ-DM) ist optional und in der [Konfigurationsanleitung](/de/docs/support-bot/forum-support/configuration) beschrieben.
 
 ## 4. Einschalten {#enable}
 

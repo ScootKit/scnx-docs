@@ -11,8 +11,8 @@ Die Einrichtung von AI FAQ dauert etwa 10 Minuten. Hier ist die empfohlene Reihe
 
 ## Bevor du beginnst {#prerequisites}
 
-- AI FAQ muss für deinen Server freigeschaltet sein. Wenn du den Bereich AI FAQ in deinem Dashboard nicht siehst, bist du noch nicht in der Beta - melde dich über das [Kontaktformular](https://scnx.app/user/support/new?topic=cmp0a46s300e9yxcfspiqvgc0).
-- Dein Support-Bot muss in Version 3 oder neuer laufen. Ältere Versionen enthalten AI FAQ nicht.
+- Dein Support-Bot ist eingerichtet und läuft, und Modmail oder das Ticket-System ist konfiguriert.
+- Für den Pre-Ticket-Gatekeeper brauchst du mindestens ein **Ticket-Thema** ([Modmail](/de/docs/support-bot/modmail/ticket-topics) oder [Ticket-System](/de/docs/support-bot/ticket-system/ticket-topics)). Ohne Themen werden Tickets ohne den KI-Schritt geöffnet.
 - Der Bot verbraucht AI-Credits, wenn er eine Frage beantwortet oder du einen neuen FAQ-Eintrag speicherst. Wirf einen Blick auf [Credits und Preise](/de/docs/support-bot/ai-faq/credits-and-pricing), damit es keine Überraschungen gibt.
 
 ## Empfohlene Reihenfolge {#recommended-order}
@@ -33,7 +33,7 @@ So bekommst du am schnellsten etwas Nützliches zum Laufen, ohne beim Feinabstim
 
 ### 1. Öffne den Bereich AI FAQ
 
-Finde in deinem SCNX-Dashboard im Menü des Support-Bots den Punkt **KI-FAQ**.
+Finde in deinem SCNX-Dashboard in der Seitenleiste den Bereich **KI-Support**.
 
 ### 2. Aktiviere den Hauptschalter
 
@@ -56,7 +56,7 @@ Du kannst beide gleichzeitig nutzen oder nur eine.
 
 ### 5. Passe die Nachrichten an (optional)
 
-Der Bot bringt freundliche Standardtexte für die Lade-Antwort, den Antwort-Rahmen, das Gatekeeper-Modal und die Nachricht "Credits aufgebraucht" mit. Wenn du den Wortlaut oder den Embed-Stil ändern möchtest, siehe [Nachrichten und Vorlagen](/de/docs/support-bot/ai-faq/messages-and-templates).
+Der Bot bringt freundliche Standardtexte für die Lade-Antwort, den Antwort-Rahmen, und das Gatekeeper-Modal mit. Wenn du den Wortlaut oder den Embed-Stil ändern möchtest, siehe [Nachrichten und Vorlagen](/de/docs/support-bot/ai-faq/messages-and-templates).
 
 ### 6. Speichern und Bot neu laden
 
@@ -72,9 +72,7 @@ Schlägt die Indexierung fehl (meist wegen eines vorübergehenden Problems beim 
 Wir empfehlen, mit 5-10 gut geschriebenen FAQ-Einträgen zu starten und den Pre-Ticket-Gatekeeper zunächst für ein oder zwei Themen zu aktivieren. Sobald du siehst, welche Fragen die KI auf deinem Server gut beantwortet, kannst du mehr Einträge schreiben und die Kanal-Auto-Antwort aktivieren.
 :::
 
-:::tip Enterprise
-Einträge von Hand zu schreiben ist der richtige Einstieg. Wenn du bereits Dokumentation in GitHub, Notion oder Confluence pflegst, ist in Enterprise-Plänen ein geplanter Import verfügbar, damit du Inhalte nicht manuell kopieren musst - siehe [Enterprise & Docs Sync](/de/docs/support-bot/ai-faq/enterprise-and-docs-sync) oder [kontaktiere den Vertrieb](https://scnx.app/user/support/new?topic=cmp0a46s300e9yxcfspiqvgc0).
-:::
+Eine automatische Synchronisierung mit externer Dokumentation gibt es nicht. Hast du schon Markdown-Dateien, nutze den [Massenimport](/de/docs/support-bot/ai-faq/faq-entries#bulk-import). Mehr dazu: [Kann die AI FAQ meine Dokumentation synchronisieren?](/de/docs/support-bot/ai-faq/enterprise-and-docs-sync#docs-sync)
 
 ## AI FAQ deaktivieren {#disabling}
 

@@ -18,6 +18,8 @@ Das Modmail-System vom SCNX Support-Bot ermöglicht Nutzern, Support-Tickets zu 
 Um dir einen besseren Überblick zu bieten, haben wir die einzelnen Funktionen in diesem Artikel in verschiedene Sektionen unterteilt.
 Des Weiteren findest du alle Funktionen natürlich noch einmal ausführlich in den jeweiligen Dokumentationsseiten.
 
+Dafür müssen Mitglieder Direktnachrichten von deinem Server erlauben. Sollen sie lieber per Knopf ein Ticket öffnen und in einem Kanal schreiben, nimm das Ticket-System, siehe [Welches Support-System soll ich nehmen?](/de/docs/support-bot/feature-comparison#which-system)
+
 ## Hauptfunktionen {#key-features}
 
 - **DM-basierte Tickets**: Nutzer erstellen Tickets einfach durch Nachricht an den Bot - keine Knöpfe oder Befehle nötig.
@@ -29,7 +31,7 @@ Des Weiteren findest du alle Funktionen natürlich noch einmal ausführlich in d
 - **Formulare**: Erfasse strukturierte Informationen von Nutzern mithilfe eigener Formulare.
 - **Automatisches Schließen**: Schließe inaktive Tickets automatisch, um deine Ticket-Liste übersichtlich zu halten.
 - **Support-Feedback**: Erfasse Bewertungen und Feedback von Nutzern nach dem Schließen von Tickets.
-- **Und vieles mehr**: Öffnungszeiten, Ticket-Pausierung, zusätzliche Mitglieder, Statistik-Kanäle und mehr.
+- **Und vieles mehr**: Öffnungszeiten, Ticket-Erinnerungen, Statistik-Kanäle und mehr.
 
 ## Erste Schritte {#getting-started}
 

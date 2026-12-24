@@ -1,7 +1,7 @@
 ---
 sidebar_position: 4
-title: "Support-Bot-Formulare: Fragen und Befehle"
-description: Erstelle eigene Formulare und Modal-Dialoge für deine Discord-Support-Tickets  - sammle strukturierte Informationen von Nutzern vor oder während eines Tickets.
+title: "Support-Bot-Formulare: Ticket-Fragen, Dropdowns, Datei-Upload"
+description: Frag Mitglieder vor oder während eines Discord-Support-Tickets mit Formularen ab, inklusive Textfeldern, Dropdowns, Checkboxen und Datei-Upload.
 sidebar_label: "Formulare"
 ---
 
@@ -28,9 +28,9 @@ sidebar_label: "Formulare"
 
 <SlashCommandExplanation />
 
-| Befehl                         | Beschreibung                                     |
-| ------------------------------ | ------------------------------------------------ |
-| `/ticket form form:<FormName>` | Sendet ein Formular in das entsprechende Ticket. |
+| Befehl                                                             | Beschreibung                                     |
+| ------------------------------------------------------------------ | ------------------------------------------------ |
+| `/ticket form form:<FormName>`<br/>`/modmail form form:<FormName>` | Sendet ein Formular in das entsprechende Ticket. |
 
 ## Konfiguration {#configuration}
 
@@ -55,11 +55,43 @@ sidebar_label: "Formulare"
 
 ### Formular-Fragen verwalten {#manage-forms-questions}
 
-| Feld                       | Beschreibung                                                                                                  |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| Label                      | Dieser Text wird als Titel deiner Frage angezeigt.                                                            |
-| Feld-Typ                   | Je nach Auswahl hat der Nutzer ein kleines oder großes Feld (erlaubt Umbrüche) für die Eingabe zur Verfügung. |
-| Platzhalter                | Dieser Text wird als Platzhalter im Eingabe-Feld verwendet.                                                   |
-| Ist dieses Feld notwendig? | Wenn aktiviert, muss der Nutzer dieses Feld ausfüllen.                                                        |
-| Minimale Eingabelänge      | Diese Anzahl an Zeichen muss der Nutzer mindestens eingeben, um den Dialog absenden zu können.                |
-| Maximale Eingabelänge      | Diese Anzahl an Zeichen darf der Nutzer maximal eingeben, um den Dialog absenden zu können.                   |
+| Feld                       | Beschreibung                                                                                   |
+| -------------------------- | ---------------------------------------------------------------------------------------------- |
+| Label                      | Dieser Text wird als Titel deiner Frage angezeigt.                                             |
+| Feld-Typ                   | Was das Mitglied ausfüllt, siehe [Feldtypen](#question-types).                                 |
+| Platzhalter                | Dieser Text wird als Platzhalter im Eingabe-Feld verwendet.                                    |
+| Ist dieses Feld notwendig? | Wenn aktiviert, muss der Nutzer dieses Feld ausfüllen.                                         |
+| Minimale Eingabelänge      | Diese Anzahl an Zeichen muss der Nutzer mindestens eingeben, um den Dialog absenden zu können. |
+| Maximale Eingabelänge      | Diese Anzahl an Zeichen darf der Nutzer maximal eingeben, um den Dialog absenden zu können.    |
+
+## Welche Feldtypen kann ein Formular haben? {#question-types}
+
+| Feldtyp                                                    | Wofür                                                          | Grenzen                                |
+| ---------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------- |
+| Texteingabe                                                | Kurze Antworten oder längere Beschreibungen                    |                                        |
+| Dropdown                                                   | Auswahl aus deiner eigenen Liste, etwa ein Produkt             | Bis zu 25 Optionen                     |
+| Optionsfeld-Gruppe                                         | Genau eine Auswahl, direkt im Formular sichtbar                | Bis zu 10 Optionen                     |
+| Checkbox-Gruppe                                            | Mehrere Auswahlen                                              | Bis zu 10 Optionen                     |
+| Checkbox                                                   | Ein einfaches Ja oder Nein, etwa "Ich habe die Regeln gelesen" | Kann nicht als Pflicht markiert werden |
+| Nutzer-, Rollen-, Kanal- oder "Nutzer oder Rollen"-Auswahl | Jemanden oder etwas auf deinem Server auswählen                | Siehe Hinweis unten                    |
+| Datei-Upload                                               | Screenshots, Rechnungen oder Logdateien                        | Bis zu 10 Dateien pro Feld             |
+| Textanzeige                                                | Eine Erklärung zwischen deinen Fragen, ohne Antwort            |                                        |
+
+Ein Formular kann bis zu fünf Felder haben, Textanzeigen mitgezählt. Das ist eine Grenze von Discord. Brauchst du mehr, sende mit `/ticket form` oder `/modmail form` ein zweites Formular ins Ticket.
+
+In einer Modmail-DM gibt es keinen Server zum Auswählen, deshalb erscheinen Nutzer-, Rollen- und Kanal-Auswahl dort als einfaches Textfeld.
+
+## Beispiel: ein Formular für Fehlerberichte {#example}
+
+1. Lege auf der Seite [Formulare](https://scnx.app/glink?page=support-system/forms) ein Formular `Fehlerbericht` an.
+2. Füge ein **Dropdown** "Wo tritt der Fehler auf?" mit den Optionen `Spiel`, `Website` und `Discord` hinzu und mache es zur Pflicht.
+3. Füge eine **Texteingabe** "Was ist passiert?" hinzu (langes Feld, Pflicht).
+4. Füge einen **Datei-Upload** "Screenshot" hinzu (keine Pflicht).
+5. Wähle das Formular in deinem [Ticket-Thema](/de/docs/support-bot/ticket-system/ticket-topics) für Fehler aus und aktiviere **Absendung eines Formulars vor Öffnen verlangen**, damit Mitglieder es beim Öffnen des Tickets ausfüllen.
+6. Speichere und lade deinen Bot neu.
+
+## Warum erscheint das Formular nicht? {#form-not-appearing}
+
+- **Das Thema verlangt es nicht:** Beim Öffnen eines Tickets erscheint ein Formular nur, wenn im Thema das Formular ausgewählt **und** **Absendung eines Formulars vor Öffnen verlangen** aktiviert ist. Sonst sendest du es mit `/ticket form` oder `/modmail form`.
+- **Ein Feld fehlt:** Ein Dropdown, eine Optionsfeld- oder Checkbox-Gruppe ohne Optionen wird weggelassen, ebenso alles nach dem fünften Feld.
+- **Änderungen sind nicht zu sehen:** Speichere und lade deinen Bot neu.
