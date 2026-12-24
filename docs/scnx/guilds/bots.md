@@ -269,6 +269,16 @@ server, please first [add your server to SCNX](/docs/setup) and then [set up the
    Click "Invite the bot" there. If you only see "See how to fix this", click it and then "Invite the bot" on the page that opens.
 3. Discord opens in a new tab. Select your server and confirm. The notice disappears on its own once the bot has joined.
 
+## Get notified when your bot goes offline {#notifications}
+
+SCNX can alert you when your Custom Bot or Support Bot goes down. On the bot's dashboard, click "Change" next to "Notifications" in the status panel, add a channel, switch on "Enable failure notifications" and save.
+
+- **Where alerts can go:** Discord webhook, email, Telegram, ntfy and the bell in the dashboard. Pushover needs our Professional plan.
+- **What you can be told about:** "Bot went down", "Bot recovered" and "Plan expired".
+- Some channels only start once the recipient has confirmed them.
+
+If the page says "Not available on this host", your bot doesn't run on our latest hosting generation yet, so alerts can't be set up for it.
+
 ## Sharing Logs {#sharing-logs}
 
 Before we start, a quick explanation about Logs and why you might get asked to share them. Each bot is its own process
@@ -278,7 +288,7 @@ problems and offer your solutions - or if they are bugs in the bot themselves - 
 
 :::info
 Sharing your logs is a "one-time-capture" of them - they won't get updated as your bot writes new lines. Shared logs
-expire after 7 days. Logs don't usually contain any sensitive information, but please check them before
+expire after 48 hours. Logs don't usually contain any sensitive information, but please check them before
 publishing logs publicly.
 :::
 
@@ -309,7 +319,7 @@ harmful actions.
 
 :::caution
 
-- You need to be the owner of the server to change the Bot-Token.
+- Only the server owner and [co-owners](/docs/scnx/guilds/trusted-admins#permissions) can change the Bot-Token.
 - Changing your bot's token will **not solve any issues** you are experiencing. Please use
   the [troubleshooting guide](#troubleshooting) to diagnose and fix them like the Pro you are :wink:
 - If you want to change the username or profile picture of your bot, follow [this guide](#change-profile).
@@ -344,7 +354,7 @@ Leveling-Stats, or Ticket-Data).
 
 :::caution
 
-- You need to be the owner of the server to delete a bot.
+- Only the server owner and [co-owners](/docs/scnx/guilds/trusted-admins#permissions) can delete a bot.
 - Deleting your bot will, most likely, **not solve any issues** you are experiencing. Please use
   the [troubleshooting guide](#troubleshooting) to diagnose and fix them like the Pro you are :wink:
 - If you want to change the username or profile picture of your bot, follow [this guide](#change-profile).
@@ -365,3 +375,11 @@ To permanently delete your bot, please follow these instructions:
    server has [backups](/docs/scnx/guilds/backups) that only this bot can open, the dialog warns you. Export them first if
    you want to keep them.
 6. A progress page shows the deletion. It runs in the background, so you don't need to keep it open.
+
+### Does deleting the bot cancel my subscription? {#delete-bot-subscription}
+
+No. Plans belong to your server, not to the bot, so your subscription keeps running and you keep being charged. To stop paying, [cancel the subscription](/docs/scnx/account-and-billing/faq#manage-subscription) on your [payment page](https://scnx.app/user/payments).
+
+### Is my data deleted when I kick the bot from my server? {#kick-bot}
+
+No. Kicking the bot only removes it from Discord. Your configuration and stored data stay, and the dashboard shows "Your bot was removed from your server" until you invite it again. To delete the data, delete the bot as described above, or [remove your server from SCNX](/docs/scnx/guilds/faq#deletion). Neither kicking nor deleting the bot cancels a subscription.

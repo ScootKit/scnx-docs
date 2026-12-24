@@ -237,12 +237,22 @@ Dein Bot **wird nicht auf anderen Servern funktionieren**, als auf dem Server, f
    Klicke dort auf "Lade den Bot ein". Wenn du nur "So behebst du das" siehst, klicke darauf und dann auf der folgenden Seite auf "Lade den Bot ein".
 3. Discord öffnet sich in einem neuen Tab. Wähle deinen Server aus und bestätige. Der Hinweis verschwindet von selbst, sobald der Bot auf dem Server ist.
 
+## Benachrichtigung, wenn dein Bot offline geht {#notifications}
+
+SCNX kann dich informieren, wenn dein Eigener Bot oder Support-Bot ausfällt. Klicke im Dashboard des Bots im Status-Bereich neben "Benachrichtigungen" auf "Wechseln", füge einen Kanal hinzu, schalte "Ausfall-Benachrichtigungen aktivieren" ein und speichere.
+
+- **Wohin die Meldung gehen kann:** Discord-Webhook, E-Mail, Telegram, ntfy und die Glocke im Dashboard. Für Pushover brauchst du unseren Professional-Plan.
+- **Worüber du informiert wirst:** "Bot ausgefallen", "Bot wiederhergestellt" und "Tarif abgelaufen".
+- Manche Kanäle funktionieren erst, wenn der Empfänger sie bestätigt hat.
+
+Steht auf der Seite "Auf diesem Host nicht verfügbar", läuft dein Bot noch nicht auf unserer neuesten Hosting-Generation. Dann lassen sich keine Benachrichtigungen einrichten.
+
 ## Logs teilen {#sharing-logs}
 
 Bevor wir loslegen, eine kurze Erklärung darüber, was Logs überhaupt sind und warum du sie teilen solltest. Jeder Bot hat seinen eigenen Prozess auf SCNX, der auf einem echten, physischen Server verwaltet wird. Während dein Bot läuft, produziert dieser Prozess solche Log-Datein. In diesen Datein dokumentiert dein Bot, alles, was was er macht und schreibt den Grund für Fehlern auf. Unser Team benötigt diese Logs. um eventuelle Probleme zu diagnostizieren und dir eine Lösung anzubieten - oder um, wenn es Fehler direkt am Bot, ist - diese zu beheben.
 
 :::info
-Bot Logs zu teilen, ist eine „Einmalige Erfassung" davon - geteilte Logs werden nicht aktualisiert, wenn dein Bot etwas Neues dokumentiert. Geteilte Logs laufen nach 7 Tagen ab. Logs beinhalten meist keine privaten Informationen, aber bitte schaue trotzdem darüber, bevor du sie veröffentlichst.
+Bot Logs zu teilen, ist eine „Einmalige Erfassung" davon - geteilte Logs werden nicht aktualisiert, wenn dein Bot etwas Neues dokumentiert. Geteilte Logs laufen nach 48 Stunden ab. Logs beinhalten meist keine privaten Informationen, aber bitte schaue trotzdem darüber, bevor du sie veröffentlichst.
 :::
 
 :::caution
@@ -267,7 +277,7 @@ Du kannst deinen Bot Token **nur** in deinem Bot Dashboard ändern. Sende **niem
 
 :::caution
 
-- Du musst der Besitzer des Servers sein, um den Bot-Token zu ändern.
+- Nur der Server-Owner und [Co-Owner](/docs/scnx/guilds/trusted-admins#permissions) können den Bot-Token ändern.
 - Das Ändern deines Bot Tokens wird **keine Probleme lösen**. Bitte nutze die [Anleitung zur Fehlerbehebung](#troubleshooting), um Fehler zu erkennen und zu beheben.
 - Wenn du den Namen oder das Profilbild deines Bots ändern willst, folge [dieser Anleitung](#change-profile).
 - Das Wechseln des Bot-Tokens kann neue Fehler produzieren. Vermeide deswegen bitte das Wechseln des Tokens.
@@ -298,7 +308,7 @@ Wenn du deinen Bot löschst, wird dies nicht nur für immer die Bot Konfiguratio
 
 :::caution
 
-- Du musst der Inhaber des Servers sein, um den Bot zu löschen.
+- Nur der Server-Owner und [Co-Owner](/docs/scnx/guilds/trusted-admins#permissions) können den Bot löschen.
 - Löschen des Bots wird höchstwahrscheinlich **keine Probleme lösen**. Bitte nutze die [Anleitung zur Fehlerbehebung](#troubleshooting), um Fehler zu diagnostizieren und zu beheben.
 - Wenn du den Nutzernamen oder das Profilbild deines Bots ändern willst, folge [dieser Anleitung](#change-profile).
 
@@ -315,3 +325,11 @@ Um deinen Bot (für immer) zu löschen, folge dieser Anleitung:
 4. Falls gefragt, klicke auf "Mit Discord bestätigen". Du wirst ab- und wieder angemeldet, damit klar ist, dass du noch Zugriff auf den Server hast.
 5. Wähle optional einen Grund, gib zur Bestätigung den Namen deines Servers ein und klicke auf "Anfrage zum Löschen des Bots einleiten". Hat dein Server [Backups](/docs/scnx/guilds/backups), die nur dieser Bot öffnen kann, warnt dich das Fenster. Exportiere sie vorher, wenn du sie behalten willst.
 6. Eine Fortschrittsseite zeigt die Löschung. Sie läuft im Hintergrund, du musst die Seite nicht offen lassen.
+
+### Kündigt das Löschen des Bots mein Abo? {#delete-bot-subscription}
+
+Nein. Pläne hängen an deinem Server, nicht am Bot. Dein Abo läuft also weiter und wird weiter abgebucht. Willst du nicht mehr zahlen, [kündige das Abo](/docs/scnx/account-and-billing/faq#manage-subscription) auf deiner [Zahlungsseite](https://scnx.app/de/user/payments).
+
+### Werden meine Daten gelöscht, wenn ich den Bot vom Server kicke? {#kick-bot}
+
+Nein. Mit dem Kick ist der Bot nur aus Discord raus. Konfiguration und gespeicherte Daten bleiben, und das Dashboard meldet "Dein Bot wurde von deinem Server entfernt", bis du ihn wieder einlädst. Zum Löschen der Daten löschst du den Bot wie oben beschrieben oder [entfernst deinen Server aus SCNX](/docs/scnx/guilds/faq#deletion). Weder der Kick noch das Löschen des Bots kündigt ein Abo.

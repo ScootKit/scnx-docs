@@ -132,7 +132,7 @@ Um eine vollständige Datenübertragung zu beantragen, [kontaktiere bitte unser 
 Es tut uns leid, dass du SCNX verlassen möchtest – falls du nur ein Problem mit SCNX hast, helfen wir dir gerne auf [unserem Discord](https://scootk.it/dc) oder über [unseren Support](https://scnx.app/help).
 
 :::danger
-Das Löschen eines Servers auf SCNX ist unwiderruflich. Du musst Owner sein, um einen Server von SCNX zu löschen. Wenn du einen aktiven Plan, ein aktives Abonnement oder einen aktiven Kauf für den gelöschten Server hast, geht dieser verloren.
+Das Löschen eines Servers auf SCNX ist unwiderruflich. Nur der Server-Owner und [Co-Owner](/docs/scnx/guilds/trusted-admins#permissions) können einen Server aus SCNX löschen. Ein aktiver Plan oder Kauf für den gelöschten Server geht verloren. Ein Abo, das nur dieser Server nutzt, wird zum Ende des bezahlten Zeitraums beendet. Ein Abo, das noch andere Server abdeckt, läuft weiter und wird weiter abgebucht. Schau nach dem Löschen auf deine [Zahlungsseite](https://scnx.app/de/user/payments).
 :::
 
 So löschst du deinen Server:

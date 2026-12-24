@@ -141,7 +141,7 @@ To request a complete data transfer, please [contact our team](https://scnx.app/
 We're sorry that you want to leave SCNX - if you are only experiencing an issue with SCNX, we are [happy to help](https://scnx.app/help) on our [Discord](https://scootk.it/dc).
 
 :::danger
-Deleting a server on SCNX is irreversible. You need to be the owner to delete a server from SCNX. If you have an active plan, subscription or purchase for the server you delete, this will be lost.
+Deleting a server on SCNX is irreversible. Only the server owner and [co-owners](/docs/scnx/guilds/trusted-admins#permissions) can delete a server from SCNX. If you have an active plan or purchase for the server you delete, this will be lost. A subscription that only this server uses is ended for the end of the paid period. A subscription that also covers other servers keeps running and keeps being charged. Check your [payment page](https://scnx.app/user/payments) after deleting.
 :::
 
 To delete your server:
