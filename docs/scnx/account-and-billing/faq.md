@@ -1,9 +1,9 @@
 ---
 sidebar_position: 5
 toc_max_heading_level: 3
-title: "Account and billing FAQ: payments, 2FA, email"
+title: "SCNX billing FAQ: cancel, refunds, payment, 2FA"
 sidebar_label: "Frequently asked questions"
-description: "Answers on payment methods, subscriptions, billing address, refunds, two-factor authentication, account deletion and emails from SCNX."
+description: "How to cancel your SCNX subscription, ask for a refund, pay, change the billing address or email, set up 2FA and delete your account."
 ---
 
 # Frequently asked questions
@@ -121,7 +121,7 @@ Wired too much money? Don't worry - your balance will be automatically used for 
 These answers apply to customers inside the European Union. Outside the EU, we partner with other companies who will be the Merchant of Record. Please [contact them](https://corp.scootkit.com/docs/scnx/policies/authorized-resellers/) if you have questions.
 :::
 
-### How do I manage my subscription? {#manage-subscription}
+### How do I cancel or manage my subscription? {#manage-subscription}
 
 Visit your [payment page](https://scnx.app/user/payments) to review and cancel running subscriptions.
 

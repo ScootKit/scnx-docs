@@ -1,9 +1,9 @@
 ---
 sidebar_position: 5
 toc_max_heading_level: 3
-title: "Konto und Abrechnung: FAQ zu Zahlung und 2FA"
+title: "SCNX FAQ: Abo kündigen, Zahlung und 2FA"
 sidebar_label: "Häufig gestellte Fragen"
-description: "Antworten zu Zahlungsmethoden, Abonnement, Rechnungsadresse, abgelehnten Karten, 2FA, Kontolöschung, E-Mails von SCNX und den Discord-Zugriffsrechten."
+description: "So kündigst du dein SCNX-Abo, bezahlst, änderst Rechnungsadresse oder E-Mail, richtest 2FA ein und löschst dein Konto."
 ---
 
 # Häufig gestellte Fragen
@@ -13,7 +13,7 @@ Häufig gestellte Fragen zu Nutzerfunktionen und Abrechnung auf SCNX.
 **Schnellnavigation:**
 
 - **Zahlungsmethoden:** [Verfügbare Methoden](#payment-methods) | [Google Pay / Apple Pay](#google-apple-pay) | [Paysafecard](#paysafecard) | [SEPA-Lastschrift](#direct-debit) | [Dauerauftrag](#reoccurring-transfer) | [Banküberweisung](#wire-transfer)
-- **Abrechnung & Rechnungen:** [Abonnement verwalten](#manage-subscription) | [Rechnungsadresse](#billing-details) | [MwSt.-Befreiung](#vat) | [Karte abgelehnt](#no-reason-decline)
+- **Abrechnung & Rechnungen:** [Abonnement verwalten](#manage-subscription) | [Rechnungsadresse](#billing-details) | [MwSt.-Befreiung](#vat) | [Rückerstattung](#refund) | [Karte abgelehnt](#no-reason-decline)
 - **Konto & Sicherheit:** [2FA einrichten](#setup-2fa) | [2FA verloren](#lost-2fa) | [Konto löschen](#account-deletion)
 - **E-Mail & Benachrichtigungen:** [Welche E-Mail wird verwendet?](#email) | [E-Mail ändern](#change-email) | [Keine E-Mails erhalten](#no-emails)
 - **Datenschutz & Discord-Zugriff:** [Erforderliche Zugriffsrechte](#discord-access)
@@ -92,7 +92,7 @@ Aus Versehen zu viel Geld überwiesen? Keine Sorge: Dein Guthaben wird automatis
 
 ## Abrechnung & Rechnungen
 
-### Wie verwalte ich mein Abonnement? {#manage-subscription}
+### Wie kündige oder verwalte ich mein Abo? {#manage-subscription}
 
 Um dein Abonnement zu verwalten, besuche die [Zahlungsseite](https://scnx.app/de/user/payments) in deinem Dashboard. Dort kannst du alle laufenden Abonnements überprüfen und kündigen.
 
@@ -116,7 +116,7 @@ Soll eine bereits ausgestellte Rechnung andere Angaben zeigen, zum Beispiel dein
 
 Kontaktiere [billing@scnx.xyz](mailto:billing@scnx.xyz), um dies zu prüfen.
 
-### Wie bekomme ich eine Erstattung? {#refund}
+### Wie bekomme ich eine Rückerstattung? {#refund}
 
 [Melde dich bei unserem Team](https://scnx.app/de/help), um eine Erstattung anzufragen. Erstattungen werden im Einzelfall nach unseren [Nutzungsbedingungen](https://scootk.it/scnx-tos) geprüft. Ist bei einem Plan, Abo, Upgrade oder einer Zahlung etwas schiefgelaufen, schreib uns, auch wenn du nicht sicher bist, ob sich etwas machen lässt.
 

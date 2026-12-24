@@ -1,12 +1,16 @@
 ---
-title: "Discord IDs and mentions: copy steps and syntax"
+title: "Discord ID: copy user, server and channel IDs"
 sidebar_label: "Discord IDs & Mentions"
-description: "Covers Developer Mode, copying user, channel, role, message and server IDs, and the syntax to mention users, channels and roles by ID in bot messages."
+description: "Where to find your Discord ID: switch on Developer Mode, then copy user, server, channel, role and message IDs. Plus the syntax to mention by ID."
 ---
 
 # Discord IDs & Mentions
 
 To configure advanced features on SCNX, you sometimes need specific Discord IDs. These unique identifiers allow our system to precisely target the correct users, channels, or roles. This guide will show you how to find them and how to mention entities using their ID to customize your bot's behavior.
+
+## How do I find my own Discord ID? {#own-id}
+
+Switch on **Developer Mode** (User Settings > Advanced), click your profile at the bottom left and select **Copy User ID**. The steps for other IDs are below.
 
 ## 1. Enable Discord Developer Mode
 

@@ -1,12 +1,16 @@
 ---
-title: "Discord-IDs: Kopieren und Erwähnungssyntax"
+title: "Discord-ID kopieren: Nutzer, Server, Kanal"
 sidebar_label: "Discord-IDs & Erwähnungen"
-description: "Entwicklermodus aktivieren, IDs von Nutzern, Kanälen, Rollen, Nachrichten und Servern kopieren und Erwähnungen per ID schreiben. Mit Syntax-Tabelle."
+description: "So findest du deine Discord-ID: Entwicklermodus aktivieren und Nutzer-, Server-, Kanal-, Rollen- oder Nachrichten-ID kopieren. Plus Erwähnung per ID."
 ---
 
 # Discord-IDs & Erwähnungen
 
 Um fortgeschrittene Funktionen auf SCNX zu konfigurieren, benötigst du manchmal spezifische Discord-IDs. Diese eindeutigen Kennungen ermöglichen es unserem System, die richtigen Nutzer, Kanäle oder Rollen präzise anzusprechen. Diese Anleitung zeigt dir, wie du sie findest und wie du Objekte mithilfe ihrer ID erwähnst, um das Verhalten deines Bots anzupassen.
+
+## Wo finde ich meine eigene Discord-ID? {#own-id}
+
+Aktiviere den **Entwicklermodus** (Benutzereinstellungen > Erweitert), klicke unten links auf dein Profil und wähle **Nutzer-ID kopieren**. Die Schritte für andere IDs stehen darunter.
 
 ## 1. Discord-Entwicklermodus aktivieren
 
