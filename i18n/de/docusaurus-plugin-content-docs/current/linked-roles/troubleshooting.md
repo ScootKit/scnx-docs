@@ -93,6 +93,10 @@ Für die Nutzung von Verknüpften Rollen ist ein Plan erforderlich, der diese Fu
 **Lösung**: Upgrade auf einen kostenpflichtigen Plan, der Verknüpfte Rollen unterstützt. Erfahre mehr
 über [Pläne und deren Funktionen in unserer Dokumentation](/docs/scnx/guilds/plans/).
 
+### Änderungen an Linked Roles kommen nicht an {#changes-delayed}
+
+Änderungen an deiner Linked-Roles-Einrichtung können ein paar Stunden brauchen, bis sie in Discord wirken. Warte ab, bevor du weiter änderst oder etwas löschst. Neue Rollen gibt es weiterhin nicht automatisch: Mitglieder [holen sie selbst ab](/docs/linked-roles/claim-roles).
+
 ## Andere Probleme {#other}
 
 Oh nein, das ist merkwürdig – wir helfen dir gerne weiter, entweder in unserem [Discord](https://scootk.it/dc-de) oder

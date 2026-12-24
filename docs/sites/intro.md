@@ -46,6 +46,7 @@ Common things people expect that Sites doesn't offer today:
 - **No email notifications for form answers.** Read them in the dashboard or send them to a [Discord webhook](/docs/sites/forms).
 - **No file uploads** from visitors in forms.
 - **No comments** on blog posts.
+- **No shop or payments.** You can't sell on the site itself. Link to an external shop instead.
 - **No video hosting.** [Embed](/docs/sites/embeds-and-integrations#embed-block) videos from a video site.
 - **Built-in text in English or German only.** Your own content can be in any language.
 - **One site per server**, and the home page is always the page at `/`.

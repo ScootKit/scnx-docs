@@ -108,6 +108,10 @@ To use Linked Roles, a plan that includes Linked Roles is required.
 **Solution**: Upgrade your plan to a paid plan that includes Linked Roles. Learn more
 about [plans and its features in our documentation](/docs/scnx/guilds/plans).
 
+### My changes to Linked Roles don't show up {#changes-delayed}
+
+Changes to your Linked Roles setup can take a few hours to take effect in Discord. Wait before you change or delete anything else. New roles are still not given automatically: members [claim them](/docs/linked-roles/claim-roles) themselves.
+
 ## Other issues {#other}
 
 Oh no, that's weird - we're always happy to assist you with your issue on our [Discord](https://scootk.it/dc-en) or

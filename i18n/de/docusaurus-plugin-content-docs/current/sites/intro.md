@@ -46,6 +46,7 @@ Was viele erwarten, Sites aber derzeit nicht bietet:
 - **Keine E-Mail bei neuen Formularantworten.** Lies sie im Dashboard oder schick sie an einen [Discord-Webhook](/docs/sites/forms).
 - **Keine Datei-Uploads** durch Besucher in Formularen.
 - **Keine Kommentare** unter Blogbeiträgen.
+- **Kein Shop und keine Zahlungen.** Auf der Website selbst kannst du nichts verkaufen. Verlinke stattdessen einen externen Shop.
 - **Kein Video-Hosting.** [Bette Videos](/docs/sites/embeds-and-integrations#embed-block) von einer Videoseite ein.
 - **Vorgefertigte Texte nur auf Englisch oder Deutsch.** Deine eigenen Inhalte können jede Sprache haben.
 - **Eine Website pro Server**, und die Startseite ist immer die Seite unter `/`.
