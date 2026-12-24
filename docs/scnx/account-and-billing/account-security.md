@@ -11,6 +11,9 @@ Protect your SCNX account with two-factor authentication (2FA). When 2FA is enab
 
 Manage all security settings at [scnx.app/user/security](https://scnx.app/user/security).
 
+To set up your first 2FA method, your Discord login has to be recent. If SCNX asks you to log in with Discord again,
+do so and then set up 2FA right away.
+
 ## Setting Up Two-Factor Authentication
 
 You can set up one or both of the following 2FA methods on your account:
@@ -39,7 +42,7 @@ If you already have a security key set up, you can remove the authenticator app 
 Use a physical security key like a **YubiKey** or any FIDO2/WebAuthn compatible device. Security keys provide the strongest protection because they cannot be phished.
 
 1. Go to [scnx.app/user/security](https://scnx.app/user/security)
-2. In the **Security Keys** section, click **Add Security Key**
+2. In the **Hardware Security Keys** section, click **Add Security Key**
 3. Enter a name for your key (e.g. "YubiKey Blue")
 4. Follow your browser's prompt to register the key (you may need to touch or tap the key)
 
@@ -56,7 +59,7 @@ Recovery codes are one-time-use backup codes that let you access your account if
 ### Generating Recovery Codes
 
 1. Go to [scnx.app/user/security](https://scnx.app/user/security)
-2. In the **Recovery Codes** section, click **Generate Recovery Codes** (or **Regenerate** if you already have codes)
+2. In the **Recovery Codes** section, click **Generate Codes** (or **Regenerate Codes** if you already have codes)
 3. You'll receive **8 recovery codes**
 4. **Save them securely** - copy them to a password manager or print them and store in a safe place
 
@@ -80,7 +83,7 @@ If you saved your recovery codes, use one to verify your identity. Each code wor
 
 If you've lost both your 2FA device and recovery codes, you can reset your 2FA via email:
 
-1. On the security page, initiate a 2FA reset by entering your account's email address
+1. On the security page, click **Lost access? Reset 2FA** and enter your account's email address
 2. You'll receive a confirmation email - click the link to confirm the reset
 3. A **7-day waiting period** begins after confirmation
 4. After 7 days, your 2FA methods will be automatically removed, and you can set up new ones
@@ -93,7 +96,7 @@ You can cancel a pending 2FA reset at any time before it executes from the [secu
 
 ### Option 3: Contact Support
 
-If email-based recovery isn't available (e.g. you've disabled it - see below), [contact the SCNX support team](https://scnx.app/help) for manual identity verification.
+If email-based recovery isn't available (e.g. you've disabled it - see below), [contact the SCNX support team](https://scnx.app/help) for manual identity verification. Support can only help if you have previously submitted identifiable personal information to us.
 
 ## Disabling Email Self-Recovery {#disable-email-recovery}
 
@@ -138,6 +141,12 @@ When you perform a sensitive action (like modifying security settings, or access
 - **Recovery code:** Sudo mode lasts **10 minutes**
 
 After it expires, you'll be prompted to verify again for the next sensitive action.
+
+## Connected AI clients {#ai-clients}
+
+The security page also lists **Connected AI Clients**: the AI clients you have authorized to reach your servers through
+SCNX, with what they may do. You can revoke a client's access there. It is disconnected immediately and has to be
+authorized again. Learn more about [connecting your AI assistant](/docs/custom-commands/mcp).
 
 ## Recommendations
 

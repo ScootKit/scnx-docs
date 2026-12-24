@@ -1,25 +1,51 @@
 ---
-title: "Discord-Formatierung: Text, Listen, Timestamps"
+title: "Discord-Formatierung: fett, Spoiler, Zeitstempel"
 sidebar_label: "Discord Formatierung"
-description: "Syntax-Übersicht für Discord-Nachrichten: Textstile, Überschriften, Listen, Zitate, maskierte Links, Codeblöcke und dynamische Timestamps mit Beispielen."
+description: "Discord-Formatierung zum Kopieren: fett, kursiv, Überschriften, Listen, Zitate, Links mit Text, Spoiler, Kleintext, Zeitstempel und Codeblöcke."
 ---
 
 # Discord Formatierung
 
-Discord bietet außerdem verschiedene Formatierungsoptionen, um deine Nachrichten übersichtlicher und ansprechender zu gestalten. Mit diesen Funktionen kannst du Texte strukturieren, wichtige Informationen hervorheben und die Lesbarkeit insgesamt verbessern. Hier ist eine Übersicht der am häufigsten verwendeten Formatierungsstile und wie du sie effektiv einsetzen kannst.
+Um eine Nachricht in Discord zu formatieren, setzt du Zeichen um deinen Text: `**fett**`, `*kursiv*`, `||Spoiler||`.
+Überschriften, Listen und Zitate beginnen mit einem Zeichen am Zeilenanfang, gefolgt von einem Leerzeichen. Das geht in
+normalen Nachrichten, einen Bot brauchst du dafür nicht.
+
+## Spickzettel für die Discord-Formatierung {#cheat-sheet}
+
+| Was du willst                     | Das tippst du                                                         |
+| --------------------------------- | --------------------------------------------------------------------- |
+| Fett                              | `**fett**`                                                            |
+| Kursiv                            | `*kursiv*`                                                            |
+| Fett und kursiv                   | `***text***`                                                          |
+| Unterstrichen                     | `__text__`                                                            |
+| Durchgestrichen                   | `~~text~~`                                                            |
+| Spoiler                           | `\|\|text\|\|`                                                        |
+| Überschrift (groß, mittel, klein) | `# Text` `## Text` `### Text`                                         |
+| Kleintext (klein und grau)        | `-# text`                                                             |
+| Aufzählung                        | `- Punkt`                                                             |
+| Nummerierte Liste                 | `1. Punkt`                                                            |
+| Zitat, eine Zeile                 | `> text`                                                              |
+| Zitat für alles Folgende          | `>>> text`                                                            |
+| Link mit eigenem Text             | `[text](https://example.com)`                                         |
+| Link ohne Vorschau                | `<https://example.com>`                                               |
+| Code in der Zeile                 | `` `code` ``                                                          |
+| Codeblock                         | Drei Backticks davor und danach, siehe [Links und Code](#links--code) |
+| Zeitstempel, Datum und Uhrzeit    | `<t:1737835851:f>`                                                    |
+| Zeitstempel, "in 5 Minuten"       | `<t:1737835851:R>`                                                    |
+| Zeichen unverändert anzeigen      | `\*text\*`                                                            |
 
 ## Textformatierung
 
 Diese Formatierungsoptionen stellen verschiedene Stile für Nachrichten dar, die du in Discord verwenden kannst, um die Lesbarkeit und Struktur deiner Texte zu verbessern. Mit der Discord-Nachrichtenformatierung lassen sich wichtige Informationen hervorheben, Inhalte übersichtlich gliedern und Nachrichten optisch ansprechender gestalten. Durch die Nutzung dieser grundlegenden Nachrichtenstile werden Texte klarer, verständlicher und insgesamt angenehmer für andere Nutzer zu lesen. Im folgenden Abschnitt findest du eine Übersicht der am häufigsten verwendeten Formatierungsstile in Discord.
 
-| Stil                | Syntax                 | Ergebnis         |
-| :------------------ | :--------------------- | :--------------- |
-| **Kursiv**          | `*Text*` oder `_Text_` | _Text_           |
-| **Fett**            | `**Text**`             | **Text**         |
-| **Fett & kursiv**   | `***Text***`           | **_Text_**       |
-| **Unterstrichen**   | `__Text__`             | T͟e͟x͟t             |
-| **Durchgestrichen** | `~~Text~~`             | ~~Text~~         |
-| **Spoiler**         | Siehe Screenshot       | Siehe Screenshot |
+| Stil                | Syntax                 | Ergebnis                |
+| :------------------ | :--------------------- | :---------------------- |
+| **Kursiv**          | `*Text*` oder `_Text_` | _Text_                  |
+| **Fett**            | `**Text**`             | **Text**                |
+| **Fett & kursiv**   | `***Text***`           | **_Text_**              |
+| **Unterstrichen**   | `__Text__`             | T͟e͟x͟t                    |
+| **Durchgestrichen** | `~~Text~~`             | ~~Text~~                |
+| **Spoiler**         | `\|\|Text\|\|`         | Versteckt bis zum Klick |
 
 ![Ein Screenshot, der Spoiler, kleinen Text und alle Stile oben zeigt](@site/docs/assets/discord-formatting/de/types.png)
 

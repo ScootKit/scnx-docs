@@ -101,7 +101,7 @@ Opt-out applies to your server only. A member can run `/analytics-privacy opt-in
 
 Both options are under **Privacy** on the analytics page, and only the server owner can use them.
 
-- **Download analytics data** builds one JSON file in your browser with everything your bot holds for analytics. It covers the whole history, not only the timeframe on screen.
+- **Download analytics data** builds one JSON file in your browser from the views of your dashboard. It covers the whole history, not only the timeframe on screen. It is not a copy of the database, so it may not contain every single record.
 - **Delete all analytics data** permanently removes every analytics figure your bot holds for your server. Your bot's database is the only copy, so this cannot be undone. Download a copy first if you need one. Members who opted out stay opted out.
 
 If analytics is still on afterwards, collection starts again from zero.
@@ -116,7 +116,7 @@ The server owner and co-owners can see and use analytics. You can give [trusted 
     <summary>The page says "Your bot is currently offline"</summary>
     <ul>
         <li>Your bot collects analytics itself, so there is nothing to show while it's offline. Start your bot from its dashboard.</li>
-        <li>Bots on the free plan stop automatically after a period of inactivity.</li>
+        <li>On our Starter plan, your bot stops when the free hosting time runs out. <a href="/docs/custom-bot#keep-online">Extend it</a>.</li>
     </ul>
 </details>
 <details>

@@ -61,7 +61,7 @@ Enhanced Security is rolling out in stages to all paid servers. If you'd like ea
 
 ### Prerequisites
 
-Before enabling Enhanced Security on your server, **all administrators** (owner + trusted admins) must:
+To enable Enhanced Security, you need two-factor authentication on your own account. **Every other administrator** (owner and trusted admins) needs it too before they can work on the server again, so ask them to set it up first:
 
 1. **Set up two-factor authentication** - Visit [scnx.app/user/security](https://scnx.app/user/security) and configure at least one 2FA method (see [Account Security](/docs/scnx/account-and-billing/account-security/) for details):
    - **Authenticator app** (TOTP) - e.g. Authy, Google Authenticator
@@ -74,7 +74,7 @@ If a trusted admin has not set up 2FA, they will be prompted to do so before the
 
 1. Navigate to your server's **Settings** page on SCNX
 2. Find the **Enhanced Security** option
-3. Toggle it on
+3. Click **Enable Enhanced Security**
 4. Confirm the change
 
 Once enabled, all configuration changes on your server will require an active sudo mode session.
@@ -112,7 +112,7 @@ Visit [scnx.app/user/security](https://scnx.app/user/security) to set up your 2F
 
 ## Disabling Enhanced Security
 
-Only the server owner can disable Enhanced Security. Navigate to your server's Settings page and toggle the feature off.
+The server owner and co-owners can enable and disable Enhanced Security. Open your server's Settings page, click **Disable Enhanced Security** and confirm. You verify your identity first.
 
 :::warning
 Disabling Enhanced Security removes the 2FA requirement for all configuration changes. All trusted admins will be able to make changes without identity verification.

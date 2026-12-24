@@ -167,7 +167,7 @@ Emoji). Optionen können per Drag-and-Drop neu angeordnet werden. Zwei Aktionsty
 ## Von V3 zu V4 konvertieren {#migration}
 
 Du kannst eine V3-Nachricht in V4 konvertieren, indem du den **"Zu V4 Editor konvertieren"**-Button in der
-V3-Editor-Toolbar verwendest (wenn V4 für deinen Server aktiviert ist).
+V3-Editor-Toolbar verwendest.
 
 | V3-Element                                     | V4-Komponente                             |
 | ---------------------------------------------- | ----------------------------------------- |

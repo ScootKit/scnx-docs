@@ -48,7 +48,7 @@ API tokens are available in the Developer Portal under your application's settin
 ## Retrieving a Shared Item
 
 ```
-GET /public-api/shared-item/:id
+GET https://scnx.app/api/shared-item/:id
 ```
 
 Retrieves a shared item by its ID. The `:id` is the item's **UUID** (its primary database identifier), which is distinct from the `privateKey` that appears in SCNX share link URLs (e.g. the `key=...` query parameter). Your application must obtain the UUID directly - for example, from the user providing it - rather than parsing it from a share link.
@@ -63,7 +63,7 @@ Retrieves a shared item by its ID. The `:id` is the item's **UUID** (its primary
 | `type`       | string | Content type: `MESSAGE` or `CUSTOM_COMMAND`                             |
 | `visibility` | string | Visibility of the item: `PUBLIC`, `PRIVATE`, or `DELETED`               |
 | `createdAt`  | string | ISO 8601 timestamp of when the item was created                         |
-| `importURL`  | string | URL that imports this item into SCNX                                    |
+| `importURL`  | string | URL that imports this item into SCNX - only included together with `data` |
 | `data`       | object | Raw content - **only included when the owner has opted in** (see below) |
 
 ### Example Response (owner has opted in)
@@ -89,8 +89,7 @@ Retrieves a shared item by its ID. The `:id` is the item's **UUID** (its primary
   "userID": "123456789012345678",
   "type": "CUSTOM_COMMAND",
   "visibility": "PUBLIC",
-  "createdAt": "2025-11-14T10:32:00.000Z",
-  "importURL": "https://scnx.app/import/custom-command?key=abc123&source=marketplace"
+  "createdAt": "2025-11-14T10:32:00.000Z"
 }
 ```
 
@@ -105,7 +104,7 @@ The `data` field is present in the response only when **all** of the following a
 3. The application's organization has agreed to the `AGREED_SHARED_CONTENT_TOS`.
 4. The shared item's owner has the `ALLOW_MARKETPLACE_SHARED_CONTENT` flag set on their account (i.e. they have opted in).
 
-If any condition is not satisfied, `data` is omitted. All other fields are always returned for publicly visible items.
+If any condition is not satisfied, `data` is omitted. `importURL` follows the same rule as `data`. All other fields are always returned.
 
 ---
 
@@ -139,4 +138,4 @@ The opt-in is permanent and applies to all their shared content, both existing a
 | No or invalid `Authorization` header               | Omitted      | Metadata only; application not identified |
 | App not released or lacks `SHARED_CONTENT` feature | Omitted      | Configure in Developer Portal             |
 | Organization has not agreed to ToS                 | Omitted      | Owner must agree once                     |
-| Item visibility has been deleted                   | -            | Item not returned                         |
+| No item with this ID                               | -            | `404` response                            |

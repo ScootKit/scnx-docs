@@ -31,8 +31,13 @@ Dashboard-Anzeigen werden als kleine Banner in der unteren rechten Ecke des SCNX
 
 ## Eine Anzeige erstellen
 
+Wer eine Anzeige sieht, muss erkennen können, von wem sie ist. Bevor du deine erste Anzeige anlegen kannst, braucht SCNX
+deine Angaben als Werbetreibender: Name, Kontakt-E-Mail und bei Unternehmen auch die Anschrift. Schick sie dem
+[Support](https://scnx.app/help), unser Team trägt sie in deinem Konto ein. Sie werden den Personen angezeigt, die deine
+Anzeigen sehen.
+
 1. Gehe zu [scnx.app/user/ads](https://scnx.app/user/ads)
-2. Klicke auf **Anzeige erstellen** und wähle den Anzeigentyp
+2. Wähle den Anzeigentyp, den du erstellen willst
 3. Fülle den Anzeigeninhalt aus:
    - **Text:** Die Nachricht, die neben deiner Anzeige angezeigt wird
    - **Medien:** Lade ein Video (für Checkin-Anzeigen) oder Bilder hoch
@@ -73,19 +78,20 @@ Anzeigen können abgelehnt werden, wenn sie gegen die Inhaltsrichtlinien versto�
 
 ### Anzeigenguthaben
 
-Anzeigen werden aus deinem **Anzeigenguthaben** finanziert – einem Prepaid-Guthaben auf deinem SCNX-Konto. Du kannst dein Guthaben über das Anzeigen-Dashboard aufladen.
+Anzeigen werden aus deinem **Anzeigenguthaben** finanziert – einem Prepaid-Guthaben auf deinem SCNX-Konto. Im Anzeigen-Dashboard kannst du eine Guthabenaufladung beantragen oder Credits in Werbeguthaben umwandeln.
 
 ### Zahlungsmethoden
 
 - **Prepaid ohne Limit:** Deine Anzeigen laufen, bis dein Guthaben aufgebraucht ist
-- **Prepaid mit Limit:** Lege eine monatliche Ausgabenobergrenze fest – Anzeigen werden pausiert, wenn das Limit erreicht ist
+- **Prepaid mit Limit:** Lege eine monatliche Ausgabenobergrenze fest – Anzeigen werden pausiert, wenn das Limit erreicht ist. Das Limit beginnt am Monatsersten neu
+- **Kostenlos mit ScootKit-Mitgliedschaft Level 4:** Eine Dashboard-Anzeige ist kostenlos, solange deine Mitgliedschaft läuft
 
 ### Preise
 
 | Anzeigentyp       | Kosten pro Klick | Kosten pro Aufruf             |
 | ----------------- | ---------------- | ----------------------------- |
 | Checkin-Video     | 0,02 EUR         | 0,01 EUR                      |
-| Dashboard-Anzeige | 0,01 EUR         | 0,003 EUR (pro 1.000 Aufrufe) |
+| Dashboard-Anzeige | 0,01 EUR         | 0,03 EUR (pro 1.000 Aufrufe) |
 
 ## Videospezifikationen
 

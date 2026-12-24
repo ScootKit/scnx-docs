@@ -109,7 +109,7 @@ On the Starter plan:
 - No Support Bot access
 - No Linked Roles
 - Limited Custom Commands (10)
-- Limited AI Credits (20/month)
+- Limited AI Credits (25/month)
 - No commercial usage allowed
 
 Upgrade to Unlimited or higher to remove these limitations.
@@ -147,14 +147,14 @@ Deleting a server on SCNX is irreversible. You need to be the owner to delete a 
 To delete your server:
 
 1. Open your [server settings](https://scnx.app/glink?page=settings)
-2. Scroll down to the **Legal** section
-3. Click **Delete guild from SCNX**
-4. Select a reason for deletion
-5. Optionally add a comment
-6. Type your server name exactly as it appears to confirm
-7. Click confirm
+2. Scroll down to the **Terms Compliance** card
+3. Click **Delete server from SCNX**
+4. If asked, confirm with Discord. You are signed out and back in, so we know you still have access.
+5. Select a reason and optionally add a comment
+6. Type your server name exactly as it appears
+7. Submit the deletion request
 
-You'll receive a confirmation email once the deletion is complete.
+A progress page then shows how far the deletion is. It runs in the background, so you don't need to keep the page open.
 
 :::warning Before deleting
 
@@ -163,12 +163,7 @@ You'll receive a confirmation email once the deletion is complete.
 - You can only delete a server **once every 48 hours** to prevent abuse.
   :::
 
-**If deletion fails**, you'll receive an error email. This can happen if:
-
-- An internal error occurred during the cleanup process (bot removal, data deletion)
-- The server was in an unexpected state (e.g. active subscription couldn't be canceled)
-
-If deletion fails, you can try again later or contact [compliance@scnx.xyz](mailto:compliance@scnx.xyz) to have it deleted manually.
+**If the deletion doesn't finish**, try again later or contact [compliance@scnx.xyz](mailto:compliance@scnx.xyz) to have it deleted manually.
 
 ### My server got banned / deactivated / flagged on SCNX {#banned}
 

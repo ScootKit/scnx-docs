@@ -15,7 +15,7 @@ Originally an image-only library, it's grown to handle any file the dashboard or
 
 Whenever your Custom Bot, Support Bot, or dashboard needs a file - a welcome banner, embed thumbnail, voice-over clip, archived ticket attachment - it's pulled from here. One library, one quota, one team view.
 
-- **Team Collaboration:** Any **trusted admin** on your server can view, edit, and delete files from the shared library, so your team can maintain your server's assets together.
+- **Team Collaboration:** Everyone with dashboard access to your server can browse and pick files. Uploading, editing and deleting needs the Administrator or Co-Owner permission, any Custom Bot or website permission, or **Change and Reload Support Bot Configuration** (see [Trusted Admins](/docs/scnx/guilds/trusted-admins)).
 - **Works everywhere:** Every file picker in SCNX (image fields, audio fields, etc.) shows this library alongside your personal files, with a one-click switch between the two.
 - **Upload once, use everywhere:** Upload or generate a file in the server library and everyone on your team can use it across any configuration.
 - **Self-populating:** Your Support Bot can automatically [archive ticket attachments](/docs/support-bot/general/modmail-net#attachment-archival) here so they survive long after Discord's short-lived attachment links expire.
@@ -126,7 +126,7 @@ Several Custom Bot modules preserve Discord attachments into the library so they
 - **Starboard** - when a message gets enough stars to land on the starboard, any images it carries are copied into the library so the starboard entry keeps rendering correctly even if the original message is edited or deleted.
 - **Other attachment-preserving modules** - any Custom Bot feature that needs an attachment to outlive the original Discord message uses this library.
 
-These saves count against your file-storage quota (they're real files you're hosting). If you'd rather the Custom Bot not archive to your library at all, turn the single file-saving toggle off in the [Custom Bot core configuration](/docs/custom-bot/intro) - it disables automatic saves across every module in one go. No need to hunt per-module toggles.
+These saves count against your file-storage quota (they're real files you're hosting). If you'd rather the Custom Bot not archive to your library at all, turn on **Disable attachment archival** in the [Custom Bot core configuration](/docs/custom-bot/intro) - it disables automatic saves across every module in one go. No need to hunt per-module toggles.
 
 ## Storage limits {#understanding-storage-limits}
 
@@ -148,6 +148,10 @@ Files your Custom Bot or Support Bot saves automatically - [Support Bot ticket a
 | Enterprise   | ~2 GB         |
 
 If your server hits the limit, new uploads are blocked until you delete older files or upgrade your SCNX plan. Bots that try to upload while the quota is exhausted will skip the upload transparently - the feature keeps working, it just can't store anything new.
+
+Need more room without changing your plan? You can buy additional storage for your server on the Files page.
+
+Files from tickets are deleted automatically once the last ticket that uses them is deleted. To keep such a file, star it, rename it or add a tag.
 
 ![Screenshot of the library gallery showing files and the storage progress bar](@site/docs/assets/scnx/guilds/files/guild-images.png)
 
@@ -191,17 +195,18 @@ Every file card has a quick-action menu:
 ### Deleting files {#deleting-images}
 
 :::danger Careful - Clear All is irreversible
-The **Clear all files** button in the left sidebar will instantly and permanently delete **every file** in your server's library - including files currently being used by your bots, referenced in ticket transcripts, or embedded in configurations. Only do this if you're absolutely sure nothing active depends on them.
+The **Clear all images** button in the left sidebar permanently deletes **every file** in your server's library - including files currently being used by your bots, referenced in ticket transcripts, or embedded in configurations. Only the server owner, co-owners and trusted admins with the Administrator permission can use it. Only do this if you're absolutely sure nothing active depends on them.
 :::
 
 :::info Cache clearance
-A file is removed from your library the moment you delete it, but some content delivery caches and browser caches may continue serving a previously-loaded copy for up to a few days before they catch up. This is standard web behavior, not something SCNX (or our support team) can force-expire. Messages already sent on Discord may load the file for longer until those messages are deleted manually.
+A file is removed from your library the moment you delete it. Anyone who already has the link may still be able to open it for up to 24 hours while cached copies expire.
 :::
 
 You free up storage space by deleting files you no longer need.
 
 - **Single delete:** Click **Delete** on an individual file card.
 - **Bulk delete:** Tick the checkbox on multiple cards (a blue ring appears), then hit **Delete selected** in the top bar. Max 50 files per action.
+- **Bulk edit:** With several files selected you can also star or unstar them and add a tag to all of them.
 
 ## Using files in bot configurations {#how-to-use-your-images-in-bot-configurations}
 

@@ -30,15 +30,15 @@ Wie viele [Backups](/docs/scnx/guilds/backups#requirements) dein Server speicher
 | [Eigener Modmail-Bot](/de/docs/support-bot/modmail/intro), 24/7 gehostet                            | _Nicht verfügbar_                                                                                  | Enthalten                                                                                                                                       | Enthalten                                                                                                                                                |
 | [Verknüpfte Rollen](/docs/linked-roles/intro)                                                       | _Nicht verfügbar_                                                                                  | Enthalten                                                                                                                                       | Enthalten                                                                                                                                                |
 | Entferne alle Erwähnungen von SCNX aus deinen Bots (z.B. Embed-Fußzeile)                            | _Nicht verfügbar_                                                                                  | _Nicht verfügbar_                                                                                                                               | Enthalten                                                                                                                                                |
-| Kostenloses [KI-Guthaben](https://faq.scnx.app/ki-auf-scnx/), das am 25. jeden Monats vergeben wird | 20                                                                                                 | 300                                                                                                                                             | 600                                                                                                                                                      |
+| Kostenloses [KI-Guthaben](https://faq.scnx.app/ki-auf-scnx/), das am 25. jeden Monats vergeben wird | 25                                                                                                 | 300                                                                                                                                             | 600                                                                                                                                                      |
 | [Kommerzielle Nutzung](/docs/scnx/guilds/faq#commercial-usage)                                      | Untersagt                                                                                          | Untersagt                                                                                                                                       | Enthalten                                                                                                                                                |
-| Zugriff auf Premium-Hosting-Infrastruktur                                                           | _Nicht verfügbar_                                                                                  | _Nicht verfügbar_                                                                                                                               | Erlaubt                                                                                                                                                  |
+| Zugriff auf Premium-Hosting-Infrastruktur                                                           | _Nicht verfügbar_                                                                                  | _Nicht verfügbar_                                                                                                                               | Enthalten                                                                                                                                                |
 | **Eigener Bot**: Eigene Befehle                                                                     | 10                                                                                                 | _unbegrenzt_                                                                                                                                    | _unbegrenzt_                                                                                                                                             |
 
 <details>
     <summary>Zusätzliche Einschränkungen für Pläne im eigenen Bot</summary>
 <table>
-    Einige Module beschränken die Anzahl von Elementen (im Falle vom Twitter-Benachrichtigungen zum Beispiel Twitter-Nutzer), die mit einem Plan eingestellt werden können.
+    Einige Module beschränken die Anzahl von Elementen (bei TikTok-Benachrichtigungen zum Beispiel TikTok-Nutzer), die mit einem Plan eingestellt werden können.
     <tr style={{fontWeight: 700}}>
         <td>Modul</td>
         <td>Starter-Plan</td>
@@ -46,10 +46,16 @@ Wie viele [Backups](/docs/scnx/guilds/backups#requirements) dein Server speicher
         <td>Professional-Plan</td>
     </tr>
     <tr>
-        <td>Automatische Nachrichten (pro Kategorie)</td>
+        <td>Automatische Nachrichten (täglich und Cron, je)</td>
         <td>2</td>
         <td>5</td>
         <td>15</td>
+    </tr>
+    <tr>
+        <td>Automatische Nachrichten (stündlich)</td>
+        <td>1</td>
+        <td>4</td>
+        <td>14</td>
     </tr>
     <tr>
         <td>Bewerbung-Kategorien</td>
@@ -60,8 +66,8 @@ Wie viele [Backups](/docs/scnx/guilds/backups#requirements) dein Server speicher
     <tr>
         <td>RSS-Benachrichtigungen</td>
         <td>1</td>
-        <td>4</td>
-        <td>10</td>
+        <td>5</td>
+        <td>15</td>
     </tr>
     <tr>
         <td>TikTok-Benachrichtigungen</td>
@@ -70,22 +76,16 @@ Wie viele [Backups](/docs/scnx/guilds/backups#requirements) dein Server speicher
         <td>10</td>
     </tr>
     <tr>
-        <td>Twitter-Benachrichtigungen</td>
-        <td>1</td>
-        <td>4</td>
-        <td>10</td>
-    </tr>
-    <tr>
         <td>YouTube-Benachrichtigungen</td>
         <td>1</td>
-        <td>4</td>
-        <td>10</td>
+        <td>5</td>
+        <td>15</td>
     </tr>
     <tr>
         <td>Reddit-Benachrichtigungen</td>
-        <td>1</td>
-        <td>4</td>
-        <td>10</td>
+        <td>3</td>
+        <td>6</td>
+        <td>16</td>
     </tr><br/>
 Beachte bitte, dass bestimmte Funktionen oder Felder von einigen Modulen, die eine weitgehende Anpassung des Bots erlauben, eventuell nur mit dem Professional Plan anpassbar sind. Du kannst das Modul auch ohne Professional Plan verwenden, das betroffene Feld aber nicht anpassen.
 </table>
@@ -255,7 +255,7 @@ Um zu schauen, ob eine kostenfreie Testphase für dich verfügbar ist, öffne di
 <tr>
     <td>Europäische Union</td>
     <td>Euro</td>
-    <td>Kreditkarte, PayPal, SEPA-Banküberweisung, Klarna, paysafecard, <a href="/de/docs/scnx/account-and-billing/faq#direct-debit">SEPA-Lastschriftverfahren</a>, EPS, Trustly, paysafecard, iDEAL, Przelewy24, Bancontact, Trustly, paysafecard, Revolut Pay, WeChat Pay, Amazon Pay, Apple Pay, Google Pay</td>
+    <td>Kreditkarte, PayPal, SEPA-Banküberweisung, Klarna, paysafecard, <a href="/de/docs/scnx/account-and-billing/faq#direct-debit">SEPA-Lastschriftverfahren</a>, EPS, Trustly, iDEAL, Przelewy24, Bancontact, Revolut Pay, WeChat Pay, Amazon Pay, Apple Pay, Google Pay</td>
     <td>Credit Card, PayPal, Apple Pay, Google Pay, Revolut Pay, <a href="/de/docs/scnx/account-and-billing/faq#direct-debit">SEPA-Lastschriftverfahren</a>, <a href="/docs/scnx/account-and-billing/faq#reoccurring-transfer">Dauerauftrag</a></td>
 </tr>
 <tr>
@@ -279,7 +279,8 @@ Bitte <a href="https://scnx.app/help">kontaktiere unser Team</a>.
 
 <summary>Ich möchte einen zusätzlichen Server von meinem Abo entfernen</summary>
 
-Das ist aktuell nicht möglich. Bitte kündige dein Abo und schließe ein neues ab. Wir arbeiten an einer besseren Lösung.
+Im Dashboard kannst du keinen einzelnen Server entfernen. Eröffne ein [Abrechnungsticket](https://scnx.app/de/user/support/new),
+dann prüft unser Team, was möglich ist. Sonst musst du dein Abo kündigen und nach Ablauf neu abschließen.
 
 </details>
 

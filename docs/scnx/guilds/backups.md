@@ -36,6 +36,7 @@ Some features have extra requirements:
 | Automatic backups                 | Our Unlimited plan or higher, or Backup+                                                    |
 | Saving messages                   | Our Unlimited plan or higher, or Backup+                                                    |
 | Member roles and open forum posts | Our Professional plan or Backup+                                                            |
+| Text of messages and forum posts  | The **Message Content Intent**, switched on for your bot in the Discord Developer Portal    |
 | Password protection and export    | Our Professional plan or Backup+                                                            |
 | Member roles                      | A restart of your bot after turning them on. Some bot hosts don't support this.             |
 | Restoring and exporting           | Server owner or co-owner, with two-factor authentication on the SCNX account                |
@@ -128,7 +129,12 @@ Before you start, give your bot the Administrator permission and move its role a
 
 1. Open the [backup page](https://scnx.app/glink?page=backups) and click **Restore backup** on the backup you want.
 2. **Choose what to restore.** For each part of the backup, pick one of:
-   - **Only add what's missing** (default): adds anything from the backup that's not on your server anymore. Nothing is deleted.
+   - **Only add what's missing** (default): adds anything from the backup that's not on your server anymore. No roles, channels or messages are deleted. Some parts do more than add:
+     - **Server settings** are overwritten with the ones from the backup.
+     - **Member roles:** members in the backup get the roles they had back then. Roles they got since are removed.
+     - **Channel permissions** saved in the backup overwrite the current ones for the same role or member.
+     - The **server icon, banner and invite splash**, **onboarding** and the **welcome screen** are replaced.
+     - **Messages and forum posts** are posted again, even if they're still there.
    - **Replace everything in this section**: makes this part of your server match the backup. Anything that isn't in the backup is deleted.
    - **Skip this section**: leaves this part of your server alone.
 3. **Review your changes.** Nothing has changed yet. The dialog shows what your choices will do.
@@ -210,6 +216,7 @@ The server owner and co-owners can do everything. You can let [trusted admins](/
         <li>Open <b>What's in this backup</b> on the backup. Parts that were left out are marked <b>Not included</b> with the reason.</li>
         <li>Give your bot the Administrator permission and move its role above all other roles.</li>
         <li>For member roles, turn them on in your backup settings and restart your bot.</li>
+        <li>For messages and forum posts, turn on the <b>Message Content Intent</b> for your bot in the Discord Developer Portal, restart your bot and create a new backup.</li>
     </ul>
 </details>
 <details>
@@ -238,7 +245,7 @@ The server owner and co-owners can do everything. You can let [trusted admins](/
     <summary>Some items failed during a restore</summary>
     <ul>
         <li>Give your bot the Administrator permission and move its role above all other roles.</li>
-        <li>Run the restore again with <b>Only add what's missing</b>. It only adds what is still missing.</li>
+        <li>Run the restore again with <b>Only add what's missing</b>. Choose it only for the parts that failed and skip the others, because some parts overwrite or repeat things (see <a href="#restore-self">restoring</a>).</li>
     </ul>
 </details>
 <details>
@@ -259,3 +266,7 @@ The server owner and co-owners can do everything. You can let [trusted admins](/
         <li>Please <a href="https://scnx.app/help">contact our staff</a> and we'll fix this for you.</li>
     </ul>
 </details>
+
+## Use case {#use-cases}
+
+- [Big server changes with backups and staff rights](/docs/use-cases/before-big-changes)

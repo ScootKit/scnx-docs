@@ -29,14 +29,16 @@ The specific options available to you depend on your current plan and the nature
 
 Depending on the severity of the issue, you may be offered one of the following options:
 
-| Accommodation              | Description                                                 | Availability                                                       |
-| -------------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------ |
-| **Plan Extension**         | Additional days added to your current plan at no charge     | Servers with a plan expiration date (no active subscription)       |
-| **Delay Next Billing**     | Delays your next subscription payment by a number of days   | Servers with an active auto-charge subscription (Stripe or Paddle) |
-| **Account Balance Credit** | A credit applied to your SCNX balance for future purchases  | EU customers only                                                  |
-| **Free Plan Trial**        | Try a higher-tier plan (Unlimited or Professional) for free | Servers on the Starter plan only                                   |
-| **AI Coins**               | Free AI coins for your server's AI features                 | All servers                                                        |
-| **Membership**             | A complimentary Level 2 or Level 3 membership               | All users                                                          |
+| Accommodation            | Description                                                               | Availability                                             |
+| ------------------------ | ------------------------------------------------------------------------- | -------------------------------------------------------- |
+| **Plan Extension**       | Additional days added to your paid plan at no charge                      | Servers with a paid plan that runs out or a subscription |
+| **Delay Next Billing**   | Delays your next subscription payment by a number of days                 | Subscriptions that are charged automatically             |
+| **Purchase Credit**      | Credit on your SCNX balance in the EU, a one-time discount code elsewhere | All users. Not valid for Lifetime plans outside the EU   |
+| **Ad Credit**            | Credit for [SCNX Ads](/docs/scnx/account-and-billing/ads)                 | All users                                                |
+| **Free Plan Trial**      | Try our Unlimited or Professional plan for free                           | Servers on the Starter plan only                         |
+| **AI Coins**             | Free AI coins for your server's AI features                               | A server you own or co-own                               |
+| **Extra Server Storage** | Additional [file storage](/docs/scnx/guilds/files) for your server        | A server you own or co-own                               |
+| **Membership**           | A complimentary Level 2 or Level 3 membership                             | All users                                                |
 
 ## How Do I Redeem My Voucher?
 

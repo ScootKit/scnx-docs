@@ -1,7 +1,7 @@
 ---
 title: "Erste Schritte mit SCNX: Anmeldung und Server"
 sidebar_label: "Erste Schritte mit SCNX"
-description: "Die Grundeinrichtung von SCNX im Überblick: was SCNX ist, Anmeldung, Server hinzufügen sowie Nutzungsbedingungen und Datenschutzerklärung akzeptieren."
+description: "Die ersten Schritte mit SCNX: mit Discord anmelden, Server hinzufügen und Vereinbarungen akzeptieren. Danach Bot erstellen, Module wählen und online halten."
 ---
 
 # Erste Schritte mit SCNX
@@ -10,7 +10,7 @@ Bevor du mit SCNX loslegen kannst, musst du ein paar Dinge einrichten. Aber dein
 
 ## 0. Was ist SCNX (nicht) {#step-0}
 
-SCNX ist **für Communitys entwickelt**. Du kannst \***\*keinen öffentlichen Bot\*\*** mit SCNX erstellen, aber du kannst einen Bot für
+SCNX ist **für Communitys entwickelt**. Du kannst mit SCNX **keinen öffentlichen Bot** erstellen, aber du kannst einen Bot für
 _deinen_ Server erstellen, den du vollständig anpassen kannst.
 
 ## 1. Bei SCNX anmelden {#step-1}
@@ -33,16 +33,17 @@ Wähle den Server, auf welchem du SCNX einrichten möchtest.
 
 :::tip Du kannst deinen Server nicht finden?
 Bitte stelle sicher, dass du der **Eigentümer eines Servers** bist oder du **Administrator-Rechte** auf dem Server hast, um ihn zu SCNX hinzuzufügen. Wenn nicht, bitte den Eigentümer oder einen Administrator SCNX einzurichten
-und dir ["Trusted Admin"-Rechte](/docs/scnx/guilds/trusted-admins) zu geben. Wenn du einen Server erst vor kurzem erstellt hast und er dir nicht angezeigt wird,
+und dir ["Trusted Admin"-Rechte](/docs/scnx/guilds/trusted-admins) zu geben. Den Bot erstellen können nur der Server-Eigentümer oder ein Trusted Admin mit der Co-Owner-Berechtigung. Wenn du einen Server erst vor kurzem erstellt hast und er dir nicht angezeigt wird,
 aktualisiere die Serverliste mit dem "Daten neuladen" Knopf unten auf der Seite.
 :::
 ![](@site/docs/assets/setup/setup-2.png)
 
-## 3. Akzeptiere unsere Nutzungsbedingungen & Datenschutzerklärung {#step-3}
+## 3. Akzeptiere die Nutzungsbedingungen & den Auftragsverarbeitungsvertrag {#step-3}
 
-Um die Einrichtung abzuschließen, musst du unseren [SCNX-Nutzungsbedingungen](https://scootk.it/scnx-tos)
-und den [SCNX-Datenschutzrichtlinien](https://scootk.it/scnx-privacy) zustimmen. Diese Dokumente enthalten Informationen, wie und wofür du SCNX nutzen kannst
-und wie wir deine Daten verarbeiten (tl;dr: Wir verarbeiten nur die Daten, die benötigt werden, um SCNX zu betreiben).
+Um die Einrichtung abzuschließen, lies die [SCNX-Nutzungsbedingungen](https://scootk.it/scnx-tos) und den
+Auftragsverarbeitungsvertrag (Data Processing Agreement), der dir im Dashboard angezeigt wird. Setze beide Häkchen und klicke auf den grünen Knopf,
+um deinen Server einzurichten. Wie wir deine personenbezogenen Daten verarbeiten, steht in unseren
+[SCNX-Datenschutzhinweisen](https://scootk.it/scnx-privacy).
 
 ![](@site/docs/assets/setup/setup-4.png)
 
@@ -50,7 +51,18 @@ und wie wir deine Daten verarbeiten (tl;dr: Wir verarbeiten nur die Daten, die b
 
 Dein Server wurde erfolgreich zu SCNX hinzugefügt :tada:
 
-Du kannst jetzt damit anfangen [deinen eigenen Bot](/docs/custom-bot) oder [einen Modmail-Bot](/de/docs/support-bot/modmail/intro) zu erstellen oder einfach alle Funktionen auszuprobieren, die dich interessieren -
-Unsere [Dokumentation](/) und unsere [Teammitglieder](https://scnx.app/help) auf dem [Discord-Server](https://scootk.it/dc-de) werden dir bei allem weiterhelfen.
+SCNX zeigt dir jetzt ein paar erste Schritte. Die meisten gehen so vor:
+
+1. [Erstelle deinen eigenen Bot](/docs/custom-bot).
+2. [Wähle Module aus und konfiguriere sie](/docs/custom-bot#step-4).
+3. Im Starter-Plan: [Halte deinen Bot online](/docs/custom-bot#keep-online).
+
+Wenn du Modmail oder Tickets möchtest, [richte den Support-Bot ein](/docs/support-bot) (dafür brauchst du einen bezahlten Plan,
+siehe [Pläne & Abonnements](/docs/scnx/guilds/plans)). Unsere [Dokumentation](/) und unsere [Teammitglieder](https://scnx.app/help)
+auf dem [Discord-Server](https://scootk.it/dc-de) helfen dir gerne weiter.
 
 ![](@site/docs/assets/setup/setup-5.png)
+
+## Anwendungsbeispiel {#use-cases}
+
+- [Anleitungen nach Servertyp](/de/docs/use-cases)

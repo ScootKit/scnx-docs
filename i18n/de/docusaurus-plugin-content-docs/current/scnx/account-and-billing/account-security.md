@@ -11,6 +11,9 @@ Schütze dein SCNX-Konto mit Zwei-Faktor-Authentifizierung (2FA). Wenn 2FA aktiv
 
 Alle Sicherheitseinstellungen verwaltest du unter [scnx.app/user/security](https://scnx.app/user/security).
 
+Um deine erste 2FA-Methode einzurichten, muss dein Discord-Login aktuell sein. Bittet dich SCNX, dich erneut mit Discord
+anzumelden, tu das und richte 2FA direkt danach ein.
+
 ## Zwei-Faktor-Authentifizierung einrichten
 
 Du kannst eine oder beide der folgenden 2FA-Methoden für dein Konto einrichten:
@@ -39,7 +42,7 @@ Wenn du bereits einen Sicherheitsschlüssel eingerichtet hast, kannst du die Aut
 Verwende einen physischen Sicherheitsschlüssel wie einen **YubiKey** oder ein beliebiges FIDO2/WebAuthn-kompatibles Gerät. Sicherheitsschlüssel bieten den stärksten Schutz, da sie nicht per Phishing kompromittiert werden können.
 
 1. Gehe zu [scnx.app/user/security](https://scnx.app/user/security)
-2. Klicke im Abschnitt **Sicherheitsschlüssel** auf **Sicherheitsschlüssel hinzufügen**
+2. Klicke im Abschnitt **Hardware-Sicherheitsschlüssel** auf **Schlüssel hinzufügen**
 3. Gib einen Namen für deinen Schlüssel ein (z. B. „YubiKey Blau")
 4. Folge der Aufforderung deines Browsers, den Schlüssel zu registrieren (du musst den Schlüssel möglicherweise berühren oder antippen)
 
@@ -56,7 +59,7 @@ Recovery Codes sind Einmalcodes, mit denen du auf dein Konto zugreifen kannst, w
 ### Recovery Codes generieren
 
 1. Gehe zu [scnx.app/user/security](https://scnx.app/user/security)
-2. Klicke im Abschnitt **Recovery Codes** auf **Recovery Codes generieren** (oder **Neu generieren**, wenn du bereits Codes hast)
+2. Klicke im Abschnitt **Wiederherstellungscodes** auf **Codes generieren** (oder **Neue Codes generieren**, wenn du bereits Codes hast)
 3. Du erhältst **8 Recovery Codes**
 4. **Bewahre sie sicher auf** – kopiere sie in einen Passwortmanager oder drucke sie aus und bewahre sie an einem sicheren Ort auf
 
@@ -80,7 +83,7 @@ Wenn du deine Recovery Codes gespeichert hast, verwende einen davon, um deine Id
 
 Wenn du sowohl dein 2FA-Gerät als auch deine Recovery Codes verloren hast, kannst du deine 2FA per E-Mail zurücksetzen:
 
-1. Leite auf der Sicherheitsseite einen 2FA-Reset ein, indem du die E-Mail-Adresse deines Kontos eingibst
+1. Klicke auf der Sicherheitsseite auf **Zugang verloren? 2FA zurücksetzen** und gib die E-Mail-Adresse deines Kontos ein
 2. Du erhältst eine Bestätigungs-E-Mail – klicke auf den Link, um den Reset zu bestätigen
 3. Eine **7-tägige Wartezeit** beginnt nach der Bestätigung
 4. Nach 7 Tagen werden deine 2FA-Methoden automatisch entfernt und du kannst neue einrichten
@@ -93,7 +96,7 @@ Du kannst einen ausstehenden 2FA-Reset jederzeit vor der Ausführung von der [Si
 
 ### Option 3: Support kontaktieren
 
-Wenn die E-Mail-basierte Wiederherstellung nicht verfügbar ist (z. B. weil du sie deaktiviert hast – siehe unten), [kontaktiere das SCNX-Support-Team](https://scnx.app/help) für eine manuelle Identitätsverifizierung.
+Wenn die E-Mail-basierte Wiederherstellung nicht verfügbar ist (z. B. weil du sie deaktiviert hast – siehe unten), [kontaktiere das SCNX-Support-Team](https://scnx.app/help) für eine manuelle Identitätsverifizierung. Der Support kann nur helfen, wenn du uns zuvor Angaben übermittelt hast, mit denen wir dich identifizieren können.
 
 ## E-Mail-Selbstwiederherstellung deaktivieren {#disable-email-recovery}
 
@@ -138,6 +141,12 @@ Wenn du eine sensible Aktion durchführst (z. B. Sicherheitseinstellungen änder
 - **Recovery Code:** Sudo Mode dauert **10 Minuten**
 
 Nach dem Ablauf wirst du für die nächste sensible Aktion erneut zur Verifizierung aufgefordert.
+
+## Verbundene KI-Clients {#ai-clients}
+
+Auf der Sicherheitsseite stehen auch die **Verbundenen KI-Clients**: die KI-Clients, denen du Zugriff auf deine Server über
+SCNX erlaubt hast, und was sie dürfen. Dort kannst du den Zugriff entziehen. Der Client wird sofort getrennt und muss neu
+autorisiert werden. Mehr dazu unter [deinen KI-Assistenten verbinden](/docs/custom-commands/mcp).
 
 ## Empfehlungen
 

@@ -7,7 +7,7 @@ description: "Covers setting up and changing the dcserver.link URL of your serve
 
 # dcserver.link
 
-Create an unique vanity URL to your server (e.g. `https://dcserver.link/yourservername`).
+Create a unique vanity URL to your server (e.g. `https://dcserver.link/yourservername`).
 
 <IncludedInPlan data={{PROFESSIONAL: true, UNLIMITED: true, STARTER: true}} />
 
@@ -26,7 +26,7 @@ the [server settings page](https://scnx.app/glink?page=settings) of your server 
 
 ## Setup {#setup}
 
-Before you start, make sure that you have create a [CustomBot](/docs/custom-bot/intro) that has the "Create invites" permission on your server.
+Before you start, make sure that you have created a [CustomBot](/docs/custom-bot/intro) that has the "Create invites" permission on your server.
 
 To get started, visit the [server settings page](https://scnx.app/glink?page=settings) of your server on SCNX. Scroll
 down to the "dcserver.link-URL" section and click on "Get started".
@@ -42,10 +42,16 @@ To change your dcserver.link URL, please visit [server settings page](https://sc
 server on SCNX. Scroll down to the "dcserver.link-URL" section and click on "Change link". You'll be able to enter your
 new URL. Once done, click on "Save" to save your changes.
 
-Your new URL can only contain lowercase letters numbers and this character: `-`.
+Your new URL can only contain lowercase letters, numbers and this character: `-`.
 
 Please note that **URLs need to be unique** on the whole network. If a URL you want to use is already in use, you will
-be shown an error message. Please to [disputes](#disputes) about what you can do in such situations.
+be shown an error message. Please see [disputes](#disputes) to learn what you can do in such situations.
+
+## Landing page instead of an invite {#landing-page}
+
+In the same section you can choose what happens when someone opens your link: "Instant redirect to generated invite" or
+"Landing page (your website)". The landing page needs a published [SCNX website](/docs/sites/intro). While your website
+isn't published, visitors are sent to the invite instead.
 
 ## How does invite generation work? {#invites}
 
@@ -57,7 +63,7 @@ If creating an invite fails (this might happen if you temporarily block invites 
 shown. Please note that SCNX might in certain situations create multiple invites an hour to ensure a smooth experience
 for your users.
 
-Please make sure you whitelist the your CustomBot from security systems such as WickBot, as these bots might
+Please make sure you whitelist your CustomBot from security systems such as WickBot, as these bots might
 interfere with the generation of dcserver.link URLs.
 
 You can select which channel the invite should be generated in [your dashboard](https://scnx.app/glink?page=settings).

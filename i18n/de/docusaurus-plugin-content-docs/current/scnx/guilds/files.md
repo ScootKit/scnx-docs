@@ -15,7 +15,7 @@ Ursprünglich eine reine Bildbibliothek, unterstützt sie mittlerweile jede Date
 
 Wann immer dein Custom Bot, Support Bot oder das Dashboard eine Datei benötigt - ein Willkommensbanner, ein Embed-Thumbnail, einen Voice-over-Clip, einen archivierten Ticket-Anhang - wird sie hier abgerufen. Eine Bibliothek, eine Quote, eine Team-Ansicht.
 
-- **Team-Zusammenarbeit:** Jeder **vertrauenswürdige Admin** auf deinem Server kann Dateien aus der gemeinsamen Bibliothek ansehen, bearbeiten und löschen, damit euer Team die Assets eures Servers gemeinsam pflegen kann.
+- **Team-Zusammenarbeit:** Alle mit Dashboard-Zugriff auf deinen Server können Dateien ansehen und auswählen. Zum Hochladen, Bearbeiten und Löschen braucht es die Berechtigung Administrator oder Mitbesitzer, eine beliebige Custom-Bot- oder Website-Berechtigung oder **Ändere und lade die Konfiguration des Support-Bots neu** (siehe [Trusted Admins](/docs/scnx/guilds/trusted-admins)).
 - **Überall nutzbar:** Jeder Datei-Picker in SCNX (Bild-Felder, Audio-Felder usw.) zeigt diese Bibliothek neben deinen persönlichen Dateien an, mit einem Klick zum Wechseln zwischen beiden.
 - **Einmal hochladen, überall verwenden:** Lade eine Datei einmal in die Serverbibliothek hoch oder generiere sie dort, und jeder in deinem Team kann sie in jeder Konfiguration verwenden.
 - **Füllt sich automatisch:** Dein Support Bot kann [Ticket-Anhänge automatisch archivieren](/docs/support-bot/general/modmail-net#attachment-archival), damit sie die kurzlebigen Discord-Links überdauern.
@@ -123,7 +123,7 @@ Mehrere Custom-Bot-Module bewahren Discord-Anhänge in der Bibliothek, damit sie
 - **Starboard** - wenn eine Nachricht genug Sterne sammelt, um auf dem Starboard zu landen, werden alle darin enthaltenen Bilder in die Bibliothek kopiert, damit der Starboard-Eintrag auch nach Bearbeitung oder Löschung der Originalnachricht korrekt gerendert wird.
 - **Weitere anhang-bewahrende Module** - jede Custom-Bot-Funktion, die einen Anhang über die ursprüngliche Discord-Nachricht hinaus erhalten muss, nutzt diese Bibliothek.
 
-Diese Speicherungen zählen zu deiner Dateispeicher-Quote (es sind echte Dateien, die du hostest). Wenn du bevorzugst, dass der Custom Bot überhaupt nichts in deiner Bibliothek archiviert, deaktiviere den zentralen Datei-Speicher-Schalter in der [Custom-Bot-Kernkonfiguration](/docs/custom-bot/intro) - das deaktiviert automatische Speicherungen in allen Modulen auf einmal. Keine Jagd nach einzelnen Modul-Schaltern.
+Diese Speicherungen zählen zu deiner Dateispeicher-Quote (es sind echte Dateien, die du hostest). Wenn du bevorzugst, dass der Custom Bot überhaupt nichts in deiner Bibliothek archiviert, aktiviere **Anhangsarchivierung deaktivieren** in der [Custom-Bot-Kernkonfiguration](/docs/custom-bot/intro) - das deaktiviert automatische Speicherungen in allen Modulen auf einmal. Keine Jagd nach einzelnen Modul-Schaltern.
 
 ## Speicherlimits {#understanding-storage-limits}
 
@@ -145,6 +145,10 @@ Dateien, die dein Custom Bot oder Support Bot automatisch speichert - [Ticket-An
 | Enterprise   | ~2 GB          |
 
 Wenn dein Server das Limit erreicht, werden neue Uploads blockiert, bis du alte Dateien löschst oder deinen SCNX-Plan aufrüstest. Bots, die bei erschöpftem Kontingent hochzuladen versuchen, überspringen den Upload stillschweigend - die Funktion arbeitet weiter, kann nur nichts Neues speichern.
+
+Du brauchst mehr Platz, ohne deinen Plan zu wechseln? Auf der Dateien-Seite kannst du zusätzlichen Speicherplatz für deinen Server kaufen.
+
+Dateien aus Tickets werden automatisch gelöscht, sobald das letzte Ticket gelöscht wird, in dem sie verwendet werden. Willst du so eine Datei behalten, markiere sie als Favorit, benenne sie um oder füge einen Tag hinzu.
 
 ![Screenshot der Dateibibliotheks-Galerie mit Dateien und Speicherfortschrittsbalken](@site/docs/assets/scnx/guilds/files/guild-images.png)
 
@@ -188,17 +192,18 @@ Jede Dateikarte hat ein Schnell-Aktions-Menü:
 ### Dateien löschen {#deleting-images}
 
 :::danger Vorsicht - „Alle löschen" ist irreversibel
-Der Button **Alle Dateien löschen** in der linken Seitenleiste löscht sofort und unwiderruflich **jede Datei** in der Bibliothek deines Servers - einschließlich Dateien, die aktuell von deinen Bots verwendet, in Ticket-Transkripten referenziert oder in Konfigurationen eingebettet sind. Tu das nur, wenn du wirklich sicher bist, dass nichts Aktives darauf angewiesen ist.
+Der Button **Alle Bilder löschen** in der linken Seitenleiste löscht unwiderruflich **jede Datei** in der Bibliothek deines Servers - einschließlich Dateien, die aktuell von deinen Bots verwendet, in Ticket-Transkripten referenziert oder in Konfigurationen eingebettet sind. Nutzen können ihn nur der Server-Eigentümer, Mitbesitzer und Trusted Admins mit der Administrator-Berechtigung. Tu das nur, wenn du wirklich sicher bist, dass nichts Aktives darauf angewiesen ist.
 :::
 
 :::info Cache-Löschung
-Eine Datei wird im selben Moment aus deiner Bibliothek entfernt, in dem du sie löschst, aber einige CDN- und Browser-Caches können eine zuvor geladene Kopie bis zu einigen Tagen weiter ausliefern, bevor sie aufholen. Das ist normales Web-Verhalten - nicht etwas, das SCNX (oder unser Support-Team) erzwingen kann. Bereits auf Discord gesendete Nachrichten können die Datei länger laden, bis diese Nachrichten manuell gelöscht werden.
+Eine Datei wird im selben Moment aus deiner Bibliothek entfernt, in dem du sie löschst. Wer den Link schon hat, kann sie eventuell noch bis zu 24 Stunden öffnen, bis zwischengespeicherte Kopien ablaufen.
 :::
 
 Du gibst Speicherplatz frei, indem du nicht mehr benötigte Dateien löschst.
 
 - **Einzellöschung:** Klicke **Löschen** auf einer Dateikarte.
 - **Massenlöschung:** Aktiviere die Checkbox auf mehreren Karten (ein blauer Ring erscheint), dann klicke **Ausgewählte löschen** in der oberen Leiste. Max. 50 Dateien pro Aktion.
+- **Mehrere bearbeiten:** Mit mehreren ausgewählten Dateien kannst du sie auch als Favorit markieren oder die Markierung entfernen und allen einen Tag hinzufügen.
 
 ## Dateien in Bot-Konfigurationen verwenden {#how-to-use-your-images-in-bot-configurations}
 

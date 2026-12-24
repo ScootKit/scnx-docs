@@ -11,5 +11,8 @@ description: "Empfehlungen sind auf SCNX bis auf Weiteres nicht verfügbar. Die 
 Empfehlungen sind bis auf Weiteres nicht verfügbar.
 :::
 
-Diese Seite ist aktuell nicht auf docs.scnx.xyz verfügbar. Bitte nutze
-unseren [FAQ-Artikel](https://faq.scnx.app/scnx-referrals-faq/), um mehr über Empfehlungen zu erfahren.
+Das Empfehlungsprogramm wird gerade überarbeitet. Im Moment kannst du keine Empfehlungen sammeln. Das steht auch auf deiner
+[Empfehlungsseite](https://scnx.app/de/user/referrals) im Dashboard. Du suchst nach kostenlosen oder günstigeren
+Möglichkeiten? Schau in [Pläne & Abonnements](/docs/scnx/guilds/plans).
+
+Der [FAQ-Artikel zu Empfehlungen](https://faq.scnx.app/scnx-referrals-faq/) beschreibt das frühere Programm.

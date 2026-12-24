@@ -14,6 +14,8 @@ Welcome to [SCNX](https://scnx.xyz). SCNX is a system designed for communities t
 Servers are the main way you'll interact with SCNX: You can [add](/docs/setup) as many as you like, and each of them will
 be able to use their own set of features:
 
+New here? Follow [Add your server to SCNX](/docs/setup), then [set up your Custom-Bot](/docs/custom-bot).
+
 - The [SCNX Dashboard](https://scnx.app): Here, owners & admins can manage their server and use features.
 - [Custom Discord Bot](https://scnx.xyz/bot) (short: "Custom Bot"): A fully configurable general-purpose Discord-Bot for
   one community, hosted completely free on SCNX. You can [get started with Custom-Bot](/docs/custom-bot)
@@ -23,7 +25,7 @@ be able to use their own set of features:
   can [get started with Support Bot](/docs/support-bot) or [open the full Support Bot Documentation](/docs/support-bot/intro).
 - [SCNX Backups](https://scnx.xyz/backups): A system to back up channels, roles, settings, messages and more of your server, taken by your own bot. You
   can [open the Backups documentation](/docs/scnx/guilds/backups).
-- dcserver.link: Create an unique vanity URL to your server (e.g. `https://dcserver.link/yourservername`). You
+- dcserver.link: Create a unique vanity URL to your server (e.g. `https://dcserver.link/yourservername`). You
   can [open dcserver.link documentation](/docs/scnx/guilds/dcserver-link).
 - Trusted-Admins: Using Trusted Admins, server owners can give access to SCNX to administrators on their
   server. [Open the Trusted-Admin documentation](/docs/scnx/guilds/trusted-admins) to learn more.
@@ -51,23 +53,23 @@ questions you might have.
 ## Other (behind-the-scenes) parts of SCNX {#behind-the-scenes}
 
 :::note
-[ScootKit](https://scootkit.net) is a German-based company running SCNX and other service-as-a-service products.
+[ScootKit](https://scootkit.net) is a German-based company running SCNX and other software-as-a-service products.
 :::
 
 - [Feature Board](https://featureboard.net/): Suggest new features for SCNX Products.
 - SCNX Marketplace: A system for third-parties to integrate new and existing products into SCNX.
-- [SCNX Documentation](/): This documentation aimed to explain as many features of SCNX in detail as possible.
+- [SCNX Documentation](/): This documentation aims to explain as many features of SCNX in detail as possible.
 - [SCNX FAQ](https://faq.scnx.app): Legacy articles about a few topics on SCNX (mostly used for legal stuff). Previously
   used as documentation and was replaced by this newer site.
-- [scnx.tips](https://scnx.tips): Helpful tips, guides & ticks about SCNX and Discord.
+- [scnx.tips](https://scnx.tips): Helpful tips, guides & tricks about SCNX and Discord.
 - SCNX Dynamic Image Generation: A system to generate dynamic images for your bots.
-- [ScootKit Paste](https://paste.scootkit.net): A pastebin-like system to store and share text files in an encrypted
+- [ScootKit Paste](https://paste.scootkit.com): A pastebin-like system to store and share text files in an encrypted
   way. Used by your bot to
   store, for example, logs or ticket transcripts.
 - Bot-Manager: A system to manage hosted bots and communicating with Bot-Hosts on SCNX.
 - Bot-Host: A server hosting bots. Users can switch their Bot-Host in the dashboard.
 - [SCNX Helper Program](https://scnx.app/user/helper-application): A program to allow involved community members with
   technical knowledge about SCNX to
-  receive recognition and perks based as an "SCNX Helper" on our [Discord server](https://scootk.it/dc).
+  receive recognition and perks as an "SCNX Helper" on our [Discord server](https://scootk.it/dc).
 - ScootKit RSS Hub: System designed to handle traffic and notifications for CustomBot Notification-Modules.
 - and more... :wink:

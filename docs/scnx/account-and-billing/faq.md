@@ -172,6 +172,8 @@ See [Account Security - Losing Access](/docs/scnx/account-and-billing/account-se
 
 [Contact our team](https://scnx.app/help) to request deletion of your SCNX account and all associated data. As we are based in the European Union, we comply with the [GDPR](https://gdpr-info.eu/) and will process your request promptly.
 
+After our team has started the deletion, you get an email with the subject "Confirm Account Deletion". Nothing is deleted until you open the link in it. The link is valid for 7 days, and the email lists what gets deleted and what has to be kept. You get another email once the deletion is complete.
+
 ## Privacy & Discord Access
 
 ### Required scopes for Discord {#discord-access}
@@ -199,7 +201,7 @@ SCNX uses the **email address from your Discord account** to send you important 
 - **Moderation decisions** (statement of reasons under SCNX ToS §23, sent from `compliance@scnx.xyz` - see the [Policy & Compliance tab](https://scnx.app/glink?page=policy) of the affected server)
 - **2FA reset confirmations**
 - **SCNX Care accommodation vouchers**
-- **Deletion confirmations**
+- **Account deletion confirmations** (see [Delete account](#account-deletion); deleting a server or bot sends no email)
 - **Legal notices** (Terms of Service changes, policy updates)
 
 We will never send marketing emails.
@@ -222,7 +224,7 @@ Check the following:
 
 - Look in your **spam/junk folder** for emails from `@scnx.xyz` and `@scootkit.com`
 - Make sure your Discord email is correct and accessible
-- Add the following addresses to your contacts or safe senders list: `care@scnx.xyz`, `noreply@scnx.xyz`, `no-reply@scnx.xyz`, `billing@scnx.xyz`, `compliance@scnx.xyz`, `compliance@scnx.xyz`
+- Add the following addresses to your contacts or safe senders list: `care@scnx.xyz`, `noreply@scnx.xyz`, `no-reply@scnx.xyz`, `billing@scnx.xyz`, `compliance@scnx.xyz`
 
 If you're still not receiving emails, [contact our support team](https://scnx.app/help).
 

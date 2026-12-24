@@ -31,8 +31,12 @@ Dashboard ads are displayed as small banners in the bottom-right corner of the S
 
 ## Creating an Ad
 
+Everyone who sees an ad has to be able to tell who it is from. Before you can create your first ad, SCNX needs your
+advertiser details: name, contact email and, for companies, the postal address. Send them to
+[support](https://scnx.app/help), and our team adds them to your account. They are shown to people who see your ads.
+
 1. Go to [scnx.app/user/ads](https://scnx.app/user/ads)
-2. Click **Create Ad** and select the ad type
+2. Pick the ad type you want to create
 3. Fill in the ad content:
    - **Text:** The message shown alongside your ad
    - **Media:** Upload a video (for checkin ads) or images
@@ -73,19 +77,20 @@ From the [ads dashboard](https://scnx.app/user/ads), you can:
 
 ### Ad Balance
 
-Ads are funded from your **ad balance** - a prepaid credit on your SCNX account. You can top up your balance from the ads dashboard.
+Ads are funded from your **ad balance** - a prepaid credit on your SCNX account. From the ads dashboard you can request a top-up or convert credits into ad balance.
 
 ### Payment Methods
 
 - **Pre-Paid Without Limit:** Your ads run until your balance runs out
-- **Pre-Paid With Limit:** Set a monthly spending cap - ads pause when the limit is reached
+- **Pre-Paid With Limit:** Set a monthly spending cap - ads pause when the limit is reached. The limit resets on the first of each month
+- **Free with a ScootKit Membership Level 4:** one Dashboard Ad is free while your membership is active
 
 ### Pricing
 
 | Ad Type       | Cost per Click | Cost per View               |
 | ------------- | -------------- | --------------------------- |
 | Checkin Video | 0.02 EUR       | 0.01 EUR                    |
-| Dashboard Ad  | 0.01 EUR       | 0.003 EUR (per 1,000 views) |
+| Dashboard Ad  | 0.01 EUR       | 0.03 EUR (per 1,000 views) |
 
 ## Video Specifications
 

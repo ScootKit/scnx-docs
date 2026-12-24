@@ -7,11 +7,10 @@ unlisted: false
 ## Server Status Incidents
 
 - Endpoint: GET `https://scnx.app/api/incidents`.
-- Gets the current server status incidents from Instatus, but returns additional details (such as detailed updates and
-  localizations).
-- For more basic data, use [the Instatus API](https://status.scootkit.com/public-api).
-- No authorization needed, but supports `Authorization: SCNX-Application` header. Without authorization, higher
-  ratelimits apply.
+- Gets the current incidents, maintenances and notices of the [SCNX status page](https://status.scootkit.com), including
+  detailed updates and localizations.
+- For a compact summary of the current status, use `https://status.scootkit.com/api/v1/summary`.
+- No authorization needed. Rate limits apply.
 
 ## Custom Bot Modules
 
@@ -21,11 +20,12 @@ unlisted: false
 - You may not save values of the `approximateEnableBotCount` key in objects to create historical graphs, analyze usage
   patterns or other purposes that goes above displaying this information to end users.
 - The `author` key should not be used to determine module ownership or copyright details. If a `scnxOrgID` key is present in the `author` object, use the [get marketplace organization](#marketplace-org) call.
-- No authorization needed, but supports `Authorization: SCNX-Application` header. Without authorization, higher
-  ratelimits apply.
+- No authorization needed. Rate limits apply.
 
 ## Get Marketplace organization {#marketplace-org}
 
 - Endpoint: GET `https://scnx.app/api/marketplace/organizations/:id`
-- Returns SCNX Marketplace organization data for a marketplace organization. To fetch assets, use `https://scnx.app/api/marketplace/organizations/:id/dynamic-images` or `https://scnx.app/api/marketplace/organizations/:id/modules`.
-- No authorization needed, but supports `Authorization: SCNX-Application` header.
+- Returns SCNX Marketplace organization data for a marketplace organization. `:id` can be the organization's ID or its slug.
+- No authorization needed for the organization itself. The asset endpoints
+  `https://scnx.app/api/marketplace/organizations/:id/dynamic-images` and
+  `https://scnx.app/api/marketplace/organizations/:id/modules` require a signed-in SCNX session.

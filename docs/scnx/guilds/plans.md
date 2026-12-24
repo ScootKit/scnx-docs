@@ -31,15 +31,15 @@ The amount of [backups](/docs/scnx/guilds/backups#requirements) your server can 
 | [Custom Support-Bot](/docs/support-bot/intro), hosted 24/7                                | _Not available_                                                                        | Included                                                                                                                                      | Included                                                                                                                                               |
 | [Linked Roles](/docs/linked-roles/intro)                                                  | _Not available_                                                                        | Included                                                                                                                                      | Included                                                                                                                                               |
 | Remove mention of SCNX from your all your bots (e.g. Embed-Footer)                        | _Not available_                                                                        | _Not available_                                                                                                                               | Included                                                                                                                                               |
-| Amount of [AI Credits](https://faq.scnx.app/ai-on-scnx/) awarded on the 25. of each month | 20                                                                                     | 300                                                                                                                                           | 600                                                                                                                                                    |
+| Amount of [AI Credits](https://faq.scnx.app/ai-on-scnx/) awarded on the 25. of each month | 25                                                                                     | 300                                                                                                                                           | 600                                                                                                                                                    |
 | [Commercial usage](/docs/scnx/guilds/faq#commercial-usage)                                | Not allowed                                                                            | Not allowed                                                                                                                                   | Included                                                                                                                                               |
-| Access to Premium Hosting Infrastructure                                                  | _Not available_                                                                        | _Not available_                                                                                                                               | Allowed                                                                                                                                                |
+| Access to Premium Hosting Infrastructure                                                  | _Not available_                                                                        | _Not available_                                                                                                                               | Included                                                                                                                                               |
 | **Custom-Bot**: Custom-Commands                                                           | 10                                                                                     | _unlimited_                                                                                                                                   | _unlimited_                                                                                                                                            |
 
 <details>
     <summary>Additional Plan-Restrictions for certain Custom-Bot Modules</summary>
 <table>
-    Some modules include additional plan requirement for creating multiple items (e.g. users to monitor in case of Twitter-Notifications).
+    Some modules include additional plan requirement for creating multiple items (e.g. users to monitor in case of TikTok-Notifications).
     <tr style={{fontWeight: 700}}>
         <td>Module</td>
         <td>Starter Plan</td>
@@ -47,10 +47,16 @@ The amount of [backups](/docs/scnx/guilds/backups#requirements) your server can 
         <td>Professional Plan</td>
     </tr>
     <tr>
-        <td>Automatic Messages (per category)</td>
+        <td>Automatic Messages (daily and cron, each)</td>
         <td>2</td>
         <td>5</td>
         <td>15</td>
+    </tr>
+    <tr>
+        <td>Automatic Messages (hourly)</td>
+        <td>1</td>
+        <td>4</td>
+        <td>14</td>
     </tr>
     <tr>
         <td>Application-Categories</td>
@@ -61,29 +67,24 @@ The amount of [backups](/docs/scnx/guilds/backups#requirements) your server can 
   <tr>
 <td>RSS-Notifications</td>
         <td>1</td>
-        <td>4</td>
-        <td>10</td>
+        <td>5</td>
+        <td>15</td>
     </tr><tr>
 <td>TikTok-Notifications</td>
         <td>1</td>
         <td>4</td>
         <td>10</td>
     </tr><tr>
-<td>Twitter-Notifications</td>
-        <td>1</td>
-        <td>4</td>
-        <td>10</td>
-    </tr><tr>
 <td>YouTube-Notifications</td>
         <td>1</td>
-        <td>4</td>
-        <td>10</td>
+        <td>5</td>
+        <td>15</td>
     </tr>
 <tr>
 <td>Reddit-Notifications</td>
-        <td>1</td>
-        <td>4</td>
-        <td>10</td>
+        <td>3</td>
+        <td>6</td>
+        <td>16</td>
     </tr>
 <br/>
 Please note that certain features or fields allowing greater customizations might be locked behind the Professional plan in certain modules.
@@ -107,7 +108,7 @@ our [Frequently asked questions](#faq) section.
 When upgrading the plan of a server, you can easily add additional servers for a reduced price for each server. This
 allows you to save money even if you want to use SCNX on multiple servers.
 
-You can add up to five additional servers to a plan in addition to at least one server that that has the base price.
+You can add up to five additional servers to a plan in addition to at least one server that has the base price.
 This means that you can have a total of six servers in one subscription, five of which receive a discount.
 
 Please note that subscriptions containing additional servers can't be modified, meaning that you'll need to cancel to
@@ -198,7 +199,7 @@ themselves are free of ads. You only need to watch an advertisement in your SCNX
 bot
 running.
 
-You can watch up to two ads at a time which sumps up to 14 days of hosting time. You can not have more than 14 days of
+You can watch up to two ads at a time which sums up to 14 days of hosting time. You can not have more than 14 days of
 hosting time at a time. You can also ask your [Trusted Admins](/docs/scnx/guilds/trusted-admins) to watch videos for your server.
 
 If you forget to extend your hosting time, your bots will shut down, and you won't be able to start them again without
@@ -250,7 +251,7 @@ To check if you are eligible, open the <a href="https://scnx.app/glink?page=pric
 <tr>
     <td>European Union</td>
     <td>Euro</td>
-    <td>Credit Card, PayPal, SEPA-Bank-Transfer, Klarna, paysafecard, <a href="/docs/scnx/account-and-billing/faq#direct-debit">SEPA-Direct-Debit</a>, EPS, Trustly, paysafecard, iDEAL, Przelewy24, Trustly, paysafecard, Bancontact, Revolut Pay, WeChat Pay, Amazon Pay, Apple Pay, Google Pay</td>
+    <td>Credit Card, PayPal, SEPA-Bank-Transfer, Klarna, paysafecard, <a href="/docs/scnx/account-and-billing/faq#direct-debit">SEPA-Direct-Debit</a>, EPS, Trustly, iDEAL, Przelewy24, Bancontact, Revolut Pay, WeChat Pay, Amazon Pay, Apple Pay, Google Pay</td>
     <td>Credit Card, PayPal, Apple Pay, Google Pay, Revolut Pay, <a href="/docs/scnx/account-and-billing/faq#direct-debit">SEPA-Direct-Debit</a>, <a href="/docs/scnx/account-and-billing/faq#reoccurring-transfer">Reoccurring Bank-Transfer</a></td>
 </tr>
 <tr>
@@ -273,8 +274,8 @@ a prorated refund. Please <a href="https://scnx.app/help">contact our staff</a>.
 <details>
 <summary>I want to remove an additional server from my subscription.</summary>
 
-Right now, we're unable to modify your subscription in that way. You'll need to cancel your subscription and resubscribe
-once it expires. We're working on a better solution.
+You can't remove a single server in the dashboard. Open a [billing ticket](https://scnx.app/user/support/new) and our team
+checks what is possible. Otherwise you need to cancel your subscription and subscribe again once it expires.
 
 </details>
 

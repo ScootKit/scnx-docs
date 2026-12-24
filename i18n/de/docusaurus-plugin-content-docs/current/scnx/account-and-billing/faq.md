@@ -140,9 +140,9 @@ Weitere Details findest du in der [Konto-Sicherheits-Dokumentation](/docs/scnx/a
 
 ### Wie lösche ich mein SCNX-Konto? {#account-deletion}
 
-Um dein Konto zu löschen, besuche die Kontoeinstellungen in deinem Dashboard. Bitte beachte, dass vor einer Kontolöschung alle aktiven Abonnements und Server von SCNX entfernt werden müssen.
+[Kontaktiere unser Team](https://scnx.app/de/help), um die Löschung deines SCNX-Kontos und aller zugehörigen Daten zu beantragen. Wir sitzen in der Europäischen Union, halten uns an die [DSGVO](https://dsgvo-gesetz.de/) und bearbeiten deine Anfrage zügig.
 
-Falls du Probleme hast oder Hilfe benötigst, [kontaktiere unser Team](https://scnx.app/de/help).
+Sobald unser Team die Löschung angestoßen hat, bekommst du eine E-Mail mit dem Betreff "Kontolöschung bestätigen". Gelöscht wird erst, wenn du den Link darin öffnest. Er ist 7 Tage gültig, und in der E-Mail steht, was gelöscht wird und was aufbewahrt werden muss. Ist die Löschung abgeschlossen, bekommst du eine weitere E-Mail.
 
 ## Datenschutz & Discord-Zugriff
 
@@ -171,7 +171,7 @@ SCNX verwendet die **E-Mail-Adresse deines Discord-Kontos**, um dir wichtige Mit
 - **Moderationsentscheidungen** (Begründung gemäß SCNX-Nutzungsbedingungen §23, gesendet von `compliance@scnx.xyz` - siehe den Tab [Richtlinien & Compliance](https://scnx.app/glink?page=policy) des betroffenen Servers)
 - **2FA-Zurücksetzungsbestätigungen**
 - **SCNX Care Kulanzgutscheine**
-- **Löschbestätigungen**
+- **Bestätigungen zur Kontolöschung** (siehe [Konto löschen](#account-deletion); beim Löschen eines Servers oder Bots gibt es keine E-Mail)
 - **Rechtliche Hinweise** (Änderungen der Nutzungsbedingungen, Richtlinienaktualisierungen)
 
 Wir senden niemals Marketing-E-Mails.
@@ -194,7 +194,7 @@ Stelle sicher, dass du immer Zugriff auf die E-Mail-Adresse hast, die mit deinem
 
 - Schaue in deinem **Spam-/Junk-Ordner** nach E-Mails von `@scnx.xyz` und `@scootkit.com`
 - Stelle sicher, dass deine Discord-E-Mail korrekt und erreichbar ist
-- Füge folgende Adressen zu deinen Kontakten oder sicheren Absendern hinzu: `care@scnx.xyz`, `noreply@scnx.xyz`, `no-reply@scnx.xyz`, `billing@scnx.xyz`, `compliance@scnx.xyz`, `compliance@scnx.xyz`
+- Füge folgende Adressen zu deinen Kontakten oder sicheren Absendern hinzu: `care@scnx.xyz`, `noreply@scnx.xyz`, `no-reply@scnx.xyz`, `billing@scnx.xyz`, `compliance@scnx.xyz`
 
 Wenn du weiterhin keine E-Mails erhältst, [kontaktiere unser Support-Team](https://scnx.app/help).
 

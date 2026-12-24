@@ -11,5 +11,8 @@ description: "Referrals are not currently available on SCNX. This page points yo
 Referrals are not currently available.
 :::
 
-This site is not currently available on docs.scnx.xyz. Please use
-our [FAQ Article](https://faq.scnx.app/scnx-referrals-faq/) to learn more about referrals.
+The referral program is being reworked. Right now, no referrals can be earned. Your
+[referrals page](https://scnx.app/user/referrals) in the dashboard says the same.
+To see how to use SCNX for free or pay less on several servers, read [Plans & Subscriptions](/docs/scnx/guilds/plans).
+
+The [FAQ article on referrals](https://faq.scnx.app/scnx-referrals-faq/) describes the earlier program.

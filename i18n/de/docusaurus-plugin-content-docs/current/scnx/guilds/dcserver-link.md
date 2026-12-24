@@ -51,9 +51,16 @@ Bitte beachte, dass die **URL einzigartig** im ganzen Netzwerk sein muss. Wenn d
 bereits genutzt wird, wird dir eine Fehler-Nachricht angezeigt. Bitte gehe zu [Konflikte](#disputes), um zu sehen, was
 du in einem solchen Fall tun kannst.
 
+## Landingpage statt Einladung {#landing-page}
+
+Im selben Abschnitt legst du fest, was beim Öffnen deines Links passiert: "Sofortige Weiterleitung zu einem generierten
+Invite" oder "Landingpage (deine Website)". Für die Landingpage brauchst du eine veröffentlichte
+[SCNX-Website](/docs/sites/intro). Solange deine Website nicht veröffentlicht ist, werden Besucher zur Einladung
+weitergeleitet.
+
 ## Wie werden Einladungen generiert? {#invites}
 
-Wenn aktiviert, wird dein eigener automatisch eine Einladung generieren, wenn ein Nutzer deine dcserver.link URL
+Wenn aktiviert, wird dein eigener Bot automatisch eine Einladung generieren, wenn ein Nutzer deine dcserver.link URL
 aufruft. Diese Einladung wird nach drei Stunden automatisch ablaufen und wird von SCNX so lange gespeichert und für
 weitere Anfragen verwendet. Nachdem die drei Stunden abgelaufen sind, wird SCNX erneut eine neue Einladung erstellen,
 wenn ein Nutzer auf deine URL zugreifen will.

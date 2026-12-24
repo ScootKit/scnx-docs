@@ -1,25 +1,51 @@
 ---
-title: "Discord formatting: text styles and timestamps"
+title: "Discord formatting cheat sheet: bold, spoilers, timestamps"
 sidebar_label: "Discord Formatting"
-description: "Syntax reference for Discord messages: text styles, headings, small text, lists, quotes, masked links, code blocks and dynamic timestamps."
+description: "Copyable Discord formatting cheat sheet: bold, italic, headings, lists, quotes, masked links, spoilers, subtext, timestamps and code blocks."
 ---
 
 # Discord Formatting
 
-Discord also offers various formatting options to enhance your messages. These tools allow you to structure text, highlight important information, and improve overall readability. Here's an overview of the most commonly used formatting styles and how you can use them effectively in your messages.
+To format a message in Discord, put symbols around your text: `**bold**`, `*italic*`, `||spoiler||`. Headings, lists and
+quotes start with a symbol at the beginning of the line, followed by a space. This works in normal messages, and you do
+not need a bot.
+
+## Discord formatting cheat sheet {#cheat-sheet}
+
+| What you want                  | Type this                                                            |
+| ------------------------------ | -------------------------------------------------------------------- |
+| Bold                           | `**bold**`                                                           |
+| Italic                         | `*italic*`                                                           |
+| Bold italic                    | `***text***`                                                         |
+| Underline                      | `__text__`                                                           |
+| Strikethrough                  | `~~text~~`                                                           |
+| Spoiler                        | `\|\|text\|\|`                                                       |
+| Heading (large, medium, small) | `# Text` `## Text` `### Text`                                        |
+| Subtext (small grey text)      | `-# text`                                                            |
+| Bullet list                    | `- item`                                                             |
+| Numbered list                  | `1. item`                                                            |
+| Quote, one line                | `> text`                                                             |
+| Quote, everything that follows | `>>> text`                                                           |
+| Masked link                    | `[text](https://example.com)`                                        |
+| Link without preview           | `<https://example.com>`                                              |
+| Inline code                    | `` `code` ``                                                         |
+| Code block                     | Three backticks before and after, see [links and code](#links--code) |
+| Timestamp, date and time       | `<t:1737835851:f>`                                                   |
+| Timestamp, "in 5 minutes"      | `<t:1737835851:R>`                                                   |
+| Show the characters as typed   | `\*text\*`                                                           |
 
 ## Text Formatting
 
 These formatting options represent different styles for messages that you can use in Discord to improve readability and structure. Discord message formatting allows you to emphasize important information, highlight key points, and organize text more effectively. By using these basic message styles, you can make your messages easier to understand, more visually appealing, and more engaging for other users. The following section provides an overview of the most commonly used formatting styles available in Discord.
 
-| Style             | Syntax               | Result         |
-| :---------------- | :------------------- | :------------- |
-| **Italic**        | `*Text*` or `_Text_` | _Text_         |
-| **Bold**          | `**Text**`           | **Text**       |
-| **Bold Italic**   | `***Text***`         | **_Text_**     |
-| **Underline**     | `__Text__`           | T͟e͟x͟t           |
-| **Strikethrough** | `~~Text~~`           | ~~Text~~       |
-| **Spoiler**       | See screenshot       | See screenshot |
+| Style             | Syntax               | Result               |
+| :---------------- | :------------------- | :------------------- |
+| **Italic**        | `*Text*` or `_Text_` | _Text_               |
+| **Bold**          | `**Text**`           | **Text**             |
+| **Bold Italic**   | `***Text***`         | **_Text_**           |
+| **Underline**     | `__Text__`           | T͟e͟x͟t                 |
+| **Strikethrough** | `~~Text~~`           | ~~Text~~             |
+| **Spoiler**       | `\|\|Text\|\|`       | Hidden until clicked |
 
 ![A screenshot showing spoiler, small text and all the styles at the top](@site/docs/assets/discord-formatting/en/types.png)
 

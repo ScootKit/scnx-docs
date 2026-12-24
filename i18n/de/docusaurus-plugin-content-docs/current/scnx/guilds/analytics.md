@@ -101,7 +101,7 @@ Die Abmeldung gilt nur für deinen Server. Mit `/analytics-privacy opt-in` kann 
 
 Beides findest du unter **Datenschutz** auf der Statistiken-Seite. Nutzen kann es nur der Serverinhaber.
 
-- **Analysedaten herunterladen** erstellt in deinem Browser eine JSON-Datei mit allem, was dein Bot für die Statistiken gespeichert hat. Sie umfasst den ganzen Verlauf, nicht nur den Zeitraum, den du gerade siehst.
+- **Analysedaten herunterladen** erstellt in deinem Browser eine JSON-Datei aus den Ansichten deines Dashboards. Sie umfasst den ganzen Verlauf, nicht nur den Zeitraum, den du gerade siehst. Sie ist keine Kopie der Datenbank und enthält deshalb eventuell nicht jeden einzelnen Eintrag.
 - **Alle Analysedaten löschen** entfernt dauerhaft alle Statistikdaten, die dein Bot für deinen Server hat. Die Datenbank deines Bots ist die einzige Kopie, das lässt sich also nicht rückgängig machen. Lade vorher eine Kopie herunter, wenn du eine brauchst. Mitglieder, die sich abgemeldet haben, bleiben abgemeldet.
 
 Sind die Statistiken danach noch aktiv, beginnt die Erfassung wieder bei null.
@@ -116,7 +116,7 @@ Der Serverinhaber und Co-Inhaber können die Statistiken sehen und nutzen. [Vert
     <summary>Die Seite zeigt „Dein Bot ist gerade offline"</summary>
     <ul>
         <li>Dein Bot erfasst die Statistiken selbst. Solange er offline ist, gibt es also nichts anzuzeigen. Starte deinen Bot in seinem Dashboard.</li>
-        <li>Bots im kostenlosen Plan stoppen nach einer Weile ohne Aktivität automatisch.</li>
+        <li>Im Starter-Plan stoppt dein Bot, wenn die kostenlose Hosting-Zeit abläuft. <a href="/docs/custom-bot#keep-online">Verlängere sie</a>.</li>
     </ul>
 </details>
 <details>

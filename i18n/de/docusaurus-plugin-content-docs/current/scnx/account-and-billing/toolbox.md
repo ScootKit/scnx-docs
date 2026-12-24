@@ -2,7 +2,7 @@
 sidebar_position: 1
 title: "SCNX Werkzeuge: Zeitstempel, Level-XP und GLinks"
 sidebar_label: "Werkzeuge"
-description: "Die SCNX Werkzeuge im Überblick: Zeitstempel-Ersteller mit allen Formaten, Level-XP-Rechner samt Formel und Tipps sowie der GLink-Ersteller für Dashboard-Links."
+description: "Die SCNX Werkzeuge im Überblick: Zeitstempel-Ersteller mit allen Formaten, Level-XP-Rechner samt Tipps sowie der GLink-Ersteller für Dashboard-Links."
 ---
 
 # Werkzeuge
@@ -16,9 +16,8 @@ einfacher zu machen.
 
 Nutze den Zeitstempel-Generator, um Daten und Zeitpunkte in Nachrichten auf Discord einzufügen. Der Zeitpunkt wird immer
 in der Zeitzone des Endnutzers angezeigt - keine Verwirrung mit den ganzen Zeitzonen mehr. Wähle einfach einen Zeitpunkt
-oben, wähle das passende Format, kopiere das Ergebnis und füge es in
-das [Zeitstempel-Generator-Werkzeug](https://scnx.app/de/user/tools?page=timestamp-generator) ein. Die Zeit wird dann
-angezeigt, sobald die Nachricht abgesendet wurde.
+im [Zeitstempel-Generator-Werkzeug](https://scnx.app/de/user/tools?page=timestamp-generator), wähle das passende Format, kopiere das Ergebnis und füge es in Discord
+ein. Die Zeit wird angezeigt, sobald die Nachricht abgesendet wurde.
 
 Hier sind alle verfügbaren Formate:
 
@@ -34,20 +33,17 @@ Hier sind alle verfügbaren Formate:
 
 ## SCNX Level-XP-Rechner {#level-generator}
 
-Verwende den Level-XP-Rechner, um zu berechnen, wie viel XP ein Nutzer braucht, um ein bestimmtes Level beim eigenen Bot im Levelsystem
-von SCNX zu erreichen.
-Gib dafür einfach das gewünschte Level in das [Level-XP-Rechner-Werkzeug](https://scnx.app/de/user/tools?page=level-calculator) ein,
-um zu sehen, wie viel XP für das Level notwendig sind.
+Der [Level-XP-Rechner](https://scnx.app/de/user/tools?page=level-calculator) zeigt, wie viel XP jemand braucht, um im
+Levelsystem deines Custom-Bots ein bestimmtes Level zu erreichen. Das Werkzeug bringt dich inzwischen zum
+[Level-Simulator](/docs/custom-bot/modules/community/levels#level-simulator): Trage dort deine Einstellungen ein und er
+berechnet die Werte für deine Levelkurve.
 
 ### Hilfreiche Tipps & Tricks für dein Level-System
 
-- Jeder Nutzer startet bei Level 1.
-- Zwar kannst du nicht das XP anpassen, was man für ein bestimmtes Level benötigt, aber du kannst anpassen, wie viel XP
-  Nutzer pro Nachricht verdienen - das erlaubt es dir effektiv auch, Level-Ups zu kontrollieren.
-- Diese Berechnung gibt dir keine Infos darüber, wie viele Nachrichten man braucht, um ein bestimmtes Level zu
-  erreichen.
-- Mit folgender Formel kannst du das notwendige XP
-  berechnen: `XPNeededToLevelUp = (LevelToCalculate - 1) * 750 + ((LevelToCalculate - 1) * 500) [XP]`.
+- Jeder Nutzer startet bei Level 1. Ist **Von Level 0 starten?** eingeschaltet, wird das erste Level als 0 angezeigt.
+- Wie viel XP ein Level kostet, bestimmst du über die [Levelkurve](/docs/custom-bot/modules/community/levels#level-curves),
+  auch mit einer eigenen Formel. Außerdem kannst du anpassen, wie viel XP Nutzer verdienen.
+- Die Berechnung sagt dir nicht, wie viele Nachrichten man für ein Level braucht.
 - Wir empfehlen dir, das XP deines Servers regelmäßig zurückzusetzen, damit auch neue Mitglieder hohe Platzierungen
   erreichen können - gib aber älteren, aktiveren Nutzern etwas Kleines im Gegenzug :heart:
 

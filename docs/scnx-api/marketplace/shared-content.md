@@ -23,7 +23,7 @@ Before you can use the Shared Content API, you need to complete a few setup step
 
 1. Open your organization's page on the SCNX dashboard
 2. Navigate to **Integrations** in the sidebar
-3. Click **Create Application** and give it a name (e.g., "My Content Bot")
+3. Click **Create application** and give it a name (e.g., "My Content Bot")
 4. Your application starts in `UNRELEASED` status - you'll need to publish it before the API token works
 
 ### Step 2: Enable the Shared Content Feature {#step-2-enable-the-shared-content-feature}
@@ -620,6 +620,7 @@ If the specified config file does not exist in the module, the API returns `404`
 | `403`  | Organization has not agreed to the Shared Marketplace Content Terms of Service.                                                                                   |
 | `404`  | Content item does not exist or does not belong to your organization.                                                                                              |
 | `429`  | Rate limit exceeded. Check the `Retry-After` header for when you can retry.                                                                                       |
+| `451`  | Publishing from your country is not available. Only requests that create or update content are affected.                                                          |
 
 ### Common Issues {#common-issues}
 

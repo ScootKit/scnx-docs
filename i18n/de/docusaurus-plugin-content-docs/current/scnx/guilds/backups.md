@@ -36,6 +36,7 @@ Für manche Funktionen gelten zusätzliche Voraussetzungen:
 | Automatische Backups                       | Unser Unlimited-Plan oder höher, oder Backup+                                                             |
 | Nachrichten sichern                        | Unser Unlimited-Plan oder höher, oder Backup+                                                             |
 | Mitgliederrollen und offene Forum-Beiträge | Unser Professional-Plan oder Backup+                                                                      |
+| Text von Nachrichten und Forum-Beiträgen   | Der **Message Content Intent**, im Discord Developer Portal für deinen Bot eingeschaltet                  |
 | Passwortschutz und Export                  | Unser Professional-Plan oder Backup+                                                                      |
 | Mitgliederrollen                           | Ein Neustart deines Bots, nachdem du sie aktiviert hast. Manche Bot-Hosts unterstützen das nicht.         |
 | Wiederherstellen und Exportieren           | Owner oder Co-Owner des Servers, mit Zwei-Faktor-Authentifizierung im SCNX-Konto                          |
@@ -128,7 +129,12 @@ Gib deinem Bot vorher die Administrator-Berechtigung und schiebe seine Rolle üb
 
 1. Öffne die [Backup-Seite](https://scnx.app/de/glink?page=backups) und klicke beim gewünschten Backup auf **Backup wiederherstellen**.
 2. **Wähle, was wiederhergestellt wird.** Für jeden Teil des Backups hast du drei Möglichkeiten:
-   - **Nur Fehlendes hinzufügen** (Standard): Fügt alles aus dem Backup hinzu, was auf deinem Server nicht mehr da ist. Es wird nichts gelöscht.
+   - **Nur Fehlendes hinzufügen** (Standard): Fügt alles aus dem Backup hinzu, was auf deinem Server nicht mehr da ist. Rollen, Kanäle und Nachrichten werden nicht gelöscht. In manchen Teilen passiert aber mehr als nur Ergänzen:
+     - **Servereinstellungen** werden mit denen aus dem Backup überschrieben.
+     - **Mitgliederrollen:** Mitglieder aus dem Backup bekommen die Rollen von damals. Rollen, die sie seitdem bekommen haben, werden ihnen abgenommen.
+     - Im Backup gespeicherte **Kanalberechtigungen** überschreiben die aktuellen derselben Rolle oder desselben Mitglieds.
+     - **Servericon, Banner und Einladungshintergrund**, **Onboarding** und **Willkommensbildschirm** werden ersetzt.
+     - **Nachrichten und Forum-Beiträge** werden erneut gepostet, auch wenn sie noch da sind.
    - **Alles in diesem Bereich ersetzen**: Bringt diesen Teil deines Servers auf den Stand des Backups. Alles, was nicht im Backup ist, wird gelöscht.
    - **Bereich überspringen**: Lässt diesen Teil deines Servers, wie er ist.
 3. **Prüfe deine Änderungen.** Noch hat sich nichts geändert. Der Dialog zeigt dir, was deine Auswahl bewirkt.
@@ -210,6 +216,7 @@ Der Server-Owner und Co-Owner können alles. Mit der Berechtigung **Verwalte Bac
         <li>Öffne beim Backup <b>Inhalt dieses Backups</b>. Teile, die fehlen, sind mit <b>Nicht enthalten</b> und dem Grund markiert.</li>
         <li>Gib deinem Bot die Administrator-Berechtigung und schiebe seine Rolle über alle anderen Rollen.</li>
         <li>Für Mitgliederrollen schalte sie in deinen Backup-Einstellungen ein und starte deinen Bot neu.</li>
+        <li>Für Nachrichten und Forum-Beiträge schaltest du im Discord Developer Portal den <b>Message Content Intent</b> deines Bots ein, startest den Bot neu und erstellst ein neues Backup.</li>
     </ul>
 </details>
 <details>
@@ -238,7 +245,7 @@ Der Server-Owner und Co-Owner können alles. Mit der Berechtigung **Verwalte Bac
     <summary>Bei einer Wiederherstellung sind einige Einträge fehlgeschlagen</summary>
     <ul>
         <li>Gib deinem Bot die Administrator-Berechtigung und schiebe seine Rolle über alle anderen Rollen.</li>
-        <li>Starte die Wiederherstellung noch einmal mit <b>Nur Fehlendes hinzufügen</b>. Dabei wird nur ergänzt, was noch fehlt.</li>
+        <li>Starte die Wiederherstellung noch einmal mit <b>Nur Fehlendes hinzufügen</b>. Wähle das nur für die fehlgeschlagenen Teile und überspringe die anderen, weil manche Teile Vorhandenes überschreiben oder doppelt anlegen (siehe <a href="#restore-self">Wiederherstellen</a>).</li>
     </ul>
 </details>
 <details>
@@ -259,3 +266,7 @@ Der Server-Owner und Co-Owner können alles. Mit der Berechtigung **Verwalte Bac
         <li>Bitte <a href="https://scnx.app/de/help">kontaktiere unser Team</a>, wir beheben das für dich.</li>
     </ul>
 </details>
+
+## Anwendungsbeispiel {#use-cases}
+
+- [Große Umbauten mit Backups und Teamrechten](/de/docs/use-cases/before-big-changes)

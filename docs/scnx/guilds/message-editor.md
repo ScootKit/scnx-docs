@@ -162,8 +162,7 @@ Options can be reordered via drag-and-drop. Two action types are supported:
 
 ## Converting from V3 to V4 {#migration}
 
-You can convert a V3 message to V4 using the **"Convert to V4 Editor"** button in the V3 editor toolbar (if V4 is
-enabled for your server).
+You can convert a V3 message to V4 using the **"Convert to V4 Editor"** button in the V3 editor toolbar.
 
 | V3 element                                | V4 component                     |
 | ----------------------------------------- | -------------------------------- |

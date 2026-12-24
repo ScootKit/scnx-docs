@@ -29,14 +29,16 @@ Die spezifischen Optionen, die dir zur Verfügung stehen, hängen von deinem akt
 
 Je nach Schwere des Problems kannst du eine der folgenden Optionen angeboten bekommen:
 
-| Entschädigung                     | Beschreibung                                                            | Verfügbarkeit                                  |
-| --------------------------------- | ----------------------------------------------------------------------- | ---------------------------------------------- |
-| **Plan-Verlängerung**             | Zusätzliche Tage werden deinem aktuellen Plan ohne Aufpreis hinzugefügt | Server mit Plan-Ablaufdatum (ohne aktives Abo) |
-| **Nächste Abbuchung verschieben** | Verschiebt deine nächste Abo-Zahlung um eine Anzahl Tage                | Server mit aktivem Abo (Stripe oder Paddle)    |
-| **Kontoguthaben**                 | Ein Guthaben wird deinem SCNX-Konto für zukünftige Käufe gutgeschrieben | Nur für EU-Kunden                              |
-| **Kostenlose Plan-Testphase**     | Teste einen höherwertigen Plan (Unlimited oder Professional) kostenlos  | Nur für Server im Starter-Plan                 |
-| **KI-Coins**                      | Kostenlose KI-Coins für die KI-Funktionen deines Servers                | Alle Server                                    |
-| **Mitgliedschaft**                | Eine kostenlose Level-2- oder Level-3-Mitgliedschaft                    | Alle Nutzer                                    |
+| Entschädigung                     | Beschreibung                                                              | Verfügbarkeit                                          |
+| --------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------ |
+| **Plan-Verlängerung**             | Zusätzliche Tage für deinen bezahlten Plan ohne Aufpreis                  | Server mit auslaufendem bezahltem Plan oder einem Abo  |
+| **Nächste Abbuchung verschieben** | Verschiebt deine nächste Abo-Zahlung um eine Anzahl Tage                  | Abos, die automatisch abgebucht werden                 |
+| **Kaufguthaben**                  | In der EU Guthaben auf deinem SCNX-Konto, sonst ein einmaliger Rabattcode | Alle Nutzer. Außerhalb der EU nicht für Lifetime-Pläne |
+| **Werbeguthaben**                 | Guthaben für [SCNX Ads](/docs/scnx/account-and-billing/ads)               | Alle Nutzer                                            |
+| **Kostenlose Plan-Testphase**     | Teste unseren Unlimited- oder Professional-Plan kostenlos                 | Nur für Server im Starter-Plan                         |
+| **KI-Coins**                      | Kostenlose KI-Coins für die KI-Funktionen deines Servers                  | Ein Server, den du besitzt oder mitbesitzt             |
+| **Zusätzlicher Server-Speicher**  | Mehr [Dateispeicher](/docs/scnx/guilds/files) für deinen Server           | Ein Server, den du besitzt oder mitbesitzt             |
+| **Mitgliedschaft**                | Eine kostenlose Level-2- oder Level-3-Mitgliedschaft                      | Alle Nutzer                                            |
 
 ## Wie löse ich meinen Gutschein ein?
 

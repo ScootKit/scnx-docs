@@ -16,7 +16,7 @@ Diese Dokumente beinhalten anwendbare Hilfen für den [Eigenen Bot](/docs/custom
 Die Schritte, um Fehler zu beheben, sind bei den beiden Bots unterschiedlich. Bitte schaue dir den passenden Abschnitt an:
 
 - [Eigener Bot](/docs/custom-bot/troubleshooting)
-- Modmail-Bot
+- [Support-Bot](/docs/support-bot/troubleshooting)
 
 ## Die Grundlagen {#basics}
 
@@ -54,7 +54,7 @@ Wie du sehen kannst, gibt es hier bereits einige Möglichkeiten. Hier sind die w
             <li>Dein Bot wird eine Nachricht in deinen Bot-Log-Channel (falls eingestellt) senden, wenn ein neues Update verfügbar ist.</li>
             <li>Wir kündigen jedes Update auf unserem <a href="https://scootk.it/dc">Discord-Server</a> an und senden einen Link zu einem Änderungsbericht.</li>
             <li>Du findest alle Änderungsberichte in deinem <a href="https://scnx.app/glink?page=bot/manage">Bot-Dashboard</a> und auf unserer <a href="https://scnx.app/changelogs?branch=v3&type=CUSTOM_BOT">Änderungsberichte-Seite</a>.</li>
-            <li>Um die neuste Version des Bots zu nutzen, starte den Bot ganz einfach in deinem <a href="https://scnx.app/de/glink?page=bot/manage">Bot-Dashboard</a> neu. Updates Updates sind immer kostenlos.</li>
+            <li>Gibt es eine neue Version für deinen Bot, klicke in deinem <a href="https://scnx.app/de/glink?page=bot/manage">Bot-Dashboard</a> auf "Bot aktualisieren". Dein Bot startet neu und ist kurz offline. Deine Konfiguration und Daten bleiben erhalten. Updates sind immer kostenlos.</li>
             <li>Du wirst keine neuen Funktionen nutzen können, wenn dein Bot nicht auf der aktuellsten Version ist, bis du deinen Bot auf die neuste Version bringst.</li>
         </ul>
     </TabItem>
@@ -89,7 +89,8 @@ Wie du sehen kannst, gibt es hier bereits einige Möglichkeiten. Hier sind die w
           <li>Bestätige die Änderung, indem du auf "Speichern" klickst.</li>
           <li>Um Benachrichtigungen über die Veröffentlichung von neuen Beta-Version auf unserem <a href="https://scootk.it/dc">Discord</a> zu erhalten, aktiviere die Beta-Kanäle in #beta.</li>
         </ol>
-        So kannst du die Beta-Version deaktivieren:
+        Ein Zurückwechseln ist nicht immer möglich: Das Dashboard warnt dich vor einem Wechsel ohne Rückweg und kann den Weg zurück zur stabilen Version sperren.
+        So verlässt du die Beta, sofern das Dashboard es anbietet:
         <ol>
           <li>Öffne das <a href="https://scnx.app/de/glink?page=bot/manage">Bot-Dashboard</a>.</li>
           <li>Klicke in dem Status-Panel auf "Ändern" dann auf "Branch"-Einstellung.</li>
@@ -129,11 +130,11 @@ Wir haben hohe Standards bei den Bot-Hosts und können versichern, dass alle das
 </details>
 
 <details>
-    <summary>Ich wurde gebeten, bestimmte europäische Datenschutzrechte aufzugeben, wenn ich meinen Bot außerhalb der EU verlagere</summary>
+    <summary>Was bedeutet ein Umzug meines Bots außerhalb der EU für den Datenschutz?</summary>
 
-    Wenn du die Daten deines Bots außerhalb der Europäischen Union verschiebst, gilt die Datenschutz-Grundverordnung nicht mehr für deine Daten. Dies betrifft nur die Daten deines Bots, wie Leveling-Stats, Konfiguration und das eigentliche Hosting deines Bots. Bitte bedenke auch, dass Discord selbst
-     die meisten deiner Daten auch außerhalb der EU speichert und wir nur mit vertrauenswürdigen Hosting-Anbietern mit hohen Sicherheits- und Datenschutzstandards zusammenarbeiten; Es gelten die Datenschutzgesetze des jeweiligen Landes. Dies bedeutet manchmal, dass wir deine Daten nicht vor der Nutzung und/oder Einsichtnahme durch staatliche Stellen schützen können.
-    Da es gesetzlich vorgeschrieben ist (zumindest für unsere EU-Kunden ♥), musst du einer solchen Datenübermittlung zustimmen. Du kannst den Hosting-Standort deines Bots jederzeit wieder auf Bot-Host innerhalb der EU umstellen.
+    Ziehst du deinen Bot auf einen Bot-Host außerhalb der Europäischen Union um, werden die Daten deines Bots (zum Beispiel Level, Konfiguration und das Hosting selbst) außerhalb der EU gespeichert. Für sie gilt dann zusätzlich das Datenschutzrecht des jeweiligen Landes. Wenn die DSGVO für dich gilt, gilt sie auch nach dem Umzug weiter, und du musst deine Mitglieder möglicherweise über die Übermittlung informieren.
+
+    Du kannst deinen Bot später wieder auf einen Bot-Host in der EU umziehen, sofern dort einer verfügbar ist.
 
 </details>
 
@@ -157,8 +158,9 @@ Um die Sprache deines Bots zu ändern,
 <details>
     <summary>Die Sprache von meinem Server wird nicht unterstützt</summary>
 
-    Wir entschuldigen uns, dass deine Serversprache nicht auf SCNX verfügbar ist, aber das Scootkit Team ist sehr klein und wir haben aktuell <i>wirklich</i> begrenzte Resourcen und können nicht aktuell keine Unterstützung für andere Sprachen außer Englisch und Deutsch anbieten.
-    Du kannst gerne <a href="https://scnx.app/help">unser Team fragen</a>, ob du beim Überstetzen mithelfen kannst, aber verstehe bitte, dass wir nicht jede Anfrage annehmen können. Wir würden gerne jede Sprache dieser Welt unterstützen, aber aktuell müssen wir uns auf unsere momentane Zielgruppen fokusieren.
+    Neben Deutsch und Englisch gibt es viele weitere Sprachen, teils maschinell oder von der Community übersetzt. Die
+    Sprachauswahl im Dashboard zeigt, was du wählen kannst und wie vollständig die Übersetzung ist. Fehlende Texte erscheinen auf
+    Englisch. Fehlt deine Sprache und du möchtest beim Übersetzen helfen, <a href="https://scnx.app/help">melde dich bei uns</a>.
 
 </details>
 
@@ -240,7 +242,7 @@ Dein Bot **wird nicht auf anderen Servern funktionieren**, als auf dem Server, f
 Bevor wir loslegen, eine kurze Erklärung darüber, was Logs überhaupt sind und warum du sie teilen solltest. Jeder Bot hat seinen eigenen Prozess auf SCNX, der auf einem echten, physischen Server verwaltet wird. Während dein Bot läuft, produziert dieser Prozess solche Log-Datein. In diesen Datein dokumentiert dein Bot, alles, was was er macht und schreibt den Grund für Fehlern auf. Unser Team benötigt diese Logs. um eventuelle Probleme zu diagnostizieren und dir eine Lösung anzubieten - oder um, wenn es Fehler direkt am Bot, ist - diese zu beheben.
 
 :::info
-Bot Logs zu Teilen, ist eine „Einmalige Erfassung" davon - geteilte Logs werden nicht aktualisiert, wenn dein Bot etwas Neues dokumentiert. Die geteilten Logs werden nach 7 Tagen, nachdem du sie geteilt hast, gelöscht. Logs beinhalten meinst keine privaten Informationen, aber bitte schaue trotzdem darüber, bevor du sie veröffentlichst.
+Bot Logs zu teilen, ist eine „Einmalige Erfassung" davon - geteilte Logs werden nicht aktualisiert, wenn dein Bot etwas Neues dokumentiert. Geteilte Logs laufen nach 7 Tagen ab. Logs beinhalten meist keine privaten Informationen, aber bitte schaue trotzdem darüber, bevor du sie veröffentlichst.
 :::
 
 :::caution
@@ -252,7 +254,7 @@ So kannst du die Bot Logs teilen:
 1. Öffne das [Modmail-](https://scnx.app/de/glink?page=modmail/manage)
    oder das [eigene Bot-](https://scnx.app/de/glink?page=bot/manage) Dashboard.
 2. Als Nächstes klicke auf "Mehr Optionen" in deinem Bot-Status-Panel.
-3. Klicke auf "Teile deine Bot Logs" und danach auf "Logs teilen". Dein Bot-Host wird nun die Logs auf [paste.scootkit.net](https://paste.scootkit.net) hochladen, dies kann ein paar Sekunden dauern.
+3. Klicke auf "Teile deine Bot Logs" und danach auf "Logs teilen". Dein Bot-Host wird nun die Logs auf [paste.scootkit.com](https://paste.scootkit.com) hochladen, dies kann ein paar Sekunden dauern.
 4. Kopiere **beide** Log-URLs (Log und Fehler-Log) und sende **beide** an unser Team. Wenn du technische Erfahrung hast, kannst eventuell Fehler durch die Logs selbst beheben.
 
 ![](@site/docs/assets/scnx/guilds/bots/share-logs.png)
@@ -310,7 +312,6 @@ Um deinen Bot (für immer) zu löschen, folge dieser Anleitung:
    oder das [eigene Bot-](https://scnx.app/de/glink?page=bot/manage) Dashboard.
 2. Als Nächstes, klicke auf "Mehr Optionen" in dem Bot-Status-Panel.
 3. Wähle "Bot löschen" aus.
-4. Du wirst aufgefordert, einen Grund für die Löschung anzugeben (du musst ihn nicht näher erläutern). Als Nächstes starte deine Anfrage mit dem Knopf „Anfrage zum Löschen des Bots einleiten".
-5. Du wirst eine PN erhalten, um deine Löschanfrage zu bestätigen. Nutze den Knopf unterhalb der Nachricht, um die Datenlöschung durchzuführen.
-6. Nach der Bestätigung löscht unser System deinen Bot von SCNX. Dies kann 1–5 Minuten dauern.
-7. Du wirst eine Bestätigung erhalten, sobald wir deinen Bot aus SCNX gelöscht haben.
+4. Falls gefragt, klicke auf "Mit Discord bestätigen". Du wirst ab- und wieder angemeldet, damit klar ist, dass du noch Zugriff auf den Server hast.
+5. Wähle optional einen Grund, gib zur Bestätigung den Namen deines Servers ein und klicke auf "Anfrage zum Löschen des Bots einleiten". Hat dein Server [Backups](/docs/scnx/guilds/backups), die nur dieser Bot öffnen kann, warnt dich das Fenster. Exportiere sie vorher, wenn du sie behalten willst.
+6. Eine Fortschrittsseite zeigt die Löschung. Sie läuft im Hintergrund, du musst die Seite nicht offen lassen.

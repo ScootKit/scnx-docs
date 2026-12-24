@@ -100,7 +100,7 @@ Mit dem Starter-Plan:
 - Kein Zugang zum Support Bot
 - Keine Linked Roles
 - Begrenzte Custom Commands (10)
-- Begrenzte KI-Credits (20/Monat)
+- Begrenzte KI-Credits (25/Monat)
 - Keine gewerbliche Nutzung erlaubt
 
 Upgrade auf Unlimited oder höher, um diese Einschränkungen aufzuheben.
@@ -138,14 +138,14 @@ Das Löschen eines Servers auf SCNX ist unwiderruflich. Du musst Owner sein, um 
 So löschst du deinen Server:
 
 1. Öffne deine [Servereinstellungen](https://scnx.app/glink?page=settings)
-2. Scrolle nach unten zum Abschnitt **Rechtliches**
-3. Klicke auf **Server von SCNX löschen**
-4. Wähle einen Grund für die Löschung aus
-5. Füge optional einen Kommentar hinzu
-6. Gib den Namen deines Servers exakt zur Bestätigung ein
-7. Klicke auf Bestätigen
+2. Scrolle nach unten zur Karte **Einhaltung von Richtlinien**
+3. Klicke auf **Server aus SCNX löschen**
+4. Falls gefragt, bestätige mit Discord. Du wirst ab- und wieder angemeldet, damit klar ist, dass du noch Zugriff hast.
+5. Wähle einen Grund und schreibe optional einen Kommentar
+6. Gib den Namen deines Servers exakt ein
+7. Schicke die Löschanfrage ab
 
-Du erhältst eine Bestätigungs-E-Mail, sobald die Löschung abgeschlossen ist.
+Eine Fortschrittsseite zeigt dir dann, wie weit die Löschung ist. Sie läuft im Hintergrund, du musst die Seite nicht offen lassen.
 
 :::warning Vor dem Löschen beachten
 
@@ -154,12 +154,7 @@ Du erhältst eine Bestätigungs-E-Mail, sobald die Löschung abgeschlossen ist.
 - Du kannst einen Server nur **einmal alle 48 Stunden** löschen, um Missbrauch zu verhindern.
   :::
 
-**Wenn die Löschung fehlschlägt**, erhältst du eine Fehler-E-Mail. Dies kann passieren, wenn:
-
-- Ein interner Fehler während des Bereinigungsprozesses aufgetreten ist (Bot-Entfernung, Datenlöschung)
-- Der Server sich in einem unerwarteten Zustand befand (z. B. aktives Abonnement konnte nicht gekündigt werden)
-
-Bei fehlgeschlagener Löschung kannst du es später erneut versuchen oder [compliance@scnx.xyz](mailto:compliance@scnx.xyz) kontaktieren, um den Server manuell löschen zu lassen.
+**Wird die Löschung nicht fertig**, versuch es später erneut oder schreib an [compliance@scnx.xyz](mailto:compliance@scnx.xyz), damit der Server manuell gelöscht wird.
 
 ### Mein Server wurde auf SCNX gesperrt / deaktiviert / markiert {#banned}
 

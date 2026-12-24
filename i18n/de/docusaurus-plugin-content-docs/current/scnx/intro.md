@@ -15,6 +15,8 @@ Discord-Bots.
 Server sind der Hauptweg, wie du mit SCNX interagieren wirst: Du kannst so viele [zu SCNX hinzufügen](/docs/setup), wie
 du willst und jeder von ihnen kann eigene Discord-Bots erstellen.
 
+Neu hier? [Füge deinen Server zu SCNX hinzu](/docs/setup) und [richte danach deinen Custom-Bot ein](/docs/custom-bot).
+
 - Das [SCNX Dashboard](https://scnx.app/de): Hier können Serverbesitzer & Admins ihre Server verwalten und Funktionen
   von SCNX nutzen.
 - [Eigener-Discord-Bot](https://scnx.xyz/de/bot) (kurz, auf English: "Custom Bot"): Ein komplett anpassbarer universeller
@@ -67,7 +69,7 @@ anbietet.
   Das war unsere vorherige Dokumentation, die jetzt durch diese Seite ersetzt wurde.
 - [scnx.tips](https://scnx.tips): Hilfreiche Tipps, Tricks und Anleitungen über Discord & SCNX.
 - SCNX Dynamic Image Generation: Ein System, um dynamische Bilder für deine Bots zu generieren.
-- [ScootKit Paste](https://paste.scootkit.net): Ein pastebin-ähnliches System, um Text-Dateien verschlüsselt zu
+- [ScootKit Paste](https://paste.scootkit.com): Ein pastebin-ähnliches System, um Text-Dateien verschlüsselt zu
   speichern und teilen. Wird von deinem Bot z. B. verwendet, um Logs oder Ticket-Transkripte zu speichern.
 - Bot-Manager: Ein System, um gehostete Bots auf SCNX zu verwalten und mit einzelnen Bot-Hosts zu kommunizieren.
 - Bot-Host: Ein Server, der Bots von SCNX-Nutzern speichert. Nutzer können ihren Bot-Host im Dashboard jederzeit

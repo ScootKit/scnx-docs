@@ -7,7 +7,7 @@ description: "Settings shared by the Custom Bot and the Support-Bot: updates, pu
 
 # Bots on SCNX
 
-This documents contains guides applicable for both the [Custom Bot](/docs/custom-bot/intro) and
+This page contains guides applicable for both the [Custom Bot](/docs/custom-bot/intro) and
 the [Support-Bot](/docs/support-bot/intro) - if you want to set up these bots, follow
 the [Get started with Custom Bot](/docs/custom-bot) or the [Get started with Support-Bot](/docs/support-bot) guides.
 
@@ -71,7 +71,7 @@ about:
             <li>Your Bot will send a message in your Bot-Log-Channel (if configured) when a new update is available.</li>
             <li>We'll announce every update on our <a href="https://scootk.it/dc">Discord-Server</a> and post a link to the changelog there.</li>
             <li>You can find all changelogs in your <a href="https://scnx.app/glink?page=bot/manage">Bot-Dashboard</a> and on our <a href="https://scnx.app/changelogs?branch=v3&type=CUSTOM_BOT">Changelog page</a>.</li>
-            <li>To apply the newest version of the Custom-Bot ("upgrade"), simply restart the Bot in your <a href="https://scnx.app/glink?page=bot/manage">Bot-Dashboard</a> (updates will only apply when there's an update notice visible). Updates are always free of charge.</li>
+            <li>When a new version is ready for your bot, click "Update bot" in your <a href="https://scnx.app/glink?page=bot/manage">Bot-Dashboard</a>. Your bot restarts and is briefly offline. Your configuration and data stay unchanged. Updates are always free of charge.</li>
             <li>You won't be able to use certain features if your bot is not on the latest version until you upgrade to a newer version.</li>
         </ul>
     </TabItem>
@@ -106,7 +106,8 @@ about:
           <li>Confirm your change by clicking "Confirm".</li>
           <li>To receive update-notifications about Beta-Releases on our <a href="https://scootk.it/dc">Discord</a>, opt-in to the Beta-Channels in #beta.</li>
         </ol>
-        Here are the steps to leave the Custom-Bot beta:
+        Switching back is not always possible: the dashboard warns you before an irreversible switch and can block the way back to the stable version.
+        Here are the steps to leave the Custom-Bot beta, if the dashboard offers it:
         <ol>
           <li>Open the <a href="https://scnx.app/glink?page=bot/manage">Bot-Dashboard</a>.</li>
           <li>In the Status-Panel, click on "Change" next to the "Branch"-Setting.</li>
@@ -148,11 +149,11 @@ even move your bots around if you do not have a paid plan to distribute resource
 </details>
 
 <details>
-    <summary>I was asked to give up certain European Data Protection Rights when moving my bot outside the EU</summary>
+    <summary>What does moving my bot outside the EU mean for data protection?</summary>
 
-    When you move your bot's data outside the European Union, the General Data Protection Regulation won't apply to your data anymore. This is only affecting your bot's data, like Leveling-Stats, configuration and the actual hosting of the bot. Please also keep in mind that Discord themselves
-    are also storing most of their data outside the EU, and we only work with trusted hosting providers with high-security & privacy standards; the data protection laws of the country will apply. This sometimes means that we are unable to protect your data from being used / inspected by state agencies.
-    As is legal requirement (at least for our EU customers ♥), you have to agree to such data transfer. You can always switch back the hosting location of your bot to Bot-Host inside the EU.
+    When you move your bot to a Bot-Host outside the European Union, your bot's data (like levels, configuration and the hosting of your bot) is stored outside the EU. The data protection law of that country applies to it as well. If the GDPR applies to you, it still applies after the move, and you may have to inform your members about the transfer.
+
+    You can move your bot back to a Bot-Host inside the EU later, as long as one is available.
 
 </details>
 
@@ -180,9 +181,9 @@ To change the language of your bot, please
 <details>
     <summary>The language of my server is not supported</summary>
 
-    We're sorry to hear that your language is not supported by SCNX. However, we are quite a small team here at ScootKit with <i>very</i> limited resources and can currently not afford to add support for other languages except German and English.
-    Feel free to reach out <a href="https://scnx.app/help">to our team</a> if you want to help translate, but please understand that we might not be able to accept your request. We'd definitely love to support every language of the world, but first we need to
-    focus on our current Target-Groups.
+    Besides English and German, many more languages are available, some of them machine or community translated. The language
+    selector in the dashboard shows what you can pick and how complete it is. Untranslated texts fall back to English. If your
+    language is missing and you want to help translating, <a href="https://scnx.app/help">contact our team</a>.
 
 </details>
 
@@ -277,7 +278,7 @@ problems and offer your solutions - or if they are bugs in the bot themselves - 
 
 :::info
 Sharing your logs is a "one-time-capture" of them - they won't get updated as your bot writes new lines. Shared logs
-expire 7 days after sharing. Logs don't usually contain any sensitive information, but please check them before
+expire after 7 days. Logs don't usually contain any sensitive information, but please check them before
 publishing logs publicly.
 :::
 
@@ -292,7 +293,7 @@ Here's how you can share the logs of your bot:
    or [CustomBot-](https://scnx.app/glink?page=bot/manage) Dashboard.
 2. Next, click on "More options" in the Bot-Status-Panel.
 3. Click on "Share your bot's logs" and then press the button "Share logs". Your Bot-Host will now upload the logs of
-   your bot to [paste.scootkit.net](https://paste.scootkit.net). This might take a few seconds.
+   your bot to [paste.scootkit.com](https://paste.scootkit.com). This might take a few seconds.
 4. Copy **both** the log URL and error log and send them **both** to our staff to investigate. If you have technical
    experience, you might also be able to use the logs to diagnose the issue yourself.
 
@@ -359,8 +360,8 @@ To permanently delete your bot, please follow these instructions:
    or [CustomBot-](https://scnx.app/glink?page=bot/manage) Dashboard.
 2. Next, click on "More options" in the Bot-Status-Panel.
 3. Select "Delete bot".
-4. You'll be asked to select a reason (you won't need to elaborate) for deletion. Next, start your request using the "
-   Initiate Bot-Deletion request"-Button.
-5. You'll receive a DM to confirm your deletion request. Use the button below the message to execute the data deletion.
-6. After confirming, our system will delete your bot from SCNX. This might take 1-5 minutes.
-7. You'll receive confirmation once we've deleted your bot from SCNX.
+4. If asked, click "Confirm with Discord". You are signed out and back in, so we know you still have access to the server.
+5. Optionally select a reason, type the name of your server to confirm and click "Initiate Bot-Deletion request". If your
+   server has [backups](/docs/scnx/guilds/backups) that only this bot can open, the dialog warns you. Export them first if
+   you want to keep them.
+6. A progress page shows the deletion. It runs in the background, so you don't need to keep it open.

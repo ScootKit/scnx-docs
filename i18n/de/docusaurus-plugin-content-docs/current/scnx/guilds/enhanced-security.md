@@ -61,7 +61,7 @@ Enhanced Security wird stufenweise für alle bezahlten Server eingeführt. Wenn 
 
 ### Voraussetzungen
 
-Bevor du Enhanced Security auf deinem Server aktivierst, müssen **alle Administratoren** (Owner + Trusted Admins) Folgendes tun:
+Zum Aktivieren brauchst du Zwei-Faktor-Authentifizierung auf deinem eigenen Konto. **Alle anderen Administratoren** (Inhaber und Trusted Admins) brauchen sie auch, bevor sie wieder am Server arbeiten können. Bitte sie also, sie vorher einzurichten:
 
 1. **Zwei-Faktor-Authentifizierung einrichten** – Besuche [scnx.app/user/security](https://scnx.app/user/security) und richte mindestens eine 2FA-Methode ein (Details findest du unter [Konto-Sicherheit](/docs/scnx/account-and-billing/account-security/)):
    - **Authenticator-App (TOTP)** – z. B. Authy, Google Authenticator
@@ -74,7 +74,7 @@ Wenn ein Trusted Admin keine 2FA eingerichtet hat, wird er aufgefordert, dies zu
 
 1. Navigiere zur **Einstellungsseite** deines Servers auf SCNX
 2. Suche die Option **Enhanced Security**
-3. Schalte sie ein
+3. Klicke auf **Erweiterte Sicherheit aktivieren**
 4. Bestätige die Änderung
 
 Sobald aktiviert, erfordern alle Konfigurationsänderungen auf deinem Server eine aktive Sudo-Mode-Session.
@@ -112,7 +112,7 @@ Besuche [scnx.app/user/security](https://scnx.app/user/security), um deine 2FA e
 
 ## Enhanced Security deaktivieren
 
-Nur der Server-Owner kann Enhanced Security deaktivieren. Navigiere zur Einstellungsseite deines Servers und schalte die Funktion aus.
+Inhaber und Co-Owner können Enhanced Security aktivieren und deaktivieren. Öffne die Einstellungsseite deines Servers, klicke auf **Erweiterte Sicherheit deaktivieren** und bestätige. Vorher bestätigst du deine Identität.
 
 :::warning
 Das Deaktivieren von Enhanced Security hebt die 2FA-Anforderung für alle Konfigurationsänderungen auf. Alle Trusted Admins können dann Änderungen ohne Identitätsverifizierung vornehmen.
