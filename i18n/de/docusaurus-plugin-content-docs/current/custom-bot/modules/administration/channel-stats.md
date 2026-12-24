@@ -79,7 +79,7 @@ Ein Mitgliederzähler:
 | Kanalname                | `Mitglieder: %memberCount%`                 |
 | Aktualisierungsintervall | `15`                                        |
 
-Verbiete `@everyone` in Discord das "Verbinden" für diesen Kanal, dann ist er nur eine Anzeige.
+Verbiete `@everyone` in Discord das "Verbinden" für diesen Kanal, dann ist er nur eine Anzeige. Erlaube es dort der Rolle des Bots, denn ohne diese Berechtigung lässt Discord ihn den Sprachkanal nicht umbenennen.
 
 ## Was kann das Modul nicht? {#limits}
 

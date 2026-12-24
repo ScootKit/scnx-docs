@@ -80,7 +80,7 @@ A member counter:
 | Channel-Name    | `Members: %memberCount%`        |
 | Update-Interval | `15`                            |
 
-Deny "Connect" for `@everyone` on that channel in Discord, so it is only a display.
+Deny "Connect" for `@everyone` on that channel in Discord, so it is only a display. Then allow "Connect" for the bot's role there, because Discord requires it to rename a voice channel.
 
 ## What can it not do? {#limits}
 
