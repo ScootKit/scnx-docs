@@ -15,7 +15,7 @@ Let users set reminders for themselves - either via DMs or channels.
 - Users can set personal reminders with a custom message and duration.
 - Reminders can be delivered either in the channel where the command was used or via DM.
 - Snooze buttons allow users to postpone a reminder by 10 minutes, 30 minutes, 1 hour, or 1 day.
-- Reminders survive bot restarts -- pending reminders are automatically rescheduled on startup.
+- Upcoming reminders are scheduled again after a bot restart. A reminder that comes due while the bot is offline is not delivered.
 - Supports flexible duration input (e.g., "2h30m", "1d", "45m").
 
 ## Setup {#setup}
@@ -33,7 +33,9 @@ Users can set a reminder using `/remind-me`:
 
 The reminder must be at least 1 minute in the future.
 
-When the reminder triggers, the bot sends the configured notification message along with snooze buttons. Users can click these buttons to reschedule the reminder for an additional 10 minutes, 30 minutes, 1 hour, or 1 day.
+When the reminder triggers, the bot sends the configured notification message along with snooze buttons. The reminder only pings the person who created it, and only that person can snooze it, by 10 minutes, 30 minutes, 1 hour, or 1 day.
+
+A reminder is not delivered if the member has left the server, or if its channel was deleted. There is no command to list or cancel reminders. With [Custom Commands](/docs/custom-commands/intro) you can build your own.
 
 ## Commands {#commands}
 
@@ -42,7 +44,7 @@ When the reminder triggers, the bot sends the configured notification message al
 | Command                                           | Description                                                                                                                                                                                                                                |
 | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `/remind-me in:<Text> what:<Text> [dm:<Boolean>]` | Set a reminder. The `in` parameter accepts a [duration format](/docs/custom-bot/additional-features#durations) (e.g., "2h", "30m", "1d"). The `what` parameter is the reminder message. Set `dm` to `true` to receive the reminder via DM. |
-| `Create Reminder` (message context menu)          | Remind yourself about a message. Opens a form asking when you want to be reminded; the reminder contains a link to the message.                                                                                                            |
+| `Create Reminder` (message context menu)          | Remind yourself about a message. Opens a form asking when you want to be reminded; the reminder is posted in the same channel and contains a link to the message.                                                                        |
 
 Context menu commands are turned off by default. See [Setting up context menu commands](/docs/custom-bot/commands#context-menus) to enable them.
 
@@ -52,7 +54,7 @@ In this configuration file, you can configure the module. Open it in your [dashb
 
 | Field            | Description                                                                                                                                         |
 | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Reminder-Message | The notification message sent when a reminder triggers. Supports parameters for user mention, reminder message text, user tag, and user avatar URL. |
+| Reminder-Message | The notification message sent when a reminder triggers. Available parameters: `%mention%`, `%message%` (the reminder text), `%userTag%` and `%userAvatarURL%`. |
 
 ## Troubleshooting {#troubleshooting}
 

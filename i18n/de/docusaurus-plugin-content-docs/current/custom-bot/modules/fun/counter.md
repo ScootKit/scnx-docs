@@ -30,6 +30,7 @@ Ermögliche es deinen Benutzern, gemeinsam zu zählen.
 
 Benutzer senden Zahlen in den konfigurierten Zählkanälen. Die erste Zahl ist `1`, und jede weitere Nachricht muss die nächste Zahl in der Reihenfolge sein. Der Bot reagiert mit einem Erfolgs-Emoji, wenn ein Benutzer korrekt zählt, und zeigt einen Fehler an, wenn die Eingabe ungültig ist.
 
+- Auf falsche Nachrichten antwortet der Bot kurz und löscht sie nach einigen Sekunden. Nur falsche Zahlen zählen für eine Sperre.
 - Benutzer wechseln sich beim Zählen ab (standardmäßig kann derselbe Benutzer nicht zwei Zahlen hintereinander zählen).
 - Wenn der Mathe-Modus aktiviert ist, können Benutzer mathematische Ausdrücke senden, die die korrekte nächste Zahl ergeben.
 - Wenn ein Benutzer einen konfigurierten Meilenstein erreicht, erhält er die konfigurierten Rollen und/oder eine Glückwunschbotschaft.
@@ -53,7 +54,7 @@ In dieser Konfigurationsdatei kannst du das Zähl-Spiel konfigurieren. Öffne si
 | Löschschutznachricht                                            | Die Nachricht, die gesendet wird, wenn die letzte korrekte Zählnachricht gelöscht wird.                                                  |
 | Reaktionen nach 5 Sekunden entfernen?                           | Wenn aktiviert, werden die Reaktionen des Bots nach 5 Sekunden entfernt, um den Kanal sauber zu halten.                                  |
 | Nachricht bei falscher Eingabe                                  | Die Nachricht, die gesendet wird, wenn ein Benutzer eine ungültige Eingabe macht.                                                        |
-| Anzahl von falschen Antworten, um eine Aktion auszulösen        | Die Anzahl der falschen Nachrichten, die ein Benutzer senden muss, bevor er eingeschränkt wird. Zum Deaktivieren auf 0 setzen.           |
+| Anzahl von falschen Nachrichten, um eine Aktion auszulösen        | Die Anzahl der falschen Nachrichten, die ein Benutzer senden muss, bevor er eingeschränkt wird. Zum Deaktivieren auf 0 setzen.           |
 | Rolle bei Sperrung vergeben, anstatt Rechte zu entfernen        | Wenn aktiviert, wird dem Benutzer eine Rolle zugewiesen, anstatt ihm die Berechtigung zum Senden von Nachrichten zu entziehen.           |
 | Rolle, die bei Sperrung vergeben wird                           | Die Rolle, die eingeschränkten Benutzern zugewiesen wird (gilt nur, wenn die oben genannte Option aktiviert ist).                        |
 | Nachricht, wenn ein Nutzer gesperrt wird                        | Die Nachricht, die gesendet wird, wenn ein Benutzer eingeschränkt wird.                                                                  |

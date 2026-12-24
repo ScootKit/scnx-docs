@@ -10,6 +10,10 @@ Lass Nutzer sich Rollen auf die gute alte Art selbst zuweisen – ganz einfach d
 
 <ModuleOverview moduleName="reaction-roles" />
 
+## Wofür ist das gut? {#use-case}
+
+Neue Mitglieder sollen Pings und Spiele selbst wählen: eine Nachricht in `#rollen`, bei der eine Reaktion die passende Rolle gibt oder nimmt.
+
 ## Funktionen {#features}
 
 - Ermögliche es Nutzern, sich selbst Rollen zuzuweisen, indem sie mit einem bestimmten Emoji auf eine Nachricht reagieren.
@@ -25,7 +29,7 @@ Lass Nutzer sich Rollen auf die gute alte Art selbst zuweisen – ganz einfach d
 2. Sende eine Nachricht auf deinem Server, die du für Reaction Roles nutzen möchtest (oder verwende eine bereits bestehende Nachricht). Kopiere den Nachrichtenlink (Rechtsklick auf die Nachricht und „Nachrichtenlink kopieren").
 3. Öffne die [Nachrichten-Konfiguration](https://scnx.app/de/glink?page=bot/configuration?file=reaction-roles%7Cmessages) und erstelle ein neues Konfigurationselement.
 4. Füge den Link in das Feld „Nachrichtenlink" ein.
-5. Füge im Feld „Reaktionen" Schlüssel-Wert-Paare hinzu, wobei der Schlüssel das Emoji ist (z. B. das Unicode-Emoji oder die Kennung eines benutzerdefinierten Emojis) und der Wert eine oder mehrere Rollen, die du mit der üblichen Rollenauswahl wählst.
+5. Lege im Feld „Reaktionen" pro Emoji einen Eintrag an: Wähle das Emoji (Standard-Emoji oder eines deines Servers) mit der Emoji-Auswahl und dazu eine oder mehrere Rollen mit der Rollenauswahl.
 6. Stelle sicher, dass der Bot über die Berechtigung **Rollen verwalten** verfügt und dass die höchste Rolle des Bots über den Rollen steht, die du zuweisen möchtest.
 7. Der Bot benötigt außerdem die Berechtigungen **Kanal anzeigen** und **Nachrichtenverlauf anzeigen** in dem Kanal, in dem sich die Nachricht befindet.
 8. Der Bot fügt nach dem Speichern alle konfigurierten Reaktionen automatisch zur Nachricht hinzu, sodass Mitglieder sie sofort nutzen können.
@@ -34,20 +38,39 @@ Lass Nutzer sich Rollen auf die gute alte Art selbst zuweisen – ganz einfach d
 
 - Nutzer reagieren einfach mit dem festgelegten Emoji auf die konfigurierte Nachricht, um die zugehörige(n) Rolle(n) zu erhalten.
 - Wenn ein Nutzer seine Reaktion entfernt, werden die zugehörigen Rollen automatisch wieder entzogen.
-- Der Bot fügt der Nachricht seine eigene Reaktion hinzu, sobald der erste Nutzer reagiert. Dies dient als visueller Indikator.
+- Der Bot fügt die konfigurierten Reaktionen selbst zur Nachricht hinzu, nach dem Start und nach jedem Neuladen der Konfiguration.
 
 ## Konfiguration {#configuration}
 
 Dies ist die Konfigurationsdatei für das Modul. Öffne sie in deinem [Dashboard](https://scnx.app/de/glink?page=bot/configuration?file=reaction-roles%7Cmessages).
 
-| Feld            | Beschreibung                                                                                                                                                                                                                                         |
-| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Nachrichtenlink | Der Link zur Nachricht, die für die Rollenvergabe genutzt werden soll.                                                                                                                                                                               |
-| Reaktionen      | Schlüssel-Wert-Paare, wobei der Schlüssel das Emoji ist (z. B. das Unicode-Emoji oder die Kennung eines benutzerdefinierten Emojis) und der Wert eine oder mehrere Rollen. Bestehende kommagetrennte Rollenauswahlen wurden automatisch umgewandelt. |
+| Feld            | Beschreibung                                                                                                                              |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Nachrichtenlink | Der Link zur Nachricht, die für die Rollenvergabe genutzt werden soll.                                                                    |
+| Reaktionen      | Ein Eintrag pro Emoji mit einer oder mehreren Rollen. Früher als kommagetrennte Liste gespeicherte Rollen wurden automatisch umgewandelt. |
+
+## Beispiel-Einrichtung {#example}
+
+Eine Nachricht mit drei Ping-Rollen:
+
+| Einstellung     | Wert                                  |
+| --------------- | ------------------------------------- |
+| Nachrichtenlink | Link zu deiner Nachricht in `#rollen` |
+| Reaktion 📢     | `Ankündigungen`                       |
+| Reaktion 🎮     | `Spieleabend`                         |
+| Reaktion 🎁     | `Giveaways`                           |
+
+Wer die Reaktion entfernt, verliert die Rolle wieder.
+
+## Was kann das Modul nicht? {#limits}
+
+- "Nur eine dieser Rollen" lässt sich nicht erzwingen. Mitglieder können auf jedes Emoji reagieren.
+- Buttons oder Auswahlmenüs gibt es hier nicht. Dafür nimmst du [Self-Roles](/de/docs/scnx/guilds/message-editor) an einer Bot-Nachricht.
+- Discord begrenzt, wie viele verschiedene Reaktionen eine Nachricht haben kann.
 
 ## Fehlerbehebung {#troubleshooting}
 
 - **Der Bot reagiert nicht auf Reaktionen**: Stelle sicher, dass der Bot im Kanal über die Berechtigungen „Kanal anzeigen" und „Nachrichtenverlauf anzeigen" verfügt. Überprüfe außerdem, ob der Nachrichtenlink in der Konfiguration auf die Nachricht zeigt, auf die du reagierst.
 - **Rollen werden nicht zugewiesen**: Stelle sicher, dass der Bot über die Berechtigung „Rollen verwalten" verfügt und dass die höchste Rolle des Bots oberhalb der Rollen positioniert ist, die er zuweisen soll. Überprüfe zudem, ob die Rollen in der Konfiguration korrekt sind.
-- **Benutzerdefinierte Emojis funktionieren nicht**: Stelle sicher, dass die Emoji-Kennung in der Konfiguration exakt dem Format entspricht, das Discord intern verwendet. Bei benutzerdefinierten Emojis ist dies normalerweise der Name und die ID im Format `Name:ID`.
-- **Ziehe in Erwägung, stattdessen einen Selbst-Rollen-Knopf zu verwenden.**: Für eine bessere Benutzererfahrung solltest du die Verwendung von Selbst-Rollen-Knöpfen und Rollen-Elementen in Betracht ziehen. Diese sind über das [Als Bot anmelden](/docs/custom-bot/login-as-bot/) Feature auf SCNX verfügbar und bieten eine modernere Benutzeroberfläche.
+- **Benutzerdefinierte Emojis funktionieren nicht**: Wähle das Emoji über die Emoji-Auswahl. Es muss aus einem Server stammen, dessen Emojis der Bot nutzen kann, sonst kann er die Reaktion nicht hinzufügen.
+- **Ziehe in Erwägung, stattdessen einen Selbst-Rollen-Knopf zu verwenden**: Für eine bessere Benutzererfahrung solltest du die Verwendung von Selbst-Rollen-Knöpfen und Rollen-Elementen in Betracht ziehen. Diese sind über das [Als Bot anmelden](/docs/custom-bot/login-as-bot/) Feature auf SCNX verfügbar und bieten eine modernere Benutzeroberfläche.

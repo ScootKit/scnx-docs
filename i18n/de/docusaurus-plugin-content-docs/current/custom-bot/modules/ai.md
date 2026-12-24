@@ -31,13 +31,12 @@ Jeder Server auf SCNX hat sogenannte "AI Coins". Diese können von verschiedenen
 überprüfe die Preise für die Module unten. Jeder Server erhält am 25. jedes Monats die folgende Menge an AI Coins,
 basierend auf seinem Plan:
 
-| Plan                  | Menge an gewährten AI Coins |
-| :-------------------- | :-------------------------- |
-| Starter               | 25                          |
-| Active Guild (Legacy) | 100                         |
-| PRO (Legacy)          | 250                         |
-| Unlimited             | 300                         |
-| Professional          | 600                         |
+| Plan         | Menge an gewährten AI Coins |
+| :----------- | :-------------------------- |
+| Starter      | 25                          |
+| PRO (Legacy) | 250                         |
+| Unlimited    | 300                         |
+| Professional | 600                         |
 
 :::note
 AI Coins werden einmal im Monat vergeben und nur, wenn die kostenlosen Coins des Vormonats vollständig verbraucht wurden, andernfalls werden die AI Coins
@@ -94,7 +93,7 @@ Slow-Mode in diesem Kanal zu aktivieren, um zu vermeiden, dass du all deine AI C
   diesem Wort oder dieser Phrase beginnt (z. B. 'Hey Bot').
 - **Als eigene Persona antworten? (optional):** Lässt einen KI-Kanal unter einem eigenen Namen und Avatar antworten statt
   unter dem deines Bots, festgelegt mit **Name der Persona** und **Avatar der Persona**. Siehe [Als Persona antworten](#persona).
-- **Verlauf zurücksetzen (Resetting History):** Bitte tippe nach der Konfiguration `=== RESET ===` in den KI-Kanal, um den Konversationsverlauf zurückzusetzen.
+- **Verlauf zurücksetzen:** Beim Antworten berücksichtigt der Bot die letzten Nachrichten des Kanals. Um neu anzufangen, zum Beispiel nach einer Änderung der Persönlichkeit oder des Prompts, schicke `=== RESET ===` in den KI-Kanal. Der Bot bestätigt das und vergisst die Unterhaltung dieses Kanals. Das geht in jedem Auslösemodus, und jeder, der in den Kanal schreiben darf, kann es nutzen.
 
 ### Als Persona antworten {#persona}
 
@@ -215,7 +214,18 @@ auf deinem Server mit `/imagine` Bilder generieren - die einzige Grenze ist dein
 Rate-Limit einzurichten, damit der Befehl nicht gespammt wird: Öffne die Konfiguration des Moduls und richte das
 Rate-Limit ein. Es begrenzt, wie oft Nutzer den Befehl in einem bestimmten Zeitraum ausführen können.
 
-Bilder werden mit unserem neuesten Bildmodell erstellt, das bessere Ergebnisse liefert als bisher.
+Bilder werden mit unserem neuesten Bildmodell erstellt, das bessere Ergebnisse liefert als bisher. Mit der Option `size` wählen Mitglieder ein quadratisches (1024x1024, Standard), hochformatiges oder querformatiges Bild. Der Prompt darf bis zu 600 Zeichen lang sein.
+
+### Modul-Einstellungen {#imagine-settings}
+
+| Feld                                       | Beschreibung                                                                               |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| Anfragen-Begrenzung aktivieren?            | Standardmäßig aus. Begrenzt, wie viele Bilder jedes Mitglied in einem Zeitfenster erzeugt. |
+| Zeitfenster (in Minuten)                   | Länge dieses Zeitfensters (Standard 15).                                                   |
+| Maximale Anzahl an Anfragen im Zeitfenster | Bilder pro Mitglied im Zeitfenster (Standard 5).                                           |
+| Anfragen-Begrenzung-Nachricht              | Wird Mitgliedern angezeigt, die das Limit erreicht haben.                                  |
+| Herunterladen-Knopf hinzufügen?            | Standardmäßig an. Unter jedem Bild erscheint ein Knopf zum Herunterladen.                  |
+| Bildqualität                               | Standard oder HD, siehe unten.                                                             |
 
 ### Bildqualität {#image-quality}
 

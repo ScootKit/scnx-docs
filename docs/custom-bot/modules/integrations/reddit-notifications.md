@@ -1,7 +1,7 @@
 ---
-title: "Reddit-Notifications module: setup and settings"
+title: "Discord Reddit notifications: post new subreddit threads"
 sidebar_label: "Reddit-Notifications"
-description: "Lists the subreddit, channel and message fields for new thread notifications, the needed bot permissions, how the checks run and what data is stored."
+description: "Send new threads of a subreddit into a Discord channel, ping a role, customise the message and fix missing Reddit notifications."
 ---
 
 # Reddit-Notifications
@@ -29,6 +29,10 @@ After [setting up](#setup) and [configuring](#configuration) this module, no add
 
 Only threads published within the last ten hours will trigger notifications, so older threads will not be sent retroactively.
 
+## How do I ping a role when a new Reddit thread is posted? {#ping-role}
+
+Edit the "Message" of the subreddit in the dashboard and write the role mention into the message text outside the embed, as `<@&ROLE_ID>`. To get the ID, turn on Developer Mode in Discord and copy the ID of the role. A mention inside an embed does not notify anyone. The role has to be mentionable, or the bot needs the "Mention @everyone, @here, and All Roles" permission. `@everyone` and `@here` do not ping with the default settings.
+
 ## Configuration {#configuration}
 
 This configuration file allows you to set up subreddits to monitor for new threads. Open it in your [dashboard](https://scnx.app/glink?page=bot/configuration?file=reddit-notifications%7Csubreddits).
@@ -39,7 +43,19 @@ This configuration file allows you to set up subreddits to monitor for new threa
 | Subreddit-Name (r/\<NameHere>) | The name of the subreddit to monitor (the part after `r/`).                                                                                                 |
 | Message                        | The message sent to the configured channel when a new thread gets posted. Supports embeds.<br/><i>Please review available parameters in your dashboard.</i> |
 
-For each check, only the 10 newest threads of a subreddit are considered.
+For each check, only the 10 newest threads of a subreddit are considered. Your bot reads the public RSS feed of the subreddit itself. How many subreddits you can add depends on your plan.
+
+### Message parameters {#parameters}
+
+| Parameter | Replaced with |
+| --- | --- |
+| `%title%` | Title of the thread |
+| `%url%` | Link to the thread |
+| `%authorName%` | Author of the thread |
+| `%subredditName%` | Name of the subreddit |
+| `%subredditTitle%` | Title of the subreddit feed |
+| `%subredditSubtitle%` | Subtitle of the subreddit feed |
+| `%mediaURL%` | Preview image, can be empty |
 
 ## Troubleshooting {#troubleshooting}
 
@@ -50,7 +66,7 @@ For each check, only the 10 newest threads of a subreddit are considered.
     <li>Verify that the subreddit exists and is publicly accessible.</li>
     <li>Ensure the bot has "View channel", "Send messages" and "Embed links" permissions on the notification channel.</li>
     <li>The module checks for new threads every ten minutes. Please wait for the next check cycle.</li>
-    <li>If a subreddit cannot be reached, it will be skipped until the bot is restarted or the configuration is reloaded.</li>
+    <li>If a subreddit does not exist, the bot tries again six hours later. After other errors it tries again on the next checks and pauses for 30 minutes after several failures in a row. Reloading the configuration retries right away.</li>
 </ul>
 </details>
 

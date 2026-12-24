@@ -1,7 +1,7 @@
 ---
-title: "RSS-Notifications module: setup and settings"
+title: "Discord RSS bot: post RSS and Atom feeds in a channel"
 sidebar_label: "RSS-Notifications"
-description: "Lists the feed URL, channel and message fields for RSS and Atom notifications, how feeds are fetched and media is extracted, plus troubleshooting."
+description: "Send new items of an RSS or Atom feed into a Discord channel, ping a role, show images and fix feeds that do not post."
 ---
 
 # RSS-Notifications
@@ -32,6 +32,12 @@ Only items published within the last thirty minutes will trigger notifications, 
 
 Feeds are fetched by SCNX servers rather than by your bot, and results can be a few minutes old because SCNX caches them. A feed that is only reachable from a private network will not work. Publishers can ask us to stop fetching their feed. If a publisher opted out, the feed cannot be checked and a warning is written to your bot's log.
 
+Above each feed, the configuration page shows a status line: whether the feed is monitored, the newest article and, if something is wrong, the reason (for example an address that is not a feed, or a channel the bot cannot post in). How many feeds you can add depends on your plan.
+
+## How do I ping a role when a feed has a new item? {#ping-role}
+
+Edit the "Message" of the feed in the dashboard and write the role mention into the message text outside the embed, as `<@&ROLE_ID>`. To get the ID, turn on Developer Mode in Discord and copy the ID of the role. A mention inside an embed does not notify anyone. The role has to be mentionable, or the bot needs the "Mention @everyone, @here, and All Roles" permission. `@everyone` and `@here` do not ping with the default settings.
+
 ## Configuration {#configuration}
 
 This configuration file allows you to set up feeds to monitor for new items. Open it in your [dashboard](https://scnx.app/glink?page=bot/configuration?file=rss-notifications%7Cfeeds).
@@ -49,6 +55,7 @@ Only the 10 newest entries of a feed are checked on each run, and item descripti
 <details>
 <summary>Notifications are not being sent</summary>
 <ul>
+    <li>Check the status line above the feed on the configuration page. It names the problem.</li>
     <li>Make sure the feed URL is a valid RSS or Atom feed URL.</li>
     <li>Verify that the feed is publicly accessible from the internet and returns valid XML. Feeds behind a login or on a private network cannot be fetched.</li>
     <li>Some providers block requests from data centers. If your feed works in your browser but not here, the provider may be blocking SCNX servers.</li>

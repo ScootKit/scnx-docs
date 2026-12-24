@@ -33,8 +33,8 @@ Wenn Quizze in der [Quiz-Liste](#config-quiz) erstellt wurden, kann jeder Nutzer
 
 | Befehl                                                                                                                     | Beschreibung                                                                                 |
 | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `/quiz create <Beschreibung> <Kanal> <Quiz-Dauer> <Option 1> <Option 2> [<Kann Stimme geändert werden?> <Option 3 bis 9>]` | Erstellt ein öffentliches Quiz mit der angegebenen Beschreibung/Frage im ausgewählten Kanal. |
-| `/quiz create-bool <Beschreibung> <Kanal> [<Kann Stimme geändert werden?> <Quiz-Dauer>]`                                   | Erstellt ein öffentliches Ja/Nein-Quiz mit der angegebenen Beschreibung/Frage im Kanal.      |
+| `/quiz create <Beschreibung> <Kanal> <Quiz-Dauer> <Option 1> <Option 2> [<Kann Stimme geändert werden?> <Bild-URL> <Überschrift> <Option 3 bis 9>]` | Erstellt ein öffentliches Quiz mit der angegebenen Beschreibung/Frage im ausgewählten Kanal. |
+| `/quiz create-bool <Beschreibung> <Kanal> [<Kann Stimme geändert werden?> <Quiz-Dauer> <Bild-URL> <Überschrift>]`                                   | Erstellt ein öffentliches Ja/Nein-Quiz mit der angegebenen Beschreibung/Frage im Kanal.      |
 | `/quiz play`                                                                                                               | Spiele ein privates Quiz, das in der Konfiguration des eigenen Bots eingerichtet ist.        |
 | `/quiz leaderboard`                                                                                                        | Zeigt die Bestenliste mit den Gesamt- und Tagespunkten der besten Nutzer an.                 |
 
@@ -51,7 +51,7 @@ Du findest die Seite in deinem [Dashboard](https://scnx.app/de/glink?page=bot/co
 | Tägliches Quizlimit          | Wie viele Quizze ein Nutzer pro Tag mit `/quiz play` spielen kann. Standardwert ist fünf.                                                 |
 | Quiz-Leaderboard-Kanal       | Wird dieser gesetzt, aktualisiert der Bot automatisch die Bestenliste im Kanal. Der Kanal sollte nur dafür verwendet werden.              |
 | Rolle zum Erstellen von Quiz | Rolle, die Quizze mit Befehlen erstellen darf. Diese Einstellung beeinflusst nicht, wer `/quiz play` nutzen kann.                         |
-| Modus zur Quiz-Auswahl       | Wie das nächste `/quiz play` Quiz für einen Nutzer ausgewählt wird: Bei „Random" bekommt der Nutzer bei jedem Befehl ein zufälliges Quiz. |
+| Modus zur Quizauswahl        | Wie das nächste `/quiz play` Quiz für einen Nutzer ausgewählt wird: Bei „Random" bekommt der Nutzer bei jedem Befehl ein zufälliges Quiz. |
 | Live-Vorschau der Ergebnisse | Zeigt die Antworten der Nutzer bei öffentlichen Quizzen live an, statt erst nach Ende des Quiz.                                           |
 
 ### Nachrichten {#config-strings}
@@ -85,8 +85,8 @@ Jede Quizfrage hat folgende Felder:
 | Zeitlimit             | Zeit, nach der eine Antwort ungültig ist. Standardwert ist eine Minute.                                                                                                                         |
 | Richtige Antworten    | Liste aller korrekten Antworten. Diese werden mit den falschen Antworten gemischt. Beispiel: „Minecraft".                                                                                       |
 | Falsche Antworten     | Das Gegenteil der richtigen Antworten – bei Auswahl verliert der Nutzer. Beispiel: „Fortnite".                                                                                                  |
-| Headline (optional)   | Optionaler Embed-Titel, der über der Frage angezeigt wird. Leer lassen, um den in den [Nachrichten](#config-strings) konfigurierten Standard-Quiz-Titel zu verwenden.                           |
-| Image (optional)      | Optionales Bild, das über den Antwortmöglichkeiten angezeigt wird (z. B. Filmszene, Flagge, visueller Hinweis). Über den Bild-Picker des Dashboards hochladen oder eine `http(s)`-URL einfügen. |
+| Überschrift (optional) | Optionaler Embed-Titel, der über der Frage angezeigt wird. Leer lassen, um den in den [Nachrichten](#config-strings) konfigurierten Standard-Quiz-Titel zu verwenden.                           |
+| Bild (optional)       | Optionales Bild, das über den Antwortmöglichkeiten angezeigt wird (z. B. Filmszene, Flagge, visueller Hinweis). Über den Bild-Picker des Dashboards hochladen oder eine `http(s)`-URL einfügen. |
 
 ## Fehlerbehebung {#troubleshooting}
 
@@ -107,7 +107,7 @@ Jede Quizfrage hat folgende Felder:
 </details>
 <details>
     <summary>Falsche Emoji-Konfiguration</summary>
-    <li>Überprüfe die Farbe des Buttons deiner Auswahl – ist er grün, hast du gewonnen! Andernfalls solltest du vielleicht die Regeln von Schere, Stein, Papier erneut lesen...</li>
+    <li>Stelle sicher, dass jeder Eintrag unter „Emojis" ein gültiges Emoji ist, das dein Bot verwenden kann, zum Beispiel ein Standard-Emoji oder ein eigenes Emoji deines Servers.</li>
 </details>
 
 ## Gespeicherte Daten {#data-usage}

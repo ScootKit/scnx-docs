@@ -17,6 +17,10 @@ our [Terms of Service](https://scootk.it/scnx-tos); violations will lead to your
 from SCNX. Report abuse to [abuse@scnx.xyz](mailto:abuse@scnx.xyz).
 :::
 
+## When is it useful? {#use-case}
+
+A new account posts scam links and you want to know whose invite it used, so you can revoke that invite before more arrive.
+
 ## Features {#features}
 
 - Log new user joins and who invited them and easily remove the invite by clicking a button below the log message.
@@ -30,12 +34,14 @@ from SCNX. Report abuse to [abuse@scnx.xyz](mailto:abuse@scnx.xyz).
 
 ## Setup {#setup}
 
-1. Make sure your bot has "Manage invites" permissions on your server.
+1. Give your bot the "Manage Server" permission. Discord only lets a bot read a server's invites with it.
 2. Enable the module to start tracking invites - you might need to restart your bot to initiate the required hook.
-3. Please [set up permissions](/docs/custom-bot/slash-commands) for [`/trace-invites`](#commands) to avoid unauthorized usage.
-4. To log new joins and their invitees, [configure](#configuration) a log-channel - make sure the bot has the "Send
-   messages" permissions on the channel. Please note that users with the "Manage invites" permission on your server will
-   be able to revoke invites by clicking on the "Remove this invite" button below the log entry message.
+3. By default, only members with the "Moderate Members" permission can use [`/trace-invites`](#commands). You can change
+   this in the [command permissions](/docs/custom-bot/slash-commands). Anyone who may run it can also use its button that
+   revokes all of a user's invites.
+4. To log joins and leaves, [configure](#configuration) a log channel. The bot needs "View Channel", "Send Messages" and
+   "Embed Links" there. Members with the "Manage Server" permission can revoke an invite with the "Revoke this invite"
+   button below a join entry.
 
 ## Usage {#usage}
 
@@ -43,8 +49,8 @@ from SCNX. Report abuse to [abuse@scnx.xyz](mailto:abuse@scnx.xyz).
 - The bot will automatically store invite data about every user that joins your server.
 - To get invite activity (who invited the user, who the user invited, invites created, ...) of a user, run
   the [`/trace-invites`](#commands) slash command.
-- To revoke all invites of a user, run the [`/trace-invites`](#commands) slash command and click on "Remove all invites
-  by this user" button below the message.
+- To revoke all invites of a user, run the [`/trace-invites`](#commands) slash command and click the "Revoke all user's
+  invites" button below the answer.
 - If this module is enabled, other modules (such as [Moderation & Security](/docs/custom-bot/modules/moderation)
   and [Info Commands](/docs/custom-bot/modules/moderation/info-commands)) will use data about tracked invites to improve functionality - this is done
   automatically.
@@ -70,16 +76,31 @@ The following actions are also available by right-clicking a user (or long-press
 Use this configuration file to set up a
 Logging-Channel - [open the file in your Dashboard](https://scnx.app/glink?page=bot/configuration?query=invit%26file=invite-tracking|config).
 
-| Field       | Description                                                                                                                                                                                                                                    |
-| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Log-Channel | Configure a log channel here. Anytime a user joins or leaves your server, your bot will log what invite the user used. A button to remove the invite will be added below the message (can be used by anyone with "Manage invites" permission). |
+| Field              | Description                                                                                                                                                                           |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Invite-Log-Channel | The channel in which the bot logs which invite a member used when they join, and when they leave. Join entries have a button to revoke the invite (for members with "Manage Server"). |
+
+## Example setup {#example}
+
+A join log for your team:
+
+| Setting            | Value                         |
+| ------------------ | ----------------------------- |
+| Invite-Log-Channel | A private `#join-log` channel |
+
+Each join shows the inviter and the invite. Combine it with the [Join Gate](/docs/custom-bot/modules/moderation/#join-gate) to stop suspicious accounts automatically.
+
+## What can it not do? {#limits}
+
+- There is no invite leaderboard and there are no invite rewards or roles.
+- Joins from before the module was enabled have no invite data.
 
 ## Troubleshooting {#troubleshooting}
 
 If you are experiencing issues with this module, make sure that
 
-- the bot has the "Manage invites" permission on your server.
-- you have restarted the bot after enabling this module and after granting "Manage invites" permissions.
+- the bot has the "Manage Server" permission on your server.
+- you have restarted the bot after enabling this module and after granting the "Manage Server" permission.
 - the bot has the "Send messages" and "Embed links" permissions in the [configured](#configuration) Log-Channel.
 - you are not requesting information about a user that joined via an untracked invite - the bot is only able to store
   data about users that joined AFTER the module was enabled.

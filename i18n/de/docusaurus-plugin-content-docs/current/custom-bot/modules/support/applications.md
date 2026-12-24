@@ -10,6 +10,10 @@ Lass deine Mitglieder sich für Teampositionen, Partnerschaften und mehr bewerbe
 
 <ModuleOverview moduleName="applications" />
 
+## Wofür ist das gut? {#use-case}
+
+Du suchst neue Mods und willst keine Bewerbungen per DM an irgendwen aus dem Team. Bewerbende beantworten deine Fragen, dein Team entscheidet per Button, Angenommene bekommen die Rolle.
+
 ## Funktionen {#features}
 
 - Erstelle mehrere Bewerbungs-Kategorien, jede mit eigenen Fragen, eigenem Benachrichtigungs-Kanal und eigenen Rollen.
@@ -62,6 +66,8 @@ Lass deine Mitglieder sich für Teampositionen, Partnerschaften und mehr bewerbe
 | `Deny User`        | Nutzer-Kontextbefehl | Öffnet ein Formular mit einem Grund, um die neueste Bewerbung des ausgewählten Nutzers abzulehnen. Erfordert die Berechtigung **Mitglieder moderieren**. |
 | `View Application` | Nutzer-Kontextbefehl | Zeigt die Antworten der neuesten Bewerbung des ausgewählten Nutzers an (nur für dich sichtbar). Erfordert die Berechtigung **Mitglieder moderieren**.    |
 
+Verlangt eine Kategorie eine Rolle zum Bearbeiten, gilt diese auch für die Kontextbefehle.
+
 Kontextmenü-Befehle sind standardmäßig ausgeschaltet. Siehe [Kontextmenü-Befehle einrichten](/de/docs/custom-bot/commands#context-menus), um sie zu aktivieren.
 
 ## Konfiguration {#configuration}
@@ -106,11 +112,11 @@ In dieser Konfigurationsdatei kannst du Nachrichten und Einstellungen anpassen. 
 
 | Feld                                             | Beschreibung                                                                                                                                                                                                                                                                                                                                                                                                     |
 | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Frage-Nachricht                                  | Die Nachricht, die Nutzern mit der zu beantwortenden Frage gesendet wird. Unterstützt `%question%`, `%applicationName%`, `%currentQuestionNumber%` und `%amountOfTotalQuestions%`.                                                                                                                                                                                                                               |
+| Frage-Nachricht                                  | Die Nachricht, die Nutzern mit der zu beantwortenden Frage gesendet wird. Unterstützt `%question%`, `%applicationName%`, `%currentQuestionNumber%`, `%amountOfTotalQuestions%`, `%progressBar%` (Fortschritt als Textbalken) und `%progressPercent%`.                                                                                                                                                            |
 | Abgesendet-Nachricht                             | Die Bestätigungsnachricht, die Nutzern gesendet wird, nachdem sie ihre Bewerbung eingereicht haben. Unterstützt `%applicationName%` und `%applicationContentURL%`.                                                                                                                                                                                                                                               |
 | Formular-Abgesendet-Nachricht                    | Die Bestätigungsnachricht, die Nutzern angezeigt wird, nachdem sie ein Bewerbungsformular abgeschickt haben. Unterstützt `%applicationName%`.                                                                                                                                                                                                                                                                    |
 | Benachrichtigung-Nachricht                       | Die Nachricht, die in den Benachrichtigungs-Kanal gesendet wird, wenn eine Bewerbung eingeht. Unterstützt `%applicationName%`, `%userTag%`, `%userID%` und `%applicationContentURL%`. Sowohl das klassische Embed-Format als auch der [V4-Nachrichten-Editor](/docs/scnx/guilds/message-editor#v4) werden unterstützt.                                                                                           |
-| Team- Ablehnung / Annahme Grund zwingen          | Wenn aktiviert, müssen Teammitglieder beim Annehmen oder Ablehnen einer Bewerbung einen Grund angeben.                                                                                                                                                                                                                                                                                                           |
+| Grund für Team-Annahme/-Ablehnung verlangen?     | Wenn aktiviert, müssen Teammitglieder beim Annehmen oder Ablehnen einer Bewerbung einen Grund angeben.                                                                                                                                                                                                                                                                                                           |
 | Verkürzten Bewerbungsinhalt in Discord anzeigen? | Wenn aktiviert, wird der Benachrichtigungsnachricht eine Vorschau des Bewerbungsinhalts angehängt. Bei der klassischen Embed-basierten Benachrichtigung wird sie als zusätzliches Embed hinzugefügt; bei einer [V4-Benachrichtigung](/docs/scnx/guilds/message-editor#v4) wird sie als Container mit einem Text-Display pro Frage angehängt (bis zu 10 Fragen). Lange Antworten werden in beiden Fällen gekürzt. |
 | Angenommen-Nachricht                             | Nachricht, die an den Nutzer gesendet wird, wenn seine Bewerbung angenommen wird. Unterstützt `%applicationName%` und `%reason%`.                                                                                                                                                                                                                                                                                |
 | Abgelehnt-Nachricht                              | Nachricht, die an den Nutzer gesendet wird, wenn seine Bewerbung abgelehnt wird. Unterstützt `%applicationName%` und `%reason%`.                                                                                                                                                                                                                                                                                 |
@@ -119,6 +125,27 @@ In dieser Konfigurationsdatei kannst du Nachrichten und Einstellungen anpassen. 
 | Cooldown Nachricht                               | Nachricht, die Nutzern angezeigt wird, die sich bewerben wollen, während sie noch in der Abklingzeit sind. Unterstützt `%timeRelative%` und `%timeAbsolute%`.                                                                                                                                                                                                                                                    |
 | Bewerbungsinfokanal                              | Kanal, in den eine Nachricht mit einem Drop-Down-Menü gesendet wird, über das Nutzer sich durch Auswahl einer Kategorie bewerben können.                                                                                                                                                                                                                                                                         |
 | Informationsnachricht                            | Die Nachricht, die im Informationskanal über dem Kategorie-Drop-Down-Menü gesendet wird.                                                                                                                                                                                                                                                                                                                         |
+
+## Beispiel-Einrichtung {#example}
+
+Eine Moderations-Bewerbung:
+
+| Einstellung                               | Wert                                   |
+| ----------------------------------------- | -------------------------------------- |
+| Bewerbungs-Kategorie-Name                 | `Moderation`                           |
+| Benachrichtigungs-Kanal                   | `#bewerbungen` (nur Team)              |
+| Fragen                                    | Alter, Zeitzone, Erfahrung, Motivation |
+| Rollen                                    | `Probe-Mod`                            |
+| Rolle zum Bewerben verlangen?             | Aktiviert, `Level 5`                   |
+| Cooldown zwischen Bewerbungen aktivieren? | Aktiviert, 30 Tage                     |
+
+Die Level-Rolle kann aus dem [Level-System](/de/docs/custom-bot/modules/community/levels) kommen. Nach der Zusage begleitest du die Person mit dem [Staff-Management](/de/docs/custom-bot/modules/moderation/staff-management).
+
+## Was kann das Modul nicht? {#limits}
+
+- Eine Ablehnung bestraft niemanden und entfernt keine Rollen, sie informiert nur.
+- Abstimmungen oder Punkte zu einer Bewerbung gibt es nicht. Eine Person entscheidet per Button.
+- Ein Discord-Formular fasst weniger Fragen als der DM-Chat, weil Discord die Felder eines Formulars begrenzt.
 
 ## Fehlerbehebung {#troubleshooting}
 
@@ -144,3 +171,7 @@ Die folgenden Daten werden über jede Bewerbung gespeichert:
 Zusätzlich werden Referenzen der Informationsnachricht (Kanal-ID und Nachrichten-ID) gespeichert, um die Drop-Down-Menü-Nachrichten zu verwalten.
 
 Um alle von diesem Modul gespeicherten Daten zu entfernen, [lösche die Modul-Datenbank](/docs/custom-bot/additional-features#reset-module-database).
+
+## Anwendungsbeispiel {#use-cases}
+
+- [Team-Bewerbungen vom Formular zur Rolle](/de/docs/use-cases/staff-applications)

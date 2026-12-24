@@ -1,7 +1,7 @@
 ---
-title: "Twitch-Benachrichtigungen: Streamer, Live-Rolle"
+title: "Discord Twitch-Benachrichtigungen: Live-Meldung und Live-Rolle"
 sidebar_label: "Twitch-Benachrichtigungen"
-description: "Streamer-Konfiguration des Twitch-Moduls: Live-Nachricht, Kanal, Streamer und optionale Live-Rolle. Mit Hilfe, wenn Meldungen oder die Rolle ausbleiben."
+description: "Nachricht auf Discord, wenn ein Twitch-Streamer live geht: Rolle pingen, Live-Rolle vergeben und fehlende oder doppelte Live-Meldungen beheben."
 ---
 
 # Twitch-Benachrichtigungen
@@ -25,11 +25,26 @@ Sende eine Nachricht in einen Kanal, wenn ein Streamer auf Twitch live geht.
 4. Wenn du die Live-Rolle nutzen möchtest, stelle sicher, dass der Bot die Berechtigung "Rollen verwalten" hat und seine Rolle höher positioniert ist als die konfigurierte Live-Rolle.
 5. Lade die Konfiguration deines Bots neu, um die Änderungen zu übernehmen.
 
+## Beispiel: Eigene Streams mit Ping ankündigen {#example}
+
+| Einstellung | Wert |
+| --- | --- |
+| Streamer | dein Twitch-Login-Name, zum Beispiel `deinname` |
+| Kanal | #live |
+| Live-Nachricht | `<@&ROLLEN_ID> %streamer% ist live mit %game%: %title% %url%` |
+| Live-Rolle Aktivieren | an, mit deiner Discord-Benutzer ID und einer "Live Rolle" |
+
+Gehst du live, sendet der Bot innerhalb weniger Minuten die Nachricht und gibt dir die Rolle. Endet der Stream, nimmt er sie wieder weg. Wie viele Streamer du eintragen kannst, hängt von deinem Plan ab.
+
 ## Nutzung {#usage}
 
 Nach der [Einrichtung](#setup) und [Konfiguration](#configuration) dieses Moduls sind keine weiteren Aktionen erforderlich. Der Bot prüft automatisch alle drei Minuten, ob die konfigurierten Streamer live sind. Wenn ein Streamer live geht (oder einen neuen Stream startet), wird die konfigurierte Benachrichtigungsnachricht in den angegebenen Discord-Kanal gesendet.
 
 Ist die Live-Rolle für einen Streamer aktiviert, wird die konfigurierte Rolle dem Discord-Account des Streamers hinzugefügt, sobald er live geht, und entfernt, sobald er den Stream beendet.
+
+## Wie pinge ich eine Rolle, wenn jemand live geht? {#ping-role}
+
+Bearbeite die Live-Nachricht des Streamers im Dashboard und schreibe die Rollenerwähnung als `<@&ROLLEN_ID>` in den Nachrichtentext außerhalb des Embeds. Die ID bekommst du, wenn du in Discord den Entwicklermodus aktivierst und die ID der Rolle kopierst. Eine Erwähnung in einem Embed benachrichtigt niemanden. Die Rolle muss erwähnbar sein, oder der Bot braucht das Recht "@everyone, @here und alle Rollen erwähnen". `@everyone` und `@here` pingen mit den Standardeinstellungen nicht.
 
 ## Konfiguration {#configuration}
 
@@ -44,6 +59,16 @@ In dieser Konfigurationsdatei kannst du die zu überwachenden Twitch-Streamer fe
 | Discord-Benutzer ID   | Die Discord-Benutzer-ID des Streamers. Nur erforderlich, wenn die Live-Rolle aktiviert ist.                                                                                         |
 | Live Rolle            | Die Rolle, die dem Streamer zugewiesen wird, solange er live ist. Nur erforderlich, wenn die Live-Rolle aktiviert ist.                                                              |
 
+### Nachrichten-Parameter {#parameters}
+
+| Parameter | Wird ersetzt durch |
+| --- | --- |
+| `%streamer%` | Anzeigename des Streamers |
+| `%game%` | Spiel oder Kategorie |
+| `%title%` | Titel des Streams |
+| `%url%` | Link zum Kanal |
+| `%thumbnailUrl%` | Vorschaubild des Streams |
+
 ## Fehlerbehebung {#troubleshooting}
 
 <details>
@@ -53,6 +78,7 @@ In dieser Konfigurationsdatei kannst du die zu überwachenden Twitch-Streamer fe
     <li>Prüfe, ob der Twitch-Account existiert.</li>
     <li>Stelle sicher, dass der Bot im Benachrichtigungskanal die Berechtigungen "Kanal ansehen", "Nachrichten senden" und "Links einbetten" hat.</li>
     <li>Das Modul prüft den Live-Status alle drei Minuten. Bitte warte auf den nächsten Prüfdurchlauf.</li>
+    <li>Trage den Namen aus der Kanaladresse ein (<code>twitch.tv/name</code>), keinen Link.</li>
 </ul>
 </details>
 
@@ -65,6 +91,14 @@ In dieser Konfigurationsdatei kannst du die zu überwachenden Twitch-Streamer fe
     <li>Der Streamer muss Mitglied deines Discord-Servers sein.</li>
 </ul>
 </details>
+
+## Warum wurde derselbe Stream zweimal angekündigt? {#double}
+
+Eine neue Startzeit gilt als neuer Stream. Beendest du einen Stream und startest ihn erneut, kommt eine zweite Nachricht.
+
+## Was können die Twitch-Benachrichtigungen nicht? {#limits}
+
+Der Bot bearbeitet oder löscht die Nachricht nicht, wenn der Stream endet, und sendet keine Offline-Meldung.
 
 ## Gespeicherte Daten {#data-usage}
 

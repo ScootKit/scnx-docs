@@ -16,6 +16,10 @@ Das Staff Management System ist für Community-Teams gedacht, zum Beispiel ehren
 Es speichert Verwarnungen, Bewertungen, Schichtzeiten und ähnliche Daten zu einzelnen Personen. Wenn du es für echte Angestellte oder andere regulierte Beziehungen einsetzt, bist du selbst dafür verantwortlich, die geltenden rechtlichen Vorgaben einzuhalten, zum Beispiel Beschäftigtendatenschutz und Mitbestimmungsrechte des Betriebsrats nach EU-Recht oder vergleichbaren Gesetzen.
 :::
 
+## Wofür ist das gut? {#use-case}
+
+Dein Team ist gewachsen, und du verlierst den Überblick, wer aktiv ist, wer abwesend ist und wer verwarnt wurde. Schichten, Abwesenheiten und Verstöße liegen dann an einem Ort und laufen über Slash-Commands.
+
 ## Funktionen {#features}
 
 - **Verstöße & Suspendierungen**: Vergib Verwarnungen, Strikes, Degradierungen und Kündigungen, markiere Teammitglieder als „Unter Untersuchung" oder erstelle eigene Verstoßarten. Suspendierungen entziehen einem Teammitglied für die im Befehl angegebene Dauer vorübergehend seine Team-Rollen.
@@ -32,7 +36,7 @@ Es speichert Verwarnungen, Bewertungen, Schichtzeiten und ähnliche Daten zu ein
 1. [Aktiviere das Modul](https://scnx.app/de/glink?page=bot/modules?query=staff-management-system) auf deinem Server.
 2. Öffne die [Allgemeine Konfiguration](https://scnx.app/de/glink?page=bot/configuration?file=staff-management-system%7Cconfiguration) und lege die **Team-Rollen**, **Aufsichtsrollen** und **Management-Rollen** fest, um zu steuern, wer auf welche Funktionen zugreifen darf.
 3. Wähle einen Kanal für den **Allgemeinen Protokoll-Kanal**, den Standardkanal für das Protokollieren von Ereignissen in diesem Modul.
-4. Konfiguriere die einzelnen Funktionen nach Bedarf:
+4. Konfiguriere die einzelnen Funktionen nach Bedarf. LoA und RA sind ausgeschaltet, bis du **Statussystem aktivieren** einschaltest:
 
 - [Sanktionen und Suspendierungen](https://scnx.app/de/glink?page=bot/configuration?file=staff-management-system%7Cinfractions) - Verstoßarten, Suspendierungseinstellungen und DM-Benachrichtigungen.
 - [Beförderungen](https://scnx.app/de/glink?page=bot/configuration?file=staff-management-system%7Cpromotions) - Beförderungsankündigungen und Rollenvergabe.
@@ -44,7 +48,9 @@ Es speichert Verwarnungen, Bewertungen, Schichtzeiten und ähnliche Daten zu ein
 
 ## Verwendung {#usage}
 
-Jeder kann immer die **eigenen** Einträge ansehen. Um Verstöße, Beförderungen, Bewertungen, das Profil oder das Nutzer-Panel eines anderen Mitglieds zu sehen, ist **Aufsichtsperson** oder höher nötig (siehe die [Allgemeine Konfiguration](https://scnx.app/de/glink?page=bot/configuration?file=staff-management-system%7Cconfiguration)). Das gilt auch für die Buttons und Menüs dieser Ansichten.
+### Wer was sehen kann {#access}
+
+Jeder kann die **eigenen** Einträge ansehen. Einträge über andere Mitglieder (Verstöße, Beförderungen, Bewertungen, Profile und das Nutzer-Panel) sind für deine **Aufsichtsrollen** und **Management-Rollen** gedacht. Damit wirklich nur dein Team herankommt, beschränke `/staff-management`, `/duty` und `/staff-status` in den Discord-Servereinstellungen auf die passenden Rollen (**Servereinstellungen > Integrationen > dein Bot**). Discord vergibt diese Rechte pro Befehl, nicht pro Unterbefehl. Sollen Mitglieder dein Team bewerten können, ohne Zugriff auf `/staff-management` zu haben, aktiviere den [Kontextbefehl `Submit Review`](#context-menu-actions). Auch Kontextbefehle lassen sich dort einschränken.
 
 ### Verstöße {#infractions}
 
@@ -154,21 +160,21 @@ Die Ergebnisse werden in den konfigurierten Ergebniskanal gesendet (leer lassen,
 | `/staff-status ra view [user:<User>]`                                                           | Zeigt die Details deiner eigenen oder der aktiven Reduzierten Aktivität eines anderen Teammitglieds.                                                                                                                      |
 | `/staff-status ra list filter:<Text>`                                                           | Listet gefilterte RA-Einträge nach deiner Auswahl (`Active`, `Expired` oder `All`).                                                                                                                                       |
 | `/staff-status ra admin user:<User>`                                                            | Administrativer Befehl, um die aktive RA eines Teammitglieds zu verlängern oder manuell zu beenden oder seinen vollständigen Verlauf anzusehen.                                                                           |
-| `/staff-management panel user:<User>`                                                           | Öffnet eine interaktive Dashboard-Übersicht eines Teammitglieds mit Details je Funktion und Optionen zur Datenlöschung. Andere Nutzer ansehen erfordert Aufsichtsperson oder höher.                                       |
+| `/staff-management panel user:<User>`                                                           | Öffnet eine interaktive Dashboard-Übersicht eines Teammitglieds mit Details je Funktion und Optionen zur Datenlöschung.                                                                                                   |
 | `/staff-management infraction issue user:<User> type:<Text> reason:<Text> [expiry:<Text>]`      | Erteilt einem Teammitglied einen Verstoß der gewählten Art.                                                                                                                                                               |
 | `/staff-management infraction suspend user:<User> duration:<Text> reason:<Text>`                | Suspendiert ein Teammitglied vorübergehend und entzieht ihm automatisch für eine eigene Dauer seine Team-Rollen.                                                                                                          |
-| `/staff-management infraction history user:<User>`                                              | Zeigt den Verstoßverlauf eines Nutzers. Andere Nutzer ansehen erfordert Aufsichtsperson oder höher.                                                                                                                       |
+| `/staff-management infraction history user:<User>`                                              | Zeigt den Verstoßverlauf eines Nutzers.                                                                                                                                                                                   |
 | `/staff-management infraction void reference:<Text>`                                            | Hebt einen Verstoß über seine Fall-ID oder seinen Nachrichtenlink auf und behält dabei den Verlauf.                                                                                                                       |
 | `/staff-management promotion promote user:<User> rank:<Role> reason:<Text> [channel:<Channel>]` | Befördert ein Teammitglied. Mit der Option `channel` optional in einem anderen Kanal als dem Standardkanal.                                                                                                               |
-| `/staff-management promotion history user:<User>`                                               | Zeigt den Beförderungsverlauf eines Nutzers. Andere Nutzer ansehen erfordert Aufsichtsperson oder höher.                                                                                                                  |
+| `/staff-management promotion history user:<User>`                                               | Zeigt den Beförderungsverlauf eines Nutzers.                                                                                                                                                                              |
 | `/staff-management activity-check start [channel:<Channel>]`                                    | Startet manuell einen Aktivitäts-Check für die Teammitglieder.                                                                                                                                                            |
 | `/staff-management activity-check view`                                                         | Zeigt den aktuellen Status des gerade aktiven Aktivitäts-Checks.                                                                                                                                                          |
 | `/staff-management activity-check end`                                                          | Beendet einen Aktivitäts-Check manuell.                                                                                                                                                                                   |
-| `/staff-management profile view [user:<User>]`                                                  | Zeigt das Profil eines (Team-)Mitglieds. Andere Nutzer ansehen erfordert Aufsichtsperson oder höher.                                                                                                                      |
+| `/staff-management profile view [user:<User>]`                                                  | Zeigt das Profil eines (Team-)Mitglieds.                                                                                                                                                                                  |
 | `/staff-management profile edit`                                                                | Erlaubt (Team-)Mitgliedern, ihr Profil zu bearbeiten.                                                                                                                                                                     |
 | `/staff-management profile wipe user:<User>`                                                    | Erlaubt Aufsichtspersonen und höher bzw. dem Management, das Profil eines (Team-)Mitglieds zurückzusetzen.                                                                                                                |
 | `/staff-management review submit user:<User> stars:<Integer> comment:<Text>`                    | Gib einem (Team-)Mitglied eine Bewertung (1 bis 5 Sterne) mit Feedback.                                                                                                                                                   |
-| `/staff-management review history [user:<User>]`                                                | Zeigt den Bewertungsverlauf eines Nutzers. Andere Nutzer ansehen erfordert Aufsichtsperson oder höher.                                                                                                                    |
+| `/staff-management review history [user:<User>]`                                                | Zeigt den Bewertungsverlauf eines Nutzers.                                                                                                                                                                                |
 
 Wir empfehlen, in deinen Servereinstellungen anzupassen, wer einen bestimmten Befehl sehen darf bzw. nicht. Das gilt für alle Befehle:
 
@@ -184,12 +190,12 @@ Folge [dieser Anleitung](/de/docs/custom-bot/slash-commands), um deine Serverein
 
 Die folgenden Aktionen sind auch verfügbar, indem du mit der rechten Maustaste auf einen Nutzer klickst (auf dem Handy lange drücken) und **Apps** wählst (siehe [Kontextmenü-Befehle einrichten](/de/docs/custom-bot/commands#context-menus)):
 
-| Aktion               | Beschreibung                                                                                                                                                                                          |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Issue Infraction`   | Öffnet ein Formular, um dem Nutzer einen Verstoß zu erteilen (Art, Grund und optionales Ablaufdatum), wie `/staff-management infraction issue`. Nur Aufsichtspersonen und höher können sie verwenden. |
-| `Promote User`       | Zeigt eine Rollenauswahl, um den Nutzer zu befördern, wie `/staff-management promotion promote`. Nur Aufsichtspersonen und höher können sie verwenden.                                                |
-| `Submit Review`      | Öffnet ein Formular für Sterne und Kommentar, um den Nutzer zu bewerten, wie `/staff-management review submit`. Die Option „Nur Benutzern erlauben, Mitarbeiter zu bewerten" gilt auch hier.          |
-| `View Staff Profile` | Zeigt das Profil des Nutzers, wie `/staff-management profile view`. Andere Nutzer ansehen erfordert Aufsichtsperson oder höher.                                                                       |
+| Aktion               | Beschreibung                                                                                                                                                                                                                                                                    |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Issue Infraction`   | Öffnet ein Formular, um dem Nutzer einen Verstoß zu erteilen (Art, Grund und optionales Ablaufdatum), wie `/staff-management infraction issue`. Nur Aufsichtspersonen und höher können sie verwenden. Standardmäßig zeigt Discord sie nur Mitgliedern mit **Server verwalten**. |
+| `Promote User`       | Zeigt eine Rollenauswahl, um den Nutzer zu befördern, wie `/staff-management promotion promote`. Nur Aufsichtspersonen und höher können sie verwenden. Standardmäßig zeigt Discord sie nur Mitgliedern mit **Server verwalten**.                                                |
+| `Submit Review`      | Öffnet ein Formular für Sterne und Kommentar, um den Nutzer zu bewerten, wie `/staff-management review submit`. Die Option „Nur Benutzern erlauben, Mitarbeiter zu bewerten" gilt auch hier.                                                                                    |
+| `View Staff Profile` | Zeigt das Profil des Nutzers, wie `/staff-management profile view`.                                                                                                                                                                                                             |
 
 ## Konfiguration {#configuration}
 
@@ -322,6 +328,26 @@ Konfiguriere manuelle und automatisierte Aktivitäts-Checks, um zu prüfen, ob T
 | Ping bei Ergebnissen                    | Legt fest, ob eine Rolle mit den Ergebnissen gepingt wird oder nicht.                                                                                                                                                   |
 | Rollen zu benachrichtigen               | Die eigene(n) Rolle(n), die mit den Ergebnissen gepingt werden.                                                                                                                                                         |
 
+## Beispiel-Einrichtung {#example}
+
+Ein ehrenamtliches Team mit Schichten und Abwesenheiten:
+
+| Einstellung                 | Wert                                   |
+| --------------------------- | -------------------------------------- |
+| Team-Rollen                 | `Team`                                 |
+| Aufsichtsrollen             | `Teamleitung`                          |
+| Management-Rollen           | `Management`                           |
+| Schichten aktivieren        | Aktiviert, Im-Dienst-Rolle `Im Dienst` |
+| Kontingentsystem aktivieren | Aktiviert, wöchentlich, je Rolle       |
+| LoA-System aktivieren       | Aktiviert, mit Genehmigung             |
+
+Fang mit ein bis zwei Systemen an und schalte die anderen später dazu. Neue Leute können über [Bewerbungen](/de/docs/custom-bot/modules/support/applications) kommen.
+
+## Was kann das Modul nicht? {#limits}
+
+- Es zählt Dienstzeit und hält Entscheidungen fest. Chatnachrichten zählt es nicht: Für Nachrichten- und Sprachziele gibt es [Team-Ziele](/de/docs/custom-bot/modules/administration/team-goals).
+- Mitglieder außerhalb des Teams moderiert es nicht. Dafür ist die [Moderation](/de/docs/custom-bot/modules/moderation/) da.
+
 ## Fehlerbehebung {#troubleshooting}
 
 Manchmal können Probleme auftreten, die nicht ganz einfach zu beheben sind. Die meisten Probleme, die bei dir auftreten könnten, sind hier aufgelistet, zusammen mit möglichen Lösungen. Wenn dein Problem hier nicht aufgeführt ist oder die Lösung es nicht behoben hat, wende dich gerne an [unser Support-Team](https://scnx.app/help).
@@ -447,7 +473,7 @@ _Das Löschen von Beförderungsdaten über das Nutzer-Panel (`Data Deletion > De
 _Die `StaffProfile`-Zeile selbst ist dauerhaft und wird durch Panel-Aktionen **nie gelöscht**. Das Löschen von Schichtdaten (`Data Deletion > Delete Shifts`) setzt nur die Felder der aktiven Schichterfassung zurück (`onDuty`, `onBreak`, `breakStartTime`, `lastClockIn`). Die Auswahl von `Delete ALL data` setzt eigene Profildetails (`customNickname`, `customIntro`) zurück und stellt den Suspendierungsstatus auf die Standardwerte zurück._
 
 - **User ID:** Die Nutzer-ID des Teammitglieds.
-- **Points (ignore):** Nicht verwendet. Wurde für eine geplante Funktion angelegt, die inzwischen aber verworfen wurde (wird im nächsten Update entfernt).
+- **Points:** Wird nicht verwendet.
 - **On Duty:** Der Boolean „onDuty" wird verwendet, um zu erkennen, ob ein Nutzer gerade im Dienst ist. Falls ja, werden Dinge wie das Vergeben der Im-Dienst-Rolle erledigt, sofern konfiguriert.
 - **last Clock In:** Das Datum des letzten Dienstbeginns wird verwendet, um sich zu merken, wann der Nutzer zuletzt in den Dienst ging. Es wird auch zur Berechnung der gesamten Schichtzeit verwendet.
 - **Activity status:** Wird verwendet, um zu erkennen, in welchem Status der Nutzer ist: im Dienst, auf LoA oder auf RA. Das wird auch im Teamprofil angezeigt.

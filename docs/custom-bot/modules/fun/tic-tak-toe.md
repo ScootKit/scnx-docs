@@ -34,6 +34,8 @@ The game ends when:
 - A player gets three in a row (horizontally, vertically, or diagonally) and wins.
 - All cells are filled without a winner, resulting in a draw.
 
+The challenger places green pieces, the challenged user yellow ones. You cannot challenge yourself. A game, including the invitation, lasts at most 5 minutes; after that, the buttons stop working.
+
 ## Commands {#commands}
 
 <SlashCommandExplanation />

@@ -10,6 +10,10 @@ Simple tools for admins - move channels and roles via commands or copy an emoji 
 
 <ModuleOverview moduleName="admin-tools" />
 
+## When is it useful? {#use-case}
+
+You hand out a `Trial Mod` or `Event Access` role for a few days and do not want to remember to remove it. Or spam bots grab every role during onboarding and you want a trap role for them.
+
 ## Features {#features}
 
 - Move channels and roles via commands.
@@ -21,7 +25,9 @@ Simple tools for admins - move channels and roles via commands or copy an emoji 
 
 ## Setup {#setup}
 
-1. Please [set up permissions](/docs/custom-bot/slash-commands) for slash commands to avoid unauthorized usage.
+1. By default, `/admin` and `/roles` are limited to members with the "Administrator" permission and `/stealemote` to members
+   who can manage expressions. You can change this in the [command permissions](/docs/custom-bot/slash-commands) of your
+   server.
 2. Make sure your bot has the following permissions on your server:
    - To import emojis from another server (`/stealemote`): "Create expressions"
    - To update any channels (all `/admin` commands): "Manage channels"
@@ -32,7 +38,7 @@ Simple tools for admins - move channels and roles via commands or copy an emoji 
 
 - To import an emoji from another server, use [`/stealemote`](#commands).
 - To view the position of a channel or update it, use [`/admin movechannel`](#commands).
-- To view the position of a role or update it, use [`/admin moverole`](#commands).
+- To move a role, use [`/admin moverole`](#commands).
 - To update the category of a channel, use [`/admin setcategory`](#commands).
 
 ## Commands {#commands}
@@ -50,6 +56,10 @@ Simple tools for admins - move channels and roles via commands or copy an emoji 
 | `/roles give user:<User> role:<Role> [duration:<Duration>]`   | Assigns a role to a user. Optionally specify a duration after which the role will be removed automatically.    |
 | `/roles remove user:<User> role:<Role> [duration:<Duration>]` | Removes a role from a user. Optionally specify a duration after which the role will be re-added automatically. |
 | `/roles status user:<User>`                                   | Shows all pending temporary role changes for a user.                                                           |
+
+With `/roles` you can only manage roles that are below both your own highest role and the bot's highest role. The server
+owner is only limited by the bot's role. A duration has to be at least 20 seconds, see the
+[duration format](/docs/custom-bot/additional-features#durations).
 
 ## Configuration {#configuration}
 
@@ -77,6 +87,23 @@ Open it in your [dashboard](https://scnx.app/glink?page=bot/configuration?file=a
 | Role                | When a user receives this role, they will be immediately banned from the server. Users with "Manage Roles" are exempt. |
 | Ban Reason          | The reason shown in the audit log when a user is banned for receiving this role. Default: "Received a banned role".    |
 | Delete Message Days | Number of days of messages to delete when banning the user (0-7). Default: 0.                                          |
+
+## Example setup {#example}
+
+A day pass and a trap role:
+
+| Setting                                 | Value                  |
+| --------------------------------------- | ---------------------- |
+| Always-Temporary Roles: Role / Duration | `Event Access` / `24h` |
+| Role Bans: Role                         | `I am a bot`           |
+| Role Bans: Delete Message Days          | `1`                    |
+
+Offer the trap role only where humans are told not to pick it. Anyone who gets it is banned right away, except members with "Manage Roles". For one-off cases use `/roles give` with a duration.
+
+## What can it not do? {#limits}
+
+- It does not give several members a role at once. Use [Mass-Role](/docs/custom-bot/modules/tools/massrole) for that.
+- Members cannot choose roles with it. Use [Reaction-Roles](/docs/custom-bot/modules/bot/reaction-roles) or self-roles for that.
 
 ## Troubleshooting {#troubleshooting}
 

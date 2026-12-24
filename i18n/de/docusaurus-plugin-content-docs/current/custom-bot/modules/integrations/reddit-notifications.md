@@ -1,7 +1,7 @@
 ---
-title: "Reddit-Benachrichtigungen: Subreddits, Optionen"
+title: "Discord Reddit-Benachrichtigungen: neue Threads posten"
 sidebar_label: "Reddit-Benachrichtigungen"
-description: "Felder der Subreddits-Konfiguration: Kanal, Subreddit-Name und Nachricht. Dazu Prüfablauf, nötige Bot-Berechtigungen und Hilfe bei fehlenden Meldungen."
+description: "Neue Threads eines Subreddits in einen Discord-Kanal senden: Rolle pingen, Nachricht anpassen und fehlende Reddit-Meldungen beheben."
 ---
 
 # Reddit-Benachrichtigungen
@@ -29,6 +29,10 @@ Nachdem du dieses Modul [eingerichtet](#setup) und [konfiguriert](#configuration
 
 Nur Threads, die innerhalb der letzten zehn Stunden veröffentlicht wurden, lösen Benachrichtigungen aus. Ältere Threads werden also nicht rückwirkend gesendet.
 
+## Wie pinge ich eine Rolle, wenn ein neuer Reddit-Thread erscheint? {#ping-role}
+
+Bearbeite die Nachricht des Subreddits im Dashboard und schreibe die Rollenerwähnung als `<@&ROLLEN_ID>` in den Nachrichtentext außerhalb des Embeds. Die ID bekommst du, wenn du in Discord den Entwicklermodus aktivierst und die ID der Rolle kopierst. Eine Erwähnung in einem Embed benachrichtigt niemanden. Die Rolle muss erwähnbar sein, oder der Bot braucht das Recht "@everyone, @here und alle Rollen erwähnen". `@everyone` und `@here` pingen mit den Standardeinstellungen nicht.
+
 ## Konfiguration {#configuration}
 
 In dieser Konfigurationsdatei kannst du Subreddits einrichten, die auf neue Threads überwacht werden sollen. Öffne sie in deinem [Dashboard](https://scnx.app/de/glink?page=bot/configuration?file=reddit-notifications%7Csubreddits).
@@ -41,6 +45,20 @@ In dieser Konfigurationsdatei kannst du Subreddits einrichten, die auf neue Thre
 
 Bei jedem Durchlauf werden nur die 10 neuesten Threads eines Subreddits geprüft.
 
+Dein Bot liest dafür selbst den öffentlichen RSS-Feed des Subreddits. Wie viele Subreddits du eintragen kannst, hängt von deinem Plan ab.
+
+### Nachrichten-Parameter {#parameters}
+
+| Parameter | Wird ersetzt durch |
+| --- | --- |
+| `%title%` | Titel des Threads |
+| `%url%` | Link zum Thread |
+| `%authorName%` | Verfasser des Threads |
+| `%subredditName%` | Name des Subreddits |
+| `%subredditTitle%` | Titel des Subreddit-Feeds |
+| `%subredditSubtitle%` | Untertitel des Subreddit-Feeds |
+| `%mediaURL%` | Vorschaubild, kann leer sein |
+
 ## Fehlerbehebung {#troubleshooting}
 
 <details>
@@ -50,7 +68,7 @@ Bei jedem Durchlauf werden nur die 10 neuesten Threads eines Subreddits geprüft
     <li>Prüfe, dass der Subreddit existiert und öffentlich erreichbar ist.</li>
     <li>Stelle sicher, dass der Bot im Benachrichtigungskanal die Berechtigungen "Kanal ansehen", "Nachrichten senden" und "Links einbetten" hat.</li>
     <li>Das Modul prüft alle zehn Minuten auf neue Threads. Bitte warte auf den nächsten Prüfdurchlauf.</li>
-    <li>Kann ein Subreddit nicht erreicht werden, wird er übersprungen, bis der Bot neu gestartet oder die Konfiguration neu geladen wird.</li>
+    <li>Gibt es ein Subreddit nicht, versucht es der Bot sechs Stunden später erneut. Nach anderen Fehlern probiert er es bei den nächsten Prüfungen wieder und pausiert nach mehreren Fehlschlägen in Folge für 30 Minuten. Ein Neuladen der Konfiguration versucht es sofort erneut.</li>
 </ul>
 </details>
 

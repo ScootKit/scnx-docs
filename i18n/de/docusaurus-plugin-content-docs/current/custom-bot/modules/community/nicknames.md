@@ -82,7 +82,7 @@ Jeder Eintrag in dieser Liste stellt eine Rollenregel mit den folgenden Feldern 
 | Feld   | Beschreibung                                                          |
 | ------ | --------------------------------------------------------------------- |
 | Rolle  | Die Rolle, für die das Präfix und/oder Suffix angewendet werden soll. |
-| Prefix | Das Präfix, das vor den Nickname des Mitglieds gesetzt wird.          |
+| Präfix | Das Präfix, das vor den Nickname des Mitglieds gesetzt wird.          |
 | Suffix | Das Suffix, das an den Nickname des Mitglieds angehängt wird.         |
 
 ## Fehlerbehebung {#troubleshooting}

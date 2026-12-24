@@ -28,7 +28,7 @@ Spiele Schach gegen andere Servermitglieder oder die KI, direkt in Discord!
 ## Einrichtung {#setup}
 
 1. [Aktiviere das Modul](https://scnx.app/de/glink?page=bot/modules?query=chess) auf deinem Server.
-2. Öffne optional die [Konfiguration](https://scnx.app/de/glink?page=bot/configuration?file=chess%7Cconfiguration) um die Einstellungen für **Zugzeitüberschreitung**, **Aufgeben Zeitüberschreitung**, **Maximale gleichzeitige Spiele** und **KI-Gegner aktiviert** anzupassen.
+2. Öffne optional die [Konfiguration](https://scnx.app/de/glink?page=bot/configuration?file=chess%7Cconfiguration) um die Einstellungen für **Zugzeitüberschreitung**, **Aufgeben Zeitüberschreitung**, **Max. gleichzeitige Spiele** und **KI-Gegner aktiviert** anzupassen.
 
 Spiel-Threads werden in dem Kanal erstellt, in dem der Befehl `/chess` verwendet wird – es muss kein dedizierter Spiel-Kanal konfiguriert werden.
 
@@ -86,8 +86,8 @@ Kontextmenü-Befehle sind standardmäßig ausgeschaltet. Siehe [Kontextmenü-Bef
 | Feld                                  | Beschreibung                                                                                                                                 | Standard |
 | ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
 | Zugzeitüberschreitung (Stunden)       | Stunden, bis eine Erinnerung im Spiel-Thread gesendet wird.                                                                                  | 24       |
-| Aufgeben Zeitüberschreitung (Stunden) | Stunden der Inaktivität, bis das Spiel automatisch als verloren gewertet wird.                                                               | 48       |
-| Maximale gleichzeitige Spiele         | Maximale Anzahl aktiver Spiele pro Spieler.                                                                                                  | 5        |
+| Aufgabe-Zeitüberschreitung (Stunden) | Stunden der Inaktivität, bis das Spiel automatisch als verloren gewertet wird.                                                               | 48       |
+| Max. gleichzeitige Spiele         | Maximale Anzahl aktiver Spiele pro Spieler.                                                                                                  | 5        |
 | KI-Gegner aktiviert                   | Ermögliche Spielern, Partien gegen die KI zu starten. Wenn diese Option deaktiviert ist, wird der Befehl `/chess challenge-ai` ausgeblendet. | true     |
 
 ## Fehlerbehebung {#troubleshooting}

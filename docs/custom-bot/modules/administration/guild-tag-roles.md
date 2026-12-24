@@ -10,6 +10,10 @@ Reward users who equip your server's guild tag with roles.
 
 <ModuleOverview moduleName="guild-tag-roles" />
 
+## When is it useful? {#use-case}
+
+Your server has a guild tag and you want a visible thank-you for members who wear it, for example a `Tag Wearer` role with its own colour and access to a `#tag-lounge` channel.
+
 ## Features {#features}
 
 - Automatically assign roles to users who have your server's guild tag equipped and displayed.
@@ -35,6 +39,27 @@ This is the configuration file for the module. Open it in your [dashboard](https
 | Field | Description                                                                       |
 | ----- | --------------------------------------------------------------------------------- |
 | Roles | Roles to assign to users who have your server's guild tag equipped and displayed. |
+
+## Good to know {#good-to-know}
+
+The roles you list here are managed by the module. The bot removes them from every member who doesn't currently show your
+server tag, even if someone added the role manually. Use roles that exist only for this purpose.
+
+## Example setup {#example}
+
+A role that members get while they show your tag:
+
+| Setting | Value        |
+| ------- | ------------ |
+| Roles   | `Tag Wearer` |
+
+Give `Tag Wearer` its permissions in Discord. The bot only adds and removes the role.
+
+## What can it not do? {#limits}
+
+- It only reacts to your own server's tag, not to tags of other servers.
+- There is no message or log channel for new tag wearers, only the role.
+- It does not check custom status texts. Use [Status-Roles](/docs/custom-bot/modules/administration/status-roles) for that.
 
 ## Troubleshooting {#troubleshooting}
 

@@ -1,7 +1,7 @@
 ---
-title: "YouTube-Benachrichtigungen: Videos und Streams"
+title: "Discord YouTube-Benachrichtigungen: Videos und Livestreams"
 sidebar_label: "YouTube-Benachrichtigungen"
-description: "Beide Konfigurationsdateien des YouTube-Moduls: Videobenachrichtigungen mit Shorts- und Premieren-Filter, Livebenachrichtigungen mit optionaler Live-Rolle."
+description: "Discord-Nachricht bei neuen YouTube-Videos und Livestreams: Rolle pingen, Shorts ausblenden, Live-Rolle vergeben und Discord-Events erstellen."
 ---
 
 # YouTube-Benachrichtigungen
@@ -38,6 +38,8 @@ Nach der [Einrichtung](#setup) und [Konfiguration](#configuration) dieses Moduls
 - Wenn ein Kanal einen **Livestream** startet, wird die konfigurierte Benachrichtigungsnachricht gesendet. Ist die Live-Rollen-Funktion aktiviert, wird die konfigurierte Rolle dem Discord-Account des YouTubers hinzugefügt, sobald er live geht, und entfernt, wenn der Stream endet.
 - Ist **Discord-Event erstellen?** aktiviert, erstellt der Bot zusätzlich ein [Discord-Event](#discord-events) für das Video oder den Livestream.
 
+Über jedem Eintrag zeigt die Konfigurationsseite eine Statuszeile: ob der Kanal überwacht wird oder live ist, das neueste Video und, falls etwas nicht klappt, warum (zum Beispiel ein nicht gefundener YouTube-Kanal oder ein Discord-Kanal, in dem der Bot nicht schreiben darf). Geprüft wird über SCNX-Server. Wie viele Kanäle du eintragen kannst, hängt von deinem Plan ab.
+
 ### Discord-Events {#discord-events}
 
 Für jeden YouTube-Kanal-Eintrag kannst du optional festlegen, dass der Bot zusammen mit der Benachrichtigung ein geplantes Discord-Event erstellt. Das Event verwendet den YouTube-Link als Ort (Typ "Extern"), das Thumbnail als Titelbild und die gekürzte Beschreibung als Event-Beschreibung.
@@ -46,6 +48,10 @@ Für jeden YouTube-Kanal-Eintrag kannst du optional festlegen, dass der Bot zusa
 - **Videos:** Das Event endet nach der konfigurierten **Event-Dauer (Stunden)** (standardmäßig 24 Stunden, maximal 720 Stunden).
 - Pro Video oder Livestream wird auf deinem Server nur ein Event erstellt, auch wenn mehrere Einträge denselben YouTube-Kanal abdecken.
 - Fehlt dem Bot die Berechtigung "Events erstellen" oder kann das Event nicht erstellt werden, wird das einmalig im Log deines Bots gemeldet und die normale Benachrichtigung wird trotzdem gesendet.
+
+## Wie pinge ich eine Rolle, wenn ein neues Video oder ein Stream kommt? {#ping-role}
+
+Bearbeite die Nachricht des Kanal-Eintrags im Dashboard und schreibe die Rollenerwähnung als `<@&ROLLEN_ID>` in den Nachrichtentext außerhalb des Embeds. Die ID bekommst du, wenn du in Discord den Entwicklermodus aktivierst und die ID der Rolle kopierst. Eine Erwähnung in einem Embed benachrichtigt niemanden. Die Rolle muss erwähnbar sein, oder der Bot braucht das Recht "@everyone, @here und alle Rollen erwähnen". `@everyone` und `@here` pingen mit den Standardeinstellungen nicht.
 
 ## Konfiguration {#configuration}
 
@@ -92,7 +98,7 @@ In dieser Konfigurationsdatei kannst du YouTube-Kanäle einrichten, die auf Live
     <li>Das Modul prüft alle 60 Sekunden auf neue Videos. Bitte warte auf den nächsten Prüfzyklus.</li>
     <li>Ist die Option "Shorts ignorieren?" aktiviert, lösen YouTube Shorts keine Benachrichtigungen aus.</li>
     <li>Ist die Option "Künftige/geplante Premieren & Streams ignorieren?" aktiviert, lösen Premieren und Livestreams erst eine Benachrichtigung aus, sobald sie als reguläres Video veröffentlicht wurden.</li>
-    <li>Wenn ein YouTube-Kanal nicht gefunden werden kann, wird er übersprungen, bis der Bot neu gestartet oder die Konfiguration neu geladen wird.</li>
+    <li>Sieh dir auf der Konfigurationsseite die Statuszeile über dem Eintrag an. Sie nennt das Problem, zum Beispiel einen falsch geschriebenen Handle. Nach fehlgeschlagenen Prüfungen wartet der Bot etwas länger bis zum nächsten Versuch.</li>
 </ul>
 </details>
 

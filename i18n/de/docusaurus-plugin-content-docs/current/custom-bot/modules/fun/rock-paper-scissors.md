@@ -17,7 +17,7 @@ Normalerweise gibt es drei Optionen, zwischen denen gewählt werden kann: Schere
 
 ## Einrichtung {#setup}
 
-Die Einrichtigung ist sehr einfach - aktiviere einfach das Modul und du bist startklar!
+Aktiviere das Modul in [deinem SCNX-Dashboard](https://scnx.app/de/glink?page=bot/modules?query=rock-paper-scissors%26ref=scnx-app-docs). Es hat keine Konfigurationsdatei.
 
 ## Nutzung {#usage}
 
@@ -26,7 +26,7 @@ Ein Schere Stein Papier-Spiel kann mit dem Slash-Befehl `/rock-paper-scissors` g
 Wenn die user (Nutzer)-Option leergelassen oder ein Bot angegeben wird, startet das Spiel automatisch im aktuellen Kanal mit der eigenen Bot-KI.
 Andernfalls muss der ausgewählte Nutzer die Einladung zum Spielen gegen dich mit dem Button annehmen. Wenn er dies innerhalb zwei Minuten tut, startet das Spiel.
 
-Nach dem Akzeptieren ändert der Bot die Nachricht und fügt drei Knöpfe für die drei Optionen, angezeigt als Emojis, hinzu. Wenn beide Nutzer ihre Wahl getroffen haben, zeigt der Bot den Gewinner des Spiels an. Wenn du eine weitere Runde spielen möchtest, klicke einfach auf den "Erneut spielen"-Knopf.
+Die Spielnachricht hat drei Buttons: **Schere**, **Stein** und **Papier**. Spielen zwei Personen gegeneinander, wählen beide verdeckt und die Nachricht zeigt, wer schon gewählt hat. Haben beide gewählt (gegen den Bot sofort), stehen beide Entscheidungen samt Ergebnis in der Nachricht. Bei Gleichstand wählt ihr einfach neu. Nach einer entschiedenen Runde startet **Erneut spielen** die nächste. Die Buttons funktionieren 5 Minuten ab Spielbeginn.
 
 ## Befehle {#commands}
 
@@ -39,6 +39,6 @@ Nach dem Akzeptieren ändert der Bot die Nachricht und fügt drei Knöpfe für d
 ## Fehlerbehebung {#troubleshooting}
 
 <details>
-    <summary>Ich habe die richtige Option gewählt, aber der Bot sagt, ich habe verloren!</summary>
-    <li>Schaue dir die Farbe des Knopfes mit deiner Wahl an - wenn er grün ist, hast du gewonnen! Andernfalls musst du eventuell noch einmal die Schere Stein Papier-Regeln lesen...</li>
+    <summary>Die Buttons reagieren nicht mehr</summary>
+    <ul><li>Ein Spiel endet 5 Minuten nach dem Start. Führe <code>/rock-paper-scissors</code> erneut aus.</li></ul>
 </details>

@@ -10,6 +10,10 @@ Lasse deine Nutzer ihre Erfahrungen anonym teilen, während du gleichzeitig die 
 
 <ModuleOverview moduleName="anonymous-chat" />
 
+## Wofür ist der anonyme Chat gut? {#use-case}
+
+Für einen Beichten- oder Feedback-Kanal: Mitglieder schreiben mit `/anonymous-message` und erscheinen unter einem Zufallsnamen. So sprechen sie Themen an, die sie unter eigenem Namen nicht posten würden. Das Modul hat einen Kanal. Kein Befehl zeigt, wer eine Nachricht geschrieben hat. Moderatoren sperren stattdessen den anonymen Namen. Der Bot speichert allerdings, welcher Discord-Nutzer zu welchem anonymen Namen gehört, siehe [gespeicherte Daten](#data-usage).
+
 ## Funktionen {#features}
 
 - Nutzer können über einen Slash-Befehl anonyme Nachrichten an einen festgelegten Kanal senden.
@@ -62,11 +66,12 @@ In dieser Konfigurationsdatei kannst du das Modul konfigurieren. Öffne sie in d
 | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Kanal                                                                                                    | Der Kanal, in den die anonymen Nachrichten gesendet werden.                                                                                                                                                                                            |
 | Webhook-Nachrichten verwenden?                                                                           | Falls aktiviert, werden Nachrichten über Webhooks mit dem anonymen Anzeigenamen und Avatar des Nutzers gesendet, was ein natürlicheres Chat-Erlebnis ermöglicht. Dies deaktiviert die individuelle Nachrichtenanpassung.                               |
-| Anonyme Nachrichten                                                                                      | Passe das Erscheinungsbild anonymer Nachrichten an (wird nur verwendet, wenn Webhooks deaktiviert sind). Unterstützt Parameter für Anzeigenamen, Avatar und Nachrichteninhalt.                                                                         |
+| Anonyme Nachricht                                                                                        | Passe das Erscheinungsbild anonymer Nachrichten an (wird nur verwendet, wenn Webhooks deaktiviert sind). Unterstützt Parameter für Anzeigenamen, Avatar und Nachrichteninhalt.                                                                         |
 | Bestätigung des Nachrichtenversands                                                                      | Die Bestätigungsnachricht, die dem Nutzer angezeigt wird, nachdem seine anonyme Nachricht gesendet wurde.                                                                                                                                              |
 | Blockiert-Nachricht                                                                                      | Die Nachricht, die gesperrten Nutzern angezeigt wird, wenn sie versuchen, eine anonyme Nachricht zu senden.                                                                                                                                            |
+| Verwarnungsnachricht | Die Direktnachricht, die ein Mitglied bekommt, wenn ein Moderator `Warn User` verwendet. |
 | Nutzern erlauben, ihre Identität zurückzusetzen?                                                         | Falls aktiviert, können Nutzer ihren anonymen Anzeigenamen und Avatar beim Senden einer Nachricht zurücksetzen. Moderatoren können Nutzer weiterhin über jeden ihrer früheren anonymen Anzeigenamen sperren, selbst nach einem Reset.                  |
-| Nutzern erlauben, anonyme Nachrichten durch Senden von Nachrichten in den Kanal zu erstellen? (unsicher) | Falls aktiviert, können Nutzer direkt in den anonymen Kanal schreiben, um anonyme Nachrichten zu erstellen. Dies wird für wirklich anonyme Chats nicht empfohlen, da Bots zur Nachrichtenprotokollierung den ursprünglichen Verfasser erfassen können. |
+| Nutzern erlauben, anonyme Nachrichten durch Senden von Nachrichten in den Kanal zu erstellen? (unsicher!) | Falls aktiviert, können Nutzer direkt in den anonymen Kanal schreiben, um anonyme Nachrichten zu erstellen. Dies wird für wirklich anonyme Chats nicht empfohlen, da Bots zur Nachrichtenprotokollierung den ursprünglichen Verfasser erfassen können. |
 
 ## Fehlerbehebung {#troubleshooting}
 

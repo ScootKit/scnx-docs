@@ -31,13 +31,12 @@ Each server on SCNX has so called "AI Coins". These can be used by different mod
 check the pricing for the modules below. Every server gets the following amount of AI Coins on the 25. of each month,
 based on their plan:
 
-| Plan                  | Amount of AI Coins awarded |
-| :-------------------- | :------------------------- |
-| Starter               | 25                         |
-| Active Guild (Legacy) | 100                        |
-| PRO (Legacy)          | 250                        |
-| Unlimited             | 300                        |
-| Professional          | 600                        |
+| Plan         | Amount of AI Coins awarded |
+| :----------- | :------------------------- |
+| Starter      | 25                         |
+| PRO (Legacy) | 250                        |
+| Unlimited    | 300                        |
+| Professional | 600                        |
 
 :::note
 AI Coins are awarded once a month and only if the previous month's free coins have been used fully, otherwise AI Coins
@@ -94,7 +93,9 @@ slow-mode in this channel to avoid losing all your AI Coins in seconds.
   this word or phrase (e.g. 'Hey Bot').
 - **Answer as a custom persona? (optional):** Lets an AI channel answer under its own name and avatar instead of your
   bot's, set with **Persona name** and **Persona avatar**. See [Answering as a persona](#persona).
-- **Resetting History:** After configuring, please type `=== RESET ===` in the ai channel to reset conversation history.
+- **Resetting History:** The bot takes recent messages of the channel into account when it answers. To start over, for
+  example after changing the personality or prompt, send `=== RESET ===` in the AI channel. The bot confirms and forgets
+  the conversation of that channel. It works in every trigger mode, and everyone who can write in the channel can use it.
 
 ### Answering as a persona {#persona}
 
@@ -211,7 +212,19 @@ only limit is your imagination. We recommend setting up a rate-limit to avoid sp
 configuration of the module and set up the rate-limit. It will limit the number of commands users can run in a specific
 timeframe based on your configuration.
 
-Images are created with our newest image model, which gives better results than before.
+Images are created with our newest image model, which gives better results than before. With the `size` option members
+choose a square (1024x1024, default), portrait, or landscape image. The prompt can be up to 600 characters long.
+
+### Module settings {#imagine-settings}
+
+| Field                                       | Description                                                                   |
+| ------------------------------------------- | ----------------------------------------------------------------------------- |
+| Enable Rate-Limit?                          | Off by default. Limits how many images each member can create in a timeframe. |
+| Timeframe (in minutes)                      | Length of that timeframe (default 15).                                        |
+| Maximal amount of requests in the timeframe | Images per member within the timeframe (default 5).                           |
+| Rate-Limited-Message                        | Shown to members who reach the limit.                                         |
+| Add download button?                        | On by default. Adds a download button below each image.                       |
+| Image quality                               | Standard or HD, see below.                                                    |
 
 ### Image quality {#image-quality}
 

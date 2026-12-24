@@ -10,6 +10,10 @@ Automatically creates a thread under each message that gets posted in a selected
 
 <ModuleOverview moduleName="auto-thread" />
 
+## When is it useful? {#use-case}
+
+In a `#showcase` or `#clips` channel, comments bury the posts. With Auto-Thread every post gets its own comment thread.
+
 ## Features {#features}
 
 - Automatically create a thread below message sent in configured channels.
@@ -17,26 +21,45 @@ Automatically creates a thread under each message that gets posted in a selected
 
 ## Setup {#setup}
 
-1. Make sure that your bot has "Create public thread" and "Send messages" permission on the channel you want to use for
-   this feature.
-2. [Configure](#configuration) in which channels thread should get created automatically.
+1. Make sure that your bot has the "View Channel" and "Create Public Threads" permissions in every channel you want to use
+   for this feature.
+2. [Configure](#configuration) in which channels threads should get created automatically.
 3. Reload your configuration to apply changes.
 
 ## Usage {#usage}
 
 After [setting up](#setup) the module, the bot will automatically create a thread below every message sent in the
-configured channels - no additional action is required.
+configured channels - no additional action is required. This includes messages sent by other bots. System messages
+(like pins or join notices) and replies to slash commands don't get a thread.
 
 ## Configuration {#configuration}
 
 In this configuration file you can configure in which channels the module should automatically create threads in.
 Open [this file in your Dashboard](https://scnx.app/glink?page=bot/configuration?file=auto-thread|config).
 
-| Field                   | Description                                                                                                                                                                                                  |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Channels                | If a message is being sent into a channel configured here, the bot will create a thread below this message automatically.                                                                                    |
-| Thread Name             | This will be the name of the thread provided.                                                                                                                                                                |
-| Thread archive duration | New threads will be given this archive duration. The value is in minutes and you can select one of the available options. The max option will automatically set the highest value available for your server. |
+| Field            | Description                                                                                                                                            |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Channels         | If a message is sent in a channel configured here, the bot creates a thread below this message.                                                        |
+| Thread Name      | The name every new thread gets (default: `Comments`). Placeholders are not replaced. Discord allows up to 100 characters.                              |
+| Archive Duration | Inactivity after which Discord archives the thread: 60, 1440, 4320 or 10080 minutes (1 hour, 1 day, 3 days, 1 week). `MAX` (the default) means 1 week. |
+
+## Example setup {#example}
+
+A tidy showcase channel:
+
+| Setting          | Value           |
+| ---------------- | --------------- |
+| Channels         | `#showcase`     |
+| Thread Name      | `Comments`      |
+| Archive Duration | `4320` (3 days) |
+
+Combine it with slowmode or channel permissions in Discord if you want members to chat only inside the threads.
+
+## What can it not do? {#limits}
+
+- The thread name is the same for every message. It cannot contain the author's name or the message text.
+- It does not filter by content, so text-only messages get a thread too.
+- Messages that were posted before you set up the channel get no thread.
 
 ## Troubleshooting {#troubleshooting}
 
@@ -44,5 +67,5 @@ If the bot isn't creating threads automatically, please make sure that
 
 - the channel you are sending messages in is added to the [configuration](#configuration).
 - the [configured](#configuration) thread name is less than 100 characters long.
-- the bot has "Create public thread" and "Send messages" permissions on the channel.
+- the bot has the "View Channel" and "Create Public Threads" permissions in the channel.
 - no thread was previously created below the message.

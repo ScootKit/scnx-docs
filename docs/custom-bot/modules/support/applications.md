@@ -10,6 +10,10 @@ Let users apply for staff positions, partnerships, and more - with customizable 
 
 <ModuleOverview moduleName="applications" />
 
+## When is it useful? {#use-case}
+
+You are looking for new moderators and do not want applications in DMs to random staff members. Applicants answer your questions, your team decides with a button, and accepted people get the role.
+
 ## Features {#features}
 
 - Create multiple application categories, each with its own set of questions, notification channel, and roles.
@@ -62,6 +66,8 @@ Let users apply for staff positions, partnerships, and more - with customizable 
 | `Deny User`        | User context command | Opens a form with a reason to deny the most recent application of the selected user. Requires the **Moderate Members** permission.         |
 | `View Application` | User context command | Shows the answers of the most recent application of the selected user (only visible to you). Requires the **Moderate Members** permission. |
 
+If a category requires a role to process applications, the context commands require that role too.
+
 Context menu commands are turned off by default. See [Setting up context menu commands](/docs/custom-bot/commands#context-menus) to enable them.
 
 ## Configuration {#configuration}
@@ -106,7 +112,7 @@ In this configuration file, you can customize messages and settings. Open it in 
 
 | Field                                             | Description                                                                                                                                                                                                                                                                                                                                                   |
 | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question-Message                                  | The message sent to users containing the question they need to answer. Supports `%question%`, `%applicationName%`, `%currentQuestionNumber%`, and `%amountOfTotalQuestions%`.                                                                                                                                                                                 |
+| Question-Message                                  | The message sent to users containing the question they need to answer. Supports `%question%`, `%applicationName%`, `%currentQuestionNumber%`, `%amountOfTotalQuestions%`, `%progressBar%` (progress as a text bar), and `%progressPercent%`.                                                                                                                  |
 | Submitted-Message                                 | The confirmation message sent to users after they submit their application. Supports `%applicationName%` and `%applicationContentURL%`.                                                                                                                                                                                                                       |
 | Form-Submitted-Message                            | The confirmation message shown to users after they submit an application form. Supports `%applicationName%`.                                                                                                                                                                                                                                                  |
 | Notification-Message                              | The message sent to the notification channel when an application is received. Supports `%applicationName%`, `%userTag%`, `%userID%`, and `%applicationContentURL%`. Both the legacy embed format and the [V4 message editor](/docs/scnx/guilds/message-editor#v4) are supported.                                                                              |
@@ -119,6 +125,27 @@ In this configuration file, you can customize messages and settings. Open it in 
 | Cooldown message                                  | Message shown to users who try to apply while still in cooldown. Supports `%timeRelative%` and `%timeAbsolute%`.                                                                                                                                                                                                                                              |
 | Application Info Channel                          | Channel where a message with a drop-down menu will be sent, allowing users to apply by selecting a category.                                                                                                                                                                                                                                                  |
 | Info message                                      | The message sent in the info channel, above the category drop-down menu.                                                                                                                                                                                                                                                                                      |
+
+## Example setup {#example}
+
+A moderator application:
+
+| Setting                               | Value                               |
+| ------------------------------------- | ----------------------------------- |
+| Application Category Name             | `Moderator`                         |
+| Notification Channel                  | `#applications` (staff only)        |
+| Questions                             | Age, time zone, experience, why you |
+| Roles                                 | `Trial Mod`                         |
+| Require role to apply?                | Enabled, `Level 5`                  |
+| Enable cooldown between applications? | Enabled, 30 days                    |
+
+The level role can come from the [level system](/docs/custom-bot/modules/community/levels). After accepting, track the new person with [Staff Management](/docs/custom-bot/modules/moderation/staff-management).
+
+## What can it not do? {#limits}
+
+- Denying does not punish or remove roles, it only informs the applicant.
+- There are no votes or scores on an application. One person decides with a button.
+- A Discord form holds fewer questions than the DM chat, because Discord limits the fields of a form.
 
 ## Troubleshooting {#troubleshooting}
 
@@ -144,3 +171,7 @@ The following data is being stored about every application:
 Additionally, info message references (channel ID and message ID) are stored to manage the drop-down menu messages.
 
 To remove all data stored by this module, [purge the module database](/docs/custom-bot/additional-features#reset-module-database).
+
+## Use case {#use-cases}
+
+- [Team applications from form to role](/docs/use-cases/staff-applications)

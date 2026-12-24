@@ -1,14 +1,32 @@
 ---
-title: "Temporary channels: commands and settings"
+title: "Discord temporary voice channels: join-to-create setup"
 sidebar_label: "Temporary channels"
-description: "Lists the /temp-channel commands, every configuration field, no-mic channels, the settings panel, channel archiving, needed permissions and stored data."
+description: "Set up join-to-create voice channels on Discord: members get their own temporary channel, make it private, add users, and it is deleted or archived when empty."
 ---
 
 # Temporary channels
 
-Allow users to quickly create voice channels by joining a voice channel.
+Temporary channels are join-to-create voice channels: a member joins one voice channel, the bot creates their own channel and moves them there, and removes it again once it is empty.
 
 <ModuleOverview moduleName="temp-channels" />
+
+## Example: join-to-create for a gaming server {#example}
+
+| Setting | Value | Effect |
+| --- | --- | --- |
+| Channel | ➕ Create channel | Joining it creates a channel. |
+| Category | Voice Lounge | New channels appear here and follow its permissions. |
+| Channel name | `%nickname%'s room` | For example "Alex's room". |
+| Deletion timeout | `10` | An empty channel disappears after 10 seconds. |
+| Allow change of channel mode | on | Owners can make the channel private and add friends. |
+| Private Mode Bypass Roles | @Moderator | Staff can still see and join private channels. |
+| Settings channel | #channel-settings | Owners manage their channel with buttons. |
+
+## What is not possible with temporary channels? {#limits}
+
+- **Several creation channels.** The module has one "Channel" setting, so there is one join-to-create channel with one category and one name format.
+- **More than one channel per member.** Joining the creation channel again moves the member to their existing channel.
+- **Handing the channel to someone else.** The member who created it stays the owner.
 
 ## Features {#features}
 
@@ -75,20 +93,21 @@ In this configuration file, you can configure the module. Open it in your [dashb
 | Category                     | The category where new temporary channels will be created.                                                                                                                            |
 | Channel name                 | The format for temporary channel names. Supports `%username%`, `%nickname%`, `%number%`, and `%tag%` variables.                                                                       |
 | Create no-mic-channel        | If enabled, a text channel will be created alongside each voice channel that is only visible to users currently in the voice channel.                                                 |
-| no-mic-channel-message       | The message sent in the no-mic text channel when it is created.                                                                                                                       |
+| No-Mic Channel Message | The message sent in the no-mic text channel when it is created. |
 | Send DM                      | If enabled, the bot sends a direct message to the user when their temporary channel is created.                                                                                       |
-| DM                           | The direct message content sent to users when their channel is created.                                                                                                               |
-| Public channels              | If enabled, newly created channels will sync their permissions with the category (making them visible to everyone).                                                                   |
+| DM Message Content | The direct message content sent to users when their channel is created. |
+| Default to public channels | If enabled (default), new temporary channels start public and follow the category permissions. If disabled, they start private. |
 | Private Mode Bypass Roles    | Roles that can always join and see private temporary channels, regardless of who created them. Useful for staff or moderator roles.                                                   |
 | Allow change of channel mode | If enabled, channel creators can switch between public and private modes and manage user access.                                                                                      |
 | Settings channel             | A text channel where the bot posts a settings panel with buttons for managing temporary channels. Leave empty to disable.                                                             |
-| No-Mic-Channel for settings  | If enabled, the settings panel is sent into the no-mic channel (or Discord's text-in-voice channel if no-mic channels are disabled).                                                  |
-| Settings message             | The message displayed in the settings panel.                                                                                                                                          |
-| Max active channels          | The maximum number of simultaneously active (non-archived) temporary channels. Set to `0` for unlimited.                                                                              |
-| Max active channels message  | The message sent via DM to a user who tries to create a channel when the limit is reached.                                                                                            |
-| Enable archiving             | If enabled, channels are moved to a hidden archive category when all members leave instead of being deleted. The creator's channel is restored when they rejoin the creation channel. |
+| No-Mic Channel for Settings | If enabled, the settings panel is sent into the no-mic channel (or Discord's text-in-voice channel if no-mic channels are disabled). |
+| Settings Panel Message | The message displayed in the settings panel. |
+| Enable channel limit | If enabled, the number of temporary channels that can exist at the same time is limited. |
+| Maximum active channels | _Only visible if "Enable channel limit" is enabled._ How many active (not archived) temporary channels can exist at the same time. Default: 10. |
+| Channel Limit Reached Message | The message sent via DM to a user who tries to create a channel when the limit is reached. |
+| Enable channel archiving | If enabled, channels are moved to a hidden archive category when all members leave instead of being deleted. The creator's channel is restored when they rejoin the creation channel. |
 | Archive category             | The category where archived channels are moved. This category should be hidden from regular users.                                                                                    |
-| Archive delete after (hours) | How long an archived channel is kept before being permanently deleted. Set to `0` to never auto-delete. Default: 168 (7 days).                                                        |
+| Delete archived channels after (hours) | How long an archived channel is kept before being permanently deleted. Set to `0` to never auto-delete. Default: 168 (7 days). |
 
 :::tip
 The **List users message** sent by `/temp-channel list-users` (`listUsers` in the configuration) supports both
@@ -110,7 +129,7 @@ handles this.
 To set up archiving:
 
 1. Create a category for archived channels and hide it from regular users.
-2. Enable "Enable archiving" in the [configuration](#configuration) and set the archive category.
+2. Enable "Enable channel archiving" in the [configuration](#configuration) and set the archive category.
 3. Optionally adjust the auto-delete duration.
 
 ## Troubleshooting {#troubleshooting}
@@ -139,6 +158,14 @@ To set up archiving:
     <li>Verify that "Create no-mic-channel" is enabled in the configuration.</li>
   </ul>
 </details>
+
+## Why is a member disconnected right after joining the creation channel? {#limit-reached}
+
+"Enable channel limit" is on and the number in "Maximum active channels" is reached. The member gets the "Channel Limit Reached Message" as a DM, which they only see if their DMs are open. Raise the limit or turn it off.
+
+## Why does a member get their old channel name back? {#old-name}
+
+With "Enable channel archiving", a returning member gets their archived channel back, including its name. A changed "Channel name" format applies to newly created channels.
 
 ## Stored data {#data-usage}
 

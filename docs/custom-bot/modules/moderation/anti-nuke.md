@@ -23,6 +23,10 @@ Anti-nuke is designed to slow down compromised accounts and rogue bots before th
 **Before you rely on this module, read [Considerations and limitations](#considerations) in full.** It is a best-effort mitigation layer, not a guarantee, and it will not protect you in several important situations.
 :::
 
+## When is it useful? {#use-case}
+
+A moderator account gets stolen at night and starts deleting channels. Anti-nuke strips its roles after a few deletions and keeps snapshots, so you can restore what was removed.
+
 ## Features {#features}
 
 - Detects 19 different types of destructive server actions, including mass channel/role deletion, mass bans/kicks, permission escalation, webhook spam, and more.
@@ -216,6 +220,22 @@ Each action type has three settings:
 | Track [Action Type] | Enable or disable detection for this action type.                      |
 | Max [Action Type]   | Number of actions within the time window before triggering a response. |
 | Timeframe (seconds) | The sliding time window in seconds used to count actions.              |
+
+## Example setup {#example}
+
+A server with a few admins and one trusted owner team:
+
+| Setting               | Value                         |
+| --------------------- | ----------------------------- |
+| Log Channel           | A private `#security` channel |
+| Alert Ping Roles      | `Owner Team`                  |
+| Response Action       | Strip all roles               |
+| Exempt Users          | You and one co-owner          |
+| Max Channel Deletions | `3` (default)                 |
+
+Before a planned cleanup, give the person doing it `/anti-nuke whitelist add` for an hour. Spam in chat is not covered here, that is the job of [Moderation](/docs/custom-bot/modules/moderation/). Server [backups](/docs/scnx/guilds/backups) cover what undo cannot.
+
+## What can it not do? {#limits}
 
 ## Troubleshooting {#troubleshooting}
 

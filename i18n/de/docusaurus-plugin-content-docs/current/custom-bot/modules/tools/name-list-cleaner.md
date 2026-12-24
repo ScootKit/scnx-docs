@@ -10,13 +10,16 @@ Entferne Sonderzeichen vom Anfang von Benutzernamen, um die Mitgliederliste saub
 
 <ModuleOverview moduleName="name-list-cleaner" />
 
+## Wofür ist das gut? {#use-case}
+
+Mitglieder setzen `!` oder `.` vor ihren Namen, um oben in der Mitgliederliste zu stehen. Das Modul entfernt diese Zeichen automatisch.
+
 ## Funktionen {#features}
 
 - Entfernt automatisch Sonderzeichen am Anfang von Nicknames der Mitglieder.
-- Wähle zwischen dem Bereinigen von Nicknames (der Rest bleibt erhalten) oder dem vollständigen Entfernen.
 - Lege eine Whitelist oder Blacklist erlaubter bzw. blockierter Zeichen fest.
 - Nimm bestimmte Benutzer von der Namensbereinigung aus.
-- Prüfe optional zusätzlich zu den Nicknames auch Benutzernamen.
+- Arbeitet mit dem Namen, der auf deinem Server angezeigt wird: dem Nickname, ohne Nickname dem Anzeigenamen.
 - Verarbeitet beim Start des Bots alle bestehenden Mitglieder und überwacht Änderungen in Echtzeit.
 
 ## Einrichtung {#setup}
@@ -30,8 +33,10 @@ Entferne Sonderzeichen vom Anfang von Benutzernamen, um die Mitgliederliste saub
 Sobald das Modul aktiviert ist, arbeitet es automatisch:
 
 - Wenn der Bot startet, durchsucht er alle bestehenden Mitglieder und bereinigt alle Nicknames, die mit Sonderzeichen beginnen.
-- Wenn ein Mitglied seinen Nicknamen oder Benutzernamen ändert, prüft und bereinigt der Bot diesen in Echtzeit.
-- Standardmäßig werden alle nicht-alphanumerischen Zeichen am Anfang von Namen entfernt. Dieses Verhalten kannst du mit der Whitelist-/Blacklist-Konfiguration anpassen.
+- Ändert ein Mitglied Nickname, Benutzername oder Anzeigename, prüft und bereinigt der Bot den Namen sofort.
+- Standardmäßig entfernt der Bot am Namensanfang alles außer den Buchstaben `a-z`, `A-Z` und Ziffern. Das betrifft auch
+  Umlaute wie `Ä`, Buchstaben mit Akzent und nicht-lateinische Schriften. Trage Zeichen, die erlaubt sein sollen, in die Liste ein.
+- Bliebe vom Namen nichts übrig, wird der Anzeigename des Mitglieds verwendet.
 - Der Cleaner wirkt nur auf den zugrunde liegenden Basisnamen des Mitglieds. Zusätze anderer Module (Rollen-Präfixe von
   [Rollen-Nicknamen](/de/docs/custom-bot/modules/community/nicknames), Serien-Suffixe, Mute-Präfixe, die
   AFK-Markierung) bleiben unverändert -- ein konfigurierter Rollen-Präfix wie `[VIP]` verliert daher sein führendes `[`
@@ -49,10 +54,26 @@ In dieser Konfigurationsdatei kannst du das Modul einrichten. Öffne sie in dein
 | Feld                                | Beschreibung                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Nickname behalten                   | Veraltete Option. Früher wurde der Nickname beim Deaktivieren vollständig auf den Benutzernamen zurückgesetzt, sobald ein nicht erlaubtes Zeichen gefunden wurde. Im neuen zentralen Nickname-System bereinigt der Cleaner immer den Basisnamen direkt, sodass diese Option den resultierenden Nicknamen nicht mehr ändert. Zusätze anderer Module (Rollen-Präfix, Serien-Suffix, AFK-Markierung, ...) bleiben in beiden Fällen erhalten. |
-| Zeichen-Whitelist/-Blacklist        | Eine Liste von Zeichen, die am Anfang von Namen erlaubt (Whitelist-Modus) oder blockiert (Blacklist-Modus) sind. Wenn die Liste leer ist, werden alle nicht-alphanumerischen Zeichen entfernt.                                                                                                                                                                                                                                            |
-| Blacklist statt Whitelist verwenden | Wenn aktiviert, wird die Zeichenliste als Blacklist behandelt (aufgelistete Zeichen werden blockiert). Wenn deaktiviert, wird die Liste als Whitelist behandelt (nur aufgelistete und alphanumerische Zeichen sind erlaubt).                                                                                                                                                                                                              |
+| Zeichen-Whitelist/-Blacklist        | Einzelne Zeichen, eines pro Eintrag. Im Whitelist-Modus sind sie am Namensanfang zusätzlich zu `a-z`, `A-Z` und Ziffern erlaubt. Im Blacklist-Modus werden nur diese Zeichen entfernt. Ist die Liste leer, wird alles außer `a-z`, `A-Z` und Ziffern entfernt.                                                                                                                                                                            |
+| Blacklist statt Whitelist verwenden | Schaltet die Zeichenliste auf Blacklist-Modus um.                                                                                                                                                                                                                                                                                                                                                                                         |
 | Benutzer-Whitelist                  | Benutzer, die von der Namensbereinigung ausgenommen sind. Ihre Nicknames werden nicht verändert.                                                                                                                                                                                                                                                                                                                                          |
-| Auch Benutzernamen überprüfen       | Wenn aktiviert, werden zusätzlich zu den Nicknames auch Benutzernamen auf Sonderzeichen geprüft.                                                                                                                                                                                                                                                                                                                                          |
+| Auch Benutzernamen überprüfen       | Mitglieder ohne Nickname werden ohnehin anhand ihres Anzeigenamens geprüft, diese Option ändert also nichts am Ergebnis.                                                                                                                                                                                                                                                                                                                  |
+
+## Beispiel-Einrichtung {#example}
+
+Nur die typischen Zeichen zum Vordrängeln sperren und Umlaute sowie andere Schriften behalten:
+
+| Einstellung                         | Wert                                     |
+| ----------------------------------- | ---------------------------------------- |
+| Zeichen-Whitelist/-Blacklist        | `!`, `.`, `?`, `-`, `_` (je ein Eintrag) |
+| Blacklist statt Whitelist verwenden | Aktiviert                                |
+
+Aus `!!Alex` wird `Alex`, `Ömer` bleibt `Ömer`.
+
+## Was kann das Modul nicht? {#limits}
+
+- Es prüft nur den Anfang eines Namens, nicht die Mitte oder das Ende.
+- Wörter oder Beleidigungen in Namen filtert es nicht.
 
 ## Fehlerbehebung {#troubleshooting}
 

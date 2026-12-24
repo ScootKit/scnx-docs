@@ -50,11 +50,11 @@ In dieser Konfigurationsdatei kannst du das Flaggen-Quiz konfigurieren. Öffne s
 | Feld                                                   | Beschreibung                                                                                                                           |
 | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
 | Spiel-Kanal                                            | Der Textkanal, in dem das Quiz stattfindet. Der Kanal muss leer sein.                                                                  |
-| Maximale Anzahl von Tipps pro Nutzer pro Stunde        | Maximale Anzahl an ersten Buchstaben, die ein Benutzer pro Stunde anfordern kann.                                                      |
-| Maximale Anzahl von Überspringen pro Nutzer pro Stunde | Maximale Anzahl an Flaggen, die ein Benutzer pro Stunde überspringen kann.                                                             |
+| Maximale Anzahl aufgedeckter Anfangsbuchstaben pro Nutzer pro Stunde | Maximale Anzahl an ersten Buchstaben, die ein Benutzer pro Stunde anfordern kann. Standard: 10. |
+| Maximale Anzahl an übersprungenen Flaggen pro Nutzer pro Stunde | Maximale Anzahl an Flaggen, die ein Benutzer pro Stunde überspringen kann. Standard: 2. |
 | Falsche Antworten löschen? (empfohlen)                 | Wenn diese Option aktiviert ist, werden falsche Rateversuche nach 5 Sekunden gelöscht, um den Kanal sauber zu halten.                  |
-| Minimale Schwierigkeit                                 | Die minimale Schwierigkeit der angezeigten Flaggen (1 = am leichtesten, 5 = am schwersten).                                            |
-| Maximale Schwierigkeit                                 | Die maximale Schwierigkeit der angezeigten Flaggen (1 = am leichtesten, 5 = am schwersten).                                            |
+| Minimale Schwierigkeit | Die minimale Schwierigkeit der angezeigten Flaggen (1 = am leichtesten, 5 = am schwersten). Standard: 1. |
+| Maximale Schwierigkeit | Die maximale Schwierigkeit der angezeigten Flaggen (1 = am leichtesten, 5 = am schwersten). Standard: 5. |
 | Bestenliste aktivieren                                 | Wenn diese Option aktiviert ist, wird eine Bestenlisten-Schaltfläche angezeigt und Benutzer erhalten Punkte für korrekte Rateversuche. |
 | Immune Rollen                                          | Rollen, die von den Limits für das Überspringen und das Anzeigen des ersten Buchstabens ausgenommen sind.                              |
 

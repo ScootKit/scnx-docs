@@ -1,14 +1,52 @@
 ---
-title: "Activity Streaks module: commands and settings"
+title: "Discord activity streak bot: daily streaks and streak roles"
 sidebar_label: "Activity Streaks"
-description: "Reference for daily, weekly or monthly streaks: the /streak commands, staff-managed mode, streak roles, nickname display, streak restore and stored data."
+description: "Set up daily, weekly or monthly activity streaks on Discord: streak roles, streak count in nicknames, leaderboard, restore, and why a streak was reset."
 ---
 
 # Activity Streaks
 
-Reward users for being active every day, week, or month with an activity score that resets if they become inactive again.
+An activity streak counts how many days, weeks or months in a row a member has written on your Discord server. The bot adds one for the first message of each period, resets the streak when a whole period is missed, and can hand out streak roles, show the count in nicknames and keep a live leaderboard.
 
 <ModuleOverview moduleName="activity-streak" />
+
+## What can I use activity streaks for on my server? {#use-case}
+
+Streaks give members a reason to come back every day, for example in a study or language server where you want people to check in daily. A setup that works well for that:
+
+| Setting | Value | Effect |
+| --- | --- | --- |
+| Streak Period | daily | One message per day keeps the streak alive. |
+| Streak reward roles | `7` → @Regular, `30` → @Dedicated, `100` → @Legend | Members get a role after 7, 30 and 100 days in a row. |
+| Only keep highest streak role | on | A member with 30 days has @Dedicated, not also @Regular. |
+| Remove streak roles when a streak is lost? | off | Earned roles stay after a break. |
+| Show streak in nickname? | on | The current count is visible next to the name. |
+| Enable streak restore? | on | A member who missed a day can get the streak back once. |
+| Restore time limit (days) | `3` | Restoring only works within 3 days of the loss. |
+| Live leaderboard enabled? | on, "Leaderboard channel" #streaks | Everyone sees who is in the lead. |
+
+With these settings, a member who writes on Monday, Tuesday and Wednesday has a streak of 3. If they write nothing on Thursday, the streak ends. They can run `/streak restore` within 3 days to get the 3 days back.
+
+## When does a streak day, week or month start and end? {#periods}
+
+The activity streak module counts in calendar periods, not in "24 hours since your last message":
+
+- **daily**: a day runs from 00:00 to 23:59 UTC. In Germany the new day starts at 01:00 in winter and 02:00 in summer.
+- **weekly**: a week runs from Sunday to Saturday.
+- **monthly**: calendar months.
+
+One message per period is enough. More messages in the same period do not raise the streak. Lapsed streaks are reset shortly after the period changes and when the bot starts.
+
+## What counts as activity, and do voice channels count? {#what-counts}
+
+Only messages count for activity streaks. Voice channel time, reactions and messages from bots do not. Messages in "Ignored Channels" and from members with one of the "Ignored Roles" do not count either.
+
+If streaks should be about something else, such as joining an event:
+
+- turn on "Staff-managed streaks?" and let staff add points with `/streak add`. Each period still needs at least one addition, otherwise the streak ends.
+- or use [Custom Commands with bot modules](/docs/custom-commands/bot-modules): a flow can add to a streak when something else happens on your server.
+
+To rank members by messages and voice time together, use [Weekly Activity](/docs/custom-bot/modules/community/weekly-activity) or [Levels](/docs/custom-bot/modules/community/levels) instead.
 
 ## Features {#features}
 
@@ -30,7 +68,7 @@ Reward users for being active every day, week, or month with an activity score t
 
 1. [Enable the module](https://scnx.app/glink?page=bot/modules?query=activity-streak) on your server.
 2. Open the [configuration](#configuration) and select your desired streak period (daily, weekly, or monthly).
-3. If you want to use streak role rewards, create the roles on your server and configure them in the "Streak Roles" field.
+3. If you want to use streak role rewards, create the roles on your server and configure them in the "Streak reward roles" field.
 4. If you want the streak count to appear in nicknames, enable the "Show streak in nickname" option. Make sure the bot has the `Manage Nicknames` permission.
 5. If you want to use staff-managed mode instead of automatic tracking, enable it and configure the staff roles.
 6. If you want to change the streak emojis, set "Active streak emoji" and "Broken streak emoji". See [Streak emojis](#emojis).
@@ -46,9 +84,9 @@ Reward users for being active every day, week, or month with an activity score t
 
 ## Streak emojis {#emojis}
 
-The emoji shown next to streaks is configurable. "Active streak emoji" (default 🔥) is shown for active streaks, "Broken streak emoji" (default ❄️) is shown when a user has no active streak. Both are used in `/streak view`, the leaderboards, and the nickname suffix.
+The emoji shown next to streaks is configurable. "Active streak emoji" (default 🔥) is shown for active streaks, "Broken streak emoji" (default ❄️) is shown when a user has no active streak. Both are used in `/streak view`, and the leaderboards.
 
-You can enter a Unicode emoji or a custom server emoji in the format `<:name:123456789012345678>`. Discord cannot render custom emojis in nicknames, so the nickname suffix always uses 🔥 instead.
+You can enter a Unicode emoji or a custom server emoji in the format `<:name:123456789012345678>`. The nickname suffix has its own setting, "Emoji in nicknames" (default 🔥). It only accepts Unicode emojis, because Discord cannot show custom emojis in nicknames.
 
 ## Live leaderboard {#live-leaderboard}
 
@@ -89,11 +127,12 @@ In this configuration file, you can configure the module. Open it in your [dashb
 | Streak Period                              | How often users must be active to maintain their streak: daily, weekly, or monthly.                                                                                                               |
 | Active streak emoji                        | Emoji shown for active streaks. Supports Unicode emojis and custom server emojis (e.g. `<:name:123456789012345678>`).                                                                             |
 | Broken streak emoji                        | Emoji shown when a user has no active streak. Supports Unicode emojis and custom server emojis (e.g. `<:name:123456789012345678>`).                                                               |
-| Staff Managed                              | If enabled, streaks are managed manually by staff instead of being tracked automatically from messages.                                                                                           |
-| Staff Roles                                | Roles that are allowed to manage streaks using the add and reset commands. Only applies when staff-managed mode is enabled.                                                                       |
-| Show streak in nickname                    | If enabled, the bot appends the user's current streak count to their nickname.                                                                                                                    |
+| Emoji in nicknames | Emoji shown next to the streak count in nicknames. Unicode emojis only. |
+| Staff-managed streaks? | If enabled, streaks are managed manually by staff instead of being tracked automatically from messages.                                                                                           |
+| Staff roles (for staff-managed mode) | Roles that are allowed to manage streaks using the add and reset commands. Only applies when staff-managed mode is enabled.                                                                       |
+| Show streak in nickname? | If enabled, the bot appends the user's current streak count to their nickname.                                                                                                                    |
 | Allow users to hide streak from nickname?  | If enabled, users can use `/streak hide` to toggle whether their streak is shown in their nickname. Only available when "Show streak in nickname" is enabled.                                     |
-| Streak Roles                               | Role rewards for reaching specific streak milestones. The key is the streak count and the value is the role to assign.                                                                            |
+| Streak reward roles | Role rewards for reaching specific streak milestones. The key is the streak count and the value is the role to assign.                                                                            |
 | Only keep highest streak role              | If enabled, lower streak roles are automatically removed when a user reaches a higher streak threshold, so each user only keeps the role for their current tier. If disabled, streak roles stack. |
 | Remove streak roles when a streak is lost? | If enabled, streak reward roles are removed when a member loses their streak or their streak drops below a role's threshold. If disabled (default), earned reward roles are kept.                 |
 | Streak View Message                        | Customize the embed displayed when viewing a streak.                                                                                                                                              |
@@ -146,6 +185,25 @@ In this configuration file, you can configure the module. Open it in your [dashb
     <li>The leaderboard refreshes when streaks change and about every 5 minutes, so changes may take a moment to show.</li>
   </ul>
 </details>
+
+## Why was my streak reset although I was active? {#why-reset}
+
+- **The message did not count.** It was in an ignored channel, or the member has an ignored role.
+- **The day is counted in UTC.** A message shortly after midnight local time can still belong to the previous UTC day.
+- **"Streak Period" was changed.** Running streaks end when you switch between daily, weekly and monthly. Choose the period before you announce streaks.
+- **Staff-managed mode is on.** Messages are then ignored and only staff additions count.
+
+If "Enable streak restore?" is on, members can get a lapsed streak back with `/streak restore`.
+
+## Why does /streak restore not work? {#restore-errors}
+
+| The bot answers | Cause | What to do |
+| --- | --- | --- |
+| There is no previous streak to restore. | Nothing was lost, or staff used `/streak reset`, which also deletes the saved streak. | Nothing to restore. |
+| This streak has already been restored. You can only restore once per loss. | The last loss was restored before. | The next loss can be restored again. |
+| This streak can no longer be restored. Restores are only allowed within %d days of losing the streak. | The "Restore time limit (days)" has passed (`%d` is your number of days). | Raise the limit or set it to `0`. |
+| You do not have permission to restore streaks. | "Roles allowed to restore streaks" is set and the member has none of them. | Add the role or leave the field empty. |
+| You do not have permission to manage streaks. | Staff-managed mode is on, so only the staff roles can restore. | Ask a staff member to run `/streak restore` with the member as `user`. |
 
 ## Stored data {#data-usage}
 

@@ -10,6 +10,10 @@ Let the bot log changes to your server in any channel.
 
 <ModuleOverview moduleName="logging" />
 
+## When is it useful? {#use-case}
+
+A member says their message was deleted for no reason, or a channel permission changed and nobody admits it. The log channels show what happened and, for server changes, who did it.
+
 ## Features {#features}
 
 Using the Advanced Logging Module you can easily
@@ -20,12 +24,12 @@ Using the Advanced Logging Module you can easily
 - Log Message-Updates (like message edits or deletions) in any channel you'd like.
 - Log Server-Changes (like changing Server-Settings and more) in any channel you'd like.
 - Log Voice-Channel-Updates (like members joining or leaving the channel) in any channel you'd like.
-- Log Emoji-Changes (like uploading, editing or deleting emojis and stickers) in any channel you'd like.
+- Log Emoji-Changes (like uploading, renaming or deleting emojis) in any channel you'd like.
 
 ## Setup {#setup}
 
-1. Create a channel in which the bot should log changes. Make sure the bot has "Send messages" and "View channel"
-   permissions on this channel.
+1. Create a channel in which the bot should log changes. Make sure the bot has the "View Channel", "Send Messages" and
+   "Embed Links" permissions in this channel.
 2. Make sure your bot has the required permissions on your server ("View audit log"). If you want to log
    Message-Updates, the bot needs "View channel" and "View message history" on every channel the bot should document
    changes from.
@@ -47,37 +51,65 @@ it got changed with the
 
 ## Configuration {#configuration}
 
-This configuration file allows specifying which changes to your server should get logged in which channel. Open it in
-your [dashboard](https://scnx.app/glink?page=bot/configuration?file=logging%7Cconfig).
+Open the settings in your [dashboard](https://scnx.app/glink?page=bot/configuration?file=logging%7Cconfig). They are
+grouped by area: Messages, Members, Roles, Channels, Voice, Server and Emojis. Every area is off by default.
 
-| Field                                        | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Channel-Updates                              | If enabled, the bot will log changes to channels (like channel edits, permission changes and more).                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| Channel for Logging of Channel-Updates       | <i>Only visible if "Channel-Updates" is enabled.</i><br/>Changes to channels will be logged in this channel.                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| Send silently                                | <i>Only visible if "Channel-Updates" is enabled.</i><br/>If enabled, these log messages are still posted but do not trigger notifications. Off by default.                                                                                                                                                                                                                                                                                                                                                                                   |
-| Role-Updates                                 | If enabled, the bot will log changes to roles (like role edits, permission changes and more) as well as role-add/remove changes on members (a role being given to or removed from a member).                                                                                                                                                                                                                                                                                                                                                 |
-| Channel for Logging of Role-Updates          | <i>Only visible if "Role-Updates" is enabled.</i><br/>Changes to roles, including members gaining or losing a role, will be logged in this channel. When several roles are added to or removed from the same member by the same person within a few seconds, they are combined into one log entry that lists every changed role, so these logs can appear up to about 10 seconds late.                                                                                                                                                       |
-| Send silently                                | <i>Only visible if "Role-Updates" is enabled.</i><br/>If enabled, these log messages are still posted but do not trigger notifications. Off by default.                                                                                                                                                                                                                                                                                                                                                                                      |
-| Member-Updates                               | If enabled, the bot will log changes to members (like nickname changes, joins, leaves and more). Role-add/remove on members is logged via "Role-Updates" instead.                                                                                                                                                                                                                                                                                                                                                                            |
-| Channel for Logging of Member-Updates        | <i>Only visible if "Member-Updates" is enabled.</i><br/>Changes to members will be logged in this channel.                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| Send silently                                | <i>Only visible if "Member-Updates" is enabled.</i><br/>If enabled, these log messages are still posted but do not trigger notifications. Off by default.                                                                                                                                                                                                                                                                                                                                                                                    |
-| Message-Updates                              | If enabled, the bot will log changes to message (like edits and deletions).                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| Channel for Logging of Messsage-Edits        | <i>Only visible if "Message-Updates" is enabled.</i><br/>Edits to messages will be logged in this channel.                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| Send silently                                | <i>Only visible if "Message-Updates" is enabled.</i><br/>If enabled, these log messages are still posted but do not trigger notifications. Off by default.                                                                                                                                                                                                                                                                                                                                                                                   |
-| Channel for Logging of Messsage-Deletions    | <i>Only visible if "Message-Updates" is enabled.</i><br/>Deletion of messages will be logged in this channel.                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| Send silently                                | <i>Only visible if "Message-Updates" is enabled.</i><br/>If enabled, these log messages are still posted but do not trigger notifications. Off by default.                                                                                                                                                                                                                                                                                                                                                                                   |
-| Ignore channels for Message-Updates          | <i>Only visible if "Message-Updates" is enabled.</i><br/>These channels & categories are excluded from being monitored for Message-Edits and -Deletions.                                                                                                                                                                                                                                                                                                                                                                                     |
-| Guild-Updates                                | If enabled, the bot will log changes your server (like Server-Settings and more).                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| Channel for Logging of Guild-Updates         | <i>Only visible if "Guild-Updates" is enabled.</i><br/>Changes your server will be logged in this channel.                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| Send silently                                | <i>Only visible if "Guild-Updates" is enabled.</i><br/>If enabled, these log messages are still posted but do not trigger notifications. Off by default.                                                                                                                                                                                                                                                                                                                                                                                     |
-| Emoji-Updates                                | If enabled, the bot will log changes to emojis (and stickers) of your server (like uploading, deleting and editing emojis).                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| Channel for Logging of Emoji-Updates         | <i>Only visible if "Emoji-Updates" is enabled.</i><br/>Changes to emojis of your server will be logged in this channel.                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| Send silently                                | <i>Only visible if "Emoji-Updates" is enabled.</i><br/>If enabled, these log messages are still posted but do not trigger notifications. Off by default.                                                                                                                                                                                                                                                                                                                                                                                     |
-| Voice-Channel-Updates                        | If enabled, the bot will log voice channel events (like members joining or leaving voice channels).                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| Channel for Logging of Voice-Channel-Updates | <i>Only visible if "Voice-Channel-Updates" is enabled.</i><br/>Voice channel events will be logged in this channel.                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| Send silently                                | <i>Only visible if "Voice-Channel-Updates" is enabled.</i><br/>If enabled, these log messages are still posted but do not trigger notifications. Off by default.                                                                                                                                                                                                                                                                                                                                                                             |
-| Ignore bots                                  | <i>This feature is always enabled for servers without a <a href="/docs/scnx/guilds/plans">Professional Plan</a>.</i><br/>If disabled, the bot will document changes made by itself or other bots - this can lead to spam in the Log-Channel.                                                                                                                                                                                                                                                                                                 |
-| Archive attachments from deleted messages    | <i>Opt-in. Disabled by default.</i><br/>If enabled, attachments on deleted messages are uploaded to your server's <a href="/docs/scnx/guilds/files">file library</a> so they remain viewable in the deletion log after Discord's URLs expire. Only enable this if your server's policy allows retaining deleted-message content. Archived files count against your <a href="/docs/scnx/guilds/files#understanding-storage-limits">file-storage quota</a>, and the global **Disable attachment archival** core setting overrides this option. |
+In every area you switch on, you choose a log channel and can enable "Send silently", which posts the log messages without a
+notification. Every area also has "Ignore bots" (on by default). If you turn it off, you can list single bots under
+"Ignore specific bots". Logging bot actions can fill your log channel quickly.
+
+### Messages {#messages}
+
+"Message-Updates" logs edited and deleted messages. Edits and deletions have their own channel and "Send silently" option.
+
+| Field                                     | Description                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Ignore channels for message-updates       | Channels and categories whose messages are not logged.                                                                                                                                                                                                                                                                                                                                                                                |
+| Archive attachments from deleted messages | Off by default. Uploads attachments of deleted messages to your server's [file library](/docs/scnx/guilds/files), so they stay viewable in the log after Discord's links expire. Only enable this if your server's rules allow keeping deleted content. The files count against your [file storage](/docs/scnx/guilds/files#understanding-storage-limits), and the bot setting **Disable attachment archival** overrides this option. |
+
+### Members {#members}
+
+"Member-Updates" logs nickname changes, timeouts, joins, leaves, kicks and bans. Leave entries show how long the member was
+on the server and which roles they had. Each of these can be switched off separately: "Log nickname changes", "Log timeout
+changes", "Log joins" and "Log leaves".
+
+### Roles {#roles}
+
+"Role-Updates" logs created, edited and deleted roles, and roles given to or removed from members. Several role changes to
+the same member by the same person within a few seconds are combined into one entry, so these logs can appear up to about
+10 seconds late.
+
+| Field                                   | Description                                                                                              |
+| --------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Ignore position-only changes            | On by default. Changes that only move a role in the list are not logged.                                 |
+| Ignore role assignments for these roles | A member's role change that only involves these roles, such as level roles or auto-roles, is not logged. |
+
+### Channels, voice, server and emojis {#other-areas}
+
+| Setting               | What is logged                                                                                                                                                                                                       |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Channel-Updates       | Created, edited and deleted channels and changed channel permissions. "Ignore channels for channel-updates" excludes channels and categories.                                                                        |
+| Voice-Channel-Updates | Members joining, leaving or switching voice channels. "Ignore voice channels" excludes channels, for example an AFK channel. "Ignore mute/deafen-only changes" (on by default) hides server mute and deafen changes. |
+| Guild-Updates         | Changes to your server's settings.                                                                                                                                                                                   |
+| Emoji-Updates         | Created, renamed and deleted emojis.                                                                                                                                                                                 |
+
+## Example setup {#example}
+
+Logs for a staff team, split into two private channels:
+
+| Setting                                 | Value                                           |
+| --------------------------------------- | ----------------------------------------------- |
+| Message-Updates                         | Enabled, edits and deletions to `#log-messages` |
+| Member-Updates                          | Enabled, to `#log-server`                       |
+| Role-Updates                            | Enabled, to `#log-server`                       |
+| Ignore role assignments for these roles | Your level roles                                |
+| Ignore channels for message-updates     | Your staff channels                             |
+
+## What can it not do? {#limits}
+
+- It only logs what happens while the bot is online. It cannot show older changes.
+- It punishes nobody. Use [Moderation](/docs/custom-bot/modules/moderation/) for actions and [Anti-Nuke](/docs/custom-bot/modules/moderation/anti-nuke) against mass deletions.
+- The logs are Discord messages, so people who can manage that channel can delete them.
 
 ## Troubleshooting {#troubleshooting}
 
@@ -88,5 +120,5 @@ If changes aren't being logged, please make sure that
 - the bot has permissions to the permissions required to log the changes in the configured Log-Channel: "Send messages"
   and "View channel".
 - the bot is unable to log changes to messages sent while it was offline.
-- the change isn't performed by a bot or "Ignore bots" is enabled.
+- the change wasn't made by a bot while "Ignore bots" is on for this area.
 - the [configuration](#configuration) for this particular change is enabled and the correct channel is selected.

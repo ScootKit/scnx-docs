@@ -26,7 +26,7 @@ Belohne die aktivsten Mitglieder der Woche: Das Modul bewertet Nachrichten-, Spr
 Punkte werden nur für die aktuelle Woche gesammelt. Nach jedem wöchentlichen Durchlauf werden sie zurückgesetzt.
 
 - **Nachrichten**: Ein Mitglied erhält „Punkte pro Nachricht" für jede Nachricht. Zwei Nachrichten desselben Mitglieds zählen nur beide, wenn mindestens die „Nachrichten-Abklingzeit (Sekunden)" zwischen ihnen liegt. Bots und Nachrichten außerhalb deines Servers werden ignoriert.
-- **Sprachaktivität**: Ein Mitglied erhält „Punkte pro Sprachminute" für jede Minute in einem Sprachkanal. Die Zeit zählt nur, solange das Mitglied nicht allein mit anderen Mitgliedern ist, nicht stummgeschaltet oder taub geschaltet ist und sich nicht im AFK-Kanal oder in einem Stage-Kanal befindet.
+- **Sprachaktivität**: Ein Mitglied erhält „Punkte pro Sprachminute" für jede Minute in einem Sprachkanal. Die Zeit zählt nur, solange das Mitglied nicht allein im Kanal ist, nicht stummgeschaltet oder taub geschaltet ist und sich nicht im AFK-Kanal oder in einem Stage-Kanal befindet.
 - **Reaktionen**: Ein Mitglied erhält „Punkte pro Reaktion", wenn es auf eine Nachricht reagiert. Jedes Mitglied erhält pro Nachricht höchstens einmal Punkte, egal wie viele Emojis es hinzufügt. Reaktionen von Bots, Reaktionen auf eigene Nachrichten und das Entfernen einer Reaktion werden ignoriert.
 
 Kanäle in „Gesperrte Kanäle" und Mitglieder mit einer Rolle aus „Gesperrte Rollen" sammeln nie Punkte.

@@ -23,7 +23,7 @@ Reagiert automatisch mit ausgewählten Emojis in ausgewählten Kanälen oder wen
 
 1. Aktiviere das Modul in deinem [SCNX-Dashboard](https://scnx.app/de/glink?page=bot/modules?query=auto-react%26ref=scnx-app-docs).
 2. Konfiguriere das Modul wie im [Abschnitt Konfiguration](#configuration) beschrieben, um deine Reaktionen und Antworten einzurichten.
-3. Der Bot benötigt die Berechtigung "Reaktionen hinzufügen" in jedem Kanal, in dem er reagieren soll.
+3. Der Bot benötigt die Berechtigung "Reaktionen hinzufügen" in jedem Kanal, in dem er reagieren soll. Für automatische Antworten braucht er außerdem "Nachrichten senden".
 
 ## Nutzung {#usage}
 

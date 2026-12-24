@@ -25,7 +25,7 @@ Let users set their birthday and congratulate them when they have a birthday.
 ## Setup {#setup}
 
 1. Create a channel where the birthday embed and congratulation messages will be sent, and configure it in the [module configuration](#configuration).
-2. Make sure the bot has `View Channel`, `Send Messages`, `Embed Links`, and `Manage Messages` permissions in the birthday channel.
+2. Make sure the bot has `View Channel`, `Send Messages`, `Embed Links` and `Read Message History` permissions in the birthday channel. "Clear User Messages Daily" also needs `Manage Messages`.
 3. If you want to use the birthday role feature, create a role and configure it in the [module configuration](#configuration). Ensure the bot's role is positioned above the birthday role in the role hierarchy.
 
 ## Usage {#usage}

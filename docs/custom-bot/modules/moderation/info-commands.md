@@ -10,6 +10,10 @@ Adds info-commands with information about specific parts of your server
 
 <ModuleOverview moduleName="info-commands" />
 
+## When is it useful? {#use-case}
+
+A moderator wants to check in seconds when an account was created and when it joined, without leaving the chat.
+
 ## Features {#features}
 
 - Adds [multiple commands](#commands) to allow you to view all information about your server, channel, users and roles.
@@ -38,6 +42,8 @@ Users and administrators can use any of the [slash commands](#commands) to view 
 
 <SlashCommandExplanation />
 
+The answers are only visible to the member who ran the command.
+
 | Command                             | Description                                                                                                                                               |
 | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `/info server`                      | Shows information about the server.                                                                                                                       |
@@ -60,14 +66,31 @@ its [configuration file](https://scnx.app/glink?page=bot/configuration?file=info
 
 | Field             | Description                                                                                                  |
 | ----------------- | ------------------------------------------------------------------------------------------------------------ |
-| serverinfo        | This field allows the customization of names used in the output of the [`/info server`](#commands) command.  |
-| userinfo          | This field allows the customization of names used in the output of the [`/info user`](#commands) command.    |
-| channelInfo       | This field allows the customization of names used in the output of the [`/info channel`](#commands) command. |
-| roleInfo          | This field allows the customization of names used in the output of the [`/info role`](#commands) command.    |
-| user_not_found    | This error message will be shown if a user has been selected that has not been found.                        |
-| channel_not_found | This error message will be shown if a user selected a channel that has not been found.                       |
-| role_not_found    | This error message will be shown if a user selected a role that has not been found.                          |
-| avatarMsg         | This message is sent when a user's avatar is requested.                                                      |
+| Server Info       | This field allows the customization of names used in the output of the [`/info server`](#commands) command.  |
+| User Info         | This field allows the customization of names used in the output of the [`/info user`](#commands) command.    |
+| Channel Info      | This field allows the customization of names used in the output of the [`/info channel`](#commands) command. |
+| Role Info         | This field allows the customization of names used in the output of the [`/info role`](#commands) command.    |
+| User Not Found    | This error message will be shown if a user has been selected that has not been found.                        |
+| Channel Not Found | This error message will be shown if a user selected a channel that has not been found.                       |
+| Role Not Found    | This error message will be shown if a user selected a role that has not been found.                          |
+| Avatar Message    | This message is sent when a user's avatar is requested.                                                      |
+
+## Example setup {#example}
+
+No settings are needed. Typical uses:
+
+| Command                   | Use                        |
+| ------------------------- | -------------------------- |
+| `/info user user:@name`   | Check a suspicious account |
+| `/info role role:@Helper` | See who has a role         |
+| `/info server`            | Look up server numbers     |
+
+With [Invite Tracking](/docs/custom-bot/modules/moderation/invite-tracking), the user view also covers invites.
+
+## What can it not do? {#limits}
+
+- It shows no message history or punishments. Use `/moderate actions` from [Moderation](/docs/custom-bot/modules/moderation/) for past cases.
+- It cannot show anything about people who are not on your server.
 
 ## Troubleshooting {#troubleshooting}
 

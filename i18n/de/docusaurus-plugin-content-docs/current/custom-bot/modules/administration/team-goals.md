@@ -10,6 +10,10 @@ Setze wöchentliche Nachrichtenziele und Sprachaktivitätsziele für deine Teamm
 
 <ModuleOverview moduleName="team-goals" />
 
+## Wofür ist das gut? {#use-case}
+
+Dein Support-Team hat zugesagt, jede Woche aktiv zu sein, und du willst sehen, wer es war, ohne Nachrichten von Hand zu zählen.
+
 ## Funktionen {#features}
 
 - Setze ein Nachrichtenziel für deine Teammitglieder.
@@ -23,7 +27,8 @@ Setze wöchentliche Nachrichtenziele und Sprachaktivitätsziele für deine Teamm
 
 1. Wähle (oder erstelle) eine Rolle. Die Aktivität von Nutzern mit dieser Rolle wird gewertet.
 2. [Konfiguriere das Modul](#configuration).
-3. [Setze bitte Berechtigungen](/docs/custom-bot/slash-commands) für Slash-Befehle, um unerlaubte Nutzung zu unterbinden.
+3. Standardmäßig können nur Mitglieder mit den Berechtigungen "Mitglieder moderieren" und "Nachrichten verwalten"
+   `/team-goals` nutzen. Ändern kannst du das in den [Befehlsberechtigungen](/docs/custom-bot/slash-commands) deines Servers.
 4. Gebe Mitgliedern, deren Aktivität ausgewertet werden soll, die Rolle.
 
 ## Nutzung {#usage}
@@ -72,32 +77,51 @@ Wenn das Sprachziel aktiviert ist, erhalten Teammitglieder jetzt standardmäßig
 Nachricht statt getrennter Nachrichten für das Nachrichten- und das Sprachziel (siehe "Kombinierte Ziel
 erfüllt-Nachricht" und "Kombinierte Ziel fehlgeschlagen-Nachricht" weiter unten). Um das bisherige Verhalten
 beizubehalten, deaktiviere "Eine kombinierte Nachricht pro Teammitglied senden" - deine bestehenden Vorlagen für
-Ziel erfüllt-Nachricht, Ziel fehlgeschlagen-Nachricht, Sprachziel erreicht-Nachricht und Sprachziel
+Ziel erfüllt-Nachricht, Ziel fehlgeschlagen-Nachricht, Sprachziel erfüllt-Nachricht und Sprachziel
 fehlgeschlagen-Nachricht bleiben unverändert und greifen sofort wieder.
 :::
 
 | Feld                                                     | Beschreibung                                                                                                                                                                                                                                                                                                                                                        |
 | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Team-Rollen                                              | Diese Rollen werden jede Woche hinsichtlich ihres Fortschritts zum Ziel [ausgewertet](#module-terms). Es werden nur die Nachrichten von Nutzern mit dieser Rolle gezählt.                                                                                                                                                                                           |
-| Wöchentliche Nachrichten Ziele                           | Die Anzahl der Nachrichten, die Teammitglieder in jedem [Bewertungszeitraum](#module-terms) senden müssen, um das Ziel zu erreichen.                                                                                                                                                                                                                                |
+| Wöchentliches Nachrichtenziel                            | Die Anzahl der Nachrichten, die Teammitglieder in jedem [Bewertungszeitraum](#module-terms) senden müssen, um das Ziel zu erreichen.                                                                                                                                                                                                                                |
 | Ziel erfüllt-Nachricht                                   | Das ist die Nachricht, die jede [Auswertung](#module-terms) für jeden Nutzer, der ausgewertet wird (jeder mit einer konfigurierten Team-Rolle) per PN oder in den konfigurierten Kanal gesendet wird, wenn das Ziel erreicht wurde. Unterstützt `%voiceMinutes%` und `%voiceGoal%`, die auch bei deaktiviertem Sprachziel befüllt werden (mit `0`).                 |
 | Ziel fehlgeschlagen-Nachricht                            | Das ist die Nachricht, die jede [Auswertung](#module-terms) für jeden Nutzer, der ausgewertet wird (jeder mit einer konfigurierten Team-Rolle) per PN oder in den konfigurierten Kanal gesendet wird, wenn das Ziel **nicht** erreicht wurde. Unterstützt `%voiceMinutes%` und `%voiceGoal%`, die auch bei deaktiviertem Sprachziel befüllt werden (mit `0`).       |
 | Nachrichten in Kanal statt per PN schicken               | Wenn aktiviert, werden Teammitglieder ihre [Auswertung](#module-terms) in einem Kanal statt per PN erhalten.                                                                                                                                                                                                                                                        |
 | Kanal, in welchen die Nachrichten gesendet werden sollen | _Nur sichtbar, wenn "Nachrichten in Kanal statt per PN schicken" aktiviert ist._<br/>Die [Auswertung](#module-terms) wird in diesen Kanal statt per PN gesendet.                                                                                                                                                                                                    |
-| Ignorierte Kanäle                                        | Nachrichten von Nutzern mit mindestens einer der Teammitglieder-Rollen werden in diesen Kanälen nicht zu ihrem Ziel hinzugerechnet.                                                                                                                                                                                                                                 |
-| Nachrichtenziel-Überschreibungen                         | Optional kannst du das wöchentliche Nachrichtenziel für bestimmte Rollen überschreiben. Erstes Feld: Rollen-ID. Zweites Feld: Benutzerdefiniertes Ziel für diese Rolle.                                                                                                                                                                                             |
-| Sprachziel aktivieren                                    | Wenn aktiviert, werden Teammitglieder auch anhand ihrer Sprachkanal-Aktivität ausgewertet. Sprachminuten werden erfasst, wenn ein Nutzer mit einer Team-Rolle in einem Sprachkanal verbunden ist.                                                                                                                                                                   |
-| Wöchentliches Sprachziel (Minuten)                       | _Nur sichtbar, wenn "Sprachziel aktivieren" aktiviert ist._<br/>Die Anzahl der Minuten, die Teammitglieder in jedem [Bewertungszeitraum](#module-terms) in Sprachkanälen verbringen müssen, um das Sprachziel zu erreichen. Standard: 60.                                                                                                                           |
-| Ignorierte Sprachkanäle                                  | _Nur sichtbar, wenn "Sprachziel aktivieren" aktiviert ist._<br/>In diesen Sprachkanälen verbrachte Zeit wird nicht zum Sprachziel gezählt.                                                                                                                                                                                                                          |
-| Sprachziel erreicht-Nachricht                            | _Nur sichtbar, wenn "Sprachziel aktivieren" aktiviert ist._<br/>Die Nachricht, die jede Auswertung an Teammitglieder gesendet wird, die ihr Sprachziel erreicht haben. Leer lassen, um keine separate Sprachziel-Nachricht zu senden. Unterstützt `%voiceMinutes%`, `%voiceGoal%` und alle Nachrichtenziel-Parameter.                                               |
-| Sprachziel fehlgeschlagen-Nachricht                      | _Nur sichtbar, wenn "Sprachziel aktivieren" aktiviert ist._<br/>Die Nachricht, die jede Auswertung an Teammitglieder gesendet wird, die ihr Sprachziel nicht erreicht haben. Leer lassen, um keine separate Sprachziel-Nachricht zu senden. Unterstützt `%voiceMinutes%`, `%voiceGoal%` und alle Nachrichtenziel-Parameter.                                         |
-| Sprachziel-Überschreibungen                              | _Nur sichtbar, wenn "Sprachziel aktivieren" aktiviert ist._<br/>Optional kannst du das wöchentliche Sprachziel für bestimmte Rollen überschreiben. Erstes Feld: Rollen-ID. Zweites Feld: Benutzerdefiniertes Sprachziel in Minuten.                                                                                                                                 |
+| Ignorierte Channel                                       | Nachrichten von Nutzern mit mindestens einer der Teammitglieder-Rollen werden in diesen Kanälen nicht zu ihrem Ziel hinzugerechnet.                                                                                                                                                                                                                                 |
+| Nachrichtenzielüberschreibungen                          | Optional kannst du das wöchentliche Nachrichtenziel für bestimmte Rollen überschreiben. Erstes Feld: Rollen-ID. Zweites Feld: Benutzerdefiniertes Ziel für diese Rolle.                                                                                                                                                                                             |
+| Ziel für Sprachaktivität aktivieren                      | Wenn aktiviert, werden Teammitglieder auch anhand ihrer Sprachkanal-Aktivität ausgewertet. Sprachminuten werden erfasst, wenn ein Nutzer mit einer Team-Rolle in einem Sprachkanal verbunden ist.                                                                                                                                                                   |
+| Wöchentliches Sprachziel (Minuten)                       | _Nur sichtbar, wenn "Ziel für Sprachaktivität aktivieren" aktiviert ist._<br/>Die Anzahl der Minuten, die Teammitglieder in jedem [Bewertungszeitraum](#module-terms) in Sprachkanälen verbringen müssen, um das Sprachziel zu erreichen. Standard: 60.                                                                                                             |
+| Ignorierte Sprachkanäle                                  | _Nur sichtbar, wenn "Ziel für Sprachaktivität aktivieren" aktiviert ist._<br/>In diesen Sprachkanälen verbrachte Zeit wird nicht zum Sprachziel gezählt.                                                                                                                                                                                                            |
+| Sprachziel erfüllt-Nachricht                             | _Nur sichtbar, wenn "Ziel für Sprachaktivität aktivieren" aktiviert ist._<br/>Die Nachricht, die jede Auswertung an Teammitglieder gesendet wird, die ihr Sprachziel erreicht haben. Leer lassen, um keine separate Sprachziel-Nachricht zu senden. Unterstützt `%voiceMinutes%`, `%voiceGoal%` und alle Nachrichtenziel-Parameter.                                 |
+| Sprachziel fehlgeschlagen-Nachricht                      | _Nur sichtbar, wenn "Ziel für Sprachaktivität aktivieren" aktiviert ist._<br/>Die Nachricht, die jede Auswertung an Teammitglieder gesendet wird, die ihr Sprachziel nicht erreicht haben. Leer lassen, um keine separate Sprachziel-Nachricht zu senden. Unterstützt `%voiceMinutes%`, `%voiceGoal%` und alle Nachrichtenziel-Parameter.                           |
+| Überschreibungen des Sprachziels                         | _Nur sichtbar, wenn "Ziel für Sprachaktivität aktivieren" aktiviert ist._<br/>Optional kannst du das wöchentliche Sprachziel für bestimmte Rollen überschreiben. Erstes Feld: Rollen-ID. Zweites Feld: Benutzerdefiniertes Sprachziel in Minuten.                                                                                                                   |
 | Wöchentlicher Zusammenfassungstag                        | Der Wochentag, an dem die wöchentliche Zusammenfassung gesendet wird und der [Bewertungszeitraum](#module-terms) zurückgesetzt wird, in der eingestellten Zeitzone des Bots. Standard: Montag.                                                                                                                                                                      |
 | Wöchentliche Zusammenfassungsuhrzeit                     | Die volle Stunde, zu der die wöchentliche Zusammenfassung gesendet wird, in der eingestellten Zeitzone des Bots. Standard: 09:00.                                                                                                                                                                                                                                   |
-| Eine kombinierte Nachricht pro Teammitglied senden       | _Nur sichtbar, wenn "Sprachziel aktivieren" aktiviert ist._<br/>Wenn aktiviert, werden das Nachrichtenziel und das Sprachziel in einer einzigen wöchentlichen Nachricht statt in zwei getrennten Nachrichten gemeldet. Standardmäßig aktiviert.                                                                                                                     |
-| Zielmodus                                                | _Nur sichtbar, wenn "Sprachziel aktivieren" aktiviert ist._<br/>Ob ein Teammitglied sowohl das Nachrichtenziel als auch das Sprachziel erreichen muss, oder ob die Erfüllung eines der beiden Ziele ausreicht, um die [Auswertung](#module-terms) zu bestehen.                                                                                                      |
+| Eine kombinierte Nachricht pro Teammitglied senden       | _Nur sichtbar, wenn "Ziel für Sprachaktivität aktivieren" aktiviert ist._<br/>Wenn aktiviert, werden das Nachrichtenziel und das Sprachziel in einer einzigen wöchentlichen Nachricht statt in zwei getrennten Nachrichten gemeldet. Standardmäßig aktiviert.                                                                                                       |
+| Zielmodus                                                | _Nur sichtbar, wenn "Ziel für Sprachaktivität aktivieren" aktiviert ist._<br/>Ob ein Teammitglied sowohl das Nachrichtenziel als auch das Sprachziel erreichen muss, oder ob die Erfüllung eines der beiden Ziele ausreicht, um die [Auswertung](#module-terms) zu bestehen.                                                                                        |
 | Kombinierte Ziel erfüllt-Nachricht                       | _Nur sichtbar, wenn "Eine kombinierte Nachricht pro Teammitglied senden" aktiviert ist._<br/>Die Nachricht, die einmal pro Woche an Teammitglieder gesendet wird, die ihr wöchentliches Ziel erreicht haben, wenn kombinierte Nachrichten aktiviert sind. Unterstützt `%messageStatus%`, `%voiceStatus%` und alle Parameter des Nachrichten- und Sprachziels.       |
 | Kombinierte Ziel fehlgeschlagen-Nachricht                | _Nur sichtbar, wenn "Eine kombinierte Nachricht pro Teammitglied senden" aktiviert ist._<br/>Die Nachricht, die einmal pro Woche an Teammitglieder gesendet wird, die ihr wöchentliches Ziel nicht erreicht haben, wenn kombinierte Nachrichten aktiviert sind. Unterstützt `%messageStatus%`, `%voiceStatus%` und alle Parameter des Nachrichten- und Sprachziels. |
+
+## Beispiel-Einrichtung {#example}
+
+Ein ehrenamtliches Support-Team:
+
+| Einstellung                                  | Wert                      |
+| -------------------------------------------- | ------------------------- |
+| Team-Rollen                                  | `Support-Team`            |
+| Wöchentliches Nachrichtenziel                | `50`                      |
+| Ziel für Sprachaktivität aktivieren          | Aktiviert, `120` Minuten  |
+| Zielmodus                                    | Ein Ziel genügt           |
+| Wöchentlicher Zusammenfassungstag / -uhrzeit | Montag / `18`             |
+| Nachrichten in Kanal statt per PN schicken   | Aktiviert, `#team-intern` |
+
+## Was kann das Modul nicht? {#limits}
+
+- Der Zeitraum ist immer eine Woche. Tages- oder Monatsziele gehen nicht.
+- Gezählt wird Aktivität, nicht Qualität: Ob ein Ticket gelöst wurde, weiß das Modul nicht.
+- Es vergibt keine Rollen oder Strafen. Für Schichten, Punkte und Abwesenheiten gibt es das [Staff-Management](/de/docs/custom-bot/modules/moderation/staff-management).
 
 ## Fehlerbehebung {#troubleshooting}
 

@@ -1,7 +1,7 @@
 ---
-title: "Threads-Benachrichtigungen: Konten und Optionen"
+title: "Discord Threads-Benachrichtigungen: neue Posts von Meta Threads"
 sidebar_label: "Threads-Benachrichtigungen"
-description: "Einstellungen für Threads von Meta: Kanal, Threads-Nutzername und Nachricht pro Konto. Mit Prüfablauf, Bot-Berechtigungen und Hilfe bei fehlenden Meldungen."
+description: "Discord-Nachricht, wenn ein Account auf Threads von Meta postet: Rolle pingen, Nachricht anpassen und fehlende Meldungen beheben."
 ---
 
 # Threads-Benachrichtigungen
@@ -29,6 +29,10 @@ Nachdem du dieses Modul [eingerichtet](#setup) und [konfiguriert](#configuration
 
 Nur Beiträge, die innerhalb der letzten 24 Stunden veröffentlicht wurden, lösen Benachrichtigungen aus. Ältere Beiträge werden also nicht rückwirkend gesendet.
 
+## Wie pinge ich eine Rolle, wenn ein neuer Threads-Post erscheint? {#ping-role}
+
+Bearbeite die Nachricht des Accounts im Dashboard und schreibe die Rollenerwähnung als `<@&ROLLEN_ID>` in den Nachrichtentext außerhalb des Embeds. Die ID bekommst du, wenn du in Discord den Entwicklermodus aktivierst und die ID der Rolle kopierst. Eine Erwähnung in einem Embed benachrichtigt niemanden. Die Rolle muss erwähnbar sein, oder der Bot braucht das Recht "@everyone, @here und alle Rollen erwähnen". `@everyone` und `@here` pingen mit den Standardeinstellungen nicht.
+
 ## Konfiguration {#configuration}
 
 In dieser Konfigurationsdatei kannst du Threads-Konten einrichten, die auf neue Beiträge überwacht werden sollen. Öffne sie in deinem [Dashboard](https://scnx.app/de/glink?page=bot/configuration?file=threads-notifications%7Cusers).
@@ -41,6 +45,16 @@ In dieser Konfigurationsdatei kannst du Threads-Konten einrichten, die auf neue 
 
 Bei jedem Durchlauf wird nur der neueste Beitrag eines Kontos geprüft.
 
+Postet ein Konto zwischen zwei Prüfungen mehrmals, wird nur der neueste Beitrag angekündigt. Die Prüfung läuft über SCNX-Server. Wie viele Konten du eintragen kannst, kann von deinem Plan abhängen.
+
+### Nachrichten-Parameter {#parameters}
+
+| Parameter | Wird ersetzt durch |
+| --- | --- |
+| `%userName%` | Name des Threads-Kontos |
+| `%preview%` | Vorschau des Beitrags |
+| `%url%` | Link zum Beitrag |
+
 ## Fehlerbehebung {#troubleshooting}
 
 <details>
@@ -50,7 +64,7 @@ Bei jedem Durchlauf wird nur der neueste Beitrag eines Kontos geprüft.
     <li>Prüfe, dass das Threads-Konto existiert und öffentlich erreichbar ist.</li>
     <li>Stelle sicher, dass der Bot im Benachrichtigungskanal die Berechtigungen "Kanal ansehen", "Nachrichten senden" und "Links einbetten" hat.</li>
     <li>Das Modul prüft alle fünfzehn Minuten auf neue Beiträge. Bitte warte auf den nächsten Prüfdurchlauf.</li>
-    <li>Wird ein Threads-Konto nicht gefunden, wird es übersprungen, bis der Bot neu gestartet oder die Konfiguration neu geladen wird.</li>
+    <li>Wird ein Konto nicht gefunden, versucht es der Bot sechs Stunden später erneut. Ein Neuladen der Konfiguration versucht es sofort erneut.</li>
 </ul>
 </details>
 

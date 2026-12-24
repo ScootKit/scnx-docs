@@ -1,7 +1,7 @@
 ---
-title: "Minecraft-Serverstatus: Statuskanal und Optionen"
+title: "Discord Minecraft-Serverstatus: Spielerzahl als Kanalname"
 sidebar_label: "Minecraft-Serverstatus"
-description: "Felder des Moduls Minecraft-Serverstatus: Server-Adresse für Java und Bedrock, Statuskanal, Statusnachricht sowie Hilfe, wenn der Server als offline erscheint."
+description: "Spielerzahl eines Java- oder Bedrock-Servers als Discord-Kanalname und Statusnachricht anzeigen und beheben, warum ein Server als offline erscheint."
 ---
 
 # Minecraft-Serverstatus
@@ -27,6 +27,18 @@ Zeige die Spielerzahl deines Minecraft-Servers in einem Kanal an und zeige deine
 4. Wenn du die Statuskanal-Funktion nutzen möchtest, erstelle einen Sprachkanal oder eine Kategorie und stelle sicher, dass der Bot dort die Berechtigungen "Kanal ansehen" und "Kanal verwalten" hat.
 5. Wenn du die Statusnachricht-Funktion nutzen möchtest, stelle sicher, dass der Bot im konfigurierten Textkanal die Berechtigungen "Kanal ansehen", "Nachrichten senden" und "Links einbetten" hat.
 6. Lade die Konfiguration deines Bots neu, um die Änderungen zu übernehmen.
+
+## Beispiel: Spielerzahl als Kanal und Statusnachricht {#example}
+
+| Einstellung | Wert |
+| --- | --- |
+| Server-Adresse | `play.example.com` |
+| Status im Namen eines Kanals anzeigen? | an, mit einem gesperrten Sprachkanal als Statuskanal |
+| Online-Status | `🟢 %onlinePlayers%/%availableSlots% online` |
+| Offline-Status | `🔴 Server offline` |
+| Status in einer Nachricht anzeigen? | an, mit #server-status als Kanal |
+
+Der Sprachkanal heißt dann zum Beispiel "🟢 12/100 online". `%availableSlots%` ist die maximale Spielerzahl deines Servers, nicht die Zahl der freien Plätze. Die Statusnachricht kann zusätzlich MOTD (`%motd%`), Version (`%version%`) und Adresse (`%hostname%`) zeigen.
 
 ## Nutzung {#usage}
 
@@ -101,6 +113,10 @@ Mit dieser Konfigurationsdatei kannst du deine Minecraft-Server hinzufügen und 
 </ul>
 </details>
 
+## Was zeigt der Minecraft-Status nicht? {#limits}
+
+Das Modul zeigt die Spielerzahl, nicht die Namen der Spieler. Es verknüpft keine Discord- mit Minecraft-Konten und überträgt keinen Chat zwischen Discord und deinem Server.
+
 ## Gespeicherte Daten {#data-usage}
 
 Über jede Statusnachricht werden die folgenden Daten gespeichert:
@@ -110,3 +126,7 @@ Mit dieser Konfigurationsdatei kannst du deine Minecraft-Server hinzufügen und 
 - Metadaten zum Eintrag (Datum der Erstellung und der letzten Aktualisierung)
 
 Um alle von diesem Modul gespeicherten Daten zu entfernen, [lösche die Modul-Datenbank](/docs/custom-bot/additional-features#reset-module-database).
+
+## Anwendungsbeispiel {#use-cases}
+
+- [Minecraft-Community mit Status und Whitelist](/de/docs/use-cases/minecraft-server)

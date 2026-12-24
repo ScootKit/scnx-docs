@@ -10,6 +10,10 @@ Belohne Benutzer mit Rollen, die den Tag deines Servers tragen.
 
 <ModuleOverview moduleName="guild-tag-roles" />
 
+## Wofür ist das gut? {#use-case}
+
+Dein Server hat ein Server-Tag und du willst allen, die es tragen, sichtbar Danke sagen, etwa mit einer Rolle `Tag-Fan` mit eigener Farbe und Zugang zu `#tag-lounge`.
+
 ## Funktionen {#features}
 
 - Weise Benutzern, die den Server-Tag deines Servers ausgerüstet haben und anzeigen lassen, automatisch Rollen zu.
@@ -35,6 +39,27 @@ Dies ist die Konfigurationsdatei für das Modul. Öffne sie in deinem [Dashboard
 | Feld   | Beschreibung                                                                                                             |
 | ------ | ------------------------------------------------------------------------------------------------------------------------ |
 | Rollen | Rollen, die Benutzern zugewiesen werden sollen, die das Server-Tag deines Servers ausgerüstet haben und anzeigen lassen. |
+
+## Gut zu wissen {#good-to-know}
+
+Die eingetragenen Rollen verwaltet das Modul selbst. Der Bot entfernt sie bei allen Mitgliedern, die deinen Server-Tag
+gerade nicht anzeigen, auch wenn jemand die Rolle von Hand vergeben hat. Nutze also Rollen, die nur dafür da sind.
+
+## Beispiel-Einrichtung {#example}
+
+Eine Rolle, die Mitglieder haben, solange sie dein Tag zeigen:
+
+| Einstellung | Wert      |
+| ----------- | --------- |
+| Rollen      | `Tag-Fan` |
+
+Die Rechte für `Tag-Fan` legst du in Discord fest. Der Bot vergibt und entfernt nur die Rolle.
+
+## Was kann das Modul nicht? {#limits}
+
+- Es zählt nur das Tag deines eigenen Servers, keine Tags anderer Server.
+- Es gibt keine Nachricht und keinen Log-Kanal für neue Träger, nur die Rolle.
+- Eigene Statustexte prüft es nicht. Dafür gibt es [Status-Rollen](/de/docs/custom-bot/modules/administration/status-roles).
 
 ## Fehlerbehebung {#troubleshooting}
 

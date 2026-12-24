@@ -51,6 +51,7 @@ Advanced security and moderation system with tons of features for keeping your s
 5. If you want to use quarantine, set the **Quarantine-Role** in the configuration. This role should have restricted permissions, and the bot's role should be placed above it in the role hierarchy.
 6. Make sure the bot has the following permissions: **Manage Roles**, **Kick Members**, **Ban Members**, **Moderate Members**, **Manage Channels**, **Manage Messages**, **View Channel**, **Send Messages**, and **Embed Links**. To record [native Discord moderation](#native-import), the bot additionally needs **View Audit Log**.
 7. Optionally configure the additional systems ([Anti-Spam](#anti-spam), [New-member restrictions](#new-member-restrictions), [Anti-Join-Raid](#anti-join-raid), [Join Gate](#join-gate), [Anti-Grief](#anti-grief), [Verification](#verification), [Lockdown](#lockdown), and [Log Messages](#configuration-logmessages)) in their respective configuration files.
+8. Anti-Spam, Anti-Join-Raid and Join Gate are switched on by default. Check their settings before you rely on them, or turn off what you do not want.
 
 ## Usage {#usage}
 
@@ -91,7 +92,7 @@ Mutes a user in the current channel only by modifying the channel's permission o
 
 #### Clear {#clear}
 
-Deletes a specified number of recent messages from the current channel (default: 5). Requires the **Clear messages** capability.
+Deletes a specified number of recent messages from the current channel (default: 50). Messages older than 14 days stay. Requires the **Clear messages** capability.
 
 #### Lock and Unlock {#lock-unlock}
 
@@ -161,6 +162,46 @@ You can optionally configure specific channels where lockdown and lift messages 
 
 With **Import native moderation actions** enabled (see [Configuration](#configuration-config)), bans, unbans, kicks, and timeouts carried out with Discord's own built-in tools are recorded into the bot's moderation database and log channel, so your history and infraction counts stay complete no matter how an action was taken. You can enable it per action type (bans/unbans, kicks, timeouts), and optionally DM the affected user. This applies to live actions only (while the bot is running) and requires the bot to have the **View Audit Log** permission.
 
+## Example: protect a community server from spam and raids {#example}
+
+A server with a public invite gets link spam at night and now and then a wave of fresh accounts. Set the
+**Quarantine-Role** and your [moderation levels](#configuration-modlevels) first, then:
+
+| Where          | Setting                     | Value                         |
+| -------------- | --------------------------- | ----------------------------- |
+| Configuration  | Action on invite            | mute                          |
+| Configuration  | Action on Scam-Link         | delete only (off by default)  |
+| Configuration  | Default Mute-Duration       | `1h` (the default is 14 days) |
+| Configuration  | Automod                     | `3` = `mute:1d`, `5` = `ban`  |
+| Anti-Join-Raid | Maximal count of new users  | `10` (the default is 3)       |
+| Anti-Join-Raid | Timeframe (in minutes)      | `2`                           |
+| Join Gate      | Minimum account age         | `7`                           |
+| Join Gate      | Require profile picture     | Disabled                      |
+| Lockdown       | Auto-lockdown on join raid? | Enabled                       |
+
+Pick the join numbers above what your server sees on a good day, for example after a shout-out by a streamer.
+
+## Does moderation work together with other modules? {#together}
+
+- [Ping Protection](/docs/custom-bot/modules/moderation/ping-protection) punishes members who ping protected people. It keeps
+  its own history, its punishments are not moderation cases.
+- [Logging](/docs/custom-bot/modules/administration/logging) records message edits, deletions and member changes, which
+  the case log does not.
+- [Anti-Nuke](/docs/custom-bot/modules/moderation/anti-nuke) protects against admins or bots deleting channels and roles,
+  which anti-grief does not cover.
+- [Tickets](/docs/custom-bot/modules/support/tickets) give punished members a place to appeal.
+
+## What can the automod not do? {#limits}
+
+- It does not check messages from bots or webhooks.
+- It does not scan images or files for their content.
+- Blacklisted words match parts of words too: blocking `ass` also removes `class`. Messages in age-restricted channels
+  are not checked for blacklisted words.
+- Invite blocking recognizes Discord invite links (`discord.gg/...` and `discord.com/invite/...`), not invites to other
+  platforms. Other links are only handled by the scam link check, link spam detection or
+  [new-member restrictions](#new-member-restrictions).
+- Mutes use Discord timeouts, so they last at most 28 days. For longer periods use quarantine or a temporary ban.
+
 ## Commands {#commands}
 
 <SlashCommandExplanation />
@@ -177,7 +218,7 @@ With **Import native moderation actions** enabled (see [Configuration](#configur
 | `/moderate unquarantine user:<User> [reason:<Text>]`                                                                     | Removes a user from quarantine and restores their previous roles.                                        |
 | `/moderate channel-mute user:<User> [reason:<Text>] [proof:<Attachment>] [involved:<User>]`                              | Mutes a user in the current channel only.                                                                |
 | `/moderate remove-channel-mute user:<User> [reason:<Text>]`                                                              | Removes a channel mute from a user.                                                                      |
-| `/moderate clear [amount:<Number>]`                                                                                      | Deletes recent messages in the current channel (default: 5).                                             |
+| `/moderate clear [amount:<Number>]`                                                                                      | Deletes recent messages in the current channel (default: 50).                                            |
 | `/moderate lock [reason:<Text>]`                                                                                         | Locks the current channel.                                                                               |
 | `/moderate unlock`                                                                                                       | Unlocks the current channel.                                                                             |
 | `/moderate lockdown enable:<Boolean> [reason:<Text>]`                                                                    | Activates or lifts the server-wide lockdown (only available if lockdown system is enabled).              |
@@ -230,7 +271,7 @@ Moderator permissions no longer live here - they are defined in the separate [Mo
 | Change nicknames on Mute- / Quarantine               | If enabled, users will be renamed when muted or quarantined. The mute / quarantine prefix is applied through the [central nickname manager](/docs/custom-bot/modules/community/nicknames#central-nickname-manager), so it is added once (re-muting never produces `[Muted] [Muted] X`) and unmuting / unquarantining preserves any role prefix or active streak suffix. |
 | New nickname on mute                                 | Nickname template when a user is muted. Supports `%nickname%` (original nickname).                                                                                                                                                                                                                                                                                      |
 | Nickname during quarantine                           | Nickname template when a user is quarantined. Supports `%nickname%` (original nickname).                                                                                                                                                                                                                                                                                |
-| Automod                                              | Define automatic actions (mute, kick, ban, quarantine) based on warning count. Format: key = number of warns, value = action (optionally with duration, e.g., "ban:7d").                                                                                                                                                                                                |
+| Automod                                              | Define automatic actions (mute, kick, ban, quarantine) based on warning count. Format: key = number of warns, value = action (optionally with duration, e.g., "ban:7d"). A step fires when the member reaches exactly that number of warns.                                                                                                                             |
 | Should warns be deleted automatically?               | If enabled, warns are automatically removed after the configured expiration period.                                                                                                                                                                                                                                                                                     |
 | Time after which warns will be automatically removed | Duration after which warns expire (e.g., "3 months", "1y", "2w").                                                                                                                                                                                                                                                                                                       |
 | Import native moderation actions                     | If enabled, bans, unbans, kicks, and timeouts done with Discord's native tools are recorded into the moderation database and log channel. Requires the bot to have **View Audit Log**, otherwise it stays inactive.                                                                                                                                                     |
@@ -238,7 +279,7 @@ Moderator permissions no longer live here - they are defined in the separate [Mo
 | Import native kicks                                  | Record kicks performed with Discord's native tools.                                                                                                                                                                                                                                                                                                                     |
 | Import native timeouts                               | Record timeouts and timeout removals performed with Discord's native tools.                                                                                                                                                                                                                                                                                             |
 | DM users on imported actions                         | Attempt to DM affected users about an imported action (usually impossible after kicks/bans).                                                                                                                                                                                                                                                                            |
-| Lift-punishment buttons                              | Show one-click [Lift punishment](#lift-punishment) buttons on moderation log messages and in the actions view. Clicking asks for an optional reason.                                                                                                                                                                                                                    |
+| Lift-punishment buttons                              | Show one-click [Lift punishment](#lift-punishment) buttons on moderation log messages and in the actions view. Clicking asks for a reason.                                                                                                                                                                                                                              |
 | Allow adding more proof images                       | Let moderators attach extra proof images to an existing case with the **Add proof** button or `/moderate add-proof`; the log message updates in place.                                                                                                                                                                                                                  |
 | Allow linking involved users                         | Let moderators link extra [involved users](#involved-users) to a case; they are shown via the `%involved%` template placeholder.                                                                                                                                                                                                                                        |
 | Require a custom case title                          | Add a required short title field to each moderation action (e.g. "Insulting several users"). The title becomes the log embed's heading via `%title%`, and the case number moves to the footer.                                                                                                                                                                          |
@@ -249,22 +290,23 @@ In this configuration file, you define your custom moderation levels. Open it in
 
 Each level is an entry that lists the roles it applies to and the capabilities those roles are granted. Create as many named levels as you like - for example a Trial Mod level with only warn and mute, and a dedicated anti-raid level with nothing but lockdown control. A member gets the combined capabilities of every level whose roles they hold. If you are upgrading, your old Moderator-Level 1-4 setup is migrated into equivalent levels automatically and keeps working exactly as before.
 
-| Field                 | Description                                                                                            |
-| --------------------- | ------------------------------------------------------------------------------------------------------ |
-| Level name            | A name for this moderation level, shown only in the dashboard for your own reference.                  |
-| Roles                 | Members holding any of these roles are granted this level's capabilities.                              |
-| Warn members          | Allows warning members and managing warning notes.                                                     |
-| Mute members          | Allows muting and unmuting members.                                                                    |
-| Lock channels         | Allows locking and unlocking channels.                                                                 |
-| Channel-mute members  | Allows channel-muting members and removing channel mutes.                                              |
-| Kick members          | Allows kicking members from the server.                                                                |
-| Clear messages        | Allows bulk-clearing messages from channels.                                                           |
-| Quarantine members    | Allows quarantining and unquarantining members.                                                        |
-| Ban members           | Allows banning and unbanning members.                                                                  |
-| Bypass automod        | Members of this level are exempt from anti-spam and message-protection filters.                        |
-| Immune to reports     | Members of this level cannot be reported by other users.                                               |
-| Speak during lockdown | Members of this level keep the ability to send messages when a lock-all is issued.                     |
-| Immune to lockdown    | Members of this level are fully exempt from server lockdowns, including channel permission overwrites. |
+| Field                           | Description                                                                                            |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Level name                      | A name for this moderation level, shown only in the dashboard for your own reference.                  |
+| Roles                           | Members holding any of these roles are granted this level's capabilities.                              |
+| Warn members                    | Allows warning members and managing warning notes.                                                     |
+| Mute members                    | Allows muting and unmuting members.                                                                    |
+| Lock channels                   | Allows locking and unlocking channels.                                                                 |
+| Channel-mute members            | Allows channel-muting members and removing channel mutes.                                              |
+| Kick members                    | Allows kicking members from the server.                                                                |
+| Clear messages                  | Allows bulk-clearing messages from channels.                                                           |
+| Quarantine members              | Allows quarantining and unquarantining members.                                                        |
+| Ban members                     | Allows banning and unbanning members.                                                                  |
+| Start and lift server lockdowns | Allows `/moderate lockdown`. While no level has this enabled, members who may ban can use it.          |
+| Bypass automod                  | Members of this level are exempt from anti-spam and message-protection filters.                        |
+| Immune to reports               | Members of this level cannot be reported by other users.                                               |
+| Speak during lockdown           | Members of this level keep the ability to send messages when a lock-all is issued.                     |
+| Immune to lockdown              | Members of this level are fully exempt from server lockdowns, including channel permission overwrites. |
 
 ### Anti-Spam {#anti-spam}
 
@@ -313,6 +355,13 @@ The detectors and their threshold fields are:
 | Channel Spread            | **Max distinct channels in timeframe** (the same user posting across many channels)                                                                                                                                                                                                                           |
 | Text Abuse                | **Offending messages before action**, plus per-check toggles: **Detect caps spam** (with minimum letters and uppercase percentage), **Detect repeated characters** (max run length), **Detect zalgo / unicode abuse** (combining-character percentage), and **Detect spoiler spam** (max blocks per message). |
 
+#### Blocked emojis {#blocked-emojis}
+
+With **Enable blocked emojis** (off by default) in the anti-spam configuration, messages and reactions containing an emoji from your **Blocked emojis** list are removed. It only works while the anti-spam system is enabled. Custom server emojis are matched by their ID, so renaming them does not get around the block.
+
+- **Check messages** and **Check reactions** (both on by default) decide where the bot looks.
+- **Uses before the action is taken** (default 1) and the **Timeframe override** (default 24 hours) decide when the member is punished. The action, its duration, a direct message warning and a chat notification can be set like for other detectors.
+
 ### New-member restrictions {#new-member-restrictions}
 
 These settings live in the [Anti-Spam configuration](https://scnx.app/glink?page=bot/configuration?file=moderation%7Cconfigs/antiSpam) under the New-Member Restrictions category. They require a minimum time on the server before new members may post attachments and/or links - a simple wall against throwaway accounts that join and immediately paste a scam link. Messages that break the rule are deleted with an optional notice, and repeat offenders can be escalated to a moderation action.
@@ -333,27 +382,26 @@ These settings live in the [Anti-Spam configuration](https://scnx.app/glink?page
 
 In this configuration file, you set up honeypot channels. Open it in your [dashboard](https://scnx.app/glink?page=bot/configuration?file=moderation%7Cconfigs/honeypot).
 
-A honeypot is a channel that real members avoid but spam bots and compromised accounts post in anyway. Anyone who posts in a honeypot channel is punished automatically with a warn, mute, kick, softban, quarantine, or ban, and optionally has the message deleted. The punishment is a normal moderation case, so the case, the log entry, and the DM to the member come from the regular moderation system. Honeypot hits also count as an auto-moderation trigger in your server's analytics.
+A honeypot is a channel that real members avoid but spam bots and compromised accounts post in anyway. Anyone who posts in a honeypot channel is punished automatically with a warn, mute, kick, softban, or ban, and optionally has the message deleted. The punishment is a normal moderation case, so the case, the log entry, and the DM to the member come from the regular moderation system. Honeypot hits also count as an auto-moderation trigger in your server's analytics.
 
 :::warning Keep the channel visible and writable for everyone
 Members can only trigger the honeypot by posting, so the channel must stay visible and writable for everyone. A member cannot post in a channel they cannot see. Give the channel an obvious name and topic such as "do not post here", and place it at the top or bottom of your channel list, so real members avoid it while spam bots post in every channel they find.
 :::
 
-| Field                            | Description                                                                                                                                   |
-| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Enabled?                         | Enable or disable the honeypot system.                                                                                                        |
-| Honeypot channels                | The channels that act as honeypots. Anyone who posts in them is punished.                                                                     |
-| Delete the message               | Delete the message that was posted in the honeypot channel. Enabled by default.                                                               |
-| Action                           | What happens to a member who posts in a honeypot channel: warn, mute, kick, softban, quarantine, or ban. Mute is the default.                 |
-| Mute duration                    | Only used when the action is "Mute member". Duration of the mute (e.g. 1h, 7d); leave empty for the default mute duration.                    |
-| Quarantine duration              | Only used when the action is "Quarantine". How long the quarantine lasts (e.g. 1h, 7d); leave empty to quarantine until a moderator lifts it. |
-| Delete messages of the last days | Only used when the action is "Softban". How many days of the member's messages are removed (0 to 7).                                          |
-| Only punish new members          | If enabled, only members who joined recently are punished; everyone else is ignored.                                                          |
-| New member age                   | Members who joined less than this long ago (e.g. 1d, 7d) count as new members. Defaults to 7d.                                                |
-| Ignored roles                    | Members with one of these roles are never punished.                                                                                           |
-| Ignored users                    | These users are never punished.                                                                                                               |
-| Keep a notice at the bottom      | Keep a warning message as the latest message in each honeypot channel, so real members see it before they post. Enabled by default.           |
-| Notice message                   | Message that is kept at the bottom of every honeypot channel. Supports embeds.                                                                |
+| Field                            | Description                                                                                                                         |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Enabled?                         | Enable or disable the honeypot system.                                                                                              |
+| Honeypot channels                | The channels that act as honeypots. Anyone who posts in them is punished.                                                           |
+| Delete the message               | Delete the message that was posted in the honeypot channel. Enabled by default.                                                     |
+| Action                           | What happens to a member who posts in a honeypot channel: warn, mute, kick, softban, or ban. Mute is the default.                   |
+| Mute duration                    | Only used when the action is "Mute member". Duration of the mute (e.g. 1h, 7d); leave empty for the default mute duration.          |
+| Delete messages of the last days | Only used when the action is "Softban". How many days of the member's messages are removed (0 to 7).                                |
+| Only punish new members          | If enabled, only members who joined recently are punished; everyone else is ignored.                                                |
+| New member age                   | Members who joined less than this long ago (e.g. 1d, 7d) count as new members. Defaults to 7d.                                      |
+| Ignored roles                    | Members with one of these roles are never punished.                                                                                 |
+| Ignored users                    | These users are never punished.                                                                                                     |
+| Keep a notice at the bottom      | Keep a warning message as the latest message in each honeypot channel, so real members see it before they post. Enabled by default. |
+| Notice message                   | Message that is kept at the bottom of every honeypot channel. Supports embeds.                                                      |
 
 #### Who is punished {#honeypot-scope}
 
@@ -416,14 +464,14 @@ Optionally mirror actions to a second, public channel with a separate, different
 
 In this configuration file, you set up the anti-join-raid system. Open it in your [dashboard](https://scnx.app/glink?page=bot/configuration?file=moderation%7Cconfigs/antiJoinRaid).
 
-| Field                      | Description                                                                                        |
-| -------------------------- | -------------------------------------------------------------------------------------------------- |
-| Enabled?                   | Enable or disable the anti-join-raid system.                                                       |
-| Timeframe (in minutes)     | Time window in which joins are tracked.                                                            |
-| Maximal count of new users | Number of joins allowed in the timeframe before triggering the system.                             |
-| Action                     | Action to take against users who trigger the system (mute, kick, quarantine, ban, or give-role).   |
-| Role                       | Role assigned to users when the action is "give-role".                                             |
-| Remove other roles         | If enabled (and action is "give-role"), other roles are removed from the user after a short delay. |
+| Field                      | Description                                                                                                        |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Enabled?                   | Enable or disable the anti-join-raid system.                                                                       |
+| Timeframe (in minutes)     | Time window in which joins are tracked.                                                                            |
+| Maximal count of new users | Number of joins within the timeframe that triggers the system. The action hits all members counted in that window. |
+| Action                     | Action to take against users who trigger the system (mute, kick, quarantine, ban, or give-role).                   |
+| Role                       | Role assigned to users when the action is "give-role".                                                             |
+| Remove other roles         | If enabled (and action is "give-role"), other roles are removed from the user after a short delay.                 |
 
 ### Join Gate {#join-gate}
 
@@ -546,6 +594,15 @@ In this configuration file, you can customize all messages sent by the module. O
 
 ## Troubleshooting {#troubleshooting}
 
+- **Why are new members quarantined right after joining?** Join Gate and Anti-Join-Raid are on by default and use
+  quarantine. Join Gate catches accounts younger than 3 days or without a profile picture. Anti-Join-Raid triggers on 3
+  joins within 5 minutes. Raise these values, change the action or disable the system in
+  [Join Gate](#join-gate) and [Anti-Join-Raid](#anti-join-raid).
+- **Why was a member muted for two weeks?** Automatic actions use the **Default Mute-Duration**, which is 14 days unless
+  you change it. Invite links and blacklisted words mute by default.
+- **Why do scam links stay?** **Action on Scam-Link** is set to "none" by default.
+- **Why did the automatic warn punishment not happen?** Each entry fires at exactly its number of warns. Check that the
+  member's current number of warns matches an entry, and that expired or revoked warns did not lower it.
 - **The bot says the moderator does not have permissions**: Make sure the moderator's role is assigned to a [moderation level](#configuration-modlevels) that grants the action's capability. A level that only has "Warn members" cannot mute, kick, or ban.
 - **The quarantine command does not work**: Ensure the quarantine role is configured and that the bot's role is above the quarantine role in the role hierarchy. The bot needs "Manage Roles" permission.
 - **Bans/kicks fail**: The bot needs "Ban Members" and "Kick Members" permissions. The bot's highest role must also be above the target user's highest role.
@@ -593,3 +650,7 @@ The following data is stored for lockdown state:
 - Metadata about the entry (date when created and last updated)
 
 To remove all data stored by this module, [purge the module database](/docs/custom-bot/additional-features#reset-module-database).
+
+## Use case {#use-cases}
+
+- [Raid and spam protection in the first hour](/docs/use-cases/raid-and-spam-protection)

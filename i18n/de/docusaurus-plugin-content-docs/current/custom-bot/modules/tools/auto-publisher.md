@@ -10,15 +10,19 @@ Veröffentliche Nachrichten in Ankündigungskanälen
 
 <ModuleOverview moduleName="auto-publisher" />
 
+## Wofür ist das gut? {#use-case}
+
+Andere Server folgen deinem Ankündigungskanal, und dein Team vergisst das "Veröffentlichen". Der Bot erledigt das bei jeder neuen Nachricht.
+
 ## Funktionen {#features}
 
 - Veröffentliche automatisch Nachrichten, die in Ankündigungskanäle geschickt werden.
-- Whiteliste oder Blackliste Kanäle vom Amtomatischen Veröffentlichen.
+- Lege per Whitelist oder Blacklist fest, welche Kanäle automatisch veröffentlicht werden.
 - Ignoriere Nachrichten, die von Bots gesendet wurden (optional).
 
 ## Einrichtung {#setup}
 
-1. Stelle sicher, dass der Bot auf allen Ankündigungskanälen, von denen die Nachrichten veröffentlicht werden sollen, die Berechtigungen "Nachrichten verwalten" ("Manage messages") und "Nachrichten senden" ("Send message") hat.
+1. Stelle sicher, dass der Bot in allen Ankündigungskanälen, in denen er veröffentlichen soll, die Berechtigungen "Kanal ansehen", "Nachrichten senden", "Nachrichten verwalten", "Nachrichtenverlauf anzeigen" und "Reaktionen hinzufügen" hat.
 2. [Konfiguriere](#configuration) das Modul.
 3. Lade die Konfiguration neu, um die Änderungen zu übernehmen.
 
@@ -26,8 +30,11 @@ Veröffentliche Nachrichten in Ankündigungskanälen
 
 Nachrichten, welche in hierfür verfügbare Ankündigungskanäle gesendet werden (basierend auf deiner [Konfiguration](#configuration)), werden automatisch
 für alle Server veröffentlicht, die diesem Kanal folgen.
-Wenn das Modul eine Nachricht veröffentlicht, reagiert der Bot mit `✅`, um eine erfolgreiche Veröffentlichung anzuzeigen. Diese
-Reaktion wird automatisch nach einigen Sekunden entfernt.
+Wenn das Modul eine Nachricht bearbeitet hat, reagiert der Bot mit `✅` und entfernt die Reaktion nach ein paar Sekunden
+wieder. Die Reaktion ist kein Beleg dafür, dass Discord die Veröffentlichung angenommen hat. Schau im Zweifel an der
+Nachricht nach.
+
+Nachrichten, die mit dem Präfix deines Bots beginnen (standardmäßig `!`), werden nie veröffentlicht.
 
 ## Konfiguration {#configuration}
 
@@ -42,6 +49,24 @@ kannst du das auf deinen Anwendungsfall anpassen.
 | Whitelist                          | _Dies funktioniert nur, wenn "Nachrichten-Veröffentlichung-Modus" auf "whitelist" gesetzt ist._<br/>Nachrichten aus Kanälen, die in diesem Feld aufgelistet sind, werden automatisch veröffentlicht.                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | Bots ignorieren?                   | Wenn aktiviert, werden Nachrichten von Bots nicht automatisch veröffentlicht.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 
+## Beispiel-Einrichtung {#example}
+
+Nur den News-Kanal veröffentlichen, auch Beiträge von Feed-Bots:
+
+| Einstellung                        | Wert        |
+| ---------------------------------- | ----------- |
+| Nachrichten-Veröffentlichung-Modus | `whitelist` |
+| Whitelist                          | `#news`     |
+| Bots ignorieren?                   | Deaktiviert |
+
+So werden auch Beiträge anderer Module veröffentlicht, etwa [YouTube-](/de/docs/custom-bot/modules/integrations/youtube-notifications) oder [Twitch-Benachrichtigungen](/de/docs/custom-bot/modules/integrations/twitch-notifications).
+
+## Was kann das Modul nicht? {#limits}
+
+- Alte Nachrichten kann es nicht veröffentlichen, nur neue.
+- Den Inhalt prüft es vorher nicht, eine Freigabe gibt es nicht.
+- Discords eigenes Limit fürs Veröffentlichen umgeht es nicht.
+
 ## Fehlerbehebung {#troubleshooting}
 
 Wenn du denkst, dass der Bot Nachrichten nicht automatisch veröffentlicht, stelle bitte sicher dass
@@ -50,9 +75,10 @@ Wenn du denkst, dass der Bot Nachrichten nicht automatisch veröffentlicht, stel
   gesetzt ist).
 - der aktuelle Kanal NICHT in das "Blacklist"-Feld hinzugefügt ist (wenn "Nachrichten-Veröffentlichung-Modus" in deiner [Konfiguration](#configuration) auf `blacklist`
   gesetzt ist).
-- der Bot die Berechtigungen "Nachrichten verwalten" ("Manage messages") und "Nachrichten senden" ("Send message") auf dem aktuellen Kanal hat.
+- der Bot im aktuellen Kanal die Berechtigungen "Kanal ansehen", "Nachrichten senden" und "Nachrichten verwalten" hat.
+- die Nachricht nicht mit dem Präfix deines Bots beginnt (standardmäßig `!`).
 - die Nachricht, die du veröffentlichen möchtest, nicht von einem Bot gesendet wurde (außer du hast "Bots ignorieren?"
   in deiner [Konfiguration](#configuration) deaktiviert).
-- die Nachricht in einen Ankündignungskanal gesendet wurde und nicht bereits veröffentlicht wurde.
+- die Nachricht in einen Ankündigungskanal gesendet wurde und nicht bereits veröffentlicht wurde.
 - die Anzahl der in den Ankündigungskanal gesendeten Nachrichten relativ gering ist (Discord erlaubt nur eine limitierte Anzahl an
   Nachrichten, die veröffentlicht werden können).

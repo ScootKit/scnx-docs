@@ -26,7 +26,7 @@ Reward the most active members of the week: the module scores message, voice and
 Points are collected for the current week only. After each weekly run they are reset.
 
 - **Messages**: A member earns "Points per message" for each message. Two messages of the same member only both count if at least "Message cooldown (seconds)" lie between them. Bots and messages outside of your server are ignored.
-- **Voice activity**: A member earns "Points per voice minute" for every minute in a voice channel. Time only counts while the member is not alone with other members, is not muted or deafened, and is not in the AFK channel or a stage channel.
+- **Voice activity**: A member earns "Points per voice minute" for every minute in a voice channel. Time only counts while the member is not alone in the channel, is not muted or deafened, and is not in the AFK channel or a stage channel.
 - **Reactions**: A member earns "Points per reaction" when they react to a message. Each member earns points at most once per message, no matter how many emojis they add. Reactions from bots, reactions on your own messages and removing a reaction are ignored.
 
 Channels in "Blacklisted channels" and members with a role from "Blacklisted roles" never earn points.

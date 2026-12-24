@@ -10,6 +10,10 @@ Schütze bestimmte Mitglieder und Rollen mit konfigurierbaren Moderationsaktione
 
 <ModuleOverview moduleName="ping-protection" />
 
+## Wofür ist das gut? {#use-case}
+
+Mitglieder pingen deine Streamerin oder die Serverleitung bei jeder Kleinigkeit. Der Ping wird mit Erklärung blockiert, wer weitermacht, wird kurz stummgeschaltet.
+
 ## Funktionen {#features}
 
 - Schütze bestimmte Nutzer und Rollen davor, von nicht berechtigten Mitgliedern gepingt zu werden.
@@ -59,9 +63,8 @@ das Navigations-Dropdown.
 
 #### Datenlöschung und Abklingzeiten {#data-deletion}
 
-Die Datenlöschungs-Seite bietet drei Aktionen: den **Ping-Verlauf** löschen, den **Moderationsverlauf** löschen oder
-**alle gespeicherten Daten** des Nutzers löschen. Die vollständige Löschung entfernt zusätzlich den Verlassens-Eintrag des Nutzers, setzt voraus, dass
-der Moderator die Berechtigung **Administrator** besitzt, und verlangt vor der Ausführung eine Bestätigung.
+Die Datenlöschungs-Seite gibt es nur für Mitglieder mit der Berechtigung **Administrator**. Sie bietet drei Aktionen: den **Ping-Verlauf** löschen, den **Moderationsverlauf** löschen oder
+**alle gespeicherten Daten** des Nutzers löschen. Die vollständige Löschung entfernt zusätzlich den Verlassens-Eintrag des Nutzers und verlangt vor der Ausführung eine Bestätigung.
 
 Nach jeder Löschung wird für diesen Nutzer eine einzelne Abklingzeit gesetzt, die jede Löschkategorie sperrt, bis sie abgelaufen ist:
 
@@ -70,6 +73,10 @@ Nach jeder Löschung wird für diesen Nutzer eine einzelne Abklingzeit gesetzt, 
 
 Solange eine Abklingzeit aktiv ist, zeigt jeder Löschversuch für diesen Nutzer den Ablaufzeitpunkt der Abklingzeit an. Die automatische
 aufbewahrungsbasierte Löschung (siehe [Datenspeicherung](#configuration-storage)) ist von diesen Abklingzeiten nicht betroffen.
+
+### Den eigenen Schutz pausieren {#toggle}
+
+Ist **Geschützten Mitgliedern erlauben, ihren Schutzstatus vorübergehend umzuschalten** an (Standard), können geschützte Mitglieder mit `/ping-protection toggle` ihren Schutz für 24 Stunden pausieren. Ein zweiter Aufruf schaltet ihn wieder ein. Der Befehl geht einmal pro Minute.
 
 ### Geschützte und freigestellte Listen {#lists}
 
@@ -87,6 +94,9 @@ Mit `/ping-protection list whitelisted` siehst du alle **freigestellten Nutzer, 
 | `/ping-protection user actions-history user:<User>` | Öffnet eine eigenständige, seitenweise Ansicht der gegen den Nutzer ergriffenen Moderationsaktionen (ohne Panel-Navigation).  |
 | `/ping-protection list protected`                   | Zeigt alle geschützten Nutzer und Rollen an.                                                                                  |
 | `/ping-protection list whitelisted`                 | Zeigt alle freigestellten Rollen, Kanäle und Nutzer an.                                                                       |
+| `/ping-protection toggle`                           | Pausiert oder reaktiviert den eigenen Schutz. Siehe [Pausieren](#toggle).                                                     |
+
+Die Verlaufsbefehle brauchen die Berechtigung **Mitglieder moderieren**, das Panel **Server verwalten**. Die `user`-Befehle gibt es nur, solange **Ping-Verlauf aktivieren** an ist.
 
 ### Kontextmenü-Aktionen {#context-menu-actions}
 
@@ -103,20 +113,25 @@ Die folgenden Aktionen sind auch verfügbar, indem du mit der rechten Maustaste 
 
 In dieser Konfigurationsdatei legst du Schutz- und Ping-Regeln, Freistellungen, AutoMod-Einstellungen und die Warnungsnachricht fest. Öffne sie in deinem [Dashboard](https://scnx.app/de/glink?page=bot/configuration?file=ping-protection%7Cconfigs/configuration).
 
-| Feld                                             | Beschreibung                                                                                                                                                                                                                                                                                                                                             |
-| ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Geschützte Rollen                                | Rollen, die vor Pings geschützt sind.                                                                                                                                                                                                                                                                                                                    |
-| Alle Nutzer mit einer geschützten Rolle schützen | Wenn aktiviert, sind alle Nutzer mit mindestens einer geschützten Rolle geschützt, auch wenn sie nicht einzeln aufgeführt sind.                                                                                                                                                                                                                          |
-| Geschützte Nutzer                                | Bestimmte Nutzer, die vor Pings geschützt sind.                                                                                                                                                                                                                                                                                                          |
-| Freigestellte Rollen                             | Rollen, die geschützte Mitglieder/Rollen pingen dürfen.                                                                                                                                                                                                                                                                                                  |
-| Freigestellte Kanäle                             | Kanäle (und Kanalkategorien), in denen Pings auf geschützte Mitglieder/Rollen ignoriert werden. Wenn du eine Kategorie hinzufügst, wird jeder Kanal darin freigestellt. Beachte die Einschränkung bei AutoMod unter [AutoMod und Kategorie-Ausnahmen](#automod-categories).                                                                              |
-| Freigestellte Nutzer                             | Bestimmte Nutzer, deren Pings auf geschützte Mitglieder/Rollen ignoriert werden.                                                                                                                                                                                                                                                                         |
-| Antwort-Pings erlauben                           | Wenn aktiviert, ist das Antworten auf die Nachricht eines geschützten Nutzers (mit aktivierter Erwähnung) erlaubt.                                                                                                                                                                                                                                       |
-| Selbst-Ping-Konfiguration                        | Lege fest, was passiert, wenn ein geschützter Nutzer sich selbst pingt: bestraft werden, ignoriert werden oder lustige Easter Eggs erhalten. Zu den lustigen Easter Eggs gehört auch ein spezielles Easter Egg, das mit einer Wahrscheinlichkeit von 1 % erscheint. Diese Einstellung gilt nicht, solange AutoMod aktiviert ist, da AutoMod Vorrang hat. |
-| Aktiviere AutoMod                                | Wenn aktiviert, nutzt der Bot Discords natives AutoMod, um Nachrichten mit Pings auf geschützte Mitglieder/Rollen zu blockieren.                                                                                                                                                                                                                         |
-| AutoMod-Log-Kanal                                | Der Kanal, in den AutoMod-Warnungen gesendet werden. Es wird empfohlen, einen privaten Kanal zu verwenden. Gilt nur, wenn AutoMod aktiviert ist.                                                                                                                                                                                                         |
-| AutoMod-Blockierungsnachricht                    | Die Nachricht, die Nutzern angezeigt wird, wenn ihre Nachricht von AutoMod blockiert wird.                                                                                                                                                                                                                                                               |
-| Warnungsnachricht                                | Die Nachricht, die im Kanal gesendet wird, wenn ein Nutzer ein geschütztes Mitglied oder eine geschützte Rolle pingt. Unterstützt die Nachrichtenparameter `%target-name%`, `%target-mention%`, `%target-id%` und `%pinger-id%`.                                                                                                                         |
+| Feld                                             | Beschreibung                                                                                                                                                                                                                                                                |
+| ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Geschützte Rollen                                | Rollen, die vor Pings geschützt sind.                                                                                                                                                                                                                                       |
+| Alle Nutzer mit einer geschützten Rolle schützen | Wenn aktiviert, sind alle Nutzer mit mindestens einer geschützten Rolle geschützt, auch wenn sie nicht einzeln aufgeführt sind.                                                                                                                                             |
+| Geschützte Nutzer                                | Bestimmte Nutzer, die vor Pings geschützt sind.                                                                                                                                                                                                                             |
+| Freigestellte Rollen                             | Rollen, die geschützte Mitglieder/Rollen pingen dürfen.                                                                                                                                                                                                                     |
+| Freigestellte Kanäle                             | Kanäle (und Kanalkategorien), in denen Pings auf geschützte Mitglieder/Rollen ignoriert werden. Wenn du eine Kategorie hinzufügst, wird jeder Kanal darin freigestellt. Beachte die Einschränkung bei AutoMod unter [AutoMod und Kategorie-Ausnahmen](#automod-categories). |
+| Freigestellte Nutzer                             | Bestimmte Nutzer, deren Pings auf geschützte Mitglieder/Rollen ignoriert werden.                                                                                                                                                                                            |
+| Antwort-Pings erlauben                           | Wenn aktiviert, ist das Antworten auf die Nachricht eines geschützten Nutzers (mit aktivierter Erwähnung) erlaubt.                                                                                                                                                          |
+| Selbst-Ping-Konfiguration                        | Was passiert, wenn ein geschützter Nutzer sich selbst pingt: ignoriert (Standard) oder wie alle anderen bestraft. Wirkt nicht, solange AutoMod an ist.                                                                                                                      |
+| Aktiviere AutoMod                                | Wenn aktiviert, nutzt der Bot Discords natives AutoMod, um Nachrichten mit Pings auf geschützte Mitglieder/Rollen zu blockieren.                                                                                                                                            |
+| AutoMod-Log-Kanal                                | Der Kanal, in den AutoMod-Warnungen gesendet werden. Es wird empfohlen, einen privaten Kanal zu verwenden. Gilt nur, wenn AutoMod aktiviert ist.                                                                                                                            |
+| AutoMod-Blockierungsnachricht                    | Die Nachricht, die Nutzern angezeigt wird, wenn ihre Nachricht von AutoMod blockiert wird.                                                                                                                                                                                  |
+| Warnungsnachricht                                | Die Nachricht, die im Kanal gesendet wird, wenn ein Nutzer ein geschütztes Mitglied oder eine geschützte Rolle pingt. Unterstützt die Nachrichtenparameter `%target-name%`, `%target-mention%`, `%target-id%` und `%pinger-id%`.                                            |
+| Warnnachricht automatisch löschen                | Standardmäßig an. Entfernt die Warnung nach der **Zeit bis zur automatischen Löschung** (Standard 30 Sekunden).                                                                                                                                                             |
+| Nachricht bei Kick                               | PN an gekickte Mitglieder. Unterstützt `%reason%`, `%pings%`, `%timeframe%` und `%guild-name%`.                                                                                                                                                                             |
+| Selbst-Ping-Easter-Egg aktivieren                | Standardmäßig aus. Wer sich selbst pingt, bekommt stattdessen eine witzige Antwort, nichts wird protokolliert.                                                                                                                                                              |
+| Bot-Ping-Easter-Egg aktivieren                   | Standardmäßig aus. Witzige Antwort, wenn jemand den Bot pingt.                                                                                                                                                                                                              |
+| Bot-Verlauf-Easter-Egg aktivieren                | Standardmäßig aus. Witzige Antwort, wenn jemand den Verlauf des Bots abfragt.                                                                                                                                                                                               |
 
 ### Moderationsaktionen {#configuration-moderation}
 
@@ -126,11 +141,12 @@ Du kannst mehrere Strafregeln konfigurieren, jeweils mit eigenem Schwellenwert u
 
 | Feld                                          | Beschreibung                                                                                                                                                                                                                                                            |
 | --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Pings zum Auslösen der Moderation             | Die Standardanzahl an Pings, die erforderlich ist, um diese Moderationsaktion auszulösen.                                                                                                                                                                               |
+| Pings zum Auslösen der Moderation             | Anzahl der Pings, die diese Aktion auslöst (Standard 10).                                                                                                                                                                                                               |
+| Art des Pings                                 | Ob Erwähnungen, Antwort-Pings oder beides (Standard) zählen.                                                                                                                                                                                                            |
 | Rollenbasierte Ping-Schwellenwerte aktivieren | Wenn aktiviert, wird das untenstehende Feld **Rollenbasierte Ping-Schwellenwerte** eingeblendet. Siehe [Rollenbasierte Schwellenwerte](#role-thresholds).                                                                                                               |
 | Rollenbasierte Ping-Schwellenwerte            | Schwellenwerte pro Rolle, die für diese Regel den Standardwert überschreiben. Setzt du den Wert einer Rolle auf `0`, sind Mitglieder dieser Rolle von dieser Aktion ausgenommen. Bei Mitgliedern mit mehreren konfigurierten Rollen gilt der Wert ihrer höchsten Rolle. |
-| Benutzerdefinierten Zeitraum verwenden        | Wenn aktiviert, kannst du für diese Regel einen eigenen Zeitraum in Tagen festlegen.                                                                                                                                                                                    |
-| Zeitraum (Tage)                               | Die Anzahl der Tage, in denen die Pings auftreten müssen, um diese Aktion auszulösen. Gilt nur, wenn der benutzerdefinierte Zeitraum aktiviert ist.                                                                                                                     |
+| Benutzerdefinierten Zeitraum verwenden        | Standardmäßig aus. Ohne diese Option zählt die Regel die Pings innerhalb der **Ping-Verlauf-Aufbewahrung**.                                                                                                                                                             |
+| Eigener Zeitraum                              | _Nur mit eigenem Zeitraum._ Zum Beispiel `1h` oder `7d`.                                                                                                                                                                                                                |
 | Aktion                                        | Die anzuwendende Strafe: Mute oder Kick.                                                                                                                                                                                                                                |
 | Mute-Dauer (nur wenn Aktionstyp MUTE ist)     | Wie lange der Nutzer in Minuten gemutet wird. Gilt nur, wenn der Aktionstyp Mute ist.                                                                                                                                                                                   |
 | Aktions-Protokollierung aktivieren            | Wenn aktiviert, wird eine Nachricht in den Kanal gesendet, wenn eine Moderationsaktion ergriffen wird. Ist dies deaktiviert, wird auch die konfigurierte Aktions-Log-Nachricht nicht gesendet.                                                                          |
@@ -170,7 +186,28 @@ In dieser Konfigurationsdatei legst du Richtlinien zur Datenaufbewahrung fest. �
 | Alle Pings im Verlauf nach dem Zeitraum löschen? | Wenn aktiviert, wird der gesamte Ping-Verlauf eines Nutzers gelöscht, sobald der Aufbewahrungszeitraum abläuft, statt nur der ältesten Einträge. Das ist praktisch, wenn du den Zeitraum der Datenaufbewahrung als vollständigen Reset für einen Neustart nutzen möchtest. |
 | Moderationsprotokoll-Aufbewahrung (Monate)       | Wie lange Aufzeichnungen von Moderationsaktionen aufbewahrt werden, in Monaten (mindestens 1, höchstens 24).                                                                                                                                                               |
 | Nutzerdaten nach Verlassen behalten              | Wenn aktiviert, behält der Bot Daten über Nutzer, nachdem sie den Server verlassen haben.                                                                                                                                                                                  |
-| Verlassens-Daten-Aufbewahrung (Tage)             | Wie lange Daten aufbewahrt werden, nachdem ein Nutzer den Server verlassen hat, in Tagen (mindestens 1, höchstens 7). Gilt nur, wenn die Aufbewahrung von Verlassens-Daten aktiviert ist.                                                                                  |
+| Verlassens-Daten-Aufbewahrung (Tage)             | Wie lange Daten aufbewahrt werden, nachdem ein Nutzer den Server verlassen hat, in Tagen (mindestens 1, höchstens 60, Standard 7). Gilt nur, wenn die Aufbewahrung von Verlassens-Daten aktiviert ist.                                                                     |
+
+## Beispiel-Einrichtung {#example}
+
+Creator schützen, das Team darf pingen:
+
+| Einstellung                       | Wert                |
+| --------------------------------- | ------------------- |
+| Geschützte Rollen                 | `Creator`           |
+| Freigestellte Rollen              | `Moderation`        |
+| Freigestellte Kanäle              | `#frag-den-creator` |
+| Aktiviere AutoMod                 | Aktiviert           |
+| Antwort-Pings erlauben            | Aktiviert           |
+| Pings zum Auslösen der Moderation | `3`                 |
+| Aktion / Mute-Dauer               | Mute, `30` Minuten  |
+
+Strafen stehen im eigenen Verlauf des Moduls (`/ping-protection user actions-history`). Fälle in der [Moderation](/de/docs/custom-bot/modules/moderation/) legen sie nicht an.
+
+## Was kann das Modul nicht? {#limits}
+
+- Direktnachrichten an die geschützte Person kann es nicht verhindern.
+- Es geht nur um Pings, nicht um den Namen im Klartext.
 
 ## Fehlerbehebung {#troubleshooting}
 

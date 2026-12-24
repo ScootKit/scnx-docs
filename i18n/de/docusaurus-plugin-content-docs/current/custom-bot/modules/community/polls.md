@@ -1,18 +1,46 @@
 ---
-title: "Umfragen-Modul: Befehle und Konfiguration"
+title: "Discord Umfrage-Bot: Umfragen mit Laufzeit und Mehrfachauswahl"
 sidebar_label: "Umfragen"
-description: "Referenz zum Modul Umfragen: Befehle zum Erstellen und Beenden, öffentliche und anonyme Umfragen, Mehrfachauswahl, Emojis und Embed-Konfiguration."
+description: "Umfragen auf Discord mit /poll create: bis zu neun Optionen, Laufzeit, Mehrfachauswahl, öffentliche Wählerliste, Stimme ändern und was Umfragen nicht können."
 ---
 
 # Umfragen
 
-Einfaches Modul zum Erstellen neuer Umfragen auf deinem Server!
+Erstelle mit `/poll create` Umfragen auf deinem Discord-Server. Mitglieder stimmen über ein Menü unter der Nachricht ab, die Ergebnisbalken aktualisieren sich live, und auf Wunsch endet die Umfrage nach einer festen Zeit von selbst.
 
 <ModuleOverview moduleName="polls" />
 
+## Beispiel: Drei Tage Laufzeit, bis zu zwei Stimmen {#example}
+
+Du willst wissen, an welchen Abenden deine Community spielen möchte:
+
+`/poll create description:Welche Abende passen für den Spieleabend? channel:#umfragen option1:Freitag option2:Samstag option3:Sonntag duration:3d max-selections:2 public:True`
+
+| Option | Wirkung |
+| --- | --- |
+| `duration:3d` | Die Umfrage endet nach 3 Tagen von selbst. |
+| `max-selections:2` | Jedes Mitglied darf bis zu zwei Abende wählen. |
+| `public:True` | "Aktuelle Wähler anzeigen" listet auf, wer wofür gestimmt hat. |
+
+Ohne `duration` bleibt die Umfrage offen, bis du `/poll end` ausführst.
+
+## Wie ändern Mitglieder ihre Stimme? {#change-vote}
+
+Solange die Umfrage läuft, ersetzt eine neue Auswahl im Menü die alte. Ganz zurückziehen lässt sich die Stimme über "Für was habe ich abgestimmt?" und dann "Meine Stimme entfernen".
+
+## Was können Umfragen nicht? {#limits}
+
+- Frage oder Optionen nachträglich ändern. Beende die Umfrage und erstelle eine neue.
+- Die Abstimmung auf eine Rolle beschränken. Wer den Kanal sieht und das Menü nutzen kann, darf abstimmen. Schränke also den Kanal ein.
+- Ergebnisse bis zum Ende verstecken. Die Balken sind live.
+- Mehr als neun Optionen anbieten oder in einem Ankündigungskanal erscheinen.
+
+Um Umfragen automatisch zu erstellen, zum Beispiel jeden Montag, nimm einen [Custom-Commands-Flow](/docs/custom-commands/bot-modules).
+
 ## Funktionen {#features}
 
-- Erstelle anonyme und öffentliche Umfragen mit bis zu neun Optionen pro Umfrage.
+- Erstelle Umfragen mit zwei bis neun Optionen.
+- Markiere eine Umfrage als `public`, um den Button "Aktuelle Stimmen anzeigen" hinzuzufügen. Er listet auf, wer wofür gestimmt hat.
 - Nutzer können via ein Dropdown-Menü ihre Option auswählen.
 - Erlaube Abstimmenden optional, mehr als eine Option pro Umfrage auszuwählen – pro Umfrage konfigurierbar über das Argument `max-selections`.
 - Umfragen können nach Ablauf einer festgelegten Zeit automatisch enden.
@@ -26,7 +54,7 @@ Hier ist ein Beispiel einer beendeten Umfrage:
 
 - Um mit dem Modul Umfragen zu starten, stelle sicher, dass dein Bot in jedem Kanal, in dem du Umfragen verwenden willst,
   folgende Rechte hat: Nachrichten lesen, Nachrichten senden, Links einbetten.
-- Stelle sicher, dass du [die Rechte](/docs/custom-bot/slash-commands) für [`/poll`](#commands) korrekt eingestellt hast.
+- Standardmäßig dürfen nur Mitglieder mit der Berechtigung `Nachrichten verwalten` [`/poll`](#commands) nutzen. Ändern kannst du das über die [Befehlsberechtigungen](/de/docs/custom-bot/slash-commands).
 
 ## Verwendung {#usage}
 
@@ -50,8 +78,8 @@ Benutzer können:
 
 | Befehl                                                                                                                                                                       | Beschreibung                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/polls create description:<Text> channel:<TextKanal> option1:<Text> option2:<Text> [option{n}:<Text>] [duration:<ZeitDauer>] [public:<Boolean>] [max-selections:<Integer>]` | Erstelle im gewünschten Kanal eine neue Umfrage. Gib die Umfragefrage als `description` Wert ein und füge mögliche Optionen mit dem Element `option{n}` hinzu. Optional kannst Du eine Umfrage mit der Option `public` öffentlich machen (das bedeutet, dass jeder sehen kann, wofür Benutzer gestimmt haben). Wenn diese Option aktiviert ist, wird unterhalb der Umfrage die Schaltfläche „Aktuelle Stimmen anzeigen" hinzugefügt. Um eine Umfrage automatisch zu beenden, gibst du eine `duration` in einem [unterstützten Zeitdauerwert](/docs/custom-bot/additional-features#durations) an. Die Option `max-selections` steuert, wie viele Optionen jeder Abstimmende auswählen darf: `1` (Standard) ist eine klassische Einzelauswahl-Umfrage, jeder Wert über `1` erlaubt es Abstimmenden, bis zu so viele Optionen auszuwählen, und `0` bedeutet unbegrenzt (Abstimmende können bei Bedarf jede Option auswählen). |
-| `/polls end msg-id:<UmfragenNachrichtID>`                                                                                                                                    | Beendet sofort eine bereits bestehende Umfrage, die noch nicht beendet wurde. Die Option `msg-id` unterstützt die automatische Vervollständigung, sodass du problemlos nach der Umfragebeschreibung der Umfrage suchen kannst, die du beenden möchtest.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `/poll create description:<Text> channel:<TextKanal> option1:<Text> option2:<Text> [option{n}:<Text>] [duration:<ZeitDauer>] [public:<Boolean>] [max-selections:<Integer>]` | Erstelle im gewünschten Kanal eine neue Umfrage. Gib die Umfragefrage als `description` Wert ein und füge mögliche Optionen mit dem Element `option{n}` hinzu. Optional kannst Du eine Umfrage mit der Option `public` öffentlich machen (das bedeutet, dass jeder sehen kann, wofür Benutzer gestimmt haben). Wenn diese Option aktiviert ist, wird unterhalb der Umfrage die Schaltfläche „Aktuelle Stimmen anzeigen" hinzugefügt. Um eine Umfrage automatisch zu beenden, gibst du eine `duration` in einem [unterstützten Zeitdauerwert](/docs/custom-bot/additional-features#durations) an. Die Option `max-selections` steuert, wie viele Optionen jeder Abstimmende auswählen darf: `1` (Standard) ist eine klassische Einzelauswahl-Umfrage, jeder Wert über `1` erlaubt es Abstimmenden, bis zu so viele Optionen auszuwählen, und `0` bedeutet unbegrenzt (Abstimmende können bei Bedarf jede Option auswählen). |
+| `/poll end msg-id:<UmfragenNachrichtID>`                                                                                                                                    | Beendet sofort eine bereits bestehende Umfrage, die noch nicht beendet wurde. Die Option `msg-id` unterstützt die automatische Vervollständigung, sodass du problemlos nach der Umfragebeschreibung der Umfrage suchen kannst, die du beenden möchtest.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | `View Poll Votes` (Nachrichten-Kontextmenü)                                                                                                                                  | Zeigt an, wer für welche Option einer Umfrage gestimmt hat. Die Antwort ist nur für dich sichtbar. Antwortet mit einer Warnung, wenn die Nachricht keine Umfrage ist.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 
 Kontextmenü-Befehle sind standardmäßig ausgeschaltet. Siehe [Kontextmenü-Befehle einrichten](/de/docs/custom-bot/commands#context-menus), um sie zu aktivieren.
@@ -81,7 +109,7 @@ In dieser Datei kannst du anpassen, wie das Umfrage-Embed in Discord angezeigt w
 
 Wenn du Probleme mit dem Umfragemodul hast, stelle bitte sicher, dass
 
-- du keine Umfrage in einem Ankündigungskanal gestartet hast (da Nachrichten in solchen Kanälen nicht so häufig aktualisiert werden können).
+- der gewählte Kanal ein normaler Textkanal ist. Ankündigungskanäle bietet `/poll create` nicht an.
 - deine [Nachrichtenkonfiguration](#configuration-strings) keine leeren Felder enthält und das [Farbwerte gültig sind](/docs/custom-bot/additional-features#embed-colors).
 - deine [Konfiguration](#configuration-config) nur gültige Emoji-Werte (Unicode für integrierte Emojis und Emoji-IDs für benutzerdefinierte Emojis) enthält.
 - der Bot über die folgenden Berechtigungen in dem Kanal, in dem du eine Umfrage starten möchtest, verfügt: Nachrichten lesen, Nachrichten senden, Links einbetten.
@@ -95,7 +123,6 @@ Die folgenden Daten werden über jede Umfrage gespeichert, die über [Befehle](#
 - Die Frage der Umfrage (`description`-Wert im Befehl), inkludiert, ob die Umfrage öffentlich ist oder nicht
 - Der Wert jeder Abstimmungsoption (`option{n}`-Wert im Befehl)
 - Falls aktiviert: Genaue Uhrzeit, zu der die Umfrage abläuft (gesteuert durch den `duration`-Wert im Befehl) und ob die Umfrage beendet ist
-- Metadaten über deinen Server anzeigen (z. B. Name, Symbol, Besitzer, ...)
 
 Darüber hinaus werden die folgenden Daten über jeden Benutzer gespeichert, wenn er für eine Option abstimmt:
 

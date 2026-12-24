@@ -34,6 +34,8 @@ Das Spiel endet, wenn:
 - ein Spieler drei Steine in einer Reihe (waagerecht, senkrecht oder diagonal) hat und gewinnt.
 - alle Felder belegt sind, ohne dass es einen Gewinner gibt, und das Spiel unentschieden endet.
 
+Wer herausfordert, spielt mit grünen Steinen, die eingeladene Person mit gelben. Dich selbst kannst du nicht herausfordern. Ein Spiel dauert samt Einladung höchstens 5 Minuten, danach reagieren die Buttons nicht mehr.
+
 ## Befehle {#commands}
 
 <SlashCommandExplanation />

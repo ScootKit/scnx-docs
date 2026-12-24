@@ -10,6 +10,10 @@ Einfaches Modul, um Nutzer, die deinen Server geboostet haben, mit einer benutze
 
 <ModuleOverview moduleName="color-me" />
 
+## Können nur Booster /color-me nutzen? {#boosters-only}
+
+Nur, wenn du es so einrichtest. Der Befehl prüft nicht, ob ein Mitglied deinen Server boostet. Beschränke `/color-me` in den [Befehlsberechtigungen](/docs/custom-bot/slash-commands) auf deine Booster-Rolle. "Rolle bei Unboost entfernen" kümmert sich um Mitglieder, die nicht mehr boosten.
+
 ## Funktionen {#features}
 
 - Ermögliche es Server-Boostern (oder allen Nutzern), eine persönliche Rolle mit eigenem Namen, eigener Farbe und eigenem Icon zu erstellen.
@@ -36,13 +40,15 @@ Nutzer können ihre benutzerdefinierte Rolle mit dem Befehl `/color-me` verwalte
 Wenn ein Nutzer bereits eine benutzerdefinierte Rolle hat, wird diese durch die Verwendung von `manage` aktualisiert. Falls die Rolle gelöscht wurde (z. B. durch das Beenden des Boosts), wird sie mit denselben Einstellungen wiederhergestellt, sobald der Nutzer erneut boostet (sofern „Rollen wiederherstellen" aktiviert ist).
 Es kann eine Abklingzeit konfiguriert werden, um die Häufigkeit zu begrenzen, mit der Nutzer ihre Rolle bearbeiten können.
 
+Standardmäßig müssen Nutzer zwischen zwei Änderungen an ihrer Rolle 24 Stunden warten. Das stellst du mit "Rollenbearbeitungscooldown" ein.
+
 ## Befehle {#commands}
 
 <SlashCommandExplanation />
 
 | Befehl                                                            | Beschreibung                                                                                                                                                                                                         |
 | ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/color-me manage name:<Text> [color:<Text>] [icon:<Attachment>]` | Erstelle oder aktualisiere deine benutzerdefinierte Rolle. Gib einen Namen für die Rolle an. Optional kannst du einen Hex-Farbcode (z. B. `#FF5733`) angeben und ein Icon-Bild hochladen (erfordert Boost-Level 2+). |
+| `/color-me manage name:<Text> [color:<Text>] [icon:<Attachment>]` | Erstelle oder aktualisiere deine benutzerdefinierte Rolle. Gib einen Namen für die Rolle an. Optional kannst du einen Hex-Farbcode (z. B. `#FF5733`) angeben und ein Icon-Bild hochladen (erfordert Boost-Level 2+). Ohne Farbe wird die Rolle goldfarben (`#F1C40F`). |
 | `/color-me remove confirm:<Boolean>`                              | Lösche deine benutzerdefinierte Rolle. Setze confirm auf `true`, um die Löschung zu bestätigen.                                                                                                                      |
 
 ## Konfiguration {#configuration}

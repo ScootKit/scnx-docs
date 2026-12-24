@@ -23,7 +23,7 @@ Select a number and let your users guess.
 ## Setup {#setup}
 
 1. Enable the module in [your SCNX dashboard](https://scnx.app/glink?page=bot/modules?query=guess-the-number%26ref=scnx-app-docs).
-2. Open the [configuration](#config-main) and add admin roles that are allowed to create and manage game sessions.
+2. Open the [configuration](#config-main) and add admin roles that are allowed to create and manage game sessions. By default, Discord only shows `/guess-the-number` to members with the "Manage Messages" permission. If your admin roles do not have it, change the command permissions in your server settings.
 3. Make sure the bot has the "Manage Channels", "Manage Roles", "Add Reactions", and "Read Message History" permissions in the channels where games will be played.
 4. Optionally, enable the [game channel mode](#config-channel) for automatic game restarts.
 
@@ -78,8 +78,8 @@ In this configuration file, you can enable and configure the automatic game chan
 | ------------------------ | --------------------------------------------------------------------------------- |
 | Enable Gamechannel mode? | If enabled, a dedicated game channel is used where new games start automatically. |
 | Gamechannel              | The text channel used for automatic games.                                        |
-| Minimum number           | The lower bound for the random number range in automatic games.                   |
-| Highest number           | The upper bound for the random number range in automatic games.                   |
+| Minimum number           | The lower bound for the random number range in automatic games. Default: 1. |
+| Highest number           | The upper bound for the random number range in automatic games. Default: 1000. |
 
 ## Troubleshooting {#troubleshooting}
 

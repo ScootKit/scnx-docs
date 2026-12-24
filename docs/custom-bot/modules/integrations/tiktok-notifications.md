@@ -1,7 +1,7 @@
 ---
-title: "TikTok-Notifications module: setup and settings"
+title: "Discord TikTok notifications: post new videos"
 sidebar_label: "TikTok-Notifications"
-description: "Lists the TikTok creator fields, hashtag and clip length filters and message parameters. Explains why creators must connect their account with SCNX."
+description: "Post a Discord message when a TikTok creator publishes a video, ping a role, filter by hashtag or length, and why the creator has to connect with SCNX."
 ---
 
 # TikTok-Notifications
@@ -31,9 +31,17 @@ TikTok notifications only work for creators who have connected (claimed) their T
 
 After [setting up](#setup) and [configuring](#configuration) this module, no additional actions are required. The bot will automatically check for new TikToks from configured accounts every twenty minutes. When a new TikTok is found, the configured notification message will be sent to the specified Discord channel.
 
-Only TikToks published within the last 24 hours will trigger notifications, so older TikToks will not be sent retroactively.
+Only TikToks published within the last 24 hours will trigger notifications, so older TikToks will not be sent retroactively. Each check announces at most one video per creator: the newest one that passes your filters.
+
+### Status on the dashboard {#status}
+
+Above each creator, the [configuration page](https://scnx.app/glink?page=bot/configuration?file=tiktok-notifications%7Cusers) shows a status line: whether the creator is monitored, when they last posted and, if something is wrong, the reason, for example a creator who has not connected TikTok or a channel the bot cannot post in. Creators are checked through SCNX servers.
 
 Notifications are only sent for creators who have connected their TikTok account with SCNX. If a creator has not connected their account, the bot pauses notifications for them and reports the creator as an issue on your dashboard, including a link the creator can use to connect their account. Unconnected creators are re-checked once per day, and notifications resume automatically once the account has been connected.
+
+## How do I ping a role when a new TikTok is posted? {#ping-role}
+
+Edit the "Message" of the creator in the dashboard and write the role mention into the message text outside the embed, as `<@&ROLE_ID>`. To get the ID, turn on Developer Mode in Discord and copy the ID of the role. A mention inside an embed does not notify anyone. The role has to be mentionable, or the bot needs the "Mention @everyone, @here, and All Roles" permission. `@everyone` and `@here` do not ping with the default settings.
 
 ## Configuration {#configuration}
 
@@ -57,7 +65,7 @@ This configuration file allows you to set up TikTok accounts to monitor for new 
     <li>Make sure the creator has connected their TikTok account with SCNX. Notifications are paused for creators who have not connected their account. Check your dashboard for any reported issues and share the provided link with the creator.</li>
     <li>Ensure the bot has "View channel", "Send messages" and "Embed links" permissions on the notification channel.</li>
     <li>The module checks for new TikToks every twenty minutes. Please wait for the next check cycle.</li>
-    <li>If a TikTok account cannot be found, it will be skipped until the bot is restarted or the configuration is reloaded.</li>
+    <li>Check the status line above the creator on the configuration page. It names the problem. If it says that checks are paused, they resume after the next bot restart.</li>
 </ul>
 </details>
 

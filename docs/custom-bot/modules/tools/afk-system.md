@@ -10,6 +10,10 @@ Allow users to set their AFK-Status and notify other users if they try to reach 
 
 <ModuleOverview moduleName="afk-system" />
 
+## When is it useful? {#use-case}
+
+A moderator goes to sleep and members keep pinging them. With `/afk start reason:Sleeping` everyone who pings them learns why there is no answer.
+
 ## Features {#features}
 
 - Users can start an AFK-Session using [`/afk start`](#commands), optionally specifying a reason for their absence.
@@ -23,9 +27,9 @@ Allow users to set their AFK-Status and notify other users if they try to reach 
 
 ## Setup {#setup}
 
-1. Make sure the bot has "View channel", "Read messages" and "Send messages" permissions in every channel the bot should
-   respond to mentions of users that are AFK.
-2. Make sure the bot has permissions to manage the nickname of other members on your server.
+1. Make sure the bot has the "View Channel" and "Send Messages" permissions in every channel in which it should respond to
+   mentions of members who are AFK.
+2. Give the bot the "Manage Nicknames" permission and place its role above the roles of the members it should rename.
 3. Enable the module - users can now start AFK sessions.
 4. Optionally, [customize the notification messages](#configuration).
 
@@ -41,6 +45,9 @@ will end and the bot won't comment on new pings of the user.
 When the AFK session ends, the `[AFK]` prefix is removed and the nickname re-renders against the user's current
 state - so if their roles changed or their activity streak advanced during the AFK session, the resulting nickname
 reflects the new state instead of restoring a stale snapshot.
+
+Messages that start with your bot's prefix (`!` by default) are ignored: they neither end an AFK session nor trigger an
+AFK notice.
 
 ## Commands {#commands}
 
@@ -64,9 +71,25 @@ the [module configuration file](https://scnx.app/glink?page=bot/configuration?qu
 | User is AFK without reason       | This message will get sent if a member gets mentioned who is currently AFK, but hasn't specified a reason for their absence when starting their AFK session.                              |
 | AFK Session ended automatically  | This message will get sent if a member who is currently AFK and hasn't disabled the automatic ending of their AFK session sends a message on the server. This will end their AFK session. |
 
+## Example setup {#example}
+
+No settings are needed. A typical session:
+
+| What happens                  | Result                                      |
+| ----------------------------- | ------------------------------------------- |
+| `/afk start reason:Exam week` | Starts AFK and adds `[AFK]` to the nickname |
+| Someone pings you             | The bot tells them you are AFK and why      |
+| You send a message            | AFK ends and the prefix is removed          |
+
+## What can it not do? {#limits}
+
+- It cannot stop pings. To punish pings on certain members, use [Ping Protection](/docs/custom-bot/modules/moderation/ping-protection).
+- It does not collect the messages you missed.
+- It does not work in direct messages.
+
 ## Troubleshooting {#troubleshooting}
 
-- If the bot isn't changing your nickname, please make sure you not the owner of the Discord server. The bot can't edit
+- If the bot isn't changing your nickname, please make sure you are not the owner of the Discord server. The bot can't edit
   the nickname of the server owner, even if the bot has a role higher than the owner. This is a limitation from Discord.
 - If the bot isn't sending the AFK message, please make sure that the user has started an AFK session correctly and the
   session hasn't ended yet.

@@ -15,6 +15,10 @@ Die Verwendung dieses Moduls, um Nutzer für das Einladen anderer Nutzer zu belo
 Verstöße werden dazu führen, dass dein Server und Account von SCNX gesperrt werden. Missbrauch kannst du an [abuse@scnx.xyz](mailto:abuse@scnx.xyz) melden.
 :::
 
+## Wofür ist das gut? {#use-case}
+
+Ein neuer Account postet Scam-Links, und du willst wissen, über wessen Einladung er kam, um sie zu widerrufen, bevor weitere folgen.
+
 ## Funktionen {#features}
 
 - Verfolge die Beitritte neuer Nutzer, wer sie eingeladen hat und entferne bei Bedarf die Einladung mit nur einem Klick auf den Knopf unter der Nachricht.
@@ -28,17 +32,17 @@ Verstöße werden dazu führen, dass dein Server und Account von SCNX gesperrt w
 
 ## Einrichtung {#setup}
 
-- Stelle sicher, dass der Bot auf deinem Server die Berechtigung "Einladungen verwalten" besitzt.
+- Gib deinem Bot die Berechtigung "Server verwalten". Nur damit darf er laut Discord die Einladungen des Servers lesen.
 - Aktiviere das Modul, um Einladungen zu verfolgen - möglicherweise musst du deinen Bot anschließend einmal neustarten.
-- Lege die [Berechtigungen](/de/docs/custom-bot/slash-commands) für den [`/trace-invites`](#commands)-Befehl fest, um diesen vor unberechtigtem Zugriff zu schützen.
-- Um neue Beitritte zu verfolgen, lege einen Log-Kanal in deiner [Konfiguration](#configuration) fest - stelle sicher, dass der Bot in diesem Kanal die Berechtigung "Nachrichten senden" besitzt. Beachte, dass jeder Nutzer, welcher auf deinem Server die Berechtigung "Einladungen verwalten" besitzt, in der Lage ist, Einladungen mit einem Klick auf den Button unter der Log-Nachricht zu entfernen.
+- Standardmäßig dürfen nur Mitglieder mit der Berechtigung "Mitglieder moderieren" [`/trace-invites`](#commands) nutzen. Ändern kannst du das in den [Befehlsberechtigungen](/de/docs/custom-bot/slash-commands). Wer den Befehl nutzen darf, kann auch mit dessen Knopf alle Einladungen eines Nutzers widerrufen.
+- Um Beitritte und Austritte zu protokollieren, lege einen Log-Kanal in deiner [Konfiguration](#configuration) fest. Der Bot braucht dort "Kanal ansehen", "Nachrichten senden" und "Links einbetten". Mitglieder mit der Berechtigung "Server verwalten" können eine Einladung mit dem Knopf "Diesen Invite entfernen" unter der Beitrittsmeldung entfernen.
 
 ## Verwendung {#usage}
 
 - Wenn [konfiguriert](#configuration), wird der Bot im Log-Kanal feststellen, wer den Nutzer eingeladen hat.
 - Der Bot wird automatisch Einladungsdaten über jeden beigetretenen Nutzern speichern.
 - Um dir die Einladungs-Aktivitäten (von welchem Nutzer eingeladen, welche Nutzer eingeladen, wie viele Einladungen erstellt, ...) anzusehen, führe den Befehl [`/trace-invites`](#commands) aus.
-- Um alle Einladungen eines Nutzers zu entfernen, führe den Befehl [`/trace-invites`](#commands) aus und klicke auf den Knopf "Alle Einladungen dieses Nutzers entfernen" unter der Nachricht.
+- Um alle Einladungen eines Nutzers zu entfernen, führe den Befehl [`/trace-invites`](#commands) aus und klicke auf den Knopf "Alle Einladungen dieses Nutzers entfernen" unter der Antwort.
 - Wenn dieses Modul aktiviert ist, werden andere Module (wie [Info-Befehle](/de/docs/custom-bot/modules/moderation/info-commands) und [Moderation & Sicherheit](/de/docs/custom-bot/modules/moderation)) automatisch Daten über erfasste Einladungen nutzen, um ihre Funktionalität zu verbessern.
 
 ## Befehle {#commands}
@@ -61,16 +65,31 @@ Die folgenden Aktionen sind auch verfügbar, indem du mit der rechten Maustaste 
 
 Nutze diese Konfiguration, um einen Log-Kanal festzulegen - [öffne die Seite in deinem Dashboard](https://scnx.app/de/glink?page=bot/configuration?query=invit%26file=invite-tracking|config).
 
-| Feld      | Beschreibung                                                                                                                                                                                                                                                                                                                                 |
-| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Log-Kanal | Lege hier deinen Log-Kanal fest. Jedes Mal, wenn ein neuer Nutzer deinem Server beitritt, wird der Bot eine Nachricht in den Kanal senden. Unter der Nachricht befindet sich zudem ein Knopf, mit welchem du die Einladung entfernen kannst (kann von jedem Nutzer ausgeführt werden, der die Berechtigung "Einladungen verwalten" besitzt). |
+| Feld             | Beschreibung                                                                                                                                                                                                                |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Invite-Log-Kanal | In diesem Kanal protokolliert der Bot, über welche Einladung ein Mitglied beigetreten ist, und wenn jemand geht. Beitrittsmeldungen haben einen Knopf zum Widerrufen der Einladung (für Mitglieder mit "Server verwalten"). |
+
+## Beispiel-Einrichtung {#example}
+
+Ein Beitritts-Log für dein Team:
+
+| Einstellung      | Wert                            |
+| ---------------- | ------------------------------- |
+| Invite-Log-Kanal | Ein privater Kanal `#beitritte` |
+
+Jeder Beitritt zeigt, wer eingeladen hat und mit welchem Invite. Zusammen mit dem [Join Gate](/de/docs/custom-bot/modules/moderation/#join-gate) stoppst du verdächtige Accounts automatisch.
+
+## Was kann das Modul nicht? {#limits}
+
+- Es gibt keine Einladungs-Rangliste und keine Belohnungen oder Rollen für Einladungen.
+- Für Beitritte von vor dem Aktivieren gibt es keine Invite-Daten.
 
 ## Fehlerbehebung {#troubleshooting}
 
 Wenn Fehler mit dem Modul auftreten, stelle sicher, dass:
 
-- der Bot auf deinem Server die Berechtigung "Einladungen verwalten" besitzt.
-- du deinen Bot nach Aktivierung des Moduls und/oder der Berechtigung "Einladungen verwalten" neugestartet hast.
+- der Bot auf deinem Server die Berechtigung "Server verwalten" besitzt.
+- du deinen Bot nach Aktivierung des Moduls und/oder der Berechtigung "Server verwalten" neu gestartet hast.
 - der Bot die Berechtigungen "Nachrichten senden" und "Links einbetten" im [konfigurierten](#configuration) Log-Kanal besitzt.
 - du keine Informationen über einen Nutzer mit nicht verfolgter Einladung anforderst - der Bot ist nur in der Lage Daten eines Nutzers zu speichern, nachdem das Modul aktiviert wurde.
 

@@ -22,7 +22,7 @@ The setup is really simple - just enable the module in [your SCNX dashboard](htt
 
 ## Usage {#usage}
 
-To start an Uno game, run the slash command `/uno` - other players can then join using the "Join game" button. After 90 seconds or after the user running the command clicked the "Start game" button, the game starts.
+To start an Uno game, run the slash command `/uno` - other players can then join using the "Join game" button. The game starts after 3 minutes, or as soon as the user who ran the command clicks "Start game now". At least two players are needed.
 
 :::tip Game thread
 It is best to create a thread for game discussion so the channel does not get too cluttered with game related messages.
@@ -30,7 +30,7 @@ It is best to create a thread for game discussion so the channel does not get to
 
 Inactive players are warned after it being their turn for 60 seconds and kicked out of the game after an additional 60 seconds.
 
-The game itself has no time limit.
+A game can run for up to 30 minutes. After that, the buttons stop working.
 
 ### How to play {#how-to-play}
 

@@ -45,10 +45,37 @@ Einfach zu bedienendes Level-System mit vielen Anpassungsmöglichkeiten!
   zusätzliche Einrichtung erfordern, aber du musst sie nicht konfigurieren, um das Modul zu verwenden.
 - Du kannst auch Nachrichten anpassen und andere Optionen in deiner [Konfiguration](#configuration) einstellen.
 
+## Beispiel: Level-System mit Rollen für einen Gaming-Server {#example}
+
+Chat und Sprachkanäle sollen zählen, Spam-Kanäle nicht, und Mitglieder sollen sich Rollen verdienen:
+
+| Einstellung | Wert | Wirkung |
+| --- | --- | --- |
+| Für Nachrichten mindestens / maximal gegebenes XP | `25` / `65` | Jede gezählte Nachricht gibt zufällig so viel XP. |
+| Cooldown | `60000` | Höchstens eine Nachricht pro Minute zählt (Wert in Millisekunden). |
+| Pro Sprachminute vergebenes XP | `0.5` | 30 XP pro Stunde im Sprachkanal. |
+| Level-Belohnung-Rollen | `5` → @Mitglied, `20` → @Veteran | Rollen ab Level 5 und 20. |
+| Nur die höchste Level-Rolle behalten | an | @Veteran ersetzt @Mitglied. |
+| Kanäle ohne XP | #bot-befehle | Dort gibt es kein XP. |
+| Level-Up-Kanal | #level-ups | Level-Up-Nachrichten stören den Chat nicht. |
+
+Die Rollen aus "Level-Belohnung-Rollen" kannst du überall nutzen, wo Discord Rollen kennt: Gib @Veteran Zugang zu einem Kanal oder verlange die Rolle bei einem [Gewinnspiel](/docs/custom-bot/modules/community/giveaways#example).
+
+## Was arbeitet mit dem Level-System zusammen? {#interplay}
+
+- **Gewinnspiele:** `/gmanage start` kennt keine Level-Bedingung. Verlange stattdessen eine Level-Belohnungsrolle.
+- **[Live-Nachrichten](/docs/custom-bot/modules/community/live-messages):** Eine sich selbst aktualisierende Nachricht kann das höchste Level und die Zahl der Mitglieder mit XP zeigen.
+- **Info-Befehle:** Die Nutzerinformationen des Bots enthalten Level und XP.
+- **[Custom Commands](/docs/custom-commands/bot-modules):** Flows können auf Level-Ups reagieren und XP vergeben oder ändern, zum Beispiel XP für eine Vorstellung im Vorstellungskanal.
+- **[Weekly Activity](/docs/custom-bot/modules/community/weekly-activity):** Level summieren sich nur über die Zeit. Für eine Wochen-Rangliste nimm Weekly Activity dazu.
+- **[Wirtschaftssystem](/docs/custom-bot/modules/community/economy-system):** Zwischen XP und Geld gibt es keine eingebaute Verbindung. Ein Flow kann eine herstellen.
+
 ## Verwendung {#usage}
 
 - Nach dem [Einrichten des Moduls](#setup) erhalten Nutzer XP für das Senden von Nachrichten und für das Verbringen von
   Zeit in Sprachkanälen.
+- Für Nachrichten-XP gibt es eine Abklingzeit (standardmäßig 1500 ms), Nachrichten von Bots zählen nicht. Standardmäßig
+  bringt eine Nachricht zwischen 25 und 65 XP und eine Minute im Sprachkanal 0,5 XP.
 - Sobald ein Nutzer einen Schwellenwert erreicht, der auf deiner [anpassbaren Levelkurve](#level-curves) basiert, steigt
   er zum nächsten Level auf. Du kannst Belohnungen, wie Rollen, für das Erreichen bestimmter
   Level [konfigurieren](#configuration).
@@ -68,7 +95,7 @@ eine Webseite besuchen müssen, um die besten Nutzer auf deinem Server zu sehen.
 anzeigen" klicken, um ihr eigenes Level anzuzeigen, anstatt den Befehl [`/profile`](#commands) auszuführen. Die Antwort
 ist nur für den Nutzer selbst sichtbar.
 
-Um die Live-Rangliste zu aktivieren, setze den "Live-Ranglisten-Kanal" in deiner [Konfiguration](#configuration) auf
+Um die Live-Rangliste zu aktivieren, setze den "Live Ranglisten-Kanal" in deiner [Konfiguration](#configuration) auf
 einen beliebigen Kanal auf deinem Server, auf dem der Bot die Berechtigungen "Nachrichten senden", "
 Nachrichtenverlauf anzeigen" und "Kanal anzeigen" hat. Für die besten Ergebnisse richte deinen Kanal so ein, dass Nutzer
 keine Nachrichten in diesen Kanal senden können. Sobald
@@ -102,7 +129,7 @@ Levelaufstiegsnachrichten einzigartig sind und sich nicht wiederholen. Wenn für
 keine zufälligen Nachrichten verfügbar sind, greift der Bot auf die Konfiguration in deiner
 Nachrichtenkonfigurationsdatei zurück.
 
-Zusätzlich zu den [globalen Parametern](/docs/custom-bot/global-parameters) sowie `%level%` / `%role%` unterstützen Levelaufstiegsnachrichten (sowohl die Kanal-Nachricht als auch die Rollen-Reward-Variante, inklusive zufälliger und ausgewählter Levelaufstiegsnachrichten) folgende Platzhalter:
+Zusätzlich zu den [globalen Parametern](/docs/custom-bot/global-parameters) sowie `%newLevel%` / `%role%` unterstützen Levelaufstiegsnachrichten (sowohl die Kanal-Nachricht als auch die Rollen-Reward-Variante, inklusive zufälliger und ausgewählter Levelaufstiegsnachrichten) folgende Platzhalter:
 
 | Platzhalter        | Wert                                                                                               |
 | ------------------ | -------------------------------------------------------------------------------------------------- |
@@ -137,7 +164,7 @@ benötigt. [XP für Sprachkanäle](#voice-xp) werden nicht berücksichtigt.
 
 Für jede Minute, die ein Nutzer mit anderen Mitgliedern in einem Sprachkanal verbringt, erhält er
 eine [konfigurierbare](#configuration) Menge an XP.
-Es werden keine XP vergeben, wenn er allein in seinem Kanal ist oder stummgeschaltet oder taubgeschaltet ist. Zahlen
+Keine XP gibt es, wenn er allein in seinem Kanal ist (Bots zählen nicht), stumm oder taub geschaltet ist oder in einem Stage-Kanal sitzt. Zahlen
 werden gerundet und XP werden alle 15
 Minuten oder beim Verlassen des Kanals vergeben. Dies motiviert deine Mitglieder, in Sprachkanälen aktiv und engagiert
 zu sein, und beugt Missbrauch des Systems vor.
@@ -156,44 +183,33 @@ Wir liefern drei verschiedene Levelkurven im Bot mit, aber du kannst auch [deine
 
 Die folgenden Levelformeln sind verfügbar:
 
-- **Einfache Lineare** Kurve (standardmäßig ausgewählt): Dies ist für die meisten Server die beste Option. Diese
-  Levelkurve wurde sorgfältig ausgewählt, um den Bedürfnissen der meisten Server gerecht zu werden. Sie ist so
-  konzipiert, dass sie einen einfachen Einstieg in das Level-System ermöglicht und es dennoch schwierig macht, höhere
-  Level zu erreichen.\
-  Die verwendete Formel lautet $f(x) = 750x + ((x-1) * 500)$ (wobei $x$ das zu berechnende Level ist) mit $f(x) = O(x)$
-  (was bedeutet, dass die Levelkurve linear wächst).
-- **Standard Lineare** Kurve: Dies ist eine vereinfachte Version der Einfachen Linearen Kurve und war der alte
-  Standardwert, wird aber nicht mehr standardmäßig verwendet. Sie ermöglicht ein leichteres Leveln und kann für kleinere
-  Server verwendet werden.\
-  Die Formel lautet $f(x) = 750x$ (wobei $x$ das zu berechnende Level ist) mit $f(x) = O(x)$
-  (was bedeutet, dass die Levelkurve linear wächst).
-- **Exponentielle** Kurve: Diese Levelkurve ermöglicht Nutzern einen sehr einfachen Start, wird aber nach Level 14 sehr
-  schwierig und praktisch unmöglich.\
-  Die Formel lautet $f(x) = 350 * (x-1)^2$ (wobei $x$ das zu berechnende Level ist) mit $f(x) = O(x^2)$ (was bedeutet,
-  dass die Funktion quadratisch skaliert).
+- **Standardmäßige Linearfunktion** (standardmäßig ausgewählt): Jedes Level kostet gleich viel zusätzliches XP. Sie
+  ist die leichtere der beiden linearen Kurven und für die meisten Server ein guter Start.\
+  Die Formel lautet $f(x) = 750x$ (wobei $x$ das zu berechnende Level ist), die Kurve wächst also linear.
+- **Einfache Linearfunktion**: Trotz ihres Namens braucht diese Kurve ab Level 2 **mehr** XP als die standardmäßige
+  Linearfunktion. Sie wächst ebenfalls linear, aber jedes Level kostet $1250$ XP statt $750$.\
+  Die Formel lautet $f(x) = 750x + ((x-1) * 500)$.
+- **Potenzfunktion**: Mit dieser Kurve ist der Einstieg sehr leicht, höhere Level werden aber deutlich schwerer.\
+  Die Formel lautet $f(x) = 350 * (x-1)^2$ (wobei $x$ das zu berechnende Level ist), die Kurve wächst also quadratisch.
 - **Eigene Formel**: Du kannst eine beliebige mathematische Formel eingeben, um eine vollständige Anpassbarkeit zu
   ermöglichen. Weitere Informationen findest du im Abschnitt [eigene Levelkurve](#custom-level-curve).
 
 Wenn du dich fragst, was die Formeln bedeuten oder deine eigene entwerfen möchtest, findest du weitere Details im
 Abschnitt [eigene Levelkurve](#custom-level-curve).
 
-Obwohl die Wahl einer Levelkurve schwierig erscheinen mag,
-ist es normalerweise die beste Option, unsere **Einfache Lineare** Kurve zu verwenden, da sie sorgfältig kalibriert
-wurde, um für die meisten Server zu passen.
-Wenn du dann feststellst, dass es zu einfach ist, wechsle zur **Exponentiellen** Kurve. Wenn es für deine Nutzer zu
-schwer ist, solltest du in Erwägung ziehen, zur **Einfachen Linearen** Kurve zu wechseln. Du kannst auch immer deine
-aktuelle Kurve beibehalten und stattdessen
-die [XP-Mengen](#configuration) anpassen. Probiere verschiedene Konfigurationen und Levelkurven in
-unserem [Level-Simulator](#level-simulator) aus.
+Die Wahl der Levelkurve muss nicht schwer sein: Mit der **standardmäßigen Linearfunktion** fährst du auf den meisten
+Servern gut. Geht das Leveln zu schnell, wechsle zur **einfachen Linearfunktion** oder zur **Potenzfunktion**. Du kannst
+auch bei deiner Kurve bleiben und stattdessen die [XP-Mengen](#configuration) anpassen. Probiere verschiedene
+Einstellungen in unserem [Level-Simulator](#level-simulator) aus.
 
 Hier siehst du die Levelkurven im Vergleich:
 
-![Levelkurven gezeichnet mit Geogebra. In Rot siehst du die Exponentielle Kurve. In Grün findest du die Einfache Lineare Kurve. Die Standard Lineare Kurve ist blau dargestellt.](@site/docs/assets/custom-bot/modules/levels/level-curves.png)
+![Levelkurven gezeichnet mit Geogebra. In Rot siehst du die Potenzfunktion, in Blau die einfache Linearfunktion und in Grün die standardmäßige Linearfunktion.](@site/docs/assets/custom-bot/modules/levels/level-curves.png)
 
-> **Vergleich der Levelkurven**: In Rot siehst du die Exponentielle Kurve. In Grün findest du die Einfache Lineare
-> Kurve. Die Standard Lineare Kurve ist blau dargestellt. Du kannst dies auch
-> [in Geogebra öffnen](https://www.geogebra.org/calculator/bwgc6dvp), wo du mehr herumspielen und
-> [deine eigene Levelkurve](#custom-level-curve) zum Vergleich rendern kannst.
+> **Vergleich der Levelkurven**: Rot ist die Potenzfunktion, Blau die einfache Linearfunktion und Grün die
+> standardmäßige Linearfunktion. Du kannst den Vergleich auch
+> [in Geogebra öffnen](https://www.geogebra.org/calculator/bwgc6dvp) und dort
+> [deine eigene Levelkurve](#custom-level-curve) daneben zeichnen.
 
 ### Eigene Levelkurve {#custom-level-curve}
 
@@ -210,8 +226,8 @@ die Variable $x$ (und keine anderen Variablen) verwenden, die das zu berechnende
 Formel sollte
 die erforderliche XP sein, um dieses Level x (deine Variable) zu erreichen.
 
-Beispiele für gültige eigene Levelkurven: `x*750+((x-1)*500)` (unsere Standard-Levelkurve), `350 * (x-1)^2` (unsere
-exponentielle Kurve).
+Beispiele für gültige eigene Levelkurven: `x*750` (unsere standardmäßige Linearfunktion), `x*750+((x-1)*500)` (unsere
+einfache Linearfunktion), `350 * (x-1)^2` (unsere Potenzfunktion).
 
 ### Levelbelohnungen {#level-rewards}
 
@@ -225,14 +241,13 @@ Um diese Funktion zu nutzen, erstelle zuerst die Rollen, die du vergeben möchte
 erreichen. Danach
 [passe deine Konfiguration](#configuration) mit diesen Rollen wie unten beschrieben an.
 
-Gib im ersten Feld der Konfigurationsoption "Levelbelohnungen" das Level ein, bei dem der Nutzer die
+Gib im ersten Feld der Konfigurationsoption "Level-Belohnung-Rollen" das Level ein, bei dem der Nutzer die
 Rolle erhalten soll. Wähle im zweiten Feld die Rolle aus, die dem Nutzer gewährt werden soll:
 
 ![Screenshot der SCNX Dashboard Levelbelohnungskonfiguration](@site/docs/assets/custom-bot/modules/levels/level-rewards-de.png)
 
 Standardmäßig "stapeln" sich Levelrollen, was bedeutet, dass ein Nutzer mehrere Levelrollen haben kann. Um dieses
-Verhalten zu deaktivieren und zu erzwingen, dass ein Nutzer jeweils nur eine Levelrolle haben kann, aktiviere die
-Konfigurationsoption "name" in
+Verhalten zu deaktivieren und zu erzwingen, dass ein Nutzer jeweils nur eine Levelrolle haben kann, aktiviere "Nur die höchste Level-Rolle behalten" in
 deiner [Konfiguration](#configuration).
 
 ### Multiplikator-Kanäle und -Rollen {#multiplicators}
@@ -243,12 +258,11 @@ Kanals erhöhen, in dem du die Aktivität steigern möchtest.
 
 Die Menge der für jede Nachricht vergebenen XP wird nach folgender Formel berechnet (wobei `XPAmount` zufällig
 basierend auf deinen [Konfigurationswerten](#configuration) ausgewählt wird):\
-`XP = XPAmount * Kanalmultiplikator * RollenMultiplikator`, gerundet auf die nächste ganze Zahl.\
+`XP = XPAmount * Kanalmultiplikator * RollenMultiplikator`\
 Das bedeutet, dass Nachrichten ohne Multiplikatoren nur die `XPAmount` XP erhalten, da sowohl der
 `Kanalmultiplikator` als auch der `RollenMultiplikator` 1 sind.
 
-Um Rollenmultiplikatoren zu konfigurieren, öffne deine [Konfiguration](#configuration) und füge ein Element zum Feld "
-XP-Multiplikationsrollen"
+Um Rollenmultiplikatoren zu konfigurieren, öffne deine [Konfiguration](#configuration) und füge ein Element zum Feld "XP-Multiplikator Rollen"
 hinzu. Wähle dort im ersten Feld die Rolle aus, der du einen Multiplikator zuweisen möchtest, und gib im
 zweiten Feld den Multiplikatorfaktor ein. Wenn ein Nutzer eine der konfigurierten Rollen hat, erhöht sich sein
 `RollenMultiplikator`-Faktor.
@@ -260,7 +274,7 @@ Die Rollenmultiplikatoren eines bestimmten Nutzers können mit dem Befehl [`/pro
 
 Zusätzlich zum Rollenmultiplikator kannst du auch einen Kanalmultiplikator konfigurieren. Öffne
 dazu deine [Konfiguration](#configuration) und füge
-ein Element zum Feld "XP-Multiplikationskanäle" hinzu.
+ein Element zum Feld "XP-Multiplikator Kanäle" hinzu.
 Wähle dort im ersten Feld den Kanal aus, dem du einen Multiplikator zuweisen möchtest, und gib im
 zweiten Feld den Multiplikatorfaktor ein. Wenn ein Nutzer eine Nachricht in einem Kanal mit einem konfigurierten
 Multiplikationsfaktor
@@ -277,8 +291,7 @@ sendet, wird der `Kanalmultiplikator`-Faktor auf den konfigurierten Faktor geset
 > **Beispiel 3**: Ein dritter Nutzer hat eine Rolle, die mit dem Faktor $1,5$ konfiguriert wurde. Ein Kanalmultiplikator
 > von $1,9$
 > gilt. Sein XP-Wert für diese Nachricht beträgt 50,
-> aber aufgrund des Rollenfaktors $1,5$ und des Kanalfaktors $1,9$ werden $143$ ($50 * 1,5 * 1,9 = 142,5$, gerundet
-> auf $143$) XP vergeben.
+> aber aufgrund des Rollenfaktors $1,5$ und des Kanalfaktors $1,9$ werden $142,5$ XP ($= 50 * 1,5 * 1,9$) vergeben.
 
 Du kannst jede gewünschte Kommazahl eingeben, aber wie du an diesen Beispielen sehen kannst, erzielen Werte zwischen $1$
 und $2$ die besten Ergebnisse, da diese die XP-Menge im Vergleich zu Zahlen über $2$ nicht drastisch erhöhen. Eine
@@ -320,7 +333,7 @@ Gut zu wissen:
 - Die XP fallen nie unter das konfigurierte „Niedrigstes Level". Dabei wird das angezeigte Level verwendet, die Option
   „Von Level 0 starten?" wird also berücksichtigt.
 - Mitglieder mit einer der „Vom Verfall ausgenommenen Rollen" verlieren nie XP. Das Gleiche gilt für Mitglieder mit einer
-  der „Ausgeschlossenen Rollen" aus deiner [Konfiguration](#configuration-config).
+  der „Rollen, die kein XP sammeln" aus deiner [Konfiguration](#configuration-config).
 - [Levelbelohnungsrollen](#level-rewards) werden nach dem Verfall automatisch angepasst, sodass Mitglieder Rollen von
   Leveln verlieren, die sie nicht mehr haben.
 - Mitglieder werden nicht benachrichtigt, wenn sie XP verlieren, und Mitglieder, die deinen Server verlassen haben,
@@ -333,21 +346,12 @@ Gut zu wissen:
 
 ### Verwalten von Nutzer-XP und -Leveln auf deinem Server {#manage-levels}
 
-:::info Bevor du dies tun kannst
-Diese Befehle sind nur auf deinem Server verfügbar, wenn du die Option "Cheats"
-[in deiner Konfiguration](#configuration) aktivierst. Wir empfehlen, diese Option deaktiviert zu lassen, da dies ein
-faireres
-Level-System ohne Admin-Einmischung schafft.
-:::
+- `/manage-levels reset-xp` setzt die XP eines Nutzers oder des ganzen Servers zurück. Der Befehl ist immer verfügbar.
+- Ist die Option "Cheats" [in deiner Konfiguration](#configuration) aktiviert, kannst du mit `/manage-levels edit-level`
+  das Level eines Nutzers erhöhen, senken oder festlegen. `/manage-levels edit-xp` macht dasselbe für XP. Wir empfehlen,
+  die Option deaktiviert zu lassen, damit dein Level-System ohne Admin-Eingriffe fair bleibt.
 
-- Administratoren auf deinem Server können die XP eines bestimmten Nutzers oder des gesamten Servers mit dem [
-  `/manage-levels reset-xp`](#commands) Befehl zurücksetzen.
-- Administratoren auf deinem Server können das Level eines beliebigen Nutzers manuell hinzufügen, entfernen oder
-  festlegen, indem sie den [
-  `/manage-levels edit-level`](#commands) Befehl verwenden.
-- Administratoren auf deinen Servern können die XP eines beliebigen Nutzers manuell hinzufügen, entfernen oder
-  festlegen, indem sie
-  den [`/manage-levels edit-xp`](#commands) Befehl verwenden.
+Wer die Befehle nutzen darf, steht bei den [Administratorbefehlen](#commands-administrator).
 
 Wir empfehlen, die Einmischung in das Level-System auf ein Minimum zu beschränken. Wenn Nutzer Diskrepanzen bei den
 XP-Werten von
@@ -370,15 +374,15 @@ Diese Befehle können von Nutzern auf deinem Server verwendet werden.
 | ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `/profile `                               | Zeige dein Profil an, einschließlich deiner XP, Level, Rollenmultiplikatoren (falls vorhanden) sowie deiner heutigen Nachrichten- und Voice-Zeit.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | `/profile [user:<Nutzer>]`                | Zeige das Profil eines Nutzers an, einschließlich seiner XP, Level, Rollenmultiplikatoren (falls vorhanden) sowie seiner heutigen Nachrichten- und Voice-Zeit.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `/leaderboard [sort-by:<Boolean>]`        | Zeige die Rangliste des Servers an, sortiert in Gruppen entweder nach XP oder Leveln, basierend auf entweder [deiner Konfiguration](#configuration) oder dem bereitgestellten `sort-by`-Parameter. Die Antwort ist ephemeral – nur der Nutzer, der den Befehl ausgeführt hat, sieht sie.                                                                                                                                                                                                                                                                                                                                                        |
-| `/calculate-level level:<Integer>`        | _Opt-in. Nur verfügbar, wenn „Befehl /calculate-level aktivieren" in der [Konfiguration](#configuration-config) aktiviert ist._ Zeigt die konfigurierte Levelformel, die für das angegebene Level erforderliche XP-Menge und die dafür benötigte Anzahl an Nachrichten (min/durchschn./max) an. Wenn [Voice-XP](#voice-xp) aktiviert sind, werden zusätzlich die benötigten Sprachkanal-Minuten ausgewiesen. Das eingegebene Level entspricht dem, was Nutzer in `/profile` sehen (berücksichtigt die Einstellung „Mit Level 0 starten?"). Werte oberhalb des konfigurierten Maximallevels werden abgelehnt, wenn die Begrenzung aktiviert ist. |
+| `/leaderboard [sort-by:<levels\|xp>]`        | Zeige die Rangliste des Servers an, sortiert in Gruppen entweder nach XP oder Leveln, basierend auf entweder [deiner Konfiguration](#configuration) oder dem bereitgestellten `sort-by`-Parameter. Die Antwort ist ephemeral – nur der Nutzer, der den Befehl ausgeführt hat, sieht sie.                                                                                                                                                                                                                                                                                                                                                        |
+| `/calculate-level level:<Integer>`        | _Opt-in. Nur verfügbar, wenn „/calculate-level-Befehl aktivieren" in der [Konfiguration](#configuration-config) aktiviert ist._ Zeigt die konfigurierte Levelformel, die für das angegebene Level erforderliche XP-Menge und die dafür benötigte Anzahl an Nachrichten (min/durchschn./max) an. Wenn [Voice-XP](#voice-xp) aktiviert sind, werden zusätzlich die benötigten Sprachkanal-Minuten ausgewiesen. Das eingegebene Level entspricht dem, was Nutzer in `/profile` sehen (berücksichtigt die Einstellung „Von Level 0 starten?"). Werte oberhalb des konfigurierten Maximallevels werden abgelehnt, wenn die Begrenzung aktiviert ist. |
 | `View Level Profile` (Nutzer-Kontextmenü) | Zeigt das Level und die XP eines Nutzers an. Funktioniert wie `/profile user:<User>`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 
 ### Administratorbefehle {#commands-administrator}
 
-Diese Befehle können nur von Administratoren auf deinem Server verwendet werden, wenn die "
-Cheats"-[Konfigurationsoption](#configuration)
-aktiviert ist.
+Standardmäßig sehen nur Mitglieder, die andere in den Timeout versetzen dürfen, den Befehl `/manage-levels`.
+`/manage-levels reset-xp` ist immer verfügbar, `edit-xp` und `edit-level` brauchen die
+[Konfigurationsoption](#configuration) "Cheats".
 
 | Befehl                                                         | Beschreibung                                                                                                                                                                               |
 | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -419,30 +423,30 @@ kannst [diese Datei in deinem Dashboard öffnen](https://scnx.app/de/glink?page=
 
 | Feld                                                           | Beschreibung                                                                                                                                                                                                                                                                                                                                                           |
 | -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Mindestens vergebene XP für Nachrichten                        | Diese Menge an XP wird mindestens für jede gesendete Nachricht vergeben.                                                                                                                                                                                                                                                                                               |
-| Höchstens vergebene XP für Nachrichten                         | Diese Menge an XP wird höchstens für jede gesendete Nachricht vergeben.                                                                                                                                                                                                                                                                                                |
-| XP pro Sprachkanal-Minute                                      | Wie viele XP Nutzer pro Minute erhalten, wenn sie sich mit anderen Mitgliedern in einem Sprachkanal befinden. Unterstützt Kommazahlen. Weitere Informationen im Abschnitt [XP für Sprachkanäle](#voice-xp).                                                                                                                                                            |
-| Abklingzeit                                                    | In Millisekunden, wie viel Abklingzeit zwischen jeder XP-Vergabe an Nutzer für das Senden von Nachrichten liegt. Dies ist nützlich, um zu vermeiden, dass Nutzer für Spam belohnt werden.                                                                                                                                                                              |
-| Art der Levelkurve                                             | Die Levelkurve, die für dein Level-System verwendet werden soll. Weitere Informationen im Abschnitt [Levelkurven](#level-curves).                                                                                                                                                                                                                                      |
-| eigene Levelformel (falls aktiviert)                           | Deine eigene Levelformel. Weitere Informationen im Abschnitt [eigene Levelkurve](#custom-level-curve).                                                                                                                                                                                                                                                                 |
-| Welche Levelaufstiegsnachrichten sollen gesendet werden?       | Wenn dies auf "all" gesetzt ist, werden alle [Levelnachrichten](#level-up-messages) gesendet. Wenn du dies auf die Option "only-role-rewards" setzt, werden Levelaufstiegsnachrichten nur gesendet, wenn ein Levelaufstieg eine [Levelbelohnung](#level-rewards) beinhaltet. Wenn du dies auf "none" setzt, werden überhaupt keine Levelaufstiegsnachrichten gesendet. |
-| Levelaufstiegskanal                                            | Standardmäßig werden Levelaufstiegsnachrichten in den Kanal gesendet, in dem der Nutzer den Levelaufstieg erreicht hat. Hier kannst du stattdessen einen Kanal auswählen, in den Levelaufstiegsnachrichten gesendet werden sollen.                                                                                                                                     |
-| Sortierkategorie der Rangliste                                 | Standardmäßig enthält der Befehl [`/leaderboard`](#commands) Nutzer, die nach Leveln kategorisiert sind. Wenn dies unerwünscht ist, wähle die XP-Option, damit die Befehlsausgabe stattdessen nach XP sortiert wird.                                                                                                                                                   |
-| Ausgeschlossene Kanäle                                         | Füge hier Kanäle oder Kategorien hinzu, die vom Leveln ausgeschlossen werden sollen. Nutzer können in diesen Kanälen oder Kategorien keine XP für gesendete Nachrichten verdienen.                                                                                                                                                                                     |
-| Level-Belohnungsrollen                                         | Konfiguriere hier Levelbelohnungen für bestimmte Level. Erstes Feld: Level, Zweites Feld: Rolle. Weitere Informationen im Abschnitt [Levelbelohnungen](#level-rewards).                                                                                                                                                                                                |
-| XP-Multiplikationsrollen                                       | Ermöglicht es dir, Rollen zu konfigurieren, die einen höheren Multiplikationsfaktor als normal haben (Standardwert ist 1). Erfahre mehr im Abschnitt [Multiplikator-Kanäle und -Rollen](#multiplicators).                                                                                                                                                              |
-| XP-Multiplikationskanäle                                       | Ermöglicht es dir, Kanäle zu konfigurieren, die einen höheren Multiplikationsfaktor als normal haben (Standardwert ist 1). Erfahre mehr im Abschnitt [Multiplikator-Kanäle und -Rollen](#multiplicators).                                                                                                                                                              |
-| Nur höchste Levelrolle behalten                                | Wenn aktiviert, werden alle vorherigen Levelrollen eines Nutzers entfernt, wenn er ein neues Level erreicht.                                                                                                                                                                                                                                                           |
-| Level bei Austritt zurücksetzen                                | Wenn aktiviert, werden alle Level und die XP eines Nutzers gelöscht, wenn er deinen Server verlässt.                                                                                                                                                                                                                                                                   |
+| Für Nachrichten mindestens gegebenes XP | Diese Menge an XP wird mindestens für jede gesendete Nachricht vergeben. Standard: 25. |
+| Für Nachrichten maximal gegebenes XP | Diese Menge an XP wird höchstens für jede gesendete Nachricht vergeben. Standard: 65. |
+| Pro Sprachminute vergebenes XP | Wie viele XP Nutzer pro Minute erhalten, wenn sie sich mit anderen Mitgliedern in einem Sprachkanal befinden. Unterstützt Kommazahlen. Weitere Informationen im Abschnitt [XP für Sprachkanäle](#voice-xp). |
+| Cooldown | Wie viele Millisekunden vergehen müssen, bevor ein Nutzer für die nächste Nachricht wieder XP bekommt. So wird Spam nicht belohnt. Standard: 1500. |
+| Art der Levelingkurve | Die Levelkurve, die für dein Level-System verwendet werden soll. Weitere Informationen im Abschnitt [Levelkurven](#level-curves). |
+| Eigene Levelformel (wenn aktiviert) | Deine eigene Levelformel. Weitere Informationen im Abschnitt [eigene Levelkurve](#custom-level-curve). |
+| Welche Level-Up-Nachrichten sollen gesendet werden? | Wenn dies auf "all" gesetzt ist, werden alle [Levelnachrichten](#level-up-messages) gesendet. Wenn du dies auf die Option "only-role-rewards" setzt, werden Levelaufstiegsnachrichten nur gesendet, wenn ein Levelaufstieg eine [Levelbelohnung](#level-rewards) beinhaltet. Wenn du dies auf "none" setzt, werden überhaupt keine Levelaufstiegsnachrichten gesendet. |
+| Level-Up-Kanal | Standardmäßig werden Levelaufstiegsnachrichten in den Kanal gesendet, in dem der Nutzer den Levelaufstieg erreicht hat. Hier kannst du stattdessen einen Kanal auswählen, in den Levelaufstiegsnachrichten gesendet werden sollen. |
+| Ranglisten-Sortierung | Standardmäßig enthält der Befehl [`/leaderboard`](#commands) Nutzer, die nach Leveln kategorisiert sind. Wenn dies unerwünscht ist, wähle die XP-Option, damit die Befehlsausgabe stattdessen nach XP sortiert wird. |
+| Kanäle ohne XP | Füge hier Kanäle oder Kategorien hinzu, die vom Leveln ausgeschlossen werden sollen. Nutzer können in diesen Kanälen oder Kategorien keine XP für gesendete Nachrichten verdienen. |
+| Level-Belohnung-Rollen | Konfiguriere hier Levelbelohnungen für bestimmte Level. Erstes Feld: Level, Zweites Feld: Rolle. Weitere Informationen im Abschnitt [Levelbelohnungen](#level-rewards). |
+| XP-Multiplikator Rollen | Ermöglicht es dir, Rollen zu konfigurieren, die einen höheren Multiplikationsfaktor als normal haben (Standardwert ist 1). Erfahre mehr im Abschnitt [Multiplikator-Kanäle und -Rollen](#multiplicators). |
+| XP-Multiplikator Kanäle | Ermöglicht es dir, Kanäle zu konfigurieren, die einen höheren Multiplikationsfaktor als normal haben (Standardwert ist 1). Erfahre mehr im Abschnitt [Multiplikator-Kanäle und -Rollen](#multiplicators). |
+| Nur die höchste Level-Rolle behalten | Wenn aktiviert, werden alle vorherigen Levelrollen eines Nutzers entfernt, wenn er ein neues Level erreicht. |
+| Level beim Verlassen zurücksetzen                                | Wenn aktiviert, werden alle Level und die XP eines Nutzers gelöscht, wenn er deinen Server verlässt.                                                                                                                                                                                                                                                                   |
 | Zufällige Nachrichten                                          | Wenn aktiviert, werden zufällige Levelnachrichten anstelle der standardmäßig konfigurierten Levelnachricht verwendet. Erfahre mehr im Abschnitt [Levelaufstiegsnachrichten](#level-up-messages).                                                                                                                                                                       |
-| Live-Rangliste                                                 | Wenn festgelegt, sendet der Bot eine [Live-Rangliste](#live-leaderboard) in diesen Kanal.                                                                                                                                                                                                                                                                              |
-| Maximale Anzahl der in der Live-Rangliste angezeigten Nutzer   | Dies ist die maximale Anzahl der Nutzer, die im Live-Ranglisten-Kanal angezeigt werden. /leaderboard zeigt weiterhin die vollständige Rangliste an.<br/>_Es können Werte kleiner oder gleich 25 eingegeben werden._                                                                                                                                                    |
-| Mit Level 0 starten?                                           | Standardmäßig starten Nutzer mit Level 1. Wenn du diese Option aktivierst, starten alle Nutzer mit Level Null. Dies ist nur eine kosmetische Einstellung und kann daher rückwirkend angewendet werden. [Levelformeln](#level-curves) verwenden weiterhin das Level-System ab Eins beginnend, dies wird den Nutzern jedoch nicht angezeigt.                             |
-| Nutzernamen statt Erwähnungen in der Live-Rangliste verwenden? | Wenn aktiviert, verwendet der Bot den Tag der Nutzer im Ranglisten-Kanal-Embed anstelle ihrer Erwähnung.                                                                                                                                                                                                                                                               |
-| Ausgeschlossene Rollen                                         | Rollen, die vom Leveln ausgeschlossen sind. Nutzer mit einer dieser Rollen erhalten keine XP für gesendete Nachrichten.                                                                                                                                                                                                                                                |
-| Maximallevel aktivieren?                                       | Wenn aktiviert, steigen Nutzer nach Erreichen des konfigurierten Maximallevels nicht mehr auf.                                                                                                                                                                                                                                                                         |
-| Maximallevel                                                   | _Nur sichtbar, wenn „Maximallevel aktivieren?" aktiviert ist._<br/>Das höchste Level, das ein Nutzer erreichen kann. Nutzer steigen nach Erreichen dieses Levels nicht mehr auf (können aber weiterhin XP erhalten).                                                                                                                                                   |
-| Befehl /calculate-level aktivieren                             | Wenn aktiviert, können Servermitglieder den Befehl [`/calculate-level`](#commands-user) verwenden, um basierend auf der konfigurierten Levelkurve und dem XP-pro-Nachricht-Bereich die für ein bestimmtes Level erforderlichen XP und die Anzahl an Nachrichten (sowie Voice-Minuten, sofern zutreffend) zu berechnen.                                                 |
+| Live Ranglisten-Kanal | Wenn festgelegt, sendet der Bot eine [Live-Rangliste](#live-leaderboard) in diesen Kanal. |
+| Maximale Anzahl von Nutzern im Live Ranglistenkanal | Dies ist die maximale Anzahl der Nutzer, die im Live-Ranglisten-Kanal angezeigt werden. /leaderboard zeigt weiterhin die vollständige Rangliste an.<br/>Standard: 15, höchstens 25. |
+| Von Level 0 starten? | Standardmäßig starten Nutzer mit Level 1. Wenn du diese Option aktivierst, starten alle Nutzer mit Level Null. Dies ist nur eine kosmetische Einstellung und kann daher rückwirkend angewendet werden. [Levelformeln](#level-curves) verwenden weiterhin das Level-System ab Eins beginnend, dies wird den Nutzern jedoch nicht angezeigt. |
+| Benutzeranzeigemodus | Wie Nutzer in der Rangliste und in der Live-Rangliste angezeigt werden: "Erwähnung (Standard)", "Tag" (der Benutzername, bei großen Servern empfohlen) oder "Nickname". |
+| Rollen, die kein XP sammeln | Rollen, die vom Leveln ausgeschlossen sind. Nutzer mit einer dieser Rollen erhalten keine XP für gesendete Nachrichten. |
+| Maximales Level aktivieren?                                       | Wenn aktiviert, steigen Nutzer nach Erreichen des konfigurierten Maximallevels nicht mehr auf.                                                                                                                                                                                                                                                                         |
+| Maximales Level                                                | _Nur sichtbar, wenn „Maximales Level aktivieren?" aktiviert ist._<br/>Das höchste Level, das ein Nutzer erreichen kann. Nutzer steigen nach Erreichen dieses Levels nicht mehr auf (können aber weiterhin XP erhalten). Standard: 200.                                                                                                                                                   |
+| /calculate-level-Befehl aktivieren | Wenn aktiviert, können Servermitglieder den Befehl [`/calculate-level`](#commands-user) verwenden, um basierend auf der konfigurierten Levelkurve und dem XP-pro-Nachricht-Bereich die für ein bestimmtes Level erforderlichen XP und die Anzahl an Nachrichten (sowie Voice-Minuten, sofern zutreffend) zu berechnen. |
 | Cheats                                                         | Um [Level und XP manuell zu verwalten](#manage-levels), aktiviere diese Option. Dies macht dein Level-System unfair, wenn es von Admins missbraucht wird.                                                                                                                                                                                                              |
 | Inaktivitätsverfall aktivieren?                                | Wenn aktiviert, verlieren Mitglieder, die eine Weile kein XP gesammelt haben, langsam XP und Level. Level-Belohnungsrollen werden entsprechend angepasst. Bestehende Mitglieder gelten ab der Installation dieses Updates als aktiv. Mehr Informationen im Abschnitt [Inaktivitätsverfall](#inactivity-decay).                                                         |
 | Schonfrist (Tage)                                              | _Nur sichtbar, wenn „Inaktivitätsverfall aktivieren?" aktiviert ist._<br/>Wie viele Tage ein Mitglied kein XP sammeln kann, bevor es beginnt, XP zu verlieren.                                                                                                                                                                                                         |
@@ -487,7 +491,7 @@ kannst [diese Datei in deinem Dashboard öffnen](https://scnx.app/de/glink?page=
 
 In dieser Konfigurationsdatei kannst du die [Levelaufstiegsnachrichten](#level-up-messages) für bestimmte Level
 überschreiben. Du
-kannst [diese Datei in deinem Dashboard öffnen](https://scnx.app/de/glink?page=bot/configuration?file=levels|configs/random-levelup-messages).
+kannst [diese Datei in deinem Dashboard öffnen](https://scnx.app/de/glink?page=bot/configuration?file=levels|configs/special-levelup-messages).
 
 | Feld      | Beschreibung                                                               |
 | --------- | -------------------------------------------------------------------------- |
@@ -547,11 +551,23 @@ und "Nachrichten senden" im konfigurierten Ranglistenkanal hat. Stelle außerdem
 Stelle sicher, dass „Inaktivitätsverfall aktivieren?" in der [Konfiguration](#configuration-config) eingeschaltet ist.
 Der Verfall beginnt erst, nachdem die Schonfrist ohne gesammelte XP des Mitglieds abgelaufen ist, und pro Intervall wird
 nur ein Schritt angewendet - es kann also eine Weile dauern, bis der erste Verlust eintritt. Mitglieder mit einer „Vom
-Verfall ausgenommenen Rolle" oder „Ausgeschlossenen Rolle", Mitglieder, die das „Niedrigstes Level" erreicht haben, und
+Verfall ausgenommenen Rolle" oder „Rollen, die kein XP sammeln", Mitglieder, die das „Niedrigstes Level" erreicht haben, und
 Mitglieder, die deinen Server verlassen haben, sind nie betroffen. Mehr dazu im Abschnitt
 [Inaktivitätsverfall](#inactivity-decay).
 
 </details>
+
+## Warum bekommen Mitglieder im Sprachkanal kein XP? {#no-voice-xp}
+
+Sprach-XP sammelt ein Mitglied nur, solange alles davon zutrifft:
+
+- Mindestens eine weitere Person, kein Bot, ist im selben Kanal.
+- Das Mitglied ist weder stummgeschaltet noch taub geschaltet.
+- Der Kanal ist kein Stage-Kanal und steht nicht in "Kanäle ohne XP".
+- Das Mitglied hat keine der "Rollen, die kein XP sammeln".
+- "Pro Sprachminute vergebenes XP" ist größer als `0`.
+
+Das XP wird alle 15 Minuten und beim Verlassen des Kanals gutgeschrieben, es erscheint also nicht sofort.
 
 ## Gespeicherte Daten {#data-usage}
 

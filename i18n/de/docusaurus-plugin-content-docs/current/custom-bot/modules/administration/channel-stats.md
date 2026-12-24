@@ -10,6 +10,10 @@ Erstelle Kanäle mit Statistiken über deinen Server - automatisch aktualisiert.
 
 <ModuleOverview moduleName="channel-stats" />
 
+## Wofür ist das gut? {#use-case}
+
+Besucher sollen auf einen Blick sehen, wie groß deine Community ist: Ein gesperrter Sprachkanal ganz oben heißt `Mitglieder: 1.250`.
+
 ## Funktionen {#features}
 
 Erstelle Sprachkanäle auf deinem Server, welche automatisch aktuelle Statistiken anzeigen, wie z. B. die Anzahl der Mitglieder
@@ -44,12 +48,50 @@ deinem [Dashboard](https://scnx.app/de/glink?page=bot/configuration?file=channel
 | Kanalname                | Das ist der Name, zu dem der Kanal automatisch aktualisiert wird. <br/><i>Bitte überprüfe verfügbare Parameter in deinem Dashboard.</i>                               |
 | Aktualisierungsintervall | Das ist das Intervall in Minuten, in welchem dein Bot den Name des Kanals aktualisiert. Aufgrund technischen Limititationen Discords muss dies höher als sieben sein. |
 
+## Platzhalter {#placeholders}
+
+Nutze sie im Feld "Kanalname", zum Beispiel `Mitglieder: %memberCount%`.
+
+| Platzhalter                                       | Wird ersetzt durch                                                        |
+| ------------------------------------------------- | ------------------------------------------------------------------------- |
+| `%userCount%`                                     | Alle Konten auf dem Server, inklusive Bots                                |
+| `%memberCount%`                                   | Mitglieder ohne Bots                                                      |
+| `%botCount%`                                      | Bots                                                                      |
+| `%onlineUserCount%`                               | Konten, die online, abwesend oder auf "Nicht stören" sind, inklusive Bots |
+| `%onlineMemberCount%`                             | Mitglieder ohne Bots, die nicht offline sind                              |
+| `%awayCount%` / `%dndCount%` / `%offlineCount%`   | Mitglieder ohne Bots, die abwesend / auf "Nicht stören" / offline sind    |
+| `%userWithRoleCount-<ID>%`                        | Konten mit einer Rolle. Ersetze `<ID>` durch die Rollen-ID                |
+| `%onlineUserWithRoleCount-<ID>%`                  | Konten mit dieser Rolle, die nicht offline sind                           |
+| `%channelCount%`, `%roleCount%`, `%emojiCount%`   | Anzahl der Kanäle, Rollen und Emojis                                      |
+| `%guildBoosts%`, `%boostLevel%`, `%boosterCount%` | Anzahl der Boosts, Boost-Level, boostende Mitglieder                      |
+| `%currentTime%`                                   | Datum und Uhrzeit der letzten Aktualisierung                              |
+
+Für Zahlen zu Mitgliedern, Bots und Rollen braucht der Bot den "Server Members Intent", für Online- und Statuszahlen den
+"Presence Intent". Fehlt ein benötigter Intent, steht dort `N/A`.
+
+## Beispiel-Einrichtung {#example}
+
+Ein Mitgliederzähler:
+
+| Einstellung              | Wert                                        |
+| ------------------------ | ------------------------------------------- |
+| Kanal                    | Ein Sprachkanal, dem niemand beitreten kann |
+| Kanalname                | `Mitglieder: %memberCount%`                 |
+| Aktualisierungsintervall | `15`                                        |
+
+Verbiete `@everyone` in Discord das "Verbinden" für diesen Kanal, dann ist er nur eine Anzeige.
+
+## Was kann das Modul nicht? {#limits}
+
+- Die Anzeige ist nicht live. Discord erlaubt Bots nur wenige Kanal-Umbenennungen in kurzer Zeit.
+- Sie zeigt nur den aktuellen Stand, keinen Verlauf. Entwicklungen siehst du in den [Analytics](/de/docs/scnx/guilds/analytics) im Dashboard.
+
 ## Fehlerbehebung {#troubleshooting}
 
 <details>
 <summary>Ich versuche den Namen des Kanals zu ändern, doch der Bot ändert ihn zurück</summary>
 
-    Wenn du den Namen des Kanals verändern willst, musst du das Feld "Kanalname" in der <a href="https://scnx.app/de/glink?page=bot/configuration?file=channel-stats%7Cchannel">Modul-Konfiguration</a> des Kanals aktualisieren.
+    Wenn du den Namen des Kanals verändern willst, musst du das Feld "Kanalname" in der <a href="https://scnx.app/de/glink?page=bot/configuration?file=channel-stats%7Cchannels">Modul-Konfiguration</a> des Kanals aktualisieren.
 
 </details>
 

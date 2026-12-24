@@ -15,7 +15,7 @@ Gibt Nutzern die Möglichkeit, sich selbst Erinnerungen zu setzen – entweder �
 - Benutzer können persönliche Erinnerungen mit einer benutzerdefinierten Nachricht und Dauer festlegen.
 - Erinnerungen können entweder in dem Kanal, in dem der Befehl verwendet wurde, oder per Direktnachricht zugestellt werden.
 - Schlummer-Buttons ermöglichen es Benutzern, eine Erinnerung um 10 Minuten, 30 Minuten, 1 Stunde oder 1 Tag zu verschieben.
-- Erinnerungen bleiben über Bot-Neustarts hinweg bestehen – anstehende Erinnerungen werden beim Start automatisch neu geplant.
+- Anstehende Erinnerungen werden nach einem Neustart des Bots erneut eingeplant. Wird eine Erinnerung fällig, während der Bot offline ist, wird sie nicht zugestellt.
 - Unterstützt flexible Zeitangaben (z. B. „2h30m", „1d", „45m").
 
 ## Einrichtung {#setup}
@@ -33,7 +33,9 @@ Benutzer können eine Erinnerung über `/remind-me` einstellen:
 
 Die Erinnerung muss mindestens 1 Minute in der Zukunft liegen.
 
-Wenn die Erinnerung ausgelöst wird, sendet der Bot die konfigurierte Benachrichtigung zusammen mit Schlummer-Buttons. Benutzer können auf diese Schaltflächen klicken, um die Erinnerung um zusätzliche 10 Minuten, 30 Minuten, 1 Stunde oder 1 Tag zu verschieben.
+Ist es so weit, sendet der Bot die konfigurierte Benachrichtigung mit Schlummer-Buttons. Gepingt wird nur die Person, die die Erinnerung erstellt hat, und nur sie kann sie um 10 Minuten, 30 Minuten, 1 Stunde oder 1 Tag verschieben.
+
+Nicht zugestellt wird eine Erinnerung, wenn die Person den Server verlassen hat oder der Kanal gelöscht wurde. Einen Befehl zum Auflisten oder Abbrechen gibt es nicht. Mit [Custom Commands](/de/docs/custom-commands/intro) kannst du dir selbst einen bauen.
 
 ## Befehle {#commands}
 
@@ -42,7 +44,7 @@ Wenn die Erinnerung ausgelöst wird, sendet der Bot die konfigurierte Benachrich
 | Befehl                                            | Beschreibung                                                                                                                                                                                                                                                                         |
 | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `/remind-me in:<Text> what:<Text> [dm:<Boolean>]` | Erstelle eine Erinnerung. Der Parameter `in` akzeptiert ein [Zeitformat](/de/docs/custom-bot/additional-features/#durations) (z. B. „2h", „30m", „1d"). Der Parameter `what` ist die Erinnerungsnachricht. Setze `dm` auf `true`, um die Erinnerung per Direktnachricht zu erhalten. |
-| `Create Reminder` (Nachrichten-Kontextmenü)       | Erinnert dich an eine Nachricht. Öffnet ein Formular, in dem du angibst, wann du erinnert werden möchtest; die Erinnerung enthält einen Link zur Nachricht.                                                                                                                          |
+| `Create Reminder` (Nachrichten-Kontextmenü)       | Erinnert dich an eine Nachricht. Ein Formular fragt, wann du erinnert werden möchtest. Die Erinnerung kommt im selben Kanal und enthält einen Link zur Nachricht.                                                                    |
 
 Kontextmenü-Befehle sind standardmäßig ausgeschaltet. Siehe [Kontextmenü-Befehle einrichten](/de/docs/custom-bot/commands#context-menus), um sie zu aktivieren.
 
@@ -52,7 +54,7 @@ In dieser Konfigurationsdatei kannst du das Modul konfigurieren. Öffne sie in d
 
 | Feld                  | Beschreibung                                                                                                                                                                                                         |
 | --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Erinnerungs-Nachricht | Die Benachrichtigung, die gesendet wird, wenn eine Erinnerung ausgelöst wird. Unterstützt Parameter für die Benutzererwähnung, den Text der Erinnerungsnachricht, das Benutzer-Tag und die URL des Benutzer-Avatars. |
+| Erinnerungs-Nachricht | Die Benachrichtigung, die zur Erinnerung gesendet wird. Verfügbare Parameter: `%mention%`, `%message%` (Erinnerungstext), `%userTag%` und `%userAvatarURL%`. |
 
 ## Fehlerbehebung {#troubleshooting}
 

@@ -10,6 +10,10 @@ Create channels containing stats about your server - updated automatically.
 
 <ModuleOverview moduleName="channel-stats" />
 
+## When is it useful? {#use-case}
+
+Visitors should see at a glance how big your community is: a locked voice channel at the top of the channel list reads `Members: 1,250`.
+
 ## Features {#features}
 
 Create Voice-Channels on your server that automatically display up-to-date stats - like the number of members on your
@@ -45,12 +49,50 @@ your [dashboard](https://scnx.app/glink?page=bot/configuration?file=channel-stat
 | Channel-Name    | This will be the name the channel gets updated to automatically. <br/><i>Please review available parameters in your dashboard.</i>                                     |
 | Update-Interval | This is the interval in minutes in which your bot will update name of the channel. Due to technical limitations on Discord's side, this needs to be higher than seven. |
 
+## Placeholders {#placeholders}
+
+Use these in "Channel-Name", for example `Members: %memberCount%`.
+
+| Placeholder                                       | Replaced with                                                      |
+| ------------------------------------------------- | ------------------------------------------------------------------ |
+| `%userCount%`                                     | All accounts on the server, bots included                          |
+| `%memberCount%`                                   | Members without bots                                               |
+| `%botCount%`                                      | Bots                                                               |
+| `%onlineUserCount%`                               | Accounts that are online, idle or on do not disturb, bots included |
+| `%onlineMemberCount%`                             | Members without bots who are not offline                           |
+| `%awayCount%` / `%dndCount%` / `%offlineCount%`   | Members without bots who are idle / on do not disturb / offline    |
+| `%userWithRoleCount-<ID>%`                        | Accounts with a role. Replace `<ID>` with the role ID              |
+| `%onlineUserWithRoleCount-<ID>%`                  | Accounts with that role who are not offline                        |
+| `%channelCount%`, `%roleCount%`, `%emojiCount%`   | Number of channels, roles and emojis                               |
+| `%guildBoosts%`, `%boostLevel%`, `%boosterCount%` | Number of boosts, boost level, members boosting                    |
+| `%currentTime%`                                   | Date and time of the last update                                   |
+
+Counts of members, bots and roles need the "Server Members Intent"; online and status counts need the "Presence Intent".
+If a needed intent is missing, the placeholder shows `N/A`.
+
+## Example setup {#example}
+
+A member counter:
+
+| Setting         | Value                           |
+| --------------- | ------------------------------- |
+| Channel         | A voice channel nobody can join |
+| Channel-Name    | `Members: %memberCount%`        |
+| Update-Interval | `15`                            |
+
+Deny "Connect" for `@everyone` on that channel in Discord, so it is only a display.
+
+## What can it not do? {#limits}
+
+- It is not live. Discord only allows a bot to rename a channel a few times in a short period.
+- It only shows current values, no history or graphs. The dashboard's [analytics](/docs/scnx/guilds/analytics) show developments over time.
+
 ## Troubleshooting {#troubleshooting}
 
 <details>
 <summary>I tried editing the name of my channel, but the bot changes it back</summary>
 
-    If you want to edit the name of the channel, you need to update the "Channel-Name"-field of the channel in your <a href="https://scnx.app/glink?page=bot/configuration?file=channel-stats%7Cchannel">module configuration</a>.
+    If you want to edit the name of the channel, you need to update the "Channel-Name"-field of the channel in your <a href="https://scnx.app/glink?page=bot/configuration?file=channel-stats%7Cchannels">module configuration</a>.
 
 </details>
 

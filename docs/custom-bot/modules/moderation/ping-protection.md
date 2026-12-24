@@ -10,6 +10,10 @@ Protect specific members and roles from unwanted mentions with configurable mode
 
 <ModuleOverview moduleName="ping-protection" />
 
+## When is it useful? {#use-case}
+
+Members keep pinging your streamer or your owner for every small question. The ping gets blocked with an explanation, and repeat offenders get a short mute.
+
 ## Features {#features}
 
 - Protect specific users and roles from being pinged by unauthorized members.
@@ -60,9 +64,10 @@ the navigation dropdown.
 
 #### Data deletion and cooldowns {#data-deletion}
 
-The data-deletion page exposes three actions: delete the **ping history**, delete the **moderation history**, or
-**delete all stored data** for the user. The full wipe additionally clears the user's leaver record, requires the
-moderator to have **Administrator** permission, and prompts a confirmation step before it runs.
+The data-deletion page is only available to members with the **Administrator** permission. It offers three actions:
+delete the **ping history**, delete the **moderation history**, or
+**delete all stored data** for the user. The full wipe additionally clears the user's leaver record and asks for
+confirmation before it runs.
 
 After any deletion, a single cooldown is set on that user that blocks every deletion category until it expires:
 
@@ -71,6 +76,12 @@ After any deletion, a single cooldown is set on that user that blocks every dele
 
 While a cooldown is active, attempting any deletion on that user shows the cooldown's expiry timestamp. Automatic
 retention-based deletion (see [Data Storage](#configuration-storage)) is unaffected by these cooldowns.
+
+### Pausing your own protection {#toggle}
+
+If **Allow protected members to toggle their protection status temporarily** is on (default), protected members can run
+`/ping-protection toggle` to pause their protection for 24 hours. Running it again turns the protection back on. The
+command can be used once per minute.
 
 ### Protected and whitelisted lists {#lists}
 
@@ -88,6 +99,10 @@ Use `/ping-protection list whitelisted` to see all **whitelisted users, roles, a
 | `/ping-protection user actions-history user:<User>` | Open a standalone, paginated view of moderation actions taken against the user (no panel navigation).                |
 | `/ping-protection list protected`                   | View all protected users and roles.                                                                                  |
 | `/ping-protection list whitelisted`                 | View all whitelisted roles, channels, and users.                                                                     |
+| `/ping-protection toggle`                           | Pause or resume your own protection. See [pausing](#toggle).                                                         |
+
+By default, the history commands need the **Moderate Members** permission and the panel needs **Manage Server**. The
+`user` commands only exist while **Enable Ping History** is on.
 
 ### Context menu actions {#context-menu-actions}
 
@@ -104,20 +119,25 @@ The following actions are also available by right-clicking a user (or long-press
 
 In this configuration file, you set up the protection and ping rules, whitelists, AutoMod settings and the warning message. Open it in your [dashboard](https://scnx.app/glink?page=bot/configuration?file=ping-protection%7Cconfigs/configuration).
 
-| Field                                 | Description                                                                                                                                                                                                                                                                                  |
-| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Protected Roles                       | Roles that are protected from pings.                                                                                                                                                                                                                                                         |
-| Protect all users with protected role | If enabled, all users with at least one protected role are protected, even if not listed individually.                                                                                                                                                                                       |
-| Protected Users                       | Specific users who are protected from pings.                                                                                                                                                                                                                                                 |
-| Whitelisted Roles                     | Roles that are allowed to ping protected members/roles.                                                                                                                                                                                                                                      |
-| Whitelisted Channels                  | Channels (and channel categories) where pings to protected members/roles are ignored. Adding a category whitelists every channel under it. See [AutoMod and category exemptions](#automod-categories) for the AutoMod caveat.                                                                |
-| Whitelisted Users                     | Specific users whose pings to protected members/roles are ignored.                                                                                                                                                                                                                           |
-| Allow Reply Pings                     | If enabled, replying to a protected user's message (with mention enabled) is allowed.                                                                                                                                                                                                        |
-| Self-Ping configuration               | Choose what happens when a protected user pings themselves: get punished, ignored, or receive fun easter eggs. Fun easter eggs also includes a special easter egg that has a 1% chance of appearing. This setting does not apply while AutoMod is enabled, because AutoMod takes precedence. |
-| Enable AutoMod                        | If enabled, the bot uses Discord's native AutoMod to block messages with pings to protected members/roles.                                                                                                                                                                                   |
-| AutoMod Log Channel                   | The channel where AutoMod alerts are sent. It is recommended to use a private channel. Only applies if AutoMod is enabled.                                                                                                                                                                   |
-| AutoMod Block Message                 | The message shown to users when their message is blocked by AutoMod.                                                                                                                                                                                                                         |
-| Warning Message                       | The message sent in the channel when a user pings a protected member or role. Supports `%target-name%`, `%target-mention%`, `%target-id%`, and `%pinger-id%` message parameters.                                                                                                             |
+| Field                                    | Description                                                                                                                                                                                                                   |
+| ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Protected Roles                          | Roles that are protected from pings.                                                                                                                                                                                          |
+| Protect all users with a protected role  | On by default. All members with at least one protected role are protected, even if not listed individually.                                                                                                                   |
+| Protected Users                          | Specific users who are protected from pings.                                                                                                                                                                                  |
+| Whitelisted Roles                        | Roles that are allowed to ping protected members/roles.                                                                                                                                                                       |
+| Whitelisted Channels                     | Channels (and channel categories) where pings to protected members/roles are ignored. Adding a category whitelists every channel under it. See [AutoMod and category exemptions](#automod-categories) for the AutoMod caveat. |
+| Whitelisted Users                        | Specific users whose pings to protected members/roles are ignored.                                                                                                                                                            |
+| Allow Reply Pings                        | Off by default. If enabled, replying to a protected user's message (with mention on) is allowed.                                                                                                                              |
+| Self-Ping configuration                  | What happens when a protected user pings themselves: **Ignored** (default) or **Get punished like normal members**. Has no effect while AutoMod is on.                                                                        |
+| Enable AutoMod                           | On by default. Uses Discord's native AutoMod to block messages with pings to protected members and roles.                                                                                                                     |
+| AutoMod Log Channel                      | The channel where AutoMod alerts are sent. It is recommended to use a private channel. Only applies if AutoMod is enabled.                                                                                                    |
+| AutoMod custom message for message block | The message shown to users when AutoMod blocks their message (up to 150 characters).                                                                                                                                          |
+| Warning Message                          | The message sent in the channel when a user pings a protected member or role. Supports `%target-name%`, `%target-mention%`, `%target-id%`, and `%pinger-id%` message parameters.                                              |
+| Automatically delete warning message     | On by default. Removes the warning after the **Automatic message deletion time** (default 30 seconds).                                                                                                                        |
+| Kick punishment message                  | DM sent to members who are kicked. Supports `%reason%`, `%pings%`, `%timeframe%`, and `%guild-name%`.                                                                                                                         |
+| Enable self-ping easter egg              | Off by default. Protected users who ping themselves get a fun reply instead; nothing is logged.                                                                                                                               |
+| Enable bot-ping easter egg               | Off by default. A fun reply when someone pings the bot.                                                                                                                                                                       |
+| Enable bot-history easter egg            | Off by default. A fun reply when someone checks the bot's own history.                                                                                                                                                        |
 
 ### Moderation Actions {#configuration-moderation}
 
@@ -125,17 +145,18 @@ In this configuration file, you set up automatic punishments for repeated pings.
 
 You can configure multiple punishment rules, each with its own threshold and action.
 
-| Field                             | Description                                                                                                                                                                                                   |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Pings to trigger moderation       | The default number of pings required to trigger this moderation action.                                                                                                                                       |
-| Enable role-based ping thresholds | If enabled, exposes the **Role-based ping thresholds** field below. See [role-based thresholds](#role-thresholds).                                                                                            |
-| Role-based ping thresholds        | Per-role threshold overrides for this rule. Setting a role's value to `0` exempts members of that role from this action; for members with multiple configured roles, the value of their highest role is used. |
-| Use a custom timeframe            | If enabled, you can set a custom timeframe in days for this rule.                                                                                                                                             |
-| Timeframe (days)                  | The number of days in which the pings must occur to trigger this action. Only applies if custom timeframe is enabled.                                                                                         |
-| Action                            | The punishment to apply: mute or kick.                                                                                                                                                                        |
-| Mute Duration                     | How long to mute the user in minutes. Only applies when the action type is mute.                                                                                                                              |
-| Enable action logging             | If enabled, a message is sent in the channel when a moderation action is taken. When this is disabled, the configured action log message is also not sent.                                                    |
-| Action log message                | The message sent when a user is punished. Supports `%pinger-mention%`, `%pinger-name%`, `%action%`, `%pings%`, `%timeframe%`, and `%duration%` message parameters.                                            |
+| Field                                       | Description                                                                                                                                                                                                   |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pings to trigger moderation                 | Number of pings needed to trigger this action (default 10).                                                                                                                                                   |
+| Type of ping                                | Count **Mentions**, **Reply pings**, or **Both** (default).                                                                                                                                                   |
+| Enable role-based ping thresholds           | If enabled, exposes the **Role-based ping thresholds** field below. See [role-based thresholds](#role-thresholds).                                                                                            |
+| Role-based ping thresholds                  | Per-role threshold overrides for this rule. Setting a role's value to `0` exempts members of that role from this action; for members with multiple configured roles, the value of their highest role is used. |
+| Use a custom timeframe                      | Off by default. Without it, the rule counts pings within the **Ping History Retention**.                                                                                                                      |
+| Custom timeframe                            | _Only with a custom timeframe._ For example `1h` or `7d`.                                                                                                                                                     |
+| Action                                      | Mute (default) or kick.                                                                                                                                                                                       |
+| Mute Duration (only if action type is MUTE) | Length of the mute in minutes (default 60).                                                                                                                                                                   |
+| Enable action logging                       | If enabled, a message is sent in the channel when a moderation action is taken. When this is disabled, the configured action log message is also not sent.                                                    |
+| Action log message                          | The message sent when a user is punished. Supports `%pinger-mention%`, `%pinger-name%`, `%action%`, `%pings%`, `%timeframe%`, and `%duration%` message parameters.                                            |
 
 #### Role-based ping thresholds {#role-thresholds}
 
@@ -165,14 +186,35 @@ message. To fully bypass AutoMod in a category, add each individual text channel
 
 In this configuration file, you configure data retention policies. Open it in your [dashboard](https://scnx.app/glink?page=bot/configuration?file=ping-protection%7Cconfigs/storage).
 
-| Field                                           | Description                                                                                                                                                                                                                 |
-| ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Enable Ping History                             | If enabled, the bot keeps a history of pings to enforce moderation actions. **_This is required when you have moderation actions!_**                                                                                        |
-| Ping History Retention                          | How long to keep ping history, in weeks (minimum 4, maximum 96). This is the timeframe used for moderation actions (unless a custom timeframe is set).                                                                      |
-| Delete all the pings in history after timeframe | If enabled, all ping history for a user is deleted when the retention period expires, instead of only the oldest entries. This is useful if you want to treat the data history timeframe as a complete wipe to start fresh. |
-| Moderation Log Retention                        | How long to keep moderation action records, in months (minimum 1, maximum 24).                                                                                                                                              |
-| Keep user logs after they leave                 | If enabled, the bot keeps data about users after they leave the server.                                                                                                                                                     |
-| Leaver Data Retention                           | How long to keep data after a user leaves, in days (minimum 1, maximum 7). Only applies if leaver data retention is enabled.                                                                                                |
+| Field                                                | Description                                                                                                                          |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Enable Ping History                                  | If enabled, the bot keeps a history of pings to enforce moderation actions. **_This is required when you have moderation actions!_** |
+| Ping History Retention                               | How long to keep ping history, in weeks (4 to 96, default 12). Rules without a custom timeframe count pings within this time.        |
+| Delete all the pings in history after the timeframe? | Off by default. When the retention period expires, the whole ping history of a user is deleted instead of only the oldest entries.   |
+| Moderation Log Retention (Months)                    | How long to keep moderation action records (1 to 24, default 12).                                                                    |
+| Keep user logs after they leave                      | If enabled, the bot keeps data about users after they leave the server.                                                              |
+| Leaver Data Retention (Days)                         | How long to keep data after a user leaves (1 to 60 days, default 7). Only applies if **Keep user logs after they leave** is on.      |
+
+## Example setup {#example}
+
+Protect the creator, but let the team ping:
+
+| Setting                     | Value              |
+| --------------------------- | ------------------ |
+| Protected Roles             | `Creator`          |
+| Whitelisted Roles           | `Moderator`        |
+| Whitelisted Channels        | `#ask-the-creator` |
+| Enable AutoMod              | Enabled            |
+| Allow Reply Pings           | Enabled            |
+| Pings to trigger moderation | `3`                |
+| Action / Mute Duration      | Mute, `30` minutes |
+
+Punishments are listed in the module's own history (`/ping-protection user actions-history`). They do not create cases in [Moderation](/docs/custom-bot/modules/moderation/).
+
+## What can it not do? {#limits}
+
+- It cannot stop direct messages to the protected person.
+- It protects against pings only, not against mentioning someone's name in plain text.
 
 ## Troubleshooting {#troubleshooting}
 

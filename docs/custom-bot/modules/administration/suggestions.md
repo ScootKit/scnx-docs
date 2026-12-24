@@ -10,6 +10,10 @@ Advanced module to manage suggestions on your guild.
 
 <ModuleOverview moduleName="suggestions" />
 
+## When is it useful? {#use-case}
+
+Ideas get lost in chat. With suggestions, each idea is one message with voting reactions, a discussion thread and a clear yes or no from your team.
+
 ## Features {#features}
 
 - Let your users submit suggestions on Discord using
@@ -21,11 +25,10 @@ Advanced module to manage suggestions on your guild.
 
 ## Setup {#setup}
 
-1. Create (or designate) a channel for suggestions. The bot needs the following permissions on this channel: "View
-   channel", "Send messages" and "View message history"
-2. Make sure that [the permissions](/docs/custom-bot/slash-commands) `/manage-suggestions` are configured correctly to avoid
-   users managing suggestions
-   as admins.
+1. Create (or designate) a channel for suggestions. The bot needs the "View Channel", "Send Messages", "Embed Links",
+   "Read Message History", "Add Reactions", "Manage Messages" and "Create Public Threads" permissions in it.
+2. By default, only members with the "Manage Messages" permission can use `/manage-suggestion`. You can change this in the
+   [command permissions](/docs/custom-bot/slash-commands) of your server.
 3. Open the [Module configuration](https://scnx.app/glink?page=bot/configuration?file=suggestions%7Cconfig).
 4. [Configure](#configuration) the module.
 5. Reload the configuration to apply changes.
@@ -33,9 +36,10 @@ Advanced module to manage suggestions on your guild.
 ## Usage {#usage}
 
 - Users can submit a new suggestion with `/suggestion`. New suggestions get sent in the configured Suggestion-Channel.
-- If enabled, messages sent in the Suggestion-Channel will be converted into suggestions automatically.
+- If enabled, messages from members in the Suggestion-Channel are turned into suggestions automatically and the original
+  message is deleted.
 - Other users can vote with configured reactions and can comment on suggestion using threads.
-- Admins can deny or approve suggestions with `/manage-suggestions` and optionally add a reason for their decision. This
+- Admins can deny or approve suggestions with `/manage-suggestion` and optionally add a reason for their decision. This
   will notify the suggestion creator via DMs, if configured.
 
 ## Commands {#commands}
@@ -62,20 +66,41 @@ This configuration file allows you to configure features of the module and to ch
 Open it in
 your [dashboard](https://scnx.app/glink?page=bot/configuration?file=suggestions%7Cconfig).
 
-| Field                                       | Description                                                                                                                                                                                                               |
-| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Suggestion-Channel                          | Channel in which new suggestions get posted and (if "Create suggestions from messages in channel" is enabled) suggestions will be created from.                                                                           |
-| Create suggestions from messages in channel | If enabled, messages sent by users in the Suggestion-Channel will be converted to a suggestion automatically.                                                                                                             |
-| Reactions                                   | The bot will add these reactions below suggestions. You could use these reactions as voting (e.g. with `👍` and `👎`). Please enter either the Unicode-Version (for built-in-emojis) or the Emoji-ID (for custom emojis). |
-| User-Comments in threads                    | If enabled, the bot will create a new thread under each suggestion to allow users to comment. Commenting via commands has been removed.                                                                                   |
-| Thread-Name                                 | _Only visible if "User-Comments in threads" is enabled_<br/>This will be the name of the thread created below suggestions.                                                                                                |
-| "Successfully submitted"-Message            | This is the message shown to users after they have submitted their suggestion using the [`/suggestion`](#commands) command.                                                                                               |
-| Notification-Role                           | This role will be pinged every time a new suggestion is created.                                                                                                                                                          |
-| Send DM-Notifications                       | If enabled, the creator of the thread will be sent a DM when their suggestion was answered by an administrator.                                                                                                           |
-| DM-Status-Notification                      | _Only visible if "Send DM-Notifications" is enabled_<br/>This is the message that will get sent to the creator of the thread when their suggestion was answered by an administrator.                                      |
-| Unanswered Suggestion-Message               | This is how a suggestion without an admin-answer will look in the suggestion-channel. This will be edited when an admin responds.                                                                                         |
-| Denied Suggestion-Message                   | This is how a suggestion that has been denied by an admin will look like. The original message ("unanswered suggestion-message") will be edited to this value when an admin denies the suggestion.                        |
-| Approved Suggestion-Message                 | This is how a suggestion that has been accepted by an admin will look like. The original message ("unanswered suggestion-message") will be edited to this value when an admin approves the suggestion.                    |
+| Field                                       | Description                                                                                                                                                                                            |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Suggestion-Channel                          | Channel in which new suggestions get posted and (if "Create suggestions from messages in channel" is enabled) suggestions will be created from.                                                        |
+| Create suggestions from messages in channel | If enabled, messages sent by users in the Suggestion-Channel will be converted to a suggestion automatically.                                                                                          |
+| Reactions                                   | The bot adds these reactions below suggestions, for example `👍` and `👎` for voting. Pick them with the emoji picker.                                                                                 |
+| User-Comments in threads                    | If enabled, the bot will create a new thread under each suggestion to allow users to comment. Commenting via commands has been removed.                                                                |
+| Thread-Name                                 | _Only visible if "User-Comments in threads" is enabled_<br/>This will be the name of the thread created below suggestions.                                                                             |
+| "Successfully submitted"-Message            | This is the message shown to users after they have submitted their suggestion using the [`/suggestion`](#commands) command.                                                                            |
+| Notification-Role                           | This role will be pinged every time a new suggestion is created.                                                                                                                                       |
+| Send DM-Notifications                       | If enabled, the creator of the thread will be sent a DM when their suggestion was answered by an administrator.                                                                                        |
+| DM-Status-Notification                      | _Only visible if "Send DM-Notifications" is enabled_<br/>This is the message that will get sent to the creator of the thread when their suggestion was answered by an administrator.                   |
+| Unanswered Suggestion-Message               | This is how a suggestion without an admin-answer will look in the suggestion-channel. This will be edited when an admin responds.                                                                      |
+| Denied Suggestion-Message                   | This is how a suggestion that has been denied by an admin will look like. The original message ("unanswered suggestion-message") will be edited to this value when an admin denies the suggestion.     |
+| Approved Suggestion-Message                 | This is how a suggestion that has been accepted by an admin will look like. The original message ("unanswered suggestion-message") will be edited to this value when an admin approves the suggestion. |
+
+## Example setup {#example}
+
+A suggestion box for your community:
+
+| Setting                                     | Value          |
+| ------------------------------------------- | -------------- |
+| Suggestion-Channel                          | `#suggestions` |
+| Create suggestions from messages in channel | Enabled        |
+| Reactions                                   | 👍 👎          |
+| User-Comments in Threads                    | Enabled        |
+| Notification-Role                           | `Admin`        |
+| Send DM-Notifications                       | Enabled        |
+
+Your team answers with `/manage-suggestion`, and the member gets the result by DM.
+
+## What can it not do? {#limits}
+
+- There is one suggestion channel, not one per category.
+- Votes do not approve a suggestion automatically. A team member decides.
+- There is no option for anonymous suggestions.
 
 ## Troubleshooting {#troubleshooting}
 
@@ -87,9 +112,9 @@ Please check the following:
 <ul>
     <li>Make sure the "Unanswered Suggestion-Message", "Denied Suggestion-Message" and "Approved Suggestion-Message" fields are correctly configured.</li>
     <li>Make sure the bot has the required permissions on the suggestion channel: "View channel", "Send messages" and "View message history".</li>
-    <li>Make sure the configured Ping-Roles are correct (or the field is empty).</li>
+    <li>Make sure the configured Notification-Role exists (or the field is empty).</li>
     <li>Make sure the Thread-Name is shorter than 100 characters.</li>
-    <li>Make sure that reactions are in the proper Unicode-Format (if you are using a built-in-emoji) or the Discord-Emoji-Format (for custom emojis).</li>
+    <li>Make sure that custom emojis in "Reactions" still exist.</li>
     <li>If you are using the "Create suggestions from messages in channel" feature, please make sure the bot has permissions to "Manage messages".</li>
 </ul>
 </details>

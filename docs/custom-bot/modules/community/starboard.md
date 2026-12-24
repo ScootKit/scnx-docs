@@ -10,6 +10,10 @@ Let users highlight messages into a starboard channel by reacting.
 
 <ModuleOverview moduleName="starboard" />
 
+## What is a starboard good for? {#use-case}
+
+A starboard collects the messages your members like best, such as screenshots on a gaming server or artwork on a creative server. For a mid-sized server, "Minimum stars" `5` and "Stars per user per hour" `5` are a good start: a post needs real support, and one member cannot push many messages at once. Turn "Self-Star" off if authors should not count for their own message. With [Custom Commands](/docs/custom-commands/bot-modules), a flow can react when a message reaches the board, for example to give the author a role.
+
 ## Features {#features}
 
 - Let users feature funny, interesting or otherwise noteworthy messages by reacting on them.
@@ -56,12 +60,12 @@ Discord. Open it in your [dashboard](https://scnx.app/glink?page=bot/configurati
 | Field                   | Description                                                                                                                                                                                                                                                                    |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Starboard channel       | This configures the channel into which messages starred by users are sent.                                                                                                                                                                                                     |
-| Emoji                   | Users can "star" a message by reacting on it with this emoji.                                                                                                                                                                                                                  |
+| Emoji                   | Users can "star" a message by reacting on it with this emoji. Default: ⭐. |
 | Message                 | This is the message sent in the starboard channel if users react to a message using the configured emoji. There available parameters are visible in your dashboard.                                                                                                            |
 | Excluded channels       | These are channels in which users cannot star a message. Their reaction won't be removed, instead your bot silently ignores it.                                                                                                                                                |
 | Excluded roles          | These are roles whose members cannot star a message. Their reaction won't be removed, instead your bot silently ignores it.                                                                                                                                                    |
-| Minimum stars           | This is the minimum amount of stars a message needs to be sent to the starboard channel. Burst reactions count as a normal reaction.                                                                                                                                           |
-| Stars per user per hour | This configures how many times a user can react on messages per hour. This uses a rolling window, so this value is set to 10 and a user reacts 5 times at 12:00 and 5 times at 12:59, they can react 5 times again at 13:00. Users will receive a DM once they hit this limit. |
+| Minimum stars           | This is the minimum amount of stars a message needs to be sent to the starboard channel. Burst reactions count as a normal reaction. Default: 3. |
+| Stars per user per hour | This configures how many times a user can react on messages per hour. This uses a rolling window, so this value is set to 10 and a user reacts 5 times at 12:00 and 5 times at 12:59, they can react 5 times again at 13:00. Users will receive a DM once they hit this limit. Default: 5. |
 | Self-Star               | This configures whether users can star their own messages. If a user reacts on a message they sent themselves, their reaction removed to prevent confusion.                                                                                                                    |
 
 ## Troubleshooting {#troubleshooting}

@@ -6,7 +6,7 @@ description: "Reference for infractions, suspensions, promotions, staff reviews,
 
 # Staff Management System
 
-A powerful, highly customizable staff management system designed to track activity, moderate personell, and maintain detailed staff records seamlessly.
+A powerful, highly customizable staff management system designed to track activity, moderate personnel, and maintain detailed staff records seamlessly.
 
 <ModuleOverview moduleName="staff-management-system" />
 
@@ -16,6 +16,10 @@ The Staff Management System is designed for community staff teams, for example v
 It stores infractions, reviews, shift times and similar records about individual people. If you use it for real employees or other regulated relationships, you are responsible for meeting the legal requirements that apply to you, for example employee data protection rules and works council rights under EU law or comparable laws.
 :::
 
+## When is it useful? {#use-case}
+
+Your team has grown and you lose track of who is active, who is on leave and who was warned. Shifts, leave requests and infractions then live in one place with slash commands.
+
 ## Features {#features}
 
 - **Infractions & Suspensions**: Issue warnings, strikes, demotions, terminations, mark staff as under investigation or issue custom infraction types. Suspensions temporarily remove the staff roles of a staff member for the specified duration in the command.
@@ -24,7 +28,7 @@ It stores infractions, reviews, shift times and similar records about individual
 - **Shift management**: Let staff members go on/off-duty and take breaks while tracking their shift time, which contributes to a customizable leaderboard (weekly/monthly). Admins can manage staff shifts by manually adding time, forcing members off duty, or voiding shifts entirely. Set custom shift types, establish quotas for specific roles, configure minimum shift durations, and log all shift changes.
 - **Leave of Absence & Reduced Activity**: Staff can request a Leave of Absence (LOA) or Reduced Activity (RA) status with an approval workflow, optional role assignment, and configurable maximum durations. You can also optionally enable status logging which logs every status update for each staff member.
 - **Staff Profiles**: Let staff members (or also normal members) have their own nickname and introduction in a customizable embed, which users can see via a command. Supervisors/Management can also reset a staff member's profile if needed.
-- **Activity Checks**: Allow supervisors+ to host activity checks which staff members have to reach to with a custom duration. Exemptions can also be set together with automation settings to automatically host activity checks. Results for activity checks are logged with an optional role ping to choice which shows an overview of who reacted, who didn't react and who were exempt.
+- **Activity Checks**: Allow supervisors+ to host activity checks which staff members have to react to with a custom duration. Exemptions can also be set together with automation settings to automatically host activity checks. Results for activity checks are logged with an optional role ping, showing an overview of who reacted, who didn't react and who were exempt.
 - **Role-based access control** - Three access tiers: Staff Roles (basic commands), Supervisor Roles (management capabilities), and Management Roles (full access including data deletion).
 
 ## Setup {#setup}
@@ -32,7 +36,8 @@ It stores infractions, reviews, shift times and similar records about individual
 1. [Enable the module](https://scnx.app/glink?page=bot/modules?query=staff-management-system) on your server.
 2. Open the [General Configuration](https://scnx.app/glink?page=bot/configuration?file=staff-management-system%7Cconfiguration) and set the **Staff Roles**, **Supervisor Roles**, and **Management Roles** to control who can access which features.
 3. Select a channel for the **General Log Channel**, which is the default channel for logging events in this module.
-4. Configure the individual feature settings as needed:
+4. Configure the individual feature settings as needed. LoA and RA are turned off until you enable the
+   **Enable Status System** option.
 
 - [Infractions](https://scnx.app/glink?page=bot/configuration?file=staff-management-system%7Cinfractions) - Infraction types, suspension settings, and DM notifications.
 - [Promotions](https://scnx.app/glink?page=bot/configuration?file=staff-management-system%7Cpromotions) - Promotion announcements and role assignment.
@@ -44,11 +49,18 @@ It stores infractions, reviews, shift times and similar records about individual
 
 ## Usage {#usage}
 
-Everyone can always view their **own** records. Viewing another member's infractions, promotions, reviews, profile or user panel requires **Supervisor** or higher (see the [General Configuration](https://scnx.app/glink?page=bot/configuration?file=staff-management-system%7Cconfiguration)). This also applies to the buttons and menus of these views.
+### Who can see what {#access}
+
+Everyone can view their **own** records. Records about other members (infractions, promotions, reviews, profiles and the
+user panel) are meant for your **Supervisor Roles** and **Management Roles**. To make sure only your team reaches them,
+limit `/staff-management`, `/duty` and `/staff-status` to the right roles in Discord's server settings
+(**Server Settings > Integrations > your bot**). Discord sets these permissions per command, not per subcommand. If
+members should be able to review your team without access to `/staff-management`, turn on the
+[`Submit Review` context command](#context-menu-actions). Context commands can be limited in the same place.
 
 ### Infractions {#infractions}
 
-[Supervisors](https://scnx.app/glink?page=bot/configuration?file=staff-management-system%7Cconfiguration) can issue infractions to staff members with the `\staff-management infraction issue` command. Infraction types can be configured in the [configuration](https://scnx.app/glink?page=bot/configuration?file=staff-management-system%7Cinfractions), with the default infraction types being: 'Warning, Strike, Demotion, Termination and Under Investigation'.
+[Supervisors](https://scnx.app/glink?page=bot/configuration?file=staff-management-system%7Cconfiguration) can issue infractions to staff members with the `/staff-management infraction issue` command. Infraction types can be configured in the [configuration](https://scnx.app/glink?page=bot/configuration?file=staff-management-system%7Cinfractions), with the default infraction types being: 'Warning, Strike, Demotion, Termination and Under Investigation'.
 Staff **cannot infract themselves**.
 You can also:
 
@@ -61,7 +73,7 @@ Infractions (including suspensions) can optionally also be sent to the infracted
 
 [Supervisors](https://scnx.app/glink?page=bot/configuration?file=staff-management-system%7Cconfiguration) can promote staff members to a higher rank by using the `/staff-management promotion promote` command. Users can view their own promotion history with the `/staff-management promotion history` command, and supervisors+ can view the promotion history of any user - this shows the full history of promotions for that user.
 
-The promotion message is customizable, and a message could be sent to the promotes user's DM's by enabling the 'DM Promoted User' option - that message is also customizable.
+The promotion message is customizable, and a message could be sent to the promoted user's DM's by enabling the 'DM Promoted User' option - that message is also customizable.
 
 Optionally, the bot can also automatically add the new role upon promotion.
 **⚠️ WARNING: This option is dangerous and could start server raids or make it worse during server raids to grant unauthorized users higher permission roles which grants dangerous permissions. The addition of roles cannot be reverted automatically - it is recommended to keep this setting disabled!**
@@ -92,7 +104,7 @@ Staff members can view who is currently on duty with `/duty active`, see the dut
 
 ### Leave of Absence & Reduced Activity status {#status}
 
-You can configure if staff members can [request a Leave of Absence (LoA) and/or a Reduced Activity (RA)](https://scnx.app/glink?page=bot/configuration?file=staff-management-system%7Cstatus). LoA's are for staff members who want to go away and have little to no responsibilities to being staff, while a RA is for staff members who still want to actively work as staff, but do less copared to normal staff.
+You can configure if staff members can [request a Leave of Absence (LoA) and/or a Reduced Activity (RA)](https://scnx.app/glink?page=bot/configuration?file=staff-management-system%7Cstatus). LoA's are for staff members who want to go away and have little to no responsibilities to being staff, while a RA is for staff members who still want to actively work as staff, but do less compared to normal staff.
 
 **Leave of Absence (LoA)**
 The LoA system can be enabled individually by enabling the 'Enable LoA System` option.
@@ -154,21 +166,21 @@ Results are sent into the configured results channel (leave empty to use the def
 | `/staff-status ra view [user:<User>]`                                                           | Check your own or another target staff member's active Reduced Activity details.                                                                                                         |
 | `/staff-status ra list filter:<Text>`                                                           | List filtered Reduced Activity status records based on your choice (`Active`, `Expired`, or `All`).                                                                                      |
 | `/staff-status ra admin user:<User>`                                                            | Administrative command to extend or manually end a staff member's active RA period, or view their complete history.                                                                      |
-| `/staff-management panel user:<User>`                                                           | Opens an interactive dashboard overview of a staff member with details per feature and data deletion options. Viewing other users requires supervisors+.                                 |
+| `/staff-management panel user:<User>`                                                           | Opens an interactive dashboard overview of a staff member with details per feature and data deletion options.                                                                            |
 | `/staff-management infraction issue user:<User> type:<Text> reason:<Text> [expiry:<Text>]`      | Issue an infraction type to a staff member.                                                                                                                                              |
 | `/staff-management infraction suspend user:<User> duration:<Text> reason:<Text>`                | Temporarily suspend a staff member, stripping their staff roles automatically for a custom duration.                                                                                     |
-| `/staff-management infraction history user:<User>`                                              | View the infractions history of an user. Viewing other users requires supervisors+.                                                                                                      |
+| `/staff-management infraction history user:<User>`                                              | View the infractions history of an user.                                                                                                                                                 |
 | `/staff-management infraction void reference:<Text>`                                            | Voids an infraction via its case ID or message link while keeping the history.                                                                                                           |
 | `/staff-management promotion promote user:<User> rank:<Role> reason:<Text> [channel:<Channel>]` | Promotes a staff member. Optionally in a different channel than the default with the 'channel' option.                                                                                   |
-| `/staff-management promotion history user:<User>`                                               | View the promotions history of an user. Viewing other users requires supervisors+.                                                                                                       |
+| `/staff-management promotion history user:<User>`                                               | View the promotions history of an user.                                                                                                                                                  |
 | `/staff-management activity-check start [channel:<Channel>]`                                    | Manually starts an activity check for the staff members.                                                                                                                                 |
 | `/staff-management activity-check view`                                                         | Check the current status of the current active activity check.                                                                                                                           |
 | `/staff-management activity-check end`                                                          | Manually ends an activity check.                                                                                                                                                         |
-| `/staff-management profile view [user:<User>]`                                                  | View the profile of a (staff) member. Viewing other users requires supervisors+.                                                                                                         |
+| `/staff-management profile view [user:<User>]`                                                  | View the profile of a (staff) member.                                                                                                                                                    |
 | `/staff-management profile edit`                                                                | Allows (staff) members to edit their profile.                                                                                                                                            |
 | `/staff-management profile wipe user:<User>`                                                    | Allows supervisors+ or management+ to reset the profile of a (staff) member.                                                                                                             |
 | `/staff-management review submit user:<User> stars:<Integer> comment:<Text>`                    | Submit a review to a (staff) member with a rating (1 - 5 stars) and feedback.                                                                                                            |
-| `/staff-management review history [user:<User>]`                                                | View the review history of an user. Viewing other users requires supervisors+.                                                                                                           |
+| `/staff-management review history [user:<User>]`                                                | View the review history of an user.                                                                                                                                                      |
 
 We recommend changing your server settings to adjust who can/can't see a specific command. This applies for all commands:
 
@@ -184,12 +196,12 @@ Follow [this guide](/docs/custom-bot/slash-commands) to adjust your server setti
 
 The following actions are also available by right-clicking a user (or long-pressing on mobile) and selecting **Apps** (see [Setting up context menu commands](/docs/custom-bot/commands#context-menus)):
 
-| Action               | Description                                                                                                                                                   |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Issue Infraction`   | Opens a form to issue an infraction (type, reason and optional expiry) to the user, like `/staff-management infraction issue`. Only supervisors+ can use it.  |
-| `Promote User`       | Shows a role selection to promote the user, like `/staff-management promotion promote`. Only supervisors+ can use it.                                         |
-| `Submit Review`      | Opens a form for the stars and comment to review the user, like `/staff-management review submit`. The 'Only let users review staff' option applies here too. |
-| `View Staff Profile` | Shows the profile of the user, like `/staff-management profile view`. Viewing other users requires supervisors+.                                              |
+| Action               | Description                                                                                                                                                                                                                      |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Issue Infraction`   | Opens a form to issue an infraction (type, reason and optional expiry) to the user, like `/staff-management infraction issue`. Only supervisors+ can use it. By default Discord shows it only to members with **Manage Server**. |
+| `Promote User`       | Shows a role selection to promote the user, like `/staff-management promotion promote`. Only supervisors+ can use it. By default Discord shows it only to members with **Manage Server**.                                        |
+| `Submit Review`      | Opens a form for the stars and comment to review the user, like `/staff-management review submit`. The 'Only let users review staff' option applies here too.                                                                    |
+| `View Staff Profile` | Shows the profile of the user, like `/staff-management profile view`.                                                                                                                                                            |
 
 ## Configuration {#configuration}
 
@@ -203,7 +215,7 @@ Configure staff access levels and default log channels in the [general configura
 | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | Staff Roles         | Role(s) that are granted permission to use basic staff utilities like managing their shifts, request a LoA/RA, receive reviews and more. |
 | Supervisor Roles    | Role(s) authorized to review LoA/RA requests, manage staff profiles, issue infractions, promote staff members and more.                  |
-| Management Roles    | Administrators holding full unrestricted access over module profiles and data deletionoptions.                                           |
+| Management Roles    | Administrators holding full unrestricted access over module profiles and data deletion options.                                          |
 | General Log Channel | The default logging channel for features that log events (such as status if enabled)                                                     |
 
 ### Infractions Configuration {#configuration-infractions}
@@ -253,12 +265,12 @@ Configure reviews settings in the [reviews configuration](https://scnx.app/glink
 
 ### Shifts Configuration {#configuration-shifts}
 
-Configure the shifts sytem for staff members, duty types, shift time leaderboards, shift time quota's for specific roles, and manage the shifts status logging in the [shifts configuration](https://scnx.app/glink?page=bot/configuration?file=staff-management-system|configs/shifts).
+Configure the shift system for staff members, duty types, shift time leaderboards, shift time quotas for specific roles, and manage the shifts status logging in the [shifts configuration](https://scnx.app/glink?page=bot/configuration?file=staff-management-system|configs/shifts).
 
 | Field                            | Description                                                                                                                                                                                                                                                      |
 | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Enable Shifts                    | Toggles the shifts system for staff members, allowing them to go on-duty, on-break, or off-duty and more. **Note: Due to a feature being used to hide this feature's command if it's disabled, your bot may require a restart to show this feature's commands.** |
-| On-Duty Role                     | An optional role that is given to a staff member when going on-duty. This is removed when the staff member goes off-duty. This is handy to easily identify poeple who are on-duty without using any commands.                                                    |
+| On-Duty Role                     | An optional role that is given to a staff member when going on-duty. This is removed when the staff member goes off-duty. This is handy to easily identify people who are on-duty without using any commands.                                                    |
 | Duty Types                       | Custom categories of duty types to allow staff to select their appropriate purpose of duty.                                                                                                                                                                      |
 | Minimum Shift Duration (minutes) | The minimum duration in minutes that staff have to be on-duty for it to count towards their total duty time. **Warning: shifts that end before this time are DELETED and CANNOT be recovered!**                                                                  |
 | Enable duty leaderboard          | Toggles the ability for staff to see a leaderboard of the people with the most duty time at the top.                                                                                                                                                             |
@@ -271,7 +283,7 @@ Configure the shifts sytem for staff members, duty types, shift time leaderboard
 
 ### Status Configuration {#configuration-status}
 
-Configure the Leave of Absence and Reduced Activity systems, allowing staff to be temporarily exempted from staff duties in the [status conifugration](https://scnx.app/glink?page=bot/configuration?file=staff-management-system|configs/status).
+Configure the Leave of Absence and Reduced Activity systems, allowing staff to be temporarily exempted from staff duties in the [status configuration](https://scnx.app/glink?page=bot/configuration?file=staff-management-system|configs/status).
 
 | Field                       | Description                                                                                                                                                                                                       |
 | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -301,16 +313,16 @@ Configure (staff) profiles with a custom profile embed and other settings in the
 
 ### Activity Checks Configuration {#configuration-activity-checks}
 
-Configue manual and automated activity checks to check if staff are active in the [activity checks configuration](https://scnx.app/glink?page=bot/configuration?file=staff-management-system|configs/activity-checks).
+Configure manual and automated activity checks to check if staff are active in the [activity checks configuration](https://scnx.app/glink?page=bot/configuration?file=staff-management-system|configs/activity-checks).
 
 | Field                      | Description                                                                                                                                                                                  |
 | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Enable Activity Checks     | Toggles the Activity Checks system, allowing you to check the activity of staff members, both manually as automatically.                                                                     |
+| Enable Activity Checks     | Toggles the Activity Checks system, allowing you to check the activity of staff members, both manually and automatically.                                                                    |
 | Roles to Check             | Roles that are expected to respond to the activity check. Leave empty to use the general staff roles.                                                                                        |
 | Check Duration (Hours)     | The duration of the activity check. The minimum is 1hr and the maximum is 168hrs (1 week)                                                                                                    |
 | Activity Check Embed       | The customizable activity check embed.                                                                                                                                                       |
 | Ended Activity Check Embed | The customizable activity check embed, which is edited from the activity check embed when the activity check has ended.                                                                      |
-| Default Sending Channel    | The channel to send the acitvity checks in. This can be overriden in the command.                                                                                                            |
+| Default Sending Channel    | The channel to send the activity checks in. This can be overridden in the command.                                                                                                           |
 | Exceptions rule            | The rule to select who are exempted from the activity checks. Choose between none, only LoA, only RA, LoA and RA or use a custom role.                                                       |
 | Custom Exception Roles     | The role(s) that are exempted from activity checks when 'custom role(s)' was chosen above.                                                                                                   |
 | Automated Checks           | Toggles the automated activity checks system.                                                                                                                                                |
@@ -321,6 +333,26 @@ Configue manual and automated activity checks to check if staff are active in th
 | Results Channel            | The channel where the activity check results are posted. The results include who reacted, who didn't, and who were exempted. Leave empty to use the general log channel.                     |
 | Ping on Results            | Toggles whether a role is pinged with the results or not.                                                                                                                                    |
 | Roles to Ping              | The custom role(s) to ping with the results.                                                                                                                                                 |
+
+## Example setup {#example}
+
+A volunteer team with shifts and leave:
+
+| Setting             | Value                              |
+| ------------------- | ---------------------------------- |
+| Staff Roles         | `Staff`                            |
+| Supervisor Roles    | `Team Lead`                        |
+| Management Roles    | `Management`                       |
+| Enable Shifts       | Enabled, On-Duty Role `On Duty`    |
+| Enable Quota System | Enabled, weekly, set per role      |
+| Enable LoA System   | Enabled, Require Approval for LoA? |
+
+Start with one or two systems and enable the others later. New staff can come in through [Applications](/docs/custom-bot/modules/support/applications).
+
+## What can it not do? {#limits}
+
+- It counts duty time and records decisions. It does not count chat messages: for message and voice goals use [Staff-Goals](/docs/custom-bot/modules/administration/team-goals).
+- It moderates nobody outside your team. Member punishments belong to [Moderation](/docs/custom-bot/modules/moderation/).
 
 ## Troubleshooting {#troubleshooting}
 
@@ -345,8 +377,8 @@ Sometimes you can experience issues that may not be as easy to fix. Most of the 
 <details>
     <summary>When suspending an user, the roles are not being removed.</summary>
     <ul>
-        <li>Make sure that the user's highest role is **lower** than the bot's highest role. The bot cannot manage roles above it's own role.</li>
-        <li>Make sure that the suspension heirachy role is set properly in the <a href="#configuration-infractions">infractions configuration</a> so that the role is actually on the user, and roles above it are removed.</li>
+        <li>Make sure that the user's highest role is **lower** than the bot's highest role. The bot cannot manage roles above its own role.</li>
+        <li>Make sure that the suspension hierarchy role is set properly in the <a href="#configuration-infractions">infractions configuration</a> so that the role is actually on the user, and roles above it are removed.</li>
         <li>Make sure that the bot has the `Manage Roles` permission to remove/add roles. We recommend giving the bot `administrator` permission to have all permissions without worrying with individual permissions.</li>
     </ul>
 </details>
@@ -355,7 +387,7 @@ Sometimes you can experience issues that may not be as easy to fix. Most of the 
     <summary>After an activity check ended, the activity check message never changes to the ended message.</summary>
     <ul>
         <li>Make sure that both messages use either the default message editor, or components V2 (message editor V4). If one of either messages use a different type of Discord message, it won't update. This is a Discord limitation and not a bug.</li>
-        <li>Make sure the bot isn't running with any issues when the activity check ends. Check the results message to see if it actually ended (properly). Other problems are liekly logged in the error-logs of your bot. Please contact our support team via https://scnx.app/help for help with that.</li>
+        <li>Make sure the bot isn't running with any issues when the activity check ends. Check the results message to see if it actually ended (properly). Other problems are likely logged in the error-logs of your bot. Please contact our support team via https://scnx.app/help for help with that.</li>
     </ul>
 </details>
 
@@ -366,13 +398,13 @@ Sometimes you can experience issues that may not be as easy to fix. Most of the 
     1. Make sure the feature is actually enabled and is not experiencing issues.
     2. Reload the configuration.
     3. If that didn't work, try restarting the bot.
-    4. If that also didn't work, refresh your Diacord client (Ctrl + R on desktop, fully close and re-open Discord on mobile)
+    4. If that also didn't work, refresh your Discord client (Ctrl + R on desktop, fully close and re-open Discord on mobile)
 
 </details>
 
 ## Stored data {#data-usage}
 
-The Staff Managament Module is a big module, which means many things can be stored at once. To support our commitment to full transparency, this guide explains every piece of stored data by database models.
+The Staff Management Module is a big module, which means many things can be stored at once. To support our commitment to full transparency, this guide explains every piece of stored data by database models.
 There is a sub-category for each database model, meaning you get an insight for every single bit of data stored.
 With each model, there is also an explanation of which data gets deleted.
 
@@ -393,7 +425,7 @@ All database models automatically record two standard timestamps:
 - **Target Roles:** The target roles are stored to keep track of which roles are required to respond to the activity check. This is a critical part of this feature. Without this, activity checks will be completely unusable.
 - **Responded Users:** The responded users are stored to check who responded to the activity checks. This is also shown at the end results.
 - **Status:** The activity check status is stored to check if an activity check is currently active or inactive.
-- **Iniatior ID:** The initiator ID is stored to know who started the activity check. This is null if it's an automated check (showcased as 'system' in the activity check message)
+- **Initiator ID:** The initiator ID is stored to know who started the activity check. This is null if it's an automated check (showcased as 'system' in the activity check message)
 - **Is Automated:** The check of 'isAutomated' is stored to see if the check was an automated check. This is an additional check besides initiator ID to make sure it was an automated check.
 
 **ActivityCheckResponse model below**
@@ -425,7 +457,7 @@ _Deleting status data (`Data Deletion > Delete Status`) resets the user's active
 - **User ID:** The user ID is stored to know who requested the status.
 - **Type:** The type field is used to remember and know if the user requested an LoA or an RA.
 - **Reason:** The reason of the status request.
-- **Start Date:** The start date of the status. Used for seeing when the status started and calculting the end date.
+- **Start Date:** The start date of the status. Used for seeing when the status started and calculating the end date.
 - **End Date:** The end date of the status.
 - **Status:** The current status of a LoA/RA (e.g. pending, approved, denied)
 - **Approver ID:** The user ID of the staff member who approved the LoA/RA.
@@ -447,7 +479,7 @@ _Deleting promotions data via the user panel (`Data Deletion > Delete Promotions
 _The `StaffProfile` row itself is persistent and is **never deleted** by panel actions. Deleting shifts data (`Data Deletion > Delete Shifts`) only resets active shift tracking fields (`onDuty`, `onBreak`, `breakStartTime`, `lastClockIn`). Selecting `Delete ALL data` resets custom profile details (`customNickname`, `customIntro`) and clears suspension status back to defaults._
 
 - **User ID:** The User ID of the staff member.
-- **Points (ignore):** Not used. Was made for a feature I planned, though i've since cancelled the idea :/ (will be removed in the next update).
+- **Points:** Not used.
 - **On Duty:** The on duty boolean is used to recognize if an user is currently on duty. If so, things are done like giving the on duty role, if configured.
 - **last Clock In:** The last clock in date is used to remember when the user last went on duty. Also used to calculate the total shift time.
 - **Activity status:** This is used to recognize what status the user is on: On-duty, on LoA or on RA. This is also shown in the staff profile.

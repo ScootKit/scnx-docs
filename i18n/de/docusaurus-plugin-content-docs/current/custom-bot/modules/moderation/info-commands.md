@@ -10,6 +10,10 @@ Fügt Befehle mit Informationen über bestimmte Bereiche deines Servers hinzu
 
 <ModuleOverview moduleName="info-commands" />
 
+## Wofür ist das gut? {#use-case}
+
+Jemand aus dem Moderationsteam will in Sekunden sehen, wann ein Account erstellt wurde und beigetreten ist, ohne den Chat zu verlassen.
+
 ## Funktionen {#features}
 
 - Fügt [verschiedene Befehle](#commands) hinzu, mit denen du Informationen über deinen Server, Kanäle, Nutzer und Rollen erhalten kannst.
@@ -34,6 +38,8 @@ Nutzer und Administratoren können alle [Slash-Befehle](#commands) verwenden, um
 ## Befehle {#commands}
 
 <SlashCommandExplanation />
+
+Die Antworten sieht nur, wer den Befehl ausgeführt hat.
 
 | Befehl                            | Beschreibung                                                                                                                                                       |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -65,6 +71,23 @@ der [Konfiguration](https://scnx.app/de/glink?page=bot/configuration?file=info-c
 | Kanal nicht gefunden  | Diese Fehlermeldung wird angezeigt, wenn ein ausgewählter Kanal nicht gefunden wurde.                                 |
 | Rolle nicht gefunden  | Diese Fehlermeldung wird angezeigt, wenn eine ausgewählte Rolle nicht gefunden wurde.                                 |
 | Avatar-Nachricht      | Diese Nachricht wird gesendet, wenn der Avatar eines Nutzers angefragt wird.                                          |
+
+## Beispiel-Einrichtung {#example}
+
+Einstellen musst du nichts. Typische Fälle:
+
+| Befehl                    | Wofür                       |
+| ------------------------- | --------------------------- |
+| `/info user user:@name`   | Verdächtigen Account prüfen |
+| `/info role role:@Helfer` | Sehen, wer eine Rolle hat   |
+| `/info server`            | Serverzahlen nachsehen      |
+
+Mit [Invite-Tracking](/de/docs/custom-bot/modules/moderation/invite-tracking) zeigt die Nutzeransicht auch Einladungen.
+
+## Was kann das Modul nicht? {#limits}
+
+- Nachrichtenverlauf oder Strafen zeigt es nicht. Frühere Fälle findest du mit `/moderate actions` aus der [Moderation](/de/docs/custom-bot/modules/moderation/).
+- Über Personen, die nicht auf deinem Server sind, zeigt es nichts.
 
 ## Fehlerbehebung {#troubleshooting}
 

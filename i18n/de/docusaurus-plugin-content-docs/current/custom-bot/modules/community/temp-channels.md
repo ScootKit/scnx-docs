@@ -1,14 +1,32 @@
 ---
-title: "Temporäre Kanäle: Befehle und Einstellungen"
+title: "Discord temporäre Voice-Channels: Join-to-Create einrichten"
 sidebar_label: "Temporäre Kanäle"
-description: "Übersicht aller /temp-channel-Befehle und Konfigurationsfelder für temporäre Sprachkanäle, inklusive No-Mic-Kanal, Archivierung und gespeicherter Daten."
+description: "Join-to-Create auf Discord: Mitglieder bekommen eigene temporäre Sprachkanäle, stellen sie privat, laden andere ein, leere Kanäle werden gelöscht oder archiviert."
 ---
 
 # Temporäre Kanäle
 
-Ermögliche es Benutzern, schnell Sprachkanäle zu erstellen, indem sie einem Sprachkanal beitreten.
+Temporäre Kanäle sind Join-to-Create-Sprachkanäle: Ein Mitglied betritt einen bestimmten Sprachkanal, der Bot erstellt ihm einen eigenen, verschiebt es dorthin und entfernt den Kanal wieder, sobald er leer ist.
 
 <ModuleOverview moduleName="temp-channels" />
+
+## Beispiel: Join-to-Create für einen Gaming-Server {#example}
+
+| Einstellung | Wert | Wirkung |
+| --- | --- | --- |
+| Kanal | ➕ Kanal erstellen | Wer beitritt, bekommt einen Kanal. |
+| Kategorie | Voice-Lounge | Neue Kanäle erscheinen dort und übernehmen ihre Rechte. |
+| Kanalname | `Raum von %nickname%` | Zum Beispiel "Raum von Alex". |
+| Löschverzögerung | `10` | Ein leerer Kanal verschwindet nach 10 Sekunden. |
+| Kanalmodus ändern erlauben | an | Besitzer können den Kanal privat stellen und Freunde hinzufügen. |
+| Umgehungsrollen für den privaten Modus | @Moderator | Dein Team sieht auch private Kanäle und kann beitreten. |
+| Einstellungskanal | #kanal-einstellungen | Besitzer verwalten ihren Kanal per Knopf. |
+
+## Was geht mit temporären Kanälen nicht? {#limits}
+
+- **Mehrere Erstell-Kanäle.** Es gibt eine Einstellung "Kanal", also genau einen Join-to-Create-Kanal mit einer Kategorie und einem Namensformat.
+- **Mehr als ein Kanal pro Mitglied.** Wer erneut beitritt, landet im vorhandenen Kanal.
+- **Den Kanal an jemand anderen übergeben.** Besitzer bleibt, wer ihn erstellt hat.
 
 ## Funktionen {#features}
 
@@ -53,10 +71,10 @@ Alternativ kannst du die tastenbasierte Benutzeroberfläche zur Verwaltung deine
 
 | Befehl                                                                                         | Beschreibung                                                                                                                                                       |
 | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `/temp-channel mode public:<Boolean>`                                                          | Schalte deinen Kanal zwischen öffentlichem und privatem Modus um. Nur verfügbar, wenn die Option „Kanaländerungen erlauben" aktiviert ist.                         |
-| `/temp-channel add-user user:<User>`                                                           | Gewähre einem Benutzer Zugriff auf deinen temporären Kanal (relevant für private Kanäle). Nur verfügbar, wenn die Option „Kanaländerungen erlauben" aktiviert ist. |
-| `/temp-channel remove-user user:<User>`                                                        | Entziehe einem Benutzer den Zugriff auf deinen temporären Kanal. Nur verfügbar, wenn die Option „Kanaländerungen erlauben" aktiviert ist.                          |
-| `/temp-channel list-users`                                                                     | Zeige eine Liste der Benutzer an, denen Zugriff auf deinen Kanal gewährt wurde. Nur verfügbar, wenn die Option „Kanaländerungen erlauben" aktiviert ist.           |
+| `/temp-channel mode public:<Boolean>`                                                          | Schalte deinen Kanal zwischen öffentlichem und privatem Modus um. Nur verfügbar, wenn die Option „Kanalmodus ändern erlauben" aktiviert ist.                         |
+| `/temp-channel add-user user:<User>`                                                           | Gewähre einem Benutzer Zugriff auf deinen temporären Kanal (relevant für private Kanäle). Nur verfügbar, wenn die Option „Kanalmodus ändern erlauben" aktiviert ist. |
+| `/temp-channel remove-user user:<User>`                                                        | Entziehe einem Benutzer den Zugriff auf deinen temporären Kanal. Nur verfügbar, wenn die Option „Kanalmodus ändern erlauben" aktiviert ist.                          |
+| `/temp-channel list-users`                                                                     | Zeige eine Liste der Benutzer an, denen Zugriff auf deinen Kanal gewährt wurde. Nur verfügbar, wenn die Option „Kanalmodus ändern erlauben" aktiviert ist.           |
 | `/temp-channel edit [user-limit:<Integer>] [bitrate:<Integer>] [name:<Text>] [nsfw:<Boolean>]` | Bearbeite die Einstellungen deines temporären Kanals. Nur verfügbar, wenn die Option „Kanaländerungen erlauben" aktiviert ist.                                     |
 | `Add to Channel` (Nutzer-Kontextmenü)                                                          | Fügt einen Nutzer zu deinem temporären Kanal hinzu. Nur der Ersteller des temporären Kanals kann es in diesem Kanal nutzen.                                        |
 | `Remove from Channel` (Nutzer-Kontextmenü)                                                     | Entfernt einen Nutzer aus deinem temporären Kanal. Nur der Ersteller des temporären Kanals kann es in diesem Kanal nutzen.                                         |
@@ -75,20 +93,21 @@ In dieser Konfigurationsdatei kannst du das Modul konfigurieren. Öffne sie in d
 | Kategorie                                  | Die Kategorie, in der neue temporäre Kanäle erstellt werden.                                                                                                                                                                                        |
 | Kanalname                                  | Das Format für temporäre Kanalnamen. Unterstützt die Variablen `%username%`, `%nickname%`, `%number%` und `%tag%`.                                                                                                                                  |
 | No-Mic-Kanal erstellen                     | Falls aktiviert, wird neben jedem Sprachkanal ein Textkanal erstellt, der nur für Benutzer sichtbar ist, die sich aktuell im Sprachkanal befinden.                                                                                                  |
-| No-Mic-Kanal-Nachricht                     | Die Nachricht, die im „No-Mic"-Textkanal gesendet wird, wenn dieser erstellt wird.                                                                                                                                                                  |
+| No-Mic Kanalnachricht | Die Nachricht, die im „No-Mic"-Textkanal gesendet wird, wenn dieser erstellt wird. |
 | PN senden                                  | Falls aktiviert, sendet der Bot eine Direktnachricht an den Benutzer, wenn sein temporärer Kanal erstellt wurde.                                                                                                                                    |
-| Privatnachricht                            | Der Inhalt der Direktnachricht, die an Benutzer gesendet wird, wenn ihr Kanal erstellt wurde.                                                                                                                                                       |
-| Öffentliche Channel                        | Falls aktiviert, werden die Berechtigungen neu erstellter Kanäle mit der Kategorie synchronisiert (wodurch sie für jeden sichtbar werden).                                                                                                          |
+| Nachrichteninhalt | Der Inhalt der Direktnachricht, die an Benutzer gesendet wird, wenn ihr Kanal erstellt wurde. |
+| Standardmäßig auf öffentliche Kanäle | Falls aktiviert (Standard), sind neue temporäre Kanäle öffentlich und übernehmen die Berechtigungen der Kategorie. Sonst starten sie privat. |
 | Umgehungsrollen für den privaten Modus     | Rollen, die private temporäre Kanäle immer betreten und sehen können, unabhängig davon, wer sie erstellt hat. Nützlich für Teammitglieder oder Moderatoren-Rollen.                                                                                  |
-| Kanaländerungen erlauben                   | Falls aktiviert, können Kanalersteller zwischen öffentlichem und privatem Modus wechseln und den Benutzerzugriff verwalten.                                                                                                                         |
+| Kanalmodus ändern erlauben | Falls aktiviert, können Kanalersteller zwischen öffentlichem und privatem Modus wechseln und den Benutzerzugriff verwalten. |
 | Einstellungskanal                          | Ein Textkanal, in dem der Bot ein Einstellungsmenü mit Schaltflächen zur Verwaltung temporärer Kanäle postet. Leer lassen zum Deaktivieren.                                                                                                         |
-| No-Mic-Channel für Einstellungen verwenden | Falls aktiviert, wird das Einstellungsmenü im „No-Mic"-Textkanal gesendet (oder im integrierten Discord-Textchat des Sprachkanals, falls „No-Mic"-Kanäle deaktiviert sind).                                                                         |
-| Einstellungsnachricht                      | Die im Einstellungsmenü angezeigte Nachricht.                                                                                                                                                                                                       |
-| Maximale aktive Kanäle                     | Die maximale Anzahl gleichzeitig aktiver (nicht archivierter) temporärer Kanäle. Auf `0` setzen für unbegrenzt.                                                                                                                                     |
+| No-Mic Kanal für Einstellungen | Falls aktiviert, wird das Einstellungsmenü im „No-Mic"-Textkanal gesendet (oder im integrierten Discord-Textchat des Sprachkanals, falls „No-Mic"-Kanäle deaktiviert sind). |
+| Einstellungspanel Nachricht | Die im Einstellungsmenü angezeigte Nachricht. |
+| Kanallimit aktivieren | Falls aktiviert, ist die Anzahl gleichzeitig bestehender temporärer Kanäle begrenzt. |
+| Maximale aktive Kanäle | _Nur sichtbar, wenn "Kanallimit aktivieren" aktiviert ist._ Wie viele aktive (nicht archivierte) temporäre Kanäle gleichzeitig existieren können. Standard: 10. |
 | Nachricht bei erreichtem Kanal-Limit       | Die Nachricht, die per Direktnachricht an einen Benutzer gesendet wird, der versucht, einen Kanal zu erstellen, wenn das Limit erreicht ist.                                                                                                        |
 | Kanalarchivierung aktivieren               | Falls aktiviert, werden Kanäle in eine versteckte Archiv-Kategorie verschoben, wenn alle Mitglieder sie verlassen, anstatt gelöscht zu werden. Der Kanal des Erstellers wird wiederhergestellt, sobald dieser dem Erstellungskanal erneut beitritt. |
 | Archivkategorie                            | Die Kategorie, in die archivierte Kanäle verschoben werden. Diese Kategorie sollte für normale Benutzer ausgeblendet sein.                                                                                                                          |
-| Archivierte Kanäle nach (Stunden) löschen  | Wie lange ein archivierter Kanal aufbewahrt wird, bevor er dauerhaft gelöscht wird. Auf 180 setzen, um ihn nie automatisch zu löschen. Standard: 168 (7 Tage).                                                                                      |
+| Archivierte Kanäle nach (Stunden) löschen  | Wie lange ein archivierter Kanal aufbewahrt wird, bevor er dauerhaft gelöscht wird. Auf `0` setzen, um ihn nie automatisch zu löschen. Standard: 168 (7 Tage).                                                                                      |
 
 :::tip
 Die **Nutzerlisten-Nachricht**, die `/temp-channel list-users` sendet (`listUsers` in der Konfiguration),
@@ -106,7 +125,7 @@ Archivierte Kanäle werden nach Ablauf der konfigurierten Dauer (Standard: 7 Tag
 Um die Archivierung einzurichten:
 
 1. Erstelle eine Kategorie für archivierte Kanäle und verbirg sie vor normalen Benutzern.
-2. Aktiviere „Archivierung aktivieren" in der [Konfiguration](#configuration) und lege die Archivkategorie fest
+2. Aktiviere „Kanalarchivierung aktivieren" in der [Konfiguration](#configuration) und lege die Archivkategorie fest
 3. Passe optional die Dauer für das automatische Löschen an.
 
 ## Fehlerbehebung {#troubleshooting}
@@ -135,6 +154,14 @@ Um die Archivierung einzurichten:
     <li>Stelle sicher, dass „No-Mic-Kanal erstellen" in der Konfiguration aktiviert ist.</li>
   </ul>
 </details>
+
+## Warum fliegt ein Mitglied sofort aus dem Erstell-Kanal? {#limit-reached}
+
+"Kanallimit aktivieren" ist an, und die Zahl bei "Maximale aktive Kanäle" ist erreicht. Das Mitglied bekommt die "Nachricht bei erreichtem Kanal-Limit" als PN, sieht sie also nur mit offenen PNs. Erhöhe das Limit oder schalte es aus.
+
+## Warum hat ein Mitglied wieder den alten Kanalnamen? {#old-name}
+
+Mit "Kanalarchivierung aktivieren" bekommt ein zurückkehrendes Mitglied seinen archivierten Kanal samt Namen zurück. Ein geändertes "Kanalname"-Format gilt für neu erstellte Kanäle.
 
 ## Gespeicherte Daten {#data-usage}
 

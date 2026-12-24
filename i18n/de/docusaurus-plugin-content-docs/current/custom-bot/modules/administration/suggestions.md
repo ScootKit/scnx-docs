@@ -10,6 +10,10 @@ Fortschrittliches Modul, um Vorschläge auf deinem Server zu bearbeiten.
 
 <ModuleOverview moduleName="suggestions" />
 
+## Wofür ist das gut? {#use-case}
+
+Ideen gehen im Chat unter. Mit Vorschlägen ist jede Idee eine Nachricht mit Abstimmung, Diskussions-Thread und einem klaren Ja oder Nein vom Team.
+
 ## Funktionen {#features}
 
 - Lasse deine Nutzer Vorschläge auf Discord einreichen, indem sie
@@ -21,10 +25,11 @@ Fortschrittliches Modul, um Vorschläge auf deinem Server zu bearbeiten.
 
 ## Einrichtung {#setup}
 
-1. Erstelle für die Vorschläge einen Kanal (oder wähle einen aus). Der Bot benötigt folgende Rechte auf diesen: "Kanal
-   anzeigen" ("View channel"), "Nachrichten senden ("Send messages") und "Nachrichtenverlauf sehen" ("View message history")
-2. Stelle sicher, dass [Berechtigungen](/docs/custom-bot/slash-commands) für `/manage-suggestions` richtig konfiguriert sind, um zu verhindern,
-   dass Nutzer Vorschläge als Admin verwalten können.
+1. Erstelle für die Vorschläge einen Kanal (oder wähle einen aus). Der Bot braucht dort die Berechtigungen "Kanal ansehen",
+   "Nachrichten senden", "Links einbetten", "Nachrichtenverlauf anzeigen", "Reaktionen hinzufügen", "Nachrichten verwalten"
+   und "Öffentliche Threads erstellen".
+2. Standardmäßig können nur Mitglieder mit der Berechtigung "Nachrichten verwalten" `/manage-suggestion` nutzen. Ändern
+   kannst du das in den [Befehlsberechtigungen](/docs/custom-bot/slash-commands) deines Servers.
 3. Öffne die [Modul-Konfiguration](https://scnx.app/de/glink?page=bot/configuration?file=suggestions%7Cconfig).
 4. [Konfiguriere](#configuration) das Modul.
 5. Lade die Konfiguration neu, um Änderungen zu übernehmen.
@@ -32,9 +37,10 @@ Fortschrittliches Modul, um Vorschläge auf deinem Server zu bearbeiten.
 ## Nutzung {#usage}
 
 - Nutzer können einen neuen Vorschlag mit `/suggestion` einreichen. Neue Vorschläge werden in den konfigurierten Kanal gesendet.
-- Wenn aktiviert, werden Nachrichten, die in den Vorschläge-Kanal gesendet werden, automatisch zu Vorschlägen konvertiert.
+- Wenn aktiviert, werden Nachrichten von Mitgliedern im Vorschläge-Kanal automatisch zu Vorschlägen, die ursprüngliche
+  Nachricht wird gelöscht.
 - Andere Nutzer können mit den konfigurierten Reaktionen abstimmen und mit Threads zu den Vorschlägen kommentieren.
-- Admins können Vorschläge mit `/manage-suggestions` annehmen oder ablehnen und optional auch einen Kommentar zu ihrer Entscheidung angeben. Darüber
+- Admins können Vorschläge mit `/manage-suggestion` annehmen oder ablehnen und optional auch einen Kommentar zu ihrer Entscheidung angeben. Darüber
   wird der Vorschlag-Ersteller, wenn konfiguriert, über PNs informiert.
 
 ## Befehle {#commands}
@@ -61,20 +67,41 @@ Mit dieser Konfigurationsdatei kannst du Funktionen des Moduls konfigurieren und
 Öffne sie in
 deinem [Dashboard](https://scnx.app/de/glink?page=bot/configuration?file=suggestions%7Cconfig).
 
-| Feld                                          | Beschreibung                                                                                                                                                                                                                                                    |
-| --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Vorschlagskanal                               | Kanal, in welchen neue Vorschläge gesendet und (wenn "Vorschläge von Nachrichten im Kanal erstellen" aktiviert ist) erstellt werden.                                                                                                                            |
-| Vorschläge von Nachrichten im Kanal erstellen | Wenn aktiviert, werden Nachrichten, die von Nutzern in den Vorschläge-Kanal gesendet werden, automatisch zu Vorschlägen konvertiert.                                                                                                                            |
-| Reaktionen                                    | Der Bot wird diese Reaktionen unter Vorschläge hinzufügen. Du kannst diese Reaktionen als Abstimmung verwenden (z. B. mit „👍" und „👎"). Bitte gib entweder die Unicode-Version (für integrierte Emojis) oder die Emoji-ID (für benutzerdefinierte Emojis) an. |
-| Nutzerkommentare in Threads                   | Wenn aktiviert, wird der Bot unter jedem Vorschlag einen neuen Thread erstellen, damit Nutzer kommentieren können. Kommentieren über Befehle wurde entfernt.                                                                                                    |
-| Thread-Name                                   | _Nur sichtbar, wenn "Nutzerkommentare in Threads" aktiviert ist_<br/>Das ist der Name der Threads, die unter Vorschlägen erstellt werden.                                                                                                                       |
-| "Erfolgreich eingereicht"-Nachricht           | Dies ist die Nachricht, welche Nutzer sehen, nachdem sie ihren Vorschlag über den Befehl [`/suggestion`](#commands) eingereicht haben.                                                                                                                          |
-| Benachrichtigungsrolle                        | Diese Rolle wird jedes mal erwähnt, wenn ein neuer Vorschlag erstellt wurde.                                                                                                                                                                                    |
-| PN-Benachrichtigungen senden                  | Wenn aktiviert, bekommt der Ersteller eine PN, wenn ein Administrator seinen Vorschlag bearbeitet hat.                                                                                                                                                          |
-| PN-Statusbenachrichtigung                     | _Nur sichtbar, wenn "PN-Benachrichtugungen senden" aktiviert ist_<br/>Das ist die Nachricht, welche dem Ersteller gesendet wird, wenn sein Vorschlag von einem Administrator bearbeitet wurde.                                                                  |
-| Unbeantwortete Vorschlags-Nachricht           | So sieht ein Vorschlag im Vorschläge-Kanal aus, wenn noch kein Admin den Vorschlag bearbeitet hat. Die Nachricht wird bearbeitet, wenn ein Admin den Vorschlag bearbeitet hat.                                                                                  |
-| Abgelehnte Vorschlags-Nachricht               | So sieht ein Vorschlag im Vorschläge-Kanal aus, wenn ein Admin den Vorschlag abgelehnt hat. Die originale Nachricht ("Unbeantwortete Vorschlags-Nachricht") wird zu diesem Wert verändert, wenn ein Admin den Vorschlag abgelehnt hat.                          |
-| Angenommene Vorschlags-Nachricht              | So sieht ein Vorschlag im Vorschläge-Kanal aus, wenn ein Admin den Vorschlag angenommen hat. Die originale Nachricht ("Unbeantwortete Vorschlags-Nachricht") wird zu diesem Wert verändert, wenn ein Admin den Vorschlag angenommen hat.                        |
+| Feld                                          | Beschreibung                                                                                                                                                                                                                             |
+| --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Vorschlagskanal                               | Kanal, in welchen neue Vorschläge gesendet und (wenn "Vorschläge von Nachrichten im Kanal erstellen" aktiviert ist) erstellt werden.                                                                                                     |
+| Vorschläge von Nachrichten im Kanal erstellen | Wenn aktiviert, werden Nachrichten, die von Nutzern in den Vorschläge-Kanal gesendet werden, automatisch zu Vorschlägen konvertiert.                                                                                                     |
+| Reaktionen                                    | Diese Reaktionen setzt der Bot unter Vorschläge, zum Beispiel „👍" und „👎" zum Abstimmen. Du wählst sie mit der Emoji-Auswahl.                                                                                                          |
+| Nutzerkommentare in Threads                   | Wenn aktiviert, wird der Bot unter jedem Vorschlag einen neuen Thread erstellen, damit Nutzer kommentieren können. Kommentieren über Befehle wurde entfernt.                                                                             |
+| Thread-Name                                   | _Nur sichtbar, wenn "Nutzerkommentare in Threads" aktiviert ist_<br/>Das ist der Name der Threads, die unter Vorschlägen erstellt werden.                                                                                                |
+| "Erfolgreich eingereicht"-Nachricht           | Dies ist die Nachricht, welche Nutzer sehen, nachdem sie ihren Vorschlag über den Befehl [`/suggestion`](#commands) eingereicht haben.                                                                                                   |
+| Benachrichtigungsrolle                        | Diese Rolle wird jedes mal erwähnt, wenn ein neuer Vorschlag erstellt wurde.                                                                                                                                                             |
+| PN-Benachrichtigungen senden                  | Wenn aktiviert, bekommt der Ersteller eine PN, wenn ein Administrator seinen Vorschlag bearbeitet hat.                                                                                                                                   |
+| PN-Statusbenachrichtigung                     | _Nur sichtbar, wenn "PN-Benachrichtugungen senden" aktiviert ist_<br/>Das ist die Nachricht, welche dem Ersteller gesendet wird, wenn sein Vorschlag von einem Administrator bearbeitet wurde.                                           |
+| Unbeantwortete Vorschlags-Nachricht           | So sieht ein Vorschlag im Vorschläge-Kanal aus, wenn noch kein Admin den Vorschlag bearbeitet hat. Die Nachricht wird bearbeitet, wenn ein Admin den Vorschlag bearbeitet hat.                                                           |
+| Abgelehnte Vorschlags-Nachricht               | So sieht ein Vorschlag im Vorschläge-Kanal aus, wenn ein Admin den Vorschlag abgelehnt hat. Die originale Nachricht ("Unbeantwortete Vorschlags-Nachricht") wird zu diesem Wert verändert, wenn ein Admin den Vorschlag abgelehnt hat.   |
+| Angenommene Vorschlags-Nachricht              | So sieht ein Vorschlag im Vorschläge-Kanal aus, wenn ein Admin den Vorschlag angenommen hat. Die originale Nachricht ("Unbeantwortete Vorschlags-Nachricht") wird zu diesem Wert verändert, wenn ein Admin den Vorschlag angenommen hat. |
+
+## Beispiel-Einrichtung {#example}
+
+Eine Vorschlagsbox für deine Community:
+
+| Einstellung                                   | Wert          |
+| --------------------------------------------- | ------------- |
+| Vorschlagskanal                               | `#vorschläge` |
+| Vorschläge von Nachrichten im Kanal erstellen | Aktiviert     |
+| Reaktionen                                    | 👍 👎         |
+| Nutzerkommentare in Threads                   | Aktiviert     |
+| Benachrichtigungsrolle                        | `Admin`       |
+| PN-Benachrichtigungen senden                  | Aktiviert     |
+
+Dein Team antwortet mit `/manage-suggestion`, das Mitglied bekommt das Ergebnis per DM.
+
+## Was kann das Modul nicht? {#limits}
+
+- Es gibt einen Vorschlagskanal, nicht einen je Kategorie.
+- Stimmen nehmen keinen Vorschlag automatisch an. Entschieden wird vom Team.
+- Eine Option für anonyme Vorschläge gibt es nicht.
 
 ## Fehlerbehebung {#troubleshooting}
 
@@ -88,7 +115,7 @@ Bitte überprüfe Folgendes:
     <li>Stelle sicher, dass der Bot die benötigten Berechtigungen auf den Vorschläge-Kanal hat: "Kanal anzeigen" ("View channel"), "Nachrichten senden ("Send messages") und "Nachrichtenverlauf sehen" ("View message history").</li>
     <li>Stelle sicher, dass die konfigurierte Benachrichtigungsrolle korrekt ist (oder das Feld leer).</li>
     <li>Stelle sicher, dass der Thread-Name kürzer als 100 Zeichen ist.</li>
-    <li>Stelle sicher, dass die Reaktionen im richtigen Unicode-Format (wenn du ein integriertes Emoji verwendest) oder im Discord-Emoji-Format (für benutzerdefinierte Emojis) sind.</li>
+    <li>Stelle sicher, dass die eigenen Emojis unter "Reaktionen" noch existieren.</li>
     <li>Wenn du die Funktion "Vorschläge von Nachrichten im Kanal erstellen" aktiviert hast, stelle bitte sicher, dass der Bot die Berechtigung "Nachrichten verwalten" ("Manage messages") hat.</li>
 </ul>
 </details>

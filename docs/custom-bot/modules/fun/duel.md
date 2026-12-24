@@ -1,7 +1,7 @@
 ---
 title: "Duel module: rules, commands and setup"
 sidebar_label: "Duel"
-description: "Explains the Shoot, Guard and Reload actions of a duel, how invitations are accepted or expire, the /duel command and its user context menu command."
+description: "Explains the Use gun, Guard and Load gun actions of a duel, how invitations are accepted or expire, the /duel command and its user context menu command."
 ---
 
 # Duel
@@ -13,7 +13,7 @@ Let users play the game "Duel" on your Discord.
 ## Features {#features}
 
 - Challenge another user to a turn-based duel game.
-- Simple mechanics with three actions: Shoot, Guard, and Reload.
+- Simple mechanics with three actions: Use gun, Guard, and Load gun.
 - Interactive button-based gameplay directly in Discord.
 - Invitation system with accept/deny options and automatic expiry.
 
@@ -28,11 +28,11 @@ Use the `/duel` command to challenge another user. The challenged user has 2 min
 
 Once the game starts, both players choose one of three actions each round by clicking buttons:
 
-- **Shoot** - Fire your gun at the opponent. Requires at least one bullet. If the opponent is not guarding, you win.
-- **Guard** - Defend against a shot. You cannot guard more than 5 times in a row; after that, your guard breaks.
-- **Reload** - Add a bullet to your gun. You can hold a maximum of 5 bullets. You are vulnerable while reloading.
+- **Use gun** - Fire your gun at the opponent. Requires at least one loaded bullet. You win if your opponent is loading their gun in the same round.
+- **Guard** - Dodge a shot. Guarding four times in a row is safe; from the fifth guard in a row on, a shot gets through.
+- **Load gun** - Add a bullet to your gun. You can hold a maximum of 5 bullets. You are vulnerable while loading.
 
-Both players make their choices simultaneously. Once both have chosen, the round resolves and the next round begins. The game ends when a player successfully shoots an unguarded opponent.
+Both players choose secretly. Once both have chosen, the round resolves and the next round begins. If both shoot at once, nobody is hit. A duel, including the invitation, lasts at most 10 minutes. You cannot challenge yourself.
 
 ## Commands {#commands}
 

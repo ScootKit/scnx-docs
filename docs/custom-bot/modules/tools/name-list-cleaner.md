@@ -10,13 +10,16 @@ Remove special characters from the beginning of usernames to keep the member lis
 
 <ModuleOverview moduleName="name-list-cleaner" />
 
+## When is it useful? {#use-case}
+
+Members put `!` or `.` in front of their name to appear at the top of the member list. The module removes these characters automatically.
+
 ## Features {#features}
 
 - Automatically remove special characters from the beginning of member nicknames.
-- Choose between cleaning nicknames (keeping the rest) or removing them entirely.
 - Configure a whitelist or blacklist of allowed/blocked characters.
 - Exempt specific users from name cleaning.
-- Optionally check usernames in addition to nicknames.
+- Works on the name shown on your server: the nickname, or the display name if there is none.
 - Processes all existing members on bot startup and monitors changes in real-time.
 
 ## Setup {#setup}
@@ -30,8 +33,10 @@ Remove special characters from the beginning of usernames to keep the member lis
 Once enabled, the module works automatically:
 
 - When the bot starts, it scans all existing members and cleans any nicknames that start with special characters.
-- When a member updates their nickname or username, the bot checks and cleans it in real-time.
-- By default, all non-alphanumeric characters at the start of names are removed. You can customize this behavior with the whitelist/blacklist configuration.
+- When a member changes their nickname, username or display name, the bot checks and cleans it right away.
+- By default, every character at the start of a name other than the letters `a-z`, `A-Z` and digits is removed. This
+  includes accented letters such as `Ä` or `é` and non-Latin scripts. Add the characters you want to allow to the list.
+- If nothing would be left of a name, the member's display name is used.
 - The cleaner runs as a transform on the member's underlying base name only. Decorations added by other modules (role
   prefixes from [Role-Nicknames](/docs/custom-bot/modules/community/nicknames), streak suffixes, mute prefixes, the
   AFK marker) are left intact -- so a configured role prefix like `[VIP]` no longer loses its leading `[` to the
@@ -49,10 +54,26 @@ In this configuration file, you can configure the module. Open it in your [dashb
 | Field                              | Description                                                                                                                                                                                                                                                                                                                                                                                 |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Keep Nickname                      | Legacy option. Previously, disabling this fully reset the nickname to the username when a disallowed character was found. Under the new central nickname system the cleaner always sanitizes the base name in place, so this toggle no longer changes the resulting nickname. Decorations from other modules (role prefix, streak suffix, AFK marker, ...) are preserved on top either way. |
-| Character Whitelist/Blacklist      | A list of characters that are allowed (whitelist mode) or blocked (blacklist mode) at the start of names. If empty, all non-alphanumeric characters are removed.                                                                                                                                                                                                                            |
-| Use blacklist instead of whitelist | If enabled, the character list is treated as a blacklist (listed characters are blocked). If disabled, the list is treated as a whitelist (only listed characters and alphanumeric characters are allowed).                                                                                                                                                                                 |
+| Character Whitelist/Blacklist      | Single characters, one per entry. In whitelist mode they are allowed at the start of names in addition to `a-z`, `A-Z` and digits. In blacklist mode only these characters are removed. If empty, everything except `a-z`, `A-Z` and digits is removed.                                                                                                                                     |
+| Use blacklist instead of whitelist | Switches the character list to blacklist mode.                                                                                                                                                                                                                                                                                                                                              |
 | User Whitelist                     | Users that are exempt from name cleaning. Their nicknames will not be modified.                                                                                                                                                                                                                                                                                                             |
-| Also check usernames               | If enabled, usernames are also checked for special characters in addition to nicknames.                                                                                                                                                                                                                                                                                                     |
+| Also check usernames               | Members without a nickname are checked by their display name in any case, so this option does not change the result.                                                                                                                                                                                                                                                                        |
+
+## Example setup {#example}
+
+Block only the usual "hoisting" characters and keep accents and other scripts:
+
+| Setting                            | Value                                    |
+| ---------------------------------- | ---------------------------------------- |
+| Character Whitelist/Blacklist      | `!`, `.`, `?`, `-`, `_` (one entry each) |
+| Use blacklist instead of whitelist | Enabled                                  |
+
+`!!Alex` becomes `Alex`, while `Émile` stays `Émile`.
+
+## What can it not do? {#limits}
+
+- It only looks at the start of a name, not at characters in the middle or at the end.
+- It does not filter words or insults in names.
 
 ## Troubleshooting {#troubleshooting}
 

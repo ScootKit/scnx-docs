@@ -23,6 +23,10 @@ Anti-Nuke soll kompromittierte Accounts und bösartige Bots ausbremsen, bevor si
 **Bevor du dich auf dieses Modul verlässt, lies [Hinweise und Einschränkungen](#considerations) vollständig durch.** Es ist eine Schutzschicht nach bestem Bemühen, keine Garantie, und schützt dich in mehreren wichtigen Situationen nicht.
 :::
 
+## Wofür ist das gut? {#use-case}
+
+Nachts wird ein Moderationsaccount übernommen und löscht Kanäle. Anti-Nuke nimmt ihm nach wenigen Löschungen die Rollen und hält Snapshots, damit du Entferntes wiederherstellen kannst.
+
 ## Funktionen {#features}
 
 - Erkennt 19 verschiedene Arten destruktiver Server-Aktionen, darunter massenhaftes Löschen von Kanälen/Rollen, Massen-Bans/-Kicks, Berechtigungs-Eskalation, Webhook-Spam und mehr.
@@ -216,6 +220,22 @@ Jeder Aktionstyp hat drei Einstellungen:
 | [Aktionstyp] verfolgen    | Aktiviert oder deaktiviert die Erkennung für diesen Aktionstyp.                     |
 | Max. [Aktionstyp]         | Anzahl der Aktionen innerhalb des Zeitfensters, bevor eine Reaktion ausgelöst wird. |
 | Zeitfenster (in Sekunden) | Das gleitende Zeitfenster in Sekunden, in dem Aktionen gezählt werden.              |
+
+## Beispiel-Einrichtung {#example}
+
+Ein Server mit wenigen Admins und einem vertrauten Leitungsteam:
+
+| Einstellung           | Wert                                      |
+| --------------------- | ----------------------------------------- |
+| Log-Kanal             | Ein privater Kanal `#sicherheit`          |
+| Rollen für Warn-Pings | `Serverleitung`                           |
+| Antwortaktion         | Alle Rollen entfernen                     |
+| Ausgenommene Benutzer | Du und eine zweite Person aus der Leitung |
+| Max. Kanal-Löschungen | `3` (Standard)                            |
+
+Vor einem geplanten Umbau gibst du der Person mit `/anti-nuke whitelist add` eine Stunde frei. Spam im Chat ist nicht Aufgabe dieses Moduls, dafür gibt es die [Moderation](/de/docs/custom-bot/modules/moderation/). Server-[Backups](/de/docs/scnx/guilds/backups) decken ab, was das Rückgängigmachen nicht kann.
+
+## Was kann das Modul nicht? {#limits}
 
 ## Fehlerbehebung {#troubleshooting}
 

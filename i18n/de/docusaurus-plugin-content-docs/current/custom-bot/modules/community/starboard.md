@@ -10,6 +10,10 @@ Lass Nutzer Nachrichten in einen Starboard-Kanal hervorheben, indem sie darauf r
 
 <ModuleOverview moduleName="starboard" />
 
+## Wofür ist ein Starboard gut? {#use-case}
+
+Ein Starboard sammelt die Nachrichten, die deine Mitglieder am besten finden, etwa Screenshots auf einem Gaming-Server oder Kunst auf einem Kreativ-Server. Für einen mittelgroßen Server sind "Mindestanzahl Sterne" `5` und "Sterne pro Nutzer pro Stunde" `5` ein guter Start: Ein Beitrag braucht echten Zuspruch, und niemand kann viele Nachrichten auf einmal nach oben drücken. Schalte "Selbst-Stern" aus, wenn der eigene Stern nicht zählen soll. Mit [Custom Commands](/docs/custom-commands/bot-modules) kann ein Flow reagieren, sobald eine Nachricht im Starboard landet, zum Beispiel mit einer Rolle für den Autor.
+
 ## Funktionen {#features}
 
 - Nutzer können lustige, interessante oder anderweitig bemerkenswerte Nachrichten durch eine Reaktion hervorheben.
@@ -52,13 +56,13 @@ In der Konfiguration kannst du den Starboard-Kanal, die Nachricht und die Nutzun
 | Feld                         | Beschreibung                                                                                                                                                                                                                             |
 | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Starboard-Kanal              | Hier wird der Kanal festgelegt, in den Nachrichten mit Sternen von Nutzern gesendet werden.                                                                                                                                              |
-| Emoji                        | Nutzer können eine Nachricht mit diesem Emoji "starren" – einfach durch eine Reaktion mit dem Emoji.                                                                                                                                     |
+| Emoji                        | Nutzer können eine Nachricht mit diesem Emoji "starren" – einfach durch eine Reaktion mit dem Emoji. Standard: ⭐. |
 | Nachricht                    | Dies ist die Nachricht, die im Starboard-Kanal gepostet wird, wenn Nutzer auf eine Nachricht mit dem konfigurierten Emoji reagieren. Verfügbare Parameter siehst du im Dashboard.                                                        |
 | Ausgenommene Kanäle          | In diesen Kanälen können Nutzer keine Nachrichten starren. Die Reaktion wird nicht entfernt, aber der Bot ignoriert sie einfach.                                                                                                         |
 | Ausgenommene Rollen          | Mitglieder dieser Rollen können keine Nachrichten starren. Die Reaktion bleibt, aber der Bot ignoriert sie.                                                                                                                              |
-| Mindestanzahl Sterne         | Die Mindestanzahl an Sternen, die eine Nachricht braucht, um in den Starboard-Kanal gesendet zu werden. Mehrfachreaktionen zählen wie eine normale Reaktion.                                                                             |
-| Sterne pro Nutzer pro Stunde | Legt fest, wie oft ein Nutzer pro Stunde auf Nachrichten reagieren kann. Es gilt ein "dynamisches Fenster", d.h. wenn das Limit auf 10 steht und ein Nutzer um 12:00 fünfmal und um 12:30 noch fünfmal reagiert, ist das Limit erreicht. |
-| Self-Star                    | Legt fest, ob Nutzer ihre eigenen Nachrichten starren können. Wenn sie auf ihre eigene Nachricht reagieren, wird die Reaktion entfernt, um Verwirrung zu vermeiden.                                                                      |
+| Mindestanzahl Sterne         | Die Mindestanzahl an Sternen, die eine Nachricht braucht, um in den Starboard-Kanal gesendet zu werden. Mehrfachreaktionen zählen wie eine normale Reaktion. Standard: 3. |
+| Sterne pro Nutzer pro Stunde | Legt fest, wie oft ein Nutzer pro Stunde auf Nachrichten reagieren kann. Es gilt ein "dynamisches Fenster", d.h. wenn das Limit auf 10 steht und ein Nutzer um 12:00 fünfmal und um 12:30 noch fünfmal reagiert, ist das Limit erreicht. Standard: 5. |
+| Selbst-Stern                 | Legt fest, ob Nutzer ihre eigenen Nachrichten starren können. Wenn sie auf ihre eigene Nachricht reagieren, wird die Reaktion entfernt, um Verwirrung zu vermeiden.                                                                      |
 
 ## Fehlerbehebung {#troubleshooting}
 

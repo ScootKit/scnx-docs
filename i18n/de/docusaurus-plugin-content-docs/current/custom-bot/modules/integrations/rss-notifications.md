@@ -1,7 +1,7 @@
 ---
-title: "RSS-Benachrichtigungen: Feeds, Medien, Optionen"
+title: "Discord RSS-Bot: RSS- und Atom-Feeds in einen Kanal posten"
 sidebar_label: "RSS-Benachrichtigungen"
-description: "Feeds-Konfiguration für RSS und Atom: Kanal, Feed-URL und Nachricht. Mit Hinweisen zum Abruf durch SCNX-Server, zur Medien-Extraktion und zur Fehlersuche."
+description: "Neue Einträge eines RSS- oder Atom-Feeds in einen Discord-Kanal senden: Rolle pingen, Bilder anzeigen und stumme Feeds reparieren."
 ---
 
 # RSS-Benachrichtigungen
@@ -32,6 +32,12 @@ Nur Einträge, die innerhalb der letzten dreißig Minuten veröffentlicht wurden
 
 Feeds werden von SCNX-Servern und nicht von deinem Bot abgerufen, und Ergebnisse können einige Minuten alt sein, weil SCNX sie zwischenspeichert. Ein Feed, der nur aus einem privaten Netzwerk erreichbar ist, funktioniert nicht. Anbieter können uns bitten, ihren Feed nicht mehr abzurufen. Hat ein Anbieter widersprochen, kann der Feed nicht geprüft werden und eine Warnung in das Log deines Bots geschrieben.
 
+Über jedem Feed zeigt die Konfigurationsseite eine Statuszeile: ob der Feed überwacht wird, den neuesten Artikel und, falls etwas nicht klappt, warum (zum Beispiel eine Adresse, die kein Feed ist, oder ein Kanal, in dem der Bot nicht schreiben darf). Wie viele Feeds du eintragen kannst, hängt von deinem Plan ab.
+
+## Wie pinge ich eine Rolle, wenn ein Feed einen neuen Eintrag hat? {#ping-role}
+
+Bearbeite die Nachricht des Feeds im Dashboard und schreibe die Rollenerwähnung als `<@&ROLLEN_ID>` in den Nachrichtentext außerhalb des Embeds. Die ID bekommst du, wenn du in Discord den Entwicklermodus aktivierst und die ID der Rolle kopierst. Eine Erwähnung in einem Embed benachrichtigt niemanden. Die Rolle muss erwähnbar sein, oder der Bot braucht das Recht "@everyone, @here und alle Rollen erwähnen". `@everyone` und `@here` pingen mit den Standardeinstellungen nicht.
+
 ## Konfiguration {#configuration}
 
 In dieser Konfigurationsdatei kannst du Feeds einrichten, die auf neue Inhalte überwacht werden sollen. Öffne sie in deinem [Dashboard](https://scnx.app/de/glink?page=bot/configuration?file=rss-notifications%7Cfeeds).
@@ -49,6 +55,7 @@ Bei jedem Durchlauf werden nur die 10 neuesten Einträge eines Feeds geprüft, u
 <details>
 <summary>Benachrichtigungen werden nicht gesendet</summary>
 <ul>
+    <li>Sieh dir auf der Konfigurationsseite die Statuszeile über dem Feed an. Sie nennt das Problem.</li>
     <li>Stelle sicher, dass die Feed-URL eine gültige RSS- oder Atom-Feed-URL ist.</li>
     <li>Prüfe, dass der Feed öffentlich aus dem Internet erreichbar ist und gültiges XML zurückgibt. Feeds hinter einem Login oder in einem privaten Netzwerk können nicht abgerufen werden.</li>
     <li>Manche Anbieter blockieren Anfragen aus Rechenzentren. Funktioniert dein Feed in deinem Browser, aber hier nicht, blockiert der Anbieter möglicherweise SCNX-Server.</li>

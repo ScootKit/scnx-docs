@@ -10,6 +10,10 @@ Einfaches Modul, um die Rollen vieler Mitglieder gleichzeitig zu verwalten.
 
 <ModuleOverview moduleName="massrole" />
 
+## Wofür ist das gut? {#use-case}
+
+Du führst eine neue Rolle `Mitglied` ein, und mehrere hundert Bestandsmitglieder brauchen sie.
+
 ## Funktionen {#features}
 
 - Füge allen Mitgliedern, nur Bots oder nur Menschen auf deinem Server mit einem einzigen Befehl eine Rolle hinzu.
@@ -66,11 +70,27 @@ In dieser Konfigurationsdatei kannst du die vom Modul gesendeten Nachrichten anp
 | Feld                                   | Beschreibung                                                                                                                                                                                                                                                                  |
 | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Aktion ausgeführt                      | Nachricht, die gesendet wird, wenn eine Massrole-Aktion erfolgreich ausgeführt wurde.                                                                                                                                                                                         |
-| Aktion nicht ausgeführt                | Nachricht, die gesendet wird, wenn eine Massrole-Aktion nicht vollständig ausgeführt werden konnte, meist weil dem Bot bei einigen Mitgliedern die nötigen Berechtigungen fehlen.                                                                                             |
+| Aktion nicht ausgeführt                | Nachricht, die gesendet wird, wenn die Aktion bei keinem der ausgewählten Mitglieder funktioniert hat.                                                                                                                                                                        |
 | Aktion teilweise ausgeführt            | Nachricht, die gesendet wird, wenn die Aktion bei einigen Mitgliedern funktioniert hat, bei anderen aber fehlgeschlagen ist. Platzhalter: `%succeeded%` (Anzahl der aktualisierten Mitglieder) und `%failed%` (Anzahl der Mitglieder, die nicht aktualisiert werden konnten). |
 | Fehlendes Recht "Rollen verwalten"     | Nachricht, die gesendet wird, wenn dem Bot das Recht "Rollen verwalten" fehlt.                                                                                                                                                                                                |
 | Rolle über dem Bot                     | Nachricht, die gesendet wird, wenn die ausgewählte Rolle nicht unter der höchsten Rolle des Bots steht. Platzhalter: `%role%` (die ausgewählte Rolle).                                                                                                                        |
 | Von einer Integration verwaltete Rolle | Nachricht, die gesendet wird, wenn die ausgewählte Rolle von einer Integration verwaltet wird (zum Beispiel von einem Bot oder der Booster-Rolle) und nicht manuell vergeben werden kann. Platzhalter: `%role%` (die ausgewählte Rolle).                                      |
+
+## Beispiel-Einrichtung {#example}
+
+Allen Menschen die neue Rolle geben:
+
+| Einstellung | Wert                                                      |
+| ----------- | --------------------------------------------------------- |
+| Adminrollen | `Admin`                                                   |
+| Befehl      | `/massrole add` mit der Rolle und dem Ziel "nur Menschen" |
+
+Für neu Beitretende stellst du die Rolle besser unter [Willkommen und Boosts](/de/docs/custom-bot/modules/administration/welcomer) ein.
+
+## Was kann das Modul nicht? {#limits}
+
+- Rückgängig machen geht nicht. Prüfe Rolle und Ziel vorher, besonders bei `remove-all`.
+- Mitglieder nach vorhandener Rolle, Beitrittsdatum oder Aktivität auswählen kann es nicht.
 
 ## Fehlerbehebung {#troubleshooting}
 

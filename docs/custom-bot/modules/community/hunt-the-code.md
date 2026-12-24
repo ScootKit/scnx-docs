@@ -10,6 +10,10 @@ Hide codes and let your users collect them.
 
 <ModuleOverview moduleName="hunt-the-code" />
 
+## What is hunt the code good for? {#use-case}
+
+A scavenger hunt for a server anniversary or event: create five codes, hide one in a channel description, one in an image, one on your website and so on, and let members redeem them with `/hunt-the-code redeem`. Every member can redeem every code once, and `/hunt-the-code leaderboard` shows who is ahead. The module hands out no prize by itself: announce one yourself, or use a [Custom Commands flow](/docs/custom-commands/bot-modules) that reacts when a member completes the hunt.
+
 ## Features {#features}
 
 - Create hidden codes with custom display names that users can find and redeem.
@@ -49,7 +53,7 @@ Users participate in the code hunt:
 | `/hunt-the-code profile`                                             | View your profile showing all found codes and your progress towards finding all available codes.                                                                                                   |
 | `/hunt-the-code leaderboard`                                         | View the top 20 users who have found the most codes.                                                                                                                                               |
 | `/hunt-the-code-admin create-code display-name:<Text> [code:<Text>]` | Create a new code with a display name. If no code string is specified, one will be auto-generated. Requires the Manage Messages permission.                                                        |
-| `/hunt-the-code-admin report`                                        | Generate a detailed report of the current code hunt session, including user rankings and code statistics. The report is uploaded as a temporary document. Requires the Manage Messages permission. |
+| `/hunt-the-code-admin report`                                        | Generate a detailed report of the current code hunt session, including user rankings and code statistics. The report is uploaded as a temporary document. Requires the Manage Messages permission. The link expires after one month. |
 | `/hunt-the-code-admin end`                                           | End the current code hunt session. Generates a final report, then deletes all codes and user progress. Requires the Manage Messages permission.                                                    |
 | `View Hunt Profile` (user context menu)                              | View a user's hunt profile. Works like `/hunt-the-code profile`.                                                                                                                                   |
 

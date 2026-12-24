@@ -10,6 +10,10 @@ Publishes messages in announcement channels
 
 <ModuleOverview moduleName="auto-publisher" />
 
+## When is it useful? {#use-case}
+
+Other servers follow your announcement channel, and your team forgets to press "Publish". The bot does it for every new message.
+
 ## Features {#features}
 
 - Automatically publish messages sent in announcement channels in your server.
@@ -18,7 +22,8 @@ Publishes messages in announcement channels
 
 ## Setup {#setup}
 
-1. Make sure the bot has the "Manage messages" and "Send message" permission on all announcement channels the bot should follow.
+1. Make sure the bot has the "View Channel", "Send Messages", "Manage Messages", "Read Message History" and "Add Reactions"
+   permissions in all announcement channels it should publish in.
 2. [Configure](#configuration) the module.
 3. Reload your configuration to apply changes.
 
@@ -26,8 +31,10 @@ Publishes messages in announcement channels
 
 Messages sent in eligible announcement channels (based on your [configuration](#configuration)) will be published to all
 servers that follow your channel automatically.
-When the module publishes a message, the bot will react with a `✅` as emoji to indicate publication success. This
-reaction will be removed automatically after a few seconds.
+When the module has processed a message, the bot reacts with `✅` and removes the reaction again after a few seconds. The
+reaction is not proof that Discord accepted the publication, so check the message if in doubt.
+
+Messages that start with your bot's prefix (`!` by default) are never published.
 
 ## Configuration {#configuration}
 
@@ -42,6 +49,24 @@ Open [this file in your Dashboard](https://scnx.app/glink?page=bot/configuration
 | Whitelist               | _This will only work if you set "Message Publishing Mode" to "whitelist"._<br/>Messages sent in channels configured in this field will be published automatically.                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | Ignore bots?            | If enabled, messages sent by bots won't be published automatically.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 
+## Example setup {#example}
+
+Publish only your news channel, including posts from feed bots:
+
+| Setting                 | Value       |
+| ----------------------- | ----------- |
+| Message Publishing Mode | `whitelist` |
+| Whitelist               | `#news`     |
+| Ignore bots?            | Disabled    |
+
+This also publishes what other modules post there, for example [YouTube](/docs/custom-bot/modules/integrations/youtube-notifications) or [Twitch notifications](/docs/custom-bot/modules/integrations/twitch-notifications).
+
+## What can it not do? {#limits}
+
+- It cannot publish old messages, only new ones.
+- It does not check the content before publishing. There is no approval step.
+- It cannot get around Discord's own limit for publishing.
+
 ## Troubleshooting {#troubleshooting}
 
 If you believe the bot is not publishing messages automatically, please make sure that
@@ -50,7 +75,8 @@ If you believe the bot is not publishing messages automatically, please make sur
   your [configuration](#configuration).
 - the current channel is NOT added to the Blacklist field if "Message Publishing Mode" is set to `blacklist` in
   your [configuration](#configuration).
-- the bot has "Send messages" and "Manage messages" permissions on the current channel.
+- the bot has the "View Channel", "Send Messages" and "Manage Messages" permissions in the current channel.
+- the message does not start with your bot's prefix (`!` by default).
 - the message that you want published hasn't been sent by a bot (unless you have "Ignore bots?" disabled in
   your [configuration](#configuration)).
 - the message was sent in an announcement channel and hasn't been published before.

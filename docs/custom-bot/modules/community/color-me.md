@@ -10,6 +10,10 @@ Simple module to reward users who have boosted your server with a custom role.
 
 <ModuleOverview moduleName="color-me" />
 
+## Can only boosters use /color-me? {#boosters-only}
+
+Only if you set it up that way. The command does not check whether a member boosts your server. Restrict `/color-me` to your booster role in the [command permissions](/docs/custom-bot/slash-commands). "Remove role on unboost" takes care of members who stop boosting.
+
 ## Features {#features}
 
 - Allow server boosters (or all users) to create a personal role with a custom name, color, and icon.
@@ -35,7 +39,7 @@ Users can manage their custom role using the `/color-me` command:
 
 If a user already has a custom role, using `manage` will update the existing role. If the role was deleted (e.g., due to unboosting), it will be recreated with the same settings when the user boosts again (if "Recreate roles" is enabled).
 
-A cooldown can be configured to limit how frequently users can edit their role.
+By default, users have to wait 24 hours between two edits of their role. You can change this with "Role update cooldown".
 
 ## Commands {#commands}
 
@@ -43,7 +47,7 @@ A cooldown can be configured to limit how frequently users can edit their role.
 
 | Command                                                           | Description                                                                                                                                                               |
 | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/color-me manage name:<Text> [color:<Text>] [icon:<Attachment>]` | Create or update your custom role. Provide a name for the role. Optionally specify a hex color code (e.g., `#FF5733`) and upload an icon image (requires Boost Level 2+). |
+| `/color-me manage name:<Text> [color:<Text>] [icon:<Attachment>]` | Create or update your custom role. Provide a name for the role. Optionally specify a hex color code (e.g., `#FF5733`) and upload an icon image (requires Boost Level 2+). Without a color, the role is gold (`#F1C40F`). |
 | `/color-me remove confirm:<Boolean>`                              | Delete your custom role. Set confirm to `true` to confirm the deletion.                                                                                                   |
 
 ## Configuration {#configuration}

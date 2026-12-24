@@ -22,7 +22,7 @@ Die Einrichtung ist wirklich einfach – aktiviere einfach das Modul in [deinem 
 
 ## Verwendung {#usage}
 
-Um ein Uno-Spiel zu starten, führe den Slash-Befehl `/uno` aus - andere Spieler können dann über den Knopf „Spiel beitreten" beitreten. Nach 90 Sekunden oder nachdem der Benutzer, der den Befehl ausgeführt hat, auf den Knopf „Spiel sofort starten" geklickt hat, beginnt das Spiel.
+Um ein Uno-Spiel zu starten, führe den Slash-Befehl `/uno` aus - andere Spieler können dann über den Knopf „Spiel beitreten" beitreten. Das Spiel beginnt nach 3 Minuten oder sobald der Benutzer, der den Befehl ausgeführt hat, auf „Spiel sofort starten" klickt. Es braucht mindestens zwei Spieler.
 
 :::tip Spiel-Thread
 Es ist am besten, einen Thread für Spieldiskussionen zu erstellen, damit der Kanal nicht zu voll mit spielbezogenen Nachrichten wird.
@@ -30,7 +30,7 @@ Es ist am besten, einen Thread für Spieldiskussionen zu erstellen, damit der Ka
 
 Inaktive Spieler werden nach 60 Sekunden, nachdem sie an die Reihe gekommen sind, verwarnt und nach weiteren 60 Sekunden aus dem Spiel entfernt.
 
-Das Spiel selbst hat keine zeitliche Begrenzung.
+Eine Partie kann bis zu 30 Minuten dauern. Danach funktionieren die Knöpfe nicht mehr.
 
 ### Wie man spielt {#how-to-play}
 

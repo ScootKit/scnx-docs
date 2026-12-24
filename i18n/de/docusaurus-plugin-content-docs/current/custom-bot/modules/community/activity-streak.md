@@ -1,14 +1,52 @@
 ---
-title: "Aktivitäts-Streaks: Befehle und Konfiguration"
+title: "Discord Streak-Bot: tägliche Aktivitäts-Streaks und Streak-Rollen"
 sidebar_label: "Aktivitäts-Streaks"
-description: "Befehle und Konfigurationsfelder der Aktivitäts-Streaks: Streak-Zeitraum, Belohnungsrollen, Nickname-Anzeige, Wiederherstellung und gespeicherte Daten."
+description: "So richtest du Activity Streaks auf Discord ein: tägliche, wöchentliche oder monatliche Streaks, Streak-Rollen, Anzeige im Nicknamen, Bestenliste, Wiederherstellen."
 ---
 
 # Aktivitäts-Streaks
 
-Belohne Nutzer für ihre tägliche, wöchentliche oder monatliche Aktivität mit einem Aktivitäts-Score, der automatisch zurückgesetzt wird, wenn sie wieder inaktiv werden.
+Ein Aktivitäts-Streak zählt, an wie vielen Tagen, Wochen oder Monaten in Folge ein Mitglied auf deinem Discord-Server geschrieben hat. Die erste Nachricht in jedem Zeitraum erhöht den Streak um eins, ein komplett verpasster Zeitraum setzt ihn zurück. Dazu kann der Bot Streak-Rollen vergeben, die Zahl im Nicknamen anzeigen und eine Live-Bestenliste pflegen.
 
 <ModuleOverview moduleName="activity-streak" />
+
+## Wofür kann ich Streaks auf meinem Server nutzen? {#use-case}
+
+Streaks geben Mitgliedern einen Grund, jeden Tag wiederzukommen, zum Beispiel auf einem Lern- oder Sprachserver mit täglichem Check-in. So kann die Einrichtung dafür aussehen:
+
+| Einstellung | Wert | Wirkung |
+| --- | --- | --- |
+| Streak-Zeitraum | daily | Eine Nachricht pro Tag hält den Streak am Leben. |
+| Streak-Belohnungsrollen | `7` → @Stammgast, `30` → @Dauerbrenner, `100` → @Legende | Rollen nach 7, 30 und 100 Tagen in Folge. |
+| Nur die höchste Streak-Rolle behalten | an | Bei 30 Tagen hat man @Dauerbrenner, nicht zusätzlich @Stammgast. |
+| Streak-Rollen bei Verlust des Streaks entfernen? | aus | Verdiente Rollen bleiben nach einer Pause. |
+| Streak im Nicknamen anzeigen? | an | Der aktuelle Stand steht neben dem Namen. |
+| Streak-Wiederherstellung aktivieren? | an | Wer einen Tag verpasst, kann den Streak einmal zurückholen. |
+| Wiederherstellungsfrist (Tage) | `3` | Das geht nur innerhalb von 3 Tagen nach dem Verlust. |
+| Live-Bestenliste aktiviert? | an, "Bestenlisten-Kanal" #streaks | Alle sehen, wer vorne liegt. |
+
+Wer Montag, Dienstag und Mittwoch schreibt, hat damit einen Streak von 3. Kommt am Donnerstag keine Nachricht, endet der Streak. Innerhalb von 3 Tagen lässt er sich mit `/streak restore` zurückholen.
+
+## Wann beginnt und endet ein Streak-Tag, eine Woche oder ein Monat? {#periods}
+
+Das Streak-Modul rechnet in Kalenderzeiträumen, nicht in "24 Stunden seit deiner letzten Nachricht":
+
+- **daily**: Ein Tag läuft von 00:00 bis 23:59 UTC. In Deutschland beginnt der neue Tag also im Winter um 01:00 Uhr und im Sommer um 02:00 Uhr.
+- **weekly**: Eine Woche läuft von Sonntag bis Samstag.
+- **monthly**: Kalendermonate.
+
+Eine Nachricht pro Zeitraum reicht. Weitere Nachrichten im selben Zeitraum erhöhen den Streak nicht. Abgelaufene Streaks werden kurz nach dem Wechsel des Zeitraums und beim Start des Bots zurückgesetzt.
+
+## Was zählt als Aktivität, und zählen Sprachkanäle? {#what-counts}
+
+Für Aktivitäts-Streaks zählen nur Nachrichten. Zeit im Sprachkanal, Reaktionen und Nachrichten von Bots zählen nicht. Nachrichten in "Ignorierte Kanäle" und von Mitgliedern mit einer der "Ignorierten Rollen" zählen auch nicht.
+
+Sollen Streaks für etwas anderes stehen, etwa die Teilnahme an Events:
+
+- Aktiviere "Mitarbeiter-verwaltete Streaks?" und lass dein Team mit `/streak add` Punkte vergeben. Auch dann braucht jeder Zeitraum mindestens eine Gutschrift, sonst endet der Streak.
+- Oder nutze [Custom Commands mit Bot-Modulen](/docs/custom-commands/bot-modules): Ein Flow kann den Streak erhöhen, wenn auf deinem Server etwas anderes passiert.
+
+Willst du Nachrichten und Sprachzeit zusammen auswerten, nimm [Weekly Activity](/docs/custom-bot/modules/community/weekly-activity) oder das [Level-System](/docs/custom-bot/modules/community/levels).
 
 ## Funktionen {#features}
 
@@ -46,9 +84,9 @@ Belohne Nutzer für ihre tägliche, wöchentliche oder monatliche Aktivität mit
 
 ## Streak-Emojis {#emojis}
 
-Das Emoji neben Streaks ist konfigurierbar. „Emoji für aktive Streaks" (Standard 🔥) wird bei aktiven Streaks angezeigt, „Emoji für unterbrochene Streaks" (Standard ❄️) wird angezeigt, wenn ein Nutzer keinen aktiven Streak hat. Beide werden in `/streak view`, in den Bestenlisten und im Nickname-Zusatz verwendet.
+Das Emoji neben Streaks ist konfigurierbar. „Emoji für aktive Streaks" (Standard 🔥) wird bei aktiven Streaks angezeigt, „Emoji für unterbrochene Streaks" (Standard ❄️) wird angezeigt, wenn ein Nutzer keinen aktiven Streak hat. Beide werden in `/streak view` und in den Bestenlisten verwendet.
 
-Du kannst ein Unicode-Emoji oder ein eigenes Server-Emoji im Format `<:name:123456789012345678>` eintragen. Discord kann eigene Emojis in Nicknamen nicht darstellen, daher wird im Nickname-Zusatz immer 🔥 verwendet.
+Du kannst ein Unicode-Emoji oder ein eigenes Server-Emoji im Format `<:name:123456789012345678>` eintragen. Für den Zusatz im Nickname gibt es die eigene Einstellung „Emoji in Nicknames" (Standard 🔥). Sie nimmt nur Unicode-Emojis an, weil Discord eigene Emojis in Nicknames nicht anzeigt.
 
 ## Live-Bestenliste {#live-leaderboard}
 
@@ -89,13 +127,14 @@ In dieser Konfigurationsdatei kannst du das Modul einrichten. Öffne sie in dein
 | Streak-Zeitraum                                                                                       | Wie oft Nutzer aktiv sein müssen, um ihren Streak aufrechtzuerhalten: täglich, wöchentlich oder monatlich.                                                                                                                                   |
 | Emoji für aktive Streaks                                                                              | Emoji, das für aktive Streaks angezeigt wird. Unterstützt Unicode-Emojis und eigene Server-Emojis (z.B. `<:name:123456789012345678>`).                                                                                                       |
 | Emoji für unterbrochene Streaks                                                                       | Emoji, das angezeigt wird, wenn ein Nutzer keinen aktiven Streak hat. Unterstützt Unicode-Emojis und eigene Server-Emojis (z.B. `<:name:123456789012345678>`).                                                                               |
+| Emoji in Nicknames | Emoji neben dem Streak-Zähler im Nickname. Nur Unicode-Emojis. |
 | Mitarbeiter-verwaltete Streaks?                                                                       | Falls aktiviert, werden Streaks manuell vom Team verwaltet, anstatt automatisch über Nachrichten erfasst zu werden.                                                                                                                          |
 | Mitarbeiter-Rollen (für mitarbeiter-verwalteten Modus)                                                | Rollen, die berechtigt sind, Streaks über die Befehle „add" und „reset" zu verwalten. Dies gilt nur, wenn der „Mitarbeiter-verwaltete Streaks?"-Modus aktiviert ist.                                                                         |
 | Streak im Nicknamen anzeigen?                                                                         | Falls aktiviert, hängt der Bot die aktuelle Streak-Anzahl des Nutzers an dessen Nicknamen an.                                                                                                                                                |
 | Nutzern erlauben, den Streak im Nickname auszublenden?                                                | Falls aktiviert, können Nutzer `/streak hide` verwenden, um die Anzeige ihres Streaks in ihrem Nickname an- oder auszuschalten. Nur verfügbar, wenn „Streak im Nickname anzeigen?" aktiviert ist.                                            |
 | Streak-Belohnungsrollen                                                                               | Rollenbelohnungen für das Erreichen bestimmter Streak-Meilensteine. Die „Ganze Zahl" ist die Streak-Anzahl und „Rolle wählen" ist die zuzuweisende Rolle.                                                                                    |
-| Only keep highest streak role (Nur höchste Streak-Rolle behalten)                                     | Falls aktiviert, werden niedrigere Streak-Rollen automatisch entfernt, wenn ein Nutzer eine höhere Streak-Schwelle erreicht, sodass jeder Nutzer nur die Rolle seiner aktuellen Stufe behält. Falls deaktiviert, stapeln sich Streak-Rollen. |
-| Remove streak roles when a streak is lost? (Streak-Rollen entfernen, wenn eine Streak verloren geht?) | Falls aktiviert, werden Streak-Belohnungsrollen entfernt, wenn ein Mitglied seine Streak verliert oder unter die Schwelle einer Rolle fällt. Falls deaktiviert (Standard), behalten Mitglieder verdiente Belohnungsrollen.                   |
+| Nur die höchste Streak-Rolle behalten | Falls aktiviert, werden niedrigere Streak-Rollen automatisch entfernt, wenn ein Nutzer eine höhere Streak-Schwelle erreicht, sodass jeder Nutzer nur die Rolle seiner aktuellen Stufe behält. Falls deaktiviert, stapeln sich Streak-Rollen. |
+| Streak-Rollen bei Verlust des Streaks entfernen? | Falls aktiviert, werden Streak-Belohnungsrollen entfernt, wenn ein Mitglied seine Streak verliert oder unter die Schwelle einer Rolle fällt. Falls deaktiviert (Standard), behalten Mitglieder verdiente Belohnungsrollen.                   |
 | Streak-Anzeigungs-Nachricht                                                                           | Passe das Embed an, das beim Aufrufen eines Streaks angezeigt wird.                                                                                                                                                                          |
 | Ignorierte Kanäle                                                                                     | Kanäle, in denen Nachrichten nicht für Streaks gezählt werden.                                                                                                                                                                               |
 | Ignorierte Rollen                                                                                     | Rollen, deren Mitglieder-Nachrichten nicht für Streaks zählen.                                                                                                                                                                               |
@@ -146,6 +185,25 @@ In dieser Konfigurationsdatei kannst du das Modul einrichten. Öffne sie in dein
     <li>Die Bestenliste wird bei Streak-Änderungen und etwa alle 5 Minuten aktualisiert, Änderungen können also einen Moment dauern.</li>
   </ul>
 </details>
+
+## Warum wurde mein Streak zurückgesetzt, obwohl ich aktiv war? {#why-reset}
+
+- **Die Nachricht hat nicht gezählt.** Sie stand in einem ignorierten Kanal, oder das Mitglied hat eine ignorierte Rolle.
+- **Der Tag zählt in UTC.** Eine Nachricht kurz nach Mitternacht deutscher Zeit gehört noch zum vorherigen UTC-Tag.
+- **Der "Streak-Zeitraum" wurde geändert.** Beim Wechsel zwischen täglich, wöchentlich und monatlich enden laufende Streaks. Lege den Zeitraum fest, bevor du Streaks ankündigst.
+- **Der mitarbeiterverwaltete Modus ist aktiv.** Dann werden Nachrichten ignoriert und nur Gutschriften vom Team zählen.
+
+Ist "Streak-Wiederherstellung aktivieren?" an, können Mitglieder einen abgelaufenen Streak mit `/streak restore` zurückholen.
+
+## Warum funktioniert /streak restore nicht? {#restore-errors}
+
+| Antwort des Bots | Ursache | Lösung |
+| --- | --- | --- |
+| Es gibt keinen vorherigen Streak zum Wiederherstellen. | Es ging nichts verloren, oder das Team hat `/streak reset` genutzt, was auch den gesicherten Streak löscht. | Es gibt nichts wiederherzustellen. |
+| Dieser Streak wurde bereits wiederhergestellt. Du kannst nur einmal pro Verlust wiederherstellen. | Der letzte Verlust wurde schon zurückgeholt. | Der nächste Verlust lässt sich wieder zurückholen. |
+| Dieser Streak kann nicht mehr wiederhergestellt werden. Eine Wiederherstellung ist nur innerhalb von %d Tagen nach dem Verlust des Streaks möglich. | Die "Wiederherstellungsfrist (Tage)" ist abgelaufen (`%d` steht für deine Anzahl Tage). | Frist erhöhen oder auf `0` setzen. |
+| Du hast keine Berechtigung, Streaks wiederherzustellen. | "Rollen, die Streaks wiederherstellen dürfen" ist gesetzt und das Mitglied hat keine davon. | Rolle ergänzen oder das Feld leer lassen. |
+| Du hast keine Berechtigung, Streaks zu verwalten. | Im mitarbeiterverwalteten Modus dürfen nur die Mitarbeiter-Rollen wiederherstellen. | Ein Teammitglied führt `/streak restore` mit dem Mitglied als `user` aus. |
 
 ## Gespeicherte Daten {#data-usage}
 

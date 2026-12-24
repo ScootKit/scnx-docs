@@ -1,7 +1,7 @@
 ---
-title: "TikTok-Benachrichtigungen: Creators und Filter"
+title: "Discord TikTok-Benachrichtigungen: neue Videos melden"
 sidebar_label: "TikTok-Benachrichtigungen"
-description: "Felder für TikTok-Creators: Kanal, Nutzername, erforderlicher Hashtag, minimale Cliplänge und Nachricht. Erklärt auch, warum Creators ihr Konto verbinden."
+description: "Discord-Nachricht bei neuen TikToks: Rolle pingen, nach Hashtag oder Länge filtern und warum sich Creator mit SCNX verbinden müssen."
 ---
 
 # TikTok-Benachrichtigungen
@@ -31,9 +31,17 @@ TikTok-Benachrichtigungen funktionieren nur für Creators, die ihr TikTok-Konto 
 
 Nach der [Einrichtung](#setup) und [Konfiguration](#configuration) dieses Moduls sind keine weiteren Aktionen erforderlich. Der Bot prüft automatisch alle zwanzig Minuten auf neue TikToks von konfigurierten Konten. Wenn ein neues TikTok gefunden wird, wird die konfigurierte Benachrichtigungsnachricht in den angegebenen Discord-Kanal gesendet.
 
-Nur TikToks, die innerhalb der letzten 24 Stunden veröffentlicht wurden, lösen Benachrichtigungen aus, ältere TikToks werden also nicht nachträglich gesendet.
+Nur TikToks, die innerhalb der letzten 24 Stunden veröffentlicht wurden, lösen Benachrichtigungen aus, ältere TikToks werden also nicht nachträglich gesendet. Jede Prüfung kündigt höchstens ein Video pro Creator an: das neueste, das zu deinen Filtern passt.
+
+### Status im Dashboard {#status}
+
+Über jedem Creator zeigt die [Konfigurationsseite](https://scnx.app/de/glink?page=bot/configuration?file=tiktok-notifications%7Cusers) eine Statuszeile: ob der Creator überwacht wird, wann zuletzt etwas erschienen ist und, falls etwas nicht klappt, warum. Zum Beispiel, weil der Creator TikTok nicht verbunden hat oder der Bot im Kanal nicht schreiben darf. Geprüft wird über SCNX-Server.
 
 Benachrichtigungen werden nur für Creators gesendet, die ihr TikTok-Konto mit SCNX verbunden haben. Wenn ein Creator sein Konto nicht verbunden hat, pausiert der Bot die Benachrichtigungen für ihn und meldet den Creator als Problem in deinem Dashboard, einschließlich eines Links, über den der Creator sein Konto verbinden kann. Nicht verbundene Creators werden einmal pro Tag erneut überprüft, und Benachrichtigungen werden automatisch fortgesetzt, sobald das Konto verbunden wurde.
+
+## Wie pinge ich eine Rolle, wenn ein neuer TikTok erscheint? {#ping-role}
+
+Bearbeite die Nachricht des Creators im Dashboard und schreibe die Rollenerwähnung als `<@&ROLLEN_ID>` in den Nachrichtentext außerhalb des Embeds. Die ID bekommst du, wenn du in Discord den Entwicklermodus aktivierst und die ID der Rolle kopierst. Eine Erwähnung in einem Embed benachrichtigt niemanden. Die Rolle muss erwähnbar sein, oder der Bot braucht das Recht "@everyone, @here und alle Rollen erwähnen". `@everyone` und `@here` pingen mit den Standardeinstellungen nicht.
 
 ## Konfiguration {#configuration}
 
@@ -44,7 +52,7 @@ Mit dieser Konfigurationsdatei kannst du TikTok-Konten einrichten, die auf neue 
 | Kanal                         | Der Discord-Kanal, in dem die Benachrichtigung gesendet werden soll.                                                                                                                                                                                                                                                                                                                                                                                                |
 | TikTok-Nutzername             | Der @Handle des TikTok-Creators, von dem du Benachrichtigungen erhalten möchtest.                                                                                                                                                                                                                                                                                                                                                                                   |
 | Erforderlicher Hashtag        | Sende nur Benachrichtigungen für Videos, die diesen Hashtag enthalten. Der Vergleich ist nicht case-sensitive und funktioniert mit oder ohne das `#`-Präfix. Leer lassen, um für jedes Video zu benachrichtigen.                                                                                                                                                                                                                                                    |
-| Minimale Cliplänge (Sekunden) | Überspringe Videos, die kürzer als diese Anzahl an Sekunden sind. Auf 0 setzen, um den Filter zu deaktivieren. Videos ohne bekannte Dauer werden nie herausgefiltert.                                                                                                                                                                                                                                                                                               |
+| Mindestcliplänge (Sekunden)   | Überspringe Videos, die kürzer als diese Anzahl an Sekunden sind. Auf 0 setzen, um den Filter zu deaktivieren. Videos ohne bekannte Dauer werden nie herausgefiltert.                                                                                                                                                                                                                                                                                               |
 | Nachricht                     | Die Nachricht, die in den konfigurierten Kanal gesendet wird, wenn der Creator ein neues TikTok veröffentlicht. Unterstützt Embeds. Verfügbare Parameter sind unter anderem `%userName%` (TikTok-Nutzername), `%title%` (Videotitel), `%description%` (Videobeschreibung), `%hashtags%` (Video-Hashtags), `%url%` (Video-URL) und `%thumbnailUrl%` (Video-Thumbnail-URL, kann leer sein).<br/><i>Bitte überprüfe die verfügbaren Parameter in deinem Dashboard.</i> |
 
 ## Fehlerbehebung {#troubleshooting}
@@ -57,7 +65,7 @@ Mit dieser Konfigurationsdatei kannst du TikTok-Konten einrichten, die auf neue 
     <li>Stelle sicher, dass der Creator sein TikTok-Konto mit SCNX verbunden hat. Für Creators, die ihr Konto nicht verbunden haben, werden Benachrichtigungen pausiert. Überprüfe dein Dashboard auf gemeldete Probleme und teile den bereitgestellten Link mit dem Creator.</li>
     <li>Stelle sicher, dass der Bot im Benachrichtigungskanal die Berechtigungen "Kanal ansehen", "Nachrichten senden" und "Links einbetten" hat.</li>
     <li>Das Modul prüft alle zwanzig Minuten auf neue TikToks. Bitte warte den nächsten Prüfzyklus ab.</li>
-    <li>Wenn ein TikTok-Konto nicht gefunden werden kann, wird es übersprungen, bis der Bot neu gestartet oder die Konfiguration neu geladen wird.</li>
+    <li>Sieh dir auf der Konfigurationsseite die Statuszeile über dem Creator an. Sie nennt das Problem. Steht dort, dass Prüfungen pausiert sind, laufen sie nach dem nächsten Neustart des Bots weiter.</li>
 </ul>
 </details>
 

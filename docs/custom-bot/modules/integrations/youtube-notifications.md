@@ -1,7 +1,7 @@
 ---
-title: "YouTube-Notifications: video and live settings"
+title: "Discord YouTube notifications: new videos and livestreams"
 sidebar_label: "YouTube-Notifications"
-description: "Lists both configuration files for video upload and livestream notifications, the Shorts and premiere filters, the live role and troubleshooting steps."
+description: "Post a Discord message for new YouTube videos and livestreams, ping a role, filter Shorts, add a live role and create Discord events."
 ---
 
 # YouTube-Notifications
@@ -38,6 +38,8 @@ After [setting up](#setup) and [configuring](#configuration) this module, no add
 - When a channel starts a **livestream**, the configured notification message will be sent. If the live role feature is enabled, the configured role will be added to the YouTuber's Discord account when they go live and removed when the stream ends.
 - If **Create Discord event?** is enabled, the bot also creates a [Discord event](#discord-events) for the video or livestream.
 
+Above each entry, the configuration page shows a status line: whether the channel is monitored or live, the newest video and, if something is wrong, the reason (for example a channel that was not found, or a Discord channel the bot cannot post in). YouTube channels are checked through SCNX servers. How many channels you can add depends on your plan.
+
 ### Discord events {#discord-events}
 
 For every YouTube channel entry you can optionally let the bot create a Discord scheduled event together with the notification. The event uses the YouTube link as its location (type "External"), the thumbnail as cover image and the shortened description as event description.
@@ -46,6 +48,10 @@ For every YouTube channel entry you can optionally let the bot create a Discord 
 - **Videos:** The event ends after the configured **Event duration (hours)** (24 hours by default, up to 720 hours).
 - Only one event is created per video or livestream on your server, even if multiple entries cover the same YouTube channel.
 - If the bot lacks the "Create events" permission or the event cannot be created, this is reported once in the log of your bot and the normal notification is still sent.
+
+## How do I ping a role when a new video or stream is posted? {#ping-role}
+
+Edit the "Message" of the channel entry in the dashboard and write the role mention into the message text outside the embed, as `<@&ROLE_ID>`. To get the ID, turn on Developer Mode in Discord and copy the ID of the role. A mention inside an embed does not notify anyone. The role has to be mentionable, or the bot needs the "Mention @everyone, @here, and All Roles" permission. `@everyone` and `@here` do not ping with the default settings.
 
 ## Configuration {#configuration}
 
@@ -92,7 +98,7 @@ In this configuration file, you can set up YouTube channels to monitor for lives
     <li>The module checks for new videos every 60 seconds. Please wait for the next check cycle.</li>
     <li>If the "Ignore shorts?" option is enabled, YouTube Shorts will not trigger notifications.</li>
     <li>If the "Ignore upcoming/scheduled premieres & streams?" option is enabled, premieres and livestreams will only trigger a notification once they are published as a regular video.</li>
-    <li>If a YouTube channel cannot be found, it will be skipped until the bot is restarted or the configuration is reloaded.</li>
+    <li>Check the status line above the entry on the configuration page. It names the problem, for example a misspelled handle. After failed checks the bot waits a bit longer before trying again.</li>
 </ul>
 </details>
 

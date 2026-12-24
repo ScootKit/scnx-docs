@@ -6,9 +6,13 @@ description: "Alle Felder des Moduls Fortgeschrittenes Logging: Protokolle für 
 
 # Fortgeschrittenes Logging
 
-Lass deinen Bot alle Änderungen an deinem Sever und deinen Kanälen protokollieren.
+Lass deinen Bot alle Änderungen an deinem Server und deinen Kanälen protokollieren.
 
 <ModuleOverview moduleName="logging" />
+
+## Wofür ist das gut? {#use-case}
+
+Jemand sagt, eine Nachricht sei grundlos gelöscht worden, oder eine Kanalberechtigung hat sich geändert und niemand war es. Die Log-Kanäle zeigen, was passiert ist, und bei Serveränderungen auch, wer es war.
 
 ## Funktionen {#features}
 
@@ -20,11 +24,11 @@ Mit dem fortgeschrittenen Logging-Modul kannst du folgendes ganz einfach tun:
 - Protokolliere Nachrichtenaktualisierungen (wie Nachrichtenänderungen oder -löschungen) in jedem gewünschten Kanal.
 - Protokolliere Serveränderungen (z. B. Änderungen an Servereinstellungen und mehr) in jedem gewünschten Kanal.
 - Protokolliere Sprachkanalaktualisierungen (z. B. Mitglieder, die dem Kanal beitreten oder ihn verlassen) in jedem gewünschten Kanal.
-- Protokolliere Emoji-Änderungen (wie das Hochladen, Bearbeiten oder Löschen von Emojis und Stickern) in jedem gewünschten Kanal.
+- Protokolliere Emoji-Änderungen (wie das Hochladen, Umbenennen oder Löschen von Emojis) in jedem gewünschten Kanal.
 
 ## Einrichtung {#setup}
 
-1. Erstelle einen Kanal, in dem der Bot Änderungen protokollieren soll. Stelle sicher, dass der Bot über die Berechtigungen „Nachrichten senden" und „Kanal anzeigen" verfügt.
+1. Erstelle einen Kanal, in dem der Bot Änderungen protokollieren soll. Stelle sicher, dass der Bot über die Berechtigungen „Kanal ansehen", „Nachrichten senden" und „Links einbetten" verfügt.
 2. Stelle sicher, dass dein Bot über die erforderlichen Berechtigungen auf deinem Server verfügt („Audit-Log einsehen"). Wenn du Nachrichtenaktualisierungen protokollieren möchten, benötigt der Bot die Berechtigungen „Kanal anzeigen" und „Nachrichtenverlauf anzeigen" auf jedem Kanal, welchem der Bot Änderungen dokumentieren soll.
 3. Öffne die [Fortgeschrittene Logging-Konfiguration](https://scnx.app/de/glink?page=bot/configuration?file=logging%7Cconfig)
    und [konfiguriere das Modul](#configuration).
@@ -43,43 +47,78 @@ Wenn du also sicherstellen möchten, dass eine Aktion korrekt ist, überprüfe b
 
 ## Konfiguration {#configuration}
 
-Mit dieser Konfigurationsdatei kannst du festlegen, welche Änderungen an deinem Server in welchem ​​Kanal protokolliert werden sollen.
-Öffne sie in deinem [Dashboard](https://scnx.app/de/glink?page=bot/configuration?file=logging%7Cconfig).
+Öffne die Einstellungen in deinem [Dashboard](https://scnx.app/de/glink?page=bot/configuration?file=logging%7Cconfig). Sie
+sind nach Bereichen sortiert: Nachrichten, Mitglieder, Rollen, Kanäle, Sprachkanäle, Server und Emojis. Jeder Bereich ist
+anfangs aus.
 
-| Feld                                                      | Beschreibung                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Kanal-Änderungen                                          | Wenn diese Option aktiviert ist, protokolliert der Bot Änderungen an Kanälen (z. B. Kanalbearbeitungen, Berechtigungsänderungen und mehr).                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| Kanal für das Dokumentieren von Kanal-Änderungen          | <i>Nur sichtbar, wenn „Kanal-Änderungen" aktiviert ist.</i><br/>Änderungen an Kanälen werden in diesem Kanal protokolliert.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| Stumm senden                                              | <i>Nur sichtbar, wenn „Kanal-Änderungen“ aktiviert ist.</i><br/>Wenn aktiviert, werden diese Log-Nachrichten weiterhin gesendet, lösen aber keine Benachrichtigungen aus. Standardmäßig aus.                                                                                                                                                                                                                                                                                                                                                                                                                |
-| Rollen-Änderungen                                         | Wenn diese Option aktiviert ist, protokolliert der Bot Änderungen an Rollen (wie Rollenänderungen, Berechtigungsänderungen und mehr) sowie das Hinzufügen oder Entfernen von Rollen bei Mitgliedern (wenn einem Mitglied eine Rolle gegeben oder entzogen wird).                                                                                                                                                                                                                                                                                                                                            |
-| Kanal für das Dokumentieren von Rollen-Änderungen         | <i>Nur sichtbar, wenn „Rollen-Änderungen" aktiviert ist.</i><br/>Änderungen an Rollen, einschließlich Mitgliedern, die eine Rolle erhalten oder verlieren, werden in diesem Kanal protokolliert. Werden einem Mitglied von derselben Person innerhalb weniger Sekunden mehrere Rollen hinzugefügt oder entzogen, fasst der Bot sie in einem Log-Eintrag mit allen geänderten Rollen zusammen. Diese Logs können daher bis zu etwa 10 Sekunden später erscheinen.                                                                                                                                            |
-| Stumm senden                                              | <i>Nur sichtbar, wenn „Rollen-Änderungen“ aktiviert ist.</i><br/>Wenn aktiviert, werden diese Log-Nachrichten weiterhin gesendet, lösen aber keine Benachrichtigungen aus. Standardmäßig aus.                                                                                                                                                                                                                                                                                                                                                                                                               |
-| Mitglieder-Änderungen                                     | Wenn diese Option aktiviert ist, protokolliert der Bot Änderungen an Mitgliedern (z. B. Nicknamen-Änderungen, Beitritte, Austritte und mehr). Hinzufügen und Entfernen von Rollen bei Mitgliedern wird stattdessen über „Rollen-Änderungen" protokolliert.                                                                                                                                                                                                                                                                                                                                                  |
-| Kanal für das Dokumentieren von Mitglieder-Änderungen     | <i>Nur sichtbar, wenn „Mitglieder-Änderungen" aktiviert ist.</i><br/>Änderungen an Mitgliedern werden in diesem Kanal protokolliert.                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| Stumm senden                                              | <i>Nur sichtbar, wenn „Mitglieder-Änderungen“ aktiviert ist.</i><br/>Wenn aktiviert, werden diese Log-Nachrichten weiterhin gesendet, lösen aber keine Benachrichtigungen aus. Standardmäßig aus.                                                                                                                                                                                                                                                                                                                                                                                                           |
-| Nachrichten-Änderungen                                    | Wenn diese Option aktiviert ist, protokolliert der Bot Änderungen an Nachrichten (z. B. Bearbeitungen und Löschungen).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| Kanal für das Dokumentieren von Nachrichten-Bearbeitungen | <i>Nur sichtbar, wenn „Nachrichten-Änderungen" aktiviert ist.</i><br/>Änderungen an Nachrichten werden in diesem Kanal protokolliert.                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| Stumm senden                                              | <i>Nur sichtbar, wenn „Nachrichten-Änderungen“ aktiviert ist.</i><br/>Wenn aktiviert, werden diese Log-Nachrichten weiterhin gesendet, lösen aber keine Benachrichtigungen aus. Standardmäßig aus.                                                                                                                                                                                                                                                                                                                                                                                                          |
-| Kanal für das Dokumentieren von Nachrichten-Löschungen    | <i>Nur sichtbar, wenn „Nachrichten-Änderungen" aktiviert ist.</i><br/>Das Löschen von Nachrichten wird in diesem Kanal protokolliert.                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| Stumm senden                                              | <i>Nur sichtbar, wenn „Nachrichten-Änderungen“ aktiviert ist.</i><br/>Wenn aktiviert, werden diese Log-Nachrichten weiterhin gesendet, lösen aber keine Benachrichtigungen aus. Standardmäßig aus.                                                                                                                                                                                                                                                                                                                                                                                                          |
-| Ignorierte Kanäle für Nachrichten-Änderungen              | <i>Nur sichtbar, wenn „Nachrichten-Änderungen" aktiviert ist.</i><br/>Diese Kanäle und Kategorien sind von der Überwachung auf Nachrichtenbearbeitungen und -Löschungen ausgeschlossen.                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| Server-Änderungen                                         | Wenn diese Option aktiviert ist, protokolliert der Bot Änderungen auf deinem Server (z. B. Servereinstellungen und mehr).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| Kanal für das Dokumentieren von Server-Änderungen         | <i>Nur sichtbar, wenn „Server-Änderungen" aktiviert ist.</i><br/>Änderungen deines Servers werden in diesem Kanal protokolliert.                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| Stumm senden                                              | <i>Nur sichtbar, wenn „Server-Änderungen“ aktiviert ist.</i><br/>Wenn aktiviert, werden diese Log-Nachrichten weiterhin gesendet, lösen aber keine Benachrichtigungen aus. Standardmäßig aus.                                                                                                                                                                                                                                                                                                                                                                                                               |
-| Emoji-Änderungen                                          | Wenn aktiviert, protokolliert der Bot Änderungen an Emojis (und Stickern) deines Servers (wie das Hochladen, Löschen und Bearbeiten von Emojis).                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| Kanal für das Dokumentieren von Emoji-Änderungen          | <i>Nur sichtbar, wenn „Emoji-Änderungen" aktiviert ist.</i><br/>Änderungen an Emojis deines Servers werden in diesem Kanal protokolliert.                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| Stumm senden                                              | <i>Nur sichtbar, wenn „Emoji-Änderungen“ aktiviert ist.</i><br/>Wenn aktiviert, werden diese Log-Nachrichten weiterhin gesendet, lösen aber keine Benachrichtigungen aus. Standardmäßig aus.                                                                                                                                                                                                                                                                                                                                                                                                                |
-| Bots ignorieren                                           | <i>Diese Funktion ist immer für Server ohne <a href="/docs/scnx/guilds/plans">Professional Plan</a> aktiviert.</i><br/>Wenn deaktiviert, dokumentiert der Bot von ihm selbst oder anderen Bots vorgenommene Änderungen – dies kann zu Spam im Log-Kanal führen.                                                                                                                                                                                                                                                                                                                                             |
-| Anhänge aus gelöschten Nachrichten archivieren            | <i>Opt-in. Standardmäßig deaktiviert.</i><br/>Wenn aktiviert, werden Anhänge gelöschter Nachrichten in die <a href="/docs/scnx/guilds/files">Dateibibliothek</a> deines Servers hochgeladen, damit sie auch nach Ablauf der Discord-URLs im Lösch-Log sichtbar bleiben. Aktiviere dies nur, wenn die Aufbewahrung gelöschter Nachrichten-Inhalte mit eurer Server-Policy vereinbar ist. Archivierte Dateien zählen auf dein <a href="/docs/scnx/guilds/files#understanding-storage-limits">Datei-Speicherkontingent</a>, und die globale Kern-Einstellung **Anhang-Archivierung deaktivieren** hat Vorrang. |
+In jedem eingeschalteten Bereich wählst du einen Log-Kanal und kannst "Stumm senden" aktivieren, dann kommen die
+Log-Nachrichten ohne Benachrichtigung. Jeder Bereich hat auch "Bots ignorieren" (standardmäßig an). Schaltest du das aus,
+kannst du unter "Bestimmte Bots ignorieren" einzelne Bots eintragen. Werden Bot-Aktionen protokolliert, füllt sich der
+Log-Kanal schnell.
+
+### Nachrichten {#messages}
+
+"Nachrichten-Änderungen" protokolliert bearbeitete und gelöschte Nachrichten. Bearbeitungen und Löschungen haben jeweils
+einen eigenen Kanal und eine eigene Option "Stumm senden".
+
+| Feld                                           | Beschreibung                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Kanäle für Nachrichten-Änderungen ignorieren   | Kanäle und Kategorien, deren Nachrichten nicht protokolliert werden.                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Anhänge aus gelöschten Nachrichten archivieren | Standardmäßig aus. Lädt Anhänge gelöschter Nachrichten in die [Dateibibliothek](/docs/scnx/guilds/files) deines Servers hoch, damit sie im Log sichtbar bleiben, wenn die Discord-Links ablaufen. Aktiviere das nur, wenn eure Serverregeln das Aufbewahren gelöschter Inhalte zulassen. Die Dateien zählen auf deinen [Dateispeicher](/docs/scnx/guilds/files#understanding-storage-limits), und die Bot-Einstellung **Anhang-Archivierung deaktivieren** hat Vorrang. |
+
+### Mitglieder {#members}
+
+"Mitglieder-Änderungen" protokolliert Spitznamen-Änderungen, Timeouts, Beitritte, Austritte, Kicks und Bans.
+Austritts-Einträge zeigen, wie lange jemand auf dem Server war und welche Rollen die Person hatte. Einzeln abschalten
+kannst du "Spitznamen-Änderungen dokumentieren", "Timeout-Änderungen dokumentieren", "Beitritte dokumentieren" und
+"Austritte dokumentieren".
+
+### Rollen {#roles}
+
+"Rollen-Änderungen" protokolliert erstellte, bearbeitete und gelöschte Rollen sowie Rollen, die Mitglieder bekommen oder
+verlieren. Mehrere Änderungen derselben Person am selben Mitglied innerhalb weniger Sekunden werden zu einem Eintrag
+zusammengefasst, deshalb können diese Logs bis zu etwa 10 Sekunden später kommen.
+
+| Feld                                       | Beschreibung                                                                                                 |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| Reine Positionsänderungen ignorieren       | Standardmäßig an. Änderungen, die eine Rolle nur in der Liste verschieben, werden nicht protokolliert.       |
+| Rollenzuweisungen dieser Rollen ignorieren | Ändern sich bei einem Mitglied nur diese Rollen, etwa Level- oder Auto-Rollen, wird das nicht protokolliert. |
+
+### Kanäle, Sprachkanäle, Server und Emojis {#other-areas}
+
+| Einstellung            | Was protokolliert wird                                                                                                                                                                                                                    |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Kanal-Änderungen       | Erstellte, bearbeitete und gelöschte Kanäle und geänderte Kanalberechtigungen. Mit "Kanäle für Kanal-Änderungen ignorieren" nimmst du Kanäle und Kategorien aus.                                                                          |
+| Sprachkanal-Änderungen | Beitreten, Verlassen und Wechseln von Sprachkanälen. Mit "Sprachkanäle ignorieren" nimmst du Kanäle aus, etwa den AFK-Kanal. "Reine Stummschalt-/Taubstell-Änderungen ignorieren" (standardmäßig an) blendet Server-Stummschaltungen aus. |
+| Server-Änderungen      | Änderungen an den Servereinstellungen.                                                                                                                                                                                                    |
+| Emoji-Änderungen       | Erstellte, umbenannte und gelöschte Emojis.                                                                                                                                                                                               |
+
+## Beispiel-Einrichtung {#example}
+
+Logs für ein Team, auf zwei private Kanäle verteilt:
+
+| Einstellung                                  | Wert                                                            |
+| -------------------------------------------- | --------------------------------------------------------------- |
+| Nachrichten-Änderungen                       | Aktiviert, Bearbeitungen und Löschungen nach `#log-nachrichten` |
+| Mitglieder-Änderungen                        | Aktiviert, nach `#log-server`                                   |
+| Rollen-Änderungen                            | Aktiviert, nach `#log-server`                                   |
+| Rollenzuweisungen dieser Rollen ignorieren   | Deine Level-Rollen                                              |
+| Kanäle für Nachrichten-Änderungen ignorieren | Deine Team-Kanäle                                               |
+
+## Was kann das Modul nicht? {#limits}
+
+- Festgehalten wird nur, was passiert, während der Bot online ist. Ältere Änderungen zeigt er nicht.
+- Es bestraft niemanden. Dafür gibt es die [Moderation](/de/docs/custom-bot/modules/moderation/), gegen Massenlöschungen [Anti-Nuke](/de/docs/custom-bot/modules/moderation/anti-nuke).
+- Die Logs sind Discord-Nachrichten. Wer den Kanal verwalten darf, kann sie löschen.
 
 ## Fehlerbehebung {#troubleshooting}
 
 Wenn Änderungen nicht protokolliert werden, stelle bitte folgendes sicher:
 
 - Der Bot hat die Berechtigung, diese Änderungen zu sehen. Dies bedeutet normalerweise, dass der Bot die Berechtigungen „Audit-Log einsehen" benötigt, bei
-- Nachrichtenaktualisierungen sind jedoch auch „Kanal anzeigen" und „Nachrichtenverlauf anzeigen" erforderlich.
+  Nachrichtenaktualisierungen sind jedoch auch „Kanal anzeigen" und „Nachrichtenverlauf anzeigen" erforderlich.
 - Der Bot verfügt über die erforderlichen Berechtigungen, um die Änderungen im konfigurierten Log-Kanal zu protokollieren: „Nachrichten senden"
   und „Kanal ansehen".
 - Der Bot kann keine Änderungen an gesendeten Nachrichten protokollieren, während er offline ist.
-- Die Änderung wird nicht von einem Bot durchgeführt oder „Bots ignorieren" ist aktiviert.
+- Die Änderung stammt nicht von einem Bot, während für den Bereich „Bots ignorieren" aktiviert ist.
 - Die [Konfiguration](#configuration) für diese bestimmte Änderung ist aktiviert und der richtige Kanal ist ausgewählt.

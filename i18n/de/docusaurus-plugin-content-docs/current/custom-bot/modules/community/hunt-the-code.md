@@ -10,6 +10,10 @@ Verstecke Codes und lass deine Nutzer diese sammeln
 
 <ModuleOverview moduleName="hunt-the-code" />
 
+## Wofür ist die Code-Jagd gut? {#use-case}
+
+Eine Schnitzeljagd zum Server-Geburtstag oder Event: Erstelle fünf Codes, verstecke einen in einer Kanalbeschreibung, einen in einem Bild, einen auf deiner Website und so weiter, und lass Mitglieder sie mit `/hunt-the-code redeem` einlösen. Jedes Mitglied kann jeden Code einmal einlösen, `/hunt-the-code leaderboard` zeigt, wer vorne liegt. Einen Preis vergibt das Modul nicht selbst: Kündige ihn an oder nutze einen [Custom-Commands-Flow](/docs/custom-commands/bot-modules), der reagiert, sobald jemand alle Codes gefunden hat.
+
 ## Funktionen {#features}
 
 - Erstelle versteckte Codes mit benutzerdefinierten Anzeigenamen, die Nutzer finden und einlösen können.
@@ -49,7 +53,7 @@ Nutzer nehmen an der Code-Jagd teil:
 | `/hunt-the-code profile`                                             | Sieh dir dein Profil an, das alle gefundenen Codes und deinen Fortschritt beim Finden aller verfügbaren Codes anzeigt.                                                                                                                 |
 | `/hunt-the-code leaderboard`                                         | Sieh dir die 20 erfolgreichsten Nutzer an, die die meisten Codes gefunden haben.                                                                                                                                                       |
 | `/hunt-the-code-admin create-code display-name:<Text> [code:<Text>]` | Erstelle einen neuen Code mit einem Anzeigenamen. Wenn keine Code-Zeichenfolge angegeben wird, wird automatisch eine generiert. Erfordert die Berechtigung `Nachrichten verwalten`.                                                    |
-| `/hunt-the-code-admin report`                                        | Erstelle einen detaillierten Bericht der aktuellen Code-Jagd-Sitzung, einschließlich Nutzer-Ranglisten und Code-Statistiken. Der Bericht wird als temporäres Dokument hochgeladen. Erfordert die Berechtigung `Nachrichten verwalten`. |
+| `/hunt-the-code-admin report`                                        | Erstelle einen detaillierten Bericht der aktuellen Code-Jagd-Sitzung, einschließlich Nutzer-Ranglisten und Code-Statistiken. Der Bericht wird als temporäres Dokument hochgeladen. Erfordert die Berechtigung `Nachrichten verwalten`. Der Link läuft nach einem Monat ab. |
 | `/hunt-the-code-admin end`                                           | Beende die aktuelle Code-Jagd-Sitzung. Erstellt einen Abschlussbericht und löscht anschließend alle Codes sowie den Nutzerfortschritt. Erfordert die Berechtigung `Nachrichten verwalten`.                                             |
 | `View Hunt Profile` (Nutzer-Kontextmenü)                             | Zeigt das Hunt-Profil eines Nutzers an. Funktioniert wie `/hunt-the-code profile`.                                                                                                                                                     |
 
@@ -61,9 +65,9 @@ In dieser Konfigurationsdatei kannst du das Modul einrichten. Öffne sie in dein
 
 | Feld                             | Beschreibung                                                                                                           |
 | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Code-nicht-gefunden-Nachricht    | Die Nachricht, die angezeigt wird, wenn ein Nutzer versucht, einen ungültigen Code einzulösen.                         |
-| Code-bereits-eingelöst-Nachricht | Die Nachricht, die angezeigt wird, wenn ein Nutzer versucht, einen bereits gefundenen Code einzulösen.                 |
-| Code-eingelöst-Nachricht         | Die Nachricht, die angezeigt wird, wenn ein Nutzer einen Code erfolgreich eingelöst hat.                               |
+| Code-nicht-gefunden Nachricht    | Die Nachricht, die angezeigt wird, wenn ein Nutzer versucht, einen ungültigen Code einzulösen.                         |
+| Code-bereits-eingelöst Nachricht | Die Nachricht, die angezeigt wird, wenn ein Nutzer versucht, einen bereits gefundenen Code einzulösen.                 |
+| Code-eingelöst Nachricht         | Die Nachricht, die angezeigt wird, wenn ein Nutzer einen Code erfolgreich eingelöst hat.                               |
 | Profil-Nachricht                 | Das Embed, das angezeigt wird, wenn ein Nutzer sein Profil aufruft, um gefundene Codes und den Fortschritt einzusehen. |
 | Leaderboard-Nachricht            | Passe das Erscheinungsbild des Leaderboard-Embeds an (title, color, thumbnail, image).                                 |
 

@@ -18,7 +18,7 @@ By default, there are three options to choose from: Rock, Paper, and Scissors - 
 
 ## Setup {#setup}
 
-The setup is really simple - just enable the module in your SCNX dashboard and you're good to go!
+Enable the module in [your SCNX dashboard](https://scnx.app/glink?page=bot/modules?query=rock-paper-scissors%26ref=scnx-app-docs). It has no configuration file.
 
 ## Usage {#usage}
 
@@ -27,7 +27,7 @@ A Rock paper scissors game can be started using the slash command `/rock-paper-s
 If the user option of the command is left empty or a bot is provided, the game starts automatically in the current channel against the Custom-Bot's AI.
 Otherwise, the targeted user has to accept the invitation to play a game against you using the button on the message. If they accept within two minutes, the game starts.
 
-After accepting, the bot edits the initial message to add three buttons for the three options, displayed as emojis. Once both users made their choice, the bot announces the winner of the game. If you want to play another round, simply click the "Play again" button.
+The game message has three buttons: **Scissors**, **Stone** and **Paper**. In a game between two users, each picks secretly and the message shows who has already chosen. Once both have chosen (or right away against the bot), the message lists both choices with who won. On a tie, you simply pick again. After a decided round, click **Play again** for another one. The buttons stop working 5 minutes after the game started.
 
 ## Commands {#commands}
 
@@ -40,6 +40,6 @@ After accepting, the bot edits the initial message to add three buttons for the 
 ## Troubleshooting {#troubleshooting}
 
 <details>
-    <summary>I chose the correct option, but the bot still says that I lost!</summary>
-    <li>Try looking at the color of the button with your choice - if it's green, you won! Otherwise, you might have to read the Rock paper scissor rules again...</li>
+    <summary>The buttons do not react anymore</summary>
+    <ul><li>A game ends 5 minutes after it started. Run <code>/rock-paper-scissors</code> again.</li></ul>
 </details>

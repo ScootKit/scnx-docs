@@ -10,6 +10,10 @@ List all your staff and explain team-roles in an always-up-to-date embed.
 
 <ModuleOverview moduleName="team-list" />
 
+## When is it useful? {#use-case}
+
+Members keep asking who the moderators are. A message in `#info` lists them and stays current when your team changes.
+
 ## Features {#features}
 
 - Display members of selected roles in an always up-to-date embed.
@@ -22,8 +26,8 @@ Here's an example (you can customize appearance):
 
 ## Setup {#setup}
 
-1. Create a channel in which the bot should send the staff-list. The bot needs to have the "View channel", "Send
-   messages" and "View message history" permissions on it.
+1. Create a channel in which the bot should send the staff-list. The bot needs the "View Channel", "Send Messages",
+   "Embed Links" and "Read Message History" permissions on it.
 2. Open the [Module configuration](https://scnx.app/glink?page=bot/configuration?file=team-list%7Cconfig)
    and [configure the module](#configuration).
 3. Reload the configuration of your bot to apply changes - the bot will send a team-list automatically.
@@ -32,7 +36,8 @@ Here's an example (you can customize appearance):
 
 Members will be displayed based on your [configured roles](#configuration). You can't manually add or remove members.
 
-The Staff-List-Embed will automatically be refreshed every 15 minutes - no action required from your part. This also
+You can add several lists, each with its own channel and roles. The lists are refreshed every 15 minutes and after a
+configuration reload - no action required from your part. This also
 means that a change (like removing a Staff-Role from a member) might take up to 15 minutes to appear.
 
 ## Configuration {#configuration}
@@ -48,8 +53,24 @@ your [dashboard](https://scnx.app/glink?page=bot/configuration?file=team-list%7C
 | Description of roles                 | Optionally, you can add a description of a role. This will be displayed below role name and above members of the role.<br/>First field: ID of a role<br/>Second field: Description to be displayed below the role.                                                                                                                                                                                                                                                                                                                                                            |
 | Embed                                | These are settings that affect how your embed will look in Discord.<br/>`title`: This is the title of the embed, displayed first in the embed.<br/>`description` (optional): This is the text displayed below the title of the embed.<br/>`color`: This is the color of the embed (use a [HEX-Color or supported color value](/docs/custom-bot/additional-features#embed-colors))<br/>`thumbnail-url` / `img-url` (optional): URLs to images displayed inside the embed. You can use the [File Panel](https://scnx.app/user/files) to upload an image and copy the image URL. |
 | Name-Overwrites                      | Optionally, you can overwrite the displayed name of a role. This value will be shown instead of the role name in the embed. Do not add a value if you want to display the role-name.<br/>First field: ID of a role.<br/>Second field: Name to be displayed instead of the role name.                                                                                                                                                                                                                                                                                          |
-| Include Online-Status of members     | If enabled, the module will not only list the members with a configured role, instead the current online-status of the member will be displayed. Please make sure the displayed members agree to this display. Only the status will be displayed (e.g.: `Online`, `Do not disturb`), activities (like `Playing Cyberpunk 2077`) will not be displayed.                                                                                                                                                                                                                        |
+| Include Online-Status of members     | If enabled, the module will not only list the members with a configured role, instead the current online-status of the member will be displayed. The status icons need the "Presence Intent"; without it, the list shows names only. Please make sure the displayed members agree to this display. Only the status will be displayed (e.g.: `Online`, `Do not disturb`), activities (like `Playing Cyberpunk 2077`) will not be displayed.                                                                                                                                    |
 | Only list the highest role of a user | If enabled, a staff member will only appear under their highest configured role instead of being listed under all of their roles.                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+
+## Example setup {#example}
+
+A team page in your info channel:
+
+| Setting                                | Value                             |
+| -------------------------------------- | --------------------------------- |
+| Channel                                | `#meet-the-team`                  |
+| Listed Roles                           | `Admin`, `Moderator`, `Supporter` |
+| Only list the highest role of a user   | Enabled                           |
+| Include Online-Status of Staff-Members | Enabled                           |
+
+## What can it not do? {#limits}
+
+- You cannot add single people or free text entries, only members of the listed roles.
+- It is one embed per list, so very large roles get cut off.
 
 ## Troubleshooting {#troubleshooting}
 
@@ -92,7 +113,7 @@ The following data is stored for each configured Staff-List embed:
 
 - The Discord Channel ID of the channel containing the embed
 - The Discord Message ID of the embed message
-- The index of the configuration element
+- An internal ID of the list configuration
 - Metadata about the entry (date when created and last updated)
 
 To remove all data stored by this module, [purge the module database](/docs/custom-bot/additional-features#reset-module-database).

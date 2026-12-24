@@ -10,6 +10,10 @@ Bearbeite Supportanfragen in öffentlichen Foren - sende eine Nachricht, wenn ei
 
 <ModuleOverview moduleName="forum-support" />
 
+## Wofür ist das gut? {#use-case}
+
+Deine Mitglieder fragen in einem Forumkanal um Hilfe, und gelöste Beiträge stapeln sich neben offenen. Jeder neue Beitrag bekommt deine Checkliste, ein Button markiert ihn als gelöst.
+
 ## Funktionen {#features}
 
 - Sende automatisch eine anpassbare Willkommensnachricht, wenn in einem konfigurierten Forum-Kanal ein neuer Thread erstellt wird.
@@ -28,7 +32,7 @@ Bearbeite Supportanfragen in öffentlichen Foren - sende eine Nachricht, wenn ei
 3. Setze den "Forumkanal" auf den Forum-Kanal, den du für den Support nutzen möchtest.
 4. Passe die "Nachricht bei Posterstellung" an, die gesendet wird, wenn ein neuer Thread erstellt wird.
 5. Aktiviere und konfiguriere optional den Schließen-Knopf, das Sperren von Threads, Gelöst-Tags und Prioritätsrollen.
-6. Stelle sicher, dass der Bot im Forum-Kanal die Berechtigungen **Kanal anzeigen**, **Nachrichten in Threads senden**, **Threads verwalten** und **Links einbetten** hat. Wenn du die Tag-Funktionen nutzt, benötigt der Bot außerdem die Berechtigung, Tags zuzuweisen.
+6. Stelle sicher, dass der Bot im Forum-Kanal die Berechtigungen **Kanal anzeigen**, **Nachrichten in Threads senden**, **Threads verwalten**, **Nachrichten verwalten** (zum Anpinnen der ersten Nachricht) und **Links einbetten** hat. Wenn du die Tag-Funktionen nutzt, benötigt der Bot außerdem die Berechtigung, Tags zuzuweisen.
 
 ## Nutzung {#usage}
 
@@ -50,26 +54,51 @@ Kontextmenü-Befehle sind standardmäßig ausgeschaltet. Siehe [Kontextmenü-Bef
 
 In dieser Konfigurationsdatei richtest du Forum-Kanäle für den Support ein. Öffne sie in deinem [Dashboard](https://scnx.app/de/glink?page=bot/configuration?file=forum-support%7Cchannels).
 
-| Feld                                 | Beschreibung                                                                                                                                                                                                     |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Forumkanal                           | Der Forum-Kanal, der für den öffentlichen Support genutzt wird.                                                                                                                                                  |
-| Nachricht bei Posterstellung         | Nachricht, die als erste Antwort gesendet wird, wenn ein neuer Thread erstellt wird. Unterstützt `%userTag%`, `%userAvatar%` und `%userMention%`.                                                                |
-| Schließen-Knopf hinzufügen?          | Wenn aktiviert, wird der Erstellungsnachricht ein Knopf hinzugefügt, mit dem der OP und das Team den Thread schließen können.                                                                                    |
-| Schließen-Knopf Inhalt               | Der Beschriftungstext des Schließen-Knopfes.                                                                                                                                                                     |
-| Team-Rollen                          | Rollen, die zusätzlich zum ursprünglichen Ersteller Threads schließen dürfen.                                                                                                                                    |
-| Thread beim Schließen sperren?       | Wenn aktiviert, wird der Thread beim Schließen zusätzlich zur Archivierung gesperrt (weitere Nachrichten werden verhindert).                                                                                     |
-| Anfrage-Gelöst-Nachricht             | Nachricht, die gesendet wird, wenn ein Thread geschlossen wird. Unterstützt `%threadUserTag%`, `%threadUserMention%`, `%userTag%` und `%userMention%`.                                                           |
-| Tag beim Schließen hinzufügen?       | Wenn aktiviert, wird dem Thread beim Schließen ein Tag hinzugefügt.                                                                                                                                              |
-| Geschlossen-Tag                      | Der Name des Tags, der beim Schließen hinzugefügt wird. Der Tag muss in deinem Forum-Kanal bereits existieren. Füge nicht das Emoji des Tags hinzu.                                                              |
-| Prioritätsrollen aktivieren?         | Wenn aktiviert, wird eine zusätzliche Nachricht gesendet, wenn ein Nutzer mit einer Prioritätsrolle einen Thread erstellt.                                                                                       |
-| Prioritätsrollen                     | Rollen, die die Prioritätsnachricht auslösen, wenn der Thread-Ersteller eine davon hat.                                                                                                                          |
-| Prioritätsnachricht                  | Nachricht, die im Thread gesendet wird, wenn der Ersteller eine Prioritätsrolle hat. Damit kannst du z. B. dein Team pingen. Unterstützt `%userTag%`, `%userAvatar%` und `%userMention%` (der Thread-Ersteller). |
-| Tag zu Prioritätstickets hinzufügen? | Wenn aktiviert, wird Threads von Nutzern mit einer Prioritätsrolle ein Tag hinzugefügt.                                                                                                                          |
-| Prioritätstag                        | Der Name des Tags, der Prioritäts-Threads hinzugefügt wird. Der Tag muss in deinem Forum-Kanal bereits existieren.                                                                                               |
+| Feld                                 | Beschreibung                                                                                                                                                                                                                                   |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Forumkanal                           | Der Forum-Kanal, der für den öffentlichen Support genutzt wird.                                                                                                                                                                                |
+| Nachricht bei Posterstellung         | Nachricht, die als erste Antwort gesendet wird, wenn ein neuer Thread erstellt wird. Unterstützt `%userTag%`, `%userAvatar%` und `%userMention%`.                                                                                              |
+| Schließen-Knopf hinzufügen?          | Standardmäßig an. Wenn aktiviert, wird der Erstellungsnachricht ein Knopf hinzugefügt, mit dem der OP und das Team den Thread schließen können.                                                                                                |
+| Schließen-Knopf Inhalt               | Der Beschriftungstext des Schließen-Knopfes.                                                                                                                                                                                                   |
+| Team-Rollen                          | Rollen, die zusätzlich zum ursprünglichen Ersteller Threads schließen dürfen.                                                                                                                                                                  |
+| Thread beim Schließen sperren?       | Wenn aktiviert, wird der Thread beim Schließen zusätzlich zur Archivierung gesperrt (weitere Nachrichten werden verhindert).                                                                                                                   |
+| Anfrage-Gelöst-Nachricht             | Nachricht, die gesendet wird, wenn ein Thread geschlossen wird. Unterstützt `%threadUserTag%`, `%threadUserMention%`, `%threadUserAvatar%` (Ersteller des Posts) sowie `%userTag%`, `%userMention%`, `%userAvatar%` (wer ihn geschlossen hat). |
+| Tag beim Schließen hinzufügen?       | Wenn aktiviert, wird dem Thread beim Schließen ein Tag hinzugefügt.                                                                                                                                                                            |
+| Geschlossen-Tag                      | Der Name des Tags, der beim Schließen hinzugefügt wird. Der Tag muss in deinem Forum-Kanal bereits existieren. Füge nicht das Emoji des Tags hinzu.                                                                                            |
+| Prioritätsrollen aktivieren?         | Wenn aktiviert, wird eine zusätzliche Nachricht gesendet, wenn ein Nutzer mit einer Prioritätsrolle einen Thread erstellt.                                                                                                                     |
+| Prioritätsrollen                     | Rollen, die die Prioritätsnachricht auslösen, wenn der Thread-Ersteller eine davon hat.                                                                                                                                                        |
+| Prioritätsnachricht                  | Nachricht, die im Thread gesendet wird, wenn der Ersteller eine Prioritätsrolle hat. Damit kannst du z. B. dein Team pingen. Unterstützt `%userTag%`, `%userAvatar%` und `%userMention%` (der Thread-Ersteller).                               |
+| Tag zu Prioritätstickets hinzufügen? | Wenn aktiviert, wird Threads von Nutzern mit einer Prioritätsrolle ein Tag hinzugefügt.                                                                                                                                                        |
+| Prioritätstag                        | Der Name des Tags, der Prioritäts-Threads hinzugefügt wird. Der Tag muss in deinem Forum-Kanal bereits existieren.                                                                                                                             |
+
+## Beispiel-Einrichtung {#example}
+
+Ein Hilfe-Forum für einen Gaming-Server:
+
+| Einstellung                    | Wert                                                 |
+| ------------------------------ | ---------------------------------------------------- |
+| Forumkanal                     | `#hilfe`                                             |
+| Nachricht bei Posterstellung   | "Nenn uns deine Plattform und was du probiert hast." |
+| Schließen-Knopf hinzufügen?    | Aktiviert                                            |
+| Team-Rollen                    | `Helfer`                                             |
+| Tag beim Schließen hinzufügen? | Aktiviert                                            |
+| Geschlossen-Tag                | `Gelöst`                                             |
+
+Lege den Tag `Gelöst` vorher in den Forumseinstellungen in Discord an.
+
+## Was kann das Modul nicht? {#limits}
+
+- Beiträge bleiben für alle sichtbar, die das Forum sehen. Für private Anliegen gibt es [Tickets](/de/docs/custom-bot/modules/support/tickets).
+- Es funktioniert in Forumkanälen, nicht in Threads normaler Textkanäle.
+- Es erstellt kein Transkript und beantwortet selbst keine Fragen.
 
 ## Fehlerbehebung {#troubleshooting}
 
 - **Der Bot sendet keine Nachricht in neuen Threads**: Stelle sicher, dass der Bot im Forum-Kanal die Berechtigungen "Kanal anzeigen", "Nachrichten in Threads senden" und "Links einbetten" hat. Prüfe außerdem, dass der Forumkanal in der Konfiguration dem richtigen Kanal entspricht.
 - **Der Schließen-Knopf funktioniert nicht**: Stelle sicher, dass der Nutzer, der den Knopf klickt, entweder der Thread-Ersteller ist oder eine der konfigurierten Team-Rollen hat. Prüfe außerdem, dass der Bot die Berechtigung "Threads verwalten" hat.
-- **Tags werden nicht hinzugefügt**: Prüfe, ob der Tag-Name in der Konfiguration exakt mit dem Tag-Namen in deinem Forum-Kanal übereinstimmt (ohne Emoji). Der Bot benötigt die Berechtigung, Tags im Forum-Kanal zu verwalten.
+- **Tags werden nicht hinzugefügt**: Prüfe, ob der Tag-Name in der Konfiguration exakt mit dem Tag-Namen in deinem Forum-Kanal übereinstimmt (ohne Emoji). Der Bot benötigt die Berechtigung, Tags im Forum-Kanal zu verwalten. Gibt es einen eingetragenen Tag im Forum nicht, schaltet sich das ganze Modul ab, bis du den Namen korrigierst.
 - **Nutzer können gegenseitig ihre Threads sehen**: Das ist eine Discord-Einschränkung bei Forum-Kanälen. Wenn du privaten Support benötigst, nutze stattdessen das Ticket-Modul oder Modmail.
+
+## Anwendungsbeispiel {#use-cases}
+
+- [Game-Community mit Bugreports und Playtests](/de/docs/use-cases/game-studio)

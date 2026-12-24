@@ -10,6 +10,10 @@ Erlaube Nutzern einen AFK-Status zu setzen, der anderen Nutzern automatisch mitg
 
 <ModuleOverview moduleName="afk-system" />
 
+## Wofür ist das gut? {#use-case}
+
+Jemand aus dem Team geht schlafen, und Mitglieder pingen weiter. Mit `/afk start reason:Schlafe` erfährt jeder, warum keine Antwort kommt.
+
 ## Funktionen {#features}
 
 - Nutzer können mit [`/afk start`](#commands) eine AFK-Sitzung starten und dabei einen (optionalen) Grund dafür angeben.
@@ -21,15 +25,15 @@ Erlaube Nutzern einen AFK-Status zu setzen, der anderen Nutzern automatisch mitg
 
 ## Einrichtung {#setup}
 
-1. Stelle sicher, dass der Bot die Berechtigungen "Kanal anzeigen", "Nachrichtenverlauf anzeigen" und "Nachrichten senden" in jedem Kanal hat, in welchem er auf Erwähnungen von Nutzern, die AFK sind, reagieren soll.
-2. Stelle sicher, dass der Bot die Berechtigung hat, die Nicknames anderer Nutzer auf deinem Server zu verwalten.
-3. Aktiviere das Modul - Nutzer können jetzt AFK-Sitzungs starten.
+1. Stelle sicher, dass der Bot die Berechtigungen "Kanal ansehen" und "Nachrichten senden" in jedem Kanal hat, in welchem er auf Erwähnungen von Nutzern, die AFK sind, reagieren soll.
+2. Gib dem Bot die Berechtigung "Nicknames verwalten" und setze seine Rolle über die Rollen der Mitglieder, die er umbenennen soll.
+3. Aktiviere das Modul - Nutzer können jetzt AFK-Sitzungen starten.
 4. Optional, [passe die Informationsnachrichten an](#configuration).
 
 ## Nutzung {#usage}
 
-Nutzer können eine AFK-Sitzung mit [`/afk start`](#commands) starten, optional kann hierbei ein Grund für ihre Abwesenheit angegeben werden und festelegt werden,
-ob die AFK-Sitzung automatisch beendet wird. Zu Beginn einer AFK-Sitzung legt der Bot den `[AFK]`-Präfix über den
+Nutzer können eine AFK-Sitzung mit [`/afk start`](#commands) starten, optional kann hierbei ein Grund für ihre Abwesenheit angegeben werden und festgelegt werden,
+ob die AFK Sitzung automatisch beendet wird. Zu Beginn einer AFK-Sitzung legt der Bot den `[AFK]`-Präfix über den
 [zentralen Nickname-Manager](/de/docs/custom-bot/modules/community/nicknames/#central-nickname-manager) auf den
 Nicknamen des Nutzers. Wenn ein Nutzer mit aktiver AFK-Sitzung erwähnt wird (entweder als @Erwähnung oder durch eine
 Antwort), sendet der Bot eine Nachricht um den Nutzer darüber zu informieren, dass der erwähnte Nutzer aktuell nicht
@@ -39,6 +43,9 @@ beendet und der Bot antwortet nicht mehr auf Erwähnungen des Nutzers.
 Mit dem Ende der AFK-Sitzung wird der `[AFK]`-Präfix entfernt und der Nickname auf Basis des aktuellen Zustands neu
 zusammengesetzt - wenn sich Rollen oder die Aktivitätsserie während der AFK-Sitzung geändert haben, spiegelt der
 neue Nickname den aktuellen Stand wider und nicht einen veralteten Snapshot vom Beginn der Sitzung.
+
+Nachrichten, die mit dem Präfix deines Bots beginnen (standardmäßig `!`), werden ignoriert: Sie beenden keine
+AFK-Sitzung und lösen auch keinen AFK-Hinweis aus.
 
 ## Befehle {#commands}
 
@@ -60,7 +67,23 @@ Bearbeite Informations- und Befehlantwortnachrichten in der
 | AFK-Sitzung erfolgreich gestartet | Diese Nachricht wird einem Nutzer angezeigt, wenn er seine AFK-Sitzung mit [`/afk start`](#commands) startet.                                                                                                 |
 | Nutzer ist mit Begründung AFK     | Diese Nachricht wird gesendet, wenn ein Nutzer erwähnt wird, der aktuell AFK ist und zu Beginn der AFK-Sitzung eine Begründung angegeben hat.                                                                 |
 | Nutzer ist ohne Begründung AFK    | Diese Nachricht wird gesendet, wenn ein Nutzer erwähnt wird, der aktuell AFK ist und zu Beginn der AFK-Sitzung keine Begründung angegeben hat.                                                                |
-| AFK-Sitzung automatisch beendet   | Diese Nachricht wird gesendet, wenn ein Nutzer, der aktuell AFK ist und das automatische Ende der AFK-Sitzung nicht deaktiviert hat, eine Nachricht auf deinem Server schreibt. Dies beendet die AFK-Sitzung. |
+| AFK Sitzung automatisch beendet   | Diese Nachricht wird gesendet, wenn ein Nutzer, der aktuell AFK ist und das automatische Ende der AFK-Sitzung nicht deaktiviert hat, eine Nachricht auf deinem Server schreibt. Dies beendet die AFK-Sitzung. |
+
+## Beispiel-Einrichtung {#example}
+
+Einstellen musst du nichts. So läuft es ab:
+
+| Was passiert                     | Ergebnis                                       |
+| -------------------------------- | ---------------------------------------------- |
+| `/afk start reason:Klausurwoche` | Startet AFK und setzt `[AFK]` vor den Nickname |
+| Jemand pingt dich                | Der Bot sagt, dass du AFK bist und warum       |
+| Du schreibst eine Nachricht      | AFK endet, der Zusatz verschwindet             |
+
+## Was kann das Modul nicht? {#limits}
+
+- Pings verhindern kann es nicht. Sollen Pings auf bestimmte Personen bestraft werden, nimm den [Ping-Schutz](/de/docs/custom-bot/modules/moderation/ping-protection).
+- Verpasste Nachrichten sammelt es nicht.
+- In Direktnachrichten funktioniert es nicht.
 
 ## Fehlerbehebung {#troubleshooting}
 
@@ -74,7 +97,7 @@ Bearbeite Informations- und Befehlantwortnachrichten in der
 
 - Ihre eindeutige Discord Nutzer-Indentifikationsnummer.
 - Der Grund ihrer Abwensenheit, wenn dieser mit dem `reason` Parameter im [`/afk start`](#commands) Befehl festgelegt wurde.
-- Ob die AFK-Sitzung automatisch beendet werden soll, durch den `auto-end` Parameter im [`/afk start`](#commands) festgelegt.
+- Ob die AFK Sitzung automatisch beendet werden soll, durch den `auto-end` Parameter im [`/afk start`](#commands) festgelegt.
 - Metadata über den Eintrag (Zeitpunkt der Erstellung und der letzten Aktualisierung)
 
 Mit dem Ende der AFK-Sitzung werden alle Daten gelöscht. Nutzer können ihre Sitzung mit dem Befehl [`/afk end`](#commands) beenden. Außerdem enden aktive Sitzungen automatisch,

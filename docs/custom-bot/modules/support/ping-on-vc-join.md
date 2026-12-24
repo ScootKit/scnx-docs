@@ -10,6 +10,10 @@ Send notifications when someone joins a voice channel and assign roles to users 
 
 <ModuleOverview moduleName="ping-on-vc-join" />
 
+## When is it useful? {#use-case}
+
+Someone sits alone in the `Support Waiting Room` and no one notices. The bot pings your team as soon as they join.
+
 ## Features {#features}
 
 - Send a customizable notification message to a text channel when a user joins a specific voice channel.
@@ -27,7 +31,7 @@ Send notifications when someone joins a voice channel and assign roles to users 
 
 ## Usage {#usage}
 
-- **Join notifications**: When a user joins one of the monitored voice channels, the bot waits 3 seconds (to confirm they stay in the channel), then sends the configured message to the notification channel. If a direct message is enabled, the user will also receive a DM.
+- **Join notifications**: When a user joins one of the monitored voice channels, the bot waits 3 seconds (to confirm they stay in the channel), then sends the configured message to the notification channel. If a direct message is enabled, the user receives it together with the notification, so the cooldown applies to it too.
 - **Voice roles**: When a user connects to any voice channel, the configured roles are assigned to them. When they disconnect entirely (not just switching channels), the roles are removed. Bots are excluded from voice role assignment.
 - **Cooldown**: If cooldown is enabled, the notification for a specific channel will only be sent once within the cooldown period. If cooldown is disabled, a per-user cooldown of 5 minutes is applied instead.
 
@@ -56,9 +60,28 @@ In this configuration file, you can set up voice channel role assignment. Open i
 | Assign roles to members connected to voice channels? | If enabled, users will receive a role when they join a voice channel, which is removed when they leave.                |
 | Roles for users that are connected to voice channels | The roles to assign to users while they are connected to a voice channel. Only applies if the above option is enabled. |
 
+## Example setup {#example}
+
+A voice support waiting room:
+
+| Setting              | Value                                |
+| -------------------- | ------------------------------------ |
+| Channels             | `Support Waiting Room`               |
+| Message              | `@Support` plus "someone is waiting" |
+| Notification-Channel | `#staff-only`                        |
+| Enable Cooldown?     | Enabled, `5` minutes                 |
+
+For a queue with claiming and hold music, look at [voice support in our Support Bot](/docs/support-bot/voice-support/intro).
+
+## What can it not do? {#limits}
+
+- It reacts to joins only. There is no message when someone leaves.
+- Voice roles cannot differ per voice channel: the same roles apply to every voice channel.
+- It does not move members or create voice channels. See [Temp-Channels](/docs/custom-bot/modules/community/temp-channels) for that.
+
 ## Troubleshooting {#troubleshooting}
 
-- **Notifications are not being sent**: Verify that the voice channel IDs are correct in the configuration and that the bot has "View Channel" permission in both the voice channel and the notification text channel. Also check that the notification channel ID is correct.
+- **Notifications are not being sent**: Verify that the voice channel IDs are correct in the configuration and that the bot has "View Channel" permission in both the voice channel and the notification text channel. Also check that the notification channel still exists: if it can't be found, the whole module is turned off until you fix the entry. List each voice channel in only one entry, otherwise only the first one is used.
 - **Notifications are sent with a delay**: The bot intentionally waits 3 seconds before sending the notification to confirm that the user stays in the voice channel.
 - **DMs are not being sent**: Some users have DMs disabled. The bot will silently skip users who cannot receive DMs.
 - **Voice roles are not being assigned or removed**: Make sure the bot has the "Manage Roles" permission and that the bot's highest role is above the roles it needs to assign. Voice roles are not applied to bots.

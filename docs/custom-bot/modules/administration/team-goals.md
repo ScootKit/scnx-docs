@@ -10,6 +10,10 @@ Set weekly messages-goals and voice-activity-goals for your staff-members.
 
 <ModuleOverview moduleName="team-goals" />
 
+## When is it useful? {#use-case}
+
+Your support team agreed to be active every week, and you want to see who was without counting messages by hand.
+
 ## Features {#features}
 
 - Set a message goal for your staff members.
@@ -23,7 +27,8 @@ Set weekly messages-goals and voice-activity-goals for your staff-members.
 
 1. Select (or create) a role. The activity of users with this role will get evaluated.
 2. [Configure the module](#configuration).
-3. Please [set up permissions](/docs/custom-bot/slash-commands) for slash commands to avoid unauthorized usage.
+3. By default, `/team-goals` is limited to members with both the "Moderate Members" and "Manage Messages" permissions. You can
+   change this in the [command permissions](/docs/custom-bot/slash-commands) of your server.
 4. Assign the role to members whose activity should get evaluated every week.
 
 ## Usage {#usage}
@@ -75,33 +80,52 @@ shorter or longer, by up to seven days.
 With the voice goal enabled, staff members now get one combined weekly message by default instead of separate
 message-goal and voice-goal messages (see "Combined Goal Achieved Message" and "Combined Goal Failed Message" below).
 To keep the previous behaviour, turn off "Send one combined message per staff member" - your existing
-Goal-Archived-Message, Goal-Failed-Message, Voice Goal Achieved Message and Voice Goal Failed Message templates are
+Goal Achieved Message, Goal-Failed-Message, Voice Goal Achieved Message and Voice Goal Failed Message templates are
 untouched and take effect again immediately.
 :::
 
 | Field                                      | Description                                                                                                                                                                                                                                                                                                |
 | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Staff-Roles                                | These roles will get [evaluated](#module-terms) every week regarding their progress towards the goal. Only messages from users with these roles will get tracked.                                                                                                                                          |
-| Weekly Message Goal                        | The amount of messages staff members need to send in each [evaluation period](#module-terms) to archive the goal.                                                                                                                                                                                          |
-| Goal-Archived-Message                      | This is the message sent (either via DM or in the configured channel) every [evaluation](#module-terms) for every user tracked (every user with a configured Staff-Role) if they reach their goals. Supports `%voiceMinutes%` and `%voiceGoal%`, populated with `0` if the voice goal is disabled.         |
+| Staff Roles                                | These roles will get [evaluated](#module-terms) every week regarding their progress towards the goal. Only messages from users with these roles will get tracked.                                                                                                                                          |
+| Weekly Message Goal                        | The amount of messages staff members need to send in each [evaluation period](#module-terms) to reach the goal.                                                                                                                                                                                            |
+| Goal Achieved Message                      | This is the message sent (either via DM or in the configured channel) every [evaluation](#module-terms) for every user tracked (every user with a configured Staff-Role) if they reach their goals. Supports `%voiceMinutes%` and `%voiceGoal%`, populated with `0` if the voice goal is disabled.         |
 | Goal-Failed-Message                        | This is the message sent (either via DM or in the configured channel) every [evaluation](#module-terms) for every user tracked (every user with a configured Staff-Role) if they fail to reach their goals. Supports `%voiceMinutes%` and `%voiceGoal%`, populated with `0` if the voice goal is disabled. |
-| Send messages in channels instead of DMs   | If enabled, staff members will receive their [goal evaluation](#module-terms) in a channel instead via DMs.                                                                                                                                                                                                |
-| Channel to send messages in                | _Only visible if "Send messages in channels instead of DMs" is enabled._<br/>Every [evaluation](#module-terms), the goal message will get sent into this channel instead via DMs.                                                                                                                          |
+| Send messages in channel instead of DMs    | If enabled, staff members will receive their [goal evaluation](#module-terms) in a channel instead via DMs.                                                                                                                                                                                                |
+| Channel to send messages in                | _Only visible if "Send messages in channel instead of DMs" is enabled._<br/>Every [evaluation](#module-terms), the goal message will get sent into this channel instead via DMs.                                                                                                                           |
 | Users can see each others statistics       | If enabled, users will be able to add the `[user:<User>]` to their command and will be able to see each others statistics.                                                                                                                                                                                 |
-| Ignored channels                           | Messages sent by users with at least one of the Staff-Roles in these channels won't get counted towards their goals.                                                                                                                                                                                       |
+| Ignored Channels                           | Messages sent by users with at least one of the Staff-Roles in these channels won't get counted towards their goals.                                                                                                                                                                                       |
 | Message goal overwrites                    | Optionally overwrite the weekly message goal for specific roles. First field: Role ID. Second field: Custom goal for that role. Users with this role will have this goal instead of the default weekly goal.                                                                                               |
-| Enable Voice Goal                          | If enabled, staff members will also be evaluated on their voice channel activity. Voice minutes are tracked whenever a user with a Staff-Role is connected to a voice channel.                                                                                                                             |
-| Weekly Voice Goal (minutes)                | _Only visible if "Enable Voice Goal" is enabled._<br/>The number of minutes staff members need to spend in voice channels each [evaluation period](#module-terms) to reach the voice goal. Default: 60.                                                                                                    |
-| Ignored Voice Channels                     | _Only visible if "Enable Voice Goal" is enabled._<br/>Time spent in these voice channels won't be counted towards the voice goal.                                                                                                                                                                          |
-| Voice Goal Achieved Message                | _Only visible if "Enable Voice Goal" is enabled._<br/>The message sent each evaluation to staff members who reached their voice goal. Leave empty to not send a separate voice goal message. Supports `%voiceMinutes%`, `%voiceGoal%`, and all message goal parameters.                                    |
-| Voice Goal Failed Message                  | _Only visible if "Enable Voice Goal" is enabled._<br/>The message sent each evaluation to staff members who did not reach their voice goal. Leave empty to not send a separate voice goal message. Supports `%voiceMinutes%`, `%voiceGoal%`, and all message goal parameters.                              |
-| Voice goal overwrites                      | _Only visible if "Enable Voice Goal" is enabled._<br/>Optionally overwrite the weekly voice goal for specific roles. First field: Role ID. Second field: Custom voice goal in minutes for that role.                                                                                                       |
+| Enable Voice Activity Goal                 | If enabled, staff members will also be evaluated on their voice channel activity. Voice minutes are tracked whenever a user with a Staff-Role is connected to a voice channel.                                                                                                                             |
+| Weekly Voice Goal (minutes)                | _Only visible if "Enable Voice Activity Goal" is enabled._<br/>The number of minutes staff members need to spend in voice channels each [evaluation period](#module-terms) to reach the voice goal. Default: 60.                                                                                           |
+| Ignored Voice Channels                     | _Only visible if "Enable Voice Activity Goal" is enabled._<br/>Time spent in these voice channels won't be counted towards the voice goal.                                                                                                                                                                 |
+| Voice Goal Achieved Message                | _Only visible if "Enable Voice Activity Goal" is enabled._<br/>The message sent each evaluation to staff members who reached their voice goal. Leave empty to not send a separate voice goal message. Supports `%voiceMinutes%`, `%voiceGoal%`, and all message goal parameters.                           |
+| Voice Goal Failed Message                  | _Only visible if "Enable Voice Activity Goal" is enabled._<br/>The message sent each evaluation to staff members who did not reach their voice goal. Leave empty to not send a separate voice goal message. Supports `%voiceMinutes%`, `%voiceGoal%`, and all message goal parameters.                     |
+| Voice goal overwrites                      | _Only visible if "Enable Voice Activity Goal" is enabled._<br/>Optionally overwrite the weekly voice goal for specific roles. First field: Role ID. Second field: Custom voice goal in minutes for that role.                                                                                              |
 | Weekly Summary Day                         | The weekday the weekly summary is sent and the [evaluation period](#module-terms) resets, in your bot's configured timezone. Default: Monday.                                                                                                                                                              |
 | Weekly Summary Hour                        | The full hour the weekly summary is sent, in your bot's configured timezone. Default: 09:00.                                                                                                                                                                                                               |
-| Send one combined message per staff member | _Only visible if "Enable Voice Goal" is enabled._<br/>If enabled, the message goal and the voice goal get reported in a single weekly message instead of two separate ones. Enabled by default.                                                                                                            |
-| Goal Mode                                  | _Only visible if "Enable Voice Goal" is enabled._<br/>Whether a staff member has to meet both the message goal and the voice goal, or whether meeting either one is enough to pass the [evaluation](#module-terms).                                                                                        |
+| Send one combined message per staff member | _Only visible if "Enable Voice Activity Goal" is enabled._<br/>If enabled, the message goal and the voice goal get reported in a single weekly message instead of two separate ones. Enabled by default.                                                                                                   |
+| Goal Mode                                  | _Only visible if "Enable Voice Activity Goal" is enabled._<br/>Whether a staff member has to meet both the message goal and the voice goal, or whether meeting either one is enough to pass the [evaluation](#module-terms).                                                                               |
 | Combined Goal Achieved Message             | _Only visible if "Send one combined message per staff member" is enabled._<br/>The message sent once a week to staff members who met their weekly goal, when combined messages are enabled. Supports `%messageStatus%`, `%voiceStatus%`, and all message- and voice-goal parameters.                       |
 | Combined Goal Failed Message               | _Only visible if "Send one combined message per staff member" is enabled._<br/>The message sent once a week to staff members who did not meet their weekly goal, when combined messages are enabled. Supports `%messageStatus%`, `%voiceStatus%`, and all message- and voice-goal parameters.              |
+
+## Example setup {#example}
+
+A support team of volunteers:
+
+| Setting                                 | Value                  |
+| --------------------------------------- | ---------------------- |
+| Staff Roles                             | `Support Team`         |
+| Weekly Message Goal                     | `50`                   |
+| Enable Voice Activity Goal              | Enabled, `120` minutes |
+| Goal Mode                               | Either goal is enough  |
+| Weekly Summary Day / Hour               | Monday / `18`          |
+| Send messages in channel instead of DMs | Enabled, `#staff-only` |
+
+## What can it not do? {#limits}
+
+- The period is always one week. Daily or monthly goals are not possible.
+- It counts activity, not quality: it does not know whether a ticket was solved.
+- It gives no roles or punishments when a goal is met or missed. For shifts, points and leave use [Staff Management](/docs/custom-bot/modules/moderation/staff-management).
 
 ## Troubleshooting {#troubleshooting}
 
@@ -112,7 +136,7 @@ Please make sure that
 
   <ul>
     <li>the bot has access to every channel that messages from staff members should be counted in and that the channel is not in the <a href="#configuration">blacklist</a>.</li>
-    <li>the user has at least one of the <a href="#configuration">Configured Staff-Roles</a>. Only message sent while they have the rolle will get counted - messages sent before the user had the role are never counted.</li>
+    <li>the user has at least one of the <a href="#configuration">Configured Staff-Roles</a>. Only message sent while they have the role will get counted - messages sent before the user had the role are never counted.</li>
   </ul>
 </details>
 
@@ -133,7 +157,7 @@ before staff start accumulating counts, to avoid an unexpectedly short first per
 </details>
 
 <details>
-  <summary>Evaluation isn't working correctly (e.g. evaluation messages aren't send)</summary>
+  <summary>Evaluation isn't working correctly (e.g. evaluation messages aren't sent)</summary>
 
 Please make sure that
 

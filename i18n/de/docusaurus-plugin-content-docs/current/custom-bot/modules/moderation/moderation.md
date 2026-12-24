@@ -51,6 +51,7 @@ Fortschrittliches Sicherheits- und Moderationssystem mit unzähligen Funktionen,
 5. Wenn du Quarantäne nutzen möchtest, lege die **Quarantäne-Rolle** in der Konfiguration fest. Diese Rolle sollte eingeschränkte Berechtigungen haben, und die Rolle des Bots sollte in der Rollenhierarchie über ihr platziert sein.
 6. Stelle sicher, dass der Bot die folgenden Berechtigungen hat: **Rollen verwalten**, **Mitglieder kicken**, **Mitglieder bannen**, **Mitglieder timeouten**, **Kanäle verwalten**, **Nachrichten verwalten**, **Kanal ansehen**, **Nachrichten senden** und **Links einbetten**. Um [native Discord-Moderation](#native-import) aufzuzeichnen, benötigt der Bot zusätzlich **Audit-Log ansehen**.
 7. Konfiguriere optional die zusätzlichen Systeme ([Anti-Spam](#anti-spam), [Einschränkungen für neue Mitglieder](#new-member-restrictions), [Anti-Join-Raid](#anti-join-raid), [Join Gate](#join-gate), [Anti-Grief](#anti-grief), [Verifikation](#verification), [Lockdown](#lockdown) und [Log-Nachrichten](#configuration-logmessages)) in ihren jeweiligen Konfigurationsdateien.
+8. Anti-Spam, Anti-Join-Raid und Join Gate sind standardmäßig eingeschaltet. Prüfe ihre Einstellungen oder schalte ab, was du nicht möchtest.
 
 ## Verwendung {#usage}
 
@@ -80,7 +81,7 @@ Bannt einen Nutzer vom Server. Optional kannst du eine Dauer für einen temporä
 
 Setzt einen Nutzer in Quarantäne, indem ihm die Quarantäne-Rolle zugewiesen und optional alle seine anderen Rollen entfernt werden (Rollen werden gespeichert und beim Aufheben der Quarantäne wiederhergestellt). Optional kannst du eine Dauer für die automatische Entfernung angeben. Erfordert die Berechtigung **Mitglieder in Quarantäne setzen**.
 
-Wenn **Neue Rollen von quarantänisierten Benutzern entfernen** aktiviert ist (siehe [Konfiguration](#configuration-config)), entfernt der Bot auch
+Wenn **Neue Rollen von quarantinierten Nutzern entfernen** aktiviert ist (siehe [Konfiguration](#configuration-config)), entfernt der Bot auch
 jede Rolle, die dem Nutzer hinzugefügt wird, während er in Quarantäne ist - einschließlich Reaktionsrollen, Selbstrollen,
 die über Discords Tab "Kanäle & Rollen" gewählt werden, und Rollen, die von anderen Bots vergeben werden. Verwaltete Rollen wie Server-Boosts und
 integrationsverwaltete Rollen bleiben unberührt.
@@ -91,7 +92,7 @@ Schaltet einen Nutzer nur im aktuellen Kanal stumm, indem die Berechtigungsüber
 
 #### Aufräumen {#clear}
 
-Löscht eine angegebene Anzahl aktueller Nachrichten aus dem aktuellen Kanal (Standard: 5). Erfordert die Berechtigung **Nachrichten löschen**.
+Löscht eine angegebene Anzahl aktueller Nachrichten aus dem aktuellen Kanal (Standard: 50). Erfordert die Berechtigung **Nachrichten löschen**.
 
 #### Sperren und Entsperren {#lock-unlock}
 
@@ -161,6 +162,47 @@ Du kannst optional bestimmte Kanäle konfigurieren, in die Lockdown- und Aufhebu
 
 Mit aktiviertem **Native Moderationsaktionen importieren** (siehe [Konfiguration](#configuration-config)) werden Bans, Unbans, Kicks und Timeouts, die mit Discords eigenen integrierten Tools durchgeführt wurden, in die Moderationsdatenbank und den Log-Kanal des Bots aufgenommen, sodass dein Verlauf und deine Verstoßzähler vollständig bleiben, egal wie eine Aktion ausgeführt wurde. Du kannst es pro Aktionstyp aktivieren (Bans/Unbans, Kicks, Timeouts) und optional dem betroffenen Nutzer eine DM senden. Dies gilt nur für Live-Aktionen (während der Bot läuft) und erfordert, dass der Bot die Berechtigung **Audit-Log ansehen** hat.
 
+## Beispiel: Community-Server vor Spam und Raids schützen {#example}
+
+Ein Server mit öffentlichem Invite bekommt nachts Link-Spam und ab und zu eine Welle frischer Accounts. Setze zuerst die
+**Quarantäne-Rolle** und deine [Moderationslevel](#configuration-modlevels), dann:
+
+| Wo             | Einstellung                           | Wert                            |
+| -------------- | ------------------------------------- | ------------------------------- |
+| Konfiguration  | Aktion bei Invite                     | mute                            |
+| Konfiguration  | Aktion bei Scam-Link                  | nur löschen (standardmäßig aus) |
+| Konfiguration  | Standardmäßige Mute-Länge             | `1h` (Standard sind 14 Tage)    |
+| Konfiguration  | Automod                               | `3` = `mute:1d`, `5` = `ban`    |
+| Anti-Join-Raid | Maximale Beitrittsanzahl              | `10` (Standard ist 3)           |
+| Anti-Join-Raid | Zeitfenster (in Minuten)              | `2`                             |
+| Join Gate      | Minimales Accountalter                | `7`                             |
+| Join Gate      | Profilbild verlangen                  | Deaktiviert                     |
+| Lockdown       | Automatischer Lockdown bei Join-Raid? | Aktiviert                       |
+
+Wähle die Beitrittszahlen höher als das, was an einem guten Tag passiert, etwa nach einem Shout-out im Stream.
+
+## Arbeitet die Moderation mit anderen Modulen zusammen? {#together}
+
+- Der [Ping-Schutz](/de/docs/custom-bot/modules/moderation/ping-protection) bestraft Mitglieder, die geschützte Personen
+  pingen. Er führt dafür einen eigenen Verlauf, seine Strafen sind keine Moderationsfälle.
+- Das [Logging](/de/docs/custom-bot/modules/administration/logging) hält bearbeitete und gelöschte Nachrichten und
+  Änderungen an Mitgliedern fest, was das Fall-Log nicht tut.
+- [Anti-Nuke](/de/docs/custom-bot/modules/moderation/anti-nuke) schützt davor, dass Admins oder Bots Kanäle und Rollen
+  löschen, was Anti-Grief nicht abdeckt.
+- Über [Tickets](/de/docs/custom-bot/modules/support/tickets) können Bestrafte Einspruch einlegen.
+
+## Was kann das Automod nicht? {#limits}
+
+- Nachrichten von Bots und Webhooks prüft es nicht.
+- Den Inhalt von Bildern und Dateien untersucht es nicht.
+- Gesperrte Wörter greifen auch als Wortteil: Sperrst du `ass`, wird auch `Wasser`
+  gelöscht. In altersbeschränkten Kanälen werden gesperrte Wörter
+  nicht geprüft.
+- Die Invite-Sperre erkennt Discord-Einladungen (`discord.gg/...` und `discord.com/invite/...`), keine Einladungen zu
+  anderen Plattformen. Andere Links erfassen nur die Scam-Link-Prüfung, die Link-Spam-Erkennung oder die
+  Einschränkungen für [neue Mitglieder](#new-member-restrictions).
+- Mutes nutzen Discords Timeout und dauern höchstens 28 Tage. Für länger nimm Quarantäne oder einen temporären Ban.
+
 ## Befehle {#commands}
 
 <SlashCommandExplanation />
@@ -177,7 +219,7 @@ Mit aktiviertem **Native Moderationsaktionen importieren** (siehe [Konfiguration
 | `/moderate unquarantine user:<User> [reason:<Text>]`                                                                     | Nimmt einen Nutzer aus der Quarantäne und stellt seine vorherigen Rollen wieder her.                                                       |
 | `/moderate channel-mute user:<User> [reason:<Text>] [proof:<Attachment>] [involved:<User>]`                              | Schaltet einen Nutzer nur im aktuellen Kanal stumm.                                                                                        |
 | `/moderate remove-channel-mute user:<User> [reason:<Text>]`                                                              | Entfernt eine Kanal-Stummschaltung von einem Nutzer.                                                                                       |
-| `/moderate clear [amount:<Number>]`                                                                                      | Löscht aktuelle Nachrichten im aktuellen Kanal (Standard: 5).                                                                              |
+| `/moderate clear [amount:<Number>]`                                                                                      | Löscht aktuelle Nachrichten im aktuellen Kanal (Standard: 50).                                                                             |
 | `/moderate lock [reason:<Text>]`                                                                                         | Sperrt den aktuellen Kanal.                                                                                                                |
 | `/moderate unlock`                                                                                                       | Entsperrt den aktuellen Kanal.                                                                                                             |
 | `/moderate lockdown enable:<Boolean> [reason:<Text>]`                                                                    | Aktiviert oder hebt den serverweiten Lockdown auf (nur verfügbar, wenn das Lockdown-System aktiviert ist).                                 |
@@ -213,8 +255,8 @@ Moderator-Berechtigungen befinden sich nicht mehr hier - sie werden in der separ
 | Quarantäne-Rolle                                           | Rolle, die quarantänisierten Nutzern zugewiesen wird. Alle anderen Rollen werden entfernt (und zur Wiederherstellung gespeichert).                                                                                                                                                                                                                                                                             |
 | Report-Kanal                                               | Kanal, in den Nutzermeldungen gesendet werden. Fällt auf den Log-Kanal zurück, wenn nicht festgelegt.                                                                                                                                                                                                                                                                                                          |
 | Bei Quarantäne alle Rollen entfernen                       | Wenn aktiviert, werden einem Nutzer bei der Quarantäne alle Rollen entfernt. Rollen werden gespeichert und beim Aufheben der Quarantäne wiederhergestellt.                                                                                                                                                                                                                                                     |
-| Neue Rollen von quarantänisierten Benutzern entfernen      | Wenn aktiviert, wird jede Rolle, die einem quarantänisierten Nutzer hinzugefügt wird (über Discords Tab "Kanäle & Rollen", Reaktionsrollen oder einen anderen Bot), automatisch wieder entfernt. Verwaltete Rollen wie Server-Boosts und Integrationsrollen bleiben unberührt. Standardmäßig aus.                                                                                                              |
-| Verhindern Sie das manuelle Entfernen der Quarantäne-Rolle | Wenn aktiviert, weist der Bot die Quarantäne-Rolle erneut zu, wenn ein Teammitglied sie manuell entfernt, anstatt `/moderate unquarantine` zu verwenden, und postet einen Hinweis im Log-Kanal. Wenn aus, bleibt das bisherige Verhalten erhalten: Das manuelle Entfernen der Rolle hebt die Quarantäne des Nutzers weiterhin implizit auf. Standardmäßig aus.                                                 |
+| Neue Rollen von quarantinierten Nutzern entfernen          | Wenn aktiviert, wird jede Rolle, die einem quarantänisierten Nutzer hinzugefügt wird (über Discords Tab "Kanäle & Rollen", Reaktionsrollen oder einen anderen Bot), automatisch wieder entfernt. Verwaltete Rollen wie Server-Boosts und Integrationsrollen bleiben unberührt. Standardmäßig aus.                                                                                                              |
+| Manuelles Entfernen der Quarantänerolle verhindern         | Wenn aktiviert, weist der Bot die Quarantäne-Rolle erneut zu, wenn ein Teammitglied sie manuell entfernt, anstatt `/moderate unquarantine` zu verwenden, und postet einen Hinweis im Log-Kanal. Wenn aus, bleibt das bisherige Verhalten erhalten: Das manuelle Entfernen der Rolle hebt die Quarantäne des Nutzers weiterhin implizit auf. Standardmäßig aus.                                                 |
 | Rollenpings bei Report                                     | Rollen, die im Log-/Report-Kanal gepingt werden, wenn ein Nutzer eine Meldung einreicht.                                                                                                                                                                                                                                                                                                                       |
 | Begründung erzwingen                                       | Wenn aktiviert, müssen Moderatoren einen Grund für ihre Aktionen angeben.                                                                                                                                                                                                                                                                                                                                      |
 | Beweis-Bild erzwingen                                      | Wenn aktiviert (und "Begründung erzwingen" ebenfalls aktiviert ist), müssen Moderatoren einen Beweis für ihre Aktionen hochladen.                                                                                                                                                                                                                                                                              |
@@ -230,7 +272,7 @@ Moderator-Berechtigungen befinden sich nicht mehr hier - sie werden in der separ
 | Nicknamen bei Mute- / Quarantäne ändern                    | Wenn aktiviert, werden Nutzer bei Mute oder Quarantäne umbenannt. Das Mute-/Quarantäne-Präfix wird über den [zentralen Nicknamen-Manager](/docs/custom-bot/modules/community/nicknames#central-nickname-manager) angewendet, sodass es nur einmal hinzugefügt wird (erneutes Muten erzeugt nie `[Muted] [Muted] X`) und das Aufheben von Mute/Quarantäne jedes Rollen-Präfix oder aktive Streak-Suffix erhält. |
 | Neuer Nickname bei Mute                                    | Nicknamen-Vorlage, wenn ein Nutzer stummgeschaltet wird. Unterstützt `%nickname%` (ursprünglicher Nickname).                                                                                                                                                                                                                                                                                                   |
 | Nickname während der Quarantäne                            | Nicknamen-Vorlage, wenn ein Nutzer in Quarantäne gesetzt wird. Unterstützt `%nickname%` (ursprünglicher Nickname).                                                                                                                                                                                                                                                                                             |
-| Automod                                                    | Definiere automatische Aktionen (Mute, Kick, Ban, Quarantäne) basierend auf der Anzahl der Verwarnungen. Format: Schlüssel = Anzahl der Warns, Wert = Aktion (optional mit Dauer, z. B. "ban:7d").                                                                                                                                                                                                             |
+| Automod                                                    | Definiere automatische Aktionen (Mute, Kick, Ban, Quarantäne) basierend auf der Anzahl der Verwarnungen. Format: Schlüssel = Anzahl der Warns, Wert = Aktion (optional mit Dauer, z. B. "ban:7d"). Eine Stufe greift, wenn das Mitglied genau diese Anzahl an Warns erreicht.                                                                                                                                  |
 | Sollen Warns automatisch gelöscht werden?                  | Wenn aktiviert, werden Warns nach dem konfigurierten Ablaufzeitraum automatisch entfernt.                                                                                                                                                                                                                                                                                                                      |
 | Zeit, nach der Warns automatisch ablaufen                  | Dauer, nach der Warns ablaufen (z. B. "3 months", "1y", "2w").                                                                                                                                                                                                                                                                                                                                                 |
 | Native Moderationsaktionen importieren                     | Wenn aktiviert, werden Bans, Unbans, Kicks und Timeouts, die mit Discords nativen Tools durchgeführt wurden, in die Moderationsdatenbank und den Log-Kanal aufgenommen. Erfordert, dass der Bot **Audit-Log ansehen** hat, sonst bleibt es inaktiv.                                                                                                                                                            |
@@ -249,22 +291,23 @@ In dieser Konfigurationsdatei definierst du deine benutzerdefinierten Moderation
 
 Jedes Level ist ein Eintrag, der die Rollen auflistet, für die es gilt, und die Berechtigungen, die diese Rollen erhalten. Erstelle so viele benannte Level, wie du möchtest - zum Beispiel ein Trial-Mod-Level mit nur Verwarnen und Stummschalten und ein dediziertes Anti-Raid-Level mit nichts als Lockdown-Kontrolle. Ein Mitglied erhält die kombinierten Berechtigungen jedes Levels, dessen Rollen es besitzt. Wenn du aktualisierst, wird dein altes Moderator-Level-1-4-Setup automatisch in gleichwertige Level migriert und funktioniert genau wie zuvor.
 
-| Feld                               | Beschreibung                                                                                                                    |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Level-Name                         | Ein Name für dieses Moderationslevel, der nur im Dashboard zu deiner eigenen Referenz angezeigt wird.                           |
-| Rollen                             | Mitglieder, die eine dieser Rollen besitzen, erhalten die Berechtigungen dieses Levels.                                         |
-| Mitglieder verwarnen               | Erlaubt das Verwarnen von Mitgliedern und das Verwalten von Verwarnungsnotizen.                                                 |
-| Mitglieder stummschalten           | Erlaubt das Stummschalten und Aufheben der Stummschaltung von Mitgliedern.                                                      |
-| Kanäle sperren                     | Erlaubt das Sperren und Entsperren von Kanälen.                                                                                 |
-| Mitglieder kanalweit stummschalten | Erlaubt das kanalweite Stummschalten von Mitgliedern und das Entfernen von Kanal-Stummschaltungen.                              |
-| Mitglieder kicken                  | Erlaubt das Kicken von Mitgliedern vom Server.                                                                                  |
-| Nachrichten löschen                | Erlaubt das Massenlöschen von Nachrichten aus Kanälen.                                                                          |
-| Mitglieder in Quarantäne setzen    | Erlaubt das Setzen in und Aufheben aus der Quarantäne von Mitgliedern.                                                          |
-| Mitglieder bannen                  | Erlaubt das Bannen und Entbannen von Mitgliedern.                                                                               |
-| Automod umgehen                    | Mitglieder dieses Levels sind von Anti-Spam- und Nachrichtenschutz-Filtern ausgenommen.                                         |
-| Immun gegen Meldungen              | Mitglieder dieses Levels können nicht von anderen Nutzern gemeldet werden.                                                      |
-| Während Lockdown schreiben         | Mitglieder dieses Levels behalten die Möglichkeit, Nachrichten zu senden, wenn ein Lock-All ausgelöst wird.                     |
-| Immun gegen Lockdown               | Mitglieder dieses Levels sind vollständig von Server-Lockdowns ausgenommen, einschließlich Kanal-Berechtigungsüberschreibungen. |
+| Feld                                  | Beschreibung                                                                                                                    |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Level-Name                            | Ein Name für dieses Moderationslevel, der nur im Dashboard zu deiner eigenen Referenz angezeigt wird.                           |
+| Rollen                                | Mitglieder, die eine dieser Rollen besitzen, erhalten die Berechtigungen dieses Levels.                                         |
+| Mitglieder verwarnen                  | Erlaubt das Verwarnen von Mitgliedern und das Verwalten von Verwarnungsnotizen.                                                 |
+| Mitglieder stummschalten              | Erlaubt das Stummschalten und Aufheben der Stummschaltung von Mitgliedern.                                                      |
+| Kanäle sperren                        | Erlaubt das Sperren und Entsperren von Kanälen.                                                                                 |
+| Mitglieder kanalweit stummschalten    | Erlaubt das kanalweite Stummschalten von Mitgliedern und das Entfernen von Kanal-Stummschaltungen.                              |
+| Mitglieder kicken                     | Erlaubt das Kicken von Mitgliedern vom Server.                                                                                  |
+| Nachrichten löschen                   | Erlaubt das Massenlöschen von Nachrichten aus Kanälen.                                                                          |
+| Mitglieder in Quarantäne setzen       | Erlaubt das Setzen in und Aufheben aus der Quarantäne von Mitgliedern.                                                          |
+| Mitglieder bannen                     | Erlaubt das Bannen und Entbannen von Mitgliedern.                                                                               |
+| Server-Lockdowns starten und aufheben | Erlaubt `/moderate lockdown`. Solange kein Level das aktiviert hat, dürfen es Mitglieder, die bannen dürfen.                    |
+| Automod umgehen                       | Mitglieder dieses Levels sind von Anti-Spam- und Nachrichtenschutz-Filtern ausgenommen.                                         |
+| Immun gegen Meldungen                 | Mitglieder dieses Levels können nicht von anderen Nutzern gemeldet werden.                                                      |
+| Während Lockdown schreiben            | Mitglieder dieses Levels behalten die Möglichkeit, Nachrichten zu senden, wenn ein Lock-All ausgelöst wird.                     |
+| Immun gegen Lockdown                  | Mitglieder dieses Levels sind vollständig von Server-Lockdowns ausgenommen, einschließlich Kanal-Berechtigungsüberschreibungen. |
 
 ### Anti-Spam {#anti-spam}
 
@@ -313,6 +356,13 @@ Die Detektoren und ihre Grenzwert-Felder sind:
 | Kanal-Streuung       | **Max. verschiedene Kanäle im Zeitfenster** (derselbe Nutzer postet über viele Kanäle hinweg)                                                                                                                                                                                                                                                          |
 | Text-Missbrauch      | **Beanstandete Nachrichten vor Aktion**, plus Schalter pro Prüfung: **Caps-Spam erkennen** (mit Mindestanzahl Buchstaben und Großbuchstaben-Prozentsatz), **Wiederholte Zeichen erkennen** (max. Folgenlänge), **Zalgo / Unicode-Missbrauch erkennen** (Prozentsatz kombinierender Zeichen) und **Spoiler-Spam erkennen** (max. Blöcke pro Nachricht). |
 
+#### Gesperrte Emojis {#blocked-emojis}
+
+Mit **Gesperrte Emojis aktivieren** (standardmäßig aus) in der Anti-Spam-Konfiguration entfernt der Bot Nachrichten und Reaktionen mit einem Emoji aus deiner Liste **Gesperrte Emojis**. Das funktioniert nur, solange das Anti-Spam-System aktiv ist. Eigene Server-Emojis werden über ihre ID erkannt, Umbenennen hilft also nicht.
+
+- **Nachrichten prüfen** und **Reaktionen prüfen** (beide standardmäßig an) legen fest, wo der Bot nachsieht.
+- **Verwendungen bis zur Aktion** (Standard 1) und das eigene Zeitfenster (Standard 24 Stunden) bestimmen, wann das Mitglied bestraft wird. Aktion, Dauer, Warnung per Direktnachricht und Chat-Hinweis stellst du wie bei den anderen Erkennungen ein.
+
 ### Einschränkungen für neue Mitglieder {#new-member-restrictions}
 
 Diese Einstellungen befinden sich in der [Anti-Spam-Konfiguration](https://scnx.app/de/glink?page=bot/configuration?file=moderation%7Cconfigs/antiSpam) unter der Kategorie Neue-Mitglieder-Einschränkungen. Sie verlangen eine Mindestzeit auf dem Server, bevor neue Mitglieder Anhänge und/oder Links posten dürfen - eine einfache Wand gegen Wegwerf-Accounts, die beitreten und sofort einen Scam-Link einfügen. Nachrichten, die gegen die Regel verstoßen, werden mit einem optionalen Hinweis gelöscht, und Wiederholungstäter können zu einer Moderationsaktion eskaliert werden.
@@ -333,27 +383,26 @@ Diese Einstellungen befinden sich in der [Anti-Spam-Konfiguration](https://scnx.
 
 In dieser Konfigurationsdatei richtest du Honeypot-Kanäle ein. Öffne sie in deinem [Dashboard](https://scnx.app/de/glink?page=bot/configuration?file=moderation%7Cconfigs/honeypot).
 
-Ein Honeypot ist ein Kanal, den echte Mitglieder meiden, in dem Spam-Bots und gekaperte Accounts aber trotzdem schreiben. Wer in einem Honeypot-Kanal schreibt, wird automatisch mit einer Verwarnung, Stummschaltung, einem Kick, Softban, einer Quarantäne oder einem Ban bestraft, und auf Wunsch wird die Nachricht gelöscht. Die Bestrafung ist ein ganz normaler Moderationsfall, daher stammen der Fall, der Log-Eintrag und die DM an das Mitglied aus dem regulären Moderationssystem. Honeypot-Treffer zählen außerdem als Auto-Moderations-Auslöser in den Analysen deines Servers.
+Ein Honeypot ist ein Kanal, den echte Mitglieder meiden, in dem Spam-Bots und gekaperte Accounts aber trotzdem schreiben. Wer in einem Honeypot-Kanal schreibt, wird automatisch mit einer Verwarnung, Stummschaltung, einem Kick, Softban oder Ban bestraft, und auf Wunsch wird die Nachricht gelöscht. Die Bestrafung ist ein ganz normaler Moderationsfall, daher stammen der Fall, der Log-Eintrag und die DM an das Mitglied aus dem regulären Moderationssystem. Honeypot-Treffer zählen außerdem als Auto-Moderations-Auslöser in den Analysen deines Servers.
 
 :::warning Lass den Kanal für alle sichtbar und beschreibbar
 Mitglieder lösen den Honeypot nur durch Schreiben aus, daher muss der Kanal für alle sichtbar und beschreibbar bleiben. In einem Kanal, den ein Mitglied nicht sehen kann, kann es auch nicht schreiben. Gib dem Kanal einen auffälligen Namen und ein Thema wie "Hier nicht schreiben" und platziere ihn ganz oben oder ganz unten in deiner Kanalliste, damit echte Mitglieder ihn meiden, während Spam-Bots in jedem Kanal schreiben, den sie finden.
 :::
 
-| Feld                                 | Beschreibung                                                                                                                                                                           |
-| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Aktiviert                            | Aktiviert oder deaktiviert das Honeypot-System.                                                                                                                                        |
-| Honeypot-Kanäle                      | Die Kanäle, die als Honeypots dienen. Wer dort schreibt, wird bestraft.                                                                                                                |
-| Nachricht löschen                    | Löscht die Nachricht, die im Honeypot-Kanal gesendet wurde. Standardmäßig aktiviert.                                                                                                   |
-| Aktion                               | Was mit einem Mitglied passiert, das in einem Honeypot-Kanal schreibt: verwarnen, stummschalten, kicken, softbannen, in Quarantäne setzen oder bannen. Standard ist Stummschaltung.    |
-| Dauer der Stummschaltung             | Wird nur verwendet, wenn die Aktion "Mitglied stummschalten" ist. Dauer der Stummschaltung (z. B. 1h, 7d); leer lassen für die Standarddauer.                                          |
-| Dauer der Quarantäne                 | Wird nur verwendet, wenn die Aktion "Quarantäne" ist. Wie lange die Quarantäne dauert (z. B. 1h, 7d); leer lassen, um bis zur Aufhebung durch einen Moderator in Quarantäne zu halten. |
-| Nachrichten der letzten Tage löschen | Wird nur verwendet, wenn die Aktion "Softban" ist. Wie viele Tage an Nachrichten des Mitglieds entfernt werden (0 bis 7).                                                              |
-| Nur neue Mitglieder bestrafen        | Wenn aktiviert, werden nur Mitglieder bestraft, die erst kürzlich beigetreten sind; alle anderen werden ignoriert.                                                                     |
-| Alter neuer Mitglieder               | Mitglieder, die vor weniger als dieser Zeit beigetreten sind (z. B. 1d, 7d), gelten als neue Mitglieder. Standard ist 7d.                                                              |
-| Ignorierte Rollen                    | Mitglieder mit einer dieser Rollen werden nie bestraft.                                                                                                                                |
-| Ignorierte Nutzer                    | Diese Nutzer werden nie bestraft.                                                                                                                                                      |
-| Hinweis am Ende behalten             | Hält eine Warnnachricht als letzte Nachricht in jedem Honeypot-Kanal, damit echte Mitglieder sie sehen, bevor sie schreiben. Standardmäßig aktiviert.                                  |
-| Hinweisnachricht                     | Nachricht, die am Ende jedes Honeypot-Kanals gehalten wird. Unterstützt Embeds.                                                                                                        |
+| Feld                                 | Beschreibung                                                                                                                                                  |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Aktiviert                            | Aktiviert oder deaktiviert das Honeypot-System.                                                                                                               |
+| Honeypot-Kanäle                      | Die Kanäle, die als Honeypots dienen. Wer dort schreibt, wird bestraft.                                                                                       |
+| Nachricht löschen                    | Löscht die Nachricht, die im Honeypot-Kanal gesendet wurde. Standardmäßig aktiviert.                                                                          |
+| Aktion                               | Was mit einem Mitglied passiert, das in einem Honeypot-Kanal schreibt: verwarnen, stummschalten, kicken, softbannen oder bannen. Standard ist Stummschaltung. |
+| Dauer der Stummschaltung             | Wird nur verwendet, wenn die Aktion "Mitglied stummschalten" ist. Dauer der Stummschaltung (z. B. 1h, 7d); leer lassen für die Standarddauer.                 |
+| Nachrichten der letzten Tage löschen | Wird nur verwendet, wenn die Aktion "Softban" ist. Wie viele Tage an Nachrichten des Mitglieds entfernt werden (0 bis 7).                                     |
+| Nur neue Mitglieder bestrafen        | Wenn aktiviert, werden nur Mitglieder bestraft, die erst kürzlich beigetreten sind; alle anderen werden ignoriert.                                            |
+| Alter neuer Mitglieder               | Mitglieder, die vor weniger als dieser Zeit beigetreten sind (z. B. 1d, 7d), gelten als neue Mitglieder. Standard ist 7d.                                     |
+| Ignorierte Rollen                    | Mitglieder mit einer dieser Rollen werden nie bestraft.                                                                                                       |
+| Ignorierte Nutzer                    | Diese Nutzer werden nie bestraft.                                                                                                                             |
+| Hinweis am Ende behalten             | Hält eine Warnnachricht als letzte Nachricht in jedem Honeypot-Kanal, damit echte Mitglieder sie sehen, bevor sie schreiben. Standardmäßig aktiviert.         |
+| Hinweisnachricht                     | Nachricht, die am Ende jedes Honeypot-Kanals gehalten wird. Unterstützt Embeds.                                                                               |
 
 #### Wer bestraft wird {#honeypot-scope}
 
@@ -420,7 +469,7 @@ In dieser Konfigurationsdatei richtest du das Anti-Join-Raid-System ein. Öffne 
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
 | Aktiviert                | Aktiviert oder deaktiviert das Anti-Join-Raid-System.                                                                    |
 | Zeitfenster (in Minuten) | Zeitfenster, in dem Beitritte verfolgt werden.                                                                           |
-| Maximale Beitrittsanzahl | Anzahl der im Zeitfenster erlaubten Beitritte, bevor das System auslöst.                                                 |
+| Maximale Beitrittsanzahl | Anzahl der Beitritte im Zeitfenster, bei der das System auslöst. Die Aktion trifft alle darin gezählten Mitglieder.      |
 | Aktion                   | Aktion gegen Nutzer, die das System auslösen (stummschalten, kicken, in Quarantäne setzen, bannen oder Rolle vergeben).  |
 | Rolle                    | Rolle, die Nutzern zugewiesen wird, wenn die Aktion "give-role" ist.                                                     |
 | Andere Rollen entfernen  | Wenn aktiviert (und die Aktion "give-role" ist), werden dem Nutzer nach einer kurzen Verzögerung andere Rollen entfernt. |
@@ -437,7 +486,7 @@ In dieser Konfigurationsdatei richtest du das Join Gate ein. Öffne sie in deine
 | Rolle                   | Rolle, die Nutzern zugewiesen wird, wenn die Aktion "give-role" ist.                                                           |
 | Andere Rollen entfernen | Wenn aktiviert (und die Aktion "give-role" ist), werden dem Nutzer andere Rollen entfernt.                                     |
 | Minimales Accountalter  | Mindest-Accountalter in Tagen, das erforderlich ist, um das Join Gate zu bestehen.                                             |
-| Benötige Profilbild     | Wenn aktiviert, müssen Nutzer ein Profilbild gesetzt haben, um das Join Gate zu bestehen.                                      |
+| Profilbild verlangen    | Wenn aktiviert, müssen Nutzer ein Profilbild gesetzt haben, um das Join Gate zu bestehen.                                      |
 | Ignoriere Bots          | Wenn aktiviert, dürfen Bots das Join Gate ohne Einschränkungen passieren.                                                      |
 
 ### Anti-Grief {#anti-grief}
@@ -463,12 +512,12 @@ In dieser Konfigurationsdatei richtest du das Verifikationssystem für neue Mitg
 
 | Art                       | Beschreibung                                                                                                                                                                                                                                                                  |
 | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bild-Captcha (Standard)   | Nutzer klicken einen "Verify Me"-Button im Verifizierungs-Kanal. Eine ephemere Nachricht mit einem verzerrten Captcha-Bild wird angezeigt. Sie klicken auf "Enter Solution", um einen Dialog zu öffnen, in den sie die Antwort eingeben.                                      |
+| Bild-Captcha (Standard)   | Nutzer klicken einen "Verifiziere mich"-Button im Verifizierungs-Kanal. Eine ephemere Nachricht mit einem verzerrten Captcha-Bild wird angezeigt. Sie klicken auf "Lösung eingeben", um einen Dialog zu öffnen, in den sie die Antwort eingeben.                                      |
 | Bild-Captcha (DM, Legacy) | Der ursprüngliche DM-basierte Captcha-Ablauf. Der Bot sendet ein Captcha-Bild per DM und der Nutzer antwortet dort. Der Verifizierungs-Kanal dient als Fallback für Nutzer mit deaktivierten DMs.                                                                             |
-| Wort                      | Nutzer klicken "Verify Me" und ein Dialog öffnet sich mit einem Wort, das sie erneut eingeben müssen. Die Schwierigkeit steuert Wortlänge und Ungebräuchlichkeit.                                                                                                             |
-| Mathe                     | Nutzer klicken "Verify Me" und ein Dialog öffnet sich mit einer Rechenaufgabe. Die Schwierigkeit steuert die Größe der Operanden und die verwendeten Operatoren.                                                                                                              |
+| Wort                      | Nutzer klicken "Verifiziere mich" und ein Dialog öffnet sich mit einem Wort, das sie erneut eingeben müssen. Die Schwierigkeit steuert Wortlänge und Ungebräuchlichkeit.                                                                                                             |
+| Mathe                     | Nutzer klicken "Verifiziere mich" und ein Dialog öffnet sich mit einer Rechenaufgabe. Die Schwierigkeit steuert die Größe der Operanden und die verwendeten Operatoren.                                                                                                              |
 | Manuell                   | Wenn ein Mitglied beitritt, erhält es eine DM, die erklärt, was als Nächstes passiert, und dein Team erhält sofort eine Freigabe-Anfrage mit **Freigeben** / **Ablehnen**-Buttons im Verifizierungs-Log-Kanal - ohne darauf zu warten, dass das Mitglied zuerst etwas klickt. |
-| Button                    | Nutzer klicken "Verify Me" und werden sofort verifiziert. Keine Herausforderung, keine Wiederholungen, keine Cooldowns - nützlich, wenn du nur ein Ein-Klick-Opt-in möchtest.                                                                                                 |
+| Button                    | Nutzer klicken "Verifiziere mich" und werden sofort verifiziert. Keine Herausforderung, keine Wiederholungen, keine Cooldowns - nützlich, wenn du nur ein Ein-Klick-Opt-in möchtest.                                                                                                 |
 
 #### Konfiguration
 
@@ -481,11 +530,11 @@ In dieser Konfigurationsdatei richtest du das Verifikationssystem für neue Mitg
 | Art der Verifikation                                | Wie neue Mitglieder sich verifizieren. Eine von **Bild-Captcha** (Bild im Kanal), **Bild-Captcha (DM)** (Legacy, per DM gesendet), **Wort** (ein gezeigtes Wort erneut eingeben), **Mathe** (eine Rechenaufgabe lösen), **Manuell** (ein Moderator gibt jedes Mitglied frei) oder **Button** (ein Klick, keine Herausforderung). |
 | Schwierigkeitsgrad der Herausforderung              | Schwierigkeit der Verifikations-Herausforderung: einfach, mittel oder schwer. Gilt für Bild-Captcha, Bild-Captcha (DM), Wort und Mathe. Wird bei Manuell und Button ignoriert.                                                                                                                                                   |
 | Aktion bei Fehlschlagen der Verifikation            | Aktion, wenn ein Nutzer alle Verifikationsversuche aufgebraucht hat: kicken, in Quarantäne setzen, bannen oder stummschalten (Timeout).                                                                                                                                                                                          |
-| Verifizierungs-Kanal                                | Kanal, in dem der "Verify Me"-Button angezeigt wird. Für die Legacy-DM-Art dient er als Fallback für Nutzer mit deaktivierten DMs.                                                                                                                                                                                               |
+| Verifizierungs-Kanal                                | Kanal, in dem der "Verifiziere mich"-Button angezeigt wird. Für die Legacy-DM-Art dient er als Fallback für Nutzer mit deaktivierten DMs.                                                                                                                                                                                               |
 | Maximale Verifizierungsversuche                     | Wie viele Versuche ein Nutzer bekommt, bevor die Fehlschlags-Aktion angewendet wird. Gilt für Bild-Captcha, Bild-Captcha (DM), Wort und Mathe. Standard: 3.                                                                                                                                                                      |
 | Cooldown zwischen den Versuchen                     | Wie lange ein Nutzer zwischen Verifikationsversuchen warten muss (z. B. 5m, 10m). Standard: 5m.                                                                                                                                                                                                                                  |
-| Strafdauer bearbeiten                               | Dauer der Mute- oder Quarantäne-Bestrafung (z. B. 1h, 1d). Gilt nur, wenn die Aktion bei Fehlschlagen Mute oder Quarantäne ist. Standard: 1h.                                                                                                                                                                                    |
-| Cooldown Nachricht                                  | Nachricht, die angezeigt wird, während ein Nutzer im Wiederholungs-Cooldown ist.                                                                                                                                                                                                                                                 |
+| Strafdauer                                          | Dauer der Mute- oder Quarantäne-Bestrafung (z. B. 1h, 1d). Gilt nur, wenn die Aktion bei Fehlschlagen Mute oder Quarantäne ist. Standard: 1h.                                                                                                                                                                                    |
+| Cooldown-Nachricht                                  | Nachricht, die angezeigt wird, während ein Nutzer im Wiederholungs-Cooldown ist.                                                                                                                                                                                                                                                 |
 | Captcha-Nachricht                                   | Nachricht, die mit dem Captcha-Bild angezeigt wird.                                                                                                                                                                                                                                                                              |
 | Manuelle-Verifikation-Nachricht                     | Nachricht, die an Nutzer gesendet wird, die auf manuelle Verifikation warten.                                                                                                                                                                                                                                                    |
 | Captcha fehlgeschlagen-Nachricht                    | Nachricht, die angezeigt wird, wenn ein Nutzer die Verifikation nicht besteht.                                                                                                                                                                                                                                                   |
@@ -546,6 +595,15 @@ In dieser Konfigurationsdatei kannst du alle vom Modul gesendeten Nachrichten an
 
 ## Fehlerbehebung {#troubleshooting}
 
+- **Warum landen neue Mitglieder direkt nach dem Beitritt in Quarantäne?** Join Gate und Anti-Join-Raid sind
+  standardmäßig an und nutzen Quarantäne. Das Join Gate erfasst Accounts, die jünger als 3 Tage sind oder kein Profilbild
+  haben. Anti-Join-Raid löst bei 3 Beitritten in 5 Minuten aus. Erhöhe die Werte, ändere die Aktion oder schalte das
+  System unter [Join Gate](#join-gate) und [Anti-Join-Raid](#anti-join-raid) ab.
+- **Warum wurde jemand für zwei Wochen stummgeschaltet?** Automatische Aktionen nutzen die **Standardmäßige Mute-Länge**,
+  das sind 14 Tage, solange du nichts änderst. Invite-Links und gesperrte Wörter führen standardmäßig zum Mute.
+- **Warum bleiben Scam-Links stehen?** **Aktion bei Scam-Link** steht standardmäßig auf "none".
+- **Warum kam die automatische Strafe nach Verwarnungen nicht?** Jeder Eintrag greift genau bei seiner Anzahl an Warns.
+  Prüfe, ob die aktuelle Anzahl zu einem Eintrag passt und ob abgelaufene oder zurückgenommene Warns sie gesenkt haben.
 - **Der Bot sagt, der Moderator hat keine Berechtigungen**: Stelle sicher, dass die Rolle des Moderators einem [Moderationslevel](#configuration-modlevels) zugewiesen ist, das die Berechtigung der Aktion gewährt. Ein Level, das nur "Mitglieder verwarnen" hat, kann nicht stummschalten, kicken oder bannen.
 - **Der Quarantäne-Befehl funktioniert nicht**: Stelle sicher, dass die Quarantäne-Rolle konfiguriert ist und die Rolle des Bots in der Rollenhierarchie über der Quarantäne-Rolle steht. Der Bot benötigt die Berechtigung "Rollen verwalten".
 - **Bans/Kicks schlagen fehl**: Der Bot benötigt die Berechtigungen "Mitglieder bannen" und "Mitglieder kicken". Die höchste Rolle des Bots muss außerdem über der höchsten Rolle des Zielnutzers stehen.
@@ -593,3 +651,7 @@ Die folgenden Daten werden für den Lockdown-Zustand gespeichert:
 - Metadaten über den Eintrag (Datum der Erstellung und letzten Aktualisierung)
 
 Um alle von diesem Modul gespeicherten Daten zu entfernen, [lösche die Modul-Datenbank](/docs/custom-bot/additional-features#reset-module-database).
+
+## Anwendungsbeispiel {#use-cases}
+
+- [Schutz vor Raids und Spam in der ersten Stunde](/de/docs/use-cases/raid-and-spam-protection)

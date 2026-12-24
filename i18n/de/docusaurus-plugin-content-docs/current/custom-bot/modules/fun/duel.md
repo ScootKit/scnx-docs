@@ -1,7 +1,7 @@
 ---
 title: "Duell-Modul: Spielregeln und Befehle"
 sidebar_label: "Duell"
-description: "Erklärt den Befehl /duel und die drei Aktionen Schießen, Blocken und Nachladen. Das Modul hat keine Konfigurationsdatei. Mit Ablauf einer Runde und Einladung."
+description: "Erklärt den Befehl /duel und die drei Aktionen Waffe nutzen, Abwehren und Waffe laden. Das Modul hat keine Konfigurationsdatei. Mit Ablauf einer Runde und Einladung."
 ---
 
 # Duell
@@ -13,7 +13,7 @@ Lasse Benutzer das Spiel "Duell" auf deinem Discord spielen.
 ## Funktionen {#features}
 
 - Fordere einen anderen Benutzer zu einem rundenbasierten Duell-Spiel heraus.
-- Einfache Spielmechanik mit drei Aktionen: Schießen, Blocken und Nachladen.
+- Einfache Spielmechanik mit drei Aktionen: Waffe nutzen, Abwehren und Waffe laden.
 - Interaktives, Button-basiertes Gameplay direkt in Discord.
 - Einladungssystem mit Optionen zum Annehmen/Ablehnen und automatischem Ablauf.
 
@@ -28,11 +28,11 @@ Verwende den Befehl `/duel`, um einen anderen Benutzer herauszufordern. Der hera
 
 Sobald das Spiel beginnt, wählen beide Spieler in jeder Runde eine von drei Aktionen durch das Klicken von Buttons aus:
 
-- **Schießen** – Feuere deine Waffe auf den Gegner ab. Erfordert mindestens eine Patrone. Wenn der Gegner nicht blockt, gewinnst du.
-- **Blocken** – Verteidige dich gegen einen Schuss. Du kannst nicht mehr als 5-mal hintereinander blocken; danach wird dein Block durchbrochen.
-- **Nachladen** – Füge deiner Waffe eine Patrone hinzu. Du kannst maximal 5 Patronen halten. Während des Nachladens bist du verwundbar.
+- **Waffe nutzen** - Schieße auf dein Gegenüber. Dafür brauchst du mindestens eine geladene Patrone. Du gewinnst, wenn die andere Person in derselben Runde gerade nachlädt.
+- **Abwehren** - Weiche einem Schuss aus. Viermal hintereinander abzuwehren ist sicher, ab der fünften Abwehr in Folge kommt ein Schuss durch.
+- **Waffe laden** - Lade eine Patrone nach. Mehr als 5 Patronen passen nicht in deine Waffe. Während du lädst, bist du verwundbar.
 
-Beide Spieler treffen ihre Wahl gleichzeitig. Sobald beide gewählt haben, wird die Runde aufgelöst und die nächste Runde beginnt. Das Spiel endet, wenn ein Spieler erfolgreich einen ungeschützten Gegner erschießt.
+Beide wählen verdeckt. Haben beide gewählt, wird die Runde aufgelöst und die nächste beginnt. Schießen beide gleichzeitig, wird niemand getroffen. Ein Duell dauert samt Einladung höchstens 10 Minuten. Dich selbst kannst du nicht herausfordern.
 
 ## Befehle {#commands}
 

@@ -10,6 +10,10 @@ Einfaches Modul, um neuen Nutzern "Hi" zu sagen, ihnen Rollen zu geben und um si
 
 <ModuleOverview moduleName="welcomer" />
 
+## Wofür ist das gut? {#use-case}
+
+Neue Mitglieder sollen sich gesehen fühlen und Grundzugang bekommen, ohne dass jemand etwas tun muss: eine Begrüßung in `#willkommen` und die Rolle `Mitglied`.
+
 ## Funktionen {#features}
 
 - Heiße neue Nutzer mit eigenen Nachrichten (und dynamischen Bildern) willkommen.
@@ -25,7 +29,7 @@ Einfaches Modul, um neuen Nutzern "Hi" zu sagen, ihnen Rollen zu geben und um si
 
 ### Willkommens-Nachricht einrichten {#setup-welcome-messages}
 
-Willkommens-Nachrichten werden jedes mal gesendet, wenn ein neuer Nutzer deinem Server betritt. Du kannst einen Willkommens-Knopf hinzufügen, welcher es bestehenden Nutzern erlaubt, den neuen Nutzer willkommen zu heißen. Zusätzlich wird, falls [aktiviert](#configuration-config), die Nachricht gelöscht, wenn der Nutzer den Server innerhalb von 7 Tagen wieder verlässt.
+Willkommens-Nachrichten werden jedes mal gesendet, wenn ein neuer Nutzer deinen Server betritt. Du kannst einen Willkommens-Knopf hinzufügen, welcher es bestehenden Nutzern erlaubt, den neuen Nutzer willkommen zu heißen. Zusätzlich wird, falls [aktiviert](#configuration-config), die Nachricht gelöscht, wenn der Nutzer den Server innerhalb von 7 Tagen wieder verlässt.
 
 1. Erstelle oder wähle einen deiner Kanäle, in welchen der Bot deine Nachricht schicken soll, wenn ein Nutzer beitritt. Der Bot benötigt
    die Rechte "Kanal anzeigen" ("View channel"), "Nachrichten senden" ("Send messages") und "Nachrichtenverlauf anzeigen" ("View message history") in diesem Kanal.
@@ -52,7 +56,7 @@ Boost-Nachrichten werden gesendet, wenn ein Nutzer deinen Server _das erste mal_
    den Kanal-Typ "boost" oder "unboost" benutzt
    und das Element [konfigurierst](#configuration-channels).
 3. Konfiguriere die Nachricht:
-   - Wenn du zufällige Nachrichten verwendest willst, aktiviere die "Zufällige Nachrichten?"-Option, öffne
+   - Wenn du zufällige Nachrichten verwenden willst, aktiviere die "Zufällige Nachrichten?"-Option, öffne
      die [Zufällige Nachrichten](https://scnx.app/de/glink?page=bot/configuration?file=welcomer%7Cconfigs%2Frandom-messages)-Konfigurationsdatei
      und [konfiguriere](#configuration-random-messages) die zufälligen Nachrichten mit dem Nachrichten-Typ
      "boost" oder "unboost".
@@ -88,6 +92,9 @@ Dieser Fehler ist bekannt und wird bearbeitet.
 
 1. Öffne die [Modul-Konfiguration](https://scnx.app/de/glink?page=bot/configuration?file=welcomer%7Cconfigs%2Fconfig).
 2. Wähle die gewünschten Rollen in dem [jeweiligen Konfigurationsfeld](#configuration-config).
+3. Achte darauf, dass dein Bot die Berechtigung "Rollen verwalten" ("Manage Roles") hat und seine eigene Rolle über den Rollen steht, die er vergeben soll.
+
+Die Boost-Rollen laufen zusammen mit den Boost-Nachrichten: Lege in der Kanal-Konfiguration ein `boost`-Element an, damit die Rollen vergeben werden, und ein `unboost`-Element, damit sie wieder entfernt werden.
 
 ### Beitritts-Rollen als Basis-Rollen behandeln {#base-roles}
 
@@ -104,29 +111,27 @@ Wenn aktiviert, setzt der Bot dies auf vier Wegen durch:
 
 - Bots
 - Mitglieder, die aktuell die Quarantäne-Rolle der Moderation tragen
-- Mitglieder mit einem aktiven `QuarantineState`-Datenbank-Eintrag (deckt laufende Quarantänen und Wiederbeitritte zuvor quarantänierter Nutzer ab)
+- Mitglieder mit einer laufenden Quarantäne, auch wenn sie den Server verlassen haben und wieder beigetreten sind
 - Mitglieder, die die Join-Gate-Halte-Rolle tragen (wenn Join Gate die Aktion "Rolle vergeben" nutzt)
 - Mitglieder, die die Anti-Join-Raid-Halte-Rolle tragen (wenn Anti-Join-Raid die Aktion "Rolle vergeben" nutzt)
 - Wartende Nutzer, die die Mitgliedschafts-Prüfung noch nicht abgeschlossen haben (es sei denn, "Rollen sofort vergeben" ist ebenfalls aktiviert)
 
-**Race-Schutz.** Wenn der Bot selbst eine Beitritts-Rolle im Rahmen einer Moderations-Aktion entfernt (Quarantäne, Join Gate, Anti-Join-Raid), zeigt das Audit-Log den Bot als Ausführenden an. Die Basis-Rollen-Funktion prüft das Audit-Log, bevor sie eine Rolle erneut vergibt, und überspringt vom Bot ausgelöste Entfernungen. Ein nachgelagerter Watchdog macht die erneute Vergabe rückgängig, falls innerhalb von 5 Sekunden eine Quarantäne-Rolle erscheint - damit wird auch der ungünstigste Race-Fall abgedeckt.
+**Moderation geht vor.** Entfernt der Bot selbst eine Beitrittsrolle im Rahmen einer Moderationsaktion (Quarantäne, Join Gate, Anti-Join-Raid), vergibt er sie nicht erneut.
 
-**Performance.** Der tägliche Abgleich iteriert ausschließlich über den Mitglieder-Cache (vom Gateway gefüllt). Er ruft Discords "List Guild Members"-Endpunkt nicht auf und ist daher auch auf großen Servern unbedenklich. API-Aufrufe erfolgen nur für Mitglieder, denen tatsächlich eine Rolle fehlt.
+Der tägliche Abgleich prüft nur Mitglieder, die der Bot bereits kennt, und ändert nur etwas, wenn wirklich eine Rolle fehlt. Auch auf großen Servern ist das unbedenklich.
 
 ## Nutzung {#usage}
 
 Nach dem [Einrichten](#setup) des Moduls werden Nachrichten automatisch jedes mal gesendet, wenn die jeweilige Aktion ausgelöst wird.
 
 Um Nutzern zu erlauben, einen Willkommens-Knopf zu benutzen, [aktiviere diese Funktion](#configuration-config) einfach in deiner Konfiguration.
-Nach dem Einstellen wird unter neuen Nachrichten ein (konfigurierbarer) Knopf angezeigt. Wenn dieser Knopf von einem deiner Mitglieder gedrückt wird,
-wird er inaktiv (= kann nicht mehr gedrückt werden) und eine [konfigurierbare](#configuration-config)
-Nachricht wird in den konfigurierten Kanal gesendet.
+Neue Beitrittsnachrichten bekommen dann einen Knopf mit deinem Text. Drückt ein anderes Mitglied darauf, verschwindet der Knopf (jedes neue Mitglied wird also einmal begrüßt) und die [eingestellte Willkommens-Knopf-Nachricht](#configuration-channels) wird in den gewählten Kanal gesendet. Das neue Mitglied selbst kann den Knopf nicht drücken.
 
 ## Befehle {#commands}
 
 | Befehl                 | Typ                  | Beschreibung                                                                                                                                                                                                                                                   |
 | ---------------------- | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Assign Join Roles`    | Nutzer-Kontextbefehl | Weist dem ausgewählten Mitglied die konfigurierten Beitrittsrollen zu, die ihm fehlen. Tut nichts, solange das Mitglied zurückgehalten wird (z. B. wegen ausstehender Verifizierung). Erfordert die Berechtigung **Rollen verwalten**.                         |
+| `Assign Join Roles`    | Nutzer-Kontextbefehl | Weist dem ausgewählten Mitglied die konfigurierten Beitrittsrollen zu, die ihm fehlen. Tut nichts bei Bots und bei zurückgehaltenen Mitgliedern: in Quarantäne, mit einer Rolle aus Join Gate oder Anti-Join-Raid oder, wenn **Rollen sofort geben statt Regelbestätigung abzuwarten?** aus ist, noch vor der Regelbestätigung von Discord. Eine offene Verifikation des Moderationsmoduls zählt nicht. Erfordert die Berechtigung **Rollen verwalten**.                         |
 | `Check Welcome Status` | Nutzer-Kontextbefehl | Zeigt den Willkommens- und Beitrittsrollen-Status des ausgewählten Mitglieds an (nur für dich sichtbar). Erfordert die Berechtigung **Server verwalten**.                                                                                                      |
 | `Restore Base Roles`   | Nutzer-Kontextbefehl | Gibt dem ausgewählten Mitglied fehlende Beitrittsrollen zurück, wie die automatische [Basisrollen](#base-roles)-Funktion. Funktioniert nur, wenn **Beitrittsrollen als Basisrollen behandeln** aktiviert ist. Erfordert die Berechtigung **Rollen verwalten**. |
 
@@ -134,7 +139,7 @@ Kontextmenü-Befehle sind standardmäßig ausgeschaltet. Siehe [Kontextmenü-Bef
 
 ## Konfiguration {#configuration}
 
-Dieses Modul ist in mehrere Konfigurationsdateien unteteilt. Du kannst diese weiter unten finden.
+Dieses Modul ist in mehrere Konfigurationsdateien unterteilt. Du kannst diese weiter unten finden.
 
 ### Kanäle {#configuration-channels}
 
@@ -146,29 +151,52 @@ Diese Konfigurationsdatei nutzt "Config-Elemente". Ein Config-Element repräsent
 
 Jeder Kanal hat die folgenden Konfigurationsoptionen:
 
-| Feld                                                             | Beschreibung                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Kanal                                                            | Das ist der Kanal, in welchen die Nachricht gesendet wird.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| Kanal-Typ                                                        | Abhängig von diesem Wert wird das Config-Element die Konfiguration für ein bestimmten Event-Typ wiederspiegeln (siehe [Einrichtung](#setup). Die folgenden Optionen sind verfügbar: <ul><li><code>join</code>: Dieses Config-Element wird angewandt, wenn ein neues Mitglied deinem Server beitritt.</li><li><code>leave</code>: Dieses Config-Element wird angewandt, wenn ein Mitglied deinen Server verlässt.</li><li><code>boost</code>: Dieses Config-Element wird angewandt, wenn ein Mitglied deinen Server zum ersten Mal boostet.</li><li><code>unboost</code>: Dieses Config-Element wird angewandt, wenn ein Mitglied seinen letzten Boost von deinem Server entfernt.</li></ul> |
-| Zufällige Nachrichten?                                           | Wenn diese Option aktiviert ist, wird der Wert "Nachricht" _NICHT_ genutzt. Stattdessen wird eine der [zufälligen Nachrichten](#configuration-random-messages) mit dem selben Kanal-Typ gesendet.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| Nachricht                                                        | Das ist die in den Kanal gesendete Nachricht, wenn "Zufällige Nachrichten?" nicht aktiviert ist. Diese Option [unterstützt dynamische Bildgeneration](https://scootk.it/imgen), um deine Nachrichten noch schöner zu machen✨.                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| Willkommens-Knopf                                                | _Diese Option ist nur verfügbar, wenn "Kanal-Typ" auf "join" gesetzt ist_<br/>Wenn aktiviert wird unter jede Nachricht ein Knopf angehangen. Ein anderes Mitglied kann diesen Knopf drücken, worauf die konfigurierte Nachricht gesendet wird.                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| Willkommens-Knopf-Inhalt                                         | _Nur sichtbar, wenn "Willkommens-Knopf" aktiviert ist._<br/>Das ist der Inhalt des unter die Nachricht angehängten Knopfs. Dieser Wert muss kürzer als 100 Zeichen sein.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| Kanal, in welchen der Willkommensknopf die Nachricht senden soll | _Nur sichtbar, wenn "Willkommens-Knopf" aktiviert ist._<br/>Das ist der Kanal, in den die Willkommens-Knopf-Nachricht gesendet wird, wenn ein anderes Mitglied den Willkommens-Knopf drückt.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| Willkommens-Knopf-Nachricht                                      | _Nur sichtbar, wenn "Willkommens-Knopf" aktiviert ist._<br/>Das ist die in den konfigurierten Kanal gesendete Nachricht, wenn ein anderes Mitglied den Willkommens-Knopf drückt.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| Feld                                                             | Beschreibung                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Kanal                                                            | Das ist der Kanal, in welchen die Nachricht gesendet wird.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| Kanal-Typ                                                        | Abhängig von diesem Wert wird das Config-Element die Konfiguration für ein bestimmten Event-Typ widerspiegeln (siehe [Einrichtung](#setup). Die folgenden Optionen sind verfügbar: <ul><li><code>join</code>: Dieses Config-Element wird angewandt, wenn ein neues Mitglied deinem Server beitritt.</li><li><code>leave</code>: Dieses Config-Element wird angewandt, wenn ein Mitglied deinen Server verlässt.</li><li><code>boost</code>: Dieses Config-Element wird angewandt, wenn ein Mitglied deinen Server zum ersten Mal boostet.</li><li><code>unboost</code>: Dieses Config-Element wird angewandt, wenn ein Mitglied seinen letzten Boost von deinem Server entfernt.</li></ul> |
+| Zufällige Nachrichten?                                           | Wenn diese Option aktiviert ist, wird der Wert "Nachricht" _NICHT_ genutzt. Stattdessen wird eine der [zufälligen Nachrichten](#configuration-random-messages) mit dem selben Kanal-Typ gesendet.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Nachricht                                                        | Das ist die in den Kanal gesendete Nachricht, wenn "Zufällige Nachrichten?" nicht aktiviert ist. Diese Option [unterstützt dynamische Bildgeneration](https://scootk.it/imgen), um deine Nachrichten noch schöner zu machen✨.                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| Willkommens-Knopf                                                | _Diese Option ist nur verfügbar, wenn "Kanal-Typ" auf "join" gesetzt ist_<br/>Wenn aktiviert wird unter jede Nachricht ein Knopf angehangen. Ein anderes Mitglied kann diesen Knopf drücken, worauf die konfigurierte Nachricht gesendet wird.                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| Willkommens-Knopf-Inhalt                                         | _Nur sichtbar, wenn "Willkommens-Knopf" aktiviert ist._<br/>Das ist der Inhalt des unter die Nachricht angehängten Knopfs. Dieser Wert muss kürzer als 100 Zeichen sein.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| Kanal, in welchen der Willkommensknopf die Nachricht senden soll | _Nur sichtbar, wenn "Willkommens-Knopf" aktiviert ist._<br/>Das ist der Kanal, in den die Willkommens-Knopf-Nachricht gesendet wird, wenn ein anderes Mitglied den Willkommens-Knopf drückt.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| Willkommens-Knopf-Nachricht                                      | _Nur sichtbar, wenn "Willkommens-Knopf" aktiviert ist._<br/>Das ist die in den konfigurierten Kanal gesendete Nachricht, wenn ein anderes Mitglied den Willkommens-Knopf drückt.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 
 ### Modul-Konfiguration {#configuration-config}
 
 Diese Konfigurationsdatei erlaubt es dir, [Willkommen- und Boost-Rollen einzurichten](#setup-join-roles) und andere grundlegende Funktionen dieses Moduls zu konfigurieren. Öffne sie
 in deinem [Dashboard](https://scnx.app/de/glink?page=bot/configuration?file=welcomer%7Cconfigs%2Fconfig).
 
-| Feld                                                                      | Beschreibung                                                                                                                                                                                                                                                            |
-| ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Nutzern Rollen beim Beitreten geben                                       | Diese Rollen werden Mitgliedern gegeben, die deinem Server beitreten. Das wird nicht rückwirkend angewandt, nutze dafür das [Massrole-Modul](/docs/custom-bot/modules/tools/massrole).                                                                                  |
-| Bots ignorieren?                                                          | Wenn aktiviert (und das ist sehr empfehlenswert), werden keine Willkommens- und Verlassensnachrichten verschickt, wenn das Mitglied ein Bot ist.                                                                                                                        |
-| Zusätzliche Rollen beim Boost geben                                       | Diese Rollen werden einem Mitglied zusätzlich zu der von Discord vergebenen Boost-Rolle gegeben, wenn es deinen Server boostet. Die Rollen werden entfernt, wenn das Mitglied all seine Boosts entfernt.                                                                |
-| Behandle Beitrittsrollen als Basisrollen (automatische Wiederherstellung) | Wenn aktiviert, stellt der Bot sicher, dass jedes reguläre Mitglied alle konfigurierten Beitritts-Rollen besitzt - durch reaktive erneute Vergabe und einen täglichen Abgleich. Details und Ausnahmen unter [Beitritts-Rollen als Basis-Rollen behandeln](#base-roles). |
-| Willkommensnachricht löschen                                              | Wenn aktiviert werden Willkommensnachrichten automatisch gelöscht, wenn das Mitglied deinen Server innerhalb von sieben Tagen wieder verlässt.                                                                                                                          |
+| Feld                                                                       | Beschreibung                                                                                                                                                            |
+| -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Nutzer Rollen beim Beitreten geben                                         | Rollen, die neue Mitglieder bekommen. Gilt nicht rückwirkend, nutze dafür das [Massrole-Modul](/docs/custom-bot/modules/tools/massrole).                                |
+| Rollen sofort geben statt Regelbestätigung abzuwarten?                     | Standardmäßig an. Ausgeschaltet gibt es die Beitrittsrollen erst, wenn das Mitglied die Regeln deines Servers akzeptiert hat.                                           |
+| Beitrittsrollen als Basisrollen behandeln (automatische Wiederherstellung) | Standardmäßig aus. Sorgt dafür, dass jedes reguläre Mitglied die Beitrittsrollen behält. Siehe [Beitritts-Rollen als Basis-Rollen behandeln](#base-roles).              |
+| Bots ignorieren?                                                           | Standardmäßig an. Bots, die beitreten oder gehen, bekommen keine Nachrichten und keine Beitrittsrollen.                                                                 |
+| Zusätzliche Rollen beim Boost geben                                        | Rollen zusätzlich zur Booster-Rolle von Discord. Sie werden entfernt, wenn alle Boosts weg sind. Braucht die [Kanal-Elemente](#setup-join-roles) `boost` und `unboost`. |
+| Willkommensnachricht löschen                                               | Standardmäßig an. Löscht die Willkommensnachricht, wenn das Mitglied innerhalb von sieben Tagen nach dem Beitritt wieder geht.                                          |
+| PN beim Beitreten schicken? (von Nutzern oft als Spam empfunden)           | Standardmäßig aus. Schickt neuen Mitgliedern eine Direktnachricht. Wer Direktnachrichten gesperrt hat, bekommt sie nicht.                                               |
+| Beitritt PN Nachricht                                                      | _Nur sichtbar, wenn die PN aktiviert ist._ Die Nachricht an neue Mitglieder.                                                                                            |
+
+## Platzhalter {#placeholders}
+
+Nachrichten zu Beitritt, Verlassen, Boost, Unboost und die Direktnachricht können diese Platzhalter nutzen:
+
+| Platzhalter                 | Wird ersetzt durch                   |
+| --------------------------- | ------------------------------------ |
+| `%mention%`                 | Erwähnung des Mitglieds              |
+| `%tag%`                     | Nutzername des Mitglieds             |
+| `%memberProfilePictureUrl%` | URL des Profilbilds                  |
+| `%memberProfileBannerUrl%`  | URL des Profilbanners                |
+| `%createdAt%`               | Wann das Konto erstellt wurde        |
+| `%joinedAt%`                | Wann das Mitglied beigetreten ist    |
+| `%servername%`              | Name deines Servers                  |
+| `%guildUserCount%`          | Anzahl der Mitglieder inklusive Bots |
+| `%guildMemberCount%`        | Anzahl der Mitglieder ohne Bots      |
+| `%boostCount%`              | Anzahl der Boosts                    |
+| `%guildLevel%`              | Boost-Level deines Servers           |
+
+Die Willkommens-Knopf-Nachricht hat eigene Platzhalter: `%userMention%`, `%userTag%`, `%userAvatarURL%` für das neue Mitglied und `%clickUserMention%`, `%clickUserTag%`, `%clickUserAvatarURL%` für das Mitglied, das den Knopf gedrückt hat.
 
 ### Zufällige Nachrichten {#configuration-random-messages}
 
@@ -180,10 +208,29 @@ Diese Konfigurationsdatei nutzt "Config-Elemente". Ein Config-Element repräsent
 
 :::
 
-| Feld          | Beschreibung                                                                                                                                                                                                                      |
-| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Nachricht-Typ | _Schau dir dazu "Kanal-Typ" in der [Kanal-Konfiguration](#configuration-channels) an._                                                                                                                                            |
-| Nachricht     | Das ist die Nachricht, die versendet wird, wenn dieses Nachrichtenobjekt zufällig ausgewählt wird. Diese Option [unterstützt dynamische Bildgeneration](https://sccootk.it/imgen), um deine Nachrichten noch schöner zu machen✨. |
+| Feld          | Beschreibung                                                                                                                                                                                                                     |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Nachricht-Typ | _Schau dir dazu "Kanal-Typ" in der [Kanal-Konfiguration](#configuration-channels) an._                                                                                                                                           |
+| Nachricht     | Das ist die Nachricht, die versendet wird, wenn dieses Nachrichtenobjekt zufällig ausgewählt wird. Diese Option [unterstützt dynamische Bildgeneration](https://scootk.it/imgen), um deine Nachrichten noch schöner zu machen✨. |
+
+## Beispiel-Einrichtung {#example}
+
+Eine Begrüßung mit Rolle:
+
+| Einstellung                                            | Wert          |
+| ------------------------------------------------------ | ------------- |
+| Kanal                                                  | `#willkommen` |
+| Kanal-Typ                                              | `join`        |
+| Willkommens-Knopf (nur wenn "Channel-Type" = "join")   | Aktiviert     |
+| Nutzer Rollen beim Beitreten geben                     | `Mitglied`    |
+| Rollen sofort geben statt Regelbestätigung abzuwarten? | Deaktiviert   |
+
+Die Rollen unter **Nutzer Rollen beim Beitreten geben** werden auch vergeben, während die Verifikation der [Moderation](/de/docs/custom-bot/modules/moderation/#verification) noch offen ist. Nutzt du die Verifikation, trage Mitgliederrollen dort unter **Rolle für Nutzer mit bestandener Verifikation** ein, nicht bei den Beitrittsrollen.
+
+## Was kann das Modul nicht? {#limits}
+
+- Alle bekommen dieselben Beitrittsrollen. Nach Einladung oder Antworten unterscheiden kann es nicht.
+- Vor Raids schützt es nicht. Das übernehmen [Join Gate](/de/docs/custom-bot/modules/moderation/#join-gate) und [Anti-Join-Raid](/de/docs/custom-bot/modules/moderation/#anti-join-raid).
 
 ## Fehlerbehebung {#troubleshooting}
 
@@ -196,7 +243,7 @@ freundlichen Teammitglieder über [scnx.app/de/help](https://scnx.app/de/help) k
    <ul>
       <li>Stelle sicher, dass der Bot die Berechtigungen "Kanal anzeigen" ("View channel"), "Nachrichten senden" ("Send messages") und "Nachrichtenverlauf anzeigen" ("View message history") im konfigurierten Kanal besitzt.</li>
       <li>Stelle sicher, dass ein <a href="#configuration-channels">Kanal-Element</a> mit dem richtigen Kanal und Event-Typ eingerichtet ist.</li>
-      <li>Wenn du zufällige Nachrichten nutzt: Stelle sicher, dass mindenstens eine <a href="#configuration-random-message">zufällige Nachricht</a> für diesen Event-Typ konfiguriert ist. Die Nachricht in der <a href="#configuration-channels">Kanal-Konfiguration</a> wird ignoriert.</li>
+      <li>Wenn du zufällige Nachrichten nutzt: Stelle sicher, dass mindestens eine <a href="#configuration-random-messages">zufällige Nachricht</a> für diesen Event-Typ konfiguriert ist. Die Nachricht in der <a href="#configuration-channels">Kanal-Konfiguration</a> wird ignoriert.</li>
       <li>Wenn du zufällige Nachrichten nicht nutzt: Stelle sicher, dass du eine gültige Nachricht in der <a href="#configuration-channels">Kanal-Konfiguration</a> konfiguriert hast.</li>
    </ul>
 </details>
@@ -230,3 +277,7 @@ Diese Daten werden genutzt, um gesendete Willkommensnachrichten wieder zu lösch
 aber die Daten werden nicht genutzt, bis die Funktion aktiviert ist.
 
 Um alle Daten zu löschen, [lösche die Moduldatenbank](/docs/custom-bot/additional-features#reset-module-database).
+
+## Anwendungsbeispiel {#use-cases}
+
+- [Neue Mitglieder: Begrüßung, Verifikation und Rollen](/de/docs/use-cases/member-onboarding)

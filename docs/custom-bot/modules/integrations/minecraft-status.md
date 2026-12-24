@@ -1,7 +1,7 @@
 ---
-title: "Minecraft Server Status module: setup, settings"
+title: "Discord Minecraft server status: player count channel"
 sidebar_label: "Minecraft Server Status"
-description: "Setup and all fields for showing a Java or Bedrock server's status in a channel name or message, plus how often it updates and why a server shows offline."
+description: "Show the online players of a Java or Bedrock Minecraft server in a Discord channel name and a status message, and fix a server that shows offline."
 ---
 
 # Minecraft Server Status
@@ -27,6 +27,18 @@ Show the amount of players on your Minecraft server in a channel and display you
 4. If you want to use the status channel feature, create a voice channel or category and make sure the bot has "View channel" and "Manage channel" permissions on it.
 5. If you want to use the status message feature, make sure the bot has "View channel", "Send messages" and "Embed links" permissions on the configured text channel.
 6. Reload your bot's configuration to apply the changes.
+
+## Example: player count channel and status message {#example}
+
+| Setting | Value |
+| --- | --- |
+| Server Address | `play.example.com` |
+| Enable status as channel name? | on, with a locked voice channel as "Status Channel" |
+| Online status | `🟢 %onlinePlayers%/%availableSlots% online` |
+| Offline status | `🔴 Server offline` |
+| Enable status as a message? | on, with #server-status as the channel |
+
+The voice channel is then named for example "🟢 12/100 online". `%availableSlots%` is the maximum number of players of your server, not the number of free slots. The status message can also show the MOTD (`%motd%`), version (`%version%`) and address (`%hostname%`).
 
 ## Usage {#usage}
 
@@ -101,6 +113,10 @@ This configuration file allows you to add and configure your Minecraft servers. 
 </ul>
 </details>
 
+## What does the Minecraft status not show? {#limits}
+
+The module shows the player count, not the names of the players, and it does not link Discord accounts to Minecraft accounts or send chat between Discord and your server.
+
 ## Stored data {#data-usage}
 
 The following data is being stored about every status message:
@@ -110,3 +126,7 @@ The following data is being stored about every status message:
 - Metadata about the entry (date when created and last updated)
 
 To remove all data stored by this module, [purge the module database](/docs/custom-bot/additional-features#reset-module-database).
+
+## Use case {#use-cases}
+
+- [Minecraft community with status and whitelist](/docs/use-cases/minecraft-server)

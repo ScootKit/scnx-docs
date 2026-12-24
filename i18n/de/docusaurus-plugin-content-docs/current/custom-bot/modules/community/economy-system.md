@@ -1,14 +1,40 @@
 ---
-title: "Wirtschaftssystem: Befehle, Shop und Felder"
+title: "Discord Wirtschaftssystem: Währung, Daily-Belohnung und Rollen-Shop"
 sidebar_label: "Wirtschaftssystem"
-description: "Alle Befehle und Konfigurationsfelder des Wirtschaftssystems: Geld verdienen, Bank, Shop, Bestenliste, Message-Drops, Admin-Befehle und Modul-Nachrichten."
+description: "Eigene Währung auf Discord: work, daily und weekly, Nachrichten-Drops, ein Shop, der Rollen verkauft, eine Geld-Bestenliste und Lösungen für typische Probleme."
 ---
 
 # Wirtschaftssystem
 
-Ein einfaches Wirtschaftssystem, das ein Shop-System, Message-Drops und Befehle zum Geldverdienen enthält.
+Gib deinem Discord-Server eine eigene Währung: Mitglieder verdienen sie mit `/economy`-Befehlen und beim Chatten, bringen sie auf der Bank in Sicherheit, rauben sich gegenseitig aus und geben sie im Shop für Rollen aus.
 
 <ModuleOverview moduleName="economy-system" />
+
+## Beispiel: Ein Rollen-Shop, auf den Mitglieder sparen {#example}
+
+Ein häufiges Ziel: Aktive Mitglieder können sich nach ein paar Wochen eine Farb- oder VIP-Rolle kaufen. Mit den Standardwerten bringen allein Daily (25) und Weekly (100) pro Woche 275, dazu kommen work, crime und Nachrichten-Drops.
+
+| Einstellung | Wert | Wirkung |
+| --- | --- | --- |
+| Währungsbezeichnung / Symbol der Währung | Coins / 🪙 | So werden Beträge angezeigt. |
+| Tägliche Belohnung | `25` | Alle 24 Stunden. |
+| Wöchentliche Belohnung | `100` | Alle 7 Tage. |
+| Arbeits-Cooldown | `60` | work einmal pro Stunde, so lohnt sich Dauerklicken weniger. |
+| Nachrichten-Drop-Chance | `50` | Im Schnitt bringt 1 von 50 Nachrichten einen Drop. |
+| Von Nachrichten-Drops ausgeschlossene Kanäle | #spam, #bot-befehle | Kein Geld für Spam. |
+| Shop-Kanal | #shop | Gekauft wird über das Menü unter der Shop-Nachricht. |
+
+Danach legt ein Shop-Manager die Rollen an, zum Beispiel:
+
+`/shop add item-name:VIP item-id:vip price:5000 role:@VIP`
+
+## Was kann das Wirtschaftssystem nicht? {#limits}
+
+- **Etwas anderes als Rollen verkaufen.** Ein Shop-Artikel gibt immer genau eine Rolle. Ein Inventar gibt es nicht.
+- **Geld an andere Mitglieder schicken.** Es gibt keinen Überweisungsbefehl. Ein [Custom-Commands-Flow](/docs/custom-commands/bot-modules) kann Geld überweisen.
+- **Für Level, Einladungen oder Sprachzeit zahlen.** Eine eingebaute Verbindung zum [Level-System](/docs/custom-bot/modules/community/levels) gibt es nicht. Ein Flow kann auf ein Level-Up reagieren und Geld gutschreiben.
+- **Ausrauben per Einstellung verbieten.** Mitglieder schützen ihr Geld mit `/economy deposit`. Geraubt wird nur aus dem Portemonnaie.
+- **Nachrichten-Drops zeitlich begrenzen.** Jede Nachricht hat dieselbe Chance, schließe also Spam-Kanäle aus.
 
 ## Funktionen {#features}
 
@@ -34,9 +60,9 @@ Ein einfaches Wirtschaftssystem, das ein Shop-System, Message-Drops und Befehle 
 Nutzer können über den Befehl `/economy` mit dem Wirtschaftssystem interagieren:
 
 - **Währung verdienen**: Nutze `/economy work`, `/economy crime`, `/economy daily` oder `/economy weekly`, um Geld zu verdienen. Jeder Befehl verfügt über eine eigene, konfigurierbare Abklingzeit (Cooldown).
-- **Nutzer ausrauben**: Nutze `/economy rob`, um einen Prozentsatz des Guthabens eines anderen Nutzers zu stehlen (begrenzt auf ein konfigurierbares Maximum).
+- **Nutzer ausrauben**: Mit `/economy rob` nimmst du dir einen Anteil vom Barbestand einer anderen Person (bis zum eingestellten Maximum). Ein Raub gelingt immer, Geld auf der Bank ist sicher.
 - **Guthaben prüfen**: Nutze `/economy balance`, um dein eigenes Guthaben oder das eines anderen Nutzers einzusehen (Barbestand, Bank und Gesamtguthaben).
-- **Bankwesen**: Nutze `/economy deposit` und `/economy withdraw`, um Beträge zwischen deinem Barbestand und der Bank zu verschieben. Verwende „all" als Betrag, um dein gesamtes Guthaben zu transferieren.
+- **Bankwesen**: Mit `/economy deposit` und `/economy withdraw` verschiebst du Geld zwischen Barbestand und Bank. Mit „all" verschiebst du alles. Einkäufe und Raubzüge betreffen nur den Barbestand.
 - **Message-Drops**: Schalte Benachrichtigungen für Message-Drops mit `/economy msg_drop_msg enable` oder `/economy msg_drop_msg disable` ein oder aus.
 
 Shop-Verwalter und Administratoren können den Shop verwalten:
@@ -44,7 +70,7 @@ Shop-Verwalter und Administratoren können den Shop verwalten:
 - Nutze `/shop add`, um neue Artikel mit einem Namen, einer ID, einem Preis und einer Rollenbelohnung zu erstellen.
 - Nutze `/shop edit`, um bestehende Artikel zu ändern.
 - Nutze `/shop delete`, um Artikel zu entfernen.
-- Nutzer können den Shop mit `/shop list` durchsuchen und Artikel mit `/shop buy` kaufen.
+- Mit `/shop list` sehen alle den Shop. Kaufen geht mit `/shop buy` oder über das Menü unter der Shop-Nachricht. Der Preis wird vom Barbestand abgezogen und die Rolle vergeben, eine vorhandene Rolle kann man nicht erneut kaufen.
 
 Falls Cheats aktiviert sind, können Administratoren `/economy add`, `/economy remove`, `/economy set` und `/economy destroy` nutzen, um das Guthaben von Nutzern zu verwalten.
 
@@ -55,7 +81,7 @@ Falls Cheats aktiviert sind, können Administratoren `/economy add`, `/economy r
 | Befehl                                                                                     | Beschreibung                                                                                                                                                                    |
 | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `/economy work`                                                                            | Arbeite, um einen zufälligen Währungsbetrag (innerhalb der konfigurierten Minimum-/Maximum-Grenzen) zu verdienen. Unterliegt einer Abklingzeit.                                 |
-| `/economy crime`                                                                           | Begehe ein Verbrechen mit einer Erfolgschance von 50 %. Bei Erfolg verdienst du Währung; bei Misserfolg verlierst du die Hälfte deines Guthabens. Unterliegt einer Abklingzeit. |
+| `/economy crime`                                                                           | Begehe ein Verbrechen mit einer Erfolgschance von 50 %. Bei Erfolg verdienst du Währung; bei Misserfolg verlierst du die Hälfte deines Barbestands (ist er leer, wird bis zum maximalen Verbrechensgeld von der Bank abgezogen). Unterliegt einer Abklingzeit. |
 | `/economy rob user:<User>`                                                                 | Raube einen anderen Nutzer aus, um einen Prozentsatz seines Guthabens zu stehlen (begrenzt auf ein konfiguriertes Maximum). Unterliegt einer Abklingzeit.                       |
 | `/economy daily`                                                                           | Sammle deine tägliche Währungsbelohnung ein. Kann einmal alle 24 Stunden genutzt werden.                                                                                        |
 | `/economy weekly`                                                                          | Sammle deine wöchentliche Währungsbelohnung ein. Kann einmal alle 7 Tage genutzt werden.                                                                                        |
@@ -67,7 +93,7 @@ Falls Cheats aktiviert sind, können Administratoren `/economy add`, `/economy r
 | `/economy add user:<User> amount:<Integer>`                                                | (Nur Administratoren) Füge dem Guthaben eines Nutzers Währung hinzu. Erfordert aktivierte Cheats.                                                                               |
 | `/economy remove user:<User> amount:<Integer>`                                             | (Nur Administratoren) Ziehe Währung vom Guthaben eines Nutzers ab. Erfordert aktivierte Cheats.                                                                                 |
 | `/economy set user:<User> balance:<Integer>`                                               | (Nur Administratoren) Setze das Guthaben eines Nutzers auf einen spezifischen Betrag. Erfordert aktivierte Cheats.                                                              |
-| `/economy destroy [confirm:<Boolean>]`                                                     | (Nur Administratoren) Zerstöre die gesamte Wirtschaft und entferne alle Nutzerdaten, Shop-Artikel und Abklingzeiten. Erfordert aktivierte Cheats.                               |
+| `/economy destroy [confirm:<Boolean>]`                                                     | (Nur Administratoren) Löscht alle Kontostände, Shop-Artikel, Cooldowns und Drop-Einstellungen. Läuft nur mit `confirm` auf true. Erfordert aktivierte Cheats. |
 | `/shop add item-name:<Text> item-id:<Text> price:<Integer> role:<Role>`                    | (Nur Shop-Verwalter) Erstelle einen neuen Shop-Artikel mit einem Namen, einer ID, einem Preis und einer Rollen-Belohnung.                                                       |
 | `/shop buy [item-name:<Text>] [item-id:<Text>]`                                            | Kaufe einen Artikel aus dem Shop nach Name oder ID. Die mit dem Artikel verknüpfte Rolle wird dir zugewiesen.                                                                   |
 | `/shop list`                                                                               | Sieh dir alle verfügbaren Artikel im Shop an.                                                                                                                                   |
@@ -89,33 +115,30 @@ Dieses Modul verfügt über mehrere Konfigurationsdateien. Bitte überprüfe die
 
 In dieser Konfigurationsdatei kannst du das Modul einrichten. Öffne sie in deinem [Dashboard](https://scnx.app/de/glink?page=bot/configuration?file=economy-system%7Cconfigs%2Fconfig).
 
-| Feld                                   | Beschreibung                                                                                                                                                                                 |
-| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Administratoren                        | Nutzer-IDs der Wirtschafts-Administratoren, die nur für Admins zugängliche Aktionen ausführen können (z. B. das Verwalten von Nutzerguthaben). Bot-Betreiber haben diese Berechtigung immer. |
-| Cheats erlauben                        | Erlaube Administratoren, die Guthaben von Nutzern zu bearbeiten. Für ein faires System nicht empfohlen.                                                                                      |
-| Eigenen Kontostand bearbeiten erlauben | Erlaube Administratoren, ihr eigenes Guthaben zu bearbeiten. Nicht empfohlen.                                                                                                                |
-| Shop-Verwaltung                        | Nutzer-IDs der Shop-Verwalter, die Shop-Artikel erstellen, bearbeiten und löschen können. Bot-Betreiber haben diese Berechtigung immer.                                                      |
-| Start Geld                             | Der Währungsbetrag, den neue Nutzer erhalten, wenn sie das erste Mal mit der Wirtschaft interagieren.                                                                                        |
-| Währungsbezeichnung                    | Der Name deiner virtuellen Währung.                                                                                                                                                          |
-| Symbol der Währung                     | Das Symbol oder Emoji, das neben den Währungsbeträgen angezeigt wird.                                                                                                                        |
-| Maximaler Arbeits Lohn                 | Der maximale Währungsbetrag, der mit einem einzigen Work-Befehl verdient werden kann.                                                                                                        |
-| Minimaler Arbeits Lohn                 | Der minimale Währungsbetrag, der mit einem einzigen Work-Befehl verdient werden kann.                                                                                                        |
-| Arbeits Cooldown                       | Die Abklingzeit (in Minuten) zwischen den einzelnen Anwendungen des Work-Befehls.                                                                                                            |
-| Maximales Verbrechens Geld             | Der maximale Währungsbetrag, der bei einem erfolgreichen Verbrechen verdient werden kann.                                                                                                    |
-| Minimales Verbrechens Geld             | Der minimale Währungsbetrag, der bei einem erfolgreichen Verbrechen verdient werden kann.                                                                                                    |
-| Verbrechens Cooldown                   | Die Abklingzeit (in Minuten) zwischen den einzelnen Anwendungen des Crime-Befehls.                                                                                                           |
-| Maximale Raub Beute                    | Der maximale Währungsbetrag, der bei einem einzigen Raub gestohlen werden kann.                                                                                                              |
-| Raub Prozent                           | Der Prozentsatz des Guthabens eines Nutzers, der bei einem Raub gestohlen werden kann.                                                                                                       |
-| Raub Cooldown                          | Die Abklingzeit (in Minuten) zwischen den einzelnen Anwendungen des Rob-Befehls.                                                                                                             |
-| Leaderboard-Kanal                      | Der Kanal, in dem die automatisch aktualisierte Rangliste (Leaderboard Embed) angezeigt wird. Leer lassen, um diese Funktion zu deaktivieren.                                                |
-| Shop Kanal                             | Der Kanal, in dem das Shop-Embed angezeigt wird. Leer lassen, um diese Funktion zu deaktivieren.                                                                                             |
-| Ignorierte Message-Drop-Kanäle         | Kanäle, in denen Nachrichten-Drops deaktiviert sind.                                                                                                                                         |
-| Nachrichten-Drop-Chance                | Die Wahrscheinlichkeit, einen Nachrichten-Drop zu erhalten (1 zu diesem Wert). Auf 0 setzen, um Nachrichten-Drops zu deaktivieren.                                                           |
-| Maximaler Nachrichten-Drop-Betrag      | Der maximale Währungsbetrag, der in einem Nachrichten-Drop enthalten sein kann.                                                                                                              |
-| Minimaler Nachrichten-Drop-Betrag      | Der minimale Währungsbetrag, der in einem Nachrichten-Drop enthalten sein kann.                                                                                                              |
-| Tägliche Belohnung                     | Der Währungsbetrag, der als tägliche Belohnung ausgegeben wird.                                                                                                                              |
-| Wöchentliche Belohnung                 | Der Währungsbetrag, der als wöchentliche Belohnung ausgegeben wird.                                                                                                                          |
-| Öffentliche Command-Antworten          | Wenn diese Option aktiviert ist, sind die Antworten auf Befehle für alle sichtbar und nicht nur für den Nutzer, der den Befehl ausgeführt hat.                                               |
+| Feld | Beschreibung |
+| --- | --- |
+| Administratoren | Nutzer-IDs der Personen, die Admin-Aktionen ausführen dürfen. Bot-Operatoren haben diese Berechtigung immer. |
+| Cheats erlauben | Admins dürfen Kontostände erhöhen, verringern und setzen (Standard: aus). Für ein faires System nicht empfohlen. |
+| Eigenen Kontostand bearbeiten erlauben | Admins dürfen auch den eigenen Kontostand ändern (Standard: aus). Nicht empfohlen. |
+| Shop-Verwaltung | Nutzer-IDs der Personen, die Shop-Artikel anlegen, bearbeiten und löschen dürfen. Bot-Operatoren dürfen das immer. |
+| Startgeld | Damit beginnt ein neues Konto (Standard: 100). Der Betrag liegt auf der Bank. |
+| Währungsbezeichnung | Der Name deiner Währung. |
+| Symbol der Währung | Symbol oder Emoji neben den Beträgen (Standard: 💰). |
+| Minimaler / Maximaler Arbeitslohn | So viel bringt `/economy work` (Standard: 20 bis 100). |
+| Arbeits-Cooldown | Minuten zwischen zwei Arbeitseinsätzen (Standard: 20). |
+| Minimales / Maximales Verbrechensgeld | So viel bringt ein geglücktes Verbrechen (Standard: 100 bis 1000). |
+| Verbrechens-Cooldown | Minuten zwischen zwei Verbrechen (Standard: 30). |
+| Raub-Prozentsatz | Anteil am Barbestand der anderen Person, der geraubt wird (Standard: 10). |
+| Maximale Raubbeute | Obergrenze je Raub (Standard: 400). |
+| Raub-Cooldown | Minuten zwischen zwei Raubzügen (Standard: 60). |
+| Ranglisten-Kanal | Kanal für die sich selbst aktualisierende Bestenliste (Top 10 nach Barbestand plus Bank). Leer lassen zum Deaktivieren. |
+| Shop-Kanal | Kanal für die sich selbst aktualisierende Shop-Nachricht. Leer lassen zum Deaktivieren. |
+| Von Nachrichten-Drops ausgeschlossene Kanäle | Kanäle ohne Message-Drops. |
+| Nachrichten-Drop-Chance | Mit einer Chance von 1 zu diesem Wert bringt eine Nachricht einen Drop (Standard: 25). 0 schaltet Drops ab. |
+| Minimaler / Maximaler Nachrichten-Drop-Betrag | Höhe eines Drops (Standard: 5 bis 50). |
+| Tägliche Belohnung | Betrag für `/economy daily` (Standard: 25). |
+| Wöchentliche Belohnung | Betrag für `/economy weekly` (Standard: 100). |
+| Öffentliche Befehlsantworten | Wenn aktiv, sehen alle die Antworten auf Befehle (Standard: aus). |
 
 ### Modul-Nachrichten {#configuration-strings}
 
@@ -148,6 +171,7 @@ In dieser Konfigurationsdatei kannst du die Nachrichten anpassen, die von diesem
 | mehrere Treffer                  | Die Nachricht, die angezeigt wird, wenn eine Suchanfrage im Shop mehrere Treffer erzielt hat und der Nutzer eine genauere Auswahl treffen muss.                                                                                                                                                                                                                  |
 | keine Treffer                    | Die Nachricht, die angezeigt wird, wenn kein Artikel im Shop mit dem eingegebenen Suchbegriff übereinstimmt.                                                                                                                                                                                                                                                     |
 | Item Duplikat                    | Die Nachricht, die angezeigt wird, wenn versucht wird, einen Shop-Artikel mit einer ID oder einem Namen zu erstellen, die bereits im System existieren.                                                                                                                                                                                                          |
+| Keine Zahl, Ungültiger Betrag, Nachrichten-Drop aktiviert / deaktiviert | Antworten bei falschen Beträgen und bei `/economy msg_drop_msg`. |
 
 ## Fehlerbehebung {#troubleshooting}
 
@@ -173,6 +197,14 @@ In dieser Konfigurationsdatei kannst du die Nachrichten anpassen, die von diesem
 Admin-Befehle (add, remove, set, destroy) sind nur verfügbar, wenn „Cheats erlauben" in der Modulkonfiguration aktiviert ist. Aktiviere diese Einstellung, wenn Administratoren die Kontostände der Benutzer verwalten sollen.
 
 </details>
+
+## Warum können meine Admins kein Geld geben oder abziehen? {#no-admin-actions}
+
+Beides muss zutreffen: "Cheats erlauben" ist an, und die Nutzer-ID steht bei "Administratoren". Eine Discord-Adminrolle allein reicht nicht. Um den eigenen Kontostand zu ändern, braucht es zusätzlich "Eigenen Kontostand bearbeiten erlauben".
+
+## Warum ist mein Log-Kanal voller Economy-Meldungen? {#log-spam}
+
+Jeder Nachrichten-Drop wird auch im Log-Kanal deines Bots vermerkt. Erhöhe die Zahl bei "Nachrichten-Drop-Chance", damit Drops seltener werden, oder setze sie auf `0`, um Drops abzuschalten.
 
 ## Gespeicherte Daten {#data-usage}
 

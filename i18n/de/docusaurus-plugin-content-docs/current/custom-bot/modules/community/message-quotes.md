@@ -24,7 +24,7 @@ Poste eine Discord-Nachricht automatisch als formatiertes Zitat, sobald jemand i
 ## Einrichtung {#setup}
 
 1. [Aktiviere das Modul](https://scnx.app/de/glink?page=bot/modules?query=message-quotes) auf deinem Server.
-2. Stelle sicher, dass der Bot in den Kanälen, in denen das Zitieren funktionieren soll, die Berechtigungen `Kanal anzeigen`, `Nachrichten senden`, `Nachrichtenverlauf lesen` und `Links einbetten` besitzt. Um **Auslöser löschen?** zu nutzen, benötigt er außerdem `Nachrichten verwalten`.
+2. Stelle sicher, dass der Bot in den Kanälen, in denen das Zitieren funktionieren soll, die Berechtigungen `Kanal anzeigen`, `Nachrichten senden`, `Nachrichtenverlauf lesen` und `Links einbetten` besitzt. Um **Trigger löschen?** zu nutzen, benötigt er außerdem `Nachrichten verwalten`.
 3. Öffne die [Konfiguration](https://scnx.app/de/glink?page=bot/configuration?file=message-quotes%7Cconfigs/config) und passe die Blacklists, Schalter und die Zitat-Nachricht an deinen Server an.
 
 ## Nutzung {#usage}
@@ -49,7 +49,7 @@ Archivierte Bilder zählen auf das [Datei-Speicherkontingent](/docs/scnx/guilds/
 | --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `Quote Message` | Eine Kontextmenü-Aktion für Nachrichten (Apps). Klicke mit der rechten Maustaste auf eine Nachricht oder drücke lange darauf und wähle sie aus, um diese Nachricht als Zitat erneut zu posten. Siehe [Kontextmenü-Befehle einrichten](/de/docs/custom-bot/commands#context-menus). |
 
-Die **Quote Message**-Aktion berücksichtigt dieselbe Konfiguration wie das linkbasierte Zitieren. Wenn das Zitieren für das Ziel unterdrückt wird (zum Beispiel weil **Botnachrichten ignorieren?** aktiviert ist oder **Selbst-Zitate erlauben?** deaktiviert ist und du deine eigene Nachricht zitierst), antwortet der Bot privat (ephemeral) und postet nichts.
+Die **Quote Message**-Aktion berücksichtigt dieselbe Konfiguration wie das linkbasierte Zitieren. Wenn das Zitieren für das Ziel unterdrückt wird (zum Beispiel weil **Bot-Nachrichten ignorieren?** aktiviert ist oder **Selbst-Zitate erlauben?** deaktiviert ist und du deine eigene Nachricht zitierst), antwortet der Bot privat (ephemeral) und postet nichts.
 
 ## Konfiguration {#configuration}
 
@@ -57,13 +57,13 @@ Konfiguriere das Nachrichten-Zitierungssystem. Öffne es in deinem [Dashboard](h
 
 | Feld                        | Beschreibung                                                                                                                                                                                                                                            |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Rollen, die kein XP sammeln | Rollen, die vom Zitieren ausgeschlossen sind. Mitglieder mit einer aufgeführten Rolle können kein Zitat auslösen.                                                                                                                                       |
-| Channel ohne XP             | Kanäle, die vom Zitieren ausgeschlossen sind. Kanäle und Kategorien werden unterstützt; eine Kategorie schließt alle ihre Kanäle aus.                                                                                                                   |
-| Dateien anhängen            | Sollen alle Anhänge zitiert werden? Die Dateien der verlinkten Nachricht werden zusammen mit dem Zitat erneut hochgeladen. Deaktivierung empfohlen, wenn "Nachricht"-Komponenten v2 verwendet werden.                                                   |
-| Botnachrichten ignorieren?  | Wenn aktiviert, werden von Bots gesendete Nachrichten nicht zitiert.                                                                                                                                                                                    |
+| Ausgeschlossene Rollen | Rollen, die vom Zitieren ausgeschlossen sind. Mitglieder mit einer aufgeführten Rolle können kein Zitat auslösen.                                                                                                                                       |
+| Ausgeschlossene Kanäle             | Kanäle, die vom Zitieren ausgeschlossen sind. Kanäle und Kategorien werden unterstützt; eine Kategorie schließt alle ihre Kanäle aus.                                                                                                                   |
+| Dateien anhängen?           | Sollen alle Anhänge zitiert werden? Die Dateien der verlinkten Nachricht werden zusammen mit dem Zitat erneut hochgeladen (höchstens drei Dateien mit je bis zu 8 MB). Deaktivierung empfohlen, wenn "Nachricht"-Komponenten v2 verwendet werden.                                                   |
+| Bot-Nachrichten ignorieren?  | Wenn aktiviert, werden von Bots gesendete Nachrichten nicht zitiert.                                                                                                                                                                                    |
 | Selbst-Zitate erlauben?     | Ob Nutzer ihre eigenen Nachrichten zitieren können.                                                                                                                                                                                                     |
-| Auf Nachricht antworten     | Antwortet auf die Nachricht, die das Zitat ausgelöst hat. Wird ignoriert, wenn **Auslöser löschen?** aktiviert ist.                                                                                                                                     |
-| Auslöser löschen?           | Wenn aktiviert, wird die Nachricht, die das Zitat ausgelöst hat, nach dem Posten des Zitats gelöscht. Erfordert die Berechtigung `Nachrichten verwalten`.                                                                                               |
+| Auf Nachrichten antworten?     | Antwortet auf die Nachricht, die das Zitat ausgelöst hat. Wird ignoriert, wenn **Trigger löschen?** aktiviert ist.                                                                                                                                     |
+| Trigger löschen?           | Wenn aktiviert, wird die Nachricht, die das Zitat ausgelöst hat, nach dem Posten des Zitats gelöscht. Erfordert die Berechtigung `Nachrichten verwalten`.                                                                                               |
 | Nachricht                   | Die Nachricht, in der das Zitat zurückgegeben wird. Erstelle sie als Embed oder als generiertes Bild; die verfügbaren Parameter (Autor, Spitzname, Avatar, Kanal, Zeitstempel, Link, erstes Bild, Inhalt und mehr) sind in deinem Dashboard aufgeführt. |
 
 ## Fehlerbehebung {#troubleshooting}
@@ -72,7 +72,7 @@ Konfiguriere das Nachrichten-Zitierungssystem. Öffne es in deinem [Dashboard](h
   <summary>Es passiert nichts, wenn ein Nachrichtenlink eingefügt wird</summary>
   <ul>
     <li>Stelle sicher, dass das Modul aktiviert ist und der Bot <code>Kanal anzeigen</code>, <code>Nachrichten senden</code>, <code>Nachrichtenverlauf lesen</code> und <code>Links einbetten</code> sowohl im Kanal, in dem der Link eingefügt wird, als auch im Kanal, in dem die verlinkte Nachricht liegt, besitzt.</li>
-    <li>Stelle sicher, dass der Kanal (oder seine Kategorie) nicht in <strong>Channel ohne XP</strong> steht und der Nutzer keine Rolle aus <strong>Rollen, die kein XP sammeln</strong> hat.</li>
+    <li>Stelle sicher, dass der Kanal (oder seine Kategorie) nicht in <strong>Ausgeschlossene Kanäle</strong> steht und der Nutzer keine Rolle aus <strong>Ausgeschlossene Rollen</strong> hat.</li>
     <li>Die verlinkte Nachricht muss sich auf demselben Server befinden. Links zu Nachrichten auf anderen Servern werden ignoriert.</li>
     <li>Der Nutzer, der den Link eingefügt hat, muss die verlinkte Nachricht selbst sehen können (<code>Kanal anzeigen</code> und <code>Nachrichtenverlauf lesen</code> im Ausgangskanal).</li>
     <li>Wenn du gerade eine Nachricht zitiert hast, warte ein paar Sekunden - es gilt eine kurze Abklingzeit pro Nutzer.</li>
@@ -82,23 +82,23 @@ Konfiguriere das Nachrichten-Zitierungssystem. Öffne es in deinem [Dashboard](h
 <details>
   <summary>Botnachrichten werden nicht zitiert</summary>
   <ul>
-    <li>Das ist zu erwarten, wenn <strong>Botnachrichten ignorieren?</strong> aktiviert ist. Deaktiviere es, um das Zitieren von Botnachrichten zu erlauben.</li>
+    <li>Das ist zu erwarten, wenn <strong>Bot-Nachrichten ignorieren?</strong> aktiviert ist. Deaktiviere es, um das Zitieren von Botnachrichten zu erlauben.</li>
   </ul>
 </details>
 
 <details>
   <summary>Die Auslösernachricht wird nicht gelöscht</summary>
   <ul>
-    <li>Stelle sicher, dass <strong>Auslöser löschen?</strong> aktiviert ist.</li>
+    <li>Stelle sicher, dass <strong>Trigger löschen?</strong> aktiviert ist.</li>
     <li>Stelle sicher, dass der Bot die Berechtigung <code>Nachrichten verwalten</code> im Kanal hat, in dem der Link eingefügt wurde. Ohne sie wird das Zitat trotzdem gepostet, aber die Auslösernachricht bleibt bestehen.</li>
-    <li>Solange <strong>Auslöser löschen?</strong> aktiviert ist, wird <strong>Auf Nachricht antworten</strong> ignoriert, da die Nachricht, auf die geantwortet würde, entfernt wird.</li>
+    <li>Solange <strong>Trigger löschen?</strong> aktiviert ist, wird <strong>Auf Nachrichten antworten?</strong> ignoriert, da die Nachricht, auf die geantwortet würde, entfernt wird.</li>
   </ul>
 </details>
 
 <details>
   <summary>Die "Quote Message"-Aktion meldet, dass die Nachricht nicht zitiert werden kann</summary>
   <ul>
-    <li>Das Ziel wird wahrscheinlich durch die Konfiguration unterdrückt - zum Beispiel ist <strong>Botnachrichten ignorieren?</strong> aktiviert und das Ziel wurde von einem Bot gesendet, oder <strong>Selbst-Zitate erlauben?</strong> ist deaktiviert und du zitierst deine eigene Nachricht.</li>
+    <li>Das Ziel wird wahrscheinlich durch die Konfiguration unterdrückt - zum Beispiel ist <strong>Bot-Nachrichten ignorieren?</strong> aktiviert und das Ziel wurde von einem Bot gesendet, oder <strong>Selbst-Zitate erlauben?</strong> ist deaktiviert und du zitierst deine eigene Nachricht.</li>
     <li>Außerdem benötigst du die Berechtigung, im aktuellen Kanal Nachrichten zu senden, damit die Aktion das Zitat posten kann.</li>
   </ul>
 </details>

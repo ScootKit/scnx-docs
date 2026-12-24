@@ -23,8 +23,9 @@ more!
 
 ## Setup {#setup}
 
-If you only want to have one status, but still want to use other features of this module (like online status
-customization), simply add only one possible value for the interval.
+If you only want one fixed status, keep the interval disabled. The bot then uses the status text from the
+[built-in bot configuration](https://scnx.app/glink?page=bot/configuration?file=bot%7Cconfig), with the activity type and
+online status you set here.
 
 To set up an automatically changing bot status:
 
@@ -54,11 +55,22 @@ Please note that intervals can overwrite join statues. This means that your bot 
 on your [configuration](#configuration), even if a new member just joined. In such cases, the join status will get
 overwritten.
 
-The status in the [built-in configuration](https://scnx.app/glink?page=bot/configuration?file=bot%7Cconfig) will get
-ignored when using this module.
+With the interval enabled, the status text from the
+[built-in configuration](https://scnx.app/glink?page=bot/configuration?file=bot%7Cconfig) is only shown until the first
+interval is due.
 
 Please note that randomly selecting a value from the "Interval statuses" field might mean that the same status gets
 selected multiple times in a row, causing no visible change to the bot's status in Discord.
+
+## Placeholders {#placeholders}
+
+| Where             | Placeholders                                                                                                            |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Interval statuses | `%memberCount%`, `%onlineMemberCount%`, `%randomMemberTag%`, `%randomOnlineMemberTag%`, `%channelCount%`, `%roleCount%` |
+| User-Join-Status  | `%tag%`, `%username%`, `%memberCount%`                                                                                  |
+
+`%onlineMemberCount%` and the random member placeholders need the "Server Members Intent" or "Presence Intent". Without the
+needed intent they show `N/A`.
 
 ## Configuration {#configuration}
 
@@ -70,7 +82,7 @@ your [dashboard](https://scnx.app/glink?page=bot/configuration?file=betterstatus
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Enable interval?            | If enabled, the bot will change its status in Discord in the configured interval.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | Interval statuses           | _Only visible if "Enable interval?" is enabled_<br/>The bot will regularly automatically select one of these values and set it as its status. You can find all available parameters in your dashboard.                                                                                                                                                                                                                                                                                                                                                                                                 |
-| Status interval             | _Only visible if "Enable interval?" is enabled_<br/>The bot will set a random value from the "Interval statuses" field as its status based on the amount of seconds specified in this field. Needs to be more than 10.                                                                                                                                                                                                                                                                                                                                                                                 |
+| Status interval             | _Only visible if "Enable interval?" is enabled_<br/>The bot will set a random value from the "Interval statuses" field as its status based on the amount of seconds specified in this field. At least 10.                                                                                                                                                                                                                                                                                                                                                                                              |
 | Activity Type               | This is how Discord will prefix your status. Here are a few examples:<br/><ul><li><code>PLAYING</code>: **Playing** your status value</li><li><code>WATCHING</code>: **Watching** your status value</li><li><code>STREAMING</code>: **Streaming** your status value (this value also supports a watch link and will change the status indicator to purple)</li><li><code>COMPETING</code>: **Competing** your status value</li><li><code>LISTENING</code>: **Listening** your status value</li><li>`CUSTOM`: Your status value (removes any prefix. It's not possible to add a status emoji)</li></ul> |
 | Bot-Status                  | This is how your online status of your bot will appear in Discord.<br/><ul><li><code>online</code>: Your bot will be "online" (green indicator)</li><li><code>dnd</code>: Your bot will be on "Do not disturb" (red status indicator)</li><li><code>idle</code>: Your bot will be on "Idle" (yellow status indicator)</li></ul>                                                                                                                                                                                                                                                                        |
 | Change status on user join? | If enabled, the bot will change its status to a specified value everytime a new user joins your Discord.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
@@ -85,6 +97,9 @@ your [dashboard](https://scnx.app/glink?page=bot/configuration?file=betterstatus
 | Command                                                                               | Description                                                                                                                                                                                                                                            |
 | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `/status text:<Text> activity-type:<Type> bot-status:<Status> [streaming-link:<URL>]` | Change the bot's status at runtime. Requires the "Enable /status command?" configuration option to be enabled. The `activity-type` can be PLAYING, WATCHING, STREAMING, COMPETING, LISTENING, or CUSTOM. The `bot-status` can be online, dnd, or idle. |
+
+A status set with `/status` stays only until the next interval or join status replaces it, or until the bot restarts.
+By default, only members with the "Administrator" permission can use the command.
 
 ## Troubleshooting {#troubleshooting}
 
