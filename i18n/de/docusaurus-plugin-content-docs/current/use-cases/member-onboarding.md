@@ -51,6 +51,8 @@ Passe **Minimales Accountalter**, **Profilbild verlangen** und die **Maximale Be
 
 Nimm für `#verifizieren` einen leeren Kanal. Nach dem Neuladen postet und pinnt der Bot dort eine Nachricht mit dem Button **Verifiziere mich**. Der Button-Modus verlangt nur einen Klick, ein Bild-Captcha hält einfache automatisierte Accounts ab, bei der manuellen Prüfung entscheidet dein Team.
 
+![Die Verifikation-Konfiguration mit aktivierter Verifikation, Button-Klick als Art, den Kanälen für Verifikation und Log und Mitglied als Rolle für verifizierte Nutzer](@site/docs/assets/use-cases/verification-settings-de.png)
+
 ### 4. Begrüßung {#welcome}
 
 Aktiviere [Willkommen und Boosts](/de/docs/custom-bot/modules/administration/welcomer). Lege unter **Kanäle** einen Eintrag mit Kanal-Typ `join` an, mit Kanal, Nachricht samt `%mention%` und optional dem Willkommens-Button.
@@ -58,6 +60,8 @@ Aktiviere [Willkommen und Boosts](/de/docs/custom-bot/modules/administration/wel
 Trage "Mitglied" nicht bei **Nutzer Rollen beim Beitreten geben** ein. Diese Rollen kommen sofort beim Beitritt, die Person würde die Verifikation überspringen.
 
 Die Nachricht wird beim Beitritt gesendet. Wähle also einen Kanal, den man nach der Verifikation sieht. Eine Erwähnung in einem Kanal, den jemand noch nicht sieht, benachrichtigt nicht.
+
+![Ein Eintrag in der Kanäle-Konfiguration von Willkommen und Boosts mit dem Kanal willkommen und dem Kanal-Typ join](@site/docs/assets/use-cases/welcome-channel-de.png)
 
 ### 5. Selbstrollen {#self-roles}
 

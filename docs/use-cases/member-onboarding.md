@@ -51,6 +51,8 @@ Open **Verification-Configuration**:
 
 Use an empty channel for `#verify`. The bot posts and pins a message with a **Verify Me** button after the reload. **Button** only asks for one click. **Image Captcha** stops simple automated accounts. **Manual** lets your staff approve each person.
 
+![Verification-Configuration with verification turned on, button click as type, the channels for verification and its log, and Member as the role for verified users](@site/docs/assets/use-cases/verification-settings-en.png)
+
 ### 4. Welcome message {#welcome}
 
 Enable [Welcome and Boosts](/docs/custom-bot/modules/administration/welcomer). In **Channels**, add an entry with Channel-Type `join`, your channel, a message with `%mention%` and, if you like, the welcome button.
@@ -58,6 +60,8 @@ Enable [Welcome and Boosts](/docs/custom-bot/modules/administration/welcomer). I
 Do not put "Member" into **Give roles on join**. Those roles are given right at the join, so the person would skip verification.
 
 The message is sent at the join, so pick a channel that members see after verifying. A mention of a newcomer in a channel they cannot see yet does not notify them.
+
+![One entry in the Channels configuration of Welcome and Boosts with the channel welcome and the Channel-Type join](@site/docs/assets/use-cases/welcome-channel-en.png)
 
 ### 5. Self-roles {#self-roles}
 

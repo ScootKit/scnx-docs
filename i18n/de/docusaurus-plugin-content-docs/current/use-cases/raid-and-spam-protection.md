@@ -53,6 +53,8 @@ Beide Systeme sind von Anfang an aktiv und streng eingestellt. Passe sie an:
 
 Beide nutzen die Aktion Quarantäne. Ohne gesetzte **Quarantäne-Rolle** schlägt sie fehl. Vor einem angekündigten Event mit vielen Beitritten erhöhst du das Raid-Limit. Soll jede neue Person geprüft werden, ergänze die [Verifikation](/de/docs/use-cases/member-onboarding).
 
+![Die Anti-Join-Raid-Konfiguration mit höchstens 10 neuen Nutzern innerhalb von 1 Minute und der Aktion quarantine](@site/docs/assets/use-cases/anti-join-raid-de.png)
+
 ### 6. Lockdown {#lockdown}
 
 Aktiviere in der **Lockdown-Konfiguration** die Option **Lockdown-System aktivieren?**. Dein Team nimmt dann mit `/moderate lockdown enable:True` den Mitgliedern die Schreibrechte und trennt sie aus Sprachkanälen, `enable:False` stellt die Kanalrechte wieder her. **Automatischer Lockdown bei Join-Raid?** ist ein guter Anfang. Den Auslöser durch das Join Gate lässt du aus, sonst sperrt ein einziger neuer Account den ganzen Server.

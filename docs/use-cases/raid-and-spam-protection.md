@@ -53,6 +53,8 @@ Both systems are on by default with strict values. Adjust them:
 
 Both use the action quarantine, which fails if no **Quarantine-Role** is set. Before an announced event that brings many joins, raise the raid limit. To require a check from every newcomer, add [verification](/docs/use-cases/member-onboarding).
 
+![Anti-Join-Raid-Configuration set to at most 10 new users within 1 minute, with the action quarantine](@site/docs/assets/use-cases/anti-join-raid-en.png)
+
 ### 6. Lockdown {#lockdown}
 
 In **Lockdown Configuration**, turn on **Enable lockdown system?**. Your team can then run `/moderate lockdown enable:True` to stop members from writing and disconnect them from voice channels, and `enable:False` to restore the channel permissions. **Auto-lockdown on join raid?** is a good start. Leave the join-gate trigger off, because one new account would lock the whole server.
