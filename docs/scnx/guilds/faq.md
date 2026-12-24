@@ -126,6 +126,8 @@ SCNX generates a signed DPA on demand from the [**Policy & Compliance**](https:/
 
 ### Can I transfer all my SCNX data from one server to another? {#transfer}
 
+Do you want to move data, a plan or a subscription to another server? [Contact our team](https://scnx.app/help). It's worth asking even if your case doesn't meet the conditions below.
+
 You can request a "complete data transfer" if both of your servers are currently active on SCNX (please add the new server before creating a request), and you are the owner of both servers.
 
 As this process involves manual labor from our side, you will be charged 4,99 EUR (including VAT) for a transfer.
@@ -158,7 +160,7 @@ A progress page then shows how far the deletion is. It runs in the background, s
 
 :::warning Before deleting
 
-- **Paid plans are not refunded.** If you want a refund, request it per our [refund policy](https://scootk.it/scnx-refund-policy) _before_ deleting.
+- **Deleting a server doesn't refund a paid plan.** If you want a refund, or want to keep the plan or subscription for another server, [contact us](https://scnx.app/help) _before_ deleting. Refunds follow our [refund policy](https://scootk.it/scnx-refund-policy).
 - **Server-specific purchases** (like marketplace modules) will be lost permanently. Transfer them to another server first if needed.
 - You can only delete a server **once every 48 hours** to prevent abuse.
   :::

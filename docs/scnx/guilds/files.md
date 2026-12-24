@@ -26,7 +26,7 @@ Whenever your Custom Bot, Support Bot, or dashboard needs a file - a welcome ban
 Any extra storage space you previously purchased for your personal space will remain on your personal account.
 **Personal storage cannot be transferred to a server's guild storage quota.** You can continue to use your
 purchased personal storage as usual.
-Additionally, please note that you can no longer purchase new storage upgrades for your personal space.
+Additionally, please note that you can no longer purchase new storage upgrades for your personal space. If this doesn't work for you, [contact our support](https://scnx.app/help) and we look at your case.
 :::
 
 If you have been using SCNX for a while, you are likely familiar with the personal file upload space located

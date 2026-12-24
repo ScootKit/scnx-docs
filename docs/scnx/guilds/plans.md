@@ -111,8 +111,9 @@ allows you to save money even if you want to use SCNX on multiple servers.
 You can add up to five additional servers to a plan in addition to at least one server that has the base price.
 This means that you can have a total of six servers in one subscription, five of which receive a discount.
 
-Please note that subscriptions containing additional servers can't be modified, meaning that you'll need to cancel to
-remove an additional server. We're working on a better solution.
+You can't remove an additional server from a subscription in the dashboard yourself. [Contact our support](https://scnx.app/help) before
+you cancel and tell us what you want to change, we check what's possible. Without a change from our side, you'd need to
+cancel the subscription to remove the server. We're working on a better solution.
 
 Please also note that reselling plans is a violation of our [Terms of Service](https://scootk.it/scnx-tos) and will
 result in getting your account restricted in addition to potential legal procedures. Please note that purchasing plans
@@ -267,7 +268,7 @@ To check if you are eligible, open the <a href="https://scnx.app/glink?page=pric
 <summary>I already have a subscription or Plan and want to switch to a Lifetime-Plan. Can my existing plan be prorated?</summary>
 
 If your plan or subscription has more than two months left, we might be able to prorate your Lifetime-Purchase or issue
-a prorated refund. Please <a href="https://scnx.app/help">contact our staff</a>.
+a prorated refund. With less time left, it's still worth asking. Please <a href="https://scnx.app/help">contact our staff</a>.
 
 </details>
 
@@ -283,6 +284,9 @@ checks what is possible. Otherwise you need to cancel your subscription and subs
 
 <summary>Can I transfer my plan and remaining Plan time or subscriptions to another server?</summary>
 
+<b>Want to move your plan or subscription? <a href="https://scnx.app/help">Contact our staff</a>.</b> Ask even if you don't meet the
+conditions below, as our staff can make exceptions on a case-by-case basis.
+
 Our team can manually transfer your plan and associated data (like remaining Plan time and subscriptions) if <b>one</b>
 of the following conditions is being met:
 
@@ -291,7 +295,7 @@ of the following conditions is being met:
 <li>Your remaining Plan time is more than a month</li>
 </ul>
 <b>You can only request a Plan transfer once every 6 months</b>. <br/>
-To start such a transfer, please <a href="https://scnx.app/help">contact our staff</a>. Please note that we might deny your request if we believe you abuse this policy. It also makes sense to reach out if you do not meet these requirements, as our staff can make exceptions on a case-to-case-basis.
+To start such a transfer, please <a href="https://scnx.app/help">contact our staff</a>. Please note that we might deny your request if we believe you abuse this policy.
 If you plan to <a href="/docs/scnx/guilds/faq#transfer">request a complete data transfer</a> to another server (this includes configuration data of bots and more), please do not request a plan-transfer as this makes a complete data transfer impossible.
 
 Please note: Transferring your plan will <b>overwrite</b> an existing Plan date. Plan times from both servers will not

@@ -25,7 +25,7 @@ Wann immer dein Custom Bot, Support Bot oder das Dashboard eine Datei benötigt 
 :::info Käufe für persönlichen Speicher
 Jeder zusätzliche Speicherplatz, den du zuvor für deinen persönlichen Bereich gekauft hast, verbleibt auf deinem persönlichen Konto.
 **Persönlicher Speicher kann nicht auf das Serverspeicher-Kontingent übertragen werden.** Du kannst ihn wie gewohnt weiterverwenden.
-Bitte beachte außerdem, dass du keine neuen Speicher-Upgrades mehr für deinen persönlichen Bereich kaufen kannst.
+Bitte beachte außerdem, dass du keine neuen Speicher-Upgrades mehr für deinen persönlichen Bereich kaufen kannst. Passt das für dich nicht, [schreib unserem Support](https://scnx.app/de/help), dann sehen wir uns deinen Fall an.
 :::
 
 Wenn du SCNX schon eine Weile nutzt, bist du wahrscheinlich mit dem persönlichen Datei-Upload-Bereich unter [scnx.app/user/files](https://scnx.app/de/user/files) vertraut.

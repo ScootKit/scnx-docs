@@ -117,6 +117,8 @@ SCNX erstellt eine unterzeichnete AVV (Data Processing Agreement) auf Anfrage im
 
 ### Kann ich alle meine SCNX-Daten von einem Server auf einen anderen übertragen? {#transfer}
 
+Du willst Daten, einen Plan oder ein Abo auf einen anderen Server umziehen? [Kontaktiere unser Team](https://scnx.app/de/help). Fragen lohnt sich auch, wenn dein Fall die Bedingungen unten nicht erfüllt.
+
 Du kannst eine „vollständige Datenübertragung" beantragen, wenn beide Server derzeit auf SCNX aktiv sind (bitte füge den neuen Server hinzu, bevor du eine Anfrage erstellst), und du Owner beider Server bist.
 
 Da dieser Vorgang manuellen Aufwand auf unserer Seite erfordert, werden dir 4,99 EUR (inkl. MwSt.) für eine Übertragung berechnet.
@@ -149,7 +151,7 @@ Eine Fortschrittsseite zeigt dir dann, wie weit die Löschung ist. Sie läuft im
 
 :::warning Vor dem Löschen beachten
 
-- **Bezahlte Pläne werden nicht erstattet.** Wenn du eine Erstattung möchtest, beantrage diese gemäß unserer [Erstattungsrichtlinie](https://scootk.it/scnx-refund-policy) _vor_ dem Löschen.
+- **Das Löschen eines Servers erstattet keinen bezahlten Plan.** Willst du eine Erstattung oder den Plan bzw. das Abo für einen anderen Server behalten, [melde dich bei uns](https://scnx.app/de/help), _bevor_ du löschst. Erstattungen richten sich nach unserer [Erstattungsrichtlinie](https://scootk.it/scnx-refund-policy).
 - **Serverspezifische Käufe** (wie Marketplace-Module) gehen dauerhaft verloren. Übertrage sie vorher auf einen anderen Server, falls nötig.
 - Du kannst einen Server nur **einmal alle 48 Stunden** löschen, um Missbrauch zu verhindern.
   :::

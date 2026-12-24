@@ -112,8 +112,9 @@ hinzufügen - so kannst du einfach Geld sparen, wenn du SCNX auf mehren Server v
 Du kannst bis zu fünf zusätzliche Server zu einem Server, der den Grundpreis bezahlt, hinzufügen. Das bedeutet, dass du
 so sechs Server auf einmal upgraden kannst - einen davon zum Basispreis, fünf davon zum reduzierten Preis.
 
-Bitte beachte, dass Abos mit zusätzlichen Servern aktuell nicht bearbeitet werden können, was bedeutet, dass du das
-gesamte Abo kündigen musst, um zusätzliche Server zu entfernen. Wir arbeiten an einer besseren Lösung.
+Einen zusätzlichen Server kannst du im Dashboard nicht selbst aus einem Abo entfernen. [Schreib unserem Support](https://scnx.app/de/help),
+bevor du kündigst, und sag uns, was du ändern möchtest, wir prüfen, was geht. Ohne eine Änderung von unserer Seite musst
+du das Abo kündigen, um den Server zu entfernen. Wir arbeiten an einer besseren Lösung.
 
 Bitte beachte, dass es gegen unsere [Terms of Service](https://scootk.it/scnx-tos) verstößt, Pläne an Dritte
 weiterzuverkaufen. Dies führt genauso zu einer Sperrung deines Accounts, wie der Kauf von Händlern, die nicht auf
@@ -270,7 +271,7 @@ Um zu schauen, ob eine kostenfreie Testphase für dich verfügbar ist, öffne di
 <summary>Ich habe bereits ein Abo oder einen Plan und möchte zu einem lebenslänglichen Plan wechseln. Kann ich restliche Laufzeit anrechnen lassen - geht das?</summary>
 
 Wenn dein Plan oder Abo mehr als zwei Monate Laufzeit übrig hat, können wir das entweder an deinen
-Lebenslänglichen-Plan-Kauf anrechnen oder dir den anteilsmässigen Preis zurückerstatten.
+Lebenslänglichen-Plan-Kauf anrechnen oder dir den anteilsmässigen Preis zurückerstatten. Auch mit weniger Restlaufzeit lohnt es sich zu fragen.
 Bitte <a href="https://scnx.app/help">kontaktiere unser Team</a>.
 
 </details>
@@ -287,6 +288,9 @@ dann prüft unser Team, was möglich ist. Sonst musst du dein Abo kündigen und 
 <details>
 <summary>Kann ich die Laufzeit & den Plan meines Servers auf einen anderen Server übertragen?</summary>
 
+<b>Du willst deinen Plan oder dein Abo umziehen? <a href="https://scnx.app/de/help">Kontaktiere unser Team</a>.</b> Frag auch dann, wenn du
+die Bedingungen unten nicht erfüllst, denn unser Team kann im Einzelfall Ausnahmen machen.
+
 Unser Team kann die Laufzeit und damit verbunde Daten (wie den Plan und eventuelle Abos) auf einen anderen Server
 übertragen, wenn <b>eine</b> der folgenden Bedingungen erfüllt wird:
 
@@ -296,9 +300,7 @@ Unser Team kann die Laufzeit und damit verbunde Daten (wie den Plan und eventuel
 <b>Du kannst eine Übertragung maximal alle 6 Monate beantragen</b>. <br/>
 
 Um eine solche Übertragung zu beantragen, <a href="https://scnx.app/de/help">kontaktiere unser Team</a>. Bitte beachte,
-dass wir deine Anfrage ablehnen können, wenn wir glauben, dass du diese Regelung missbrauchst. Es macht übrigens auch
-Sinn, unser Team zu kontaktieren, solltest du diese Bedingungen nicht erfüllen, denn unser Team kann eine einmalige
-Ausnahme auf einer Fall-zu-Fall-Basis vornehmen.
+dass wir deine Anfrage ablehnen können, wenn wir glauben, dass du diese Regelung missbrauchst.
 
 Wenn du planst, eine <a href="/de/docs/faq#transfer">Übertragung aller Daten deines Servers</a> zu beantragen (das enthält alle
 Daten deines Servers, inklusive Bot-Konfiguration), beantrage bitte keine Plan-Übertragung, denn das macht eine gesamte

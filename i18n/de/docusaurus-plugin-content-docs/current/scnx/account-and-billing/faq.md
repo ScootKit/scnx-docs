@@ -118,11 +118,11 @@ Kontaktiere [billing@scnx.xyz](mailto:billing@scnx.xyz), um dies zu prüfen.
 
 ### Wie bekomme ich eine Erstattung? {#refund}
 
-[Melde dich bei unserem Team](https://scnx.app/de/help), um eine Erstattung anzufragen. Erstattungen werden im Einzelfall nach unseren [Nutzungsbedingungen](https://scootk.it/scnx-tos) geprüft.
+[Melde dich bei unserem Team](https://scnx.app/de/help), um eine Erstattung anzufragen. Erstattungen werden im Einzelfall nach unseren [Nutzungsbedingungen](https://scootk.it/scnx-tos) geprüft. Ist bei einem Plan, Abo, Upgrade oder einer Zahlung etwas schiefgelaufen, schreib uns, auch wenn du nicht sicher bist, ob sich etwas machen lässt.
 
-**Upgrade für den falschen Server gekauft?** Im Kaufdialog steht, dass Upgrades nach dem Bestätigen weder übertragen noch erstattet werden können. Ist es trotzdem passiert, [melde dich beim Billing-Team](https://scnx.app/help), bevor du etwas änderst oder löschst.
+**Upgrade für den falschen Server gekauft?** [Melde dich beim Billing-Team](https://scnx.app/help). Meistens können wir den Plan oder das Abo auf den richtigen Server umziehen. Schreib uns, bevor du etwas änderst oder löschst.
 
-**Du denkst an eine Rückbuchung (Chargeback)?** Melde dich zuerst bei uns und bitte um Erstattung. Eine Rückbuchung oder Zahlungsanfechtung ohne vorherige Erstattungsanfrage kann dazu führen, dass dein Konto deaktiviert wird.
+**Du denkst an eine Rückbuchung (Chargeback)?** [Melde dich](https://scnx.app/de/help) bitte zuerst bei uns, damit wir uns deinen Fall ansehen können.
 
 ### Meine Karte wurde abgelehnt, aber alle meine Daten sind gültig {#no-reason-decline}
 

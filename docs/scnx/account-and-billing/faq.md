@@ -147,11 +147,11 @@ Contact [billing@scnx.xyz](mailto:billing@scnx.xyz) to verify your account.
 
 ### How do I get a refund? {#refund}
 
-[Contact our team](https://scnx.app/help) to request a refund. Refunds are handled on a case-by-case basis per our [Terms of Service](https://scootk.it/scnx-tos).
+[Contact our team](https://scnx.app/help) to request a refund. Refunds are handled on a case-by-case basis per our [Terms of Service](https://scootk.it/scnx-tos). If something went wrong with a plan, subscription, upgrade or payment, write to us, even if you aren't sure that anything can be done.
 
-**Bought the upgrade for the wrong server?** The purchase dialog states that upgrades can't be transferred or refunded after you confirm them. If it happened anyway, [contact our billing team](https://scnx.app/help) before you change or delete anything.
+**Bought the upgrade for the wrong server?** [Contact our billing team](https://scnx.app/help). We can usually move the plan or subscription to the right server. Please write to us before you change or delete anything.
 
-**Thinking about a chargeback?** Contact us first and ask for a refund. A chargeback or dispute filed without asking for a refund can get your account disabled.
+**Thinking about a chargeback?** Please [contact us](https://scnx.app/help) first, so we can look at your case.
 
 ### My card was declined {#no-reason-decline}
 
