@@ -1,7 +1,7 @@
 ---
-title: "Slash-Befehle: Berechtigungen für Rollen, Kanäle"
+title: "Discord Slash-Befehle: Rechte für Rollen"
 sidebar_label: "Berechtigungen & Slash Befehle"
-description: "Wo du in Discords Servereinstellungen festlegst, welche Rollen, Benutzer und Kanäle einen Befehl nutzen dürfen, dazu Standardberechtigungen und Synchronisation."
+description: "Befehle in den Discord-Servereinstellungen auf Rollen, Mitglieder oder Kanäle beschränken. Mit Standardrechten, Synchronisation und fehlenden Befehlen."
 ---
 
 # Berechtigungen & Slash Befehle
@@ -13,6 +13,12 @@ Berechtigungen für Bots und deren Befehle.
 Aufgrund der zugrunde liegenden Berechtigungslogik ist es erforderlich,
 festzulegen, welche Aktionen Bots und Nutzer ausführen dürfen.
 Diese Anleitung beschreibt die notwendigen Schritte zur Konfiguration.
+
+## Wie beschränke ich einen Slash-Befehl auf eine Rolle? {#restrict-command}
+
+Öffne **Servereinstellungen > Integrationen > Bots & Apps**, klicke bei deinem Bot auf **Verwalten**, wähle den Befehl und lege fest, welche Rollen, Mitglieder oder Kanäle ihn nutzen dürfen. Das stellst du in Discord ein, nicht im SCNX-Dashboard. Mitglieder mit Administrator-Recht dürfen immer jeden Befehl nutzen.
+
+Fehlt ein Befehl komplett? Dann muss es nicht an den Rechten liegen, siehe [warum Slash-Befehle nicht angezeigt werden](/docs/custom-bot/troubleshooting#missing-commands).
 
 ## Eigene Bot-Rechte konfigurieren
 

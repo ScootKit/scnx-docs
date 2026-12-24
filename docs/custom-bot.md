@@ -1,12 +1,17 @@
 ---
-title: "Custom-Bot setup: token, creation and invite"
+title: "Custom Discord bot setup: token and invite"
 sidebar_label: "Set up your Custom-Bot"
-description: "Create a Discord application, create your Custom-Bot on SCNX, invite it, choose and configure modules and keep it online. Read it before your first bot."
+description: "Set up your own Discord bot for free, without coding: create the application, copy the token, invite the bot, switch on modules and keep it online 24/7."
+inline_guides: [create-discord-bot]
 ---
 
 # Set up your Custom-Bot
 
-Easily create your very own Discord-Bot on SCNX. Setup only takes a few minutes.
+You can create your own Discord bot on SCNX for free and without writing code. You need a server you own (or are a Co-Owner trusted admin on) and a few minutes: create an application in the Discord Developer Portal, paste its token into SCNX, invite the bot and switch on the modules you want. SCNX hosts it for you.
+
+:::tip Step-by-step guide
+Want the whole path with what to set up first? Read our [guide to creating a Discord bot](https://scnx.xyz/guides/create-discord-bot).
+:::
 
 <IncludedInPlan data={{PROFESSIONAL: true, UNLIMITED: true, STARTER: true}} additionalDetails={{
 STARTER: "Hosted 24/7, needs to be extended every week by watching an ad.",
@@ -132,6 +137,14 @@ On our Starter plan your bot needs a short video ad from time to time, usually e
 
 If the time runs out, your bot stops. Nothing is deleted. Extend the plan again and click "Start bot" if it is still
 stopped. Paid plans run without ads. Compare them in [Plans & Subscriptions](/docs/scnx/guilds/plans).
+
+## Is a Discord bot on SCNX free? {#is-it-free}
+
+Yes. On our Starter plan the bot is hosted for free and you extend it regularly by watching a short ad, see [Keep your bot online](#keep-online). Paid plans run without ads, see [Plans & Subscriptions](/docs/scnx/guilds/plans).
+
+## Do I need to code or host the bot myself? {#no-coding}
+
+No. You set everything up in the dashboard and SCNX runs the bot on its servers, so your PC can be off. Your own features are built without code as [Custom Commands](/docs/custom-bot/custom-commands).
 
 ## Where to go next {#next}
 

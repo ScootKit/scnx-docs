@@ -1,8 +1,8 @@
 ---
 sidebar_position: 1
-title: "Bots on SCNX: updates, host, profile and token"
+title: "Discord bot name, avatar, token and updates"
 sidebar_label: "Bots on SCNX"
-description: "Settings shared by the Custom Bot and the Support-Bot: updates, public beta, host, language, profile, invite link, sharing logs, token change and deletion."
+description: "Change your SCNX bot's name, profile picture or token, invite it, update or delete it, switch host and language and share logs. Custom Bot and Support-Bot."
 ---
 
 # Bots on SCNX
@@ -213,7 +213,7 @@ To remove the "Powered by scnx.xyz ⚡" from _every_ embed of your bot, please f
     </TabItem>
 </Tabs>
 
-## Change username, About Me or Profile-Picture of my bot {#change-profile}
+## How do I change my bot's name, About Me or profile picture? {#change-profile}
 
 :::info Before you continue
 
@@ -248,7 +248,7 @@ You can change the Profile-Picture and username of your bot without ever leaving
     </ul>
 </details>
 
-## Invite my Bot {#invite-bot}
+## How do I invite my bot to my server? {#invite-bot}
 
 :::info Before you continue
 
@@ -309,7 +309,7 @@ Here's how you can share the logs of your bot:
 
 ![](@site/docs/assets/scnx/guilds/bots/share-logs.png)
 
-## Change Bot-Token {#change-token}
+## How do I change my bot token? {#change-token}
 
 :::danger
 You can **only** change your token in the Dashboard. **Never** send a token to another user, trusted-admins or a member
@@ -345,7 +345,7 @@ Use a new token from the same application. SCNX switches the privileged intents 
 
 If your bot is not working afterward, please follow the [troubleshooting guide](#troubleshooting).
 
-## Delete Bot {#delete-bot}
+## How do I delete my bot? {#delete-bot}
 
 :::danger
 

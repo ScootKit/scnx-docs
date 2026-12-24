@@ -1,7 +1,7 @@
 ---
-title: "Eigener Bot von SCNX: Module und Funktionen"
+title: "Eigener Discord-Bot: Funktionen und Modulliste"
 sidebar_label: "Der Eigene Bot von SCNX"
-description: "Einstieg in den Eigenen Bot von SCNX: Funktionsbereiche mit Links zu den Modul-Seiten, erste Schritte im Dashboard und die wichtigsten weiterführenden Seiten."
+description: "All-in-one-Bot für Discord mit deinem Namen: Moderation, Level, Tickets, Willkommen, Spiele und Benachrichtigungen. Jedes Modul mit Link zur Seite."
 ---
 
 # Der Eigene Bot von SCNX
@@ -72,6 +72,10 @@ rund um die Uhr kostenlos gehostet und vollständig verwaltet über das [SCNX Da
 - **Eigene Befehle** - Erstelle eigene Slash-Commands, Button-Interaktionen, Modale und Message-Trigger – ganz ohne Programmieren. Entdecke die [Eigene Befehle](/de/docs/custom-bot/custom-commands/) Dokumentation für Details.
 - **Als Bot anmelden** - Sende Nachrichten und Embeds als dein Bot und erstelle Self-Role-Nachrichten – alles direkt über das Dashboard. Entdecke die
   [Versende Nachrichten / Embeds, Self-Rollen & mehr Dokumentation](/de/docs/custom-bot/login-as-bot/) für Details.
+
+## Was ist ein eigener Discord-Bot? {#what-is-a-custom-bot}
+
+Ein eigener Bot hat seinen eigenen Namen und Avatar und gehört zu deinem Server. Du legst die Discord-Applikation an, SCNX hostet den Bot, und die Funktionen wählst du im Dashboard aus. Er arbeitet nur auf deinem Server, als öffentlichen Bot kannst du ihn nicht anbieten.
 
 ## Gibt es ein Musik- oder Instagram-Modul? {#not-available}
 

@@ -1,12 +1,17 @@
 ---
-title: "Eigener Bot: Einrichtung, Token und Start"
+title: "Eigenen Discord-Bot einrichten: Token, Invite"
 sidebar_label: "Eigenen Bot einrichten"
-description: "Discord-Applikation anlegen, deinen Eigenen Bot auf SCNX erstellen und einladen, Module wählen und einstellen und den Bot online halten."
+description: "Kostenlos und ohne Programmieren zum eigenen Discord-Bot: Applikation anlegen, Token kopieren, Bot einladen, Module aktivieren und 24/7 online halten."
+inline_guides: [create-discord-bot]
 ---
 
 # Eigenen Bot einrichten
 
-Erstellt deinen ganz eigenen Discord-Bot auf SCNX. Die Einrichtung dauert nur wenige Minuten.
+Deinen eigenen Discord-Bot bekommst du bei SCNX kostenlos und ohne Programmieren. Du brauchst einen Server, der dir gehört (oder auf dem du Trusted Admin mit Co-Owner-Recht bist), und ein paar Minuten: Applikation im Discord Developer Portal anlegen, Token bei SCNX einfügen, Bot einladen und die gewünschten Module aktivieren. Das Hosting übernimmt SCNX.
+
+:::tip Schritt-für-Schritt-Anleitung
+Du willst den ganzen Weg samt den ersten sinnvollen Funktionen? Lies unsere [Anleitung, um einen Discord-Bot zu erstellen](https://scnx.xyz/de/guides/create-discord-bot).
+:::
 
 <IncludedInPlan data={{PROFESSIONAL: true, UNLIMITED: true, STARTER: true}} additionalDetails={{
 STARTER: "24/7 gehosted, muss jede Woche durch das Anschauen von Werbung verlängert werden.",
@@ -157,6 +162,14 @@ Im Starter-Plan braucht dein Bot ab und zu ein kurzes Werbevideo, in der Regel a
 Läuft die Zeit ab, stoppt dein Bot. Es wird nichts gelöscht. Verlängere den Plan und klicke auf "Bot starten", falls er
 noch gestoppt ist. Bezahlte Pläne laufen ohne Werbung. Vergleiche sie unter
 [Pläne & Abonnements](/docs/scnx/guilds/plans).
+
+## Ist ein Discord-Bot bei SCNX kostenlos? {#is-it-free}
+
+Ja. Mit unserem Starter-Plan wird dein Bot kostenlos gehostet, du verlängerst ihn regelmäßig mit einem kurzen Werbevideo, siehe [Deinen Bot online halten](#keep-online). Bezahlte Pläne laufen ohne Werbung, siehe [Pläne & Abonnements](/docs/scnx/guilds/plans).
+
+## Muss ich programmieren oder den Bot selbst hosten? {#no-coding}
+
+Nein. Du stellst alles im Dashboard ein, und SCNX betreibt den Bot auf eigenen Servern. Dein PC kann also aus sein. Eigene Funktionen baust du ohne Code als [Eigene Befehle](/docs/custom-bot/custom-commands).
 
 ## Wie geht es weiter? {#next}
 

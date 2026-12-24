@@ -1,7 +1,7 @@
 ---
-title: "Slash command permissions: roles and channels"
+title: "Discord slash command permissions by role"
 sidebar_label: "Permissions & Slash Commands"
-description: "Shows where to find Discord's command permissions menu and what to set per command: roles, users and channels, default permissions and synchronization."
+description: "Limit a slash command to roles, members or channels in Discord's server settings. With default permissions, synced commands and missing commands."
 ---
 
 # Permissions & Slash Commands
@@ -11,6 +11,12 @@ This system allows server administrators to control permissions for bots and the
 
 Because of the underlying permission logic, it is necessary to define which actions bots and users are allowed to perform.
 This guide explains how to configure these permissions for your bot.
+
+## How do I limit a slash command to a role? {#restrict-command}
+
+Open **Server Settings > Integrations > Bots & Apps**, click **Manage** on your bot, pick the command and add the roles, members or channels that may or may not use it. You change this in Discord, not in the SCNX dashboard. Members with the Administrator permission can always use every command.
+
+Is a command missing completely? Then permissions are not the only possible reason, see [why slash commands are not showing up](/docs/custom-bot/troubleshooting#missing-commands).
 
 ## Configuring Custom Bot Permissions
 

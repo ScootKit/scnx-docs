@@ -1,17 +1,16 @@
 ---
-title: "SCNX setup: log in and add your server"
+title: "SCNX login and setup: add your Discord server"
 sidebar_label: "Get started on SCNX"
-description: "The first steps on SCNX: log in with your Discord account, add your server and accept the agreements. Then create your bot, choose modules and keep it online."
+description: "Log in to SCNX with Discord, add your server and accept the agreements. SCNX has no public bot to invite: you set up your own bot for your server."
 ---
 
 # Get started on SCNX
 
 Getting started on SCNX requires a quick setup, but you'll be able to create your own Discord-Bot right after that.
 
-## 0. What is SCNX (not) {#step-0}
+## 0. Is there an SCNX bot I can just invite? {#step-0}
 
-SCNX is **designed for communities**. You can **not create a public bot** on SCNX. Instead, you create a bot for
-_your_ server that you can completely customize.
+No. There is no shared SCNX bot and no invite link that adds one. You add your server to SCNX and then [set up your own bot](/docs/custom-bot) for _your_ server, with your name and avatar. SCNX is **designed for communities**, so you can also **not create a public bot** that other servers invite.
 
 ## 1. Log in to SCNX {#step-1}
 

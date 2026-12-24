@@ -1,7 +1,7 @@
 ---
-title: "Custom-Bot troubleshooting: errors and fixes"
+title: "Discord bot offline or not responding: fixes"
 sidebar_label: "Troubleshooting Custom-Bot Issues"
-description: "Fixes for an offline bot, missing slash commands, permission and configuration problems, common error log entries and links to each module's troubleshooting."
+description: "Why your SCNX bot is offline, ignores commands or shows no slash commands, plus permission errors, configuration problems and error log entries."
 ---
 
 # Troubleshooting Custom-Bot Issues
@@ -9,12 +9,14 @@ description: "Fixes for an offline bot, missing slash commands, permission and c
 This guide helps you resolve common issues with your SCNX Custom-Bot. If your issue is related to a specific module,
 check the [module-specific troubleshooting](#module-troubleshooting) section below.
 
+This page covers bots set up on SCNX. If the bot belongs to someone else's server or comes from another service, only its operator can fix it.
+
 ## General issues {#general}
 
 Start here: open your bot's [dashboard](https://scnx.app/glink?page=bot/manage) and look at the status and any warning
 box at the top. Then check the "Issues" page of your bot. Most problems are named there, together with the fix.
 
-### Bot is offline {#bot-offline}
+### Why is my bot offline? {#bot-offline}
 
 <details>
   <summary>The bot is not online on Discord</summary>
@@ -49,7 +51,7 @@ Want to hear about it when your bot goes down? Set up [offline alerts](/docs/scn
 
 If Discord asks for a code grant, or the dashboard says your bot can't be invited, the option "Requires OAuth2 Code Grant" is switched on for your application. Open the [Discord Developer Portal](https://discord.com/developers/applications), select your application, go to "Bot", turn "Requires OAuth2 Code Grant" **off**, save and [invite the bot](/docs/scnx/guilds/bots#invite-bot) again.
 
-### Bot is not responding to commands {#not-responding}
+### Why does my bot not respond to commands? {#not-responding}
 
 <details>
   <summary>Commands do nothing, or Discord says "The application did not respond"</summary>
@@ -74,7 +76,7 @@ If Discord asks for a code grant, or the dashboard says your bot can't be invite
 
 </details>
 
-### Slash commands are not showing up {#missing-commands}
+### Why are my bot's slash commands not showing up? {#missing-commands}
 
 <details>
   <summary>Slash commands are not visible in the command picker</summary>

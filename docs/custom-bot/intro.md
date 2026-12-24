@@ -1,7 +1,7 @@
 ---
-title: "SCNX Custom-Bot: features and modules overview"
+title: "Custom Discord bot: features and module list"
 sidebar_label: "The SCNX Custom Discord Bot"
-description: "Overview of what the SCNX Custom-Bot can do, grouped by area and linked to each module page, with the first setup steps and useful links."
+description: "An all-in-one Discord bot with your own name: moderation, levels, tickets, welcome, games and notifications. Every module with a link to its page."
 ---
 
 # The SCNX Custom Discord Bot
@@ -80,6 +80,10 @@ managed entirely through the [SCNX Dashboard](https://scnx.app).
   writing code. See the [Custom Commands documentation](/docs/custom-bot/custom-commands) for details.
 - **Bot Log-In** - Send messages and embeds as your bot, create self-role messages - all from the dashboard. See the
   [Bot Log-In documentation](/docs/custom-bot/login-as-bot) for details.
+
+## What is a custom Discord bot? {#what-is-a-custom-bot}
+
+A custom bot is a bot with its own name and avatar that belongs to your server. With SCNX you create the Discord application, SCNX hosts it and you pick the features in the dashboard. It works on your server only, you cannot offer it as a public bot.
 
 ## Is there a music or Instagram module? {#not-available}
 

@@ -1,8 +1,8 @@
 ---
 sidebar_position: 1
-title: "Bots auf SCNX: Updates, Host, Token, Löschung"
+title: "Discord-Bot: Name, Profilbild, Token, Updates"
 sidebar_label: "Bots auf SCNX"
-description: "Gemeinsame Verwaltung von Eigenem Bot und Modmail-Bot: Updates, Beta, Bot-Host, Sprache, Profil, Einladung, Logs teilen, Token ändern und Bot löschen."
+description: "Name, Profilbild oder Token deines SCNX-Bots ändern, Bot einladen, aktualisieren oder löschen, Host und Sprache wechseln, Logs teilen."
 ---
 
 # Bots auf SCNX
@@ -189,7 +189,7 @@ Um das "Powered by scnx.xyz ⚡" von _jedem_ Embed von deinem Bot zu entfernen, 
     </TabItem>
 </Tabs>
 
-## Namen, das Über mich oder Profilbild meines Bot ändern {#change-profile}
+## Wie ändere ich Name, "Über mich" oder Profilbild meines Bots? {#change-profile}
 
 :::info Bevor du weiterliest:
 
@@ -219,7 +219,7 @@ So kannst du das Profil-Bild und den Nutzernamen deines Bots ändern, ohne SCNX 
     </ul>
 </details>
 
-## Meinen Bot einladen {#invite-bot}
+## Wie lade ich meinen Bot auf meinen Server ein? {#invite-bot}
 
 :::info Bevor du weiterliest
 
@@ -269,7 +269,7 @@ So kannst du die Bot Logs teilen:
 
 ![](@site/docs/assets/scnx/guilds/bots/share-logs.png)
 
-## Den Bot-Token ändern {#change-token}
+## Wie ändere ich den Bot-Token? {#change-token}
 
 :::danger
 Du kannst deinen Bot Token **nur** in deinem Bot Dashboard ändern. Sende **niemals** deinen Token an einem anderen Nutzer, Trusted-Admin oder einen unserer Teammitglieder. Behandele deinen Token wie ein Passwort - Nutzer mit dem Zugriff auf deinen Token können Änderungen an deinem Bot und Server vornehmen.
@@ -300,7 +300,7 @@ Nimm einen neuen Token derselben Applikation. SCNX schaltet die privilegierten I
 
 Falls dein Bot danach nicht mehr Funktionieren sollte, befolge bitte die [Anleitung zur Fehlerbehebung](#troubleshooting).
 
-## Bot Löschen {#delete-bot}
+## Wie lösche ich meinen Bot? {#delete-bot}
 
 :::danger
 

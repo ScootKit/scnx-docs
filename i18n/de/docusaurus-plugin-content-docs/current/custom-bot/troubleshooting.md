@@ -1,12 +1,14 @@
 ---
-title: "Eigener Bot Fehlerbehebung: Fehler und Lösungen"
+title: "Discord-Bot offline oder ohne Befehle: Lösungen"
 sidebar_label: "Fehlerbehebung"
-description: "Sammelt Lösungen für häufige Probleme: Bot offline, fehlende Slash-Befehle, Berechtigungs- und Konfigurationsfehler, Meldungen im Fehler-Log und Links je Modul."
+description: "Warum dein SCNX-Bot offline ist, nicht reagiert oder keine Slash-Befehle zeigt. Dazu fehlende Berechtigungen, Konfigurationsfehler und Fehler-Log."
 ---
 
 # Fehlerbehebung
 
 Diese Anleitung hilft dir, häufige Probleme mit deinem SCNX-Eigenem-Bot zu lösen. Falls dein Problem ein bestimmtes Modul betrifft, schau bitte im Bereich [Modulspezifische Fehlerbehebung](#module-troubleshooting) weiter unten.
+
+Diese Seite gilt für Bots, die auf SCNX eingerichtet wurden. Gehört der Bot zu einem fremden Server oder einem anderen Dienst, kann nur dessen Betreiber helfen.
 
 ## Allgemeine Probleme {#general}
 
@@ -14,7 +16,7 @@ Fang hier an: Öffne das [Dashboard deines Bots](https://scnx.app/de/glink?page=
 eventuelle Warnboxen oben an. Danach lohnt sich die Seite "Probleme" deines Bots. Dort werden die meisten Fehler mit
 Lösung benannt.
 
-### Der Bot wird als offline angezeigt {#bot-offline}
+### Warum ist mein Discord-Bot offline? {#bot-offline}
 
 <details>
   <summary>Der Bot wird auf Discord nicht als online angezeigt</summary>
@@ -49,7 +51,7 @@ Du willst Bescheid bekommen, wenn dein Bot ausfällt? Richte [Benachrichtigungen
 
 Meldet Discord etwas mit "Code Grant", oder sagt das Dashboard, dass dein Bot nicht eingeladen werden kann, ist bei deiner Applikation die Option "Requires OAuth2 Code Grant" eingeschaltet. Öffne das [Discord Developer Portal](https://discord.com/developers/applications), wähle deine Applikation, geh zu "Bot", schalte "Requires OAuth2 Code Grant" **aus**, speichere und [lade den Bot erneut ein](/docs/scnx/guilds/bots#invite-bot).
 
-### Der Bot reagiert nicht auf Befehle {#not-responding}
+### Warum reagiert mein Bot nicht auf Befehle? {#not-responding}
 
 <details>
   <summary>Befehle tun nichts, oder Discord meldet, dass die Anwendung nicht reagiert</summary>
@@ -76,7 +78,7 @@ Die Meldungen erscheinen in der Sprache deines Bots. Hier auf Englisch:
 
 </details>
 
-### Slash-Befehle werden nicht angezeigt {#missing-commands}
+### Warum werden die Slash-Befehle nicht angezeigt? {#missing-commands}
 
 <details>
   <summary>Slash-Befehle werden in der Befehlsauswahl nicht angezeigt</summary>
