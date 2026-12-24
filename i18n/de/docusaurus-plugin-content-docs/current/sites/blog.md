@@ -16,6 +16,20 @@ SCNX Sites befindet sich in der aktiven Beta-Phase, und wir ändern dabei laufen
 
 Gib deiner Community einen Ort, um deine Neuigkeiten zu lesen. Der Blog ist eine Sammlung von Beiträgen mit eigener Seite auf deiner Website, einem RSS-Feed, einem Block, den du auf jede Seite setzen kannst, und optionalen Ankündigungen auf deinem Discord-Server.
 
+## Was kannst du mit dem Blog machen? {#what-you-can-do}
+
+| Du möchtest                               | Lies das                                                    |
+| ----------------------------------------- | ----------------------------------------------------------- |
+| Einen Beitrag schreiben und veröffentlichen | [Beitrag schreiben](#write), [Veröffentlichen](#drafts)   |
+| Einen Beitrag für später planen           | [Veröffentlichen und planen](#drafts)                       |
+| Viele Beiträge auf einmal ändern          | [Mehrfachaktionen](#bulk)                                   |
+| Autoren, Kategorien und Tags einrichten   | [Autoren](#authors), [Kategorien](#categories), [Tags](#tags) |
+| Das Aussehen des Blogs wählen             | [Layouts](#layouts), [Die Beitragsseite](#post-page)        |
+| Beiträge in Discord ankündigen            | [Discord-Ankündigungen](#announcements)                     |
+| Ein Problem lösen                         | [Probleme lösen](#troubleshooting)                          |
+
+Beiträge haben keine Kommentarfunktion. Wenn Leser darüber reden sollen, verlinke einen Discord-Kanal.
+
 ## Der Blog-Bereich {#blog-screen}
 
 ![Der Blog-Bereich mit einem Entwurf, einem geplanten und drei veröffentlichten Beiträgen](@site/docs/assets/sites/de/blog-list.png)
@@ -58,7 +72,7 @@ Wenn einzelne Beiträge fehlschlagen, zum Beispiel weil einer von unserer Inhalt
 
 Mit **Neuer Beitrag** beginnst du einen neuen Beitrag.
 
-## Einen Beitrag schreiben {#write}
+## Wie schreibe ich einen Beitrag? {#write}
 
 ![Der Beitragseditor mit Titel, Formatierungsleiste und Text, rechts die geöffneten Beitragseinstellungen](@site/docs/assets/sites/de/post-editor.png)
 
@@ -142,7 +156,7 @@ Wechsle in der oberen Leiste von **Schreiben** zu **Vorschau**, um deinen Beitra
 
 In der Vorschau fehlen die Links zum vorherigen/nächsten Beitrag, und beim Datum steht, wann der Beitrag geplant ist oder dass er noch nicht veröffentlicht ist. Links in der Vorschau führen nirgendwohin. Wechselst du zurück zu **Schreiben**, bist du genau da, wo du aufgehört hast.
 
-## Veröffentlichen und planen {#drafts}
+## Wie veröffentliche oder plane ich einen Beitrag? {#drafts}
 
 Ein Beitrag ist in einem von drei Zuständen:
 
@@ -272,7 +286,7 @@ Du kannst dir deinen Blog auch im Website-Editor ansehen. Öffne oben im Editor 
 
 Der Editor zeigt dann deine echte Blog-Seite mit deinem Design. Klick auf einen Beitrag, um ihn anzusehen, und blättere mit den Seitenknöpfen. Diese Ansicht ist nur zum Anschauen. Die Leiste links hat **Blog öffnen** und **Blog-Layout-Einstellungen**, die dich in den Blog-Bereich bringen. Die Bereiche **Design** und **Footer & Leiste** funktionieren weiter, so kannst du dein Theme anpassen, während du deinen Blog ansiehst.
 
-## Discord-Ankündigungen {#announcements}
+## Wie kündige ich Beiträge in Discord an? {#announcements}
 
 Dein Blog kann eine Nachricht in einem Discord-Kanal posten, sobald ein Beitrag online geht. Richte das unter **Neue Beiträge auf Discord ankündigen** im Tab **Ankündigungen** ein:
 
@@ -330,3 +344,20 @@ Zwei Dinge solltest du wissen:
 
 - Dein Blog ist nur sichtbar, solange deine Website selbst veröffentlicht ist und nicht im Wartungsmodus steckt.
 - Theme, Menü und Fußbereich rund um deinen Blog kommen aus der zuletzt veröffentlichten Fassung deiner Website. Änderst du dein Design, veröffentliche deine Website, damit es auch auf dem Blog erscheint. Siehe [Veröffentlichen](/docs/sites/publishing).
+
+## Probleme lösen {#troubleshooting}
+
+**Mein neuer Beitrag ist nicht auf der Website.**
+Er ist noch ein Entwurf oder für später geplant, oder deine Website ist nicht veröffentlicht bzw. im Wartungsmodus.
+
+**Meine Änderung an einem veröffentlichten Beitrag erscheint nicht.**
+Klick auf **Aktualisieren**. Bis dahin zeigt die obere Leiste, dass es unveröffentlichte Änderungen gibt.
+
+**Ein neuer Beitrag wird nicht gespeichert.**
+Er braucht zuerst einen Titel (**Zum Speichern Titel hinzufügen**). Andere Meldungen stehen unter [Speichern](#autosave).
+
+**Es kam keine Discord-Ankündigung.**
+Jeder Beitrag wird nur einmal angekündigt, und nur, wenn du das Häkchen zum Ankündigen setzt. Prüfe den Webhook im Tab für Ankündigungen, ob deine Website veröffentlicht und nicht im Wartungsmodus ist, und nutze die Vorschau-Nachricht.
+
+**Der Blog zeigt mein neues Design nicht.**
+Design, Menü und Footer kommen aus deiner letzten Veröffentlichung. Veröffentliche deine Website.

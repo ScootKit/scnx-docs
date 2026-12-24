@@ -1,7 +1,7 @@
 ---
 sidebar_position: 10
 title: Content rules & legal
-description: "What you may publish on an SCNX site, how the automatic content check, reports, takedowns and appeals work, and when you need an imprint and a privacy policy."
+description: "Content rules for SCNX websites: the automatic content check, reports, takedowns and appeals, where to link an imprint and privacy page, and third parties."
 ---
 
 # Content rules & legal
@@ -26,15 +26,15 @@ You decide what your site says, and SCNX hosts it. That means:
 
 - **You are responsible for your content.** Text, images, links, blog posts, forms and everything else you publish is yours, and so is the responsibility for it. The same goes for anyone you let edit your site.
 - **You are responsible for the data you collect.** If you ask visitors for information through a form, you decide what to ask and what happens with the answers. See [Forms](/docs/sites/forms#privacy).
-- **You are responsible for your legal pages.** If your site needs an imprint or a privacy policy, you write them and link them. We don't write them for you. See [When you need an imprint and a privacy policy](#imprint-and-privacy).
+- **You are responsible for your legal pages.** If your site needs an imprint or a privacy policy, you write them and link them. We don't write them for you. See [Where do I add an imprint and a privacy policy?](#imprint-and-privacy).
 
 SCNX is responsible for running the platform. That's why every site has a small SCNX bar at the very bottom of the footer, with a **Report abuse** button. It is always there and can't be removed. It covers SCNX as the host, not your site.
 
 ## What you can't publish {#not-allowed}
 
-When you create a site, you agree to the [SCNX Terms of Service](https://scootk.it/scnx-tos). They apply to your site just like they apply to the rest of SCNX. In short: follow the law and Discord's rules, treat people with respect, and only use content you have the rights to.
+The [SCNX Terms of Service](https://scootk.it/scnx-tos) apply to your site just like they apply to the rest of SCNX, and when you create a site you also agree to the [Supplemental SCNX Sites Terms](https://scootk.it/scnx-sites-terms). In short: follow the law and Discord's rules, treat people with respect, and only use content you have the rights to.
 
-The [Terms of Service](https://scootk.it/scnx-tos) say exactly what is and isn't allowed, so please read them.
+Those documents say exactly what is and isn't allowed, so please read them.
 
 ## Automatic checks while you edit {#automatic-checks}
 
@@ -69,7 +69,7 @@ If SCNX takes your site offline, this is what changes.
 - Contact SCNX support from the banner if you have questions.
 - Delete your site under **Danger zone** in Settings, if you'd rather start fresh. This can't be undone.
 
-Editing stays locked while the decision is in force. Settings that you can't change show **This cannot be changed while this site is under takedown**.
+Editing stays locked while the decision is in force. Settings that you can't change show **This can't be changed while your site is taken down.**.
 
 If the decision is lifted, your site goes back to the state it was in before. If it was published, it is live again.
 
@@ -81,48 +81,66 @@ If you think we got it wrong, you can ask us to look at the decision again:
 2. In the red banner, click **Appeal this decision**.
 3. Tell us why you think the decision should change, and send it.
 
-The appeal link is only shown to the server owner and co-owners, and only for a while after the decision. Once you have appealed, the banner shows **View existing reconsideration request** instead, so you can follow up there. If you can't find the appeal link, use **Contact SCNX support** in the same banner. The [Terms of Service](https://scootk.it/scnx-tos) explain the appeal process and your other options in full.
+The appeal link is only shown to the server owner and co-owners, and only for a while after the decision. Once you have appealed, the banner shows **View your reconsideration request** instead, so you can follow up there. If you can't find the appeal link, use **Contact SCNX support** in the same banner. The [Terms of Service](https://scootk.it/scnx-tos) explain the appeal process and your other options in full.
 
-## When you need an imprint and a privacy policy {#imprint-and-privacy}
+## Where do I add an imprint and a privacy policy? {#imprint-and-privacy}
 
-Whether you need these depends on the country you live in and on what your site does. Here is a general idea of what to think about.
+Whether your site needs them depends on where you and your visitors are and on what your site does. We can't decide that for you. Official starting points:
 
-**Imprint.** Many countries require websites to say who runs them. In Germany, for example, most sites that are not purely private or family-only need an imprint ("Impressum"), and this often already applies if your community has a commercial side, like selling things, running ads or taking donations. Other countries have similar rules. If your site needs one, create it as a normal page or host it elsewhere, and link it.
+- Imprint in Germany: [§ 5 DDG](https://www.gesetze-im-internet.de/ddg/__5.html)
+- Privacy rules in the EU: the [GDPR text](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
 
-**Privacy policy.** As soon as your site handles personal data from visitors, you usually need a privacy policy that explains what happens with it. On an SCNX site this is most often the case when:
-
-- you have a form, because visitors send you their answers and the spam check runs on every form (see [Forms](/docs/sites/forms#privacy)),
-- you embed a YouTube or Twitch video (see [Third-party content](#third-party-content)),
-- you collect information in some other way, like asking people to email you.
+For other countries, look for the official source of your government or data protection authority.
 
 **Where to add them.** Link your privacy policy and imprint under **Legal information** in Settings, see [Settings](/docs/sites/settings#legal). Both then show up in your site's footer, and your privacy policy is also linked next to every form. You can add a contact for data questions there too, which is shown next to your forms. Link your own pages: links to ScootKit or SCNX pages are not accepted, and publishing stops with a message that says which field to fix.
 
 SCNX reminds you if something looks missing. The **Before you go live** list on your Overview tells you when there is no privacy policy or data contact yet. When you publish a site with a form but no privacy policy, the publish popover shows a reminder too. If your site has neither an imprint nor a privacy policy, you also get a [legal reminder](/docs/sites/publishing#legal-reminder) when you click **Publish**. These are only reminders. They don't block you from publishing, and they can't tell whether your legal pages are complete.
 
-## Third-party content on your site {#third-party-content}
+## Which other companies are involved? {#third-party-content}
 
-SCNX keeps outside services off your site as much as it can. Your images are hosted by SCNX, fonts are served by SCNX, and you can't add your own scripts or code to your site. Pageview statistics don't use cookies or store visitor identifiers.
+Your images are hosted by SCNX, fonts are served by SCNX, and you can't add your own scripts. The built-in [pageview statistics](/docs/sites/analytics) don't use cookies or store visitor identifiers. Some features involve another company:
 
-A few features do involve another company. Mention these in your privacy policy if you use them:
+| Feature                                | Who is involved                                                                                                    |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| [Embed and Video blocks](/docs/sites/embeds-and-integrations#embed-block) | The service you embed, for example YouTube, Twitch or Google. The visitor's browser loads the content from them, and they may set their own cookies. |
+| [Trustpilot, Plausible, Umami](/docs/sites/embeds-and-integrations#site-integrations) | The company of the service you switched on.                                                                          |
+| [Custom HTML block](/docs/sites/embeds-and-integrations#custom-html) | The servers that host images or fonts used in your HTML.                                                             |
+| Forms                                  | Cloudflare Turnstile or hCaptcha, unless you use **Simple check in the browser**, which involves no other company. |
+| Your server icon and Discord events    | Discord. The visitor's browser loads these images from Discord.                                                    |
+| Discord notifications for form answers | Discord. Answers are posted to your Discord channel, if you set this up.                                           |
 
-| Feature                                | Who is involved                                                                                                         |
-| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| Video embeds                           | YouTube or Twitch. The visitor's browser loads the video from them when the page opens. They may set their own cookies. |
-| Forms                                  | Cloudflare Turnstile or hCaptcha, which run the spam check, depending on your **Bot protection** setting.               |
-| Your server icon and Discord events    | Discord. The visitor's browser loads these images from Discord.                                                         |
-| Discord notifications for form answers | Discord. Answers are posted to your Discord channel, if you set this up.                                                |
+The switch [**Ask visitors before loading third-party content**](/docs/sites/embeds-and-integrations#consent) holds embeds, the Trustpilot widget and external images in Custom HTML until a visitor clicks. Analytics scripts still load right away. The YouTube links in an Embed block play through YouTube's no-cookie player.
 
-For YouTube, using a `youtube-nocookie.com` embed link usually reduces what YouTube stores before someone presses play.
+## What should I check before going live? {#checklist}
 
-## Check your local laws {#checklist}
+This is a list of things on your site to look at. Which rules apply to them depends on your country.
 
-Before you go live, go through this list and check what applies in your country:
+- **Imprint and privacy page.** Are they linked under **Legal information** if you want them on the site?
+- **Forms.** What do you ask for, how long do you keep answers, and who sees them?
+- **Embeds and integrations.** Which services have you switched on, and are visitors asked before content loads?
+- **Spam check.** Which [option](/docs/sites/forms#captcha) did you pick?
+- **Rights.** Do you have the right to use every image, logo, video, music clip and text?
+- **Your audience.** Does your community include younger members?
+- **Giveaways, sales and ads.** Does your site offer any of these?
 
-- **Imprint.** Does your site need one? Is it linked under **Legal information**?
-- **Privacy policy.** Does it cover your forms, video embeds, the spam check and anything else you collect?
-- **Cookies and consent.** SCNX itself doesn't add tracking cookies, but embedded videos can. Check whether your country needs you to ask visitors first.
-- **Copyright.** Do you have the right to use every image, logo, video, music clip and text on your site?
-- **Your audience.** If your community has younger members, are there extra rules for what you show them or what data you collect from them?
-- **Giveaways and ads.** If you run giveaways, sell things or advertise, check the rules for contests, advertising and consumer information in your country.
+If you're unsure, ask a local advice service or a lawyer.
 
-If you're unsure about any of these, ask a lawyer or a local advice service. We can't tell you what your country requires.
+## Troubleshooting {#troubleshooting}
+
+**"Your text didn't pass our content review".**
+The listed text, image or link was flagged. Change or remove it, and the editor saves the page again.
+
+**"Automated content review is temporarily unavailable".**
+Saving pauses for a moment. Nothing is lost, try again shortly.
+
+**Publishing stops because of a legal link.**
+The link under **Legal information** points to a ScootKit or SCNX page. Use your own page.
+
+**"This website is offline".**
+SCNX took your site offline, see [When your site is taken offline](#taken-offline).
+
+## Related pages {#related}
+
+- [Forms](/docs/sites/forms)
+- [Videos, maps and other services](/docs/sites/embeds-and-integrations)
+- [Settings](/docs/sites/settings#legal)

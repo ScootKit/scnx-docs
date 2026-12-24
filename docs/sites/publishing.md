@@ -16,13 +16,13 @@ SCNX Sites is in active beta, and we're changing a lot of things as we go. We'll
 
 Your site has two states: the **draft** you edit, and the **live** version visitors see. This page explains how one becomes the other, and which parts of your site update the moment you change them.
 
-## Draft vs. published {#draft-vs-published}
+## What is the difference between draft and published? {#draft-vs-published}
 
 Everything you change in the editor, on the **Pages** and **Navigation** pages, and in some of the **Settings** cards goes into your **draft**. The draft is private: only people with access to the site can see it. Visitors keep seeing the last version you published.
 
 Until you publish for the first time, your site is a draft and is not public at all. Its address shows nothing yet, and [Analytics](/docs/sites/analytics) does not count any views.
 
-## Publishing {#publish}
+## How do I publish my website? {#publish}
 
 ![The publish popover listing the changed pages and site settings](@site/docs/assets/sites/en/publish-popover.png)
 
@@ -78,12 +78,12 @@ Some things, though, are deliberately **live**. They reach visitors as soon as y
 | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
 | Pages, blocks and their text                                                        | [Blog posts](/docs/sites/blog) (each post goes live when you publish the post itself, or at its scheduled time) |
 | The **Form** block on a page, including its button, button style and thank-you text | Your blog's authors, categories, tags and display settings on the **Blog** page                                 |
-| Design and theme, including button color, button font, button shape and link color  | [Forms](/docs/sites/forms) and their answers, **Bot protection** and **Legal information**                      |
-| The navigation menu and the footer                                                  | [Events](/docs/sites/events)                                                                                    |
+| Design, theme and effects, including button color, button font, button shape and link color        | [Forms](/docs/sites/forms) and their answers, **Bot protection** and **Legal information**                      |
+| The navigation menu and its layout, the footer and footer text                                    | [Events](/docs/sites/events)                                                                                    |
 | [Page layout](/docs/sites/small-features#link-in-bio) settings                      | [Redirects](/docs/sites/small-features#redirects)                                                               |
-| Site name, description, language and favicon                                        | [The announcement bar](/docs/sites/small-features#announcement-bar)                                             |
-| Share title, share description and share image                                      | [Maintenance mode](#maintenance)                                                                                |
-|                                                                                     | The [generated share card](/docs/sites/settings#sharing) switch                                                 |
+| Site name, description, language and favicon                                                     | [The announcement bar](/docs/sites/small-features#announcement-bar)                                             |
+| Share title, share description and share image                                                   | [Maintenance mode](#maintenance)                                                                                |
+| [Integrations](/docs/sites/embeds-and-integrations#site-integrations) and **Ask visitors before loading third-party content** | The [generated share card](/docs/sites/settings#sharing) switch                                                 |
 |                                                                                     | Your [address ending and custom domains](/docs/sites/custom-domains)                                            |
 |                                                                                     | The "This site runs on SCNX" [line](/docs/sites/settings#branding), which follows your server's plan            |
 
@@ -103,13 +103,13 @@ To share the draft with a teammate, open the publish popover and click **Copy pr
 
 If a preview link ended up somewhere it should not be, click **Reset link** in the publish popover. This creates a new preview link and stops every link you shared before from working. Resetting needs admin access.
 
-## Version history and rollback {#versions}
+## Can I go back to an earlier version? {#versions}
 
 Every time you publish, that version is kept. Open the publish popover and expand **Version history** to see your published versions by date. The current live version is marked **Live**. People with view-only access see a **Version history** button in place of **Publish**, so they can look at the history too.
 
 If a publish introduced a problem, click **Roll back** on an earlier version and confirm. That version becomes your live site again right away. Rolling back needs admin access.
 
-Rolling back only changes what visitors see. Your draft stays as it is, so your next publish makes the draft live again. Your last ten versions are kept, so you always have a way back to a known-good state.
+Rolling back only changes what visitors see. Your draft stays as it is, so pages you deleted are not restored into it, so your next publish makes the draft live again. Your last ten versions are kept, so you always have a way back to a known-good state.
 
 ## Maintenance mode {#maintenance}
 
@@ -135,3 +135,17 @@ Turn it off and save again to bring your site back exactly as it was. Your messa
 You find this at the bottom of the **Settings** page, in the **Danger zone** card. Deleting a site needs admin access.
 
 Click **Delete site**, then type your site's address to confirm. Deleting is permanent and removes everything: all your pages, custom domains and published versions, your redirects, your blog posts, your visit statistics, and every form together with all the answers people sent you. None of it can be brought back.
+
+## Troubleshooting {#troubleshooting}
+
+**Visitors don't see my change.**
+Check the [table above](#snapshot). Most changes need a publish. Open the publish popover and click **Publish**.
+
+**The button says Published, but I expected changes.**
+The popover lists what changed. If your change isn't there, check the save chip in the editor: it may not be saved yet.
+
+**Publishing is blocked.**
+Fill in blocks marked as needing details, or fix a legal link that points to a ScootKit or SCNX page.
+
+**I want to undo a publish.**
+Roll back to an earlier version under [Version history](#versions). It needs admin access.

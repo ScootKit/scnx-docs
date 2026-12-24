@@ -23,7 +23,15 @@ A form has two parts: the form itself (its questions and settings), which you bu
 The **Forms** page needs edit access to the site, even just to look at it, because the answers hold personal information from your visitors. People with view access don't see it. Deleting answers or a whole form needs admin access on top. See [who can edit a site](/docs/sites/intro#permissions).
 :::
 
-## Building a form {#build}
+| You want to                        | Read                                        |
+| ---------------------------------- | ------------------------------------------- |
+| Create a form and put it on a page | [Building a form](#build)                   |
+| Stop bots                          | [Bot protection](#captcha)                  |
+| Read and export answers            | [Inbox](#inbox), [CSV](#csv)                |
+| Get pinged in Discord              | [Discord notifications](#webhook)           |
+| Fix a form that doesn't work       | [Troubleshooting](#troubleshooting)         |
+
+## How do I build a form? {#build}
 
 ![The Questions tab of a form with a short answer and a pick one question](@site/docs/assets/sites/en/forms-builder.png)
 
@@ -79,16 +87,19 @@ The builder shows how much answer space your questions use. If the total gets to
 
 The form name, your questions, the choices and the consent text are checked by our automatic content moderation when you save. If something is rejected, you'll see why and nothing is saved. The answers visitors send are never moderated by us.
 
-## Bot protection {#captcha}
+## Which spam check do my visitors see? {#captcha}
 
-Every form on your site has a spam check built in. You can't switch it off, but you can choose how it looks for your visitors. Go to **Settings** and find the **Bot protection** card:
+Every form on your site has a spam check built in. You can't switch it off, but you can choose which one. Go to **Settings** and find the **Bot protection** card:
 
-- **Invisible check (recommended)** - most visitors see nothing at all. Only someone who looks like a bot might be asked to prove they aren't.
-- **Visible puzzle** - visitors are usually asked to complete a short puzzle before they can send a form.
+| Option                             | What visitors experience                                                                                     | Who provides it                                              |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
+| **Simple check in the browser**    | Their browser solves a small puzzle on its own. Nothing is sent to other companies. It stops fewer determined bots than the other two. This is the default for new sites. | Runs on SCNX, no third party                                 |
+| **Invisible check (recommended)**  | Most visitors see nothing. Only someone who looks like a bot might be asked to prove they aren't.            | Cloudflare Turnstile (hCaptcha on your own domain)           |
+| **Visible puzzle**                 | Visitors are usually asked to complete a short puzzle before sending.                                        | hCaptcha                                                     |
 
-The choice applies to every form on your site and takes effect right away. You don't need to set up an account or any keys, we handle that.
+The choice applies to every form on your site and takes effect right away. You don't need an account or keys, we handle that. Sites that were created earlier keep the check they had.
 
-The check runs alongside a few other protections that are always on: a hidden trap field that bots fill in and people don't, a short minimum time before a form can be sent, and a limit on how many answers one visitor can send to the same form in a short time. If the check service itself is down, forms keep working with those other protections, so your forms never break because of it.
+The check runs alongside other protections that are always on: a hidden trap field that bots fill in and people don't, a short minimum time before a form can be sent, and a limit on how many answers one visitor can send to the same form in a short time. If the check service is down, forms keep working with those protections.
 
 If a visitor's ad or script blocker stops the check from loading, they get a message asking them to try again or allow your site in their blocker.
 
@@ -159,9 +170,9 @@ A few things to know:
 - If Discord is unreachable, that one notification is skipped. The answer is still saved.
 - Messages in Discord are not covered by the retention setting. If you need answers gone after a while, delete them in Discord too, or post them into a channel only a few people can see.
 
-## Privacy and your responsibilities {#privacy}
+## What data do forms collect? {#privacy}
 
-When you collect answers through a form, you decide what to ask and what happens with the answers. That usually makes you responsible for them under data protection law, not SCNX. Here is what we do and what is up to you.
+When you collect answers through a form, you decide what to ask and what happens with the answers. Here is what SCNX does and what is up to you. For the legal rules, see official sources such as the [GDPR text](https://eur-lex.europa.eu/eli/reg/2016/679/oj).
 
 ### What we store {#what-we-store}
 
@@ -175,7 +186,7 @@ We don't save an IP address, device information or any visitor identifier with a
 
 Two things do use the visitor's connection without being saved with the answer:
 
-- **The spam check.** The visitor's browser loads the check directly from the check provider: Cloudflare Turnstile for **Invisible check**, hCaptcha for **Visible puzzle**. When the form is sent, we pass the visitor's IP address to that provider so it can verify the check. The provider handles that data under its own terms.
+- **The spam check.** With **Invisible check** or **Visible puzzle**, the visitor's browser loads the check directly from the provider (Cloudflare Turnstile or hCaptcha), and when the form is sent we pass the visitor's IP address to that provider so it can verify the check. The provider handles that data under its own terms. With **Simple check in the browser**, the puzzle is solved and checked by SCNX, and no other company is involved.
 - **Rate limiting.** We use the visitor's IP address for a short time to limit how many answers one visitor can send. It is only kept in memory and never written to our database.
 
 ### What visitors see {#visitor-notice}
@@ -199,3 +210,47 @@ Forms themselves are live. Their questions and settings take effect right away, 
 The **Form** block is part of your page, though. Adding the block to a page, removing it, or changing its **Submit button** text, style, color or font or its **Thank-you message** shows up on your live site after you [publish](/docs/sites/publishing). The same goes for the **Button color** and **Button font** in your design.
 
 If you delete a form that is still placed on a page, the block stays, the picker shows "Deleted form", and visitors see "This form isn't available right now." Remove the block or pick another form, then publish.
+
+## Troubleshooting {#troubleshooting}
+
+**The form doesn't appear on my page.**
+Add a **Form** block to the page, pick your form in its **Form** option and publish.
+
+**Visitors see "This form is currently closed."**
+**Accept answers** is off. Turn it on in the form's **Settings** tab and click **Save settings**.
+
+**Visitors see "This form is no longer accepting responses."**
+The **Answer limit** is reached. Raise it, empty it, or delete answers you no longer need.
+
+**Visitors see "This form isn't available right now."**
+The form was deleted. Pick another form in the block, then publish.
+
+**"Please complete the verification above to continue." or "The verification failed - please try again."**
+The spam check hasn't passed. Reload the page and try again. If it says the check did not load, a blocker may be stopping it, so allow your site in the blocker.
+
+**"That was a little too fast - wait a moment, then send it again." or "One moment - you can send this in a few seconds."**
+The form has a short minimum time before it can be sent. Wait a few seconds.
+
+**"This form session expired - please submit again."**
+The page was open too long. Send the form again, or reload the page first.
+
+**"Too many responses from here - please try again in a few minutes."**
+The same connection sent several answers in a short time. Wait a few minutes.
+
+**"Responses can't be sent while previewing an unpublished site."**
+The preview can't send forms. Test on the published site.
+
+**No Discord message arrives.**
+Check that the webhook still exists in Discord and that the link in **Discord notification** is complete, then send a test answer. The answer is in the **Answers** tab either way.
+
+## What can't forms do? {#limitations}
+
+- No email notification for new answers. Use the [Discord notification](#webhook).
+- No file uploads.
+- No pre-filled answers from a Discord login, because visitors don't log in.
+
+## Related pages {#related}
+
+- [Publishing & going live](/docs/sites/publishing)
+- [Content rules & legal](/docs/sites/content-and-legal)
+- [Custom Commands flows for your website](/docs/custom-commands/scnx-sites) - react to form answers with a bot flow

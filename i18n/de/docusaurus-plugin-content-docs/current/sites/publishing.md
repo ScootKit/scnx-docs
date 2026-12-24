@@ -16,13 +16,13 @@ SCNX Sites befindet sich in der aktiven Beta-Phase, und wir ändern dabei laufen
 
 Deine Website hat zwei Zustände: den **Entwurf**, den du bearbeitest, und die **Live**-Version, die Besucher sehen. Diese Seite erklärt, wie aus dem einen das andere wird und welche Teile deiner Website sich sofort ändern, wenn du sie anpasst.
 
-## Entwurf vs. veröffentlicht {#draft-vs-published}
+## Was ist der Unterschied zwischen Entwurf und veröffentlicht? {#draft-vs-published}
 
 Alles, was du im Editor, auf den Seiten **Seiten** und **Navigation** und in einigen Karten der **Einstellungen** änderst, landet in deinem **Entwurf**. Der Entwurf ist privat: Nur Leute mit Zugriff auf die Website sehen ihn. Besucher sehen weiter die zuletzt veröffentlichte Version.
 
 Bis du zum ersten Mal veröffentlichst, ist deine Website ein Entwurf und gar nicht öffentlich. Unter ihrer Adresse ist noch nichts zu sehen, und die [Statistiken](/docs/sites/analytics) zählen noch keine Aufrufe.
 
-## Veröffentlichen {#publish}
+## Wie veröffentliche ich meine Website? {#publish}
 
 ![Das Veröffentlichen-Popover mit den geänderten Seiten und Einstellungen](@site/docs/assets/sites/de/publish-popover.png)
 
@@ -78,12 +78,12 @@ Manche Dinge sind aber bewusst **live**. Sie erreichen Besucher, sobald du sie s
 | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | Seiten, Blöcke und ihr Text                                                          | [Blog-Beiträge](/docs/sites/blog) (jeder Beitrag geht live, wenn du den Beitrag selbst veröffentlichst oder zu seinem geplanten Zeitpunkt) |
 | Der **Formular**-Block auf einer Seite, inklusive Button, Button-Stil und Danke-Text | Autoren, Kategorien, Tags und Anzeige-Einstellungen deines Blogs auf der Seite **Blog**                                                    |
-| Design und Theme, auch Button-Farbe, Button-Schrift, Button-Form und Linkfarbe       | [Formulare](/docs/sites/forms) und ihre Antworten, **Bot-Schutz** und **Rechtliche Angaben**                                               |
-| Das Navigationsmenü und der Footer                                                   | [Events](/docs/sites/events)                                                                                                               |
+| Design, Theme und Effekte, auch Button-Farbe, Button-Schrift, Button-Form und Linkfarbe             | [Formulare](/docs/sites/forms) und ihre Antworten, **Bot-Schutz** und **Rechtliche Angaben**                |
+| Das Navigationsmenü und sein Layout, Footer und Footer-Text                                          | [Events](/docs/sites/events)                                                                                |
 | [Seitenlayout](/docs/sites/small-features#link-in-bio)-Einstellungen                 | [Weiterleitungen](/docs/sites/small-features#redirects)                                                                                    |
 | Website-Name, Beschreibung, Sprache und Favicon                                      | [Die Ankündigungsleiste](/docs/sites/small-features#announcement-bar)                                                                      |
 | Titel, Beschreibung und Bild beim Teilen                                             | [Wartungsmodus](#maintenance)                                                                                                              |
-|                                                                                      | Der Schalter für das [erzeugte Vorschaubild](/docs/sites/settings#sharing)                                                                 |
+| [Integrationen](/docs/sites/embeds-and-integrations#site-integrations) und **Besucher vor dem Laden von Drittanbieter-Inhalten fragen** | Der Schalter für das [erzeugte Vorschaubild](/docs/sites/settings#sharing)                                  |
 |                                                                                      | Deine [Adress-Endung und eigenen Domains](/docs/sites/custom-domains)                                                                      |
 |                                                                                      | Das "Diese Website läuft auf SCNX"-[Zeile](/docs/sites/settings#branding), das sich nach dem Tarif deines Servers richtet                  |
 
@@ -103,13 +103,13 @@ Um den Entwurf mit einem Teammitglied zu teilen, öffne das Veröffentlichen-Pop
 
 Ist ein Vorschau-Link irgendwo gelandet, wo er nicht hingehört, klick im Veröffentlichen-Popover auf **Link zurücksetzen**. Damit entsteht ein neuer Vorschau-Link, und alle vorher geteilten Links funktionieren nicht mehr. Zum Zurücksetzen brauchst du Admin-Zugriff.
 
-## Versionsverlauf und Zurücksetzen {#versions}
+## Kann ich zu einer früheren Version zurück? {#versions}
 
 Jedes Mal, wenn du veröffentlichst, wird diese Version aufbewahrt. Öffne das Veröffentlichen-Popover und klapp **Versionsverlauf** auf, um deine veröffentlichten Versionen nach Datum zu sehen. Die aktuelle Live-Version ist als **Live** markiert. Wer nur ansehen darf, sieht statt **Veröffentlichen** einen Button **Versionsverlauf** und kann sich den Verlauf so ebenfalls ansehen.
 
 Hat eine Veröffentlichung ein Problem gebracht, klick bei einer früheren Version auf **Zurücksetzen** und bestätige. Diese Version ist dann sofort wieder deine Live-Website. Zum Zurücksetzen brauchst du Admin-Zugriff.
 
-Das Zurücksetzen ändert nur, was Besucher sehen. Dein Entwurf bleibt, wie er ist, deine nächste Veröffentlichung macht also wieder den Entwurf live. Deine letzten zehn Versionen werden aufbewahrt, sodass du immer einen Weg zurück zu einem funktionierenden Stand hast.
+Das Zurücksetzen ändert nur, was Besucher sehen. Dein Entwurf bleibt, wie er ist, deine nächste Veröffentlichung macht also wieder den Entwurf live. Gelöschte Seiten werden also nicht in den Entwurf zurückgeholt. Deine letzten zehn Versionen werden aufbewahrt, sodass du immer einen Weg zurück zu einem funktionierenden Stand hast.
 
 ## Wartungsmodus {#maintenance}
 
@@ -135,3 +135,17 @@ Schalte ihn aus und speichere erneut, um deine Website genau so zurückzubringen
 Das findest du ganz unten auf der Seite **Einstellungen**, in der Karte **Gefahrenzone**. Zum Löschen einer Website brauchst du Admin-Zugriff.
 
 Klick auf **Website löschen** und gib zur Bestätigung die Adresse deiner Website ein. Das Löschen ist endgültig und entfernt alles: alle deine Seiten, eigenen Domains und veröffentlichten Versionen, deine Weiterleitungen, deine Blog-Beiträge, deine Besuchsstatistik und jedes Formular samt aller Antworten, die man dir geschickt hat. Nichts davon lässt sich wiederherstellen.
+
+## Probleme lösen {#troubleshooting}
+
+**Besucher sehen meine Änderung nicht.**
+Sieh in die [Tabelle oben](#snapshot). Die meisten Änderungen brauchen eine Veröffentlichung. Öffne das Veröffentlichen-Popover und klick auf **Veröffentlichen**.
+
+**Auf dem Button steht „Veröffentlicht“, ich hatte aber Änderungen erwartet.**
+Das Popover listet, was sich geändert hat. Fehlt deine Änderung, sieh auf das Speicher-Abzeichen im Editor: Vielleicht ist sie noch nicht gespeichert.
+
+**Das Veröffentlichen ist blockiert.**
+Fülle Blöcke mit fehlenden Angaben aus oder korrigiere einen rechtlichen Link, der auf eine Seite von ScootKit oder SCNX zeigt.
+
+**Ich will eine Veröffentlichung rückgängig machen.**
+Setz unter [Versionsverlauf](#versions) auf eine frühere Version zurück. Dafür brauchst du Admin-Zugriff.

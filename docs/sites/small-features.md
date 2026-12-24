@@ -16,7 +16,7 @@ SCNX Sites is in active beta, and we're changing a lot of things as we go. We'll
 
 This page covers a few smaller features of your site: the announcement bar, redirects and the compact link-in-bio layout. The **Settings** and **Analytics** pages of the Sites menu have their own pages here: [Settings](/docs/sites/settings) and [Analytics](/docs/sites/analytics).
 
-## Announcement bar {#announcement-bar}
+## How do I add an announcement bar? {#announcement-bar}
 
 The announcement bar is a thin strip above your navigation for one short message, on every page. It is great for a limited-time event, a heads-up or a link to something new.
 
@@ -45,7 +45,7 @@ Visitors can dismiss the bar, and it stays dismissed for them until you change t
 The announcement bar goes live on its own. You do **not** have to publish your site again to change or remove it. Clearing the text of every message removes the bar completely. While [maintenance mode](/docs/sites/publishing#maintenance) is on, visitors only see your maintenance notice, so the bar is not shown there. Pages that hide their navigation and footer (see [link-in-bio](#link-in-bio)) do not show it either.
 :::
 
-## Redirects {#redirects}
+## How do I redirect an old address? {#redirects}
 
 Redirects send an old address on your site to a new one. They are useful when you replace a page, or when you want a short, memorable path like `/discord` that jumps somewhere else.
 
@@ -90,9 +90,9 @@ You cannot create a page called `embeds`, or a redirect from `/embeds` or `/embe
 
 Redirects work right away. You do **not** have to publish your site again for them. They do not run while [maintenance mode](/docs/sites/publishing#maintenance) is on.
 
-When you change a page's address on the **Pages** screen, you can also let us add a redirect from the old address. That redirect starts working with your next [publish](/docs/sites/publishing#publish), together with the new address. See [Changing an address](/docs/sites/editor#change-address).
+When you change a page's address on the **Pages** screen, you can also let us add a redirect from the old address. That redirect starts working with your next [publish](/docs/sites/publishing#publish), together with the new address. See [Changing an address](/docs/sites/pages-and-navigation#change-address).
 
-## Link-in-bio (compact layout) {#link-in-bio}
+## How do I make a link-in-bio page? {#link-in-bio}
 
 For a creator-style "link in bio" page, any page can switch to a **compact** layout: a narrow, centred column, the kind of page you would link from a social media bio.
 
@@ -104,3 +104,23 @@ Open **Pages** in the Sites menu, find the page and open its **Settings** by cli
 The two settings are independent: a compact page can keep its navigation, and a standard page can drop it. The **Link in bio** starter template uses this layout out of the box, with a short intro, your links and what you make.
 
 Layout settings belong to the page, so unlike the announcement bar and redirects, they reach visitors with your next [publish](/docs/sites/publishing).
+
+## Troubleshooting {#troubleshooting}
+
+**The announcement bar doesn't show.**
+Check that **Show the announcement bar** is on and the message has text. It doesn't show during maintenance mode or on pages that hide navigation and footer. A visitor who dismissed it sees it again once you change the text.
+
+**"One of your pages already uses this address." or "There's already a redirect for this path."**
+A page or another redirect has that path. Use a different path, or delete the page or redirect.
+
+**"Your home page can't be redirected." or "... are used by your site and can't be redirected."**
+The home page, `/blog`, `/search`, `/embeds`, `/sitemap.xml` and `/robots.txt` belong to your site.
+
+**"The path must start with / and can only contain lowercase letters, numbers, dashes, dots and slashes."**
+Enter only the path, such as `/old-rules`, not the full web address.
+
+**"A redirect can't point at itself."**
+**From** and **To** are the same. Change the target.
+
+**"Our safety check rejected this target. Please use a different link."**
+Pick another target link.

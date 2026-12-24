@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 title: The editor workspace
-description: A tour of the SCNX Sites editor - pages, navigation, blocks, inline text editing, click to style, themes, autosave, undo/redo, preview and publishing.
+description: "How to build pages in the SCNX Sites website editor: add blocks, edit text, change theme and colors, add footer links, preview and publish."
 ---
 
 # The editor workspace
@@ -14,11 +14,26 @@ description: A tour of the SCNX Sites editor - pages, navigation, blocks, inline
 SCNX Sites is in active beta, and we're changing a lot of things as we go. We'll be reworking this documentation once the current beta cycle wraps up, so some details on this page may be outdated in the meantime.
 :::
 
-The editor is a full-screen workspace where you build the content of your pages, style your site and publish it. Open it with **Open editor** on the Sites overview, or with **Editor** in the Sites section of your server's sidebar.
+The editor is where you build the pages of your website and style it. Open it with **Open editor** on the Sites overview, or with **Editor** in the Sites section of your server's sidebar.
 
-A few things live next to the editor, as their own entries in the sidebar: **Pages** for managing your pages, **Navigation** for your menu, plus Blog, Forms, Domains, Settings and Analytics. This page covers the editor, the [Pages](#pages) screen and the [Navigation](#navigation) screen. See [Your Sites section](/docs/sites/intro#workspace) for the full list.
+## What can you do in the editor? {#what-you-can-do}
 
-## The layout {#layout}
+| You want to                                       | Read                                                  |
+| ------------------------------------------------- | ----------------------------------------------------- |
+| Find your way around                              | [Editor layout](#layout)                              |
+| Add, remove or rearrange parts of a page          | [Blocks](#blocks), [Moving blocks](#moving-blocks)    |
+| Look up what a block does                         | [Block catalog](#block-catalog)                       |
+| Change text                                       | [Inline text editing](#inline-editing)                |
+| Change colors, fonts and buttons                  | [Design and theme](#design), [Click to style](#click-to-style) |
+| Add movement and hover effects                    | [Effects](#effects)                                   |
+| Link a button or menu item to a part of a page    | [Linking to a section](#section-links)                |
+| Add social links, a footer line or a banner       | [Footer & bar](#footer-and-bar)                       |
+| Check and go live                                 | [Preview](#preview), [Publish](#publish)              |
+| Fix something that looks wrong                    | [Troubleshooting](#troubleshooting)                   |
+
+Pages and the menu have their own screens, see [Pages and navigation menu](/docs/sites/pages-and-navigation). Videos, maps, calendars and other services are covered in [Videos, maps and other services](/docs/sites/embeds-and-integrations).
+
+## How is the editor laid out? {#layout}
 
 ![The editor workspace with the structure list, the canvas and the block options](@site/docs/assets/sites/en/editor-workspace.png)
 
@@ -31,116 +46,70 @@ The workspace has a few regions:
 
 On smaller screens the structure list and the block options open as drawers, so the canvas keeps most of the space.
 
-## The page switcher {#page-switcher}
+## How do I switch between pages? {#page-switcher}
 
 The page switcher in the top bar shows your site's address and the page you are editing. Click it to see every page with its address and jump to another one.
 
-To add a page from here, click **New page** at the bottom of the list, enter a title and an address, and click **Create page**. The address uses lowercase letters, numbers and hyphens, and a `/` nests it, for example `staff/simon` (see [nested addresses](#nested-addresses)). You can change the address later in the page settings on the [Pages](#pages) screen. The first part of an address can't be `blog`, `search`, `embeds`, `api` or `cdn-cgi`, because your site uses those itself. `embeds` is for [connected embeds](/docs/sites/small-features#embed-links).
+To add a page from here, click **New page** at the bottom of the list, enter a title and an address, and click **Create page**. The address uses lowercase letters, numbers and hyphens, and a `/` nests it, for example `staff/simon` (see [nested addresses](/docs/sites/pages-and-navigation#nested-addresses)). You can change the address later in the page settings on the [Pages screen](/docs/sites/pages-and-navigation#change-address). The first part of an address can't be `blog`, `search`, `embeds`, `api` or `cdn-cgi`, because your site uses those itself. `embeds` is for [connected embeds](/docs/sites/small-features#embed-links).
 
 Once you have a published blog post, or your menu links to your blog, the switcher also lists **Blog**. It shows how your blog looks with your current design. You can't edit anything there; posts are written on the Blog screen. See [Blog & announcements](/docs/sites/blog).
 
-## Pages {#pages}
+## Where do I manage pages? {#pages}
 
-Open **Pages** in the sidebar (or from the editor's top bar) to see every page of your site. Each row shows the page title and address, its layout, and badges like **Home** for your home page and **Nav hidden** for a page without navigation and footer.
-
-![The Pages screen listing every page with its address and layout](@site/docs/assets/sites/en/pages-list.png)
-
-From here you can:
-
-- **Add page** - a dialog with a title and an address. It also helps with [nested addresses](#nested-addresses).
-- **Open in editor** - jump straight into the editor on that page.
-- **Rename** - change the page title. The address stays the same.
-- **Settings** - open the page settings to change the page's **Address** (see [Changing an address](#change-address)).
-- **Page layout** - set the **Content width** to **Standard** or **Compact** (a narrow, centred column), and turn on **Hide navigation and footer** to remove the navigation bar, the footer and the announcement bar on that page only. The two settings are independent. This is how you build a [link-in-bio page](/docs/sites/small-features#link-in-bio).
-- **Delete page** - remove a page and its content. Your home page can't be deleted.
-
-Your home page is always the page at `/`, the one visitors see when they open your site's address. You can't make a different page the home page. To change what visitors land on, edit the content of that page.
-
-Drag a page by its handle to change the order, or click **Reorder** above the list to get move buttons on every page (see [Reorder mode](#reorder-mode)). The order on this screen is the order your pages appear in your sitemap. It does not change your menu: you build that on the [Navigation](#navigation) screen.
-
-You can change a page's address later, see [Changing an address](#change-address) below.
-
-Page changes, including the layout settings, reach visitors with your next publish.
+Open **Pages** in the sidebar or the editor's top bar to add, order, sort and delete pages, and to set a page's layout. See [Pages and navigation menu](/docs/sites/pages-and-navigation#pages).
 
 ### Changing an address {#change-address}
 
-Open **Settings** on a page in the Pages screen and click **Change address**. Type the new address and confirm. Your home page always stays at `/`, so its address can't be changed.
-
-- **Redirect.** If the page is already published, you are asked whether to add a redirect from the old address, so old links and bookmarks keep working. Without a redirect, the old address stops working after your next publish.
-- **Menu and footer.** Links to the old address in your navigation and footer are updated for you.
-- **Links in your content.** Links inside your pages and posts are not changed. The dialog lists the ones it finds, so you can open them and fix them.
-- **Going live.** The new address takes effect when you publish.
+Change it under **Settings** on the page, with an optional redirect from the old address. See [Can I change a page's address?](/docs/sites/pages-and-navigation#change-address).
 
 ### Nested addresses {#nested-addresses}
 
-A page address can contain `/` to nest pages, for example `/staff/simon` or `/partner/acme/docs`. You can leave out the first slash when you type it. Each part uses lowercase letters, numbers and hyphens, and starts and ends with a letter or number.
-
-- **No parent page needed.** `/staff/simon` works without a page at `/staff`. That address only exists if you create that page too.
-- **Suggestions.** On the Pages screen, the **Add page** dialog suggests the prefixes your existing pages already use, like `staff/`. If a folder matches the prefix, it suggests that folder too. A folder only sorts your pages on this screen and visitors never see it, so folders never change an address. The quick **New page** form in the editor has no suggestions.
-- **Reserved first parts.** An address can't start with `blog`, `search`, `embeds`, `api` or `cdn-cgi`. That includes nested ones like `blog/news`.
-- **Subpages are separate pages.** Changing the address of a parent page does not change the addresses of the pages below it. Each one keeps its own address until you change it.
+Use `/` to put a page under another address, for example `staff/simon`. See [Nested addresses](/docs/sites/pages-and-navigation#nested-addresses).
 
 ### Pages missing from your menu {#orphan-pages}
 
-A page that no menu item points to is easy to lose, because visitors can't click their way to it. The Pages screen marks those pages with a small broken-link icon ("No navigation item points here."). When there are any, a note above the list counts them, with an **Add them to your menu** link to the Navigation screen.
+The Pages screen marks pages that no menu item points to. See [the broken-link icon](/docs/sites/pages-and-navigation#orphan-pages).
 
-This is only a hint, never an error. It only checks your menu. A page you link to from a button somewhere else still gets the icon, and that is fine if it is on purpose.
+## Where do I build the menu? {#navigation}
 
-## Navigation {#navigation}
-
-Open **Navigation** in the sidebar (or from the editor's top bar) to build the menu at the top of your site. You need edit access for this screen.
-
-![The navigation builder with a Community group that holds three pages](@site/docs/assets/sites/en/navigation.png)
+Open **Navigation** in the sidebar or the editor's top bar. See [How do I build my website's menu?](/docs/sites/pages-and-navigation#navigation).
 
 ### Logo {#navigation-logo}
 
-**Logo** sets what sits on the left of your navigation bar: **Logo text**, a **Logo image** from your server's image library, or both. Once you have set a logo image, **Logo size** makes it **Small**, **Medium (default)** or **Large**. You can also click the logo in the editor's preview to change the size.
-
-**Header colors** gives your header its own background and text color. The rest of the page keeps your design's colors. A color you leave on **Default** follows the design.
+Set logo text, a logo image and header colors on the Navigation screen, see [Logo](/docs/sites/pages-and-navigation#navigation-logo).
 
 ### Menu items {#navigation-items}
 
-Under **Menu items** you add three kinds of items:
-
-- **Add page link** - links to one of your pages. Pick the page from the list. Under **Built-in pages** you will also find **Blog**, which links to your blog.
-- **Add external link** - links to any other website. Enter a full web address like `https://example.com`. `mailto:` and `tel:` links work too. External links open in a new tab.
-- **Add group** - a container that holds a few page links or external links. On a computer a group shows as a dropdown menu, and in the mobile menu it expands in place. A group does not link anywhere itself.
-
-Every item needs menu text. The order on this screen is the order visitors see. Use the arrows to move an item up or down, and the indent buttons to move an item into the group above it or back out again. Groups can't hold other groups, and there is a limit on how many items fit at the top level and in each group. The screen tells you when you reach it.
-
-Removing a group also removes the items inside it. Your pages are not deleted, only the menu entries.
+Page links, external links and groups, see [Menu items](/docs/sites/pages-and-navigation#navigation-items).
 
 ### Call to action button {#navigation-cta}
 
-**Call to action** adds an optional button at the end of your navigation, for example "Join our Discord". It needs both **Button text** and a **Button link**. Without either one it is not saved.
-
-You can style it with **Button style** (**Primary**, **Secondary** or **Outline**), an icon with its **Icon position** and **Icon color**, and its own **Button color** and **Button font**. Your choices are kept even while the button has no text or link yet. See [Buttons](#buttons).
+An optional button at the end of the menu, see [Call to action button](/docs/sites/pages-and-navigation#navigation-cta).
 
 ### Saving and going live {#navigation-save}
 
-Click **Save navigation** to save your menu. If something has to be fixed first, a **Fix these before saving** list tells you what, for example an item without menu text or a group that is over the limit. A **Worth a look** list shows things that won't stop you from saving but are probably mistakes:
+Click **Save navigation**, then publish. See [Saving and going live](/docs/sites/pages-and-navigation#navigation-save).
 
-- a group with nothing in it (it does not show up on your site),
-- an item that points at a page that no longer exists,
-- an external link that starts with a slash. That points at your own site, so use a page link instead,
-- a link type your site can't open. Those items are left off your menu.
-
-Saving updates your draft. Visitors see the new menu after your next publish.
-
-## Blocks {#blocks}
+## How do I add content to a page? {#blocks}
 
 Pages are built from **blocks**. To add one, click a **+** in the structure list (or **Add block** on an empty page), or hover between two blocks on the canvas and click the **Insert block** bar that appears. Both open the block picker at that spot.
 
 ![The block picker with search, categories and block previews](@site/docs/assets/sites/en/block-picker.png)
 
-The picker has two tabs:
+The chips at the top of the picker narrow the list:
 
-- **Blocks** - individual blocks, grouped into **Layout**, **Content** and **Discord**. Blocks you used recently show up under **Recently used**. The search field is ready as soon as the picker opens: type part of a name, use the arrow keys to browse, and press **Enter** to insert. **Esc** closes it.
-- **Sections** - ready-made combinations of several blocks, inserted in one go. See [Sections](#sections) below.
+- **All** - every block. Blocks you used recently show up under **Recently used**.
+- **Layout**, **Content**, **Discord** - one group of blocks each.
+- **Integrations** - videos, calendars, maps, forms and other services, see [Videos, maps and other services](/docs/sites/embeds-and-integrations).
+- **Sections** - ready-made combinations of several blocks, see [Sections](#sections) below.
+
+The search field is ready as soon as the picker opens: type part of a name, use the arrow keys to browse, and press **Enter** to insert. **Esc** closes it.
 
 Select a block on the canvas or in the structure list to see its options in the right panel. **Duplicate** makes a copy right below it, and **Delete block** removes it after asking you to confirm.
 
 A block that is missing required information is marked **Needs info**, and a block that is empty and would show nothing on your site is flagged in the structure list.
+
+In the structure list you can also **Rename block** to tell similar blocks apart. Enter saves, Esc cancels, and an empty name brings back the default. Visitors don't see block names.
 
 ### Sections {#sections}
 
@@ -157,7 +126,7 @@ Sections give you a whole part of a page at once. Every line a section adds is p
 | Getting started        | Onboarding split across three tabs instead of one wall of text. |
 | Closing call to action | How a page ends: a divider, one clear ask, one button.          |
 
-### The block catalog {#block-catalog}
+### Which blocks are there? {#block-catalog}
 
 The **Options** column lists the settings you find in the right panel when the block is selected. Titles, labels and other text are edited on the page itself, so they are not listed here. Most blocks also have a **Section style** group at the bottom of the panel, see [Section style](#section-style).
 
@@ -165,12 +134,12 @@ The **Options** column lists the settings you find in the right panel when the b
 
 | Block          | What it does                                                                   | Options                                                                                                                                                                                                             |
 | -------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Hero           | Big banner with a title and subtitle at the top of a page.                     | **Banner image**, **Show server icon** (your Discord server's icon above the title), **Alignment** (left, center, right), **Background**, optional **Buttons**                                                      |
+| Hero | Big banner with a title and subtitle at the top of a page. | **Banner image**, **Image size** (**Small**, **Medium**, **Large**, with a banner), **Show server icon** (your Discord server's icon above the title), **Alignment**, **Background**, optional **Buttons** |
 | Section header | A heading to introduce a new section.                                          | **Alignment** (left, center, right)                                                                                                                                                                                 |
-| Columns        | Place blocks side by side in multiple columns. Columns stack on small screens. | **Gap** between the columns: **Small**, **Medium** or **Large**                                                                                                                                                     |
+| Columns | Place blocks side by side. Columns stack on small screens. | **Gap** (**Small**, **Medium**, **Large**), **Same height**, the number of columns and **Column widths**, see [Column widths](#column-widths) |
 | Spacer         | Add vertical empty space between blocks.                                       | **Height (px)**, 32 by default                                                                                                                                                                                      |
 | Divider        | A horizontal line to separate content.                                         | **Style** (**Solid**, **Dashed**, **Dotted**) and **Color** (**Primary**, **Secondary**, **Accent**, **Border**, **Muted**)                                                                                         |
-| Card grid      | A grid of cards with images, titles and links.                                 | **Columns**, and per card an **Image**, a **Link URL**, a **Card color** and optional **Buttons**, see [Buttons](#buttons)                                                                                          |
+| Card grid | A grid of cards with images, titles and links. | **Columns**, **Image shape**, **Image fit** (**Fill and crop** or **Show the whole image**), **Image style**, card border color and width, **Corner radius**, and per card an **Image**, a **Link URL**, a **Card color** and optional **Buttons** |
 | Tabs           | Group content into switchable tabs. Each tab can hold blocks.                  | **Blocks in this tab**, see [Blocks inside tabs and accordion items](#blocks-in-tabs)                                                                                                                               |
 | Accordion      | Expandable sections. Each item can hold blocks.                                | **Allow several open at once** lets more than one section be open at a time. When it is off, opening one closes the others. **Blocks in this item**, see [Blocks inside tabs and accordion items](#blocks-in-tabs). |
 
@@ -179,23 +148,24 @@ The **Options** column lists the settings you find in the right panel when the b
 | Block                                   | What it does                                       | Options                                                                                                                                                |
 | --------------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Text                                    | A rich text block written in Markdown.             | **Background**                                                                                                                                         |
-| Image                                   | A single image with an optional caption and link.  | **Alt text** (describes the image for screen readers), **Link URL**, **Width** (Small, Medium, Large, Full width)                                      |
-| Image gallery                           | Show several images in a grid.                     | **Columns**, and per image the **Image** and its **Alt text**                                                                                          |
-| [Video](#video)                         | Embed a YouTube or Twitch video.                   | **URL**, see [Video](#video) below                                                                                                                     |
+| Image | A single image with an optional caption and link. | **Alt text** (describes the image for screen readers), **Caption**, **Link URL**, **Width**, **Shape** |
+| Image gallery | Show several images in a grid. | **Columns**, **Image style**, and per image the **Image**, **Alt text** and **Caption** |
+| [Embed](/docs/sites/embeds-and-integrations#embed-block) | A video, map, calendar, form or newsletter from another website. | **URL**, **Title**, **Aspect ratio** (**Default**, 16:9, 4:3, 1:1, **Fixed height**) |
+| [Custom HTML](/docs/sites/embeds-and-integrations#custom-html) | A finished HTML page, such as a newsletter archive. Scripts and forms don't run. | **HTML**, **Title**, **Height (px)**, **Background color** |
 | Quote                                   | Highlight a quote with an optional author.         | **Avatar**, a picture shown next to the author                                                                                                         |
 | Call to action                          | A prompt with buttons to drive an action.          | **Buttons**, each with a **Link URL**, a **Style** (**Primary**, **Secondary**, **Outline**) and its own look, see [Buttons](#buttons), **Background** |
 | Icon grid                               | A grid of icons with short labels.                 | **Columns**, and per item an **Icon** or an **Image** (see [Icon picker](#icon-picker))                                                                |
 | Countdown                               | A live countdown to a date and time.               | **Target date**, **Message when time's up** (shown once the countdown is over)                                                                         |
-| [Form](/docs/sites/forms)               | An application or contact form people can fill in. | **Form** (which form to show), **Thank-you message**                                                                                                   |
+| [Form](/docs/sites/forms) | An application or contact form people can fill in. | **Form** (which form to show), **Thank-you message**, the submit button's text, style, color and font |
 | [Latest posts](/docs/sites/blog)        | Cards linking to your newest blog posts.           | **How many posts**, 3 by default                                                                                                                       |
-| [Events](/docs/sites/events)            | Upcoming Discord events from your server.          | **How many events**, 3 by default, and **Countdown to the next event**                                                                                 |
+| [Events](/docs/sites/events) | Upcoming Discord events from your server. Paused for new blocks during the beta. | **How many events**, 3 by default, and **Countdown to the next event** |
 | [Table of contents](#table-of-contents) | A list of links to the headings on this page.      | **Title**, **Levels to list**, **Numbered**, **Include rules**                                                                                         |
 
 **Discord**
 
 | Block                       | What it does                                        | Options                                                                                                                                                  |
 | --------------------------- | --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Join button](#join-button) | A button that invites visitors to your Discord.     | **Style** and **Size**, see [Join button](#join-button) below                                                                                            |
+| [Join button](#join-button) | A button that invites visitors to your Discord. | **Style**, **Size**, **Button color**, **Button font**, **Show member count**, see [Join button](#join-button) |
 | Links                       | A list or grid of links.                            | **Layout** (**List** or **Grid**), **Show icons**, and per link a **Link URL** and an optional **Icon** image                                            |
 | About                       | A rich text block about your community.             | None, everything is edited on the page                                                                                                                   |
 | Staff team                  | Introduce your team members, with optional buttons. | **Layout** (**Default** or **Compact**, which fits more people in a row), and an **Avatar** and optional **Buttons** per member, see [Buttons](#buttons) |
@@ -208,29 +178,15 @@ The **Options** column lists the settings you find in the right panel when the b
 Image fields (banners, covers, gallery pictures, avatars) use your server's existing image library, the same one your bot uses. An image link from anywhere else is rejected when you save, and the editor warns you about it first. Pick an image from the library instead.
 :::
 
+### Column widths {#column-widths}
+
+Select a **Columns** block and use **Column widths**: pick a layout, or drag a divider between two columns (with the keyboard, focus a divider and use the arrow keys). **Reset to equal** makes them the same again. If you change the number of columns, the widths go back to equal.
+
 ### Video {#video}
 
-The **Video** block plays a YouTube or Twitch video right on your page. It needs the video's **embed link**: a special address the video site gives you for showing a video on another website. The normal link from your browser's address bar does not work here.
+To show a video, add the [Embed block](/docs/sites/embeds-and-integrations#embed-block) and paste the normal link, for example `https://www.youtube.com/watch?v=...` or your Twitch channel link. The older **Video** block is no longer offered for new blocks.
 
-The **URL** field accepts these formats:
-
-| Video from                                 | What the link looks like                             |
-| ------------------------------------------ | ---------------------------------------------------- |
-| YouTube                                    | `https://www.youtube.com/embed/dQw4w9WgXcQ`          |
-| YouTube without cookies (privacy-enhanced) | `https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ` |
-| A Twitch channel                           | `https://player.twitch.tv/?channel=yourchannel`      |
-| A Twitch video (a past stream)             | `https://player.twitch.tv/?video=1234567890`         |
-
-A YouTube embed link can also carry YouTube's own extras after the video ID, for example `?start=30` to start 30 seconds in.
-
-Normal YouTube links like `https://www.youtube.com/watch?v=dQw4w9WgXcQ` or `https://youtu.be/dQw4w9WgXcQ` and normal Twitch links like `https://www.twitch.tv/yourchannel` are not accepted. If you paste one, the editor shows a warning under the field and the page is not saved until you replace it.
-
-To get the embed link:
-
-- **YouTube** - open the video, click **Share**, then **Embed**. In the code that appears, copy only the address inside `src="..."`. You can also build it yourself: take the video ID (the part after `watch?v=` or after `youtu.be/`) and put it after `https://www.youtube.com/embed/`.
-- **Twitch** - for a channel, put the channel name after `https://player.twitch.tv/?channel=`. For a past video, put the number from the video's address (`twitch.tv/videos/1234567890`) after `https://player.twitch.tv/?video=`.
-
-In the editor the block shows a placeholder instead of the real video. The video itself plays in the [preview](#preview) and on your live site.
+A **Video** block that is already on your page keeps working. Its **URL** field only accepts an embed address, such as `https://www.youtube.com/embed/...`, `https://www.youtube-nocookie.com/embed/...` or `https://player.twitch.tv/?channel=...`. A normal watch link shows a warning there, and the page isn't saved until you fix it. To switch over, add an Embed block and delete the old one.
 
 ### Join button {#join-button}
 
@@ -242,6 +198,8 @@ The button text is edited on the page. If you leave it empty, visitors see **Joi
 
 - **Style** - **Primary**, **Secondary** or **Outline**.
 - **Size** - **Small**, **Medium** or **Large**.
+- **Button color** and **Button font**, see [Buttons](#buttons).
+- **Show member count** - shows your server's member count with the button, when it is available.
 
 If no invite can be created, for example because the bot is offline, not on your server or not allowed to create invites, visitors see "Couldn't load the invite. Try again." under the button. Nothing else on the page is affected.
 
@@ -272,7 +230,7 @@ Each item in an **Icon grid** can show an icon. Click the **Icon** field to open
 
 Icons are not just for the Icon grid. Buttons in the Hero, Call to action, card and staff team blocks, link rows and the header button can show an icon too. For a button you can also pick whether the icon sits before or after the text. Use the picker the same way.
 
-## Moving blocks {#moving-blocks}
+## How do I reorder or move blocks? {#moving-blocks}
 
 There are several ways to change the order of your blocks:
 
@@ -282,6 +240,10 @@ There are several ways to change the order of your blocks:
 
 Each move is one step you can [undo](#undo-redo).
 
+### Moving a block to another page {#move-to-page}
+
+In the structure list, use **Move to another page** on a block. Pick the page and choose **Move** or **Copy**. The block is added at the end of that page. You need at least two pages, the block must have all required information, and the other page must have room for it.
+
 ### Reorder mode {#reorder-mode}
 
 Dragging is not for everyone. Click **Reorder** above a list to switch it into reorder mode. Every row then shows **Move up** and **Move down** buttons, and the button reads **Done reordering** until you click it again. In the Structure list the buttons move a block within its own list. To move a block into another column, tab or item, drag it. The same **Reorder** button is above your pages on the Pages screen, your footer links, your announcement messages and the lists inside a block's options.
@@ -290,7 +252,7 @@ Dragging is not for everyone. Click **Reorder** above a list to switch it into r
 
 To drag with the keyboard, focus the handle and press **Space**. Move with the arrow keys, then press **Space** to drop or **Esc** to cancel. A screen reader announces where the block lands.
 
-## Inline text editing {#inline-editing}
+## How do I change text? {#inline-editing}
 
 You edit text right on the page, not in a side panel. Click a title, a label or a paragraph in the preview and type. Press **Enter** to commit, **Esc** to cancel, or click away to save it.
 
@@ -310,7 +272,7 @@ If a text uses something the visual editor can't show yet, like a table, custom 
 
 Some blocks note "This block's text is edited directly on the page. Click it in the preview." That is the editor telling you where to click. A few texts only appear in a state the preview never shows, like a countdown's expired message or an image caption before the image is set. Those stay in the right panel.
 
-## Click to style {#click-to-style}
+## Can I style things directly on the page? {#click-to-style}
 
 You don't always need the side panel to style something. Select a block, then click the thing you want to change right on the page. A small style box opens next to it. Your change shows on the page as you make it, and a short **Saved** note confirms it. Press **Esc**, click somewhere else or click **Close** to put the box away. The box opens with the first option ready, so you can work with the keyboard too.
 
@@ -339,17 +301,31 @@ Everything in the box is also in the side panel or on the Navigation screen. The
 
 When you choose an icon color that is hard to see on what is behind it, you get a hint like "This icon color is hard to see on the button. Try a lighter or darker one." For an icon in an Icon grid it says "background" instead of "button". It is only advice. The color is saved either way.
 
-## Design and theme {#design}
+## How do I change colors and fonts? {#design}
 
 ![The Design panel with the theme presets next to the canvas](@site/docs/assets/sites/en/design-panel.png)
 
 Open **Design** in the left strip to change how your whole site looks. Under **Theme**, pick one of the preset themes as a starting point. Themes are grouped into Dark, Light, Gaming, Creative and Premium. Then open **Customize this theme** to fine-tune:
 
-- **Colors** - page background, surfaces, text, primary, secondary, accent, borders and dividers. Two optional link colors sit here as well: **Link color** and **Contents link color**.
+- **Colors** - page background, surfaces, elevated surface, text, muted text, accent text, primary, secondary, accent, borders and dividers. Two optional link colors sit here as well: **Link color** and **Contents link color**.
 - **Typography** - heading, body and monospace fonts.
 - **Shape & feel** - corner radius, spacing density, shadow style and the three button settings: **Button shape**, **Button color** and **Button font**.
 
 Every change re-skins the live canvas straight away, so you see the result as you go. Use **Reset to theme default** on any value to drop your change, or **Reset all customizations** to drop all of them at once. The panel saves on its own, and your design goes live with your next publish.
+
+### Can I add animations? {#effects}
+
+Yes. **Design** has an **Effects** section with a **Motion style**: **Off**, **Subtle** (sections fade in, buttons and cards lift slightly), **Lively** (sections rise in, buttons grow, cards glow) or **Custom**. Under **Fine-tune** you set each part yourself:
+
+| Setting              | Choices                                                            |
+| -------------------- | ------------------------------------------------------------------ |
+| **Sections appear**  | Just appear, Fade in, Rise and fade in, Slide in, Zoom in          |
+| **Speed**            | Fast, Normal, Slow                                                 |
+| **Buttons**          | No effect, Lift, Glow, Grow, Brighten                              |
+| **Cards**            | No effect, Lift, Glow, Zoom                                        |
+| **Page changes**     | None, Fade, Slide                                                  |
+
+The editor shows hover effects. Scroll effects and page changes show on your live site and in previews. Visitors who prefer less motion never see effects.
 
 ### Link colors {#link-colors}
 
@@ -380,6 +356,15 @@ The Hero, Text and Call to action blocks have a **Background** option at the top
 - **Pattern** - dots, grid, waves or diagonal lines in a color you pick.
 - **Animated** - a slowly moving gradient of the colors you pick.
 
+### Linking to a section {#section-links}
+
+A button or menu item can jump straight to a part of a page.
+
+1. Select the block you want to link to and enter a **Section link** name, for example `our-team`. The panel then shows the address of the block, such as `/about#our-team`.
+2. In a button or link field, pick the page or section from the list of places on your site. On the [Navigation](/docs/sites/pages-and-navigation#navigation-items) screen, pick the page and then the section.
+
+A block without a name of its own gets one from its heading. That name follows the heading until you publish and then stays the same. If two blocks on a page use the same name, the second one gets a slightly different one, and the panel tells you. Each tab of a **Tabs** block has its own link too: use **Copy link to this tab** in the block's options.
+
 ### Card style {#card-style}
 
 Six blocks show their entries as cards: **Staff team**, **Rules**, **Links**, **FAQ**, **Accordion** and **About**. Each has three options in the right panel that apply to every card in the block:
@@ -405,19 +390,21 @@ The side panel has the same options in a **Section style** group at the bottom, 
 
 Text color adjusts to a solid background only on a few blocks (headings, quotes and the Join button), so check that your text stays readable. Spacer, Divider, Image and Table of contents don't have Section style, and neither do blocks inside columns, tabs or accordion items in the panel.
 
-## Footer & bar {#footer-and-bar}
+## How do I change the footer and announcement bar? {#footer-and-bar}
 
 Open **Footer & bar** in the left strip for the parts every page shares:
 
 - **Footer** - **Social links** (pick a platform and paste the address) and extra **Footer links**, shown at the bottom of every page. The platforms you can pick are **Discord**, **Twitter**, **YouTube**, **Twitch**, **Instagram**, **TikTok**, **GitHub** and **Website**, and each shows as its icon. Only links that start with `https://` or `http://` show up on your site. Footer changes go live with your next publish.
+- **Footer text** - a line of plain text under your footer links, for example "© 2026 Your server. All rights reserved." Leave it empty to hide it.
 - **Footer colors** - give the footer its own **Background** and **Text** color. The rest of the page keeps your design's colors, and **Default** follows the design. If two colors are hard to read together, a note shows the contrast and recommends at least 4.5:1. You can still save. You can also click an empty part of the footer in the preview to change the colors there.
 - **Announcement bar** - a strip above your navigation for one short message. Unlike almost everything else, it goes live on its own, without publishing your site again. See [Announcement bar](/docs/sites/small-features#announcement-bar).
+- **Integrations** - a Trustpilot review widget, Plausible or Umami statistics and search engine verification, for the whole site. See [Services for your whole site](/docs/sites/embeds-and-integrations#site-integrations).
 
 Under your footer, every site also shows a small SCNX bar with a few fixed links. See [Branding](/docs/sites/intro#branding).
 
 The site name, search and sharing, legal information and the other site settings are on the **Settings** screen.
 
-## Viewport preview {#viewport}
+## How does my page look on a phone? {#viewport}
 
 Use the viewport toggle in the top bar to preview your page at **Desktop**, **Tablet** and **Mobile** widths. All blocks are built mobile-first, and columns collapse to a single column on small screens.
 
@@ -425,7 +412,7 @@ Use the viewport toggle in the top bar to preview your page at **Desktop**, **Ta
 If the live preview is unavailable, the editor drops into a fallback mode. You select a block from the list and edit everything, including its text, in the settings panel. Saving and publishing keep working the whole time.
 :::
 
-## Autosave {#autosave}
+## Do I need to save? {#autosave}
 
 There is no Save button. The editor saves the current page on its own a couple of seconds after you stop typing. The chip in the top bar tells you where things stand:
 
@@ -449,17 +436,17 @@ If someone saves the same page after you opened it, for example a teammate or yo
 
 If you close the box without choosing, saving stays paused. Click the chip and **Choose what to do** to get the question back. The [publish popover](#publish) also asks you to choose a version before you publish. Blog posts have the same protection.
 
-## Undo and redo {#undo-redo}
+## How do I undo a change? {#undo-redo}
 
 Use the undo and redo buttons in the top bar, or press **Ctrl+Z** to undo and **Ctrl+Shift+Z** (or **Ctrl+Y**) to redo. History covers the blocks and text of the current page and is cleared when you switch pages. Design and footer changes are not part of it. It only ever touches your draft, never your live site.
 
-## Preview {#preview}
+## How do I preview before publishing? {#preview}
 
 Click **Preview** to open your current draft in a new tab. Anything you have not saved yet is saved first, so the preview shows exactly what is on your screen. This lets you check a page before anything is published.
 
 To share the draft with a teammate, use **Copy preview link** in the [publish popover](#publish). Anyone with that link can see your draft. **Reset link** makes a new link and stops every link you shared before from working. Resetting needs admin access.
 
-## Publish and version history {#publish}
+## How do I publish? {#publish}
 
 When your draft is ready, click **Publish**. Opening it saves anything still pending first, then shows exactly what will go live: a list of the pages that changed since your last publish (marked **New**, **Changed** or **Removed**) and whether your site settings changed. A page can also show up as changed after a design or platform update, or when you move pages around, so a long list is normal. Click **Publish** in the popover to go live.
 
@@ -473,8 +460,38 @@ A few things to know:
 
 The same popover holds your **Version history**. Every publish is kept as a version (the last ten), and the one visitors see is marked **Live**. With admin access, you can **Roll back** to an earlier version to replace your live site with it. See [Publishing & going live](/docs/sites/publishing) for the full picture of drafts and what goes live when.
 
-## View-only mode {#view-only}
+## Why can't I edit anything? {#view-only}
 
 If you only have view access to the site, the editor opens in **View only** mode. You can browse every page and open every panel, but editing is switched off, and the Publish button is replaced by **Version history**, so you can still see what was published when. To make changes you need edit access to the site. See [Who can edit a site](/docs/sites/intro#permissions).
 
 The editor is also view-only for everyone while SCNX has taken a site offline. A notice at the top explains what happened.
+
+## Troubleshooting {#troubleshooting}
+
+**My change isn't on the live website.**
+The editor saves a draft. Click **Publish**. Only the [announcement bar](/docs/sites/small-features#announcement-bar) goes live on its own.
+
+**The chip in the top bar says "Needs attention".**
+Click it to see why: a block is missing required information, your text did not pass the automatic content review, or the server could not be reached. Fix the block or text, or click **Try again now**.
+
+**"Conflict" or a "Save conflict" box.**
+The page was changed somewhere else, see [Changed somewhere else](#save-conflict).
+
+**I can't find the Video or Events block.**
+For videos use the [Embed block](/docs/sites/embeds-and-integrations#embed-block). The Events block is [paused during the beta](/docs/sites/events).
+
+**Sections don't show up in the block picker.**
+Sections can only be added at the top level of a page, not inside a column, tab or accordion item.
+
+**I can't use my own image link.**
+Image fields only take images from your server's image library. Upload the image there and pick it.
+
+**The Join button shows "Couldn't load the invite. Try again."**
+Your bot is offline, not on your server or not allowed to create invites. See [Join button](#join-button).
+
+## What the editor can't do {#limitations}
+
+- You can't add your own scripts or CSS. For finished HTML without scripts, use the [Custom HTML block](/docs/sites/embeds-and-integrations#custom-html).
+- You can't upload your own fonts. Pick from the fonts in **Design**.
+- You can't upload videos. [Embed](/docs/sites/embeds-and-integrations#embed-block) them from a video site.
+- You can't schedule changes to a page. Only [blog posts](/docs/sites/blog) can be scheduled.

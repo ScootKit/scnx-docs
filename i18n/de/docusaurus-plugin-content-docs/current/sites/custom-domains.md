@@ -19,6 +19,8 @@ Jede SCNX-Website hat eine kostenlose Adresse, die auf `scnx.site` endet, etwa `
 
 Diese Seite führt durch die ganze Einrichtung. Es ist der kniffligste Teil von Sites, also geh Schritt für Schritt vor, dann klappt es.
 
+**Kurz gesagt:** Trag deine Domain auf der Seite **Domains** ein, lege bei deinem DNS-Anbieter einen CNAME- und einen TXT-Eintrag an, klick auf **Prüfen** und veröffentliche deine Website.
+
 ## Die Seite Domains {#domains-page}
 
 ![Die Seite Domains mit einer eigenen Domain, die auf ihre CNAME- und TXT-Einträge wartet](@site/docs/assets/sites/de/domains.png)
@@ -69,7 +71,7 @@ Verbinde eine Subdomain wie `www.example.com` oder `join.example.com`. Das funkt
 
 Eine Hauptdomain, auch Root- oder Apex-Domain genannt, ist das schlichte `example.com` ohne Zusatz davor. Dort erlaubt DNS keinen normalen CNAME-Eintrag, daher geht es nur bei DNS-Anbietern mit **CNAME-Flattening**. Aktuell unterstützen wir Hauptdomains **nur, wenn dein DNS bei Cloudflare gehostet wird**.
 
-- **Dein DNS liegt bei Cloudflare.** Füge `example.com` wie gewohnt im Dashboard hinzu. Lege bei Cloudflare einen **CNAME**-Eintrag mit **Name** `@` und **Ziel** `sites.scnx.app` an, stelle ihn auf **Nur DNS** (graue Wolke) und füge den TXT-Eintrag wie bei jeder anderen Domain hinzu. Cloudflare flacht den CNAME automatisch ab.
+- **Dein DNS liegt bei Cloudflare.** Bei einer Root-Domain nennt das Dashboard den Routing-Eintrag **ALIAS**. Füge `example.com` wie gewohnt im Dashboard hinzu. Lege bei Cloudflare einen **CNAME**-Eintrag mit **Name** `@` und **Ziel** `sites.scnx.app` an, stelle ihn auf **Nur DNS** (graue Wolke) und füge den TXT-Eintrag wie bei jeder anderen Domain hinzu. Cloudflare flacht den CNAME automatisch ab.
 - **Dein DNS liegt woanders.** Wenn du eine Hauptdomain hinzufügst, sagt dir das Dashboard, dass sie sich nicht direkt verbinden lässt, und bietet an, stattdessen `www.example.com` zu verbinden. Mach das und leite die Hauptdomain wie unten beschrieben darauf weiter. Du kannst auch dein DNS zu Cloudflare umziehen (kostenlos) und die Hauptdomain danach hinzufügen.
 
 ### example.com auf www weiterleiten {#redirect-to-www}
@@ -95,9 +97,9 @@ Teste danach `http://example.com` und `https://example.com`. Manche Anbieter lei
 3. Lass diese Seite offen und melde dich in einem zweiten Tab bei deinem **Domain-Anbieter** an (dort, wo du die Domain gekauft hast oder wo dein DNS verwaltet wird).
 4. Lege den **CNAME**-Eintrag und den **TXT**-Eintrag mit den Werten aus deinem Dashboard an. Siehe die Anbieter-Beispiele unten.
 5. Gib DNS etwas Zeit zum Aktualisieren, komm dann zurück ins Dashboard und klick auf **Prüfen**.
-6. Werden beide Einträge gefunden, wechselt die Domain auf **Aktiv** und deine Website wird darüber ausgeliefert. HTTPS wird automatisch eingerichtet. Du musst kein Zertifikat kaufen oder installieren.
+6. Werden beide Einträge gefunden, wechselt die Domain auf **Aktiv** und deine Website wird darüber ausgeliefert. HTTPS wird automatisch eingerichtet, sobald deine Website veröffentlicht ist. Du musst kein Zertifikat kaufen oder installieren.
 
-Deine Website muss veröffentlicht sein, damit eine eigene Domain sie zeigt. Hast du noch nicht veröffentlicht, kannst du die Domain trotzdem schon hinzufügen und prüfen. Besucher sehen deine Website dort, sobald du [veröffentlichst](/docs/sites/publishing).
+Deine Website muss veröffentlicht sein, damit eine eigene Domain sie zeigt. Hast du noch nicht veröffentlicht, kannst du die Domain trotzdem schon hinzufügen und prüfen. Besucher sehen deine Website dort, sobald du [veröffentlichst](/docs/sites/publishing). Bis dahin hat die Domain kein HTTPS-Zertifikat, dein Browser meldet also einen Verbindungs- oder Zertifikatsfehler.
 
 Wenn wir erkennen können, wo dein DNS gehostet wird, sagt dir das Dashboard das über den Einträgen und zeigt einen Button, der die DNS-Einstellungen dieses Anbieters öffnet. Bei manchen Anbietern steht außerdem ein kurzer Tipp dabei, zum Beispiel den Proxy bei Cloudflare auf **Nur DNS** zu stellen. Diese Hilfe ist optional. Erkennen wir den Anbieter nicht, siehst du einfach die zwei Einträge.
 
@@ -135,7 +137,17 @@ Hier sind drei gängige Anbieter als Beispiel, für die Domain `www.example.com`
 
 Jeder andere Anbieter (IONOS, Squarespace, OVH, Porkbun und so weiter) funktioniert genauso: Finde, wo du DNS-Einträge verwaltest, und lege einen CNAME und einen TXT mit den Werten aus deinem Dashboard an.
 
-## Prüfen {#verify}
+### Häufige DNS-Fehler {#dns-mistakes}
+
+| Fehler | Lösung |
+| --- | --- |
+| Der volle Name steht in einem Feld, das deine Domain selbst ergänzt, es entsteht `www.example.com.example.com` | Nur `www` und `_scnx-verify.www` eintragen |
+| Bei Cloudflare hat der CNAME die orange Proxy-Wolke | Auf **DNS only** (graue Wolke) stellen |
+| Es gibt schon einen A- oder anderen Eintrag mit demselben Namen, der CNAME lässt sich nicht speichern oder greift nicht | Den alten Eintrag für diesen Namen entfernen, wenn ihn nichts anderes braucht |
+| Der TXT-Wert ist gekürzt oder hat Zusatzzeichen | Den ganzen Wert mit dem Kopier-Button übernehmen, beginnend mit `scnx-site-verification=` |
+| Root-Domain `example.com` bei einem anderen Anbieter als Cloudflare | `www.example.com` verbinden und die [Root-Domain weiterleiten](#redirect-to-www) |
+
+## Wie prüfe ich meine Domain? {#verify}
 
 Nachdem du beide Einträge angelegt hast, klick neben deiner Domain auf **Prüfen**.
 
@@ -144,7 +156,7 @@ Nachdem du beide Einträge angelegt hast, klick neben deiner Domain auf **Prüfe
 
 DNS-Änderungen sind nicht sofort da. Meist wirken sie innerhalb weniger Minuten, können aber je nach Anbieter und TTL des Eintrags länger dauern, im langsamsten Fall etwa einen Tag. Geht ein erstes **Prüfen** nicht durch, warte kurz und versuch es erneut, statt die Einträge zu ändern. Solange die Werte mit dem übereinstimmen, was dein Dashboard zeigt, werden sie gefunden, sobald DNS aufgeholt hat.
 
-## Status einer Domain {#status}
+## Was bedeuten die Domain-Status? {#status}
 
 Jede Domain zeigt eines von drei Abzeichen:
 
@@ -155,6 +167,44 @@ Jede Domain zeigt eines von drei Abzeichen:
 | **Prüfungen schlagen fehl** | Die Domain ist aktiv, aber unsere letzte regelmäßige Prüfung konnte ihre Einträge nicht bestätigen. Vorerst liefert sie deine Website weiter aus.       |
 
 Bei einer aktiven Domain klickst du auf **DNS-Einträge anzeigen**, um die zwei Einträge wieder zu sehen.
+
+### Meldungen nach Prüfen oder Hinzufügen {#messages}
+
+**„Wir konnten bisher keinen der beiden DNS-Einträge finden. Neue Einträge brauchen manchmal etwas Zeit. Überprüfe unten beide und versuche es erneut.“**  
+Ursache: Noch ist keiner sichtbar.  
+Lösung: Beide prüfen, warten, erneut versuchen.
+
+**„Wir haben deinen TXT-Eintrag gefunden, aber nicht den CNAME-Eintrag. Überprüfe unten den CNAME-Eintrag und versuche es erneut.“**  
+Ursache: Der Routing-Eintrag fehlt oder stimmt nicht.  
+Lösung: CNAME auf `sites.scnx.app` setzen, bei Cloudflare **DNS only**.
+
+**„Deine Domain zeigt auf uns, aber wir konnten den TXT-Eintrag nicht finden, der belegt, dass sie dir gehört. Überprüfe unten den TXT-Eintrag und versuche es erneut.“**  
+Ursache: Der TXT-Eintrag fehlt oder stimmt nicht.  
+Lösung: Name beginnt mit `_scnx-verify.`, Wert vollständig.
+
+**„Wir haben deinen TXT-Eintrag gefunden, aber deine Domain zeigt noch nicht auf uns. Prüfe den ALIAS-Eintrag unten und versuche es erneut.“**  
+Ursache: Root-Domain ohne Routing-Eintrag.  
+Lösung: Eintrag auf `sites.scnx.app` anlegen.
+
+**„Diese Prüfung war nicht erfolgreich, deine Domain bleibt aber aktiv.“**  
+Ursache: Eine Prüfung ist einmal fehlgeschlagen.  
+Lösung: Einträge kontrollieren, erneut prüfen.
+
+**„Das sieht nicht nach einer gültigen Domain aus. Bitte überprüfe sie und versuche es erneut.“**  
+Ursache: Tippfehler, `https://` oder ein Pfad im Feld.  
+Lösung: Nur die Domain eingeben, etwa `www.example.com`.
+
+**„Diese Domain wird bereits verwendet.“**  
+Ursache: Sie ist schon mit einer Website verbunden.  
+Lösung: Dort zuerst entfernen.
+
+**„Diese Domain ist reserviert und kann nicht verwendet werden.“**  
+Ursache: Eine Domain, die wir selbst nutzen.  
+Lösung: Deine eigene Domain verwenden.
+
+**Die Domain lässt sich nicht direkt verbinden**  
+Ursache: Root-Domain außerhalb von Cloudflare.  
+Lösung: Das angebotene www verbinden und die Root-Domain weiterleiten.
 
 ## Wenn sie aktiv ist {#after}
 
@@ -179,25 +229,16 @@ Eine Domain zu entfernen geht auch, wenn dein Server den Sites-Zugang verloren h
 
 ## Embeds {#embeds}
 
-Die Karte **Embeds** ganz unten auf der Seite Domains verbindet deine eigenen Embeds mit deiner Website. Das sind die Link-Vorschauen, die du auf [deiner Embed-Seite](https://scnx.app/user/embeds) baust. Jedes verbundene Embed bekommt eine eigene Adresse auf deiner Website, die mit `/embeds/` beginnt, und Besucher sehen es im Design deiner Website. Die Adresse nutzt deine aktive eigene Domain, falls du eine hast, und sonst deine `scnx.site`-Adresse.
+Über die Karte **Embeds** unten auf der Seite Domains zeigst du deine eigenen Link-Vorschauen auf deiner Website, unter Adressen, die mit `/embeds/` beginnen. Dafür brauchst du die Berechtigung **Website bearbeiten & veröffentlichen**. Wie das funktioniert und was Besucher und Discord sehen, steht unter [Deine Embeds auf deiner Website zeigen](/docs/sites/small-features#embed-links).
 
 ![Die Karte Embeds auf der Seite Domains mit einem verbundenen Embed und dem Button Embed verbinden.](@site/docs/assets/sites/de/embeds-card.png)
-
-- Wähle unter **Embed zum Verbinden** ein Embed aus und klick auf **Embed verbinden**. Zum Entfernen klickst du auf **Trennen**. Unter der Adresse erscheint dann die Seite "Nicht gefunden".
-- Du kannst nur deine eigenen Embeds verbinden.
-- Verbinden und Trennen wirken sofort. Du musst deine Website dafür **nicht** neu veröffentlichen.
-- Ein Embed, das gelöscht oder entfernt wurde, ist als **Nicht verfügbar** markiert und zeigt nichts an, bis du es auf deiner Embed-Seite in Ordnung bringst.
-- Nutzt eine deiner Seiten oder Weiterleitungen schon `/embeds`, entferne sie, bevor du ein Embed verbindest.
-- Zum Verbinden von Embeds brauchst du die Berechtigung **Website bearbeiten & veröffentlichen**.
-
-Was Besucher und Discord sehen, steht unter [Deine Embeds auf deiner Website zeigen](/docs/sites/small-features#embed-links).
 
 ## Fehlerbehebung {#troubleshooting}
 
 - **Prüfen schlägt immer wieder fehl.** Prüf, dass beide Einträge existieren und ihre Werte genau mit deinem Dashboard übereinstimmen. Achte darauf, dass du nicht den vollen Namen in ein Feld getippt hast, das deine Domain selbst ergänzt. Bei Cloudflare achte darauf, dass der CNAME auf **DNS only** steht (graue Wolke). Warte dann ein paar Minuten und versuch es erneut.
 - **Nur der CNAME oder nur der TXT wird gefunden.** Leg den fehlenden an. Beide sind erforderlich.
 - **Ich möchte meine Root-Domain nutzen.** Root-Domains wie `example.com` funktionieren, wenn dein DNS bei Cloudflare gehostet wird. Sonst verbinde `www.example.com` und leite die Root-Domain darauf weiter. Siehe [Hauptdomains](#root-domains).
-- **Die Domain ist aktiv, aber die Website erscheint nicht.** Stell sicher, dass deine Website veröffentlicht ist.
+- **Die Domain ist aktiv, aber die Website erscheint nicht, oder der Browser meldet ein Zertifikatsproblem.** Veröffentliche deine Website. Das Zertifikat gibt es erst für eine veröffentlichte Website.
 - **Es hat funktioniert, dann war die Website über die eigene Domain offline.** Wahrscheinlich wurde ein Eintrag bei deinem Anbieter entfernt oder geändert. Leg beide Einträge wieder an, dann wird die Domain von selbst wieder aktiv. Deine `scnx.site`-Adresse funktioniert die ganze Zeit weiter.
 - **"Diese Domain wird bereits verwendet."** Die Domain ist schon mit einer Website verbunden. Jede Domain kann immer nur mit einer Website verbunden sein.
 - **Die Buttons fehlen bei mir.** Eigene Domains hinzuzufügen, zu prüfen und zu entfernen braucht die Berechtigung **Domains, Zurücksetzen & Löschen** (oder **Administrator der Website**). Frag den Server-Eigentümer oder einen Co-Owner.

@@ -37,6 +37,20 @@ Every site has a free address that ends in `scnx.site`, for example `my-communit
 
 You can work on your site yourself, or describe what you want to your AI assistant and let it prepare the changes as a draft. See [Sites in the MCP Connector](/docs/custom-commands/mcp#sites).
 
+## What can't Sites do? {#limitations}
+
+Common things people expect that Sites doesn't offer today:
+
+- **No own code.** You can't add scripts or CSS. Finished HTML without scripts works in the [Custom HTML block](/docs/sites/embeds-and-integrations#custom-html).
+- **No visitor accounts.** Visitors can't log in, and there are no members-only pages.
+- **No email notifications for form answers.** Read them in the dashboard or send them to a [Discord webhook](/docs/sites/forms).
+- **No file uploads** from visitors in forms.
+- **No comments** on blog posts.
+- **No video hosting.** [Embed](/docs/sites/embeds-and-integrations#embed-block) videos from a video site.
+- **Built-in text in English or German only.** Your own content can be in any language.
+- **One site per server**, and the home page is always the page at `/`.
+- **Scheduling only for blog posts**, not for pages.
+
 ## Who can use Sites {#access}
 
 Sites is part of early access, which comes with our [membership](https://membership.scootkit.com). A server has Sites when its owner or one of its trusted admins has early access. Servers that already got Sites during the beta keep it.
@@ -72,7 +86,7 @@ Open **Sites** in your server's sidebar in the [SCNX dashboard](https://scnx.app
 1. **Name & address.** Give your site a name (you can change it later in the settings) and pick its address. We suggest an address based on the name until you type your own. The address has to be 3 to 63 letters, numbers and dashes, and it has to start and end with a letter or number. A few words are reserved, and the wizard tells you right away if you picked one. If someone else already uses the address, you find out when you click **Create site**, and the wizard sends you back to this step to pick another one. When more than one **Address ending** is offered, you also choose it here.
 2. **Template.** Start from a ready-made template, or from a **Blank** page and build it your way. See [Templates](#templates) below.
 3. **Language.** Pick the language your site's built-in text (buttons and labels) should use: English or German. You can still write your own content in any language.
-4. **Confirm.** Review the summary, tick **I have read and agree to the SCNX Terms of Service**, and click **Create site**. The first time you create a site, you also tick **I have read and agree to the Supplemental SCNX Sites Terms** ([read them here](https://scootk.it/scnx-sites-terms)). Your agreement is saved to your account. We will only ask again if these terms change.
+4. **Confirm.** Review the summary, tick **I have read and agree to the Supplemental SCNX Sites Terms.** ([read them here](https://scootk.it/scnx-sites-terms)), and click **Create site**. Your agreement is saved with this site, so you agree again for each site you create.
 
 We create your site as a **draft** and take you straight into the editor, so you can work on it before it goes live. Nothing is public until you publish.
 
@@ -104,9 +118,9 @@ Once your site exists, the **Sites** section in your server's sidebar has one en
 | Entry      | What you do there                                                                                                                                                                       |
 | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Overview   | See your address, whether the site is published, and when you last published. Open the editor or your analytics from here.                                                              |
-| Pages      | Add, rename, reorder and delete pages and set their layout. See [Pages](/docs/sites/editor#pages).                                                                                      |
+| Pages      | Add, sort, reorder and delete pages and set their address and layout. See [Pages](/docs/sites/pages-and-navigation#pages).                                                                                      |
 | Editor     | The full-screen workspace for page content, design, the footer and publishing. See [The editor workspace](/docs/sites/editor).                                                          |
-| Navigation | Build the menu at the top of your site. See [Navigation](/docs/sites/editor#navigation).                                                                                                |
+| Navigation | Build the menu at the top of your site. See [Navigation](/docs/sites/pages-and-navigation#navigation).                                                                                                |
 | Blog       | Write and publish posts. See [Blog & announcements](/docs/sites/blog).                                                                                                                  |
 | Forms      | Build forms and read the answers. See [Forms](/docs/sites/forms).                                                                                                                       |
 | Domains    | Your site's address, custom domains and redirects. See [Custom domains](/docs/sites/custom-domains).                                                                                    |
@@ -158,9 +172,25 @@ The **Report abuse** button is on every site, on every plan. On our Professional
 
 This follows your server's plan automatically, so there is nothing to set and nothing to republish. A plan change reaches your site within a few minutes. You can check what your site currently shows under [**Settings** > **Branding**](/docs/sites/settings#branding).
 
+## Troubleshooting {#troubleshooting}
+
+**I don't see Sites, or it shows "Sites is part of early access".**
+Your server has no access. The owner or a trusted admin needs early access through our [membership](https://membership.scootkit.com), see [Who can use Sites](#access). If you just got it, reload the dashboard.
+
+**"Sites is no longer included for this server".**
+Early access ended. Your site stays online, see [If your server loses access](#access-lost).
+
+**I can't create a site or edit it, or a menu entry is missing.**
+You probably need another permission, see [Who can edit a site](#permissions).
+
+**The wizard says the address is taken or reserved.**
+Pick another address. You can use your own [custom domain](/docs/sites/custom-domains) later.
+
 ## Next steps {#next-steps}
 
-- [The editor workspace](/docs/sites/editor) - pages, navigation, blocks, design, autosave and publishing.
+- [The editor workspace](/docs/sites/editor) - blocks, text, design, autosave and publishing.
+- [Pages and navigation menu](/docs/sites/pages-and-navigation) - add and sort pages, build your menu.
+- [Videos, maps and other services](/docs/sites/embeds-and-integrations) - embeds, review widget, statistics and custom HTML.
 - [Custom domains](/docs/sites/custom-domains) - connect your own domain.
 - [Forms](/docs/sites/forms) - collect applications and contact requests.
 - [Blog & announcements](/docs/sites/blog) - post news with its own page and RSS feed.

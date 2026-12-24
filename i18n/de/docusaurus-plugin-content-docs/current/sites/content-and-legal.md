@@ -1,7 +1,7 @@
 ---
 sidebar_position: 10
 title: Inhaltsregeln & Rechtliches
-description: "Regeln für Inhalte auf SCNX-Websites: automatische Prüfung, Meldungen, Offline-Schaltung und Einspruch, dazu Hinweise zu Impressum und Datenschutzerklärung."
+description: "Inhaltsregeln für SCNX-Websites: automatische Prüfung, Meldungen, Offline-Schaltung und Einspruch, Impressum und Datenschutz verlinken, beteiligte Firmen."
 ---
 
 # Inhaltsregeln & Rechtliches
@@ -26,15 +26,15 @@ Du entscheidest, was auf deiner Website steht, und SCNX hostet sie. Das heißt:
 
 - **Du bist für deine Inhalte verantwortlich.** Texte, Bilder, Links, Blog-Beiträge, Formulare und alles andere, was du veröffentlichst, gehört dir, und damit auch die Verantwortung dafür. Das gilt auch für alle, die du deine Website bearbeiten lässt.
 - **Du bist für die Daten verantwortlich, die du sammelst.** Wenn du Besucher über ein Formular nach Angaben fragst, entscheidest du, was du fragst und was mit den Antworten passiert. Mehr dazu unter [Formulare](/docs/sites/forms#privacy).
-- **Du bist für deine rechtlichen Seiten verantwortlich.** Wenn deine Website ein Impressum oder eine Datenschutzerklärung braucht, schreibst du sie selbst und verlinkst sie. Wir erstellen sie nicht für dich. Mehr dazu unter [Wann du ein Impressum und eine Datenschutzerklärung brauchst](#imprint-and-privacy).
+- **Du bist für deine rechtlichen Seiten verantwortlich.** Wenn deine Website ein Impressum oder eine Datenschutzerklärung braucht, schreibst du sie selbst und verlinkst sie. Wir erstellen sie nicht für dich. Mehr dazu unter [Wo trage ich Impressum und Datenschutzerklärung ein?](#imprint-and-privacy).
 
 SCNX ist für den Betrieb der Plattform verantwortlich. Deshalb hat jede Website ganz unten im Footer eine kleine SCNX-Leiste mit einem Button **Missbrauch melden**. Er ist immer da und lässt sich nicht entfernen. Er betrifft SCNX als Host, nicht deine Website.
 
 ## Was du nicht veröffentlichen darfst {#not-allowed}
 
-Wenn du eine Website erstellst, stimmst du den [SCNX-Nutzungsbedingungen](https://scootk.it/scnx-tos) zu. Sie gelten für deine Website genauso wie für den Rest von SCNX. Kurz gesagt: Halte dich an das Gesetz und an die Regeln von Discord, geh respektvoll mit anderen um und verwende nur Inhalte, die du verwenden darfst.
+Für deine Website gelten die [SCNX-Nutzungsbedingungen](https://scootk.it/scnx-tos) genauso wie für den Rest von SCNX. Beim Erstellen einer Website stimmst du zusätzlich den [Ergänzenden Nutzungsbedingungen für SCNX Sites](https://scootk.it/scnx-sites-terms) zu. Kurz gesagt: Halte dich an das Gesetz und an die Regeln von Discord, geh respektvoll mit anderen um und verwende nur Inhalte, die du verwenden darfst.
 
-Was genau erlaubt ist und was nicht, steht in den [Nutzungsbedingungen](https://scootk.it/scnx-tos). Lies sie bitte.
+Was genau erlaubt ist und was nicht, steht in diesen Dokumenten. Lies sie bitte.
 
 ## Automatische Prüfung beim Bearbeiten {#automatic-checks}
 
@@ -69,7 +69,7 @@ Wenn SCNX deine Website offline nimmt, ändert sich Folgendes.
 - Über das Banner den SCNX-Support kontaktieren, wenn du Fragen hast.
 - Deine Website in der **Gefahrenzone** in den Einstellungen löschen, wenn du lieber neu anfangen willst. Das lässt sich nicht rückgängig machen.
 
-Solange die Entscheidung gilt, bleibt das Bearbeiten gesperrt. Einstellungen, die du nicht ändern kannst, zeigen **Das kann nicht geändert werden, solange diese Website gesperrt ist**.
+Solange die Entscheidung gilt, bleibt das Bearbeiten gesperrt. Einstellungen, die du nicht ändern kannst, zeigen **Das kann nicht geändert werden, solange deine Website gesperrt ist.**.
 
 Wird die Entscheidung aufgehoben, kehrt deine Website in den Zustand von vorher zurück. War sie veröffentlicht, ist sie wieder live.
 
@@ -81,48 +81,66 @@ Wenn du glaubst, dass wir falsch entschieden haben, kannst du uns bitten, die En
 2. Klick im roten Banner auf **Einspruch einlegen**.
 3. Schreib uns, warum die Entscheidung deiner Meinung nach geändert werden sollte, und schick es ab.
 
-Den Einspruch-Link sehen nur Inhaber und Co-Inhaber des Servers, und nur eine Zeit lang nach der Entscheidung. Sobald du Einspruch eingelegt hast, zeigt das Banner stattdessen **Vorhandenen Antrag auf Überprüfung anzeigen**, damit du dort nachhaken kannst. Wenn du den Einspruch-Link nicht findest, nutz **SCNX-Support kontaktieren** im selben Banner. Die [Nutzungsbedingungen](https://scootk.it/scnx-tos) erklären den Ablauf und deine weiteren Möglichkeiten im Detail.
+Den Einspruch-Link sehen nur Inhaber und Co-Inhaber des Servers, und nur eine Zeit lang nach der Entscheidung. Sobald du Einspruch eingelegt hast, zeigt das Banner stattdessen **Deinen Antrag auf Überprüfung ansehen**, damit du dort nachhaken kannst. Wenn du den Einspruch-Link nicht findest, nutz **SCNX-Support kontaktieren** im selben Banner. Die [Nutzungsbedingungen](https://scootk.it/scnx-tos) erklären den Ablauf und deine weiteren Möglichkeiten im Detail.
 
-## Wann du ein Impressum und eine Datenschutzerklärung brauchst {#imprint-and-privacy}
+## Wo trage ich Impressum und Datenschutzerklärung ein? {#imprint-and-privacy}
 
-Ob du das brauchst, hängt von deinem Land ab und davon, was deine Website macht. Hier ein grober Überblick, worüber du nachdenken solltest.
+Ob deine Website sie braucht, hängt davon ab, wo du und deine Besucher sind und was die Website macht. Das können wir nicht für dich entscheiden. Offizielle Anlaufstellen:
 
-**Impressum.** Viele Länder verlangen, dass auf einer Website steht, wer sie betreibt. In Deutschland zum Beispiel brauchen die meisten Websites, die nicht rein privat oder nur für Familie und Freunde sind, ein Impressum. Das gilt oft schon, wenn deine Community eine geschäftliche Seite hat, etwa wenn du etwas verkaufst, Werbung schaltest oder Spenden annimmst. Andere Länder haben ähnliche Regeln. Wenn deine Website ein Impressum braucht, leg es als normale Seite an oder hoste es woanders, und verlink es.
+- Impressum in Deutschland: [§ 5 DDG](https://www.gesetze-im-internet.de/ddg/__5.html)
+- Datenschutz in der EU: der [Text der DSGVO](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
 
-**Datenschutzerklärung.** Sobald deine Website personenbezogene Daten von Besuchern verarbeitet, brauchst du meistens eine Datenschutzerklärung, die erklärt, was damit passiert. Auf einer SCNX-Website ist das meistens der Fall, wenn:
-
-- du ein Formular hast, weil Besucher dir ihre Antworten schicken und bei jedem Formular die Spam-Prüfung läuft (siehe [Formulare](/docs/sites/forms#privacy)),
-- du ein YouTube- oder Twitch-Video einbettest (siehe [Inhalte von Drittanbietern](#third-party-content)),
-- du auf anderem Weg Angaben sammelst, zum Beispiel indem du Leute bittest, dir eine E-Mail zu schreiben.
+Für andere Länder suche nach der offiziellen Quelle deiner Regierung oder Datenschutzbehörde.
 
 **Wo du sie einträgst.** Verlink deine Datenschutzerklärung und dein Impressum unter **Rechtliche Angaben** in den Einstellungen, siehe [Einstellungen](/docs/sites/settings#legal). Beide erscheinen dann im Footer deiner Website, und deine Datenschutzerklärung wird zusätzlich bei jedem Formular verlinkt. Dort kannst du auch einen Kontakt für Datenfragen hinterlegen, der bei deinen Formularen angezeigt wird. Verlinke deine eigenen Seiten: Links auf Seiten von ScootKit oder SCNX werden nicht akzeptiert, und das Veröffentlichen bricht mit einer Meldung ab, die sagt, welches Feld du korrigieren musst.
 
 SCNX erinnert dich, wenn etwas zu fehlen scheint. Die Liste **Bevor du live gehst** in der Übersicht sagt dir, wenn noch keine Datenschutzerklärung und kein Datenschutzkontakt eingetragen sind. Wenn du eine Website mit Formular, aber ohne Datenschutzerklärung veröffentlichst, zeigt auch das Veröffentlichen-Popover einen Hinweis. Hat deine Website weder ein Impressum noch eine Datenschutzerklärung, kommt außerdem beim Klick auf **Veröffentlichen** ein [Hinweis zu rechtlichen Angaben](/docs/sites/publishing#legal-reminder). Das sind nur Erinnerungen. Sie halten dich nicht vom Veröffentlichen ab und können nicht beurteilen, ob deine rechtlichen Seiten vollständig sind.
 
-## Inhalte von Drittanbietern auf deiner Website {#third-party-content}
+## Welche anderen Firmen sind beteiligt? {#third-party-content}
 
-SCNX hält fremde Dienste so weit wie möglich von deiner Website fern. Deine Bilder werden von SCNX gehostet, Schriftarten liefert SCNX aus, und du kannst keine eigenen Skripte oder eigenen Code auf deiner Website einbauen. Die Statistiken zu Seitenaufrufen nutzen keine Cookies und speichern keine Kennungen von Besuchern.
+Deine Bilder hostet SCNX, Schriftarten liefert SCNX aus, und eigene Scripts kannst du nicht einbauen. Die eingebauten [Seitenaufruf-Statistiken](/docs/sites/analytics) nutzen keine Cookies und speichern keine Besucher-Kennungen. Bei einigen Funktionen ist eine andere Firma beteiligt:
 
-Bei ein paar Funktionen ist trotzdem ein anderes Unternehmen beteiligt. Erwähne sie in deiner Datenschutzerklärung, wenn du sie nutzt:
+| Funktion                                        | Wer beteiligt ist                                                                                                       |
+| ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| [Einbettungen und Video-Blöcke](/docs/sites/embeds-and-integrations#embed-block) | Der eingebettete Dienst, zum Beispiel YouTube, Twitch oder Google. Der Browser lädt den Inhalt von dort, der Dienst kann eigene Cookies setzen. |
+| [Trustpilot, Plausible, Umami](/docs/sites/embeds-and-integrations#site-integrations) | Die Firma des Dienstes, den du eingeschaltet hast.                                                                       |
+| [Eigenes HTML](/docs/sites/embeds-and-integrations#custom-html) | Die Server, von denen Bilder oder Schriften in deinem HTML kommen.                                                      |
+| Formulare                                       | Cloudflare Turnstile oder hCaptcha, außer bei **Einfache Prüfung im Browser**, da ist keine andere Firma beteiligt.      |
+| Dein Server-Icon und Discord-Events             | Discord. Der Browser lädt diese Bilder von Discord.                                                                      |
+| Discord-Benachrichtigungen zu Formularantworten | Discord. Antworten landen in deinem Discord-Kanal, wenn du das einrichtest.                                              |
 
-| Funktion                                        | Wer beteiligt ist                                                                                                               |
-| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Eingebettete Videos                             | YouTube oder Twitch. Der Browser des Besuchers lädt das Video beim Öffnen der Seite von dort. Sie können eigene Cookies setzen. |
-| Formulare                                       | Cloudflare Turnstile oder hCaptcha, die die Spam-Prüfung durchführen, je nach deiner Einstellung unter **Bot-Schutz**.          |
-| Dein Server-Icon und Discord-Events             | Discord. Der Browser des Besuchers lädt diese Bilder von Discord.                                                               |
-| Discord-Benachrichtigungen zu Formularantworten | Discord. Antworten werden in deinem Discord-Kanal gepostet, wenn du das einrichtest.                                            |
+Der Schalter [**Besucher vor dem Laden von Drittanbieter-Inhalten fragen**](/docs/sites/embeds-and-integrations#consent) hält Einbettungen, das Trustpilot-Widget und externe Bilder im eigenen HTML zurück, bis ein Besucher klickt. Analyse-Skripte laden weiterhin sofort. YouTube-Links in einer Einbettung laufen über den cookiefreien Player von YouTube.
 
-Bei YouTube reduziert ein Einbettungslink über `youtube-nocookie.com` meistens, was YouTube speichert, bevor jemand auf Abspielen drückt.
+## Was sollte ich vor dem Start prüfen? {#checklist}
 
-## Prüf deine lokalen Gesetze {#checklist}
+Diese Liste zeigt, was auf deiner Website einen Blick wert ist. Welche Regeln dafür gelten, hängt von deinem Land ab.
 
-Bevor du live gehst, geh diese Liste durch und prüf, was in deinem Land gilt:
+- **Impressum und Datenschutzerklärung.** Sind sie unter **Rechtliche Angaben** verlinkt, wenn du sie auf der Website willst?
+- **Formulare.** Was fragst du ab, wie lange hebst du Antworten auf und wer sieht sie?
+- **Einbettungen und Integrationen.** Welche Dienste sind eingeschaltet, und werden Besucher vor dem Laden gefragt?
+- **Spamschutz.** Welche [Prüfung](/docs/sites/forms#captcha) hast du gewählt?
+- **Rechte.** Darfst du jedes Bild, Logo, Video, jeden Musikschnipsel und Text verwenden?
+- **Dein Publikum.** Gehören jüngere Mitglieder dazu?
+- **Gewinnspiele, Verkauf und Werbung.** Bietet deine Website so etwas an?
 
-- **Impressum.** Braucht deine Website eins? Ist es unter **Rechtliche Angaben** verlinkt?
-- **Datenschutzerklärung.** Deckt sie deine Formulare, eingebettete Videos, die Spam-Prüfung und alles andere ab, was du sammelst?
-- **Cookies und Einwilligung.** SCNX selbst setzt keine Tracking-Cookies, eingebettete Videos aber vielleicht schon. Prüf, ob du Besucher in deinem Land vorher fragen musst.
-- **Urheberrecht.** Darfst du jedes Bild, Logo, Video, jeden Musikschnipsel und jeden Text auf deiner Website verwenden?
-- **Dein Publikum.** Wenn deine Community jüngere Mitglieder hat: Gibt es zusätzliche Regeln dafür, was du ihnen zeigst oder welche Daten du von ihnen sammelst?
-- **Gewinnspiele und Werbung.** Wenn du Gewinnspiele veranstaltest, etwas verkaufst oder Werbung machst, prüf die Regeln zu Gewinnspielen, Werbung und Verbraucherinformationen in deinem Land.
+Wenn du unsicher bist, frag eine Beratungsstelle vor Ort oder einen Anwalt.
 
-Wenn du dir bei einem dieser Punkte unsicher bist, frag einen Anwalt oder eine Beratungsstelle vor Ort. Was dein Land verlangt, können wir dir nicht sagen.
+## Probleme lösen {#troubleshooting}
+
+**„Dein Text hat unsere Inhaltsprüfung nicht bestanden“.**
+Der genannte Text, das Bild oder der Link wurde beanstandet. Ändere oder entferne ihn, dann speichert der Editor die Seite wieder.
+
+**„Die automatische Inhaltsprüfung ist vorübergehend nicht verfügbar“.**
+Das Speichern pausiert kurz. Es geht nichts verloren, versuch es gleich noch einmal.
+
+**Das Veröffentlichen scheitert wegen eines rechtlichen Links.**
+Der Link unter **Rechtliche Angaben** zeigt auf eine Seite von ScootKit oder SCNX. Verlinke deine eigene.
+
+**„Diese Website ist offline“.**
+SCNX hat deine Website vom Netz genommen, siehe [Wenn deine Website offline genommen wird](#taken-offline).
+
+## Verwandte Seiten {#related}
+
+- [Formulare](/docs/sites/forms)
+- [Videos, Karten und andere Dienste](/docs/sites/embeds-and-integrations)
+- [Einstellungen](/docs/sites/settings#legal)

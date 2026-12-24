@@ -46,3 +46,14 @@ The `/search` page itself is kept out of search engines.
 A new page, or a change to a page, becomes searchable after you [publish your site](/docs/sites/publishing). Blog posts are searchable as soon as you publish them. Search does not work while your site is unpublished or in [maintenance mode](/docs/sites/publishing#maintenance).
 
 Results must contain all the words searched for. Titles count more than headings, and headings more than body text. A search can have up to 100 characters and up to 6 words, and longer input is shortened.
+
+## Troubleshooting {#troubleshooting}
+
+**There is no search box.**
+**Enable site search** is off. Sites that existed before search was added start with it off. Turn it on under **Settings** > **Search & sharing**.
+
+**Search can't be turned on.**
+A page or redirect uses `/search`. Rename or delete it.
+
+**A new page isn't found.**
+Publish your site. Search only reads the live version.

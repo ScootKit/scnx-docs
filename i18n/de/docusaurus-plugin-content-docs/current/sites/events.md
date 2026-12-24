@@ -17,6 +17,8 @@ SCNX Sites befindet sich in der aktiven Beta-Phase, und wir ändern dabei laufen
 
 :::info Der Events-Block ist vorerst pausiert
 Du kannst den Events-Block im Moment nicht auf einer Seite einfügen, und ein Events-Block, der schon auf einer Seite liegt, wird auf deiner Live-Website nicht angezeigt. Im Editor steht an einem vorhandenen Events-Block **Wird vorerst nicht auf deiner Live-Website angezeigt.** Der Rest dieser Seite beschreibt, wie der Block funktioniert, sobald er wieder da ist.
+
+**Bis dahin:** Setz einen [Countdown-Block](/docs/sites/editor#block-catalog) auf eine Seite oder [bette einen Google Kalender ein](/docs/sites/embeds-and-integrations#providers), in dem deine Events stehen.
 :::
 
 Der **Events**-Block zeigt die kommenden geplanten Discord-Events deiner Community auf deiner Website, sodass Besucher sehen, was ansteht, ohne erst Discord zu öffnen.

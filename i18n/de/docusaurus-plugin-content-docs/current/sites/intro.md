@@ -37,6 +37,20 @@ Jede Website hat eine kostenlose Adresse, die auf `scnx.site` endet, zum Beispie
 
 Du kannst selbst an deiner Website arbeiten oder deinem KI-Assistenten sagen, was du dir wünschst, und ihn die Änderungen als Entwurf vorbereiten lassen. Siehe [Sites im MCP Connector](/de/docs/custom-commands/mcp#sites).
 
+## Was kann Sites nicht? {#limitations}
+
+Was viele erwarten, Sites aber derzeit nicht bietet:
+
+- **Kein eigener Code.** Du kannst weder Scripts noch CSS einbauen. Fertiges HTML ohne Scripts geht im Block [Eigenes HTML](/docs/sites/embeds-and-integrations#custom-html).
+- **Keine Besucherkonten.** Besucher können sich nicht anmelden, und es gibt keine Seiten nur für Mitglieder.
+- **Keine E-Mail bei neuen Formularantworten.** Lies sie im Dashboard oder schick sie an einen [Discord-Webhook](/docs/sites/forms).
+- **Keine Datei-Uploads** durch Besucher in Formularen.
+- **Keine Kommentare** unter Blogbeiträgen.
+- **Kein Video-Hosting.** [Bette Videos](/docs/sites/embeds-and-integrations#embed-block) von einer Videoseite ein.
+- **Vorgefertigte Texte nur auf Englisch oder Deutsch.** Deine eigenen Inhalte können jede Sprache haben.
+- **Eine Website pro Server**, und die Startseite ist immer die Seite unter `/`.
+- **Planen geht nur bei Blogbeiträgen**, nicht bei Seiten.
+
 ## Wer Sites nutzen kann {#access}
 
 Sites gehört zu Early Access, den es mit unserer [Mitgliedschaft](https://membership.scootkit.com/de) gibt. Ein Server hat Sites, wenn sein Eigentümer oder einer seiner Trusted Admins Early Access hat. Server, die Sites schon in der Beta bekommen haben, behalten es.
@@ -72,7 +86,7 @@ Manchmal können wir gerade nicht prüfen, ob dein Server Sites hat, zum Beispie
 1. **Name & Adresse.** Gib deiner Website einen Namen (den du später in den Einstellungen ändern kannst) und wähle ihre Adresse. Solange du keine eigene eintippst, schlagen wir eine Adresse auf Basis des Namens vor. Die Adresse muss 3 bis 63 Buchstaben, Zahlen und Bindestriche haben und mit einem Buchstaben oder einer Zahl beginnen und enden. Ein paar Wörter sind reserviert, und der Assistent sagt dir sofort, wenn du eins davon gewählt hast. Ob jemand anderes die Adresse schon benutzt, erfährst du, wenn du auf **Website erstellen** klickst. Dann bringt dich der Assistent zurück zu diesem Schritt, damit du eine andere wählen kannst. Wenn mehr als eine **Adress-Endung** angeboten wird, wählst du sie auch hier.
 2. **Vorlage.** Starte mit einer fertigen Vorlage oder mit einer leeren Seite (**Leer**) und bau alles selbst. Siehe [Vorlagen](#templates) weiter unten.
 3. **Sprache.** Wähle die Sprache für die vorgefertigten Texte deiner Website (Buttons und Beschriftungen): Englisch oder Deutsch. Deine eigenen Inhalte kannst du trotzdem in jeder Sprache schreiben.
-4. **Bestätigen.** Prüfe die Zusammenfassung, setze den Haken bei **Ich habe die SCNX-Nutzungsbedingungen gelesen und stimme ihnen zu.** und klicke auf **Website erstellen**. Wenn du zum ersten Mal eine Website erstellst, setzt du außerdem den Haken bei **Ich habe die Ergänzenden Nutzungsbedingungen für SCNX Sites gelesen und stimme ihnen zu.** ([hier nachlesen](https://scootk.it/scnx-sites-terms)). Deine Zustimmung wird in deinem Account gespeichert. Diese Abfrage siehst du also erst wieder, wenn wir eine neue Version dieser Bedingungen veröffentlichen.
+4. **Bestätigen.** Prüfe die Zusammenfassung, setze den Haken bei **Ich habe die Ergänzenden Nutzungsbedingungen für SCNX Sites gelesen und stimme ihnen zu.** ([hier nachlesen](https://scootk.it/scnx-sites-terms)) und klicke auf **Website erstellen**. Die Zustimmung wird mit dieser Website gespeichert, du stimmst also bei jeder neuen Website erneut zu.
 
 Wir legen deine Website als **Entwurf** an und bringen dich direkt in den Editor, damit du sie bearbeiten kannst, bevor sie live geht. Bis du veröffentlichst, ist nichts öffentlich.
 
@@ -104,9 +118,9 @@ Sobald deine Website existiert, hat der Bereich **Sites** in der Seitenleiste de
 | Eintrag       | Was du dort machst                                                                                                                                                                            |
 | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Übersicht     | Sieh deine Adresse, ob die Website veröffentlicht ist und wann du zuletzt veröffentlicht hast. Von hier öffnest du den Editor oder deine Statistiken.                                         |
-| Seiten        | Seiten hinzufügen, umbenennen, umsortieren und löschen und ihr Layout festlegen. Siehe [Seiten](/docs/sites/editor#pages).                                                                    |
+| Seiten        | Seiten anlegen, sortieren, ordnen und löschen und Adresse und Layout festlegen. Siehe [Seiten](/docs/sites/pages-and-navigation#pages).                                                                    |
 | Editor        | Der bildschirmfüllende Arbeitsbereich für Seiteninhalte, Design, den Fußbereich und das Veröffentlichen. Siehe [Der Editor-Arbeitsbereich](/docs/sites/editor).                               |
-| Navigation    | Bau das Menü oben auf deiner Website. Siehe [Navigation](/docs/sites/editor#navigation).                                                                                                      |
+| Navigation    | Bau das Menü oben auf deiner Website. Siehe [Navigation](/docs/sites/pages-and-navigation#navigation).                                                                                                      |
 | Blog          | Beiträge schreiben und veröffentlichen. Siehe [Blog & Ankündigungen](/docs/sites/blog).                                                                                                       |
 | Formulare     | Formulare bauen und die Antworten lesen. Siehe [Formulare](/docs/sites/forms).                                                                                                                |
 | Domains       | Die Adresse deiner Website, eigene Domains und Weiterleitungen. Siehe [Eigene Domains](/docs/sites/custom-domains).                                                                           |
@@ -158,9 +172,25 @@ Der Button **Missbrauch melden** steht auf jeder Website, in jedem Tarif. In uns
 
 Das richtet sich automatisch nach dem Tarif deines Servers. Du musst nichts einstellen und nichts neu veröffentlichen. Eine Tarifänderung kommt innerhalb weniger Minuten auf deiner Website an. Was deine Website gerade zeigt, siehst du unter [**Einstellungen** > **Branding**](/docs/sites/settings#branding).
 
+## Probleme lösen {#troubleshooting}
+
+**Ich sehe Sites nicht, oder dort steht „Sites gehört zu Early Access“.**
+Dein Server hat keinen Zugang. Der Besitzer oder ein Trusted Admin braucht Early Access über unsere [Membership](https://membership.scootkit.com), siehe [Wer Sites nutzen kann](#access). Hast du ihn gerade erhalten, lade das Dashboard neu.
+
+**„Sites ist für diesen Server nicht mehr enthalten“.**
+Der Early Access ist ausgelaufen. Deine Website bleibt online, siehe [Wenn dein Server den Zugang verliert](#access-lost).
+
+**Ich kann keine Website erstellen oder bearbeiten, oder ein Menüeintrag fehlt.**
+Dir fehlt wahrscheinlich eine Berechtigung, siehe [Wer eine Website bearbeiten kann](#permissions).
+
+**Der Assistent sagt, die Adresse sei vergeben oder reserviert.**
+Nimm eine andere. Später kannst du eine [eigene Domain](/docs/sites/custom-domains) verbinden.
+
 ## Nächste Schritte {#next-steps}
 
-- [Der Editor-Arbeitsbereich](/docs/sites/editor) - Seiten, Navigation, Blöcke, Design, Autosave und Veröffentlichen.
+- [Der Editor-Arbeitsbereich](/docs/sites/editor) - Blöcke, Texte, Design, Autosave und Veröffentlichen.
+- [Seiten und Navigationsmenü](/docs/sites/pages-and-navigation) - Seiten anlegen und sortieren, Menü bauen.
+- [Videos, Karten und andere Dienste](/docs/sites/embeds-and-integrations) - Einbettungen, Bewertungs-Widget, Statistiken und eigenes HTML.
 - [Eigene Domains](/docs/sites/custom-domains) - verbinde deine eigene Domain.
 - [Formulare](/docs/sites/forms) - sammle Bewerbungen und Kontaktanfragen.
 - [Blog & Ankündigungen](/docs/sites/blog) - poste Neuigkeiten mit eigener Seite und RSS-Feed.

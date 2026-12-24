@@ -17,6 +17,8 @@ SCNX Sites is in active beta, and we're changing a lot of things as we go. We'll
 
 :::info The Events block is paused for now
 You can't add the Events block to a page at the moment, and an Events block that is already on a page isn't shown on your live site. In the editor, an existing Events block says **Not shown on your live site for now.** The rest of this page describes how the block works once it is back.
+
+**Until then:** put a [Countdown block](/docs/sites/editor#block-catalog) on a page, or [embed a Google Calendar](/docs/sites/embeds-and-integrations#providers) with your events.
 :::
 
 The **Events** block shows your community's upcoming Discord scheduled events on your site, so visitors can see what is coming up without opening Discord first.

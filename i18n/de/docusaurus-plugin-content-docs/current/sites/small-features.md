@@ -17,7 +17,7 @@ SCNX Sites befindet sich in der aktiven Beta-Phase, und wir ändern dabei laufen
 
 Diese Seite behandelt ein paar kleinere Funktionen deiner Website: die Ankündigungsleiste, Weiterleitungen und das kompakte Link-in-Bio-Layout. Die Seiten **Einstellungen** und **Statistiken** aus dem Sites-Menü haben hier eigene Seiten: [Einstellungen](/docs/sites/settings) und [Statistiken](/docs/sites/analytics).
 
-## Ankündigungsleiste {#announcement-bar}
+## Wie füge ich eine Ankündigungsleiste hinzu? {#announcement-bar}
 
 Die Ankündigungsleiste ist ein schmaler Streifen über deiner Navigation für eine kurze Nachricht, auf jeder Seite. Perfekt für ein zeitlich begrenztes Event, einen Hinweis oder einen Link zu etwas Neuem.
 
@@ -46,7 +46,7 @@ Besucher können die Leiste wegklicken, und sie bleibt für sie weggeklickt, bis
 Die Ankündigungsleiste geht von selbst live. Du musst deine Website **nicht** erneut veröffentlichen, um sie zu ändern oder zu entfernen. Wenn du den Text aller Nachrichten löschst, verschwindet die Leiste komplett. Solange der [Wartungsmodus](/docs/sites/publishing#maintenance) aktiv ist, sehen Besucher nur deinen Wartungshinweis, die Leiste wird dort also nicht angezeigt. Auf Seiten, die Navigation und Footer ausblenden (siehe [Link-in-Bio](#link-in-bio)), erscheint sie ebenfalls nicht.
 :::
 
-## Weiterleitungen {#redirects}
+## Wie leite ich eine alte Adresse weiter? {#redirects}
 
 Weiterleitungen schicken eine alte Adresse deiner Website auf eine neue. Sie sind praktisch, wenn du eine Seite ersetzt, oder wenn du einen kurzen, einprägsamen Pfad wie `/discord` möchtest, der woandershin springt.
 
@@ -91,9 +91,9 @@ Du kannst keine Seite namens `embeds` und keine Weiterleitung von `/embeds` oder
 
 Weiterleitungen wirken sofort. Du musst deine Website dafür **nicht** neu veröffentlichen. Solange der [Wartungsmodus](/docs/sites/publishing#maintenance) aktiv ist, laufen sie nicht.
 
-Wenn du auf der Seite **Seiten** die Adresse einer Seite änderst, kannst du außerdem eine Weiterleitung von der alten Adresse anlegen lassen. Diese Weiterleitung greift mit deiner nächsten [Veröffentlichung](/docs/sites/publishing#publish), zusammen mit der neuen Adresse. Siehe [Adresse ändern](/docs/sites/editor#change-address).
+Wenn du auf der Seite **Seiten** die Adresse einer Seite änderst, kannst du außerdem eine Weiterleitung von der alten Adresse anlegen lassen. Diese Weiterleitung greift mit deiner nächsten [Veröffentlichung](/docs/sites/publishing#publish), zusammen mit der neuen Adresse. Siehe [Adresse ändern](/docs/sites/pages-and-navigation#change-address).
 
-## Link-in-Bio (kompaktes Layout) {#link-in-bio}
+## Wie baue ich eine Link-in-Bio-Seite? {#link-in-bio}
 
 Für eine "Link in Bio"-Seite im Creator-Stil kann jede Seite auf ein **kompaktes** Layout wechseln: eine schmale, zentrierte Spalte, so eine Seite, die du in einer Social-Media-Bio verlinken würdest.
 
@@ -105,3 +105,23 @@ Für eine "Link in Bio"-Seite im Creator-Stil kann jede Seite auf ein **kompakte
 Beide Einstellungen sind unabhängig: Eine kompakte Seite kann ihre Navigation behalten, und eine Standardseite kann sie weglassen. Die Startvorlage **Link in Bio** nutzt dieses Layout direkt, mit einem kurzen Intro, deinen Links und dem, was du machst.
 
 Layout-Einstellungen gehören zur Seite. Anders als die Ankündigungsleiste und Weiterleitungen erreichen sie Besucher also mit deiner nächsten [Veröffentlichung](/docs/sites/publishing).
+
+## Probleme lösen {#troubleshooting}
+
+**Die Ankündigungsleiste erscheint nicht.**
+Prüfe, ob **Ankündigungsleiste anzeigen** an ist und die Nachricht Text hat. Im Wartungsmodus und auf Seiten ohne Navigation und Fußzeile wird sie nicht angezeigt. Wer sie weggeklickt hat, sieht sie erst wieder, wenn du den Text änderst.
+
+**„Eine deiner Seiten nutzt bereits diese Adresse.“ oder „Für diesen Pfad gibt es bereits eine Weiterleitung.“**
+Eine Seite oder eine andere Weiterleitung belegt den Pfad. Nimm einen anderen oder lösche Seite bzw. Weiterleitung.
+
+**„Deine Startseite kann nicht weitergeleitet werden.“ oder die Meldung, dass ein Pfad von deiner Website genutzt wird.**
+Startseite, `/blog`, `/search`, `/embeds`, `/sitemap.xml` und `/robots.txt` gehören deiner Website.
+
+**„Der Pfad muss mit / beginnen und darf nur Kleinbuchstaben, Zahlen, Bindestriche, Punkte und Schrägstriche enthalten.“**
+Gib nur den Pfad ein, etwa `/alte-regeln`, nicht die ganze Webadresse.
+
+**„Eine Weiterleitung kann nicht auf sich selbst zeigen.“**
+**Von** und **Nach** sind gleich. Ändere das Ziel.
+
+**„Unsere Sicherheitsprüfung hat dieses Ziel abgelehnt. Bitte nutze einen anderen Link.“**
+Wähle ein anderes Ziel.

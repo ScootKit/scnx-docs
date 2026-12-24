@@ -23,7 +23,15 @@ Ein Formular hat zwei Teile: das Formular selbst (seine Fragen und Einstellungen
 Die Seite **Formulare** braucht Bearbeitungszugriff auf die Website, auch nur zum Ansehen, weil die Antworten personenbezogene Daten deiner Besucher enthalten. Wer nur Ansichtszugriff hat, sieht sie nicht. Antworten oder ein ganzes Formular zu löschen braucht zusätzlich Admin-Zugriff. Siehe [wer eine Website bearbeiten kann](/docs/sites/intro#permissions).
 :::
 
-## Ein Formular bauen {#build}
+| Du möchtest                             | Lies das                                           |
+| --------------------------------------- | -------------------------------------------------- |
+| Ein Formular bauen und auf Seiten setzen | [Ein Formular bauen](#build)                       |
+| Bots abhalten                           | [Bot-Schutz](#captcha)                             |
+| Antworten lesen und exportieren         | [Antworten-Eingang](#inbox), [CSV](#csv)           |
+| In Discord benachrichtigt werden        | [Discord-Benachrichtigungen](#webhook)             |
+| Ein Problem lösen                       | [Probleme lösen](#troubleshooting)                 |
+
+## Wie baue ich ein Formular? {#build}
 
 ![Der Tab Fragen eines Formulars mit einer kurzen Antwort und einer Auswahlfrage](@site/docs/assets/sites/de/forms-builder.png)
 
@@ -79,18 +87,21 @@ Der Builder zeigt, wie viel Antwortplatz deine Fragen belegen. Wird die Summe zu
 
 Der Formularname, deine Fragen, die Auswahlmöglichkeiten und der Einwilligungstext werden beim Speichern von unserer automatischen Inhaltsmoderation geprüft. Wird etwas abgelehnt, siehst du den Grund, und es wird nichts gespeichert. Die Antworten, die Besucher schicken, moderieren wir nie.
 
-## Bot-Schutz {#captcha}
+## Welche Spamschutz-Prüfung sehen Besucher? {#captcha}
 
-Jedes Formular auf deiner Website hat eine eingebaute Spamschutz-Prüfung. Ausschalten kannst du sie nicht, aber du kannst wählen, wie sie für deine Besucher aussieht. Geh zu **Einstellungen** und such die Karte **Bot-Schutz**:
+Jedes Formular hat eine eingebaute Spamschutz-Prüfung. Ausschalten kannst du sie nicht, aber du kannst wählen, welche. Geh zu **Einstellungen** und such die Karte **Bot-Schutz**:
 
-- **Unsichtbare Prüfung (empfohlen)** - die meisten Besucher sehen gar nichts. Nur wer wie ein Bot wirkt, muss eventuell beweisen, dass er keiner ist.
-- **Sichtbares Rätsel** - Besucher müssen meist ein kurzes Rätsel lösen, bevor sie ein Formular abschicken können.
+| Auswahl                              | Was Besucher erleben                                                                                          | Anbieter                                           |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| **Einfache Prüfung im Browser**      | Der Browser löst im Hintergrund eine kleine Rechenaufgabe. An andere Firmen geht nichts. Hartnäckige Bots hält sie weniger gut ab als die anderen beiden. Das ist die Voreinstellung für neue Websites. | Läuft auf SCNX, kein Drittanbieter                 |
+| **Unsichtbare Prüfung (empfohlen)**  | Die meisten Besucher sehen nichts. Nur wer wie ein Bot wirkt, muss eventuell beweisen, dass er keiner ist.     | Cloudflare Turnstile (auf deiner eigenen Domain: hCaptcha) |
+| **Sichtbares Rätsel**                | Besucher müssen meist ein kurzes Rätsel lösen, bevor sie absenden können.                                      | hCaptcha                                           |
 
-Die Wahl gilt für alle Formulare auf deiner Website und wirkt sofort. Du musst dafür kein Konto anlegen und keine Schlüssel eintragen, das übernehmen wir.
+Die Wahl gilt für alle Formulare der Website und wirkt sofort. Du brauchst dafür kein Konto und keine Schlüssel. Früher angelegte Websites behalten ihre Prüfung.
 
-Die Prüfung arbeitet zusammen mit ein paar weiteren Schutzmaßnahmen, die immer aktiv sind: ein verstecktes Fallen-Feld, das Bots ausfüllen und Menschen nicht, eine kurze Mindestzeit, bevor ein Formular abgeschickt werden kann, und eine Grenze dafür, wie viele Antworten ein Besucher in kurzer Zeit an dasselbe Formular schicken kann. Ist der Prüfdienst selbst gestört, funktionieren deine Formulare mit diesen anderen Schutzmaßnahmen weiter, sie gehen also nie deswegen kaputt.
+Dazu kommen Schutzmaßnahmen, die immer aktiv sind: ein verstecktes Fallen-Feld, das Bots ausfüllen und Menschen nicht, eine kurze Mindestzeit vor dem Absenden und eine Grenze dafür, wie viele Antworten ein Besucher in kurzer Zeit an dasselbe Formular schicken kann. Ist der Prüfdienst gestört, funktionieren die Formulare mit diesen Maßnahmen weiter.
 
-Verhindert ein Werbe- oder Skriptblocker beim Besucher, dass die Prüfung lädt, bekommt er eine Meldung, dass er es noch einmal versuchen oder deine Website in seinem Blocker erlauben soll.
+Verhindert ein Werbe- oder Skriptblocker, dass die Prüfung lädt, bekommt der Besucher eine Meldung, dass er es noch einmal versuchen oder deine Website im Blocker erlauben soll.
 
 ## Einwilligungs-Checkbox {#consent}
 
@@ -159,9 +170,9 @@ Ein paar Dinge, die du wissen solltest:
 - Ist Discord nicht erreichbar, fällt diese eine Benachrichtigung aus. Die Antwort ist trotzdem gespeichert.
 - Nachrichten in Discord fallen nicht unter die Aufbewahrungseinstellung. Sollen Antworten nach einer Weile weg sein, lösch sie auch in Discord, oder lass sie in einen Kanal posten, den nur wenige Leute sehen.
 
-## Privatsphäre und deine Verantwortung {#privacy}
+## Welche Daten sammeln Formulare? {#privacy}
 
-Sammelst du Antworten über ein Formular, entscheidest du, was du fragst und was mit den Antworten passiert. Damit bist in der Regel du nach dem Datenschutzrecht für sie verantwortlich, nicht SCNX. Hier steht, was wir tun und was bei dir liegt.
+Sammelst du Antworten über ein Formular, entscheidest du, was du fragst und was mit den Antworten passiert. Hier steht, was SCNX tut und was bei dir liegt. Die rechtlichen Regeln findest du bei offiziellen Quellen wie dem [Text der DSGVO](https://eur-lex.europa.eu/eli/reg/2016/679/oj).
 
 ### Was wir speichern {#what-we-store}
 
@@ -175,7 +186,7 @@ Wir speichern zu einer Antwort keine IP-Adresse, keine Geräteinformationen und 
 
 Zwei Dinge nutzen die Verbindung des Besuchers, ohne dass etwas davon mit der Antwort gespeichert wird:
 
-- **Die Spamschutz-Prüfung.** Der Browser des Besuchers lädt die Prüfung direkt vom Anbieter: Cloudflare Turnstile bei **Unsichtbare Prüfung**, hCaptcha bei **Sichtbares Rätsel**. Beim Absenden geben wir die IP-Adresse des Besuchers an diesen Anbieter weiter, damit er die Prüfung bestätigen kann. Der Anbieter verarbeitet diese Daten nach seinen eigenen Bedingungen.
+- **Die Spamschutz-Prüfung.** Bei **Unsichtbare Prüfung** oder **Sichtbares Rätsel** lädt der Browser die Prüfung direkt vom Anbieter (Cloudflare Turnstile oder hCaptcha), und beim Absenden geben wir die IP-Adresse an diesen Anbieter weiter, damit er die Prüfung bestätigen kann. Er verarbeitet die Daten nach seinen eigenen Bedingungen. Bei **Einfache Prüfung im Browser** löst und prüft SCNX die Aufgabe selbst, ohne andere Firmen.
 - **Die Begrenzung der Antworten.** Wir nutzen die IP-Adresse des Besuchers kurz, um zu begrenzen, wie viele Antworten ein Besucher schicken kann. Sie liegt nur im Arbeitsspeicher und wird nie in unsere Datenbank geschrieben.
 
 ### Was Besucher sehen {#visitor-notice}
@@ -199,3 +210,47 @@ Formulare selbst sind live. Ihre Fragen und Einstellungen wirken sofort, genauso
 Der **Formular**-Block gehört aber zu deiner Seite. Den Block auf eine Seite zu setzen, ihn zu entfernen oder den Text, den Stil, die Farbe oder die Schrift des **Absenden-Buttons** oder die **Danke-Nachricht** zu ändern, erscheint auf deiner Live-Website erst, nachdem du [veröffentlichst](/docs/sites/publishing). Das Gleiche gilt für die **Button-Farbe** und die **Button-Schrift** in deinem Design.
 
 Löschst du ein Formular, das noch auf einer Seite steht, bleibt der Block stehen, die Auswahl zeigt "Gelöschtes Formular", und Besucher sehen "Dieses Formular ist gerade nicht verfügbar." Entferne den Block oder wähle ein anderes Formular und veröffentliche danach.
+
+## Probleme lösen {#troubleshooting}
+
+**Das Formular erscheint nicht auf meiner Seite.**
+Füge der Seite einen **Formular**-Block hinzu, wähle in seiner Option **Formular** dein Formular und veröffentliche.
+
+**Besucher sehen „Dieses Formular ist gerade geschlossen.“**
+**Antworten annehmen** ist aus. Schalte es im Tab **Einstellungen** des Formulars ein und speichere.
+
+**Besucher sehen „Dieses Formular nimmt keine Antworten mehr an.“**
+Das **Antwort-Limit** ist erreicht. Erhöhe es, leere das Feld oder lösche Antworten, die du nicht mehr brauchst.
+
+**Besucher sehen „Dieses Formular ist gerade nicht verfügbar.“**
+Das Formular wurde gelöscht. Wähle im Block ein anderes und veröffentliche.
+
+**„Bitte schließe die Überprüfung oben ab, um fortzufahren.“ oder „Die Überprüfung ist fehlgeschlagen. Versuch es bitte erneut.“**
+Die Spamschutz-Prüfung ist noch nicht bestanden. Lade die Seite neu und versuch es erneut. Steht da, dass die Prüfung nicht geladen wurde, blockiert sie wahrscheinlich ein Blocker, dann erlaube deine Website darin.
+
+**„Das ging etwas zu schnell, warte einen Moment und sende dann erneut.“**
+Vor dem Absenden gibt es eine kurze Mindestzeit. Warte ein paar Sekunden.
+
+**„Diese Formular-Sitzung ist abgelaufen, bitte sende erneut ab.“**
+Die Seite war zu lange offen. Sende erneut oder lade die Seite vorher neu.
+
+**„Zu viele Antworten von hier. Versuch es in ein paar Minuten erneut.“**
+Von derselben Verbindung kamen in kurzer Zeit mehrere Antworten. Warte ein paar Minuten.
+
+**„In der Vorschau einer unveröffentlichten Website können keine Antworten gesendet werden.“**
+In der Vorschau kann man nichts absenden. Teste auf der veröffentlichten Website.
+
+**In Discord kommt keine Nachricht an.**
+Prüfe, ob es den Webhook in Discord noch gibt und ob der Link unter **Discord-Benachrichtigung** vollständig ist, und sende eine Testantwort. Die Antwort steht so oder so im Tab **Antworten**.
+
+## Was können Formulare nicht? {#limitations}
+
+- Keine E-Mail bei neuen Antworten. Nutze die [Discord-Benachrichtigung](#webhook).
+- Keine Datei-Uploads.
+- Keine vorausgefüllten Antworten über einen Discord-Login, denn Besucher melden sich nicht an.
+
+## Verwandte Seiten {#related}
+
+- [Veröffentlichen & live gehen](/docs/sites/publishing)
+- [Inhaltsregeln & Rechtliches](/docs/sites/content-and-legal)
+- [Custom-Commands-Flows für deine Website](/docs/custom-commands/scnx-sites) - mit einem Bot-Flow auf Antworten reagieren

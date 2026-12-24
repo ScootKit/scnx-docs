@@ -35,6 +35,17 @@ You see:
 
 These are page views, not unique visitors. Analytics only counts your published site: views of your draft through the editor or a preview link are not counted, and nothing is counted before your first publish.
 
+## Troubleshooting {#troubleshooting}
+
+**I see no numbers.**
+Only the published site is counted. Views of your draft and preview links don't count.
+
+**The conversion column is empty.**
+The form isn't placed on a page, or some views fell under **Other (limit reached)** in that period.
+
+**I want to use another analytics tool.**
+You can add Plausible or Umami, see [Services for your whole site](/docs/sites/embeds-and-integrations#site-integrations). Other tracking scripts aren't possible.
+
 ## Tracking campaigns with UTM tags {#utm}
 
 Add UTM tags to the links you share and you can see which post, newsletter or ad brought visitors in. For example:

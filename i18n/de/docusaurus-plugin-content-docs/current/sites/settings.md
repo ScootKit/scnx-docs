@@ -17,7 +17,7 @@ SCNX Sites befindet sich in der aktiven Beta-Phase, und wir ändern dabei laufen
 
 **Einstellungen** findest du im Sites-Menü im Dashboard deines Servers, neben **Übersicht**, **Seiten**, **Editor**, **Navigation**, **Blog**, **Formulare** und **Domains**.
 
-In den **Einstellungen** steckt alles zu deiner Website, was keine Seite und kein Design ist. Die Seite ist in Karten aufgeteilt, in dieser Reihenfolge: **Allgemein**, **Suche & Teilen**, **Rechtliche Angaben**, **Bot-Schutz**, **Wartungsmodus**, **Branding** und **Gefahrenzone**.
+In den **Einstellungen** steckt alles zu deiner Website, was keine Seite und kein Design ist. Die Seite ist in Karten aufgeteilt, in dieser Reihenfolge: **Allgemein**, **Suche & Teilen**, **Rechtliche Angaben**, **Bot-Schutz**, **Benutzerdefinierte Bot-Abläufe** (nur auf Servern, auf denen das verfügbar ist), **Wartungsmodus**, **Branding** und **Gefahrenzone**.
 
 ![Die Karte Allgemein auf der Seite Einstellungen](@site/docs/assets/sites/de/settings.png)
 
@@ -51,16 +51,29 @@ Schaltest du ihn aus, zeigen geteilte Links dein **Bild beim Teilen**, falls du 
 
 Für Suchmaschinen wie Google musst du nichts einrichten. Sobald deine Website veröffentlicht ist, hat sie automatisch:
 
-- eine **Sitemap** unter `/sitemap.xml`: eine Liste all deiner Seiten und veröffentlichten Blog-Beiträge, die Suchmaschinen lesen, um sie zu finden. Deine Seiten stehen darin in der Reihenfolge, die du auf dem Bildschirm [Seiten](/docs/sites/editor#pages) festlegst.
+- eine **Sitemap** unter `/sitemap.xml`: eine Liste all deiner Seiten und veröffentlichten Blog-Beiträge, die Suchmaschinen lesen, um sie zu finden. Deine Seiten stehen darin in der Reihenfolge, die du auf dem Bildschirm [Seiten](/docs/sites/pages-and-navigation#pages) festlegst.
 - eine **robots.txt** unter `/robots.txt`: eine kurze Datei, die Suchmaschinen sagt, was sie sich ansehen dürfen. Sie erlaubt deine ganze veröffentlichte Website.
 
 Deine Entwürfe bleiben aus den Suchergebnissen draußen. [Vorschau-Links](/docs/sites/publishing#preview) sind so markiert, dass Suchmaschinen sie nicht aufnehmen, und eine Website, die noch nicht veröffentlicht ist oder im Wartungsmodus läuft, bittet Suchmaschinen, fernzubleiben.
 
 ## Rechtliche Angaben und Bot-Schutz {#legal}
 
-Unter **Rechtliche Angaben** verlinkst du deine Datenschutzerklärung, dein Impressum und einen Kontakt für Datenfragen. Unter **Bot-Schutz** wählst du, wie die Spam-Prüfung deiner Formulare für Besucher aussieht. Beides ist vor allem wichtig, sobald deine Website ein Formular hat, deshalb erklären wir es auf der Seite [Formulare](/docs/sites/forms). Beides wirkt sofort.
+Unter **Rechtliche Angaben** verlinkst du deine Datenschutzerklärung, dein Impressum und einen Kontakt für Datenfragen. Unter **Bot-Schutz** wählst du die Spam-Prüfung deiner Formulare: **Einfache Prüfung im Browser**, **Unsichtbare Prüfung** oder **Sichtbares Rätsel**, siehe [Vergleich](/docs/sites/forms#captcha). Beides ist vor allem wichtig, sobald deine Website ein Formular hat, deshalb erklären wir es auf der Seite [Formulare](/docs/sites/forms). Beides wirkt sofort.
 
-Das Feld **Impressum** ist für einen Link zu deinem Impressum: eine Seite, auf der steht, wer die Website betreibt und wie man ihn erreicht. In manchen Ländern, zum Beispiel in Deutschland, brauchen viele Websites eins. Wir schreiben es nicht für dich, also verlinke eine Seite, die du schon hast. Es muss ein vollständiger Link sein, der mit `https://` beginnt. Dein Impressum erscheint als Link im Footer deiner Website, neben deiner Datenschutzerklärung. Ob deine Website ein Impressum braucht, erklären wir unter [Inhaltsregeln & Rechtliches](/docs/sites/content-and-legal).
+Das Feld **Impressum** ist für einen Link zu deinem Impressum, also einer Seite, die sagt, wer die Website betreibt und wie man diese Person erreicht. Es muss ein vollständiger Link mit `https://` sein und erscheint im Footer deiner Website neben der Datenschutzerklärung. Wir schreiben es nicht für dich. Offizielle Anlaufstellen findest du unter [Inhaltsregeln & Rechtliches](/docs/sites/content-and-legal#imprint-and-privacy).
+
+## Darf mein Bot meine Website nutzen? {#bot-flows}
+
+Mit der Karte **Benutzerdefinierte Bot-Abläufe** dürfen Abläufe aus dem Editor deines eigenen Bots mit deiner Website arbeiten, zum Beispiel auf Formularantworten reagieren, Beiträge schreiben oder Formulare öffnen und schließen. **Benutzerdefinierte Bot-Abläufe erlauben** schaltet alles ein. Unter **Erweitert** stellst du jedes Teil einzeln ein:
+
+| Schalter | Was ein Flow darf |
+| --- | --- |
+| **Website-Details lesen** | Formulare auflisten und reagieren, wenn ein Beitrag live geht oder ein Formular schließt |
+| **Formular-Antworten lesen** | Auf abgesendete Formulare reagieren und lesen, was Besucher geschrieben haben. Antworten können personenbezogene Daten enthalten, und Kopien, die ein Flow anlegt, bleiben über deine Aufbewahrungszeit hinaus erhalten. |
+| **Beiträge schreiben und veröffentlichen** | Blogbeiträge erstellen, ändern und zurückziehen, auch zeitgesteuert. Veröffentlichte Beiträge sieht jeder. |
+| **Formulare öffnen und schließen** | Deine Formulare öffnen und schließen |
+
+Siehe [Custom-Commands-Flows für deine Website](/docs/custom-commands/scnx-sites).
 
 ## Wartungsmodus und Gefahrenzone {#maintenance-and-delete}
 
@@ -71,3 +84,17 @@ Der **Wartungsmodus** ersetzt deine ganze Website vorübergehend durch einen kur
 Die Karte **Branding** zeigt dir, ob dein Footer die kleine SCNX-Zeile zeigt, also das SCNX-Logo mit den Worten "Diese Website läuft auf SCNX". Dort steht **SCNX-Zeile sichtbar** oder **SCNX-Zeile ausgeblendet**. Hier gibt es nichts einzustellen: Das richtet sich automatisch nach dem Tarif deines Servers. Unser Professional-Tarif und unser Enterprise-Tarif blenden die Zeile aus. Ein Tarifwechsel erreicht deine Website innerhalb weniger Minuten, ohne Veröffentlichung.
 
 Der Button **Missbrauch melden** bleibt in jedem Tarif in deinem Footer. Siehe [Branding](/docs/sites/intro#branding).
+
+## Probleme lösen {#troubleshooting}
+
+**Ich habe Website-Namen oder Vorschaubild geändert, Besucher sehen aber das alte.**
+**Allgemein** und **Suche & Teilen** gehören zum Entwurf. Veröffentliche deine Website. Dienste wie Discord zeigen eine alte Link-Vorschau unter Umständen noch eine Weile.
+
+**Ich kann eine Karte nicht speichern.**
+Du brauchst die Berechtigung **Website bearbeiten & veröffentlichen**. Hat SCNX deine Website offline genommen oder fehlt der Sites-Zugang, sind die meisten Karten gesperrt.
+
+**„Websuche aktivieren“ lässt sich nicht einschalten.**
+Eine Seite oder Weiterleitung nutzt `/search`. Ändere oder entferne sie zuerst.
+
+**Die Karte „Benutzerdefinierte Bot-Abläufe“ fehlt.**
+Sie erscheint nur auf Servern, auf denen Bot-Abläufe für Websites verfügbar sind.

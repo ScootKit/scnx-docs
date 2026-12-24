@@ -19,6 +19,8 @@ Every SCNX site comes with a free address that ends in `scnx.site`, like `my-com
 
 This page walks through the whole setup. It is the most fiddly part of Sites, so take it step by step and you will be fine.
 
+**In short:** add your domain on the **Domains** page, create a CNAME and a TXT record at your DNS provider, click **Verify**, and publish your site.
+
 ## The Domains page {#domains-page}
 
 ![The Domains page with a custom domain waiting for its CNAME and TXT records](@site/docs/assets/sites/en/domains.png)
@@ -69,7 +71,7 @@ Connect a subdomain such as `www.example.com` or `join.example.com`. This works 
 
 A root domain, also called a bare or apex domain, is the plain `example.com` without anything in front. DNS does not allow a normal CNAME record there, so it only works at DNS providers that offer **CNAME flattening**. For now we support root domains **only when your DNS is hosted at Cloudflare**.
 
-- **Your DNS is at Cloudflare.** Add `example.com` in the dashboard as usual. At Cloudflare, create a **CNAME** record with **Name** `@` and **Target** `sites.scnx.app`, set it to **DNS only** (grey cloud), and add the TXT record as for any other domain. Cloudflare flattens the CNAME automatically.
+- **Your DNS is at Cloudflare.** The dashboard labels the routing record **ALIAS** for a root domain. Add `example.com` in the dashboard as usual. At Cloudflare, create a **CNAME** record with **Name** `@` and **Target** `sites.scnx.app`, set it to **DNS only** (grey cloud), and add the TXT record as for any other domain. Cloudflare flattens the CNAME automatically.
 - **Your DNS is somewhere else.** When you add a root domain, the dashboard tells you it can't be connected directly and offers to connect `www.example.com` instead. Do that, then redirect the root domain to it as described below. You can also move your DNS to Cloudflare (it is free) and add the root domain afterwards.
 
 ### Redirect example.com to www {#redirect-to-www}
@@ -95,9 +97,9 @@ Test both `http://example.com` and `https://example.com` afterwards. Some provid
 3. Keep that page open and, in a second tab, sign in to your **domain provider** (whoever you bought the domain from, or wherever your DNS is managed).
 4. Add the **CNAME** record and the **TXT** record using the values from your dashboard. See the provider examples below.
 5. Give DNS a little time to update, then come back to the dashboard and click **Verify**.
-6. When both records are found, the domain flips to **Active** and your site starts serving on it. HTTPS is set up automatically. There is no certificate for you to buy or install.
+6. When both records are found, the domain flips to **Active** and your site starts serving on it. HTTPS is set up automatically once your site is published. There is no certificate for you to buy or install.
 
-Your site needs to be published for a custom domain to show it. If you have not published yet, you can still add and verify the domain. Visitors will see your site there once you [publish](/docs/sites/publishing).
+Your site needs to be published for a custom domain to show it. If you have not published yet, you can still add and verify the domain. Visitors will see your site there once you [publish](/docs/sites/publishing). Until then, the domain has no HTTPS certificate, so your browser shows a connection or certificate error.
 
 When we can tell who hosts your DNS, the dashboard says so above the records and adds a button that opens that provider's DNS settings. For some providers it also adds a short hint, for example to switch Cloudflare's proxy to **DNS only**. This help is optional. If we can't tell, you just see the two records.
 
@@ -135,7 +137,17 @@ Here are three common providers as examples, for the domain `www.example.com`.
 
 Any other provider (IONOS, Squarespace, OVH, Porkbun, and so on) works the same way: find where you manage DNS records, add one CNAME and one TXT with the values from your dashboard.
 
-## Verifying {#verify}
+### Common DNS mistakes {#dns-mistakes}
+
+| Mistake | Fix |
+| --- | --- |
+| The full name was typed into a field that adds your domain, giving `www.example.com.example.com` | Use only `www` and `_scnx-verify.www` |
+| On Cloudflare the CNAME has the orange proxy cloud | Switch it to **DNS only** |
+| An A or other record with the same name already exists, so the CNAME can't be saved or isn't used | Remove the old record for that name, if nothing else needs it |
+| The TXT value was shortened or has extra characters | Copy the whole value with the copy button, starting with `scnx-site-verification=` |
+| The root domain `example.com` at a provider other than Cloudflare | Connect `www.example.com` and [redirect the root domain](#redirect-to-www) |
+
+## How do I check my domain? {#verify}
 
 After you have added both records, click **Verify** next to your domain.
 
@@ -144,7 +156,7 @@ After you have added both records, click **Verify** next to your domain.
 
 DNS changes are not instant. They usually apply within a few minutes, but they can take longer depending on your provider and the record's TTL, up to a day or so in the slowest cases. If a first **Verify** does not pass, wait a little and try again rather than changing the records. As long as the values match what your dashboard shows, they will be found once DNS has caught up.
 
-## Domain status {#status}
+## What do the domain statuses mean? {#status}
 
 Each domain shows one of three badges:
 
@@ -155,6 +167,44 @@ Each domain shows one of three badges:
 | **Checks failing** | The domain is active, but our last regular check could not confirm its records. It still serves your site for now.     |
 
 On an active domain, click **Show DNS records** to see the two records again.
+
+### Messages after Verify or Add {#messages}
+
+**"We couldn't find either DNS record yet. New records can take a while to spread. Check both below and try again."**  
+Cause: Neither record is visible yet.  
+Fix: Check both records, wait, try again.
+
+**"We found your TXT record, but not the CNAME record. Check the CNAME below and try again."**  
+Cause: The routing record is missing or wrong.  
+Fix: Point the CNAME at `sites.scnx.app`, and on Cloudflare use **DNS only**.
+
+**"Your domain points at us, but we couldn't find the TXT record that proves it's yours. Check the TXT record below and try again."**  
+Cause: The TXT record is missing or wrong.  
+Fix: Check the name starts with `_scnx-verify.` and the value is complete.
+
+**"We found your TXT record, but your domain doesn't point at us yet. Check the ALIAS record below and try again."**  
+Cause: Root domain without the routing record.  
+Fix: Add the record pointing to `sites.scnx.app`.
+
+**"That check didn't pass, but your domain is still active."**  
+Cause: A regular or manual check failed once.  
+Fix: Check your records, then verify again.
+
+**"That doesn't look like a valid domain. Please check it and try again."**  
+Cause: Typo, or something like `https://` or a path in the field.  
+Fix: Enter only the domain, like `www.example.com`.
+
+**"That domain is already in use."**  
+Cause: It is connected to a site already.  
+Fix: Remove it there first.
+
+**"That domain is reserved and can't be used."**  
+Cause: It is one we keep for ourselves.  
+Fix: Use your own domain.
+
+**"... can't be connected directly"**  
+Cause: A root domain outside Cloudflare.  
+Fix: Use **Connect www.** and redirect the root.
 
 ## After it is active {#after}
 
@@ -179,25 +229,16 @@ Removing a domain also works when your server has lost its Sites access (see [If
 
 ## Embeds {#embeds}
 
-The **Embeds** card at the bottom of the Domains page connects your own embeds to your site. These are the link previews you build on [your embeds page](https://scnx.app/user/embeds). Each connected embed gets its own address on your site, starting with `/embeds/`, and visitors see it in your site's design. The address uses your active custom domain if you have one, and your `scnx.site` address if not.
+The **Embeds** card at the bottom of the Domains page shows your own link previews on your site, at addresses starting with `/embeds/`. It needs the **Edit & publish website** permission. How it works, and what visitors and Discord see, is explained in [Showing your embeds on your site](/docs/sites/small-features#embed-links).
 
 ![The Embeds card on the Domains page with one connected embed and the Connect embed button.](@site/docs/assets/sites/en/embeds-card.png)
-
-- Choose an embed under **Embed to connect** and click **Connect embed**. To remove it again, click **Disconnect**. Its address then shows the page-not-found page.
-- You can only connect your own embeds.
-- Connecting and disconnecting take effect right away. You do **not** have to publish your site again.
-- An embed that was deleted or taken down is marked **Unavailable** and shows nothing until you fix it on your embeds page.
-- If one of your pages or redirects already uses `/embeds`, remove it before you connect an embed.
-- You need the **Edit & publish website** permission to connect embeds.
-
-For what visitors and Discord see, see [Showing your embeds on your site](/docs/sites/small-features#embed-links).
 
 ## Troubleshooting {#troubleshooting}
 
 - **Verify keeps failing.** Confirm both records exist and their values exactly match your dashboard. Check that you did not type the full name into a field that adds your domain by itself. On Cloudflare, make sure the CNAME is **DNS only** (grey cloud). Then wait a few minutes and try again.
 - **Only the CNAME or only the TXT is found.** Add the missing one. Both are required.
 - **I want to use my root domain.** Root domains like `example.com` work when your DNS is hosted at Cloudflare. Otherwise connect `www.example.com` and redirect the root domain to it. See [Root domains](#root-domains).
-- **The domain is active, but the site does not show.** Make sure your site is published.
+- **The domain is active, but the site does not show, or the browser shows a certificate error.** Publish your site. The certificate is only issued for a published site.
 - **It worked, then the site went offline on the custom domain.** A record was probably removed or changed at your provider. Put both records back and the domain becomes active again on its own. Your `scnx.site` address keeps working throughout.
 - **"That domain is already in use."** The domain is already connected to a site. Each domain can only be connected to one site at a time.
 - **The buttons are missing for me.** Adding, checking and removing custom domains needs the **Domains, rollback & delete** permission (or **Website Administrator**). Ask the server owner or a co-owner.

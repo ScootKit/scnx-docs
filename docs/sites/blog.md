@@ -16,6 +16,20 @@ SCNX Sites is in active beta, and we're changing a lot of things as we go. We'll
 
 Give your community somewhere to read your news. The blog is a set of posts with its own page on your site, an RSS feed, a block you can drop onto any page, and optional announcements in your Discord server.
 
+## What can you do with the blog? {#what-you-can-do}
+
+| You want to                          | Read                                          |
+| ------------------------------------ | --------------------------------------------- |
+| Write and publish a post             | [Writing a post](#write), [Publishing](#drafts) |
+| Plan a post for later                | [Publishing and scheduling](#drafts)          |
+| Change many posts at once            | [Bulk actions](#bulk)                         |
+| Set up authors, categories and tags  | [Authors](#authors), [Categories](#categories), [Tags](#tags) |
+| Choose how the blog looks            | [Layouts](#layouts), [The post page](#post-page) |
+| Announce posts in Discord            | [Discord announcements](#announcements)       |
+| Fix a problem                        | [Troubleshooting](#troubleshooting)           |
+
+Posts have no comment section. Link to a Discord channel if you want readers to discuss them.
+
 ## The Blog screen {#blog-screen}
 
 ![The Blog screen with a draft, a scheduled post and three live posts](@site/docs/assets/sites/en/blog-list.png)
@@ -58,7 +72,7 @@ If some posts fail, for example because one was flagged by our content check, th
 
 Click **New post** to start a new post.
 
-## Writing a post {#write}
+## How do I write a post? {#write}
 
 ![The post editor with the title, the formatting bar and the text, and the Post settings panel open on the right](@site/docs/assets/sites/en/post-editor.png)
 
@@ -142,7 +156,7 @@ Switch from **Write** to **Preview** in the top bar to see your post the way it 
 
 The preview leaves out the previous/next links, and the date shows when the post is scheduled for, or that it is not published yet. Links in the preview don't go anywhere. Switch back to **Write** and you are right where you left off.
 
-## Publishing and scheduling {#drafts}
+## How do I publish or schedule a post? {#drafts}
 
 A post is in one of three states:
 
@@ -272,7 +286,7 @@ You can also look at your blog inside the site editor. Open the page switcher at
 
 The editor then shows your real blog page with your design. Click a post to look at it, and use the page buttons to browse. This view is for looking only. The panel on the left has **Open Blog** and **Blog layout settings** to take you to the Blog screen. The **Design** and **Footer & bar** panels still work, so you can tune your theme while looking at your blog.
 
-## Discord announcements {#announcements}
+## How do I announce posts in Discord? {#announcements}
 
 Your blog can post a message in a Discord channel whenever a post goes live. Set it up under **Announce new posts on Discord** in the **Announcements** tab of the Blog screen:
 
@@ -330,3 +344,20 @@ Two things to keep in mind:
 
 - Your blog is only visible while your site itself is published and not in maintenance mode.
 - The theme, menu and footer around your blog come from the last version of your site you published. If you change your design, publish your site to see it on the blog too. See [Publishing](/docs/sites/publishing).
+
+## Troubleshooting {#troubleshooting}
+
+**My new post isn't on the site.**
+It is still a draft or scheduled for later, or your site is not published or in maintenance mode.
+
+**My edit to a published post doesn't show.**
+Click **Update**. The top bar shows **Published · unpublished changes** until you do.
+
+**A new post doesn't save.**
+It needs a title first ("Add a title to save"). For other messages see [Saving happens on its own](#autosave).
+
+**No Discord announcement was sent.**
+Each post is announced only once, and only when you tick **Announce in Discord**. Check the webhook on the **Announcements** tab, that your site is published and not in maintenance mode, and use **Send a preview**.
+
+**The blog doesn't use my new design.**
+The theme, menu and footer come from your last publish. Publish your site.

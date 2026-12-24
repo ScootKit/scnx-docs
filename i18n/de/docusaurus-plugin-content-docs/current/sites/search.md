@@ -46,3 +46,14 @@ Die `/search`-Seite selbst wird von Suchmaschinen ferngehalten.
 Eine neue oder geänderte Seite ist nach dem [Veröffentlichen deiner Website](/docs/sites/publishing) durchsuchbar. Blogbeiträge sind sofort nach dem Veröffentlichen durchsuchbar. Solange deine Website nicht veröffentlicht ist oder im [Wartungsmodus](/docs/sites/publishing#maintenance) steht, funktioniert die Suche nicht.
 
 Ergebnisse müssen alle gesuchten Wörter enthalten. Titel zählen stärker als Überschriften, Überschriften stärker als Fließtext. Eine Suche darf bis zu 100 Zeichen und bis zu 6 Wörter enthalten, längere Eingaben werden gekürzt.
+
+## Probleme lösen {#troubleshooting}
+
+**Es gibt kein Suchfeld.**
+**Websuche aktivieren** ist aus. Websites, die es schon vor der Suche gab, starten mit ausgeschalteter Suche. Schalte sie unter **Einstellungen** > **Suche & Teilen** ein.
+
+**Die Suche lässt sich nicht einschalten.**
+Eine Seite oder Weiterleitung nutzt `/search`. Benenne sie um oder lösche sie.
+
+**Eine neue Seite wird nicht gefunden.**
+Veröffentliche deine Website. Die Suche liest nur die Live-Version.

@@ -35,6 +35,17 @@ Du siehst:
 
 Das sind Seitenaufrufe, keine einzelnen Besucher. Gezählt wird nur deine veröffentlichte Website: Aufrufe deines Entwurfs im Editor oder über einen Vorschau-Link zählen nicht, und vor deiner ersten Veröffentlichung wird nichts gezählt.
 
+## Probleme lösen {#troubleshooting}
+
+**Ich sehe keine Zahlen.**
+Gezählt wird nur die veröffentlichte Website. Aufrufe deines Entwurfs und von Vorschau-Links zählen nicht.
+
+**Die Spalte zur Conversion ist leer.**
+Das Formular steht auf keiner Seite, oder Aufrufe sind in diesem Zeitraum unter der Sammelzeile nach Erreichen des Limits gelandet.
+
+**Ich möchte ein anderes Analyse-Tool nutzen.**
+Plausible oder Umami kannst du hinzufügen, siehe [Dienste für die ganze Website](/docs/sites/embeds-and-integrations#site-integrations). Andere Tracking-Scripts gehen nicht.
+
 ## Kampagnen mit UTM-Tags verfolgen {#utm}
 
 Füge den Links, die du teilst, UTM-Tags hinzu, dann siehst du, welcher Beitrag, welcher Newsletter oder welche Anzeige Besucher gebracht hat. Zum Beispiel:
