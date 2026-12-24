@@ -111,12 +111,11 @@ the 31st fires on Jan 31, Feb 28, Mar 31, Apr 30, and so on.
 The number of **pending** scheduled messages you can have at once is capped per plan. A recurring series counts as
 a single pending message, and sent, cancelled, or stopped messages do not count toward the limit.
 
-| Plan                      | Max pending scheduled messages |
-| ------------------------- | ------------------------------ |
-| STARTER                   | 2                              |
-| ACTIVE_GUILD              | 10                             |
-| UNLIMITED / PRO           | 25                             |
-| PROFESSIONAL / ENTERPRISE | 50                             |
+| Plan                  | Max pending scheduled messages |
+| --------------------- | ------------------------------ |
+| Our Starter plan      | 2                              |
+| Our Unlimited plan    | 25                             |
+| Our Professional plan | 50                             |
 
 When you are at your plan's limit, scheduling a new message is rejected and nothing is created - cancel or wait
 for a pending message to be sent to free up a slot.

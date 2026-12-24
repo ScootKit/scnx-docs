@@ -50,6 +50,10 @@ dieser Anleitung angezeigt, aber du kannst dort auch auf "Weiter" klicken, da du
 
 ## 2. Anmeldedaten eingeben {#step-2}
 
+Hat dein Server schon einen SCNX-Bot (zum Beispiel einen Custom-Bot), bietet dir SCNX an, dessen Zugangsdaten für
+Verknüpfte Rollen zu nutzen. Wähle ihn aus, dann brauchst du keine neue Anwendung. Sonst wählst du "Anderen Bot-Token
+verwenden" und legst eine neue App an:
+
 Du musst eine neue App in deinem Discord Developer
 Dashboard erstellen.
 
@@ -109,7 +113,7 @@ eingibst, um spätere Probleme zu vermeiden. Für diesen Schritt benötigst du d
 Nachdem du die Redirect-URL eingegeben und gespeichert hast, bleibe bitte auf der "Oauth2"-Seite. Generiere unter "Client Information"
 das Client Secret, indem du unter dem Feld "Client Secret" auf "Reset Secret" klickst. Discord bittet dich möglicherweise, dein
 Konto durch Eingabe eines 2FA-Codes zu verifizieren. Sobald dies erledigt ist, kannst du das Client Secret kopieren. Gib den kopierten Wert in dein
-SCNX Dashboard ein und klicke auf "Verknüpfte Rollen erstellen", um die Einrichtung abzuschließen.
+SCNX Dashboard ein und klicke auf "Neue Linked-Rolle erstellen", um die Einrichtung abzuschließen.
 
 ![Dieser Screenshot zeigt, wie man das Client Secret kopiert](@site/docs/assets/linked-roles/setup/copy-client-secret.png)
 
@@ -119,7 +123,7 @@ SCNX Dashboard ein und klicke auf "Verknüpfte Rollen erstellen", um die Einrich
 Dein neuer Verknüpfte Rollen Bot bleibt nicht online, es sei denn, du verwendest ein anderes SCNX-Produkt mit denselben Anmeldedaten.
 :::
 
-Schließe die Einrichtung ab, indem du den Verknüpfte Rollen Bot auf deinen Server einlädst. Klicke dazu im Dashboard auf "Verknüpfte-Rollen-Bot einladen".
+Schließe die Einrichtung ab, indem du den Verknüpfte Rollen Bot auf deinen Server einlädst. Klicke dazu im Dashboard auf "Lade deinen verknüpften Rollen-Bot ein".
 Sobald dies erledigt ist, kannst du mit der Erstellung deiner ersten Verknüpften Rolle fortfahren. Um mehr darüber zu erfahren, fahre in
 unserer [Dokumentation zur Rollenverwaltung](/docs/linked-roles/role-management#create-linked-scnx-role) fort, wo wir erklären, wie du
 deine Verknüpften Rollen auf SCNX und auf Discord erstellst. Du kannst auch

@@ -7,6 +7,10 @@ sidebar_label: "Bot-Module"
 
 # Flows für Bot-Module
 
+:::note Braucht die Beta-Version deines Bots
+Die Flow-Unterstützung für Zahlenraten, Wichteln, das Halloween-Event, die winterlichen Feiertage und die Team-Ziele ist noch nicht in der stabilen Bot-Version. Stelle deinen Bot auf die [Public Beta](/docs/scnx/guilds/bots#beta) um, um sie zu nutzen.
+:::
+
 Flows reagieren nicht nur auf Discord-Ereignisse. Sie können auch auf die eingebauten Module deines Bots reagieren und sie steuern. Du kannst den Gewinner eines Zahlenspiels mit einer Rolle belohnen, einem Mitglied danken, wenn ein Boss-Kampf gewonnen ist, oder einen Wochenbericht in deinen eigenen Worten posten, alles im Flow-Editor.
 
 ## So funktioniert es {#how-it-works}

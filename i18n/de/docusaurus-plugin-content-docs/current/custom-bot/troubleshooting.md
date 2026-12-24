@@ -10,30 +10,64 @@ Diese Anleitung hilft dir, häufige Probleme mit deinem SCNX-Eigenem-Bot zu lös
 
 ## Allgemeine Probleme {#general}
 
+Fang hier an: Öffne das [Dashboard deines Bots](https://scnx.app/de/glink?page=bot/manage) und schau dir den Status und
+eventuelle Warnboxen oben an. Danach lohnt sich die Seite "Probleme" deines Bots. Dort werden die meisten Fehler mit
+Lösung benannt.
+
 ### Der Bot wird als offline angezeigt {#bot-offline}
 
 <details>
   <summary>Der Bot wird auf Discord nicht als online angezeigt</summary>
   <ul>
-    <li>Öffne dein <a href="https://scnx.app/de/glink?page=bot/manage">„Bot-Status"-Panel</a> und prüfe, ob der Bot läuft.</li>
-    <li>Sollte der Bot offline sein, klicke auf „Bot starten", damit er wieder erreichbar ist.</li>
-    <li>Wird dein Bot als online angezeigt, ist aber in Discord noch offline? Hab ein wenig Geduld – es kann bis zu 5 Minuten dauern, bis Discord den Status übernimmt.</li>
-    <li>Versuche, den Bot über das „Bot-Status"-Panel neu zu starten.</li>
-    <li>Prüfe den Fehler-Log in deinem Dashboard auf Fehler beim Starten des Bots.</li>
+    <li>Öffne das <a href="https://scnx.app/de/glink?page=bot/manage">Dashboard deines Bots</a> und prüfe den Status.</li>
+    <li>Ist der Bot gestoppt, klicke auf "Bot starten".</li>
+    <li>Im Starter-Plan stoppt der Bot, wenn die kostenlose Zeit abläuft. <a href="/docs/custom-bot#keep-online">Verlängere den Plan</a> mit einem Werbevideo und starte den Bot.</li>
+    <li>Läuft der Bot laut Dashboard, ist in Discord aber offline? Warte kurz. Discord braucht bis zu 5 Minuten, um den Status zu übernehmen.</li>
+    <li>Kommt er trotzdem nicht online, klicke auf "Bot neustarten" und öffne das "Fehler-Log" im Dashboard.</li>
   </ul>
+</details>
+
+### Das Dashboard sagt dir, warum der Bot nicht läuft {#blocked}
+
+<details>
+  <summary>Eine Warnbox sagt, dass der Bot nicht starten kann oder nicht funktioniert</summary>
+
+| Meldung | Das hilft |
+| --- | --- |
+| "Dein Bot läuft, ist aber noch nicht auf deinem Server" | Lade den Bot über den Einladen-Button ein und wähle deinen Server. |
+| "Discord hat deinen Bot-Token abgelehnt" | Setze den Token im [Discord Developer Portal](https://discord.com/developers/applications) unter "Bot" zurück, trage ihn mit "Bot-Token ändern" ein und starte den Bot. Siehe [Bot-Token ändern](/docs/scnx/guilds/bots#change-token). |
+| "Discord hat den Start deines Bots abgelehnt" | Aktiviere im Developer Portal unter "Bot" die "Presence Intent", "Server Members Intent" und "Message Content Intent", speichere und starte den Bot. |
+| "Dein Bot wurde von deinem Server entfernt" | Lade den Bot wieder ein und starte ihn. |
+| "SCNX akzeptiert deinen Bot nicht mehr" | Klicke auf "Zugriffstoken neu abgleichen und starten". Stoppt er sofort wieder, [melde dich beim Support](https://scnx.app/help). |
+| "Die Konfiguration deines Bots ist ungültig" | Öffne die Seite "Probleme", korrigiere die genannte Einstellung und starte den Bot. |
+
 </details>
 
 ### Der Bot reagiert nicht auf Befehle {#not-responding}
 
 <details>
-  <summary>Der Bot reagiert auf keine Slash-Befehle</summary>
+  <summary>Befehle tun nichts, oder Discord meldet, dass die Anwendung nicht reagiert</summary>
   <ul>
-    <li>Vergewissere dich, dass der Bot-Status auf „Online" steht. (siehe <a href="#bot-offline">Der Bot wird auf Discord nicht als online angezeigt</a>).</li>
-    <li>Stelle sicher, dass der Bot mit den korrekten Berechtigungen auf deinen Server eingeladen wurde. Lade den Bot erneut über dein <a href="https://scnx.app/de/glink?page=bot/manage">Dashboard</a> ein, falls benötigt.</li>
-    <li>Stelle sicher, dass der Bot über die <code>Kanäle ansehen</code> und <code>Nachrichten senden</code> Berechtigungen im entsprechenden Kanal verfügt.</li>
-    <li>Prüfe in deinen Discord-Servereinstellungen, ob der Befehl auf bestimmte Rollen oder Kanäle beschränkt ist (Servereinstellungen > Integrations).</li>
-    <li>Versuche, die Konfiguration des Bots über das „Bot-Status"-Panel neu zu laden.</li>
+    <li>Prüfe, ob der Bot online ist (siehe <a href="#bot-offline">Der Bot wird als offline angezeigt</a>).</li>
+    <li>Öffne im Developer Portal deine Applikation unter "General Information" und lass das Feld "Interactions Endpoint URL" komplett leer. Starte den Bot danach neu. Steht dort etwas, bekommt dein Bot keine Befehle.</li>
+    <li>Starte den Bot neu und prüfe das "Fehler-Log".</li>
   </ul>
+</details>
+
+<details>
+  <summary>Der Bot antwortet auf einen Befehl mit einer Warnung</summary>
+
+Die Meldungen erscheinen in der Sprache deines Bots. Hier auf Englisch:
+
+| Der Bot schreibt | Das bedeutet es |
+| --- | --- |
+| "The bot is currently starting up. Please try again in a few minutes." | Der Bot startet noch. Versuch es gleich nochmal. |
+| "Not enough permissions" | Der Befehl ist nur für Server-Eigentümer und Trusted Admins, zum Beispiel `/reload`. |
+| "This command is currently disabled by the server configuration." | Der Befehl ist in deinen Einstellungen ausgeschaltet. |
+| "Command not found"                            | Der Befehl gehört zu einem ausgeschalteten Modul oder einem gelöschten eigenen Befehl. Prüfe die [Module](https://scnx.app/de/glink?page=bot/modules), speichere und starte deine Discord-App neu. |
+| "You can't use this here - you don't have permission to send messages in this channel." | Nutze den Befehl in einem Kanal, in dem du schreiben darfst. |
+| "Command execution failed" | Prüfe die Seite "Probleme" und das "Fehler-Log". Kommst du nicht weiter, schick dem [Support](https://scnx.app/help) einen Screenshot der Meldung. |
+
 </details>
 
 ### Slash-Befehle werden nicht angezeigt {#missing-commands}
@@ -41,11 +75,12 @@ Diese Anleitung hilft dir, häufige Probleme mit deinem SCNX-Eigenem-Bot zu lös
 <details>
   <summary>Slash-Befehle werden in der Befehlsauswahl nicht angezeigt</summary>
   <ul>
-    <li>Stelle sicher, dass das Modul, welches den Befehl bereitstellt, in deinem <a href="https://scnx.app/de/glink?page=bot/modules">Dashboard</a> aktiviert ist.</li>
-    <li>Lade nach dem Aktivieren eines Moduls die Konfiguration deines Bots neu oder starte den Bot neu.</li>
-    <li>Discord kann bis zu einer Stunde benötigen, um Slash-Befehle überall zu synchronisieren. Versuche, deinen Discord-Client neu zu starten.</li>
-    <li>Stelle sicher, dass der Bot über die <code>applications.commands</code> Berechtigungen verfügt. Du kannst dies überprüfen, indem du den Bot über dein Dashboard erneut einlädst.</li>
-    <li>Prüfe in deinen Discord-Servereinstellungen, ob der Befehl auf bestimmte Rollen oder Kanäle beschränkt ist (Servereinstellungen > Integrations > Dein Bot).</li>
+    <li>Prüfe unter <a href="https://scnx.app/de/glink?page=bot/modules">Module</a>, ob das Modul zum Befehl eingeschaltet ist und du gespeichert hast.</li>
+    <li>Klicke im Dashboard auf "Konfiguration neu laden" (oder nutze <code>/reload</code>).</li>
+    <li>Starte deine Discord-App neu oder lade sie mit Strg+R (Cmd+R am Mac) neu.</li>
+    <li>Discord zeigt dir nur Befehle, die du nutzen darfst. Prüfe Servereinstellungen > Integrationen > dein Bot und lies <a href="/docs/custom-bot/slash-commands">Berechtigungen für Slash-Befehle</a>.</li>
+    <li>Fehlen alle Befehle deines Bots, lade ihn über das Dashboard erneut ein, damit er Befehle anlegen darf.</li>
+    <li>Discord begrenzt, wie viele Befehle pro Tag neu angelegt werden können. Die Seite "Probleme" sagt dir das. Lade den Bot dann nach 24 Stunden neu.</li>
   </ul>
 </details>
 
@@ -150,9 +185,9 @@ Der Bot kann den Nicknamen des Server-Eigentümers nicht ändern. Dies ist eine 
 <details>
   <summary>Änderungen an der Konfiguration werden nicht übernommen</summary>
   <ul>
-    <li>Nachdem du die Einstellungen im Dashboard geändert hast, musst du die Konfiguration über das <a href="https://scnx.app/de/glink?page=bot/manage">„Bot-Status"-Panel</a> neuladen.</li>
-    <li>Einige Änderungen (wie das Aktivieren neuer Module) erfordern möglicherweise einen vollständigen Neustart des Bots.</li>
-    <li>Überprüfe den Fehler-Log auf konfigurationsbezogene Fehler.</li>
+    <li>Speichere und lade den Bot dann neu: mit "Konfiguration jetzt neu laden" im Fenster nach dem Speichern oder mit "Konfiguration neu laden" im <a href="https://scnx.app/de/glink?page=bot/manage">Dashboard deines Bots</a>.</li>
+    <li>Änderungen an den Grundeinstellungen des Bots brauchen einen Neustart ("Bot neustarten").</li>
+    <li>Prüfe die Seite "Probleme" und das "Fehler-Log".</li>
   </ul>
 </details>
 
@@ -186,10 +221,10 @@ Hier findest du häufige Fehler, die du im Fehler-Log deines Bots finden kannst,
 
 Der Fehler-Log ist dein wichtigstes Werkzeug zur Diagnose von Problemen. Du findest es in deinem [„Bot-Status"-Panel](https://scnx.app/de/glink?page=bot/manage).
 
-1. Öffne dein [Dashboard](https://scnx.app/de/glink?page=bot/manage) und klicke dort auf den Fehler-Log.
+1. Öffne das [Dashboard deines Bots](https://scnx.app/de/glink?page=bot/manage) und klappe in der Statuskarte das "Fehler-Log" auf.
 2. Suche nach aktuellen Fehlermeldungen, die dem Zeitraum deines Problems entsprechen.
 3. Die Fehlermeldung enthält in der Regel den Namen des Moduls und eine Beschreibung dessen, was genau den Fehler verursacht hat
-4. Falls du das Problem nicht selbst lösen kannst, teile den Fehler-Log mit dem [SCNX Support Team](https://scnx.app/help).
+4. Kommst du nicht weiter, [teile deine Logs](/docs/scnx/guilds/bots#sharing-logs) mit dem [SCNX Support Team](https://scnx.app/help).
 
 ## Modulspezifische Fehlerbehebung {#module-troubleshooting}
 

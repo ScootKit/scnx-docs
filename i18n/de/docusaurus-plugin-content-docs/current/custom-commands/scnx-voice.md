@@ -7,6 +7,10 @@ sidebar_label: "Voice-Support in Flows"
 
 # Voice-Support in Flows
 
+:::note Braucht die Beta-Version deines Bots
+Die Schritte und Auslöser für SCNX-Dienste sind noch nicht in der stabilen Bot-Version. Stelle deinen Bot auf die [Public Beta](/docs/scnx/guilds/bots#beta) um, um sie zu nutzen.
+:::
+
 Flows können die Warteschlange des [Voice-Supports](/docs/support-bot/voice-support/intro) verfolgen und Anrufer und Gespräche verwalten. Diese Seite gehört zu [SCNX-Dienste in Flows](./scnx-services.md); die anderen Produkte sind [Support-Bot](./scnx-support.md), [Linked Roles](./scnx-linked-roles.md) und [Sites](./scnx-sites.md).
 
 ## Was du bauen kannst {#use-cases}

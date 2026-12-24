@@ -7,6 +7,10 @@ sidebar_label: "Sites"
 
 # Sites in flows
 
+:::note Needs the beta version of your bot
+Steps and triggers for SCNX services aren't part of the stable bot version yet. Switch your bot to the [public beta](/docs/scnx/guilds/bots#beta) to use them.
+:::
+
 Flows can work with your [SCNX Sites](/docs/sites/intro) website: react to what visitors send in, publish posts and control your forms, all from the commands and automations you already build.
 
 ## What you can build {#use-cases}
@@ -29,7 +33,7 @@ The answers of a form are written by visitors and can be wrong or hostile. Do no
 
 ## You decide what flows may do {#permissions}
 
-A flow can only act on your website after you allow it. Switch on **Allow custom bot flows** in the settings of the product, then switch on each permission below it separately, for example reading form answers, writing and publishing posts or opening and closing forms. A step without its permission fails with a message that names the switch to turn on. See the [overview of SCNX services in flows](./scnx-services.md) for how this works across all products.
+A flow can only act on your website after you allow it. In your server's dashboard, open **Sites** > **Settings** and find the [**Custom bot flows**](/docs/sites/settings#bot-flows) card. **Allow custom bot flows** turns on everything, and under **Advanced** you can switch each permission separately: **Read website details**, **Read form answers**, **Write and publish posts** and **Open and close forms**. A step without its permission fails with a message that names the switch to turn on. See the [overview of SCNX services in flows](./scnx-services.md) for how this works across all products.
 
 ## Triggers and steps {#triggers-and-steps}
 
@@ -54,3 +58,17 @@ A flow can only act on your website after you allow it. Switch on **Allow custom
 | [List the site forms](./reference/actions/scnx-services/scnx-sites.md#sx-sites--list-forms)       | Lists the forms of your website, at most 25.     |
 
 All inputs, outputs and error cases are in the generated reference: [triggers](./reference/triggers/scnx-services/scnx-sites.md) and [steps](./reference/actions/scnx-services/scnx-sites.md).
+
+## Troubleshooting {#troubleshooting}
+
+**A step fails and names a switch.**
+That permission is off. Turn it on in **Sites** > **Settings** > **Custom bot flows** > **Advanced**.
+
+**The steps or triggers don't show up.**
+Your bot needs the [public beta](/docs/scnx/guilds/bots#beta), and custom bot flows must be available for your server.
+
+**Creating a post fails because of the content check.**
+The post stays as a draft. Open it in the dashboard, using the ID from the error, and change the text.
+
+**A post can't be created anymore.**
+There is an hourly limit per server and per flow. Wait and try again.

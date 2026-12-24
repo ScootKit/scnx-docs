@@ -7,6 +7,10 @@ sidebar_label: "Bot modules"
 
 # Flows for bot modules
 
+:::note Needs the beta version of your bot
+Flow support for Guess the number, Secret Santa, the Halloween Event, Winter Holidays and Staff goals isn't part of the stable bot version yet. Switch your bot to the [public beta](/docs/scnx/guilds/bots#beta) to use it.
+:::
+
 Flows do not only react to Discord events. They can also react to and control the built-in modules of your bot. You can reward the winner of a number game with a role, thank a member when a boss fight is won, or post a weekly report in your own words, all from the flow editor.
 
 ## How it works {#how-it-works}

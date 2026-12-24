@@ -50,6 +50,9 @@ this guide, but you can also click "Continue" there, since you are already here 
 
 ## 2. Enter credentials {#step-2}
 
+If your server already has an SCNX bot (for example a Custom-Bot), SCNX offers to use its credentials for Linked Roles.
+Pick it, and you can skip creating a new application. Otherwise choose "Use other Bot-Token" and create a new app:
+
 You'll need to create a new app in your Discord Developer
 Dashboard.
 

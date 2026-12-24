@@ -104,12 +104,11 @@ Die Anzahl der **ausstehenden** geplanten Nachrichten, die du gleichzeitig haben
 wiederkehrende Serie zählt als eine einzige ausstehende Nachricht, und gesendete, abgebrochene oder gestoppte
 Nachrichten zählen nicht zum Limit.
 
-| Tarif                     | Max. ausstehende geplante Nachrichten |
-| ------------------------- | ------------------------------------- |
-| STARTER                   | 2                                     |
-| ACTIVE_GUILD              | 10                                    |
-| UNLIMITED / PRO           | 25                                    |
-| PROFESSIONAL / ENTERPRISE | 50                                    |
+| Tarif                   | Max. ausstehende geplante Nachrichten |
+| ----------------------- | ------------------------------------- |
+| Unser Starter-Plan      | 2                                     |
+| Unser Unlimited-Plan    | 25                                    |
+| Unser Professional-Plan | 50                                    |
 
 Wenn du das Limit deines Tarifs erreicht hast, wird das Planen einer neuen Nachricht abgelehnt und nichts erstellt -
 brich eine ausstehende Nachricht ab oder warte, bis sie gesendet wurde, um einen Platz freizugeben.

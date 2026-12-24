@@ -22,16 +22,14 @@ You can configure the following attributes of your authorization page:
 - Adjust the theme of your authorization page. You can choose one of over 30 different themes for the authorization
   page - you can pick and browse using the live preview feature on
   your [Linked Roles configuration page](https://scnx.app/glink?page=linked-roles/configuration).
-- Disable or enable a short advertisement for SCNX on your authorization page. When enabled, the page will include a
-  short message about the features of the SCNX platform. Servers with
-  a [paid plan that has the off-brand functionality](/docs/scnx/guilds/plans)
-  will have this feature disabled by default. Servers without such a plan won't be able to remove the message.
+- Hide the short SCNX advertisement on your authorization page. This option is available with
+  our [Professional plan](/docs/scnx/guilds/plans). On other plans the message stays on the page.
 
 The authorization page will be automatically translated into the local language of the user who is
 accessing the page based on their browser settings. The following languages are available:
 
 - Officially supported languages: English, German.
-- Maschine translated languages: Bengali, Croatian, Czech, Dutch, French, Hungarian, Italian, Japanese, Protugese,
+- Machine-translated languages: Bengali, Croatian, Czech, Dutch, French, Hungarian, Italian, Japanese, Portuguese,
   Russian, Spanish, Turkish.
 
 To adjust these fields and see a live preview of themes and changes,
@@ -40,9 +38,9 @@ adjust the fields there.
 
 ![Authorization page themes](@site/docs/assets/linked-roles/authentification-page.jpg)
 
-## Authentification details {#authentification-details}
+## Authentication details {#authentification-details}
 
-You can review your authentification details used by your Linked Roles to communicate with Discord on
+You can review the authentication details used by your Linked Roles to communicate with Discord on
 your [Linked Roles configuration page](https://scnx.app/glink?page=linked-roles/configuration). These values are helpful
 if you missed a step during [setup](/docs/linked-roles). You won't be able to see entered tokens or secrets for security
 reasons.
@@ -53,12 +51,12 @@ You can always [reset the details](#reset-auth-details) if you want to change yo
 
 To reset the authentication details of your Linked Roles, visit
 your [Linked Roles configuration page](https://scnx.app/glink?page=linked-roles/configuration). There, click on "Reset
-authentification details" to reset the authentification details. While resetting authentification details does not
+authentication details". While resetting them does not
 delete your Linked Roles and role assignments, you'll need to redo the [setup steps](/docs/linked-roles). If you use a
 different bot after resetting, you'll need to remove the old bot from your server and instruct your members
 to [claim their roles](/docs/linked-roles/claim-roles) again.
 
-![Screenshot where the "Reset authentification details" is located](@site/docs/assets/linked-roles/reset.png)
+![Screenshot where the "Reset authentication details" is located](@site/docs/assets/linked-roles/reset.png)
 
 ### Disable Linked Roles {#disable-linked-roles}
 
@@ -70,5 +68,10 @@ Unhappy with Linked Roles? You can always choose to disable them and delete all 
 
 To delete all Linked Role data, open
 the [Linked Roles configuration page](https://scnx.app/glink?page=linked-roles/configuration) and click on "Disable
-Linked Roles". This will delete all data from SCNX regarding your Linked Roles. Claimed roles from Discord might not be
+Linked-Roles". This will delete all data from SCNX regarding your Linked Roles. Claimed roles from Discord might not be
 removed (as that data isn't stored at SCNX), you'll need to do this manually.
+
+## Linked roles in custom command flows {#custom-bot-flows}
+
+Flows built with Custom Commands V3 can read and change linked roles once you allow it on the Linked Roles
+configuration page. Learn more in [Linked roles in your flows](/docs/custom-commands/scnx-linked-roles).

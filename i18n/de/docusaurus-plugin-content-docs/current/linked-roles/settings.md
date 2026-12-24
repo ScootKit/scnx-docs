@@ -20,10 +20,8 @@ Du kannst die folgenden Attribute deiner Autorisierungsseite konfigurieren:
 - Der angezeigte Servername und das Bild auf deiner Autorisierungsseite.
 - Passe das Design deiner Autorisierungsseite an. Du kannst aus über 30 verschiedenen Designs für die Autorisierungsseite wählen - du kannst sie auf deiner
   [Konfigurationsseite für Verknüpfte Rollen](https://scnx.app/de/glink?page=linked-roles/configuration) in der Live-Vorschau auswählen und durchstöbern.
-- Aktiviere oder deaktiviere eine kurze Werbung für SCNX auf deiner Autorisierungsseite. Wenn sie aktiviert ist, enthält die Seite eine
-  kurze Nachricht über die Funktionen der SCNX-Plattform. Server mit
-  einem [kostenpflichtigen Plan, der die Off-Brand-Funktionalität beinhaltet](/docs/scnx/guilds/plans),
-  haben diese Funktion standardmäßig deaktiviert. Server ohne einen solchen Plan können die Nachricht nicht entfernen.
+- Die kurze SCNX-Werbung auf deiner Autorisierungsseite ausblenden. Diese Option gibt es mit
+  unserem [Professional-Plan](/docs/scnx/guilds/plans). Mit anderen Plänen bleibt der Hinweis auf der Seite.
 
 Um diese Felder anzupassen und eine Live-Vorschau der Designs und Änderungen zu sehen,
 öffne [die Konfigurationsseite für Verknüpfte Rollen](https://scnx.app/de/glink?page=linked-roles/configuration) deines Dashboards und
@@ -56,3 +54,8 @@ Unzufrieden mit Verknüpften Rollen? Du kannst sie jederzeit deaktivieren und al
 
 Um alle Daten der Verknüpften Rollen zu löschen, öffne
 die [Konfigurationsseite für Verknüpfte Rollen](https://scnx.app/de/glink?page=linked-roles/configuration) und klicke auf "Verknüpfte Rollen deaktivieren". Dadurch werden alle Daten von SCNX bezüglich deiner Verknüpften Rollen gelöscht. Beanspruchte Rollen von Discord werden möglicherweise nicht entfernt (da diese Daten nicht bei SCNX gespeichert werden), dies musst du manuell tun.
+
+## Verknüpfte Rollen in eigenen Befehlen {#custom-bot-flows}
+
+Flows aus den Custom Commands V3 können Verknüpfte Rollen lesen und ändern, sobald du das auf der Konfigurationsseite für
+Verknüpfte Rollen erlaubst. Mehr dazu unter [Verknüpfte Rollen in deinen Flows](/docs/custom-commands/scnx-linked-roles).

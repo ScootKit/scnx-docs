@@ -7,6 +7,10 @@ sidebar_label: "SCNX services"
 
 # SCNX services in flows
 
+:::note Needs the beta version of your bot
+Steps and triggers for SCNX services aren't part of the stable bot version yet. Switch your bot to the [public beta](/docs/scnx/guilds/bots#beta) to use them.
+:::
+
 Flows can work with the other SCNX products your server runs. In the step and trigger picker, the **SCNX** category has one section per product. You can open a ticket when a member gets a role, tell your team when a customer replies, hand out a linked role after a purchase or publish a site post on a schedule, all without leaving the flow editor.
 
 ## The four products {#products}

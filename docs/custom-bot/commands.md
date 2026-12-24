@@ -84,7 +84,8 @@ Your command selection is stored like any other module configuration and is writ
 After saving, the bot updates the commands registered with Discord to match your selection.
 
 :::info Command synchronization
-As with all command changes, updates can take time to appear in Discord - newly enabled commands may take a while to show up, and removed ones a while to disappear. This is a Discord-side propagation delay, the same behavior described in the [Permissions & Slash Commands](/docs/custom-bot/slash-commands#command-synchronization) guide. Give it some time before assuming something is wrong.
+Command changes apply after your bot reloads its configuration. If Discord still shows the old list afterwards,
+restart your Discord app. See [Slash commands are not showing up](/docs/custom-bot/troubleshooting#missing-commands).
 :::
 
 ## Context menus {#context-menus}

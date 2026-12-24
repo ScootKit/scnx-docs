@@ -35,9 +35,9 @@ So setzt du deine Modul-Konfiguration zurück:
 
 1. Öffne die [Konfigurations-Seite](https://scnx.app/de/glink?page=bot/configuration) deines Bots.
 2. Suche das entsprechende Modul und klicke auf „Erweiterte Optionen".
-3. Klicke auf „Modul-Konfiguration löschen".
-4. Bestätige die Aktion.
-5. Starte deinen Bot neu, um die Änderungen zu übernehmen.
+3. Klicke auf „Modul Konfiguration zurücksetzen".
+4. Bestätige die Aktion. Dein Bot lädt mit den Standardwerten neu. Ist er offline, gelten sie ab dem nächsten Start.
+5. Wähle die Pflicht-Kanäle wieder aus. Module, die einen brauchen (zum Beispiel für Logs), funktionieren sonst nicht.
 
 ![](@site/docs/assets/custom-bot/additional-features/reset-configuration.png)
 
@@ -52,7 +52,7 @@ Das Löschen der Datenbank eines Moduls löscht automatisch alle vom Modul gespe
 Beachte: Die Datenbank selbst wird nicht entfernt, sondern nur die Einträge gelöscht – das bedeutet, dass beispielsweise IDs
 nicht zurückgesetzt werden.
 
-So löschst du die Modul-Datenbank:
+So löschst du die Modul-Datenbank (dein Bot muss dafür online sein):
 
 1. Öffne die [Konfigurations-Seite](https://scnx.app/de/glink?page=bot/configuration) deines Bots.
 2. Suche das entsprechende Modul und klicke auf „Erweiterte Optionen".

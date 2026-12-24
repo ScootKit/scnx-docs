@@ -85,12 +85,14 @@ managed entirely through the [SCNX Dashboard](https://scnx.app).
 
 1. **Set up your bot** - Follow the [setup guide](/docs/custom-bot) to create your Discord application, generate a
    token, and connect your bot to SCNX.
-2. **Enable modules** - Open the [module manager](https://scnx.app/glink?page=bot/modules) and enable the features you
+2. **Enable modules** ([how it works](/docs/custom-bot#step-4)) - Open the [module manager](https://scnx.app/glink?page=bot/modules) and enable the features you
    want.
 3. **Configure your bot** - Customize module settings, messages, and behavior in
    the [configuration panel](https://scnx.app/glink?page=bot/configuration).
 4. **Set up permissions** - Configure who can use which commands. See
    the [Slash Commands & Permissions guide](/docs/custom-bot/slash-commands).
+5. **Keep it online** - On our Starter plan, you extend your bot's hosting once a week. See
+   [Keep your bot online](/docs/custom-bot#keep-online).
 
 ## Useful links {#links}
 

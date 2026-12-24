@@ -23,7 +23,7 @@ follow [this guide from Discord](https://support.discord.com/hc/en-us/articles/2
 
 Once you have copied the User-ID, open the [Linked Roles user page](https://scnx.app/glink?page=linked-roles/users).
 Click on
-"Add user" to add another user.
+"Add User" to add another user.
 
 Next, enter the User-ID you previously copied, enter an optional tagline and select which roles the user should receive.
 Please note that [public roles](/docs/linked-roles/role-management#public-roles) can't be assigned or removed, as these roles can be
@@ -54,7 +54,7 @@ be [claimed manually](/docs/linked-roles/claim-roles). You can send the user a l
 
 ## Remove Linked Role user {#delete-user}
 
-To remove Linked Role user, open the [Linked Roles user page](https://scnx.app/glink?page=-roles/users)
+To remove a Linked Role user, open the [Linked Roles user page](https://scnx.app/glink?page=linked-roles/users)
 of your dashboard. There, you can search for the user you want to delete by their username or ID. Alternatively, you can
 filter by roles to find the desired user.
 

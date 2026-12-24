@@ -7,6 +7,10 @@ sidebar_label: "Linked roles"
 
 # Linked roles in flows
 
+:::note Needs the beta version of your bot
+Steps and triggers for SCNX services aren't part of the stable bot version yet. Switch your bot to the [public beta](/docs/scnx/guilds/bots#beta) to use them.
+:::
+
 Flows can work with the [linked roles](/docs/linked-roles/intro) of your server. Linked roles are the roles members get in Discord after they link an account on the SCNX linked roles page. With flows, you can hand them out and take them away as part of your own commands and automations, and react when a member links or unlinks their account.
 
 ## What you can build {#use-cases}

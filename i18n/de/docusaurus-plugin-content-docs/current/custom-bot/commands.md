@@ -84,7 +84,8 @@ Deine Befehlsauswahl wird wie jede andere Modulkonfiguration gespeichert und üb
 Nach dem Speichern aktualisiert der Bot die bei Discord registrierten Befehle so, dass sie deiner Auswahl entsprechen.
 
 :::info Befehlssynchronisierung
-Wie bei allen Befehlsänderungen kann es einige Zeit dauern, bis Aktualisierungen in Discord erscheinen - neu aktivierte Befehle können eine Weile brauchen, um aufzutauchen, und entfernte eine Weile, um zu verschwinden. Dies ist eine Verzögerung bei der Verbreitung auf Discord-Seite, dasselbe Verhalten, das in der Anleitung [Slashcommands & Berechtigungen](/de/docs/custom-bot/slash-commands#command-synchronization) beschrieben wird. Gib ihm etwas Zeit, bevor du annimmst, dass etwas nicht stimmt.
+Änderungen an Befehlen greifen, sobald dein Bot seine Konfiguration neu geladen hat. Zeigt Discord danach noch die alte
+Liste, starte deine Discord-App neu. Siehe [Slash-Befehle werden nicht angezeigt](/docs/custom-bot/troubleshooting#missing-commands).
 :::
 
 ## Kontextmenüs {#context-menus}

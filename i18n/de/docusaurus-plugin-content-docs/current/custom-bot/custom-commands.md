@@ -13,6 +13,11 @@ Erstelle deine Eigenen Befehle, Knopf-Interaktionen, Dialoge und nachrichtenbasi
     UNLIMITED: "Unbegrenzte Eigene Befehle.",
     PROFESSIONAL: "Unbegrenzte Eigene Befehle."}} />
 
+:::info
+Diese Seite beschreibt die Eigenen Befehle V2. Die neuere Version [Custom Commands V3](/docs/custom-commands/intro) ist in
+der offenen Beta. Du kannst selbst beitreten, deine V2-Befehle laufen daneben weiter.
+:::
+
 ## Übersicht {#overview}
 
 Mit Eigenen Befehlen kannst du deine eigenen Bot-Interaktionen über einen visuellen Prozess-Editor erstellen. Jeder benutzerdefinierte Befehl besteht aus:
@@ -47,7 +52,7 @@ Falls diese Grenze überschritten wird, kann die Funktionalität deines Bots bee
 :::
 
 :::info
-Berechtigungen für Slash-Befehle werden in deinen Discord-Servereinstellungen verwaltet (Servereinstellungen → Integrationen → Bots und Apps) und nicht im SCNX-Dashboard. Siehe dir dazu gerne unsere [Berechtigungen & Slash Befehle Dokumentation](/de/docs/custom-bot/slash-commands/) für weitere Informationen an. Es kann bis zu 24 Stunden dauern, bis neue Befehle in Discord angezeigt werden. Stelle sicher, dass der Befehl zuvor aktiviert wurde.
+Berechtigungen für Slash-Befehle werden in deinen Discord-Servereinstellungen verwaltet (Servereinstellungen → Integrationen → Bots und Apps) und nicht im SCNX-Dashboard. Siehe dir dazu gerne unsere [Berechtigungen & Slash Befehle Dokumentation](/de/docs/custom-bot/slash-commands/) für weitere Informationen an. Der Befehl muss aktiviert und dein Bot neu geladen sein. Erscheint er danach nicht in Discord, starte deine Discord-App neu.
 :::
 
 :::tip
@@ -244,7 +249,7 @@ Du kannst jederzeit mehr Befehle erstellen, als dein Limit erlaubt, aber es kann
   <summary>Mein Slash-Befehl wird in Discord nicht angezeigt</summary>
   <ul>
     <li>Stelle sicher, dass der Eigene Befehl <b>aktiviert</b> ist.</li>
-    <li>Es kann bis zu 24 Stunden dauern, bis neue Slash-Befehle in Discord angezeigt werden.</li>
+    <li>Lade die Konfiguration deines Bots neu und starte danach deine Discord-App neu.</li>
     <li>Überprüfe, ob der Name des Slash-Befehls gültig ist (Kleinschreibung, keine Sonderzeichen außer <code>-</code>).</li>
     <li>Überprüfe, ob du das Limit von 100 Slash-Befehle pro Server überschritten hast.</li>
     <li>Versuche einen Neustart des Bots.</li>

@@ -37,9 +37,9 @@ To reset your Module-Configuration, follow these instructions:
 
 1. Open the [configuration panel](https://scnx.app/glink?page=bot/configuration) of your bot.
 2. Locate the module in question and click on "Advanced options".
-3. Click on "Purge module configuration".
-4. Confirm your request.
-5. Restart your bot to apply changes.
+3. Click on "Reset module configuration".
+4. Confirm your request. Your bot reloads with the default values. If it is offline, they apply on its next start.
+5. Pick the required channels again. Modules that need one, for example for logs, don't work until you do.
 
 ![](@site/docs/assets/custom-bot/additional-features/reset-configuration.png)
 
@@ -54,7 +54,7 @@ Purging the database of a module will automatically delete all data stored by th
 Please note that this will not drop the database but will only remove database entries - this means that things like IDs
 might not reset.
 
-To reset your Module-Database, follow these instructions:
+To reset your Module-Database, follow these instructions (your bot needs to be online):
 
 1. Open the [configuration panel](https://scnx.app/glink?page=bot/configuration) of your bot.
 2. Locate the module in question and click on "Advanced options".

@@ -14,6 +14,11 @@ without writing any code.
     UNLIMITED: "Unlimited custom commands.",
     PROFESSIONAL: "Unlimited custom commands."}} />
 
+:::info
+This page describes Custom Commands V2. The newer [Custom Commands V3](/docs/custom-commands/intro) is in open beta. You
+can join it yourself, and your V2 commands keep running next to it.
+:::
+
 ## Overview {#overview}
 
 Custom Commands let you build your own bot interactions using a visual flow editor. Each custom command consists of:
@@ -52,8 +57,8 @@ Your bot will encounter issues if this limit is exceeded. Commands that a module
 
 :::info
 Slash command permissions are managed in your Discord server settings (**Server Settings → Integrations → Bots & Apps**),
-not in the SCNX Dashboard. See the [Slash Commands & Permissions guide](/docs/custom-bot/slash-commands) for details. It
-may take up to 24 hours for new commands to appear in Discord. The command must be enabled first.
+not in the SCNX Dashboard. See the [Slash Commands & Permissions guide](/docs/custom-bot/slash-commands) for details. The command must be enabled and your bot reloaded. If it
+doesn't appear in Discord afterwards, restart your Discord app.
 :::
 
 :::tip
@@ -273,7 +278,7 @@ time. Disabled commands are saved and can be enabled later if you upgrade or dis
   <summary>My slash command doesn't show up in Discord</summary>
   <ul>
     <li>Make sure the command is <b>enabled</b>.</li>
-    <li>It may take up to 24 hours for new slash commands to appear in Discord.</li>
+    <li>Reload your bot's configuration, then restart your Discord app.</li>
     <li>Check that the slash command name is valid (lowercase, no special characters except <code>-</code>).</li>
     <li>Verify you haven't exceeded the 100 server slash command limit.</li>
     <li>Try restarting your bot.</li>

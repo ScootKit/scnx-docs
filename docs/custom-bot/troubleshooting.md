@@ -11,30 +11,61 @@ check the [module-specific troubleshooting](#module-troubleshooting) section bel
 
 ## General issues {#general}
 
+Start here: open your bot's [dashboard](https://scnx.app/glink?page=bot/manage) and look at the status and any warning
+box at the top. Then check the "Issues" page of your bot. Most problems are named there, together with the fix.
+
 ### Bot is offline {#bot-offline}
 
 <details>
   <summary>The bot is not online on Discord</summary>
   <ul>
-    <li>Open your <a href="https://scnx.app/glink?page=bot/manage">Bot Status Panel</a> and check if the bot is running.</li>
-    <li>If the bot is stopped, click "Start bot" to bring it online.</li>
-    <li>If the bot shows as running but appears offline in Discord, wait a few minutes - Discord can take up to 5 minutes to update the status.</li>
-    <li>Try restarting the bot from the Bot Status Panel.</li>
-    <li>Check the error log in your dashboard for any startup errors.</li>
+    <li>Open your <a href="https://scnx.app/glink?page=bot/manage">bot dashboard</a> and check the status.</li>
+    <li>If the bot is stopped, click "Start bot".</li>
+    <li>On our Starter plan, the bot stops when the free time runs out. <a href="/docs/custom-bot#keep-online">Extend the free plan</a> by watching an ad, then start the bot.</li>
+    <li>If the bot shows as running but appears offline in Discord, wait a few minutes. Discord can take up to 5 minutes to update the status.</li>
+    <li>If it still doesn't come online, click "Restart bot" and open the "Error-Log" on the dashboard.</li>
   </ul>
+</details>
+
+### The dashboard shows why your bot can't run {#blocked}
+
+<details>
+  <summary>A warning box says the bot can't start or is not working</summary>
+
+| Message | What to do |
+| --- | --- |
+| "Your bot is running, but it is not on your server yet" | Click "Invite the bot" and select your server. |
+| "Discord rejected your bot token" | Reset the token in the [Discord Developer Portal](https://discord.com/developers/applications) under "Bot", then use "Change bot token" and start the bot. See [Change Bot-Token](/docs/scnx/guilds/bots#change-token). |
+| "Discord refused to start your bot" | In the Developer Portal under "Bot", enable "Presence Intent", "Server Members Intent" and "Message Content Intent", save and start the bot. |
+| "Your bot was removed from your server" | Invite the bot again, then start it. |
+| "SCNX no longer accepts your bot" | Click "Re-sync access token and start". If it stops again right away, [contact support](https://scnx.app/help). |
+| "Your bot's configuration is invalid" | Open the "Issues" page, fix the named setting, then start the bot. |
+
 </details>
 
 ### Bot is not responding to commands {#not-responding}
 
 <details>
-  <summary>The bot does not respond when using slash commands</summary>
+  <summary>Commands do nothing, or Discord says "The application did not respond"</summary>
   <ul>
     <li>Make sure the bot is online (see <a href="#bot-offline">Bot is offline</a>).</li>
-    <li>Ensure the bot has been invited to your server with the correct permissions. Re-invite the bot from your <a href="https://scnx.app/glink?page=bot/manage">dashboard</a> if needed.</li>
-    <li>Make sure the bot has <code>View Channel</code> and <code>Send Messages</code> permissions in the channel you are using.</li>
-    <li>Check if the command is restricted to specific roles or channels in your Discord server settings (Server Settings > Integrations).</li>
-    <li>Try reloading the bot's configuration from the Bot Status Panel.</li>
+    <li>In the Developer Portal, open your application under "General Information" and leave "Interactions Endpoint URL" completely empty. Then restart the bot. With a value in this field, your bot never receives commands.</li>
+    <li>Restart the bot and check the "Error-Log".</li>
   </ul>
+</details>
+
+<details>
+  <summary>The bot answers a command with a warning</summary>
+
+| The bot says | What it means |
+| --- | --- |
+| "The bot is currently starting up. Please try again in a few minutes." | Wait a moment and try again. |
+| "Not enough permissions" | The command is only for the server owner and trusted admins, for example `/reload`. |
+| "This command is currently disabled by the server configuration." | The command was switched off in your settings. |
+| "Command not found"                            | The command belongs to a module that is off, or to a deleted custom command. Check [Modules](https://scnx.app/glink?page=bot/modules), save and restart your Discord app. |
+| "You can't use this here - you don't have permission to send messages in this channel." | Use the command in a channel where you may write. |
+| "Command execution failed" | Check the "Issues" page and the "Error-Log". If you can't fix it, send a screenshot of the message to [support](https://scnx.app/help). |
+
 </details>
 
 ### Slash commands are not showing up {#missing-commands}
@@ -42,11 +73,12 @@ check the [module-specific troubleshooting](#module-troubleshooting) section bel
 <details>
   <summary>Slash commands are not visible in the command picker</summary>
   <ul>
-    <li>Make sure the module that provides the command is enabled in your <a href="https://scnx.app/glink?page=bot/modules">dashboard</a>.</li>
-    <li>After enabling a module, reload your bot's configuration or restart the bot.</li>
-    <li>Discord can take up to an hour to sync slash commands globally. Try restarting your Discord client.</li>
-    <li>Check that the bot has the <code>applications.commands</code> scope. You can verify this by re-inviting the bot from your dashboard.</li>
-    <li>Make sure the command is not restricted via Discord's integration permissions (Server Settings > Integrations > your bot).</li>
+    <li>Make sure the module that provides the command is switched on in <a href="https://scnx.app/glink?page=bot/modules">Modules</a> and that you saved.</li>
+    <li>Click "Reload configuration" on the bot dashboard (or run <code>/reload</code>).</li>
+    <li>Restart your Discord app, or press Ctrl+R (Cmd+R on a Mac) to refresh it.</li>
+    <li>Discord only shows commands you may use. Check Server Settings > Integrations > your bot, and see <a href="/docs/custom-bot/slash-commands">Slash command permissions</a>.</li>
+    <li>If none of your bot's commands show up, invite the bot again from your dashboard so it has permission to create commands.</li>
+    <li>Discord limits how many commands can be created per day. The "Issues" page tells you when this happens; restart or reload after 24 hours.</li>
   </ul>
 </details>
 
@@ -153,9 +185,9 @@ of their permissions or role position. There is no workaround for this.
 <details>
   <summary>Changes to configuration are not being applied</summary>
   <ul>
-    <li>After changing configuration options in the dashboard, you need to reload your bot's configuration from the <a href="https://scnx.app/glink?page=bot/manage">Bot Status Panel</a>.</li>
-    <li>Some changes (like enabling new modules) may require a full bot restart.</li>
-    <li>Check the error log for any configuration-related errors.</li>
+    <li>Save your changes, then reload your bot: click "Reload configuration now" in the window after saving, or "Reload configuration" on the <a href="https://scnx.app/glink?page=bot/manage">bot dashboard</a>.</li>
+    <li>Changes to the core bot settings need a restart ("Restart bot").</li>
+    <li>Check the "Issues" page and the "Error-Log".</li>
   </ul>
 </details>
 
@@ -189,10 +221,10 @@ Here are common errors you might find in your bot's error log and what they mean
 
 The error log is your most important tool for diagnosing issues. You can find it in your [Bot Status Panel](https://scnx.app/glink?page=bot/manage).
 
-1. Open your [dashboard](https://scnx.app/glink?page=bot/manage) and click on "Error log".
+1. Open your [bot dashboard](https://scnx.app/glink?page=bot/manage) and expand "Error-Log" in the status card.
 2. Look for recent error messages that match the timeframe of your issue.
 3. The error message usually contains the name of the module and a description of what went wrong.
-4. If you cannot resolve the issue yourself, share the error log with the [SCNX support team](https://scnx.app/help).
+4. If you cannot resolve the issue yourself, [share your logs](/docs/scnx/guilds/bots#sharing-logs) with the [SCNX support team](https://scnx.app/help).
 
 ## Module-specific troubleshooting {#module-troubleshooting}
 

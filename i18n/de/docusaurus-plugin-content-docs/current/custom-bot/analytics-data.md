@@ -99,7 +99,7 @@ Rollenaktivität wird pro Rolle gezählt. Hat eine Rolle nur ein oder zwei Mitgl
 
 **Kopie dieser Daten herunterladen** findest du im Bereich **Datenschutz** im Tab **Statistiken**; nutzen kann es nur der Serverinhaber. Dabei entsteht eine einzelne JSON-Datei, die dein Browser aus den Antworten deines Bots zusammensetzt. Bei ScootKit wird dabei nichts gespeichert.
 
-Die Datei umfasst deinen gesamten Verlauf, egal welchen Zeitraum du gerade auf dem Bildschirm hast, und enthält auch Karten, die du im Dashboard ausgeblendet hast. Außerdem steht darin immer eine Liste von allem, was sich nicht exportieren ließ, auch wenn diese Liste leer ist.
+Die Datei wird aus den Ansichten deines Dashboards gebaut. Sie ist keine Kopie der Datenbank und enthält deshalb eventuell nicht jeden einzelnen Eintrag. Sie umfasst deinen gesamten Verlauf, egal welchen Zeitraum du gerade auf dem Bildschirm hast, und enthält auch Karten, die du im Dashboard ausgeblendet hast. Außerdem steht darin immer eine Liste von allem, was sich nicht exportieren ließ, auch wenn diese Liste leer ist.
 
 ## Ausschalten und Löschen
 
@@ -120,7 +120,7 @@ Beitritte, Austritte und Mitglieder, die zum ersten Mal schreiben, hat das alte 
 
 ## Wenn ein Mitglied fragt
 
-`/mystats` zeigt jedem Mitglied nur die eigenen Zahlen. Niemand kann jemand anderen nachschlagen. Musst du eine Auskunftsanfrage selbst beantworten, steht in der oben beschriebenen JSON-Kopie alles, was dein Bot gespeichert hat.
+`/mystats` zeigt jedem Mitglied nur die eigenen Zahlen. Niemand kann jemand anderen nachschlagen. Musst du eine Auskunftsanfrage selbst beantworten, ist die oben beschriebene JSON-Kopie ein Ausgangspunkt. Sie wird aus den Ansichten des Dashboards gebaut und enthält deshalb eventuell nicht jeden einzelnen Eintrag, den dein Bot gespeichert hat.
 
 Bei Löschwünschen schaltest du die Abmeldemöglichkeit ein, dann erledigt das Mitglied es selbst mit `/analytics-privacy`.
 

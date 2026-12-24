@@ -17,10 +17,10 @@ Rollen auf SCNX haben kannst.
 :::
 
 Öffne die [Rollenseite deines Dashboards für verknüpfte Rollen](https://scnx.app/de/glink?page=linked-roles/roles) und klicke auf
-„Neue verknüpfte Rolle hinzufügen". Wenn dies deine erste verknüpfte Rolle ist, leitet dich die Seite automatisch zum
+"Neue Linked-Rolle hinzufügen". Wenn dies deine erste verknüpfte Rolle ist, leitet dich die Seite automatisch zum
 Erstellungsprozess weiter, ohne dass du etwas anklicken musst.
 
-Gib dort einen Namen für deine Rolle ein und wähle eine Beschreibung. Klicke anschließend auf „Verknüpfte Rolle erstellen". Nach dem Klick
+Gib dort einen Namen für deine Rolle ein und wähle eine Beschreibung. Klicke anschließend auf "Linked-Rolle erstellen". Nach dem Klick
 fordert dich SCNX auf, die [neue verknüpfte Rolle auf Discord zu konfigurieren](#linked-role-on-discord).
 
 ![Dieser Screenshot zeigt das Modal zur Rollenerstellung](@site/docs/assets/linked-roles/role-managment/add-new-role.png)

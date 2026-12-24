@@ -99,7 +99,7 @@ Role activity is counted per role. If a role has only one or two members, its nu
 
 **Download a copy of this data** sits under **Privacy** on the analytics tab, and only the server owner can use it. It builds a single JSON file in your browser from your bot's answers. Nothing is stored at ScootKit along the way.
 
-The file covers your entire history, whatever time range you have on screen, and includes cards you've hidden from your dashboard. It also always contains a list of anything that could not be exported, even when that list is empty.
+The file is built from the views of your dashboard. It is not a copy of the database, so it may not contain every single record. It covers your entire history, whatever time range you have on screen, and includes cards you've hidden from your dashboard. It also always contains a list of anything that could not be exported, even when that list is empty.
 
 ## Switching off, and deleting
 
@@ -120,7 +120,7 @@ The old system never recorded joins, leaves or first-time posters. For dates bef
 
 ## When a member asks
 
-`/mystats` shows a member their own figures and nothing else. Nobody can look up another person. If you need to answer a data request yourself, the JSON copy above contains everything your bot holds.
+`/mystats` shows a member their own figures and nothing else. Nobody can look up another person. If you need to answer a data request yourself, the JSON copy above is a starting point. It is built from the dashboard views, so it may not contain every single record your bot holds.
 
 For deletion requests, switch on the member opt-out and the member can handle it themselves with `/analytics-privacy`.
 

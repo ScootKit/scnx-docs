@@ -7,6 +7,10 @@ sidebar_label: "SCNX-Dienste"
 
 # SCNX-Dienste in Flows
 
+:::note Braucht die Beta-Version deines Bots
+Die Schritte und Auslöser für SCNX-Dienste sind noch nicht in der stabilen Bot-Version. Stelle deinen Bot auf die [Public Beta](/docs/scnx/guilds/bots#beta) um, um sie zu nutzen.
+:::
+
 Flows können mit den anderen SCNX-Produkten deines Servers arbeiten. In der Auswahl für Schritte und Auslöser hat die Kategorie **SCNX** einen Abschnitt pro Produkt. Du kannst ein Ticket öffnen, wenn ein Mitglied eine Rolle bekommt, dein Team informieren, wenn ein Kunde antwortet, nach einem Kauf eine Linked Role vergeben oder einen Website-Beitrag zeitgesteuert veröffentlichen, ohne den Flow-Editor zu verlassen.
 
 ## Die vier Produkte {#products}

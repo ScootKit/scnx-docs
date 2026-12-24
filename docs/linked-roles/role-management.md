@@ -16,8 +16,8 @@ Discord enforces a strict limit of five Linked Roles for each bot. This means th
 Roles on SCNX.
 :::
 
-Open your the [roles page of your Linked roles dashboard](https://scnx.app/glink?page=linked-roles/roles) and click on
-"Add new Linked Role". If this is your first Linked Role, the site will automatically take you to the role creation
+Open the [roles page of your Linked roles dashboard](https://scnx.app/glink?page=linked-roles/roles) and click on
+"Add a new Linked Role". If this is your first Linked Role, the site will automatically take you to the role creation
 flow, no need to click anything.
 
 There, enter a name for your role and choose a description. Once done, click on "Create Linked Role". After clicking,
@@ -37,7 +37,7 @@ To set up a Linked Role on Discord, please follow these steps:
 5. Select the desired Linked Role. The role you select needs to
    be [assigned to users on SCNX](/docs/linked-roles/user-management#add-role) to claim the newly created Discord role.
 
-Once you've finished these steps your members can [can claim the role](/docs/linked-roles/claim-roles.md), if they have
+Once you've finished these steps your members can [claim the role](/docs/linked-roles/claim-roles.md), if they have
 been [assigned the Linked Role](/docs/linked-roles/user-management#add-role).
 To actually display the role next to the username of a user, you'll need
 to [setup permissions correctly](#display-in-chat).
@@ -60,7 +60,7 @@ After making a role public, you can't undo this decision. If you want to make a 
 to [delete the role](#delete-role).
 :::
 
-By default, rules need to manually be [assigned to members](/docs/linked-roles/user-management). Enabling the "Public role" option, allows
+By default, roles need to manually be [assigned to members](/docs/linked-roles/user-management). Enabling the "Public role" option, allows
 roles to be claimed by any user on your Discord and removes your ability to manually assign or remove the role. This
 might be helpful if you want a "Member"-role to be displayed next to users in chat.
 

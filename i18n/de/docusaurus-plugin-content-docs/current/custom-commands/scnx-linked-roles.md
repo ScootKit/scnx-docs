@@ -7,6 +7,10 @@ sidebar_label: "Verknüpfte Rollen"
 
 # Verknüpfte Rollen in Flows
 
+:::note Braucht die Beta-Version deines Bots
+Die Schritte und Auslöser für SCNX-Dienste sind noch nicht in der stabilen Bot-Version. Stelle deinen Bot auf die [Public Beta](/docs/scnx/guilds/bots#beta) um, um sie zu nutzen.
+:::
+
 Flows können mit den [verknüpften Rollen](/de/docs/linked-roles/intro) deines Servers arbeiten. Verknüpfte Rollen sind die Rollen, die Mitglieder in Discord erhalten, nachdem sie auf der SCNX-Seite für verknüpfte Rollen ein Konto verknüpft haben. Mit Flows vergibst und entziehst du sie als Teil deiner eigenen Befehle und Automatisierungen und reagierst darauf, wenn ein Mitglied sein Konto verknüpft oder trennt.
 
 ## Was du bauen kannst {#use-cases}

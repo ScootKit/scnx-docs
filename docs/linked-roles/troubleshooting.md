@@ -36,7 +36,7 @@ If your issue isn't listed here, [click here](#other).
 When [setting up a Linked Role on Discord](/docs/linked-roles/role-management#linked-role-on-discord), you might run into an "Invalid
 role" error when adding the Link requirement to a Discord role.
 
-**Solution**: You can't add Link requirements to roles that has members. Consider removing the role from all of your
+**Solution**: You can't add Link requirements to roles that have members. Consider removing the role from all of your
 members or create a new role.
 
 ## Issues when using Linked Roles {#usage}
@@ -58,9 +58,9 @@ If a step during setup has been missed or a wrong value has been entered, Linked
 To fix this issue, you'll need to redo some steps of the [setup procedure](/docs/linked-roles) which may take some time.
 Follow these steps to fix this issue:
 
-1. First, reset the Authentification details on
+1. First, reset the authentication details on
    your [Linked Roles configuration page](https://scnx.app/glink?page=linked-roles/configuration). To do this, click
-   on "Reset authentification details" or follow [this guide](/docs/linked-roles/settings#reset-auth-details).
+   on "Reset authentication details" or follow [this guide](/docs/linked-roles/settings#reset-auth-details).
 2. Once done, your dashboard will prompt you to re-do all setup steps.
 3. Please follow our [setup guide](/docs/linked-roles#step-2) starting at Step 2. Make sure to follow all instructions
    carefully, as any mistakes will result in this error re-appearing.
@@ -83,7 +83,7 @@ will be shown.
 **Solution**:
 
 1. Open your [Linked Roles configuration page](https://scnx.app/glink?page=linked-roles/configuration) and copy the
-   "Redirect URL" in the "Authorization details" card. It should look like this:
+   "Redirect URL" in the "Authentication details" card. It should look like this:
    `https://linked-roles.scnx.app/api/b4e5e89a-1c92-11f0-b688-03c2706e348f/callback` (the middle part might change based
    on
    your server).

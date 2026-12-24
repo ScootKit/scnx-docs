@@ -76,9 +76,11 @@ rund um die Uhr kostenlos gehostet und vollständig verwaltet über das [SCNX Da
 ## Erste Schritte {#getting-started}
 
 1. **Richte deinen Bot ein** - Folge der [Eigenen Bot einrichten](/de/docs/custom-bot/) Dokumentation, um deine Discord-Applikation zu erstellen, ein Token zu generieren und deinen Bot mit SCNX zu verbinden.
-2. **Module aktivieren** - Öffne den [Modul Manager](https://scnx.app/de/glink?page=bot/modules) und aktiviere die Funktionen, die du nutzen möchtest.
+2. **Module aktivieren** ([so geht's](/docs/custom-bot#step-4)) - Öffne den [Modul Manager](https://scnx.app/de/glink?page=bot/modules) und aktiviere die Funktionen, die du nutzen möchtest.
 3. **Konfiguriere deinen Bot** - Personalisiere Moduleinstellungen, Nachrichten und Verhaltensweisen über das [Konfigurations-Panel](https://scnx.app/de/glink?page=bot/configuration).
 4. **Berechtigungen festlegen** - Konfiguriere, wer Zugriff auf bestimmte Commands hat. Siehe [Berechtigungen & Slash Befehle](/de/docs/custom-bot/slash-commands/) Dokumentation.
+5. **Online halten** - Mit unserem Starter-Plan verlängerst du das Hosting deines Bots einmal pro Woche. Siehe
+   [Deinen Bot online halten](/docs/custom-bot#keep-online).
 
 ## Hilfreiche Links {#links}
 

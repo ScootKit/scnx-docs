@@ -54,7 +54,7 @@ Während entfernte Rollen innerhalb weniger Minuten vom Nutzer entfernt werden, 
 
 ## Nutzer verknüpfter Rollen entfernen {#delete-user}
 
-Um einen Nutzer verknüpfter Rollen zu entfernen, öffne die [Nutzerseite für verknüpfte Rollen](https://scnx.app/de/glink?page=-roles/users)
+Um einen Nutzer verknüpfter Rollen zu entfernen, öffne die [Nutzerseite für verknüpfte Rollen](https://scnx.app/de/glink?page=linked-roles/users)
 deines Dashboards. Dort kannst du nach dem Nutzer suchen, den du entfernen möchtest, indem du seinen Nutzernamen oder seine ID eingibst. Alternativ kannst du
 nach Rollen filtern, um den gewünschten Nutzer zu finden.
 

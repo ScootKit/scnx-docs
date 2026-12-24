@@ -7,6 +7,10 @@ sidebar_label: "Voice support in flows"
 
 # Voice support in flows
 
+:::note Needs the beta version of your bot
+Steps and triggers for SCNX services aren't part of the stable bot version yet. Switch your bot to the [public beta](/docs/scnx/guilds/bots#beta) to use them.
+:::
+
 Flows can follow the queue of [voice support](/docs/support-bot/voice-support/intro) and manage callers and calls. This page is part of [SCNX services in flows](./scnx-services.md); the other products are [Support bot](./scnx-support.md), [Linked roles](./scnx-linked-roles.md) and [Sites](./scnx-sites.md).
 
 ## What you can build {#use-cases}

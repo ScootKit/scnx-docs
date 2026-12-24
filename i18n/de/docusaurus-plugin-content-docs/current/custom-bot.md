@@ -1,7 +1,7 @@
 ---
 title: "Eigener Bot: Einrichtung, Token und Start"
 sidebar_label: "Eigenen Bot einrichten"
-description: "Referenz zur Einrichtung des Eigenen Bots auf SCNX: Vorbereitungs-Checkliste, neue Discord-Applikation samt Bot und das Erstellen des Bots im Dashboard."
+description: "Discord-Applikation anlegen, deinen Eigenen Bot auf SCNX erstellen und einladen, Module wählen und einstellen und den Bot online halten."
 ---
 
 # Eigenen Bot einrichten
@@ -18,8 +18,7 @@ PROFESSIONAL: "24/7 gehosted, solange dein Abonnement aktiv ist."}} />
 Bevor du deinen Eigenen Bot auf SCNX erstellen kannst, stelle sicher, dass
 
 - du [deinen Server zu SCNX hinzugefügt](/docs/setup) hast.
-- du der Besitzer des Servers, ein [Trusted-Admin mit der Mitbesitzer-Berechtigung](/docs/scnx/guilds/trusted-admins)
-  oder ein Administrator bist, auf dem du diese Funktion aktivieren möchtest.
+- du der Besitzer des Servers oder ein [Trusted Admin mit der Co-Owner-Berechtigung](/docs/scnx/guilds/trusted-admins) bist.
 - du einige Minuten Zeit hast (nach unseren Schätzungen dauert die Einrichtung am Computer etwa zwei Minuten, am Handy
   könnte
   es etwas länger dauern), um dieser Anleitung zur folgen - stoppe nicht mittendrin; dein Fortschritt wird nicht
@@ -84,12 +83,12 @@ Hier findest du ein Video, was dir zeigt, wie du deinen Discord-Bot erstellst. W
 kannst du
 das Video sicher mit dem Button "Ich habe einen Bot erstellt" überspringen. Als Nächstes wirst du nach deinem Token
 gefragt, den
-du in [Schritt 1](#step-1) erhalten hast, anschließend klicke auf "Token überprüfen & Bot erstellen".
+du in [Schritt 1](#step-1) erhalten hast. Bestätige mit dem Häkchen die Bot-Hosting-Dienstanbietervereinbarung und klicke auf "Überprüfe meinen Token & erstelle Bot".
 SCNX prüft nun deinen Token und richtet dann Hosting für deinen Discord-Bot ein - das kann einige Sekunden dauern.
 
 ![](@site/docs/assets/setup/custom-bot-5.png)
 
-Sobald SCNX deinen Bot erstellt hat, musst du nur noch auf den "Bot einladen"-Button drücken. Damit öffnest du Discord's
+Sobald SCNX deinen Bot erstellt hat, musst du nur noch auf den Button "Bot zu deinem Discord hinzufügen" drücken. Damit öffnest du Discord's
 OAuth2-Grant-Seite
 (das ist, wie Nerds den Bereich unten nennen 🤓). SCNX hat bereits den Server für dich ausgewählt. Klick einfach auf "
 Weiter" und
@@ -103,12 +102,9 @@ Berechtigungen einzelner Funktionen anzuzeigen und Fehler, die mit Berechtigunge
 
 ![](@site/docs/assets/setup/custom-bot-6.png)
 
-Sobald du deinen Bot zu deinem Server hinzugefügt hast, ist dein Bot bereit, SCNX zu verwenden. Kehre zu der Einrichtung
-zurück und editierte das Profil
-deines Bots mit dem "Bot-Profil bearbeiten"
-Knopf ([das kannst du auch später machen](/docs/scnx/guilds/bots#change-profile)), Module aktivieren oder alle
-Funktionen
-deines Bots entdecken.
+Sobald dein Bot auf deinem Server ist, kann es losgehen. Zurück in der Einrichtung kannst du mit "Bot-Profil bearbeiten"
+Name und Bild anpassen ([geht auch später](/docs/scnx/guilds/bots#change-profile)), mit "Module aktivieren" direkt bei
+[Schritt 4](#step-4) weitermachen oder mit "Weiter zu meinem Dashboard" abschließen.
 
 ![](@site/docs/assets/setup/custom-bot-7.png)
 
@@ -128,10 +124,48 @@ bist jetzt bereit, das Universum eines sehr konfigurierbaren Discord-Bots für d
 irgendein Discord-Bot,
 _dein_ Discord-Bot[.](https://cdn.scderox.de/IUopj39jjiOPASDioh/7xpodw.jpg)
 
-Hier sind einige Sachen, die du jetzt tun kannst:
+## 4. Module wählen und einstellen {#step-4}
 
-- aktiviere einige der vielen Eigener-Bot-Module.
-- nutze den Bot-Login, um Nachrichten mit Self-Roles und mehr zu erstellen.
-- erstelle Custom-Commands, um lustige Dinge zu tun.
-- verändere das Verhalten deines Bots.
-- und vieles mehr, öffne die [Eigener-Bot-Dokumentation](/docs/custom-bot/intro), um alle Möglichkeiten zu sehen.
+Am Anfang kann dein Bot noch nicht viel. Du schaltest Modul für Modul das ein, was du brauchst.
+
+1. Öffne [Module](https://scnx.app/de/glink?page=bot/modules), schalte die gewünschten Module ein und speichere. Dein Bot
+   lädt einmal neu und die Änderungen gelten. Gut zum Starten sind
+   [Willkommen und Boosts](/docs/custom-bot/modules/administration/welcomer),
+   [Moderation](/docs/custom-bot/modules/moderation) oder [Tickets](/docs/custom-bot/modules/support/tickets). Alle
+   Module findest du in der [Modul-Dokumentation](/docs/custom-bot/modules).
+2. Öffne [Konfiguration](https://scnx.app/de/glink?page=bot/configuration), wähle ein Modul und fülle die Pflichtfelder
+   aus, zum Beispiel den Kanal, in den es schreiben soll.
+3. Speichere. Wenn das Dashboard fragt "Möchtest du deine Konfiguration neu laden?", klicke auf
+   "Konfiguration jetzt neu laden". Ohne Neuladen arbeitet dein Bot mit den alten Einstellungen weiter. Bei den
+   Grundeinstellungen des Bots fragt es stattdessen nach einem Neustart.
+4. Probiere es in Discord aus. Neue Befehle erscheinen, wenn du `/` tippst. Falls nicht, starte deine Discord-App neu.
+5. Schau auf die Seite "Probleme" deines Bots. Dort stehen fehlende Berechtigungen, Kanäle und Rollen samt Lösung.
+
+Für Befehle gelten die Berechtigungen von Discord. Wie du einschränkst, wer sie nutzen darf, steht unter
+[Berechtigungen für Slash-Befehle](/docs/custom-bot/slash-commands).
+
+## 5. Deinen Bot online halten {#keep-online}
+
+Im Starter-Plan braucht dein Bot ab und zu ein kurzes Werbevideo, in der Regel alle 7 Tage:
+
+1. Öffne die [Preisseite](https://scnx.app/de/glink?page=pricing) deines Servers oder das Dashboard deines Bots.
+2. Klicke auf den Button zum Verlängern deines kostenlosen Plans und sieh dir das Video an. Mit zwei Videos
+   hintereinander kommst du auf bis zu 14 Tage.
+3. Wähle unter "Kostenfreien Starter-Plan verwalten" -> "Benachrichtigungen verwalten" einen Kanal. Dort erinnert dich
+   dein Bot 24 Stunden vor Ablauf.
+
+Läuft die Zeit ab, stoppt dein Bot. Es wird nichts gelöscht. Verlängere den Plan und klicke auf "Bot starten", falls er
+noch gestoppt ist. Bezahlte Pläne laufen ohne Werbung. Vergleiche sie unter
+[Pläne & Abonnements](/docs/scnx/guilds/plans).
+
+## Wie geht es weiter? {#next}
+
+- [Erstelle eigene Befehle](/docs/custom-bot/custom-commands).
+- Nutze den [Bot-Login](/docs/custom-bot/login-as-bot), um als dein Bot Nachrichten mit Self-Roles zu senden.
+- Lass [Trusted Admins](/docs/scnx/guilds/trusted-admins) beim Verwalten helfen.
+- Etwas klappt nicht? Schau in die [Fehlerbehebung](/docs/custom-bot/troubleshooting).
+- Stöbere in der [Dokumentation zum Eigenen Bot](/docs/custom-bot/intro).
+
+## Anwendungsbeispiel {#use-cases}
+
+- [Umzug von einem anderen Bot](/de/docs/use-cases/switching-bots)
