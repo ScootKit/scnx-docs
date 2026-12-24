@@ -20,6 +20,10 @@ Du kannst geschlossene Tickets auf der Seite [Tickets](https://scnx.app/glink?pa
 Das Löschen kann nicht rückgängig gemacht werden. Tickets, deren Inhalt gelöscht wurde, können nicht wieder geöffnet werden.
 :::
 
+## Nur die Daten auf modmail.net löschen {#delete-modmail-net-data}
+
+Willst du entfernen, was dein Support-Bot auf [modmail.net](/docs/support-bot/general/modmail-net) hochgeladen hat (etwa Logs und Zugriffslinks), ohne den Bot oder deine Tickets zu löschen: Öffne das Dashboard des Support-Bots, klicke im Status-Bereich auf "Mehr Optionen" und nutze **modmail.net-Daten löschen**. Das ist nur für Server-Owner und Co-Owner sichtbar. Vorhandene Links funktionieren dann nicht mehr, die modmail.net-Funktionen werden abgeschaltet und der Bot startet neu. Der Bot sollte dabei online sein.
+
 ## Einzelne Tickets löschen {#delete-tickets}
 
 1. Öffne die Seite [Tickets](https://scnx.app/glink?page=support-system/tickets) und wechsle zum Tab **Geschlossen**.

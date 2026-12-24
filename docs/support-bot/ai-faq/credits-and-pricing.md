@@ -10,7 +10,7 @@ AI FAQ uses your server's **AI credits** every time the bot generates an answer 
 
 ## Monthly free grant {#monthly-grant}
 
-Paid plans include a monthly grant of AI credits. On the **25th of each month** your balance is topped up to your plan's amount. If you already have that much or more, nothing is added, so grants do not pile up from month to month. Credits you have are never taken away by the refill.
+Every plan includes a monthly grant of AI credits, the free Starter plan too. On the **25th of each month** your balance is topped up to your plan's amount. If you already have that much or more, nothing is added, so grants do not pile up from month to month. Credits you have are never taken away by the refill.
 
 | Plan                  | Balance after the refill |
 | --------------------- | ------------------------ |

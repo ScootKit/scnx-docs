@@ -97,6 +97,8 @@ Mit der Blockierungsliste kannst du Nutzer vom gesamten Support-Bot sperren. Die
 Wenn du einen Nutzer blockieren möchtest, verwende den Befehl [`/blocklist add`](#use-commands) und wähle den entsprechenden Nutzer aus - optional kannst du den Grund und die Dauer der Sperre angeben.
 Wenn du einen Nutzer von der Blockierungsliste entfernen möchtest, verwende den Befehl [`/blocklist remove`](#use-commands).
 
+Siehst du `/blocklist` nicht, aktiviere in den Einstellungen deines Support-Bots **Blockierungsliste aktivieren** und lade den Bot neu. Standardmäßig sehen den Befehl Mitglieder mit der Berechtigung "Nachrichten verwalten".
+
 ## Snippets {#snippets}
 
 Manchmal müssen ähnliche oder sich wiederholende Nachrichten an Nutzer gesendet werden. Um nicht immer wieder dieselbe Nachricht eintippen zu müssen,

@@ -10,7 +10,7 @@ AI FAQ verbraucht die **KI-Guthaben** deines Servers, sobald der Bot eine Antwor
 
 ## Monatliches kostenloses Kontingent {#monthly-grant}
 
-Kostenpflichtige Pläne enthalten ein monatliches Kontingent an KI-Guthaben. Am **25. jedes Monats** wird dein Guthaben auf den Betrag deines Plans aufgefüllt. Hast du schon so viel oder mehr, kommt nichts dazu, die Kontingente sammeln sich also nicht an. Vorhandenes Guthaben wird beim Auffüllen nie gekürzt.
+Jeder Plan enthält ein monatliches Kontingent an KI-Guthaben, auch der kostenlose Starter-Plan. Am **25. jedes Monats** wird dein Guthaben auf den Betrag deines Plans aufgefüllt. Hast du schon so viel oder mehr, kommt nichts dazu, die Kontingente sammeln sich also nicht an. Vorhandenes Guthaben wird beim Auffüllen nie gekürzt.
 
 | Plan                    | Guthaben nach dem Auffüllen |
 | ----------------------- | --------------------------- |

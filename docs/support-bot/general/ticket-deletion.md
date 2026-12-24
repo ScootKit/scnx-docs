@@ -20,6 +20,10 @@ You can delete closed tickets on the [Tickets](https://scnx.app/glink?page=suppo
 You can't undo a deletion. Tickets whose content was deleted can't be reopened.
 :::
 
+## Delete only the data on modmail.net {#delete-modmail-net-data}
+
+To remove what your Support Bot uploaded to [modmail.net](/docs/support-bot/general/modmail-net) (such as logs and access links) without deleting the bot or your tickets, open the Support Bot dashboard, click "More options" in the status panel and use **Delete modmail.net data**. Only the server owner and co-owners see it. Existing links stop working, modmail.net features are switched off and the bot restarts. Have the bot online when you do this.
+
 ## Delete individual tickets {#delete-tickets}
 
 1. Open the [Tickets](https://scnx.app/glink?page=support-system/tickets) page and go to the **Closed** tab.

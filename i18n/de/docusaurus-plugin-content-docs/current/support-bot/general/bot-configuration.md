@@ -77,6 +77,8 @@ sidebar_label: "Bot-Konfiguration"
 | Standard-Embed-Fußzeile | Dieser Text wird als Standard-Fußzeile in allen Embed-Nachrichten deines Bots verwendet (z.B. Ticket-Nachrichten, Log-Nachrichten, Feedback-Nachrichten). |
 | Standard-Fußzeilen-Bild | Diese Bild-URL wird neben dem Fußzeilen-Text in Embed-Nachrichten angezeigt. Verwende das Logo oder Icon deines Servers für einheitliches Branding.       |
 
+Footer-Text und Bild zu ändern ist etwas anderes, als die SCNX-Erwähnung zu entfernen: Das Branding "Powered by scnx.xyz" verschwindet nur mit unserem Professional-Plan (oder Enterprise). Unser Unlimited-Plan entfernt es nicht. Siehe [Erwähnungen von SCNX entfernen](/docs/scnx/guilds/bots#offbrand).
+
 ## Team-Befehle {#staff-commands}
 
 ### Funktionen {#staff-commands-features}

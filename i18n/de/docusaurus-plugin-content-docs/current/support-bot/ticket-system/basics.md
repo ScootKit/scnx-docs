@@ -115,6 +115,8 @@ Wenn du Nutzer entfernen möchtest, verwende den Befehl [`/ticket users remove`]
 Nachdem das Anliegen eines Nutzers gelöst ist, kannst du das Ticket entweder mit dem Befehl [`/ticket close`](#use-commands) oder dem Knopf unter der Ticket-Nachricht sofort schließen oder
 das Schließen mit [`/ticket schedule-close`](#use-commands) nach einem bestimmten Zeitraum planen (das automatische Schließen wird in diesem Fall deaktiviert).
 
+**Kann der Ticket-Kanal nach dem Schließen bleiben?** Im Ticket-System nicht: Der Kanal wird gelöscht, das [Ticket-Log](#ticket-logs) bleibt. [Modmail](/docs/support-bot/modmail/intro) hat dafür die Option "Ticket-Kanal nach Schließung löschen". Ist sie aus, werden geschlossene Tickets stattdessen in eine Archiv-Kategorie verschoben.
+
 ## Support-Bewertungen {#support-feedback}
 
 Wenn Support-Bewertungen im Ticket-System deines Servers aktiviert sind, erhalten Nutzer nach Schließen des Tickets automatisch eine DM, wo sie eine Bewertung zum entsprechenden Ticket abgeben können.

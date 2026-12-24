@@ -30,6 +30,10 @@ sidebar_label: "Fehlerbehebung"
 
 Dein Bot wurde ohne **Server Members Intent** oder **Message Content Intent** gestartet. Öffne deine Applikation im [Discord Developer Portal](https://discord.com/developers/applications), geh zu **Bot → Privileged Gateway Intents**, aktiviere beide, speichere und starte den Bot neu. Sehr große Server brauchen dafür erst eine Freigabe von Discord. Bis dahin antwortet dein Team in Modmail zum Beispiel mit `/modmail reply`.
 
+### Die Ticket-Zusammenfassung ist nicht verfügbar {#summary-unavailable}
+
+"Der Befehl /summary ist nicht verfügbar, weil Nachrichteninhalte nicht gelesen werden können" heißt: Der Support-Bot läuft ohne den **Message Content Intent**. Aktiviere ihn im [Discord Developer Portal](https://discord.com/developers/applications) unter "Bot → Privileged Gateway Intents", speichere und starte den Support-Bot neu.
+
 ## Fehlermeldungen, die Mitglieder und Team sehen {#member-messages}
 
 Das sind die Standardtexte des Support-Bots. Hast du deine Nachrichten geändert oder wurden sie in einer anderen Sprache eingerichtet, können deine abweichen.

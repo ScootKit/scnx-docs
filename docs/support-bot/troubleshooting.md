@@ -30,6 +30,10 @@ sidebar_label: "Troubleshooting"
 
 Your bot was started without **Server Members Intent** or **Message Content Intent**. Open your application in the [Discord Developer Portal](https://discord.com/developers/applications), go to **Bot → Privileged Gateway Intents**, switch both on, save and restart the bot. Very large servers need Discord's approval for these intents first. Until then, for example, staff reply to Modmail with `/modmail reply`.
 
+### The ticket summary says it is not available {#summary-unavailable}
+
+"The /summary command is not available because message content cannot be read" means the Support Bot runs without the **Message Content Intent**. Turn it on in the [Discord Developer Portal](https://discord.com/developers/applications) under "Bot → Privileged Gateway Intents", save and restart the Support Bot.
+
 ## Error messages members and staff see {#member-messages}
 
 These are the default texts of the Support Bot. If you changed your messages or messages were set up in another language, yours may differ.

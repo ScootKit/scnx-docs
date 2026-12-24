@@ -97,6 +97,8 @@ Using the blocklist, you can have users blocked from the entire Support-Bot. Thi
 If you want to block a user, use the command [`/blocklist add`](#use-commands) and select the relevant user - optionally, you can provide the reason and the duration of the block.
 If you want to remove a user from the blocklist, use the command [`/blocklist remove`](#use-commands).
 
+If you don't see `/blocklist`, turn on **Enable Blocklist** in your Support Bot's settings and reload the bot. By default the command is visible to members with the "Manage Messages" permission.
+
 ## Snippets {#snippets}
 
 Sometimes, similar or repetitive messages need to be sent to users. To avoid typing out the same message over and over,

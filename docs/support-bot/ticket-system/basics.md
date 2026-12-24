@@ -117,6 +117,8 @@ If you want to remove users, use the command [`/ticket users remove`](#use-comma
 After a user's request has been resolved, you can close the ticket either with the command [`/ticket close`](#use-commands) or the button under the ticket message right away, or
 schedule closing with [`/ticket schedule-close`](#use-commands) after a certain period of time (automatic closing is disabled in that case).
 
+**Can the ticket channel be kept after closing?** Not in the Ticket System: the channel is deleted, and the [ticket log](#ticket-logs) remains. [Modmail](/docs/support-bot/modmail/intro) has the option "Delete Ticket-Channel after close": switched off, closed tickets move to an archive category instead.
+
 ## Support feedback {#support-feedback}
 
 If support feedback is enabled in your server's ticket system, users automatically receive a DM after the ticket is closed where they can leave feedback for that ticket.

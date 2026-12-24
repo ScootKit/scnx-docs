@@ -77,6 +77,8 @@ sidebar_label: "Bot Configuration"
 | Default embed footer | This text is used as the default footer in all embed messages sent by your bot (e.g. ticket messages, log messages, feedback messages). |
 | Default footer image | This image URL is displayed next to the footer text in embed messages. Use your server's logo or icon for consistent branding.          |
 
+Changing the footer text and image is separate from removing SCNX mentions: the "Powered by scnx.xyz" branding is only removed on our Professional plan (or Enterprise). Our Unlimited plan doesn't remove it. See [Remove mentions of SCNX](/docs/scnx/guilds/bots#offbrand).
+
 ## Staff commands {#staff-commands}
 
 ### Features {#staff-commands-features}
