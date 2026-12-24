@@ -36,7 +36,7 @@ give you [Trusted Admin Permissions](/docs/scnx/guilds/trusted-admins). Creating
 Trusted Admin with the Co-Owner permission. If you've recently created a server, and it is not
 visible in the dashboard, refresh the server list using the "Refresh data" button on the bottom of the page.
 :::
-![](@site/docs/assets/setup/setup-2.png)
+![Server overview of the SCNX dashboard with a server under "Not at SCNX" highlighted](@site/docs/assets/setup/setup-2.png)
 
 ## 3. Accept the Terms of Service & Data Processing Agreement {#step-3}
 
@@ -44,7 +44,7 @@ To finish setup, read the [SCNX Terms of Service](https://scootk.it/scnx-tos) an
 the dashboard, tick both boxes and click the green button to set up your server. How we process your personal data is
 described in the [SCNX Privacy Note](https://scootk.it/scnx-privacy).
 
-![](@site/docs/assets/setup/setup-4.png)
+![Agreement page with the SCNX Terms of Service and the Data Processing Agreement, both ticked](@site/docs/assets/setup/setup-4.png)
 
 ## 4. You are done {#step-4}
 
@@ -59,7 +59,7 @@ If you want modmail or tickets, [set up the Support-Bot](/docs/support-bot) (nee
 [Plans & Subscriptions](/docs/scnx/guilds/plans)). Our [documentation](/) and [staff](https://scnx.app/help) on our
 [Discord](https://scootk.it/dc) are always here to help.
 
-![](@site/docs/assets/setup/setup-5.png)
+![Confirmation page after adding a server, with cards for the first steps](@site/docs/assets/setup/setup-5.png)
 
 ## Use case {#use-cases}
 

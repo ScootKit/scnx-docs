@@ -69,7 +69,7 @@ Du wirst gefragt: **"Wie möchtest du deine Community unterstützen?"**. Du kann
 
 Wähle einen oder mehrere Modi aus und klicke auf **Weiter**.
 
-![Der Modus-Auswahlbildschirm mit Karten für Modmail und Ticket-System, jeweils mit Beschreibung und Ablaufdiagramm](@site/docs/assets/setup/support-bot-2.png)
+![Einrichtungsschritt "Wie möchtest du deine Community unterstützen?" mit Karten für Modmail, Ticket-System und Sprachsupport](@site/docs/assets/setup/support-bot-2-de.png)
 
 :::info
 Du kannst mehrere Systeme aktivieren - sie funktionieren hervorragend zusammen. Nicht sicher, welches du wählen sollst? Schau dir den [Feature-Vergleich](/de/docs/support-bot/feature-comparison) an.

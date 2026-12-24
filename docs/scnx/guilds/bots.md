@@ -27,7 +27,7 @@ or [CustomBot-](https://scnx.app/glink?page=bot/manage) Dashboard.
 
 Here's an example of a Custom-Bot-Status-Panel:
 
-![](@site/docs/assets/scnx/guilds/bots/bot-status-example.png)
+![Status panel of a Custom-Bot with branch, version, server, language and the reload, restart and stop buttons](@site/docs/assets/scnx/guilds/bots/bot-status-example.png)
 
 As you can see, there are quite a few things you can do here. Here are the main ones you are going to need to know
 about:

@@ -26,7 +26,7 @@ oder [Eigenen-Bot-](https://scnx.app/glink?page=bot/manage) Dashboard einsehen.
 
 Hier ist ein Beispiel von einem eigenen Bot-Status-Panel:
 
-![](@site/docs/assets/scnx/guilds/bots/bot-status-example.png)
+![Statusfeld eines Custom-Bots mit Branch, Version, Server, Sprache und den Knöpfen zum Neuladen, Neustarten und Stoppen](@site/docs/assets/scnx/guilds/bots/bot-status-example.png)
 
 Wie du sehen kannst, gibt es hier bereits einige Möglichkeiten. Hier sind die wichtigsten Informationen über das Panel:
 

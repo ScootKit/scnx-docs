@@ -57,7 +57,7 @@ to enter a 2FA-Code for your Discord-Account.
 
 Once done, please **copy the token of your bot**. You'll need it in the next step.
 
-![](@site/docs/assets/setup/custom-bot-3.png)
+![Reset and copy the bot token on the Bot page of the Discord Developer Portal](@site/docs/assets/setup/custom-bot-3.png)
 
 :::danger
 **Only** paste your token in the Dashboard. **Never** send a token to another user, trusted-admins or a member
@@ -70,14 +70,14 @@ harmful actions.
 Open the [SCNX Dashboard](https://scnx.app/user/guilds/) and select the server you want to create the bot for. Next,
 select "Discord-Bot" in the sidebar.
 
-![](@site/docs/assets/setup/custom-bot-4.png)
+![Server dashboard with "Discord-Bot" highlighted in the sidebar](@site/docs/assets/setup/custom-bot-4.png)
 
 You'll find a video showing how you should create the Discord-Bot. If you've followed this guide, you can confidently
 skip this using the "I have created a bot"-button. Next, you'll be asked to enter the token you obtained
 in [step 1](#step-1). Do this, tick the box to agree to the Bot Hosting Service Agreement and click on "Check my token & create bot". SCNX will now verify your token, configure the
 Discord-Bot for you and set up hosting at SCNX - this might take a few seconds.
 
-![](@site/docs/assets/setup/custom-bot-5.png)
+![Both steps of the bot setup: "Create Application & Bot" and "Enter Bot-Token" with the agreement checkbox](@site/docs/assets/setup/custom-bot-5.png)
 
 Once SCNX has set up your bot, you'll need to invite your bot to your server. To do this, you only need to click on
 the "Add the bot to your Discord"-Button. This will open Discord's OAuth2 Grant Screen
@@ -93,7 +93,7 @@ Once this is done, your bot is fully ready to use SCNX. Return to the setup flow
 profile with "Edit Bot Profile" ([you can also do this later](/docs/scnx/guilds/bots#change-profile)), click
 "Enable modules" to continue with [step 4](#step-4) or click "Take me to my dashboard".
 
-![](@site/docs/assets/setup/custom-bot-7.png)
+!["Your bot is ready!" page with buttons to invite the bot, edit its profile, enable modules and open the dashboard](@site/docs/assets/setup/custom-bot-7.png)
 
 :::tip Running into issues?
 We have a [troubleshooting guide for Custom-Bots](/docs/custom-bot/troubleshooting) ready for you. If that didn't help,

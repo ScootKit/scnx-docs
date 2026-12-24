@@ -66,7 +66,7 @@ du nach einem 2FA-Code für deinen Discord-Account gefragt.
 
 Sobald du damit fertig bist, **kopiere den Token deines Bots**. Du brauchst diesen im nächsten Schritt.
 
-![](@site/docs/assets/setup/custom-bot-3.png)
+![Bot-Token auf der Seite "Bot" im Discord Developer Portal zurücksetzen und kopieren](@site/docs/assets/setup/custom-bot-3.png)
 
 :::danger
 Füge deinen Token **nur** im Dashboard ein. Sende **niemals** einen Token zu einem anderen Nutzer, Trusted Admins oder
@@ -82,7 +82,7 @@ schädliche Aktionen auszuführen.
 willst.
 Wähle dann "Discord-Bot" in der Sidebar aus.
 
-![](@site/docs/assets/setup/custom-bot-4.png)
+![Server-Dashboard, "Discord-Bot" ist in der Seitenleiste markiert](@site/docs/assets/setup/custom-bot-4.png)
 
 Hier findest du ein Video, was dir zeigt, wie du deinen Discord-Bot erstellst. Wenn du dieser Anleitung gefolgt bist
 kannst du
@@ -91,7 +91,7 @@ gefragt, den
 du in [Schritt 1](#step-1) erhalten hast. Bestätige mit dem Häkchen die Bot-Hosting-Dienstanbietervereinbarung und klicke auf "Überprüfe meinen Token & erstelle Bot".
 SCNX prüft nun deinen Token und richtet dann Hosting für deinen Discord-Bot ein - das kann einige Sekunden dauern.
 
-![](@site/docs/assets/setup/custom-bot-5.png)
+![Die beiden Schritte der Bot-Einrichtung: Anwendung und Bot erstellen, dann Bot-Token eingeben und Vereinbarung anhaken](@site/docs/assets/setup/custom-bot-5.png)
 
 Sobald SCNX deinen Bot erstellt hat, musst du nur noch auf den Button "Bot zu deinem Discord hinzufügen" drücken. Damit öffnest du Discord's
 OAuth2-Grant-Seite
@@ -111,7 +111,7 @@ Sobald dein Bot auf deinem Server ist, kann es losgehen. Zurück in der Einricht
 Name und Bild anpassen ([geht auch später](/docs/scnx/guilds/bots#change-profile)), mit "Module aktivieren" direkt bei
 [Schritt 4](#step-4) weitermachen oder mit "Weiter zu meinem Dashboard" abschließen.
 
-![](@site/docs/assets/setup/custom-bot-7.png)
+![Abschlussseite der Bot-Einrichtung mit Knöpfen zum Einladen, für das Bot-Profil, die Module und das Dashboard](@site/docs/assets/setup/custom-bot-7.png)
 
 :::tip Es läuft nicht alles wie geplant?
 Wir haben einen [Leitfaden zur Fehlerbehebung für Eigene Bots](/docs/custom-bot/troubleshooting) für dich. Wenn das

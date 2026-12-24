@@ -35,7 +35,7 @@ Bitte stelle sicher, dass du der **Eigentümer eines Servers** bist oder du **Ad
 und dir ["Trusted Admin"-Rechte](/docs/scnx/guilds/trusted-admins) zu geben. Den Bot erstellen können nur der Server-Eigentümer oder ein Trusted Admin mit der Co-Owner-Berechtigung. Wenn du einen Server erst vor kurzem erstellt hast und er dir nicht angezeigt wird,
 aktualisiere die Serverliste mit dem "Daten neuladen" Knopf unten auf der Seite.
 :::
-![](@site/docs/assets/setup/setup-2.png)
+![Serverübersicht im SCNX-Dashboard, ein Server unter "Nicht bei SCNX" ist markiert](@site/docs/assets/setup/setup-2.png)
 
 ## 3. Akzeptiere die Nutzungsbedingungen & den Auftragsverarbeitungsvertrag {#step-3}
 
@@ -44,7 +44,7 @@ Auftragsverarbeitungsvertrag (Data Processing Agreement), der dir im Dashboard a
 um deinen Server einzurichten. Wie wir deine personenbezogenen Daten verarbeiten, steht in unseren
 [SCNX-Datenschutzhinweisen](https://scootk.it/scnx-privacy).
 
-![](@site/docs/assets/setup/setup-4.png)
+![Zustimmungsseite mit den SCNX-Nutzungsbedingungen und dem Auftragsverarbeitungsvertrag, beide angehakt](@site/docs/assets/setup/setup-4.png)
 
 ## 4. Du bist fertig {#step-4}
 
@@ -60,7 +60,7 @@ Wenn du Modmail oder Tickets möchtest, [richte den Support-Bot ein](/docs/suppo
 siehe [Pläne & Abonnements](/docs/scnx/guilds/plans)). Unsere [Dokumentation](/) und unsere [Teammitglieder](https://scnx.app/help)
 auf dem [Discord-Server](https://scootk.it/dc-de) helfen dir gerne weiter.
 
-![](@site/docs/assets/setup/setup-5.png)
+![Bestätigungsseite nach dem Hinzufügen eines Servers mit Karten für die ersten Schritte](@site/docs/assets/setup/setup-5.png)
 
 ## Anwendungsbeispiel {#use-cases}
 
