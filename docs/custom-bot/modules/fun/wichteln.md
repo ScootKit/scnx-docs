@@ -34,7 +34,7 @@ If you'd rather watch than read, here's the video:
 3. Optionally set the [dates](#dates), a "Log Channel", "Reveal gift senders" with a "Reveal channel" if you want the sender list published, and the texts in the [messages](#configuration-messages) (for example the optional budget in "Budget Text").
 4. Start a round with `/secret-santa start`, or set the "Start" date and the bot opens the sign-up by itself. The bot posts the signup message in the Secret Santa channel.
 
-To notice members who leave the server right away, the module uses the **Server Members Intent**, see [Members who leave](#repair). The module also works without it.
+The module notices members who leave the server right away, see [Members who leave](#repair).
 
 ## Usage {#usage}
 
@@ -128,7 +128,7 @@ If a member presses "Leave", is removed by an admin or leaves the server after t
 
 After the draw, **Leave** asks for a confirmation first, because the change cannot be undone and affects other members.
 
-The bot notices that a member left the server through the **Server Members Intent**. Without it, the bot catches up the next time it checks the participants, at the latest at the draw. You can also remove a member at any time with `/secret-santa kick`.
+The bot notices that a member left the server through the **Server Members Intent**, which SCNX switches on during setup. If it was switched off later, the bot catches up the next time it checks the participants, at the latest at the draw. You can also remove a member at any time with `/secret-santa kick`.
 
 ### Dates {#dates}
 
@@ -241,7 +241,7 @@ You can edit all of these texts in the "Problems" group of the [messages](#confi
 <details>
     <summary>A member who left the server is still in the round</summary>
     <ul>
-        <li>The bot notices departures through the Server Members Intent. If it is not enabled for your bot, the member is removed the next time the bot checks the participants, at the latest at the draw.</li>
+        <li>The bot notices departures through the Server Members Intent. If it was switched off later in the Discord Developer Portal, the member is removed the next time the bot checks the participants, at the latest at the draw.</li>
         <li>You can also remove a member at any time with <code>/secret-santa kick</code>.</li>
     </ul>
 </details>

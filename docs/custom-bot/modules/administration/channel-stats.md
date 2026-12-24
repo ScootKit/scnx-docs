@@ -67,8 +67,7 @@ Use these in "Channel-Name", for example `Members: %memberCount%`.
 | `%guildBoosts%`, `%boostLevel%`, `%boosterCount%` | Number of boosts, boost level, members boosting                    |
 | `%currentTime%`                                   | Date and time of the last update                                   |
 
-Counts of members, bots and roles need the "Server Members Intent"; online and status counts need the "Presence Intent".
-If a needed intent is missing, the placeholder shows `N/A`.
+If a placeholder shows `N/A`, a privileged intent (Server Members or Presence) was switched off in the Discord Developer Portal. SCNX switches both on during setup: switch it on again there and restart the bot.
 
 ## Example setup {#example}
 

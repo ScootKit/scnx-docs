@@ -296,6 +296,8 @@ Du kannst den Bot Token ändern, ohne deinen Bot von SCNX löschen zu müssen. B
 
 ![](@site/docs/assets/scnx/guilds/bots/change-token.png)
 
+Nimm einen neuen Token derselben Applikation. SCNX schaltet die privilegierten Intents beim Einrichten eines Bots ein, nicht beim Ändern des Tokens. Gibst du den Token einer anderen Applikation ein, schalte für sie **Presence Intent**, **Server Members Intent** und **Message Content Intent** selbst im Discord Developer Portal ein (Seite "Bot"), starte deinen Bot neu und lade die neue Applikation auf deinen Server ein.
+
 Falls dein Bot danach nicht mehr Funktionieren sollte, befolge bitte die [Anleitung zur Fehlerbehebung](#troubleshooting).
 
 ## Bot Löschen {#delete-bot}

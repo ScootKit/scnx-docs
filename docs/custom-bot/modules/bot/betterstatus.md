@@ -69,8 +69,7 @@ selected multiple times in a row, causing no visible change to the bot's status 
 | Interval statuses | `%memberCount%`, `%onlineMemberCount%`, `%randomMemberTag%`, `%randomOnlineMemberTag%`, `%channelCount%`, `%roleCount%` |
 | User-Join-Status  | `%tag%`, `%username%`, `%memberCount%`                                                                                  |
 
-`%onlineMemberCount%` and the random member placeholders need the "Server Members Intent" or "Presence Intent". Without the
-needed intent they show `N/A`.
+If `%onlineMemberCount%` or a random member placeholder shows `N/A`, the Server Members or Presence Intent was switched off in the Discord Developer Portal. SCNX switches both on during setup: switch it on again there and restart the bot.
 
 ## Configuration {#configuration}
 

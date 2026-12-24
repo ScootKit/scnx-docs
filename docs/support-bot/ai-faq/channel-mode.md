@@ -21,8 +21,6 @@ You can let the AI answer questions directly in selected channels - useful for h
 
 ## Setup {#setup}
 
-Channel mode reads messages, so your Support Bot needs the **Message Content** intent in the Discord Developer Portal. The dashboard shows a notice when it is missing.
-
 1. In your dashboard, open [**AI FAQ → Settings → Where the AI answers**](https://scnx.app/glink?page=support-system/ai-faq/settings).
 2. Turn **Auto-answer in channels** on.
 3. Add the text channels the AI should watch. It reads messages posted directly in those channels, not in their threads and not in forum posts.
@@ -91,7 +89,7 @@ Channel auto-answer stays silent on purpose in many cases. Check these in order 
 
 | What you see                                   | Cause                                                                                                                                            | Fix                                                                                                                                  |
 | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
-| The bot never replies in any channel           | **Enable AI FAQ on this server** is off, **Auto-answer in channels** is off, or the Support Bot has no **Message Content** intent                | Turn both settings on, enable the intent in the Discord Developer Portal, then restart the bot                                       |
+| The bot never replies in any channel           | **Enable AI FAQ on this server** is off, **Auto-answer in channels** is off, or the Support Bot has no **Message Content** intent                | Turn both settings on. SCNX switches the intent on during setup; if the dashboard says it is off, switch it on again in the Discord Developer Portal and restart the bot                                       |
 | No reply in a forum post or thread             | Channel auto-answer only reads messages posted directly in a selected text channel                                                               | Ask members to write in the channel, or use [Forum Support](/docs/support-bot/forum-support/ai-deflection) (early access) for forums |
 | No reply to short messages                     | The message is shorter than **Minimum question length**                                                                                          | Lower the value, or leave it: this is what keeps "hi" from costing credits                                                           |
 | No reply to some members                       | The message starts with a prefix listed under **Ignore messages starting with**, or the account is younger than **Ignore accounts younger than** | Adjust the filter                                                                                                                    |

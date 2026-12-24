@@ -27,7 +27,6 @@ You want members to advertise your server: everyone who puts your invite link in
 2. Open the [module configuration](https://scnx.app/glink?page=bot/configuration?file=status-roles%7Cconfig) and add the words users should have in their status to the "Words" field.
 3. Add the roles that should be assigned to matching users in the "Roles" field.
 4. Make sure the bot has the **Manage Roles** permission, and that the bot's highest role is above the roles you want to assign.
-5. The bot also requires the **Presence Intent** to detect status changes. This is enabled by default on SCNX.
 6. Leave "Do not remove roles from offline users" enabled (the default), so members keep the roles while they are offline.
 
 ## Usage {#usage}
@@ -84,4 +83,4 @@ The match ignores upper and lower case and also finds the text inside a longer s
 
 - **Roles are not being assigned**: Make sure the bot has the "Manage Roles" permission and that the bot's highest role is above the roles you want to assign. Also verify that the words in the configuration match what users have in their custom status.
 - **Roles are being removed when users go offline**: Enable "Do not remove roles from offline users" in the configuration. When users go offline, Discord removes their status information, causing the bot to think the user no longer matches.
-- **The module does not seem to detect any status changes**: Ensure that the Presence Intent is enabled for your bot. On SCNX, this is enabled by default.
+- **The module does not seem to detect any status changes**: SCNX switches the Presence Intent on during setup. If the Issues page says it is off, it was switched off later in the Discord Developer Portal: switch it on again there and restart the bot.

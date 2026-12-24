@@ -39,8 +39,6 @@ Als Erstes besuche das [Discord-Developer-Portal](https://discord.com/developers
 Füge deinen Token **nur** im SCNX-Dashboard ein. Sende **niemals** einen Token an einen anderen Nutzer, Trusted Admins oder eines unserer Teammitglieder. Geh mit Tokens wie mit einem Passwort um - Nutzer mit Zugriff auf deinen Token können deinen Bot verwenden, um schädliche Aktionen auszuführen.
 :::
 
-Scrolle auf derselben "Bot"-Seite zu **Privileged Gateway Intents**, aktiviere **Server Members Intent** und **Message Content Intent** und speichere. Ohne sie ist der Support-Bot eingeschränkt, zum Beispiel fehlen Transkripte und du kannst nicht einfach im Ticket-Kanal tippen, um zu antworten. Das Dashboard warnt dich, wenn einer fehlt.
-
 ## 2. Bot auf SCNX einrichten {#step-2}
 
 Öffne die [Support-Bot-Einrichtung](https://scnx.app/de/glink?page=support-system/onboarding) in deinem SCNX-Dashboard. Du wirst aufgefordert, den Token einzugeben, den du in [Schritt 1](#step-1) erhalten hast. Füge ihn ein und klicke auf "Token überprüfen & Bot erstellen". SCNX prüft nun deinen Token und richtet das Hosting ein - das kann einige Sekunden dauern.

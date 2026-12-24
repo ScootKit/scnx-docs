@@ -10,7 +10,7 @@ Für Server, auf denen neue Leute erst die Regeln sehen und zeigen sollen, dass 
 
 ## Das brauchst du {#requirements}
 
-- Einen [Custom-Bot](/de/docs/custom-bot), bei dem im Discord Developer Portal die Intents **Server Members** und **Message Content** eingeschaltet sind.
+- Einen [Custom-Bot](/de/docs/custom-bot).
 - Die Bot-Rechte **Rollen verwalten**, **Mitglieder im Timeout** und **Mitglieder kicken**, und eine Bot-Rolle über den folgenden Rollen. In `#verifizieren` muss der Bot außerdem Nachrichten senden, lesen und anpinnen dürfen (**Nachrichten verwalten** oder **Nachrichten anpinnen**).
 - Eine Rolle "Mitglied", einen Kanal `#verifizieren`, einen privaten Log-Kanal und für Quarantäne eine Rolle "Quarantäne".
 
@@ -85,7 +85,7 @@ Sende in einen Mitgliederkanal über [Als Bot anmelden](/de/docs/custom-bot/logi
 
 **Die Nachricht mit dem Verifizierungs-Button fehlt.** Der Kanal fehlt, ist kein Textkanal oder der Bot darf dort nicht schreiben.
 
-**Ein Modul ist deaktiviert.** Ein Intent ist aus. Die Seite mit den **Problemen** deines Bots nennt ihn.
+**Ein Modul ist deaktiviert.** Ein Intent wurde im Discord Developer Portal ausgeschaltet. Die Seite mit den **Problemen** deines Bots nennt ihn: Schalte ihn dort wieder ein und starte den Bot neu.
 
 ## Was du als Nächstes ergänzen kannst {#next}
 

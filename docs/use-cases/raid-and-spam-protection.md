@@ -10,7 +10,7 @@ For a new server, or one that was just attacked. In about an hour you have filte
 
 ## What you need {#requirements}
 
-- A [Custom-Bot](/docs/custom-bot) with the **Server Members** and **Message Content** intents.
+- A [Custom-Bot](/docs/custom-bot).
 - The bot's role near the top of the role list, with **Manage Roles**, **Kick Members**, **Ban Members**, **Moderate Members**, **Manage Channels**, **Manage Messages** and **View Audit Log**.
 - A private `#mod-log` channel and a role "Quarantine" that sees nothing.
 
@@ -81,7 +81,7 @@ Do not test scam protection by posting real malicious links, and do not test ant
 
 ## What usually goes wrong {#problems}
 
-**Nothing is detected.** The account has a role with **Bypass automod**, the channel is whitelisted, or the **Message Content** intent is off.
+**Nothing is detected.** The account has a role with **Bypass automod**, the channel is whitelisted, or the **Message Content** intent was switched off in the Discord Developer Portal.
 
 **Real members are quarantined after a shout-out.** The raid limit is too low for your normal traffic.
 

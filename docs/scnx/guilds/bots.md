@@ -341,6 +341,8 @@ You can change the token of your Bot easily without needing to delete your Bot f
 
 ![](@site/docs/assets/scnx/guilds/bots/change-token.png)
 
+Use a new token from the same application. SCNX switches the privileged intents on when a bot is set up, not when you change the token. If you enter the token of a different application, switch on **Presence Intent**, **Server Members Intent** and **Message Content Intent** for it yourself in the Discord Developer Portal ("Bot" page), restart your bot and invite the new application to your server.
+
 If your bot is not working afterward, please follow the [troubleshooting guide](#troubleshooting).
 
 ## Delete Bot {#delete-bot}

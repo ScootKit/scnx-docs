@@ -36,7 +36,6 @@ Für manche Funktionen gelten zusätzliche Voraussetzungen:
 | Automatische Backups                       | Unser Unlimited-Plan oder höher, oder Backup+                                                             |
 | Nachrichten sichern                        | Unser Unlimited-Plan oder höher, oder Backup+                                                             |
 | Mitgliederrollen und offene Forum-Beiträge | Unser Professional-Plan oder Backup+                                                                      |
-| Text von Nachrichten und Forum-Beiträgen   | Der **Message Content Intent**, im Discord Developer Portal für deinen Bot eingeschaltet                  |
 | Passwortschutz und Export                  | Unser Professional-Plan oder Backup+                                                                      |
 | Mitgliederrollen                           | Ein Neustart deines Bots, nachdem du sie aktiviert hast. Manche Bot-Hosts unterstützen das nicht.         |
 | Wiederherstellen und Exportieren           | Owner oder Co-Owner des Servers, mit Zwei-Faktor-Authentifizierung im SCNX-Konto                          |
@@ -216,7 +215,7 @@ Der Server-Owner und Co-Owner können alles. Mit der Berechtigung **Verwalte Bac
         <li>Öffne beim Backup <b>Inhalt dieses Backups</b>. Teile, die fehlen, sind mit <b>Nicht enthalten</b> und dem Grund markiert.</li>
         <li>Gib deinem Bot die Administrator-Berechtigung und schiebe seine Rolle über alle anderen Rollen.</li>
         <li>Für Mitgliederrollen schalte sie in deinen Backup-Einstellungen ein und starte deinen Bot neu.</li>
-        <li>Für Nachrichten und Forum-Beiträge schaltest du im Discord Developer Portal den <b>Message Content Intent</b> deines Bots ein, startest den Bot neu und erstellst ein neues Backup.</li>
+        <li>Für Nachrichten und Forum-Beiträge braucht dein Bot den <b>Message Content Intent</b>. SCNX schaltet ihn bei der Einrichtung ein. Meldet das Dashboard, dass er aus ist, wurde er später im Discord Developer Portal ausgeschaltet: Schalte ihn dort wieder ein, starte deinen Bot neu und erstelle ein neues Backup.</li>
     </ul>
 </details>
 <details>

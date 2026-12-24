@@ -149,10 +149,6 @@ The **Welcome new members** template shows all of this in four steps. Create a f
 
 The **Channel** of **Send message** is a placeholder channel in the template. Pick your welcome channel there before you turn the flow on. When someone joins, your bot posts something like "Hello @Sam, welcome to My Server! Make some noise for SAM 🎉 (member #1234)".
 
-:::note This trigger needs the Server Members intent
-**Member joined** needs the privileged Server Members intent. Switch it on for your bot in the Discord Developer Portal if it isn't already.
-:::
-
 ## Example: an /afk command {#example-afk}
 
 This flow puts "[AFK]" in front of a member's nickname and replies with their reason. It uses a text template, an optional option and a fallback.

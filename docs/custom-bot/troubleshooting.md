@@ -38,7 +38,7 @@ Want to hear about it when your bot goes down? Set up [offline alerts](/docs/scn
 | --- | --- |
 | "Your bot is running, but it is not on your server yet" | Click "Invite the bot" and select your server. |
 | "Your bot can't log in to Discord" or "Discord rejected your bot token" | The saved token is wrong or was reset. Reset the token in the [Discord Developer Portal](https://discord.com/developers/applications) under "Bot", then use "Change bot token" and start the bot. See [Change Bot-Token](/docs/scnx/guilds/bots#change-token). |
-| "Discord refused to start your bot", or "Bot could not log in because the intents were not enabled correctly" in the log | In the Developer Portal under "Bot", enable "Presence Intent", "Server Members Intent" and "Message Content Intent", save and start the bot. |
+| "Discord refused to start your bot", or "Bot could not log in because the intents were not enabled correctly" in the log | SCNX switches the privileged intents on during setup, so one was switched off later. In the Developer Portal under "Bot", enable "Presence Intent", "Server Members Intent" and "Message Content Intent" again, save and start the bot. |
 | "Your bot was removed from your server" | Invite the bot again, then start it. |
 | "SCNX no longer accepts your bot" | Click "Re-sync access token and start". If it stops again right away, [contact support](https://scnx.app/help). |
 | "Your bot's configuration is invalid" | Open the "Issues" page, fix the named setting, then start the bot. |
@@ -184,7 +184,8 @@ of their permissions or role position. There is no workaround for this.
   <summary>A module is disabled because of a missing privileged intent</summary>
   <ul>
     <li>If <strong>Server Members</strong>, <strong>Presence</strong> or <strong>Message Content</strong> is disabled in the Discord Developer Portal, the bot still starts, but modules that depend on the missing intent are disabled. Modules that only use it for optional features keep running.</li>
-    <li>The issue list shows which intent is missing and links to the correct Developer Portal page. Enable the intent there and restart your bot.</li>
+    <li>SCNX switches these on during setup. If the Issues page says one is off, it was switched off later in the Discord Developer Portal: switch it on again there and restart the bot. The issue links to the correct page. This also happens if you <a href="/docs/scnx/guilds/bots#change-token">changed the bot token</a> to one from a different application.</li>
+    <li>On very large servers Discord has to approve this access first. <a href="https://scnx.app/help">Contact us</a>, we help you with it.</li>
   </ul>
 </details>
 

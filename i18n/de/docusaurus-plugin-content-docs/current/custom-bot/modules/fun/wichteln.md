@@ -34,7 +34,7 @@ Wer lieber zuschaut statt liest, hier ist das Video:
 3. Lege optional die [Termine](#dates), einen "Log-Kanal", "Auflösung veröffentlichen" mit einem "Auflösungs-Kanal", wenn die Liste der Wichtel veröffentlicht werden soll, und die Texte in den [Nachrichten](#configuration-messages) fest (zum Beispiel das optionale Budget im "Budget-Text").
 4. Starte eine Runde mit `/wichteln start`, oder lege den "Rundenstart" fest, dann öffnet der Bot die Anmeldung selbst. Der Bot postet die Anmeldenachricht im Wichtel-Kanal.
 
-Um sofort zu bemerken, wenn Mitglieder den Server verlassen, nutzt das Modul den **Server Members Intent**, siehe [Mitglieder, die austreten](#repair). Das Modul funktioniert auch ohne ihn.
+Das Modul bemerkt sofort, wenn Mitglieder den Server verlassen, siehe [Mitglieder, die austreten](#repair).
 
 ## Nutzung {#usage}
 
@@ -128,7 +128,7 @@ Wenn ein Mitglied nach der Auslosung auf "Verlassen" drückt, von einem Admin en
 
 Nach der Auslosung fragt **Verlassen** erst nach einer Bestätigung, weil sich die Änderung nicht rückgängig machen lässt und andere Mitglieder betrifft.
 
-Dass ein Mitglied den Server verlassen hat, bemerkt der Bot über den **Server Members Intent**. Ohne ihn holt der Bot es beim nächsten Abgleich der Teilnehmenden nach, spätestens bei der Auslosung. Du kannst ein Mitglied auch jederzeit mit `/wichteln kick` entfernen.
+Dass ein Mitglied den Server verlassen hat, bemerkt der Bot über den **Server Members Intent**, den SCNX bei der Einrichtung einschaltet. Wurde er später ausgeschaltet, holt der Bot es beim nächsten Abgleich der Teilnehmenden nach, spätestens bei der Auslosung. Du kannst ein Mitglied auch jederzeit mit `/wichteln kick` entfernen.
 
 ### Termine {#dates}
 
@@ -241,7 +241,7 @@ Alle diese Texte kannst du in der Gruppe "Probleme" der [Nachrichten](#configura
 <details>
     <summary>Ein Mitglied, das den Server verlassen hat, ist noch in der Runde</summary>
     <ul>
-        <li>Der Bot bemerkt Austritte über den Server Members Intent. Ist er für deinen Bot nicht aktiviert, wird das Mitglied beim nächsten Abgleich der Teilnehmenden entfernt, spätestens bei der Auslosung.</li>
+        <li>Der Bot bemerkt Austritte über den Server Members Intent. Wurde er später im Discord Developer Portal ausgeschaltet, wird das Mitglied beim nächsten Abgleich der Teilnehmenden entfernt, spätestens bei der Auslosung.</li>
         <li>Du kannst ein Mitglied auch jederzeit mit <code>/wichteln kick</code> entfernen.</li>
     </ul>
 </details>

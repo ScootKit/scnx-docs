@@ -123,7 +123,7 @@ Der Serverinhaber und Co-Inhaber können die Statistiken sehen und nutzen. [Vert
     <summary>Die Statistiken sind aktiviert, aber es wird nichts angezeigt</summary>
     <ul>
         <li>Stelle sicher, dass du deinen Bot nach dem Aktivieren neu gestartet hast. Vorher wird nichts erfasst.</li>
-        <li>Meldet die Seite, dass deinem Bot Ereignisse fehlen, die die Statistiken brauchen, klicke auf <b>Bot jetzt neu starten</b>. Kommt der Hinweis wieder, prüfe im Discord Developer Portal, ob der Server Members Intent für deinen Bot aktiviert ist.</li>
+        <li>Meldet die Seite, dass deinem Bot Ereignisse fehlen, die die Statistiken brauchen, klicke auf <b>Bot jetzt neu starten</b>. Kommt der Hinweis wieder, wurde vielleicht der Server Members Intent im Discord Developer Portal ausgeschaltet. SCNX schaltet ihn bei der Einrichtung ein: Schalte ihn dort wieder ein und starte deinen Bot neu.</li>
     </ul>
 </details>
 <details>

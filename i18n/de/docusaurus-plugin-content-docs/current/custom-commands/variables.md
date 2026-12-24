@@ -149,10 +149,6 @@ Die Vorlage **Neue Mitglieder begrüßen** zeigt all das in vier Schritten. Erst
 
 Der **Kanal** von **Nachricht senden** ist in der Vorlage ein Platzhalter-Kanal. Wähle dort deinen Willkommenskanal aus, bevor du den Flow einschaltest. Wenn jemand beitritt, postet dein Bot etwas wie "Hello @Sam, welcome to My Server! Make some noise for SAM 🎉 (member #1234)".
 
-:::note Dieser Trigger braucht den Server Members Intent
-**Mitglied getreten** braucht den privilegierten Server Members Intent. Schalte ihn für deinen Bot im Discord Developer Portal ein, falls er noch nicht an ist.
-:::
-
 ## Beispiel: ein /afk-Befehl {#example-afk}
 
 Dieser Flow setzt "[AFK]" vor den Nickname eines Mitglieds und antwortet mit seinem Grund. Er nutzt eine Text-Vorlage, eine optionale Option und einen Ersatzwert.

@@ -45,7 +45,6 @@ Turning on V3 doesn't touch your V2 commands. They keep running and stay editabl
 - **Your server has its own bot on SCNX.** Flows run on your bot, under its name and with its permissions. See [Set up your Custom-Bot](/docs/custom-bot).
 - **Your bot is online.** The editor loads your channels, roles, storage and run history from your bot, and flows only run while it is running.
 - **Your bot has the Discord permissions your flows need.** A flow that gives roles needs **Manage Roles**, one that changes nicknames needs **Manage Nicknames**, and so on. Your bot's role also has to be above the roles and members it acts on.
-- **Some triggers need privileged intents**, like Server Members or Message Content, switched on in the Discord Developer Portal. The editor shows which. See [Triggers](/docs/custom-commands/triggers#pick).
 
 ## Who can do what {#permissions}
 

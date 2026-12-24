@@ -46,7 +46,7 @@ Das Diagramm beginnt mit dem Trigger, dem Kasten, der festlegt, wann der Flow l�
 | **Optionen**     | `minutes` (**Ganze Zahl**, Pflicht) und `text` (**Text**, Pflicht) | Die Werte, die Mitglieder ausfüllen, wenn sie den Befehl ausführen.          |
 | **Cooldown**     | An, pro **User**                                                   | Verhindert, dass ein Mitglied den Befehl viele Male hintereinander ausführt. |
 
-Über den Optionen zeigt eine Live-Vorschau den Befehl so, wie Discord ihn darstellt. Du kannst alles so lassen, wie es ist. Slash-Commands brauchen keinen privilegierten Intent, im Discord Developer Portal musst du also nichts einschalten.
+Über den Optionen zeigt eine Live-Vorschau den Befehl so, wie Discord ihn darstellt. Du kannst alles so lassen, wie es ist.
 
 ## 3. Den Schritten folgen {#steps}
 

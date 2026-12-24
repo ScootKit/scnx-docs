@@ -66,8 +66,7 @@ Nutze sie im Feld "Kanalname", zum Beispiel `Mitglieder: %memberCount%`.
 | `%guildBoosts%`, `%boostLevel%`, `%boosterCount%` | Anzahl der Boosts, Boost-Level, boostende Mitglieder                      |
 | `%currentTime%`                                   | Datum und Uhrzeit der letzten Aktualisierung                              |
 
-Für Zahlen zu Mitgliedern, Bots und Rollen braucht der Bot den "Server Members Intent", für Online- und Statuszahlen den
-"Presence Intent". Fehlt ein benötigter Intent, steht dort `N/A`.
+Steht bei einem Platzhalter `N/A`, wurde ein privilegierter Intent (Server Members oder Presence) im Discord Developer Portal ausgeschaltet. SCNX schaltet beide bei der Einrichtung ein: Schalte ihn dort wieder ein und starte den Bot neu.
 
 ## Beispiel-Einrichtung {#example}
 

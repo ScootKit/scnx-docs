@@ -45,7 +45,7 @@ To swap the trigger of an existing flow, click **Change trigger** and confirm wi
 
 Some triggers show a badge:
 
-- **"Requires privileged intent: Server Members"**, **"Presence"** or **"Message Content"** - the trigger needs a privileged Discord access that you switch on for your bot in the Discord Developer Portal. If your bot was started without it, the editor shows "This flow needs a bot restart before its trigger can fire" once the flow is on. Switch the intent on and click **Restart bot now**. Until then, the rest of your bot keeps working and only this flow stays off.
+- **"Requires privileged intent: Server Members"**, **"Presence"** or **"Message Content"** - the trigger uses a privileged Discord access. SCNX switches it on during setup, so you normally have nothing to do. If the editor shows "This flow needs a bot restart before its trigger can fire", click **Restart bot now**. Until then, the rest of your bot keeps working and only this flow stays off. If the access was switched off later in the Discord Developer Portal, switch it on again there first.
 - **"Not available"** - Discord no longer sends this event, so a flow with this trigger would never run. Pick another one.
 
 ## Commands {#commands}
@@ -137,7 +137,7 @@ Most triggers react to something on your server, whether a person, a moderator o
 
 Leaving **Channels** empty means every channel your bot can see.
 
-Some server events need a privileged intent:
+Some server events use a privileged intent. SCNX switches these on during setup:
 
 | Intent              | Needed by                                                                                                                                         |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |

@@ -45,7 +45,6 @@ Das Einschalten von V3 lässt deine V2-Befehle unberührt. Sie laufen weiter und
 - **Dein Server hat einen eigenen Bot auf SCNX.** Flows laufen auf deinem Bot, unter seinem Namen und mit seinen Berechtigungen. Siehe [Custom-Bot einrichten](/de/docs/custom-bot).
 - **Dein Bot ist online.** Der Editor lädt deine Kanäle, Rollen, deinen Datenspeicher und den Ausführungsverlauf von deinem Bot, und Flows laufen nur, solange er läuft.
 - **Dein Bot hat die Discord-Berechtigungen, die deine Flows brauchen.** Ein Flow, der Rollen vergibt, braucht **Rollen verwalten**, einer, der Nicknames ändert, braucht **Nicknamen verwalten** und so weiter. Außerdem muss die Rolle deines Bots über den Rollen und Mitgliedern stehen, auf die er wirkt.
-- **Manche Trigger brauchen privilegierte Intents**, zum Beispiel Server Members oder Message Content, die du im Discord Developer Portal einschalten musst. Der Editor zeigt dir, welche. Siehe [Trigger](/de/docs/custom-commands/triggers#pick).
 
 ## Wer was darf {#permissions}
 

@@ -123,7 +123,7 @@ The server owner and co-owners can see and use analytics. You can give [trusted 
     <summary>Analytics is enabled, but nothing shows up</summary>
     <ul>
         <li>Make sure you restarted your bot after enabling analytics. Nothing is recorded until then.</li>
-        <li>If the page says your bot is missing events analytics needs, click <b>Restart bot now</b>. If the notice comes back, check that the Server Members Intent is enabled for your bot in the Discord Developer Portal.</li>
+        <li>If the page says your bot is missing events analytics needs, click <b>Restart bot now</b>. If the notice comes back, the Server Members Intent may have been switched off in the Discord Developer Portal. SCNX switches it on during setup: switch it on again there and restart your bot.</li>
     </ul>
 </details>
 <details>

@@ -10,7 +10,7 @@ For servers that want new members to read the rules and prove they are human bef
 
 ## What you need {#requirements}
 
-- A [Custom-Bot](/docs/custom-bot) with the **Server Members** and **Message Content** intents switched on in the Discord Developer Portal.
+- A [Custom-Bot](/docs/custom-bot).
 - The bot permissions **Manage Roles**, **Moderate Members** and **Kick Members**, and a bot role above the roles below. In `#verify`, the bot also needs to send, read and pin messages (**Manage Messages** or **Pin Messages**).
 - A role "Member", a channel `#verify`, a private log channel and, if you use quarantine, a role "Quarantine".
 
@@ -85,7 +85,7 @@ In a channel for members, send a message with **Self-Role Buttons** or a **Self-
 
 **No Verify Me message.** The channel is not set or not a text channel, or the bot cannot write there.
 
-**A module is disabled.** An intent is off. The **Issues** page of your bot names it.
+**A module is disabled.** An intent was switched off in the Discord Developer Portal. The **Issues** page of your bot names it: switch it on again there and restart the bot.
 
 ## What to add next {#next}
 

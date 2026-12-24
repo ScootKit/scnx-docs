@@ -36,7 +36,7 @@ What the rows under **Before you add this** mean:
 | Row                   | What it tells you                                                                                                                                     |
 | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Bot permissions**   | Discord permissions your bot needs for the app's steps. Without them, those steps fail with `MISSING_PERMISSIONS`.                                    |
-| **Gateway intents**   | Extra Discord access the app's triggers need. Some must be switched on in the Discord Developer Portal.                                               |
+| **Gateway intents**   | Extra Discord access the app's triggers need. SCNX switches the privileged ones on during setup.                                               |
 | **Commands it adds**  | The slash commands the app registers. A name your bot already uses means that command won't be added.                                                 |
 | **External requests** | The outside services the app sends data to. "External services" means it builds the address while running.                                            |
 | **Resource weight**   | How much activity the app is likely to use. A heavy app uses more of your [activity budget](/docs/custom-commands/limits-and-safety#activity-budget). |

@@ -28,11 +28,11 @@ sidebar_label: "Troubleshooting"
 
 ### The dashboard says a feature runs with limited features {#limited-features}
 
-Your bot was started without **Server Members Intent** or **Message Content Intent**. Open your application in the [Discord Developer Portal](https://discord.com/developers/applications), go to **Bot → Privileged Gateway Intents**, switch both on, save and restart the bot. Very large servers need Discord's approval for these intents first. Until then, for example, staff reply to Modmail with `/modmail reply`.
+SCNX switches **Server Members Intent** and **Message Content Intent** on during setup, so this is an exception. If the dashboard says one is missing, it was switched off later in the [Discord Developer Portal](https://discord.com/developers/applications): go to **Bot → Privileged Gateway Intents**, switch it on again and restart the bot. The same happens if you [changed the bot token](/docs/scnx/guilds/bots#change-token) to one from a different application. On very large servers Discord has to approve this access first. [Contact us](https://scnx.app/help), we help you with it. Until then, for example, staff reply to Modmail with `/modmail reply`.
 
 ### The ticket summary says it is not available {#summary-unavailable}
 
-"The /summary command is not available because message content cannot be read" means the Support Bot runs without the **Message Content Intent**. Turn it on in the [Discord Developer Portal](https://discord.com/developers/applications) under "Bot → Privileged Gateway Intents", save and restart the Support Bot.
+"The /summary command is not available because message content cannot be read" means the Support Bot runs without the **Message Content Intent**. SCNX switches it on during setup, so it was switched off later in the [Discord Developer Portal](https://discord.com/developers/applications): switch it on again under "Bot → Privileged Gateway Intents", save and restart the Support Bot.
 
 ## Error messages members and staff see {#member-messages}
 
@@ -185,7 +185,7 @@ These are the default texts of the Support Bot. If you changed your messages or 
 - The master switch alone does nothing - you also have to tell it **where** to answer. Enable [channel auto-answer](/docs/support-bot/ai-faq/channel-mode) and/or the [pre-ticket gatekeeper](/docs/support-bot/ai-faq/pre-ticket-gatekeeper).
 - The AI answers from your knowledge base. If you haven't written any [FAQ entries](/docs/support-bot/ai-faq/faq-entries) yet, it has nothing to answer from.
 - Make sure you have AI credits left (see below).
-- For channel answers, the bot needs the **Message Content Intent**.
+- If the dashboard says the **Message Content Intent** is missing, channel answers don't work. See [limited features](#limited-features).
 - Before tickets, the AI only steps in if the ticket is opened with a [ticket topic](/docs/support-bot/ai-faq/pre-ticket-gatekeeper#setup).
 
 ### The AI suddenly stopped answering {#ai-out-of-credits}

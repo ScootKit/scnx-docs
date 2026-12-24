@@ -28,11 +28,11 @@ sidebar_label: "Fehlerbehebung"
 
 ### Das Dashboard meldet eingeschränkte Funktionen {#limited-features}
 
-Dein Bot wurde ohne **Server Members Intent** oder **Message Content Intent** gestartet. Öffne deine Applikation im [Discord Developer Portal](https://discord.com/developers/applications), geh zu **Bot → Privileged Gateway Intents**, aktiviere beide, speichere und starte den Bot neu. Sehr große Server brauchen dafür erst eine Freigabe von Discord. Bis dahin antwortet dein Team in Modmail zum Beispiel mit `/modmail reply`.
+SCNX schaltet **Server Members Intent** und **Message Content Intent** bei der Einrichtung ein, das hier ist also die Ausnahme. Meldet das Dashboard, dass einer fehlt, wurde er später im [Discord Developer Portal](https://discord.com/developers/applications) ausgeschaltet: Geh zu **Bot → Privileged Gateway Intents**, schalte ihn wieder ein und starte den Bot neu. Dasselbe passiert, wenn du [den Bot-Token](/docs/scnx/guilds/bots#change-token) gegen den einer anderen Applikation getauscht hast. Bei sehr großen Servern muss Discord diesen Zugriff erst freigeben. [Schreib uns](https://scnx.app/de/help), wir helfen dir dabei. Bis dahin antwortet dein Team in Modmail zum Beispiel mit `/modmail reply`.
 
 ### Die Ticket-Zusammenfassung ist nicht verfügbar {#summary-unavailable}
 
-"Der Befehl /summary ist nicht verfügbar, weil Nachrichteninhalte nicht gelesen werden können" heißt: Der Support-Bot läuft ohne den **Message Content Intent**. Aktiviere ihn im [Discord Developer Portal](https://discord.com/developers/applications) unter "Bot → Privileged Gateway Intents", speichere und starte den Support-Bot neu.
+"Der Befehl /summary ist nicht verfügbar, weil Nachrichteninhalte nicht gelesen werden können" heißt: Der Support-Bot läuft ohne den **Message Content Intent**. SCNX schaltet ihn bei der Einrichtung ein, er wurde also später im [Discord Developer Portal](https://discord.com/developers/applications) ausgeschaltet: Schalte ihn unter "Bot → Privileged Gateway Intents" wieder ein, speichere und starte den Support-Bot neu.
 
 ## Fehlermeldungen, die Mitglieder und Team sehen {#member-messages}
 
@@ -185,7 +185,7 @@ Das sind die Standardtexte des Support-Bots. Hast du deine Nachrichten geändert
 - Der Hauptschalter allein bewirkt nichts - du musst der KI auch sagen, **wo** sie antworten soll. Aktiviere die [Kanal-Auto-Antwort](/de/docs/support-bot/ai-faq/channel-mode) und/oder den [Pre-Ticket-Gatekeeper](/de/docs/support-bot/ai-faq/pre-ticket-gatekeeper).
 - Die KI antwortet aus deiner Wissensdatenbank. Wenn du noch keine [FAQ-Einträge](/de/docs/support-bot/ai-faq/faq-entries) geschrieben hast, hat sie nichts, worauf sie antworten kann.
 - Stelle sicher, dass du noch KI-Credits hast (siehe unten).
-- Für Antworten in Kanälen braucht der Bot den **Message Content Intent**.
+- Meldet das Dashboard, dass der **Message Content Intent** fehlt, gibt es keine Antworten in Kanälen. Siehe [eingeschränkte Funktionen](#limited-features).
 - Vor Tickets greift die KI nur ein, wenn das Ticket mit einem [Ticket-Thema](/de/docs/support-bot/ai-faq/pre-ticket-gatekeeper#setup) geöffnet wird.
 
 ### Die KI hat plötzlich aufgehört zu antworten {#ai-out-of-credits}

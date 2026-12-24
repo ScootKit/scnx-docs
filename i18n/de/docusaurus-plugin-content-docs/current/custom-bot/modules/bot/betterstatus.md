@@ -70,8 +70,7 @@ mehrmals hintereinander ausgewählt wird, was keine sichtbare Änderung des Stat
 | Intervallstatus    | `%memberCount%`, `%onlineMemberCount%`, `%randomMemberTag%`, `%randomOnlineMemberTag%`, `%channelCount%`, `%roleCount%` |
 | Nutzer-Join-Status | `%tag%`, `%username%`, `%memberCount%`                                                                                  |
 
-`%onlineMemberCount%` und die Platzhalter für zufällige Mitglieder brauchen den "Server Members Intent" oder den "Presence
-Intent". Fehlt der benötigte Intent, steht dort `N/A`.
+Steht bei `%onlineMemberCount%` oder einem Platzhalter für zufällige Mitglieder `N/A`, wurde der Server Members Intent oder der Presence Intent im Discord Developer Portal ausgeschaltet. SCNX schaltet beide bei der Einrichtung ein: Schalte ihn dort wieder ein und starte den Bot neu.
 
 ## Konfiguration {#configuration}
 

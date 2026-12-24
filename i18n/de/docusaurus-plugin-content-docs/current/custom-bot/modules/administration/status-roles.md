@@ -27,7 +27,6 @@ Mitglieder sollen für deinen Server werben: Wer deinen Invite-Link in den eigen
 2. Öffne die [Modul-Konfiguration](https://scnx.app/de/glink?page=bot/configuration?file=status-roles%7Cconfig) und füge die Wörter, die Nutzer in ihrem Status haben sollten, in das Feld „Wörter" ein.
 3. Füge die Rollen, die entsprechenden Nutzern zugewiesen werden sollen, im Feld „Rollen" hinzu.
 4. Stelle sicher, dass der Bot über die Berechtigung **Rollen verwalten** verfügt und dass die höchste Rolle des Bots über den Rollen steht, die du zuweisen möchtest.
-5. Der Bot benötigt außerdem den **Presence Intent**, um Statusänderungen zu erkennen. Dieser ist bei SCNX standardmäßig aktiviert.
 6. Lass "Rollen von offline Nutzern nicht entfernen" aktiviert (Standard), damit Mitglieder die Rollen auch offline behalten.
 
 ## Nutzung {#usage}
@@ -84,4 +83,4 @@ Groß- und Kleinschreibung ist egal, und der Text wird auch in einem längeren S
 
 - **Rollen werden nicht zugewiesen**: Stelle sicher, dass der Bot über die Berechtigung „Rollen verwalten" verfügt und dass die höchste Rolle des Bots über den Rollen steht, die du zuweisen möchtest. Überprüfe außerdem, ob die Wörter in der Konfiguration mit denen übereinstimmen, die Nutzer in ihrem benutzerdefinierten Status haben.
 - **Rollen werden entfernt, wenn Nutzer offline gehen**: Aktiviere die Option „Rollen von Offline-Nutzern nicht entfernen" in der Konfiguration. Wenn Nutzer offline gehen, entfernt Discord deren Statusinformationen, was den Bot zu der Annahme führt, dass die Bedingungen nicht mehr erfüllt sind.
-- **Das Modul scheint keine Statusänderungen zu erkennen**: Stelle sicher, dass der „Presence Intent" für deinen Bot aktiviert ist. Auf SCNX ist dieser standardmäßig aktiviert.
+- **Das Modul scheint keine Statusänderungen zu erkennen**: SCNX schaltet den Presence Intent bei der Einrichtung ein. Meldet die Seite "Probleme", dass er aus ist, wurde er später im Discord Developer Portal ausgeschaltet: Schalte ihn dort wieder ein und starte den Bot neu.

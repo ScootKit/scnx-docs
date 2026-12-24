@@ -45,7 +45,7 @@ Um den Trigger eines bestehenden Flows auszutauschen, klicke auf **Auslöser än
 
 Manche Trigger zeigen ein Abzeichen:
 
-- **"Benötigt privilegierten Zugriff: Server Members"**, **"Presence"** oder **"Message Content"** - der Trigger braucht einen privilegierten Discord-Zugriff, den du für deinen Bot im Discord Developer Portal einschaltest. Wurde dein Bot ohne ihn gestartet, zeigt der Editor "Dieser Flow benötigt einen Bot-Neustart, bevor sein Auslöser reagieren kann", sobald der Flow eingeschaltet ist. Schalte den Intent ein und klicke auf **Bot jetzt neu starten**. Bis dahin funktioniert der Rest deines Bots weiter, nur dieser Flow bleibt aus.
+- **"Benötigt privilegierten Zugriff: Server Members"**, **"Presence"** oder **"Message Content"** - der Trigger nutzt einen privilegierten Discord-Zugriff. SCNX schaltet ihn bei der Einrichtung ein, du musst also normalerweise nichts tun. Zeigt der Editor "Dieser Flow benötigt einen Bot-Neustart, bevor sein Auslöser reagieren kann", klicke auf **Bot jetzt neu starten**. Bis dahin läuft der Rest deines Bots weiter, nur dieser Flow bleibt aus. Wurde der Zugriff später im Discord Developer Portal ausgeschaltet, schalte ihn dort zuerst wieder ein.
 - **"Nicht verfügbar"** - Discord sendet dieses Ereignis nicht mehr, ein Flow mit diesem Trigger würde also nie laufen. Wähle einen anderen.
 
 ## Befehle {#commands}
@@ -137,7 +137,7 @@ Die meisten Trigger reagieren auf etwas auf deinem Server, egal ob eine Person, 
 
 Wenn du **Kanäle** leer lässt, gilt das für jeden Kanal, den dein Bot sehen kann.
 
-Manche Server-Ereignisse brauchen einen privilegierten Intent:
+Manche Server-Ereignisse nutzen einen privilegierten Intent. SCNX schaltet diese bei der Einrichtung ein:
 
 | Intent              | Gebraucht von                                                                                                                                                      |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |

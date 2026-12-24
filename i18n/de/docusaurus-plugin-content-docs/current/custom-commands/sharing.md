@@ -36,7 +36,7 @@ Was die Zeilen unter **Bevor du diese App hinzufügst** bedeuten:
 | Zeile                         | Was sie dir sagt                                                                                                                                                             |
 | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Bot-Berechtigungen**        | Discord-Berechtigungen, die dein Bot für die Schritte der App braucht. Ohne sie schlagen diese Schritte mit `MISSING_PERMISSIONS` fehl.                                      |
-| **Gateway-Intents**           | Zusätzlicher Discord-Zugriff, den die Trigger der App brauchen. Manche müssen im Discord Developer Portal eingeschaltet werden.                                              |
+| **Gateway-Intents**           | Zusätzlicher Discord-Zugriff, den die Trigger der App brauchen. Die privilegierten schaltet SCNX bei der Einrichtung ein.                                              |
 | **Befehle, die es hinzufügt** | Die Slash-Commands, die die App registriert. Nutzt dein Bot einen Namen schon, wird dieser Befehl nicht hinzugefügt.                                                         |
 | **Externe Anfragen**          | Die externen Dienste, an die die App Daten sendet. "Externe Dienste" bedeutet, dass sie die Adresse erst während der Ausführung zusammenbaut.                                |
 | **Ressourcenlast**            | Wie viel Aktivität die App wahrscheinlich verbraucht. Eine schwere App nutzt mehr von deinem [Aktivitätsbudget](/de/docs/custom-commands/limits-and-safety#activity-budget). |

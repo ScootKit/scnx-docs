@@ -10,7 +10,7 @@ Für neue Server oder solche, die gerade angegriffen wurden. Nach etwa einer Stu
 
 ## Das brauchst du {#requirements}
 
-- Einen [Custom-Bot](/de/docs/custom-bot) mit den Intents **Server Members** und **Message Content**.
+- Einen [Custom-Bot](/de/docs/custom-bot).
 - Die Bot-Rolle weit oben in der Rollenliste, mit **Rollen verwalten**, **Mitglieder kicken**, **Mitglieder bannen**, **Mitglieder im Timeout**, **Kanäle verwalten**, **Nachrichten verwalten** und **Audit-Log einsehen**.
 - Einen privaten Kanal `#mod-log` und eine Rolle "Quarantäne", die nichts sieht.
 
@@ -83,7 +83,7 @@ Teste den Scam-Schutz nicht mit echten schädlichen Links und den Anti-Nuke nich
 
 ## Was oft schiefgeht {#problems}
 
-**Es wird nichts erkannt.** Der Account hat eine Rolle mit **Automod umgehen**, der Kanal ist ausgenommen oder der Intent **Message Content** ist aus.
+**Es wird nichts erkannt.** Der Account hat eine Rolle mit **Automod umgehen**, der Kanal ist ausgenommen oder der Intent **Message Content** wurde im Discord Developer Portal ausgeschaltet.
 
 **Echte Mitglieder landen nach einer Erwähnung von außen in Quarantäne.** Das Raid-Limit ist für deinen normalen Zulauf zu niedrig.
 

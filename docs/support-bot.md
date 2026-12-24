@@ -39,8 +39,6 @@ Next, open the "Bot" settings in the navigation bar on the left-hand side. Then 
 **Only** paste your token in the SCNX Dashboard. **Never** send a token to another user, trusted admins, or a member of our staff. Treat tokens like a password - users with access to your token are able to use your bot to perform harmful actions.
 :::
 
-Still on the "Bot" page, scroll to **Privileged Gateway Intents** and switch on **Server Members Intent** and **Message Content Intent**, then save. Without them parts of the Support Bot stay limited, for example transcripts and replying by typing in a ticket channel. The dashboard warns you if one is missing.
-
 ## 2. Set up the bot on SCNX {#step-2}
 
 Open the [Support Bot setup](https://scnx.app/glink?page=support-system/onboarding) on your SCNX Dashboard. You'll be asked to enter the token you obtained in [step 1](#step-1). Paste it and click "Check my token & create bot". SCNX will verify your token and set up hosting - this might take a few seconds.

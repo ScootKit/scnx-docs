@@ -38,7 +38,7 @@ Du willst Bescheid bekommen, wenn dein Bot ausfällt? Richte [Benachrichtigungen
 | --- | --- |
 | "Dein Bot läuft, ist aber noch nicht auf deinem Server" | Lade den Bot über den Einladen-Button ein und wähle deinen Server. |
 | "Dein Bot kann sich nicht bei Discord anmelden" oder "Discord hat deinen Bot-Token abgelehnt" | Der gespeicherte Token ist falsch oder wurde zurückgesetzt. Setze den Token im [Discord Developer Portal](https://discord.com/developers/applications) unter "Bot" zurück, trage ihn mit "Bot-Token ändern" ein und starte den Bot. Siehe [Bot-Token ändern](/docs/scnx/guilds/bots#change-token). |
-| "Discord hat den Start deines Bots abgelehnt", oder im Log "intents were not enabled correctly" | Aktiviere im Developer Portal unter "Bot" die "Presence Intent", "Server Members Intent" und "Message Content Intent", speichere und starte den Bot. |
+| "Discord hat den Start deines Bots abgelehnt", oder im Log "intents were not enabled correctly" | SCNX schaltet die privilegierten Intents bei der Einrichtung ein, einer wurde also später ausgeschaltet. Aktiviere im Developer Portal unter "Bot" wieder "Presence Intent", "Server Members Intent" und "Message Content Intent", speichere und starte den Bot. |
 | "Dein Bot wurde von deinem Server entfernt" | Lade den Bot wieder ein und starte ihn. |
 | "SCNX akzeptiert deinen Bot nicht mehr" | Klicke auf "Zugriffstoken neu abgleichen und starten". Stoppt er sofort wieder, [melde dich beim Support](https://scnx.app/help). |
 | "Die Konfiguration deines Bots ist ungültig" | Öffne die Seite "Probleme", korrigiere die genannte Einstellung und starte den Bot. |
@@ -184,7 +184,8 @@ Der Bot kann den Nicknamen des Server-Eigentümers nicht ändern. Dies ist eine 
   <summary>Ein Modul ist wegen eines fehlenden privilegierten Intents deaktiviert</summary>
   <ul>
     <li>Ist <strong>Server Members</strong>, <strong>Presence</strong> oder <strong>Message Content</strong> im Discord Developer Portal deaktiviert, startet der Bot trotzdem, aber Module, die den fehlenden Intent benötigen, werden deaktiviert. Module, die ihn nur für optionale Funktionen nutzen, laufen weiter.</li>
-    <li>In der Problemliste siehst du, welcher Intent fehlt, und gelangst direkt zur passenden Seite im Developer Portal. Aktiviere den Intent dort und starte deinen Bot neu.</li>
+    <li>SCNX schaltet diese Intents bei der Einrichtung ein. Meldet die Seite "Probleme", dass einer aus ist, wurde er später im Discord Developer Portal ausgeschaltet: Schalte ihn dort wieder ein und starte den Bot neu. Das Problem verlinkt direkt auf die richtige Seite. Das passiert auch, wenn du <a href="/de/docs/scnx/guilds/bots#change-token">den Bot-Token</a> gegen den einer anderen Applikation getauscht hast.</li>
+    <li>Bei sehr großen Servern muss Discord diesen Zugriff erst freigeben. <a href="https://scnx.app/de/help">Schreib uns</a>, wir helfen dir dabei.</li>
   </ul>
 </details>
 

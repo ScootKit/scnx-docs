@@ -46,7 +46,7 @@ The diagram starts with the trigger, the box that decides when the flow runs. Cl
 | **Options**      | `minutes` (**Whole number**, required) and `text` (**Text**, required) | The values members fill in when they run the command.          |
 | **Cooldown**     | On, per **User**                                                       | Stops one member from running the command many times in a row. |
 
-Above the options, a live preview shows the command the way Discord displays it. You can leave everything as it is. Slash commands need no privileged intent, so there is nothing to switch on in the Discord Developer Portal.
+Above the options, a live preview shows the command the way Discord displays it. You can leave everything as it is.
 
 ## 3. Follow the steps {#steps}
 
