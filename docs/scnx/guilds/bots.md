@@ -288,7 +288,7 @@ problems and offer your solutions - or if they are bugs in the bot themselves - 
 
 :::info
 Sharing your logs is a "one-time-capture" of them - they won't get updated as your bot writes new lines. Shared logs
-expire after 48 hours. Logs don't usually contain any sensitive information, but please check them before
+expire after 7 days. Logs don't usually contain any sensitive information, but please check them before
 publishing logs publicly.
 :::
 

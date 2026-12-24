@@ -252,7 +252,7 @@ Steht auf der Seite "Auf diesem Host nicht verfügbar", läuft dein Bot noch nic
 Bevor wir loslegen, eine kurze Erklärung darüber, was Logs überhaupt sind und warum du sie teilen solltest. Jeder Bot hat seinen eigenen Prozess auf SCNX, der auf einem echten, physischen Server verwaltet wird. Während dein Bot läuft, produziert dieser Prozess solche Log-Datein. In diesen Datein dokumentiert dein Bot, alles, was was er macht und schreibt den Grund für Fehlern auf. Unser Team benötigt diese Logs. um eventuelle Probleme zu diagnostizieren und dir eine Lösung anzubieten - oder um, wenn es Fehler direkt am Bot, ist - diese zu beheben.
 
 :::info
-Bot Logs zu teilen, ist eine „Einmalige Erfassung" davon - geteilte Logs werden nicht aktualisiert, wenn dein Bot etwas Neues dokumentiert. Geteilte Logs laufen nach 48 Stunden ab. Logs beinhalten meist keine privaten Informationen, aber bitte schaue trotzdem darüber, bevor du sie veröffentlichst.
+Bot Logs zu teilen, ist eine „Einmalige Erfassung" davon - geteilte Logs werden nicht aktualisiert, wenn dein Bot etwas Neues dokumentiert. Geteilte Logs laufen nach 7 Tagen ab. Logs beinhalten meist keine privaten Informationen, aber bitte schaue trotzdem darüber, bevor du sie veröffentlichst.
 :::
 
 :::caution
