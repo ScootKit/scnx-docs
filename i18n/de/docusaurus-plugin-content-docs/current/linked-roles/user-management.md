@@ -29,7 +29,7 @@ Gib als Nächstes die zuvor kopierte Nutzer-ID ein, gib optional eine Tagline ei
 Bitte beachte, dass [öffentliche Rollen](/docs/linked-roles/role-management#public-roles) nicht zugewiesen oder entfernt werden können, da diese Rollen von
 jedem Nutzer beansprucht werden können.
 
-![Screenshot der Nutzeroberfläche für die Nutzerverwaltung](@site/docs/assets/linked-roles/add-role.png)
+![Formular für einen neuen Nutzer mit dem Feld Nutzer-ID, der aktivierten Linked Role Staff member und einer Tagline](@site/docs/assets/linked-roles/add-role-de.png)
 
 Sobald du die Änderungen gespeichert hast, kann der Nutzer die [Rolle beanspruchen](/docs/linked-roles/claim-roles). Du kannst dem Nutzer einen Link
 zu unserer Anleitung senden, damit er weiß, was zu tun ist:

@@ -31,7 +31,7 @@ will be looked up automatically and a preview will be shown once found. You can 
 configure [their permissions](#permissions) (please review the [permissions](#permissions) section first!) and optionally
 set an [access expiration](#expiration) duration. Once done, save the changes to grant access.
 
-![](@site/docs/assets/scnx/guilds/trusted-admins/add.png)
+![Add Trusted-Admin dialog with a found user, the access expiration choices and the list of permissions](@site/docs/assets/scnx/guilds/trusted-admins/add.png)
 
 ## Manage {#manage}
 

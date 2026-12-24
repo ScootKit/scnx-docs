@@ -56,7 +56,7 @@ delete your Linked Roles and role assignments, you'll need to redo the [setup st
 different bot after resetting, you'll need to remove the old bot from your server and instruct your members
 to [claim their roles](/docs/linked-roles/claim-roles) again.
 
-![Screenshot where the "Reset authentication details" is located](@site/docs/assets/linked-roles/reset.png)
+![Authentication details card with the Reset authentication details button marked](@site/docs/assets/linked-roles/reset.png)
 
 ### Disable Linked Roles {#disable-linked-roles}
 

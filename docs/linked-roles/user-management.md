@@ -29,7 +29,7 @@ Next, enter the User-ID you previously copied, enter an optional tagline and sel
 Please note that [public roles](/docs/linked-roles/role-management#public-roles) can't be assigned or removed, as these roles can be
 claimed by any user.
 
-![Screenshot showing the user management interface](@site/docs/assets/linked-roles/add-role.png)
+![Form for a new user with the User-ID field, the Linked Role Staff member switched on and a tagline](@site/docs/assets/linked-roles/add-role.png)
 
 Once you have saved the changes, the user will be able to [claim the role](/docs/linked-roles/claim-roles). You can send the user a link
 to our guide, so they know what to do:

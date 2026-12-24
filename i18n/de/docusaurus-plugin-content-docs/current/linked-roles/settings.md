@@ -42,7 +42,7 @@ Du kannst die Details jederzeit [zurücksetzen](#reset-auth-details), wenn du de
 Um die Anmeldedaten deiner Verknüpften Rollen zurückzusetzen, besuche
 deine [Konfigurationsseite für Verknüpfte Rollen](https://scnx.app/de/glink?page=linked-roles/configuration). Klicke dort auf "Anmeldedaten zurücksetzen", um die Anmeldedaten zurückzusetzen. Das Zurücksetzen der Anmeldedaten löscht zwar nicht deine Verknüpften Rollen und Rollenzuweisungen, du musst die [Einrichtungsschritte](/docs/linked-roles) aber erneut durchführen. Wenn du nach dem Zurücksetzen einen anderen Bot verwendest, musst du den alten Bot von deinem Server entfernen und deine Mitglieder anweisen, [ihre Rollen erneut zu beanspruchen](/docs/linked-roles/claim-roles).
 
-![Screenshot, der zeigt, wo sich die Schaltfläche "Anmeldedaten zurücksetzen" befindet](@site/docs/assets/linked-roles/reset.png)
+![Die Karte Anmeldedaten mit markiertem Button Anmeldedaten zurücksetzen](@site/docs/assets/linked-roles/reset-de.png)
 
 ### Verknüpfte Rollen deaktivieren {#disable-linked-roles}
 

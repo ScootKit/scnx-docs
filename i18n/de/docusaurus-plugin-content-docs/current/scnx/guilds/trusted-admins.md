@@ -36,7 +36,7 @@ Du kannst außerdem [seine Berechtigungen](#permissions) konfigurieren (Bitte li
 Abschnitt [Berechtigungen](#permissions)!) und optional eine [Ablaufzeit](#expiration) festlegen. Wenn du fertig bist,
 speichere die Änderungen, um den Zugriff zu gewähren.
 
-![](@site/docs/assets/scnx/guilds/trusted-admins/add.png)
+![Dialog Trusted-Admin hinzufügen mit gefundenem Nutzer, der Auswahl für den Ablauf des Zugriffs und der Liste der Berechtigungen](@site/docs/assets/scnx/guilds/trusted-admins/add-de.png)
 
 ## Verwalten {#manage}
 
