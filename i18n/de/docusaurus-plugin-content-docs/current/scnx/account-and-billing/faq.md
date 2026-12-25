@@ -10,6 +10,8 @@ description: "So kündigst du dein SCNX-Abo, bezahlst, änderst Rechnungsadresse
 
 Häufig gestellte Fragen zu Nutzerfunktionen und Abrechnung auf SCNX.
 
+Du siehst im Dashboard eine Meldung und willst wissen, was sie bedeutet? Siehe [Meldungen erklärt](/docs/scnx/account-and-billing/messages).
+
 **Schnellnavigation:**
 
 - **Zahlungsmethoden:** [Verfügbare Methoden](#payment-methods) | [Google Pay / Apple Pay](#google-apple-pay) | [Paysafecard](#paysafecard) | [SEPA-Lastschrift](#direct-debit) | [Dauerauftrag](#reoccurring-transfer) | [Banküberweisung](#wire-transfer)
@@ -162,13 +164,13 @@ Weitere Details findest du in der [Konto-Sicherheits-Dokumentation](/docs/scnx/a
 
 [Kontaktiere unser Team](https://scnx.app/de/help), um die Löschung deines SCNX-Kontos und aller zugehörigen Daten zu beantragen. Wir sitzen in der Europäischen Union, halten uns an die [DSGVO](https://dsgvo-gesetz.de/) und bearbeiten deine Anfrage zügig.
 
-Sobald unser Team die Löschung angestoßen hat, bekommst du eine E-Mail mit dem Betreff "Kontolöschung bestätigen". Gelöscht wird erst, wenn du den Link darin öffnest. Er ist 7 Tage gültig, und in der E-Mail steht, was gelöscht wird und was aufbewahrt werden muss. Ist die Löschung abgeschlossen, bekommst du eine weitere E-Mail.
+Sobald unser Team die Löschung angestoßen hat, bekommst du eine E-Mail mit dem Betreff "Kontolöschung bestätigen". Gelöscht wird erst, wenn du den Link darin öffnest. Er ist 7 Tage gültig, und in der E-Mail steht, was gelöscht wird und was aufbewahrt werden muss. Hast du über den Link bestätigt, lässt sich die Löschung nicht mehr stoppen oder rückgängig machen. Ist sie abgeschlossen, bekommst du eine weitere E-Mail.
 
 Auf der Bestätigungsseite und in der E-Mail steht, was bleibt: Rechnungen und Zahlungsdaten werden wegen steuerrechtlicher Pflichten 10 Jahre aufbewahrt, einige anonymisierte oder pseudonymisierte Einträge bis zu 3 Jahre. Das Löschen eines Servers oder Bots löscht dein Konto nicht. Fragen zur Löschung: [user-deletion@scnx.xyz](mailto:user-deletion@scnx.xyz).
 
 ### Wie bekomme ich eine Kopie meiner Daten? {#data-copy}
 
-Einen Download-Knopf im Dashboard gibt es nicht. Schreib an [compliance@scnx.xyz](mailto:compliance@scnx.xyz) und bitte um eine Kopie deiner Daten. Du bekommst einen Download-Link und das Passwort dazu auf einem getrennten Weg. Daten, die dein Bot auf einem Discord-Server gesammelt hat, verwaltet das Team dieses Servers. Wie wir Daten verarbeiten, steht in unserer [Datenschutzerklärung](https://scootkit.net/privacy).
+Einen Download-Knopf im Dashboard gibt es nicht. Schreib an [compliance@scnx.xyz](mailto:compliance@scnx.xyz) und bitte um eine Kopie deiner Daten. Du bekommst einen Download-Link und das Passwort dazu auf einem getrennten Weg. Nach zu vielen falschen Passwörtern wird der Link deaktiviert, und er läuft nach einiger Zeit ab. Bitte dann um einen neuen Export. Daten, die dein Bot auf einem Discord-Server gesammelt hat, verwaltet das Team dieses Servers. Wie wir Daten verarbeiten, steht in unserer [Datenschutzerklärung](https://scootkit.net/privacy).
 
 ## Datenschutz & Discord-Zugriff
 

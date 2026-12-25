@@ -93,6 +93,8 @@ Beachte bitte, dass bestimmte Funktionen oder Felder von einigen Modulen, die ei
 
 ## Deinen Plan upgraden {#upgrade}
 
+Du siehst beim Bezahlen oder Planwechsel eine Meldung? Unter [Meldungen erklärt](/docs/scnx/account-and-billing/messages#payments) steht, was sie bedeutet.
+
 Um deinen Server-Plan zu upgraden, öffne bitte
 die [Zahlungs-Seite](https://scnx.app/de/glink?page=pricing?showUpgradeModal=true) deines Servers und öffne den
 Zahlungs-Dialog.
@@ -179,7 +181,7 @@ unten nach, wie du mit dem Fehler umgehen kannst.
 <tr><td>Dieser Server hat ein aktives Abo.</td><td>Der Server, auf welchen du deinen Plan anwenden willst, verwendet ein aktives Abo, um einen Plan zu bezahlen. Lebenslängliche Pläne können nicht auf Server angewendet werden, die ein aktives Abo haben.</td><td>
 <ul><li>Kündige das Abo und warte, bis es abgelaufen ist.</li><li><a href="https://scnx.app/de/help">Kontaktiere unser Team</a>, um es sofort zu entfernen.</li></ul></td></tr>
 <tr><td>Der Server hat aktuell [einen Plan]. Beachte, dass die alte Zahlungsperiode nicht zurückgesetzt werden kann.</td><td>Dies ist nur eine Warnung, welche auftritt, wenn der Server bereits einen Plan hat. Das Fortfahren wird diesen Plan überschreiben - im Klartext heißt das, dass wir dir eventuelle Laufzeit nicht mehr zurückerstatten können, nachdem du den lebenslänglichen Plan angewendet hast.</td><td>Du kannst unter der Meldung trotzdem fortfahren, indem du dem Plan-Verlust zustimmst, oder warten, bis der aktuelle Plan abgelaufen ist.</td></tr>
-<tr><td>Der Server hat aktuell [einen Plan]. Du kannst nicht fortfahren, da du nicht der Besitzer bist.</td><td>Wie im vorherigen Punkt beschrieben, überschreibt das Anwenden des lebenslänglichen Plans die Zahlungsperiode. Um eventuelle Missverständnisse zu vermeiden, kann nur der Serverowner diese zurücksetzen.</td><td><ul><li>Kontaktiere den Server-Besitzer, dass du einen lebenslänglichen Plan anwenden willst und das dieser den Plan des Servers daher nicht verlängern sollen. Warte, bis der aktuelle Server-Plan abgelaufen ist.</li><li><a href="https://scnx.app/de/help">Kontaktiere unser Team</a> für Unterstützung.</li></ul></td></tr>
+<tr><td>Der Server hat aktuell [einen Plan]. Du kannst nicht fortfahren, da du nicht der Besitzer bist.</td><td>Wie im vorherigen Punkt beschrieben, überschreibt das Anwenden des lebenslänglichen Plans die Zahlungsperiode. Um eventuelle Missverständnisse zu vermeiden, kann nur der Serverowner diese zurücksetzen.</td><td><ul><li>Kontaktiere den Server-Besitzer, dass du einen lebenslänglichen Plan anwenden willst und das dieser den Plan des Servers daher nicht verlängern sollen. Warte, bis der aktuelle Server-Plan abgelaufen ist.</li><li>Ausnahme: Läuft der aktuelle Plan in weniger als 30 Tagen ab, kannst du fortfahren. Die Restzeit verfällt.</li><li><a href="https://scnx.app/de/help">Kontaktiere unser Team</a> für Unterstützung.</li></ul></td></tr>
 <tr><td>Dieser lebenslängliche Plan ist im Cooldown.</td><td>Der Server jedes lebenslänglichen Plans kann nur alle sieben Tage geändert werden. Dieser lebenslängliche Plan wurde in den letzten sieben Tagen übertragen.</td><td>Warte, bis die Cooldown-Periode abgelaufen ist.</td></tr>
 </table>
 </details>

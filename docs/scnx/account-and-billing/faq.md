@@ -10,6 +10,8 @@ description: "How to cancel your SCNX subscription, ask for a refund, pay, chang
 
 Frequently asked questions about user features & billing on SCNX.
 
+Seeing a message in the dashboard and want to know what it means? See [Messages explained](/docs/scnx/account-and-billing/messages).
+
 **Quick navigation:**
 
 - **Payment Methods:** [Accepted methods](#accepted-payments) | [Google Pay / Apple Pay](#google-apple-pay) | [SEPA Direct Debit](#direct-debit) | [Standing bank order](#reoccurring-transfer) | [Wire transfer](#wire-transfer) | [Paysafecard](#paysafecard)
@@ -188,13 +190,13 @@ See [Account Security - Losing Access](/docs/scnx/account-and-billing/account-se
 
 [Contact our team](https://scnx.app/help) to request deletion of your SCNX account and all associated data. As we are based in the European Union, we comply with the [GDPR](https://gdpr-info.eu/) and will process your request promptly.
 
-After our team has started the deletion, you get an email with the subject "Confirm Account Deletion". Nothing is deleted until you open the link in it. The link is valid for 7 days, and the email lists what gets deleted and what has to be kept. You get another email once the deletion is complete.
+After our team has started the deletion, you get an email with the subject "Confirm Account Deletion". Nothing is deleted until you open the link in it. The link is valid for 7 days, and the email lists what gets deleted and what has to be kept. Once you have confirmed with the link, the deletion can't be stopped or undone. You get another email once the deletion is complete.
 
 The confirmation page and email say what stays: invoices and payment records are kept for 10 years because tax law requires it, and a few anonymized or pseudonymized records for up to 3 years. Deleting a server or bot doesn't delete your account. Questions about a deletion: [user-deletion@scnx.xyz](mailto:user-deletion@scnx.xyz).
 
 ### How do I get a copy of my data? {#data-copy}
 
-There is no download button in the dashboard. Email [compliance@scnx.xyz](mailto:compliance@scnx.xyz) and ask for a copy of your data. You get a download link, and the password for it through a separate channel. Data your bot collected on a Discord server is managed by that server's team. Details about how we process data are in our [privacy policy](https://scootkit.net/privacy).
+There is no download button in the dashboard. Email [compliance@scnx.xyz](mailto:compliance@scnx.xyz) and ask for a copy of your data. You get a download link, and the password for it through a separate channel. The link stops working after too many wrong password attempts and expires after a while; ask for a new export then. Data your bot collected on a Discord server is managed by that server's team. Details about how we process data are in our [privacy policy](https://scootkit.net/privacy).
 
 ## Privacy & Discord Access
 

@@ -94,6 +94,8 @@ You can still use the module without a Professional plan, but you might be unabl
 
 ## Upgrade your plan {#upgrade}
 
+Seeing a message during a payment or plan change? [Messages explained](/docs/scnx/account-and-billing/messages#payments) lists what they mean.
+
 To upgrade your SCNX Server plan, please visit
 the [pricing page](https://scnx.app/glink?page=pricing?showUpgradeModal=true) of your server and open the upgrade modal.
 Here, select your desired plan. After that, please select your payment terms. Once done, you can add additional servers
@@ -180,7 +182,7 @@ details.
 <tr><td>This guild as an active subscription.</td><td>This guild is currently subscribed to a subscription. Lifetime-Plans can not be applied to servers with an active subscription.</td><td>
 <ul><li>Cancel the subscription and wait until it expires.</li><li><a href="https://scnx.app/help">Contact our staff</a> to remove it immediately.</li></ul></td></tr>
 <tr><td>This guild has [a plan]. Continuing will overwrite this plan.</td><td>This means that the server still has some time left in its current plan. Continuing will remove this time, and we can not restore it.</td><td>You can continue by acknowledging that the server will lose its current Plan-Time (the Lifetime-Plan will still be applied). Alternatively, you can wait until the current plan has expired.</td></tr>
-<tr><td>This guild has [a plan]. You can not continue as this action would overwrite the plan of this guild, and you are not the owner.</td><td>Only the server owner can apply their own Lifetime-Plan if such application leads to Plan-Time loss.</td><td><ul><li>Contact the Server-Owner that you want to apply a Lifetime-Plan and that they should no longer extend the Plan-Time of their server. Wait until the current Server-Plan expires.</li><li><a href="https://scnx.app/help">Contact our staff</a> for advice.</li></ul></td></tr>
+<tr><td>This guild has [a plan]. You can not continue as this action would overwrite the plan of this guild, and you are not the owner.</td><td>Only the server owner can apply their own Lifetime-Plan if such application leads to Plan-Time loss.</td><td><ul><li>Contact the Server-Owner that you want to apply a Lifetime-Plan and that they should no longer extend the Plan-Time of their server. Wait until the current Server-Plan expires.</li><li>Exception: if the current plan has less than 30 days left, you can continue. The remaining time is lost.</li><li><a href="https://scnx.app/help">Contact our staff</a> for advice.</li></ul></td></tr>
 <tr><td>This Lifetime-Plan needs to cool down</td><td>Lifetime-Plans can only be transferred every 7 days between servers. This Lifetime-Plan has been transferred in the last 7 days.</td><td>Wait until the cooldown-period expires.</td></tr>
 </table>
 </details>
