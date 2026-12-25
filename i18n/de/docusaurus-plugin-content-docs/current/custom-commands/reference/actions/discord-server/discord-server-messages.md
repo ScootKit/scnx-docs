@@ -211,7 +211,7 @@ Benötigte Berechtigungen: Kanal anzeigen, Nachrichtenverlauf lesen.
 
 Heftet eine Nachricht in ihrem Kanal an, so dass sie in der Liste der angehefteten Nachrichten erscheint.
 
-Benötigte Berechtigungen: Nachrichten verwalten.
+Benötigte Berechtigungen: Nachrichten anpinnen.
 
 **Eingaben**
 
@@ -230,7 +230,7 @@ Benötigte Berechtigungen: Nachrichten verwalten.
 
 Entfernt eine Nachricht aus der Liste der angehefteten Nachrichten ihres Kanals.
 
-Benötigte Berechtigungen: Nachrichten verwalten.
+Benötigte Berechtigungen: Nachrichten anpinnen.
 
 **Eingaben**
 

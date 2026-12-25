@@ -63,7 +63,7 @@ Das Weihnachts-Event wird in der [Konfiguration des Weihnachts-Events](#config-e
 Der Bot benötigt diese Berechtigungen:
 
 - "Kanal ansehen", "Nachrichten senden" und "Links einbetten" in den Geschenk-Spawn-Kanälen, im Boss-Kanal, im Bestenlisten-Kanal und im Abwicklungs-Kanal, falls du einen festlegst.
-- "Kanal ansehen", "Nachrichten senden", "Links einbetten", "Nachrichtenverlauf anzeigen" und "Nachrichten anheften" im Test-Kanal.
+- "Kanal ansehen", "Nachrichten senden", "Links einbetten", "Nachrichtenverlauf anzeigen" und "Nachrichten anpinnen" im Test-Kanal.
 - "Rollen verwalten" für die Grinch-Rolle und für jede im Shop verkaufte Rolle. Die Rolle des Bots muss in der Rollenhierarchie darüber stehen.
 
 ### Das Event testen {#testing}

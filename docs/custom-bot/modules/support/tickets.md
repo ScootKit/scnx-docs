@@ -30,7 +30,7 @@ Members ask for help or report others in public chat. With tickets, each case ge
 ## Setup {#setup}
 
 1. Create a category in which new tickets should get created. The bot needs to be able to create and manage channels in
-   this category.
+   this category, and it needs the **Pin Messages** permission there.
 2. Create a channel in which users will be able to open tickets using a button below a message.
 3. [Configure](#configuration) the module: for each ticket category set at least a name, the ticket create category,
    the ticket creation channel and the ticket roles.

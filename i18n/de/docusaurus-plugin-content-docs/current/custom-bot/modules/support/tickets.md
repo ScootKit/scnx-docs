@@ -28,7 +28,7 @@ Mitglieder fragen im öffentlichen Chat um Hilfe oder melden dort andere. Mit Ti
 
 ## Einstellung {#setup}
 
-1. Erstelle eine Kategorie auf deinem Server, in der die Tickets erstellt werden sollen. Der Bot muss in dieser Kategorie Kanäle erstellen und verwalten können.
+1. Erstelle eine Kategorie auf deinem Server, in der die Tickets erstellt werden sollen. Der Bot muss in dieser Kategorie Kanäle erstellen und verwalten können und braucht dort die Berechtigung **Nachrichten anpinnen**.
 2. Erstelle einen Kanal, in welchem deine Nutzer ein Ticket erstellen können, indem sie einen Knopf unter einer Nachricht klicken.
 3. [Stelle das Modul ein](#configuration).
 4. Sobald du das Modul fertig eingestellt hast, kannst du einfach die Konfiguration neuladen, um die Ticket-Erstellungs-Nachricht automatisch senden zu lassen.

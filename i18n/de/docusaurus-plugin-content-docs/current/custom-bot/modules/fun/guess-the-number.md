@@ -24,7 +24,7 @@ Wähle eine Nummer und lass deine Nutzer diese erraten.
 
 1. Aktiviere das Modul in [deinem SCNX-Dashboard](https://scnx.app/de/glink?page=bot/modules?query=guess-the-number%26ref=scnx-app-docs).
 2. Öffne die [Konfiguration](#config-main) und füge Adminrollen hinzu, die Spielrunden erstellen und verwalten dürfen. Standardmäßig zeigt Discord `/guess-the-number` nur Mitgliedern mit der Berechtigung "Nachrichten verwalten". Haben deine Adminrollen diese nicht, passe die Befehlsberechtigungen in den Servereinstellungen an.
-3. Stelle sicher, dass der Bot in den Kanälen, in denen gespielt wird, die Berechtigungen "Kanäle verwalten", "Rollen verwalten", "Reaktionen hinzufügen" und "Nachrichtenverlauf anzeigen" hat.
+3. Stelle sicher, dass der Bot in den Kanälen, in denen gespielt wird, die Berechtigungen "Kanäle verwalten", "Rollen verwalten", "Reaktionen hinzufügen", "Nachrichtenverlauf anzeigen" und "Nachrichten anpinnen" hat.
 4. Aktiviere optional den [Spielkanalmodus](#config-channel) für automatische Neustarts.
 
 ## Nutzung {#usage}

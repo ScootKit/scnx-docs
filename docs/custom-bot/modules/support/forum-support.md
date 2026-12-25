@@ -32,7 +32,7 @@ Your members ask for help in a forum channel and answered posts pile up next to 
 3. Set the "Forum Channel" to the forum channel you want to use for support.
 4. Customize the "Post Creation message" that will be sent when a new thread is created.
 5. Optionally enable and configure the close button, thread locking, solved tags, and priority roles.
-6. Make sure the bot has the **View Channel**, **Send Messages in Threads**, **Manage Threads**, **Manage Messages** (to pin the creation message), and **Embed Links** permissions on the forum channel. If you use the tag features, the bot also needs permission to apply tags.
+6. Make sure the bot has the **View Channel**, **Send Messages in Threads**, **Manage Threads**, **Pin Messages** (to pin the creation message), and **Embed Links** permissions on the forum channel. If you use the tag features, the bot also needs permission to apply tags.
 
 ## Usage {#usage}
 

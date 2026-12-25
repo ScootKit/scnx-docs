@@ -25,7 +25,7 @@ Designate a channel as an emoji-quiz channel and let your users guess emoji comb
 1. Enable the module in [your SCNX dashboard](https://scnx.app/glink?page=bot/modules?query=emoji-quiz%26ref=scnx-app-docs).
 2. Create an empty text channel on your server for the quiz.
 3. Open the [configuration](#configuration) and set the "Game-Channel" to the empty channel.
-4. The bot needs the "Manage Messages", "Manage Channels", and "Read Message History" permissions in the game channel.
+4. The bot needs the "Manage Messages", "Pin Messages", "Manage Channels", and "Read Message History" permissions in the game channel.
 5. Optionally, configure custom questions or enable the leaderboard.
 
 ## Usage {#usage}
@@ -76,7 +76,7 @@ In this configuration file, you can add your own quiz questions. Open it in your
     <summary>The bot is not posting quiz questions</summary>
     <ul>
         <li>Make sure the game channel is empty and correctly set in the configuration.</li>
-        <li>Ensure the bot has the "Manage Messages", "Manage Channels", and "Read Message History" permissions in the game channel.</li>
+        <li>Ensure the bot has the "Manage Messages", "Pin Messages", "Manage Channels", and "Read Message History" permissions in the game channel.</li>
     </ul>
 </details>
 <details>

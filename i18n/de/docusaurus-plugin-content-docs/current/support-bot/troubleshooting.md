@@ -142,7 +142,7 @@ Das sind die Standardtexte des Support-Bots. Hast du deine Nachrichten geändert
 
 - Stelle sicher, dass **Forum-Support** aktiviert und der Forum-Kanal auf der Seite [Forum-Kanäle](https://scnx.app/glink?page=support-system/forum-support/channels) hinzugefügt ist.
 - Der Kanal muss ein Discord-**Forum**-Kanal sein - kein normaler Textkanal.
-- Prüfe die Berechtigungen des Bots im Forum-Kanal: Er braucht **Kanal ansehen**, **Nachrichten in Threads senden**, **Öffentliche Threads erstellen**, **Threads verwalten** und **Nachrichten verwalten**.
+- Prüfe die Berechtigungen des Bots im Forum-Kanal: Er braucht **Kanal ansehen**, **Nachrichten in Threads senden**, **Öffentliche Threads erstellen**, **Threads verwalten**, **Nachrichten verwalten** und **Nachrichten anpinnen**.
 - Es werden nur Threads automatisch erfasst, die **nach** dem Aktivieren von Forum-Support erstellt wurden.
 
 ### Die `/forum`-Befehle werden nicht angezeigt {#forum-commands-missing}

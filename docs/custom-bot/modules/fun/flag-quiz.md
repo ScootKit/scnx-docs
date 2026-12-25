@@ -26,7 +26,7 @@ Designate a channel as a flag guessing channel and let your users guess flags of
 1. Enable the module in [your SCNX dashboard](https://scnx.app/glink?page=bot/modules?query=flag-quiz%26ref=scnx-app-docs).
 2. Create an empty text channel on your server for the quiz.
 3. Open the [configuration](#configuration) and set the "Game-Channel" to the empty channel.
-4. The bot needs the "Manage Messages", "Manage Channels", and "Read Message History" permissions in the game channel.
+4. The bot needs the "Manage Messages", "Pin Messages", "Manage Channels", and "Read Message History" permissions in the game channel.
 5. Optionally, adjust the difficulty range or enable the leaderboard.
 
 ## Usage {#usage}
@@ -64,7 +64,7 @@ In this configuration file, you can configure the flag quiz. Open it in your [da
     <summary>The bot is not posting flags</summary>
     <ul>
         <li>Make sure the game channel is empty and correctly set in the configuration.</li>
-        <li>Ensure the bot has the "Manage Messages", "Manage Channels", and "Read Message History" permissions in the game channel.</li>
+        <li>Ensure the bot has the "Manage Messages", "Pin Messages", "Manage Channels", and "Read Message History" permissions in the game channel.</li>
     </ul>
 </details>
 <details>

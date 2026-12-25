@@ -46,7 +46,7 @@ Temporäre Kanäle sind Join-to-Create-Sprachkanäle: Ein Mitglied betritt einen
 1. Erstelle einen Sprachkanal, dem Benutzer beitreten, um ihren temporären Kanal zu erstellen. Konfiguriere ihn in der [Modul-Konfiguration](#configuration).
 2. Erstelle eine Kategorie, in der die temporären Kanäle erstellt werden, und konfiguriere diese in der Modul-Konfiguration.
 3. Stelle sicher, dass der Bot sowohl im Erstellungskanal als auch in der Zielkategorie über die Berechtigungen `Kanal anzeigen`, `Kanäle verwalten`, `Mitglieder verschieben` und `Verbinden` verfügt.
-4. Bei der Verwendung von „No-Mic"-Kanälen benötigt der Bot zusätzlich die Berechtigungen `Nachrichten senden`, `Links einbetten` und `Rollen verwalten` für die Kategorie.
+4. Bei der Verwendung von „No-Mic"-Kanälen benötigt der Bot zusätzlich die Berechtigungen `Nachrichten senden`, `Links einbetten`, `Nachrichten anpinnen` und `Rollen verwalten` für die Kategorie.
 5. Konfiguriere optional einen Einstellungskanal, in dem der Bot ein Einstellungsmenü mit Schaltflächen veröffentlicht, damit Benutzer ihre Kanäle verwalten können.
 
 ## Nutzung {#usage}

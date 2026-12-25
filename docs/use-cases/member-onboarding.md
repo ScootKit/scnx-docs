@@ -11,7 +11,7 @@ For servers that want new members to read the rules and prove they are human bef
 ## What you need {#requirements}
 
 - A [Custom-Bot](/docs/custom-bot).
-- The bot permissions **Manage Roles**, **Moderate Members** and **Kick Members**, and a bot role above the roles below. In `#verify`, the bot also needs to send, read and pin messages (**Manage Messages** or **Pin Messages**).
+- The bot permissions **Manage Roles**, **Moderate Members** and **Kick Members**, and a bot role above the roles below. In `#verify`, the bot also needs to send, read and pin messages (**Pin Messages**).
 - A role "Member", a channel `#verify`, a private log channel and, if you use quarantine, a role "Quarantine".
 
 ## Set it up {#setup}

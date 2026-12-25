@@ -136,7 +136,7 @@ Ein Discord-Berechtigungsflag.
 | `USE_EXTERNAL_EMOJIS`                 | Externe Emojis verwenden                  | Erlaubt, Emojis von anderen Servern zu verwenden.                                                     |
 | `USE_EXTERNAL_STICKERS`               | Externe Sticker verwenden                 | Erlaubt, Sticker von anderen Servern zu verwenden.                                                    |
 | `READ_MESSAGE_HISTORY`                | Nachrichtenverlauf lesen                  | Erlaubt, ältere Nachrichten in einem Kanal zu lesen.                                                  |
-| `MANAGE_MESSAGES`                     | Nachrichten verwalten                     | Erlaubt, Nachrichten zu löschen und anzupinnen.                                                       |
+| `MANAGE_MESSAGES`                     | Nachrichten verwalten                     | Erlaubt, Nachrichten zu löschen.                                                                      |
 | `MANAGE_THREADS`                      | Threads verwalten                         | Erlaubt, Threads zu archivieren, zu sperren und zu löschen.                                           |
 | `CREATE_PUBLIC_THREADS`               | Öffentliche Threads erstellen             | Erlaubt, öffentliche Threads zu erstellen.                                                            |
 | `CREATE_PRIVATE_THREADS`              | Private Threads erstellen                 | Erlaubt, private Threads zu erstellen.                                                                |

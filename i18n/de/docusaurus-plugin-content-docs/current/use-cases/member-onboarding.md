@@ -11,7 +11,7 @@ Für Server, auf denen neue Leute erst die Regeln sehen und zeigen sollen, dass 
 ## Das brauchst du {#requirements}
 
 - Einen [Custom-Bot](/de/docs/custom-bot).
-- Die Bot-Rechte **Rollen verwalten**, **Mitglieder im Timeout** und **Mitglieder kicken**, und eine Bot-Rolle über den folgenden Rollen. In `#verifizieren` muss der Bot außerdem Nachrichten senden, lesen und anpinnen dürfen (**Nachrichten verwalten** oder **Nachrichten anpinnen**).
+- Die Bot-Rechte **Rollen verwalten**, **Mitglieder im Timeout** und **Mitglieder kicken**, und eine Bot-Rolle über den folgenden Rollen. In `#verifizieren` muss der Bot außerdem Nachrichten senden, lesen und anpinnen dürfen (**Nachrichten anpinnen**).
 - Eine Rolle "Mitglied", einen Kanal `#verifizieren`, einen privaten Log-Kanal und für Quarantäne eine Rolle "Quarantäne".
 
 ## So richtest du es ein {#setup}

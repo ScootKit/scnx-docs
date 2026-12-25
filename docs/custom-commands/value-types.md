@@ -136,7 +136,7 @@ A Discord permission flag.
 | `USE_EXTERNAL_EMOJIS`                 | Use external emojis                   | Allows using emojis from other servers.                                                   |
 | `USE_EXTERNAL_STICKERS`               | Use external stickers                 | Allows using stickers from other servers.                                                 |
 | `READ_MESSAGE_HISTORY`                | Read message history                  | Allows reading older messages in a channel.                                               |
-| `MANAGE_MESSAGES`                     | Manage messages                       | Allows deleting and pinning messages.                                                     |
+| `MANAGE_MESSAGES`                     | Manage messages                       | Allows deleting messages.                                                                 |
 | `MANAGE_THREADS`                      | Manage threads                        | Allows archiving, locking and deleting threads.                                           |
 | `CREATE_PUBLIC_THREADS`               | Create public threads                 | Allows creating public threads.                                                           |
 | `CREATE_PRIVATE_THREADS`              | Create private threads                | Allows creating private threads.                                                          |

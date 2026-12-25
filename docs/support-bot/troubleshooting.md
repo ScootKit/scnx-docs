@@ -142,7 +142,7 @@ These are the default texts of the Support Bot. If you changed your messages or 
 
 - Make sure **Forum Support** is enabled and the forum channel is added on the [Forum Channels](https://scnx.app/glink?page=support-system/forum-support/channels) page.
 - The channel must be a Discord **Forum** channel - not a normal text channel.
-- Check the bot's permissions in the forum channel: it needs **View Channel**, **Send Messages in Threads**, **Create Public Threads**, **Manage Threads**, and **Manage Messages**.
+- Check the bot's permissions in the forum channel: it needs **View Channel**, **Send Messages in Threads**, **Create Public Threads**, **Manage Threads**, **Manage Messages**, and **Pin Messages**.
 - Only threads created **after** you enabled Forum Support are picked up automatically.
 
 ### The `/forum` commands don't show up {#forum-commands-missing}

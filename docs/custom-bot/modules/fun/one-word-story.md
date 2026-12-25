@@ -27,7 +27,7 @@ Collaborative storytelling game where each member adds exactly one word at a tim
 
 1. Enable the module in [your SCNX dashboard](https://scnx.app/glink?page=bot/modules?query=one-word-story%26ref=scnx-app-docs).
 2. In the [configuration](#configuration), add at least one channel to the "Channels" list.
-3. The bot needs the "Send Messages", "Add Reactions", "Manage Messages", and "Manage Channels" permissions in the configured channels (the last one is required for the channel topic feature). If you configure an archive channel, the bot also needs "Send Messages" and "Manage Messages" (for pinning) there.
+3. The bot needs the "Send Messages", "Add Reactions", "Manage Messages", and "Manage Channels" permissions in the configured channels (the last one is required for the channel topic feature). If you configure an archive channel, the bot also needs "Send Messages" and "Pin Messages" there.
 4. Optionally configure a moderator role - members with this role (or with the "Manage Messages" permission, if no role is set) can run the mod-only commands.
 5. If you use the strike system with a role instead of permission removal, the bot needs the "Manage Roles" permission, and its role has to be above the strike role.
 
@@ -112,7 +112,7 @@ In this configuration file, you can set up milestones to reward users for contri
   <summary>Finished stories are not being archived</summary>
   <ul>
     <li>Make sure an archive channel is configured.</li>
-    <li>Make sure the bot has "Send Messages" and "Manage Messages" (for pinning) permissions in the archive channel.</li>
+    <li>Make sure the bot has "Send Messages" and "Pin Messages" permissions in the archive channel.</li>
   </ul>
 </details>
 

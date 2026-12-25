@@ -46,7 +46,7 @@ Temporary channels are join-to-create voice channels: a member joins one voice c
 1. Create a voice channel that users will join to create their temporary channel. Configure it in the [module configuration](#configuration).
 2. Create a category where temporary channels will be created and configure it in the module configuration.
 3. Make sure the bot has `View Channel`, `Manage Channels`, `Move Members`, and `Connect` permissions in both the creation channel and the target category.
-4. If using no-mic channels, the bot additionally needs `Send Messages`, `Embed Links`, and `Manage Roles` permissions on the category.
+4. If using no-mic channels, the bot additionally needs `Send Messages`, `Embed Links`, `Pin Messages`, and `Manage Roles` permissions on the category.
 5. Optionally configure a settings channel where the bot will post a settings panel with buttons for users to manage their channels.
 
 ## Usage {#usage}

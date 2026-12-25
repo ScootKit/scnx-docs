@@ -32,7 +32,7 @@ Deine Mitglieder fragen in einem Forumkanal um Hilfe, und gelöste Beiträge sta
 3. Setze den "Forumkanal" auf den Forum-Kanal, den du für den Support nutzen möchtest.
 4. Passe die "Nachricht bei Posterstellung" an, die gesendet wird, wenn ein neuer Thread erstellt wird.
 5. Aktiviere und konfiguriere optional den Schließen-Knopf, das Sperren von Threads, Gelöst-Tags und Prioritätsrollen.
-6. Stelle sicher, dass der Bot im Forum-Kanal die Berechtigungen **Kanal anzeigen**, **Nachrichten in Threads senden**, **Threads verwalten**, **Nachrichten verwalten** (zum Anpinnen der ersten Nachricht) und **Links einbetten** hat. Wenn du die Tag-Funktionen nutzt, benötigt der Bot außerdem die Berechtigung, Tags zuzuweisen.
+6. Stelle sicher, dass der Bot im Forum-Kanal die Berechtigungen **Kanal anzeigen**, **Nachrichten in Threads senden**, **Threads verwalten**, **Nachrichten anpinnen** (zum Anpinnen der ersten Nachricht) und **Links einbetten** hat. Wenn du die Tag-Funktionen nutzt, benötigt der Bot außerdem die Berechtigung, Tags zuzuweisen.
 
 ## Nutzung {#usage}
 

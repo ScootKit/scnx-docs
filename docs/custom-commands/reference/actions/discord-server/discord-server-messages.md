@@ -211,7 +211,7 @@ Required permissions: View channel, Read message history.
 
 Pins a message in its channel so it appears in the pinned-messages list.
 
-Required permissions: Manage messages.
+Required permissions: Pin messages.
 
 **Inputs**
 
@@ -230,7 +230,7 @@ Required permissions: Manage messages.
 
 Removes a message from its channel's pinned-messages list.
 
-Required permissions: Manage messages.
+Required permissions: Pin messages.
 
 **Inputs**
 

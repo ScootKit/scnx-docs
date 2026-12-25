@@ -49,7 +49,7 @@ Jede Funktion wird über eine einzige Einstellung aktiviert. Eine Funktion, dere
 Der Bot benötigt diese Berechtigungen:
 
 - "Kanal ansehen", "Nachrichten senden" und "Links einbetten" in den Spawn-Kanälen, im Bestenlisten-Kanal und im Abwicklungs-Kanal, falls du einen einrichtest.
-- "Kanal ansehen", "Nachrichten senden", "Links einbetten", "Nachrichtenverlauf anzeigen" und "Nachrichten anheften" im Test-Kanal, damit er die Test-Bestenliste und die Erklär-Nachricht posten und anheften kann.
+- "Kanal ansehen", "Nachrichten senden", "Links einbetten", "Nachrichtenverlauf anzeigen" und "Nachrichten anpinnen" im Test-Kanal, damit er die Test-Bestenliste und die Erklär-Nachricht posten und anheften kann.
 - "Kanal ansehen", "Nachrichten senden", "Links einbetten" und "Nachrichtenverlauf anzeigen" im Boss-Kanal. Um mit der Boss-Nachricht eine Rolle zu pingen, muss die Rolle erwähnbar sein, oder der Bot braucht die Berechtigung "@everyone, @here und alle Rollen erwähnen".
 - "Kanäle verwalten" für den Countdown-Kanal, damit er umbenannt werden kann.
 - "Rollen verwalten" für die Spuk-Rolle und für jede Rolle, die im Shop verkauft wird. Die eigene Rolle des Bots muss in der Rollenhierarchie über diesen Rollen stehen.

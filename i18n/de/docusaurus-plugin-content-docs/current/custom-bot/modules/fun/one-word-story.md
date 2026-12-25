@@ -27,7 +27,7 @@ Kollaboratives Erzählspiel, bei dem jedes Mitglied immer genau ein Wort hinzuf�
 
 1. Aktiviere das Modul in [deinem SCNX-Dashboard](https://scnx.app/de/glink?page=bot/modules?query=one-word-story%26ref=scnx-app-docs).
 2. Füge in der [Konfiguration](#configuration) mindestens einen Kanal zur Liste "Kanäle" hinzu.
-3. Der Bot benötigt in den konfigurierten Kanälen die Berechtigungen "Nachrichten senden", "Reaktionen hinzufügen", "Nachrichten verwalten" und "Kanäle verwalten" (letztere wird für die Kanalthema-Funktion benötigt). Wenn du einen Archivkanal konfigurierst, benötigt der Bot dort außerdem "Nachrichten senden" und "Nachrichten verwalten" (zum Anheften).
+3. Der Bot benötigt in den konfigurierten Kanälen die Berechtigungen "Nachrichten senden", "Reaktionen hinzufügen", "Nachrichten verwalten" und "Kanäle verwalten" (letztere wird für die Kanalthema-Funktion benötigt). Wenn du einen Archivkanal konfigurierst, benötigt der Bot dort außerdem "Nachrichten senden" und "Nachrichten anpinnen".
 4. Optional kannst du eine Moderatorrolle festlegen. Mitglieder mit dieser Rolle (oder mit der Berechtigung "Nachrichten verwalten", falls keine Rolle festgelegt ist) können die Befehle nutzen, die nur für Moderatoren gedacht sind.
 5. Wenn du das Strike-System mit einer Rolle statt mit Berechtigungsentzug nutzt, benötigt der Bot die Berechtigung "Rollen verwalten" und seine Rolle muss über der Strike-Rolle stehen.
 
@@ -112,7 +112,7 @@ In dieser Konfigurationsdatei kannst du Ziele festlegen, um Nutzer für Wörter 
   <summary>Fertige Geschichten werden nicht archiviert</summary>
   <ul>
     <li>Stelle sicher, dass ein Archivkanal konfiguriert ist.</li>
-    <li>Stelle sicher, dass der Bot im Archivkanal die Berechtigungen "Nachrichten senden" und "Nachrichten verwalten" (zum Anheften) hat.</li>
+    <li>Stelle sicher, dass der Bot im Archivkanal die Berechtigungen "Nachrichten senden" und "Nachrichten anpinnen" hat.</li>
   </ul>
 </details>
 
