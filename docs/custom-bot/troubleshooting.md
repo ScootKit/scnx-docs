@@ -174,6 +174,14 @@ of their permissions or role position. There is no workaround for this.
 ## Configuration issues {#configuration}
 
 <details>
+  <summary>A module has a red dot and stopped working</summary>
+  <ul>
+    <li>The red dot means the module ran into an error and disabled itself ("Disabled because of an error").</li>
+    <li>Open the Issues page of your bot and click the module to filter its issues. Fix what is listed, then reload your bot.</li>
+  </ul>
+</details>
+
+<details>
   <summary>The bot shows configuration problems in the issue list</summary>
   <ul>
     <li>Your bot checks every configured role and channel to make sure it can use them, for example whether a reward role is above the bot's highest role or whether it can send messages in a log channel.</li>

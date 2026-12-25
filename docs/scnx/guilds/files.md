@@ -195,7 +195,7 @@ Every file card has a quick-action menu:
 ### Deleting files {#deleting-images}
 
 :::danger Careful - Clear All is irreversible
-The **Clear all images** button in the left sidebar permanently deletes **every file** in your server's library - including files currently being used by your bots, referenced in ticket transcripts, or embedded in configurations. Only the server owner, co-owners and trusted admins with the Administrator permission can use it. Only do this if you're absolutely sure nothing active depends on them.
+The **Clear all images** button in the left sidebar permanently deletes **every file** in your server's library - including files currently being used by your bots, referenced in ticket transcripts, or embedded in configurations. Only the server owner, co-owners and trusted admins with the Administrator permission can use it. Only do this if you're absolutely sure nothing active depends on them. Messages that show those images, such as a welcome message, stop showing them, and you have to upload and select the images again.
 :::
 
 :::info Cache clearance

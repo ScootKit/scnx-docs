@@ -179,7 +179,7 @@ For these older backups you can:
 
 - **Restore** them with `/restore-backup` in Discord. Use **Copy restore command** on the backup page and run the command on your server with the SCNX bot. Only the Discord server owner can do this, and the SCNX bot needs the Administrator permission. This restore deletes all channels, roles and messages on your server first.
 - **Allow in other servers** to restore the backup on a different server. Switch it back with **Limit to this server** afterwards, because anyone with the backup code can restore it while it's allowed.
-- **Download** them, if your server has Backup+.
+- **Download** them, if your server has Backup+. The file uses the SCNX bot's own format: other tools can read it, but you can't import it back into SCNX.
 - **Delete** them.
 
 ## Who can manage backups {#permissions}
@@ -193,6 +193,13 @@ The server owner and co-owners can do everything. You can let [trusted admins](/
 
 ## Troubleshooting {#troubleshooting}
 
+<details>
+    <summary>"Your bot couldn't download this backup."</summary>
+    <ul>
+        <li>Nothing on your server was changed.</li>
+        <li>Try the restore again. If it keeps happening, <a href="https://scnx.app/help">contact our staff</a>.</li>
+    </ul>
+</details>
 <details>
     <summary>The page says "No new backups are being created for this server"</summary>
     <ul>

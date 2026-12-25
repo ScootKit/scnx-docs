@@ -192,7 +192,7 @@ Jede Dateikarte hat ein Schnell-Aktions-Menü:
 ### Dateien löschen {#deleting-images}
 
 :::danger Vorsicht - „Alle löschen" ist irreversibel
-Der Button **Alle Bilder löschen** in der linken Seitenleiste löscht unwiderruflich **jede Datei** in der Bibliothek deines Servers - einschließlich Dateien, die aktuell von deinen Bots verwendet, in Ticket-Transkripten referenziert oder in Konfigurationen eingebettet sind. Nutzen können ihn nur der Server-Eigentümer, Mitbesitzer und Trusted Admins mit der Administrator-Berechtigung. Tu das nur, wenn du wirklich sicher bist, dass nichts Aktives darauf angewiesen ist.
+Der Button **Alle Bilder löschen** in der linken Seitenleiste löscht unwiderruflich **jede Datei** in der Bibliothek deines Servers - einschließlich Dateien, die aktuell von deinen Bots verwendet, in Ticket-Transkripten referenziert oder in Konfigurationen eingebettet sind. Nutzen können ihn nur der Server-Eigentümer, Mitbesitzer und Trusted Admins mit der Administrator-Berechtigung. Tu das nur, wenn du wirklich sicher bist, dass nichts Aktives darauf angewiesen ist. Nachrichten mit diesen Bildern, etwa eine Willkommensnachricht, zeigen sie dann nicht mehr. Du musst die Bilder neu hochladen und auswählen.
 :::
 
 :::info Cache-Löschung

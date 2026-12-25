@@ -174,6 +174,14 @@ Der Bot kann den Nicknamen des Server-Eigentümers nicht ändern. Dies ist eine 
 ## Fehler bei der Konfiguration {#configuration}
 
 <details>
+  <summary>Ein Modul hat einen roten Punkt und funktioniert nicht mehr</summary>
+  <ul>
+    <li>Der rote Punkt bedeutet, dass im Modul ein Fehler aufgetreten ist und es sich selbst deaktiviert hat.</li>
+    <li>Öffne die Problem-Seite deines Bots und klick auf das Modul, um seine Probleme zu filtern. Behebe, was dort steht, und lade deinen Bot neu.</li>
+  </ul>
+</details>
+
+<details>
   <summary>Der Bot zeigt Konfigurationsprobleme in der Problemliste an</summary>
   <ul>
     <li>Dein Bot prüft alle eingestellten Rollen und Kanäle darauf, ob er sie verwenden kann, zum Beispiel ob eine Belohnungsrolle über seiner höchsten Rolle steht oder ob er in einen Log-Kanal schreiben darf.</li>

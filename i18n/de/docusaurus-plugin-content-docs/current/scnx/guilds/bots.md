@@ -56,6 +56,7 @@ Wie du sehen kannst, gibt es hier bereits einige Möglichkeiten. Hier sind die w
             <li>Du findest alle Änderungsberichte in deinem <a href="https://scnx.app/glink?page=bot/manage">Bot-Dashboard</a> und auf unserer <a href="https://scnx.app/changelogs?branch=v3&type=CUSTOM_BOT">Änderungsberichte-Seite</a>.</li>
             <li>Gibt es eine neue Version für deinen Bot, klicke in deinem <a href="https://scnx.app/de/glink?page=bot/manage">Bot-Dashboard</a> auf "Bot aktualisieren". Dein Bot startet neu und ist kurz offline. Deine Konfiguration und Daten bleiben erhalten. Updates sind immer kostenlos.</li>
             <li>Du wirst keine neuen Funktionen nutzen können, wenn dein Bot nicht auf der aktuellsten Version ist, bis du deinen Bot auf die neuste Version bringst.</li>
+            <li><b>„Version ... wird auf deinem Server gerade zurückgehalten":</b> Das Update wird vorerst nicht angewendet und dein Bot nicht neu gestartet. Er läuft mit der bisherigen Version weiter. Versuch es später noch einmal oder <a href="https://scnx.app/de/help">frag uns</a>.</li>
         </ul>
     </TabItem>
     <TabItem value="modmailBot" label="Modmail-Bot">
@@ -300,7 +301,11 @@ Nimm einen neuen Token derselben Applikation. SCNX schaltet die privilegierten I
 
 Falls dein Bot danach nicht mehr Funktionieren sollte, befolge bitte die [Anleitung zur Fehlerbehebung](#troubleshooting).
 
+**„Dein Bot-Token wurde geändert, aber der Neustart ist fehlgeschlagen":** Der neue Token ist gespeichert. Gib ihn nicht erneut ein, sondern starte deinen Bot manuell neu.
+
 ## Wie lösche ich meinen Bot? {#delete-bot}
+
+Ein Bot kann nur einmal alle 48 Stunden gelöscht werden.
 
 :::danger
 

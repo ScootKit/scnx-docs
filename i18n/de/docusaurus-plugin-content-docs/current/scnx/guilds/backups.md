@@ -179,7 +179,7 @@ Mit diesen älteren Backups kannst du Folgendes tun:
 
 - **Wiederherstellen** mit `/restore-backup` in Discord. Nutze auf der Backup-Seite **Wiederherstellungsbefehl kopieren** und führe den Befehl mit dem SCNX-Bot auf deinem Server aus. Das kann nur der Owner des Discord-Servers, und der SCNX-Bot braucht die Administrator-Berechtigung. Diese Wiederherstellung löscht zuerst alle Kanäle, Rollen und Nachrichten auf deinem Server.
 - **In anderen Servern erlauben**, um das Backup auf einem anderen Server wiederherzustellen. Stell es danach mit **Auf diesen Server beschränken** wieder zurück. Solange es erlaubt ist, kann jeder mit dem Backup-Code es wiederherstellen.
-- **Herunterladen**, wenn dein Server Backup+ hat.
+- **Herunterladen**, wenn dein Server Backup+ hat. Die Datei nutzt das eigene Format des SCNX-Bots: Andere Tools können sie lesen, du kannst sie aber nicht wieder in SCNX importieren.
 - **Löschen**.
 
 ## Wer Backups verwalten kann {#permissions}
@@ -193,6 +193,13 @@ Der Server-Owner und Co-Owner können alles. Mit der Berechtigung **Verwalte Bac
 
 ## Fehlerbehebung {#troubleshooting}
 
+<details>
+    <summary>"Dein Bot konnte dieses Backup nicht herunterladen."</summary>
+    <ul>
+        <li>Auf deinem Server wurde nichts geändert.</li>
+        <li>Versuch die Wiederherstellung noch einmal. Bleibt das Problem, <a href="https://scnx.app/de/help">melde dich bei unserem Team</a>.</li>
+    </ul>
+</details>
 <details>
     <summary>Die Seite zeigt "Für diesen Server werden gerade keine neuen Backups erstellt"</summary>
     <ul>

@@ -176,6 +176,13 @@ In dieser Konfigurationsdatei kannst du die Nachrichten anpassen, die von diesem
 ## Fehlerbehebung {#troubleshooting}
 
 <details>
+  <summary>Alle Kontostände und der Shop sind weg. Lässt sich das wiederherstellen?</summary>
+
+<code>/economy destroy</code> löscht alle Kontostände, Shop-Artikel, Cooldowns und Drop-Einstellungen. Weder Bot noch Dashboard können das rückgängig machen, und Server-Backups enthalten diese Daten nicht. Damit es nicht wieder passiert, schalte "Allow Cheats" aus oder halte die Liste der Economy-Administratoren kurz.
+
+</details>
+
+<details>
   <summary>Das Leaderboard- oder Shop-Embed wird nicht angezeigt</summary>
   <ul>
     <li>Stelle sicher, dass der konfigurierte Kanal existiert und der Bot über die Berechtigungen <code>Kanal anzeigen</code>, <code>Nachrichten senden</code>, <code>Links einbetten</code>, und <code>Nachrichten verwalten</code> verfügt.</li>

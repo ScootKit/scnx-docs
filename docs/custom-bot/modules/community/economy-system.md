@@ -176,6 +176,13 @@ In this configuration file, you can customize the messages sent by this module. 
 ## Troubleshooting {#troubleshooting}
 
 <details>
+  <summary>All balances and the shop are gone. Can they be restored?</summary>
+
+<code>/economy destroy</code> deletes all balances, shop items, cooldowns and drop settings. There is no undo in the bot or the dashboard, and server backups don't include this data. To prevent a repeat, turn off "Allow Cheats" or keep the list of economy administrators short.
+
+</details>
+
+<details>
   <summary>The leaderboard or shop embed is not appearing</summary>
   <ul>
     <li>Make sure the configured channel exists and the bot has <code>View Channel</code>, <code>Send Messages</code>, <code>Embed Links</code>, and <code>Manage Messages</code> permissions.</li>

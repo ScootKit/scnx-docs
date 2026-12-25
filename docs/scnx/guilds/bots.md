@@ -73,6 +73,7 @@ about:
             <li>You can find all changelogs in your <a href="https://scnx.app/glink?page=bot/manage">Bot-Dashboard</a> and on our <a href="https://scnx.app/changelogs?branch=v3&type=CUSTOM_BOT">Changelog page</a>.</li>
             <li>When a new version is ready for your bot, click "Update bot" in your <a href="https://scnx.app/glink?page=bot/manage">Bot-Dashboard</a>. Your bot restarts and is briefly offline. Your configuration and data stay unchanged. Updates are always free of charge.</li>
             <li>You won't be able to use certain features if your bot is not on the latest version until you upgrade to a newer version.</li>
+            <li><b>"Version ... is currently held back on your server":</b> the update is not applied for now and your bot is not restarted. It keeps running its current version. Try again later, or <a href="https://scnx.app/help">ask us</a>.</li>
         </ul>
     </TabItem>
     <TabItem value="supportBot" label="Support-Bot">
@@ -343,6 +344,8 @@ You can change the token of your Bot easily without needing to delete your Bot f
 
 Use a new token from the same application. SCNX switches the privileged intents on when a bot is set up, not when you change the token. If you enter the token of a different application, switch on **Presence Intent**, **Server Members Intent** and **Message Content Intent** for it yourself in the Discord Developer Portal ("Bot" page), restart your bot and invite the new application to your server.
 
+**"Your bot's token was changed, but restarting the bot failed":** the new token is saved. Don't enter it again, restart your bot manually to finish.
+
 If your bot is not working afterward, please follow the [troubleshooting guide](#troubleshooting).
 
 ## How do I delete my bot? {#delete-bot}
@@ -357,6 +360,7 @@ Leveling-Stats, or Ticket-Data).
 :::caution
 
 - Only the server owner and [co-owners](/docs/scnx/guilds/trusted-admins#permissions) can delete a bot.
+- A bot can only be deleted once every 48 hours.
 - Deleting your bot will, most likely, **not solve any issues** you are experiencing. Please use
   the [troubleshooting guide](#troubleshooting) to diagnose and fix them like the Pro you are :wink:
 - If you want to change the username or profile picture of your bot, follow [this guide](#change-profile).
