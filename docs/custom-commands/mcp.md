@@ -571,6 +571,7 @@ If you ask it to do any of these, it should tell you plainly that it doesn't sup
 - **Almost everything is scoped to the servers you picked.** The one exception is the publishing-readiness check,
   which is account-scoped: it lists the marketplace publisher organizations you could publish under, plus their
   terms and support-link status. It reads nothing else about your account.
+- **No member list, chat history or audit log.** The assistant can't list your members or read the messages in your channels.
 - **No Discord message or member content is ever returned.** Execution traces and storage inspection are
   structural by default. The only way to see a raw stored value is `inspect-storage` with `includeValues: true`,
   which needs a read-write grant and is logged every time it's used.

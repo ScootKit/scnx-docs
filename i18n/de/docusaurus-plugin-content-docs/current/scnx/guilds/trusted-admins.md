@@ -153,7 +153,15 @@ zugreifen.
 Obwohl wir versuchen, Änderungen auf deinem Server sofort zu synchronisieren, kann es eine Weile dauern, bis
 Berechtigungsänderungen auf deinem Server widergespiegelt werden.
 
+Nur der Server-Inhaber kann zwischen „Nur der Inhaber" und „Alle Administratoren" wechseln. Administratoren oder Trusted Admins können den Inhaber darüber also nicht aussperren. **Co-Owner** ist trotzdem eine weitreichende Berechtigung, inklusive Server entfernen und Bots löschen. Gib sie nur Personen, denen du voll vertraust. Sie wirkt nur zusammen mit der Berechtigung **Administrator**.
+
 ## Fehlerbehebung {#troubleshooting}
+
+<details>
+<summary>Ein Trusted Admin, den ich nie hinzugefügt habe, mit Hinweis auf einen Support-Thread</summary>
+
+Beim Eintrag steht: „Dieser Nutzer hat aufgrund eines offenen Threads auf unserem Support-Discord Zugriff." Er gehört zu einem verifizierten SCNX Helfer oder SCNX Mitarbeiter, der dir in diesem Thread hilft. Um den Zugriff zu beenden, schließe den Thread oder entferne den Eintrag selbst.
+</details>
 
 <details>
 <summary>Der Nutzer, den ich hinzufügen möchte, wurde nicht gefunden</summary>

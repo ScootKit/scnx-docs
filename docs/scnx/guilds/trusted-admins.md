@@ -139,10 +139,18 @@ server. If changing to "Owner only", all members who have received access due to
 immediately lose access to the dashboard. Any Trusted Admins configured by the Administrators or by you will still be
 able to access your server.
 
+Only the server owner can switch between "Owner only" and "All administrators", so no administrator or Trusted Admin can use this setting to lock the owner out. **Co-Owner** is still a powerful permission, including removing the server and deleting bots, so give it only to people you fully trust. It only takes effect together with the **Administrator** permission.
+
 While we try to synchronize changes on your server immediately, it might take a while for permissions changes to be
 reflected on your server.
 
 ## Troubleshooting {#troubleshooting}
+
+<details>
+<summary>There is a Trusted Admin I never added, with a note about a support thread</summary>
+
+The entry says: "This user has access because of an open thread on our Support-Discord." It belongs to a verified SCNX Helper or SCNX employee who is helping with that thread. To end the access, close the thread, or remove the entry yourself.
+</details>
 
 <details>
 <summary>The user I want to add is not found</summary>

@@ -62,6 +62,10 @@ Beide Bots werden vollständig auf SCNX gehostet und können über das Dashboard
 
 ## Funktionen
 
+### Warum kann mein Admin keine Integration mit Lizenz-Schlüssel hinzufügen, und ist das sicher? {#integrations}
+
+Neue Integrationen kann nur der Server-Inhaber hinzufügen. Trusted Admins können vorhandene ansehen und bearbeiten, wenn sie die Berechtigung dafür haben. Gib nur Lizenz-Schlüssel von Entwicklern ein, denen du vertraust, denn eine Integration kann eingeschränkten Zugriff auf deinen Server oder dein Konto bekommen. Jeder Schlüssel kann nur einmal verwendet werden.
+
 ### Was ist Enhanced Security? {#enhanced-security}
 
 Enhanced Security erfordert, dass alle Administratoren ihre Identität per Zwei-Faktor-Authentifizierung bestätigen, bevor sie Konfigurationsänderungen vornehmen können. Es ist auf allen bezahlten Plänen verfügbar und wird schrittweise eingeführt. Weitere Informationen findest du in der [Enhanced Security Dokumentation](/docs/scnx/guilds/enhanced-security).

@@ -62,6 +62,10 @@ Both bots are fully hosted on SCNX and can be customized through the dashboard.
 
 ## Features
 
+### Why can't my admin add an integration with a licence key, and is it safe? {#integrations}
+
+Only the server owner can add new integrations. Trusted Admins can be allowed to view and edit existing ones. Enter only licence keys from developers you trust, because an integration may get limited access to your server or account. Each licence key can be used once.
+
 ### What is Enhanced Security? {#enhanced-security}
 
 Enhanced Security requires all administrators to verify their identity via two-factor authentication before making any configuration changes. It's available on all paid plans and is being rolled out gradually. See the [Enhanced Security documentation](/docs/scnx/guilds/enhanced-security).
