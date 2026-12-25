@@ -2,7 +2,7 @@
 sidebar_position: 5
 title: "Pläne & Abonnements: Funktionen und Upgrade"
 sidebar_label: "Pläne & Abonnements"
-description: "Überblick über die SCNX-Pläne und ihre Funktionen: Upgrade, weitere Server hinzufügen, lebenslängliche Pläne, werbegestützter Starter-Plan und häufige Fragen."
+description: "Überblick über die SCNX-Pläne und ihre Funktionen: Upgrade, weitere Server, Enterprise-Plan, lebenslängliche Pläne, werbegestützter Starter-Plan und häufige Fragen."
 ---
 
 # Pläne & Abonnements
@@ -121,6 +121,16 @@ du das Abo kündigen, um den Server zu entfernen. Wir arbeiten an einer besseren
 Bitte beachte, dass es gegen unsere [Terms of Service](https://scootk.it/scnx-tos) verstößt, Pläne an Dritte
 weiterzuverkaufen. Dies führt genauso zu einer Sperrung deines Accounts, wie der Kauf von Händlern, die nicht auf
 der [Liste der Weiterverkäufer](https://corp.scootkit.com/docs/scnx/policies/authorized-resellers/) sind.
+
+## Enterprise-Plan {#enterprise}
+
+Der Enterprise-Plan ist für größere Organisationen und Communities mit höheren Anforderungen gedacht. Er enthält alles aus unserem Professional-Plan und zusätzlich:
+
+- Persönlichen Support und eine feste Betreuung deines Accounts
+- [Enhanced Security](/de/docs/scnx/guilds/enhanced-security) (immer verfügbar, ohne auf die schrittweise Freischaltung zu warten)
+- Individuelle Konfigurationsmöglichkeiten für Unternehmen
+
+Den Preis vereinbarst du individuell mit uns. [Melde dich bei unserem Team](https://scnx.app/help), um mehr zu erfahren und deine Anforderungen zu besprechen.
 
 ## Lebenslängliche Pläne {#lifetime}
 
