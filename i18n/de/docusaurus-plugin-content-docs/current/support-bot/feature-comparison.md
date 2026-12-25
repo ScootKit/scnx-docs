@@ -82,14 +82,28 @@ Du kannst die Systeme kombinieren, zum Beispiel das Ticket-System für Probleme 
 | Schließanfragen (Bestätigung Nutzer/Team)  |   ❌    |      ✅       |      ❌       |
 | Schließgründe (eigene & vordefinierte)     |   ✅    |      ✅       |      ❌       |
 | Limit: ein Ticket pro Nutzer               |   ✅    |      ✅       |      ✅       |
-| Priorität pro Thema                        |   ❌    |      ❌       |      ✅       |
-| Priorität nach Mitglieder-Rolle            |   ❌    |      ❌       |      ✅       |
+| Priorität pro Thema                        |   ✅¹    |      ✅¹       |      ✅       |
+| Priorität nach Mitglieder-Rolle            |   ✅¹    |      ✅¹       |      ✅       |
 | Knopf „Schließen" / „Als gelöst markieren" |   ✅    |      ✅       |      ✅       |
 | „Gelöst"-Tag beim Schließen anwenden       |   ➖    |      ➖       |      ✅       |
 | Beim Schließen archivieren                 |   ✅    |      ❌       |      ✅       |
 | Geschlossene wieder öffnen                 |   ✅    |      ❌       |      ❌       |
 | DM-Bestätigung beim Schließen              |   ✅    |      ✅       |      ✅       |
 | Transkript an Schließ-DM anhängen          |   ✅    |      ✅       |      ✅       |
+
+¹ Über die [Ticket-Warteschlange](/docs/support-bot/general/ticket-queue).
+
+### Modmail oder Ticket-System: Claiming und Auto-Schließen {#claiming-autoclose-differences}
+
+|                                                    | Modmail                                                                 | Ticket-System                                                                 |
+| -------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Anderes Teammitglied zuweisen                      | `/modmail assign`                                                       | `/ticket assign`, falls eingeschaltet                                         |
+| Nicht zugewiesene Teammitglieder schreiben         | Einstellbar. Ihre Nachrichten gehen nicht an das Mitglied.              | Keine solche Option. Du kannst beanspruchte Tickets vor ihnen verbergen.      |
+| Zuweisung beim Themenwechsel                       | Wird entfernt, wenn die Option dafür im Claiming an ist                 | Wird entfernt, wenn die Option dafür beim Thema an ist                        |
+| Automatisch zuweisen bei der ersten Antwort        | Einstellbar                                                             | Nein                                                                          |
+| Kanal bis zum Claim sperren, beim Claim umbenennen | Nein                                                                    | Einstellbar                                                                   |
+| Auto-Schließen für ein Ticket abschalten           | `/modmail autoclose`, falls erlaubt                                     | `/ticket autoclose`, falls erlaubt, oder mit `/ticket hold` pausieren         |
+| Geschlossenes Ticket wieder öffnen                 | Möglich mit „Erneutes Öffnen aktivieren?", wenn der Kanal erhalten bleibt | Nein                                                                          |
 
 ## Automatisierung
 
