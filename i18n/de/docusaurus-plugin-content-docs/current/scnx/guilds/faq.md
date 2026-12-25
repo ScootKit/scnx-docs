@@ -44,6 +44,8 @@ Sozusagen – du kannst einen [Custom Bot](/docs/custom-bot/intro) und einen [Su
 
 SCNX ist dafür gedacht, mehrere generische Bots auf einem Server durch einen vollständig anpassbaren Bot zu ersetzen.
 
+Du hast mehr als einen Server? Siehe [Mehrere Discord-Server betreiben](/de/docs/use-cases/multiple-servers).
+
 ### Mein Bot funktioniert nicht / ist offline {#bot-issues}
 
 Wenn dein Bot offline ist oder nicht reagiert, schau in den Troubleshooting-Leitfaden für deinen Bot-Typ:

@@ -65,11 +65,23 @@ const sidebars = {
                 },
                 {
                     type: 'doc',
+                    id: 'use-cases/team-management'
+                },
+                {
+                    type: 'doc',
                     id: 'use-cases/game-studio'
                 },
                 {
                     type: 'doc',
+                    id: 'use-cases/release-announcements'
+                },
+                {
+                    type: 'doc',
                     id: 'use-cases/creator-community'
+                },
+                {
+                    type: 'doc',
+                    id: 'use-cases/community-events'
                 },
                 {
                     type: 'doc',
@@ -90,6 +102,10 @@ const sidebars = {
                 {
                     type: 'doc',
                     id: 'use-cases/before-big-changes'
+                },
+                {
+                    type: 'doc',
+                    id: 'use-cases/multiple-servers'
                 }
             ]
         },

@@ -20,6 +20,8 @@ Es speichert Verwarnungen, Bewertungen, Schichtzeiten und ähnliche Daten zu ein
 
 Dein Team ist gewachsen, und du verlierst den Überblick, wer aktiv ist, wer abwesend ist und wer verwarnt wurde. Schichten, Abwesenheiten und Verstöße liegen dann an einem Ort und laufen über Slash-Commands.
 
+Du richtest ein ganzes Team ein? Folge der Anleitung [Ein größeres Team führen](/de/docs/use-cases/team-management).
+
 ## Funktionen {#features}
 
 - **Verstöße & Suspendierungen**: Vergib Verwarnungen, Strikes, Degradierungen und Kündigungen, markiere Teammitglieder als „Unter Untersuchung" oder erstelle eigene Verstoßarten. Suspendierungen entziehen einem Teammitglied für die im Befehl angegebene Dauer vorübergehend seine Team-Rollen.
@@ -151,7 +153,7 @@ Die Ergebnisse werden in den konfigurierten Ergebniskanal gesendet (leer lassen,
 | `/duty manage [type:<Text>]`                                                                    | Antwortet mit einem Dienstverwaltungs-Panel, über das Teammitglieder in den Dienst gehen, den Dienst beenden oder eine Pause machen können.                                                                               |
 | `/duty time [type:<Text>]`                                                                      | Zeigt deine eigenen kumulierten Dienstzeit-Statistiken und den Verlauf deiner vorherigen Schichten.                                                                                                                       |
 | `/duty leaderboard [type:<Text>]`                                                               | Zeigt die Server-Bestenliste mit den Teammitgliedern, die die meiste erfasste Dienstzeit haben, sortiert nach Schichtart.                                                                                                 |
-| `/duty admin user:<User>`                                                                       | Erlaubt Aufsichtspersonen und dem Management, die Schichtprotokolle eines Teammitglieds anzupassen, manuell Zeit hinzuzufügen, es zwangsweise aus dem Dienst zu nehmen oder Dienstzeit per Zeitdauer-Angabe zu entfernen. |
+| `/duty admin user:<User>`                                                                       | Aufsichtspersonen und Management können ein Mitglied aus dem Dienst nehmen, die laufende Schicht verwerfen, Zeit hinzufügen oder alle Schichten verwerfen (nur Management).                                               |
 | `/staff-status loa request duration:<Text> reason:<Text>`                                       | Stelle einen formellen Antrag auf Abwesenheit (LoA) mit einer bestimmten Dauer und Begründung.                                                                                                                            |
 | `/staff-status loa view [user:<User>]`                                                          | Zeigt die Dauer und Details deiner eigenen oder der aktiven Abwesenheit eines anderen Teammitglieds.                                                                                                                      |
 | `/staff-status loa list filter:<Text>`                                                          | Listet gefilterte LoA-Einträge nach deiner Auswahl (`Active`, `Expired` oder `All`).                                                                                                                                      |

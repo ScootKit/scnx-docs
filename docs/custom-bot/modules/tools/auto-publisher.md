@@ -14,6 +14,8 @@ Publishes messages in announcement channels
 
 Other servers follow your announcement channel, and your team forgets to press "Publish". The bot does it for every new message.
 
+For release and incident posts of a software product, see [Announce releases and outages](/docs/use-cases/release-announcements).
+
 ## Features {#features}
 
 - Automatically publish messages sent in announcement channels in your server.

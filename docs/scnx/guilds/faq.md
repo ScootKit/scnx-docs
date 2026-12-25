@@ -44,6 +44,8 @@ Sort of - you can create one [Custom Bot](/docs/custom-bot/intro) and one [Suppo
 
 SCNX is designed to replace multiple generic bots on a server with one fully customizable bot.
 
+Running more than one server? See [Run several Discord servers](/docs/use-cases/multiple-servers).
+
 ### My bot is not working / offline {#bot-issues}
 
 If your bot is offline or not responding, check the troubleshooting guide for your bot type:

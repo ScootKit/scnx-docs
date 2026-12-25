@@ -17,6 +17,8 @@ Sende eine Nachricht in einen Kanal, wenn ein neuer Inhalt in einem RSS- oder At
 - Überwache mehrere Feeds gleichzeitig, jeweils mit eigenem Benachrichtigungskanal und eigenem Nachrichtenformat.
 - Unterstützt die Extraktion von Medien aus Feed-Einträgen, einschließlich Bildern aus den Elementen media:content, media:thumbnail und enclosure. Ist keines davon vorhanden, wird das erste Bild im HTML-Inhalt oder in der Beschreibung des Eintrags verwendet.
 
+Release- und Statusseiten-Feeds kombiniert die Anleitung [Releases und Störungen ankündigen](/de/docs/use-cases/release-announcements).
+
 ## Einrichtung {#setup}
 
 1. Öffne die [Feeds-Konfiguration](https://scnx.app/de/glink?page=bot/configuration?file=rss-notifications%7Cfeeds).

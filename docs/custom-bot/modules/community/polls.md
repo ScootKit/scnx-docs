@@ -24,6 +24,8 @@ You want to find out which game nights your community prefers:
 
 Without `duration` the poll stays open until you run `/poll end`.
 
+To go from date poll to sign-up and reminder, see [Run community events](/docs/use-cases/community-events).
+
 ## How do members change or remove their vote? {#change-vote}
 
 While the poll is open, selecting again in the menu replaces the earlier choice. To take a vote back completely, a member presses "What have I voted?" and then "Remove my vote".

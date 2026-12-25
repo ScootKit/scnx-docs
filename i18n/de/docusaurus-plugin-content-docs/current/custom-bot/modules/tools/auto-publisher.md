@@ -14,6 +14,8 @@ Veröffentliche Nachrichten in Ankündigungskanälen
 
 Andere Server folgen deinem Ankündigungskanal, und dein Team vergisst das "Veröffentlichen". Der Bot erledigt das bei jeder neuen Nachricht.
 
+Für Release- und Störungsmeldungen zu einer Software: [Releases und Störungen ankündigen](/de/docs/use-cases/release-announcements).
+
 ## Funktionen {#features}
 
 - Veröffentliche automatisch Nachrichten, die in Ankündigungskanäle geschickt werden.

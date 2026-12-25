@@ -14,6 +14,8 @@ Setze wöchentliche Nachrichtenziele und Sprachaktivitätsziele für deine Teamm
 
 Dein Support-Team hat zugesagt, jede Woche aktiv zu sein, und du willst sehen, wer es war, ohne Nachrichten von Hand zu zählen.
 
+Ziele zusammen mit Schichten und Abwesenheiten: [Ein größeres Team führen](/de/docs/use-cases/team-management).
+
 ## Funktionen {#features}
 
 - Setze ein Nachrichtenziel für deine Teammitglieder.

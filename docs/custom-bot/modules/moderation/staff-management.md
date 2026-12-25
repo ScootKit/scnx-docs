@@ -20,6 +20,8 @@ It stores infractions, reviews, shift times and similar records about individual
 
 Your team has grown and you lose track of who is active, who is on leave and who was warned. Shifts, leave requests and infractions then live in one place with slash commands.
 
+Setting up a whole team? Follow [Run a larger staff team](/docs/use-cases/team-management).
+
 ## Features {#features}
 
 - **Infractions & Suspensions**: Issue warnings, strikes, demotions, terminations, mark staff as under investigation or issue custom infraction types. Suspensions temporarily remove the staff roles of a staff member for the specified duration in the command.
@@ -157,7 +159,7 @@ Results are sent into the configured results channel (leave empty to use the def
 | `/duty manage [type:<Text>]`                                                                    | Responds with a duty management panel allowing staff to clock on-duty, off-duty, or go on break.                                                                                         |
 | `/duty time [type:<Text>]`                                                                      | View your own cumulative duty time statistics and previous shifts history.                                                                                                               |
 | `/duty leaderboard [type:<Text>]`                                                               | View the server leaderboard showing staff with the most tracked duty time sorted by shift type.                                                                                          |
-| `/duty admin user:<User>`                                                                       | Allows supervisors and management to adjust a staff member's shift logs, manually add time, force them off duty, or process forced duty time removals via a custom time duration string. |
+| `/duty admin user:<User>`                                                                       | Lets supervisors and management force a member off duty, void the running shift, add time or void all shifts (management only).                                                          |
 | `/staff-status loa request duration:<Text> reason:<Text>`                                       | Submit a formal request for a Leave of Absence with a specified duration and reasoning.                                                                                                  |
 | `/staff-status loa view [user:<User>]`                                                          | Check your own or another targeted staff member's active Leave of Absence duration and details.                                                                                          |
 | `/staff-status loa list filter:<Text>`                                                          | List filtered LoA tracking status records based on your choice (`Active`, `Expired`, or `All`).                                                                                          |

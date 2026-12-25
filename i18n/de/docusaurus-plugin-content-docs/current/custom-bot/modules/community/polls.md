@@ -24,6 +24,8 @@ Du willst wissen, an welchen Abenden deine Community spielen möchte:
 
 Ohne `duration` bleibt die Umfrage offen, bis du `/poll end` ausführst.
 
+Von der Terminumfrage bis zu Anmeldung und Erinnerung: [Events für deine Community](/de/docs/use-cases/community-events).
+
 ## Wie ändern Mitglieder ihre Stimme? {#change-vote}
 
 Solange die Umfrage läuft, ersetzt eine neue Auswahl im Menü die alte. Ganz zurückziehen lässt sich die Stimme über "Für was habe ich abgestimmt?" und dann "Meine Stimme entfernen".

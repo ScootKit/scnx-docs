@@ -14,6 +14,8 @@ Set weekly messages-goals and voice-activity-goals for your staff-members.
 
 Your support team agreed to be active every week, and you want to see who was without counting messages by hand.
 
+Goals together with shifts and leave: [Run a larger staff team](/docs/use-cases/team-management).
+
 ## Features {#features}
 
 - Set a message goal for your staff members.

@@ -17,6 +17,8 @@ Send a message to a channel when a new item appears in an RSS or Atom feed.
 - Monitor multiple feeds simultaneously, each with its own notification channel and message format.
 - Supports media extraction from feed entries, including images from media:content, media:thumbnail and enclosure elements. If none of these is present, the first image inside the item's HTML content or description is used.
 
+Release and status page feeds are combined in [Announce releases and outages](/docs/use-cases/release-announcements).
+
 ## Setup {#setup}
 
 1. Open the [Feeds configuration](https://scnx.app/glink?page=bot/configuration?file=rss-notifications%7Cfeeds).

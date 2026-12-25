@@ -218,3 +218,5 @@ remove all giveaways, [purge the module database](/docs/custom-bot/additional-fe
 ## Use case {#use-cases}
 
 - [Creator server with live alerts and giveaways](/docs/use-cases/creator-community)
+
+Giveaways as part of a game night or meetup: [Run community events](/docs/use-cases/community-events).

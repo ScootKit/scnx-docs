@@ -214,3 +214,5 @@ Es gibt keine Möglichkeit, ein Gewinnspiel aus der Datenbank zu entfernen (du k
 ## Anwendungsbeispiel {#use-cases}
 
 - [Creator-Server mit Live-Alerts und Gewinnspielen](/de/docs/use-cases/creator-community)
+
+Gewinnspiele als Teil eines Spieleabends oder Treffens: [Events für deine Community](/de/docs/use-cases/community-events).
