@@ -53,15 +53,15 @@ it got changed with the
 
 Each area of the Advanced Logging module logs these events. Changes that are not listed, such as the user limit of a voice channel or whether a role is shown separately, do not create a log entry. Discord's own Audit Log in your server settings has them.
 
-| Area | Log entry for |
-| --- | --- |
-| Messages | Edited text (old and new, with a "Jump to message" button), deleted messages with their attachments, and bulk deletions as one summary |
-| Members | Joins (with the age of the account), leaves (with time on the server and roles), kicks, bans, unbans, nickname changes and timeouts |
-| Roles | Created and deleted roles, changes to name, color, position or permissions, and roles given to or removed from members |
-| Channels | Created and deleted channels, changes to name, type, topic, slowmode or the age restriction, and changed channel permissions |
-| Voice | Members joining, leaving or switching voice channels, optionally server mute and deafen |
-| Server | Changes to server name, icon, banner, invite background, AFK channel and timeout, system messages channel, default notifications and the boost progress bar |
-| Emojis | Created, renamed and deleted emojis |
+| Area     | Log entry for                                                                                                                                               |
+| -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Messages | Edited text (old and new, with a "Jump to message" button), deleted messages with their attachments, and bulk deletions as one summary                      |
+| Members  | Joins (with the age of the account), leaves (with time on the server and roles), kicks, bans, unbans, nickname changes and timeouts                         |
+| Roles    | Created and deleted roles, changes to name, color, position or permissions, and roles given to or removed from members                                      |
+| Channels | Created and deleted channels, changes to name, type, topic, slowmode or the age restriction, and changed channel permissions                                |
+| Voice    | Members joining, leaving or switching voice channels, optionally server mute and deafen                                                                     |
+| Server   | Changes to server name, icon, banner, invite background, AFK channel and timeout, system messages channel, default notifications and the boost progress bar |
+| Emojis   | Created, renamed and deleted emojis                                                                                                                         |
 
 A bulk deletion, for example by a purge command, creates one entry in the channel for message deletions. It shows how many messages were removed, and the author and the start of each message the bot still had.
 

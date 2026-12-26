@@ -27,12 +27,12 @@ Die Anleitung nutzt das Ticket-System. Modmail hat dieselben Einstellungen auf e
 
 Ein Beispiel für ein Team mit fünf Personen:
 
-| Einstellung                                         | Wert        | Wirkung                                             |
-| --------------------------------------------------- | ----------- | --------------------------------------------------- |
-| Maximal beanspruchte Tickets pro Teammitglied       | 3           | Niemand sammelt mehr, als machbar ist               |
-| Mitgliedern ihre Position in der Warteschlange zeigen | An        | Mitglieder sehen ihren Platz                        |
-| Neue Tickets ankündigen                             | An          | Teamrollen des Themas werden im Kanal gepingt       |
-| Rollen, die die Warteschlange überspringen          | Teamleitung | Darf gezielt ein Ticket übernehmen                  |
+| Einstellung                                           | Wert        | Wirkung                                       |
+| ----------------------------------------------------- | ----------- | --------------------------------------------- |
+| Maximal beanspruchte Tickets pro Teammitglied         | 3           | Niemand sammelt mehr, als machbar ist         |
+| Mitgliedern ihre Position in der Warteschlange zeigen | An          | Mitglieder sehen ihren Platz                  |
+| Neue Tickets ankündigen                               | An          | Teamrollen des Themas werden im Kanal gepingt |
+| Rollen, die die Warteschlange überspringen            | Teamleitung | Darf gezielt ein Ticket übernehmen            |
 
 Antworten kann dein Team erst nach dem Übernehmen. Lies vor dem Umstellen die Seite [Ticket-Warteschlange](/de/docs/support-bot/general/ticket-queue), damit niemand überrascht wird.
 
@@ -47,7 +47,7 @@ Aktiviere auf der Seite [Geschätzte Wartezeit](https://scnx.app/de/glink?page=s
 Richte in der [Konfiguration des Ticket-Systems](https://scnx.app/de/glink?page=support-system/ticket-system/configuration) [Ticket-Erinnerungen](/de/docs/support-bot/ticket-system/configuration#ticket-reminders) und das [automatische Schließen](/de/docs/support-bot/ticket-system/configuration#auto-close-tickets) ein. Beispielwerte:
 
 | Feld                                                              | Wert       |
-| -------------------------------------------------- | ---------- |
+| ----------------------------------------------------------------- | ---------- |
 | Letztes Teammitglied Erinnerungszeitraum                          | 12 Stunden |
 | Zeitraum vor Erinnerung aufgrund eines nicht zugewiesenen Tickets | 4 Stunden  |
 | Benachrichtigungs-Zeitraum                                        | 48 Stunden |

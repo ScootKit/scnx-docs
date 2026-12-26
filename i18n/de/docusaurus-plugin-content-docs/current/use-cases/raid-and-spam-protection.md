@@ -26,10 +26,10 @@ Aktiviere [Moderation & Sicherheit](https://scnx.app/de/glink?page=bot/modules?q
 
 In der Modul-Konfiguration:
 
-| Feld                          | Startwert                                           |
-| ----------------------------- | --------------------------------------------------- |
-| Aktion bei Scam-Link          | mute. Voreingestellt ist "none"                     |
-| Level der Scam-Link-Erkennung | confirmed                                           |
+| Feld                          | Startwert                                                            |
+| ----------------------------- | -------------------------------------------------------------------- |
+| Aktion bei Scam-Link          | mute. Voreingestellt ist "none"                                      |
+| Level der Scam-Link-Erkennung | confirmed                                                            |
 | Aktion bei Invite             | mute ist voreingestellt. delete löscht nur, none erlaubt Einladungen |
 
 ### 3. Spam {#spam}
@@ -44,12 +44,12 @@ Lege `#nicht-schreiben` an, für alle sichtbar und beschreibbar. Trage ihn unter
 
 Beide Systeme sind von Anfang an aktiv und streng eingestellt. Passe sie an:
 
-| System         | Feld                       | Voreinstellung | Startwert für offene Community |
-| -------------- | -------------------------- | -------------- | ------------------------------ |
-| Join Gate      | Minimales Accountalter     | 3 Tage         | 3 Tage                         |
-| Join Gate      | Profilbild verlangen       | An             | Aus                            |
-| Anti-Join-Raid | Maximale Beitrittsanzahl   | 3              | 10                             |
-| Anti-Join-Raid | Zeitfenster (in Minuten)   | 5              | 1                              |
+| System         | Feld                     | Voreinstellung | Startwert für offene Community |
+| -------------- | ------------------------ | -------------- | ------------------------------ |
+| Join Gate      | Minimales Accountalter   | 3 Tage         | 3 Tage                         |
+| Join Gate      | Profilbild verlangen     | An             | Aus                            |
+| Anti-Join-Raid | Maximale Beitrittsanzahl | 3              | 10                             |
+| Anti-Join-Raid | Zeitfenster (in Minuten) | 5              | 1                              |
 
 Beide nutzen die Aktion Quarantäne. Ohne gesetzte **Quarantäne-Rolle** schlägt sie fehl. Vor einem angekündigten Event mit vielen Beitritten erhöhst du das Raid-Limit. Soll jede neue Person geprüft werden, ergänze die [Verifikation](/de/docs/use-cases/member-onboarding).
 

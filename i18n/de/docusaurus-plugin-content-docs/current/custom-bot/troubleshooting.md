@@ -36,14 +36,14 @@ Du willst Bescheid bekommen, wenn dein Bot ausfällt? Richte [Benachrichtigungen
 <details>
   <summary>Eine Warnbox sagt, dass der Bot nicht starten kann oder nicht funktioniert</summary>
 
-| Meldung | Das hilft |
-| --- | --- |
-| "Dein Bot läuft, ist aber noch nicht auf deinem Server" | Lade den Bot über den Einladen-Button ein und wähle deinen Server. |
-| "Dein Bot kann sich nicht bei Discord anmelden" oder "Discord hat deinen Bot-Token abgelehnt" | Der gespeicherte Token ist falsch oder wurde zurückgesetzt. Setze den Token im [Discord Developer Portal](https://discord.com/developers/applications) unter "Bot" zurück, trage ihn mit "Bot-Token ändern" ein und starte den Bot. Siehe [Bot-Token ändern](/docs/scnx/guilds/bots#change-token). |
-| "Discord hat den Start deines Bots abgelehnt", oder im Log "intents were not enabled correctly" | SCNX schaltet die privilegierten Intents bei der Einrichtung ein, einer wurde also später ausgeschaltet. Aktiviere im Developer Portal unter "Bot" wieder "Presence Intent", "Server Members Intent" und "Message Content Intent", speichere und starte den Bot. |
-| "Dein Bot wurde von deinem Server entfernt" | Lade den Bot wieder ein und starte ihn. |
-| "SCNX akzeptiert deinen Bot nicht mehr" | Klicke auf "Zugriffstoken neu abgleichen und starten". Stoppt er sofort wieder, [melde dich beim Support](https://scnx.app/help). |
-| "Die Konfiguration deines Bots ist ungültig" | Öffne die Seite "Probleme", korrigiere die genannte Einstellung und starte den Bot. |
+| Meldung                                                                                         | Das hilft                                                                                                                                                                                                                                                                                          |
+| ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| "Dein Bot läuft, ist aber noch nicht auf deinem Server"                                         | Lade den Bot über den Einladen-Button ein und wähle deinen Server.                                                                                                                                                                                                                                 |
+| "Dein Bot kann sich nicht bei Discord anmelden" oder "Discord hat deinen Bot-Token abgelehnt"   | Der gespeicherte Token ist falsch oder wurde zurückgesetzt. Setze den Token im [Discord Developer Portal](https://discord.com/developers/applications) unter "Bot" zurück, trage ihn mit "Bot-Token ändern" ein und starte den Bot. Siehe [Bot-Token ändern](/docs/scnx/guilds/bots#change-token). |
+| "Discord hat den Start deines Bots abgelehnt", oder im Log "intents were not enabled correctly" | SCNX schaltet die privilegierten Intents bei der Einrichtung ein, einer wurde also später ausgeschaltet. Aktiviere im Developer Portal unter "Bot" wieder "Presence Intent", "Server Members Intent" und "Message Content Intent", speichere und starte den Bot.                                   |
+| "Dein Bot wurde von deinem Server entfernt"                                                     | Lade den Bot wieder ein und starte ihn.                                                                                                                                                                                                                                                            |
+| "SCNX akzeptiert deinen Bot nicht mehr"                                                         | Klicke auf "Zugriffstoken neu abgleichen und starten". Stoppt er sofort wieder, [melde dich beim Support](https://scnx.app/help).                                                                                                                                                                  |
+| "Die Konfiguration deines Bots ist ungültig"                                                    | Öffne die Seite "Probleme", korrigiere die genannte Einstellung und starte den Bot.                                                                                                                                                                                                                |
 
 </details>
 
@@ -67,14 +67,14 @@ Meldet Discord etwas mit "Code Grant", oder sagt das Dashboard, dass dein Bot ni
 
 Die Meldungen erscheinen in der Sprache deines Bots. Hier auf Englisch:
 
-| Der Bot schreibt | Das bedeutet es |
-| --- | --- |
-| "The bot is currently starting up. Please try again in a few minutes." | Der Bot startet noch. Versuch es gleich nochmal. |
-| "Not enough permissions" | Der Befehl ist nur für Server-Eigentümer und Trusted Admins, zum Beispiel `/reload`. |
-| "This command is currently disabled by the server configuration." | Der Befehl ist in deinen Einstellungen ausgeschaltet. |
-| "Command not found"                            | Der Befehl gehört zu einem ausgeschalteten Modul oder einem gelöschten eigenen Befehl. Prüfe die [Module](https://scnx.app/de/glink?page=bot/modules), speichere und starte deine Discord-App neu. |
-| "You can't use this here - you don't have permission to send messages in this channel." | Nutze den Befehl in einem Kanal, in dem du schreiben darfst. |
-| "Command execution failed" | Prüfe die Seite "Probleme" und das "Fehler-Log". Kommst du nicht weiter, schick dem [Support](https://scnx.app/help) einen Screenshot der Meldung. |
+| Der Bot schreibt                                                                        | Das bedeutet es                                                                                                                                                                                    |
+| --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| "The bot is currently starting up. Please try again in a few minutes."                  | Der Bot startet noch. Versuch es gleich nochmal.                                                                                                                                                   |
+| "Not enough permissions"                                                                | Der Befehl ist nur für Server-Eigentümer und Trusted Admins, zum Beispiel `/reload`.                                                                                                               |
+| "This command is currently disabled by the server configuration."                       | Der Befehl ist in deinen Einstellungen ausgeschaltet.                                                                                                                                              |
+| "Command not found"                                                                     | Der Befehl gehört zu einem ausgeschalteten Modul oder einem gelöschten eigenen Befehl. Prüfe die [Module](https://scnx.app/de/glink?page=bot/modules), speichere und starte deine Discord-App neu. |
+| "You can't use this here - you don't have permission to send messages in this channel." | Nutze den Befehl in einem Kanal, in dem du schreiben darfst.                                                                                                                                       |
+| "Command execution failed"                                                              | Prüfe die Seite "Probleme" und das "Fehler-Log". Kommst du nicht weiter, schick dem [Support](https://scnx.app/help) einen Screenshot der Meldung.                                                 |
 
 </details>
 

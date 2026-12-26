@@ -23,13 +23,13 @@ Module aktivierst du unter [Module](https://scnx.app/de/glink?page=bot/modules),
 1. Lege einen Forumkanal `#bugreports` an, mit den Tags "Behoben", "Bestätigt" und "Duplikat".
 2. Aktiviere das Modul [Forum-Support](/de/docs/custom-bot/modules/support/forum-support) und trage den Kanal unter **Forumkanäle** ein.
 
-| Feld                            | Beispielwert                                                                  |
-| ------------------------------- | ----------------------------------------------------------------------------- |
-| Nachricht bei Posterstellung    | "Danke %userMention%. Bitte ergänze: Plattform, Spielversion, Schritte zum Nachstellen, Screenshot oder Video." |
-| Schließen-Knopf hinzufügen?     | An                                                                            |
-| Team-Rollen                     | Entwicklung, Community-Management                                             |
-| Tag beim Schließen hinzufügen?  | An                                                                            |
-| Geschlossen-Tag                 | Behoben                                                                       |
+| Feld                           | Beispielwert                                                                                                    |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| Nachricht bei Posterstellung   | "Danke %userMention%. Bitte ergänze: Plattform, Spielversion, Schritte zum Nachstellen, Screenshot oder Video." |
+| Schließen-Knopf hinzufügen?    | An                                                                                                              |
+| Team-Rollen                    | Entwicklung, Community-Management                                                                               |
+| Tag beim Schließen hinzufügen? | An                                                                                                              |
+| Geschlossen-Tag                | Behoben                                                                                                         |
 
 Der Bot postet deine Nachricht als erste Antwort und pinnt sie an. Dein Team schließt Beiträge über den Button oder über **Apps > Close Thread**.
 
@@ -52,13 +52,13 @@ Der Bot braucht **Rollen verwalten**, und seine Rolle muss über diesen Rollen s
 
 Aktiviere [Bewerbungen](/de/docs/custom-bot/modules/support/applications) und lege eine Kategorie an:
 
-| Feld                          | Beispielwert                                                    |
-| ----------------------------- | --------------------------------------------------------------- |
-| Bewerbungs-Kategorie-Name     | Playtest                                                        |
-| Benachrichtigungs-Kanal       | #playtest-bewerbungen                                           |
-| Discord-Formular statt PN-Chat verwenden | An                                                              |
-| Bewerbungsformular            | Plattform, Stunden pro Woche, Hardware, bisherige Tests         |
-| Rollen                        | Playtester                                                      |
+| Feld                                     | Beispielwert                                            |
+| ---------------------------------------- | ------------------------------------------------------- |
+| Bewerbungs-Kategorie-Name                | Playtest                                                |
+| Benachrichtigungs-Kanal                  | #playtest-bewerbungen                                   |
+| Discord-Formular statt PN-Chat verwenden | An                                                      |
+| Bewerbungsformular                       | Plattform, Stunden pro Woche, Hardware, bisherige Tests |
+| Rollen                                   | Playtester                                              |
 
 Mit einem [Bewerbungs-Panel](/de/docs/custom-bot/modules/support/applications#configuration-panels) in `#playtest` bewerben sich Spieler per Klick. Nach **Annehmen** durch dein Team gibt es die Rolle. Lege einen privaten Kanal an, den nur diese Rolle sieht.
 

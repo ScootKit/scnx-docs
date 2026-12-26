@@ -1,7 +1,7 @@
 ---
 title: "Minecraft-Serverstatus in Discord anzeigen"
 sidebar_label: "Minecraft-Serverstatus"
-description: "Bot für deinen Minecraft-Serverstatus in Discord: Spielerzahl als Kanalname, Statusnachricht für Java und Bedrock, Hilfe bei \"offline\"."
+description: 'Bot für deinen Minecraft-Serverstatus in Discord: Spielerzahl als Kanalname, Statusnachricht für Java und Bedrock, Hilfe bei "offline".'
 ---
 
 # Minecraft-Serverstatus
@@ -32,13 +32,13 @@ Das ist kein Online-Servercheck: Auf dieser Seite kannst du keine Adresse testen
 
 ## Beispiel: Spielerzahl als Kanal und Statusnachricht {#example}
 
-| Einstellung | Wert |
-| --- | --- |
-| Server-Adresse | `play.example.com` |
+| Einstellung                            | Wert                                                 |
+| -------------------------------------- | ---------------------------------------------------- |
+| Server-Adresse                         | `play.example.com`                                   |
 | Status im Namen eines Kanals anzeigen? | an, mit einem gesperrten Sprachkanal als Statuskanal |
-| Online-Status | `🟢 %onlinePlayers%/%availableSlots% online` |
-| Offline-Status | `🔴 Server offline` |
-| Status in einer Nachricht anzeigen? | an, mit #server-status als Kanal |
+| Online-Status                          | `🟢 %onlinePlayers%/%availableSlots% online`         |
+| Offline-Status                         | `🔴 Server offline`                                  |
+| Status in einer Nachricht anzeigen?    | an, mit #server-status als Kanal                     |
 
 Der Sprachkanal heißt dann zum Beispiel "🟢 12/100 online". `%availableSlots%` ist die maximale Spielerzahl deines Servers, nicht die Zahl der freien Plätze. Die Statusnachricht kann zusätzlich MOTD (`%motd%`), Version (`%version%`) und Adresse (`%hostname%`) zeigen.
 

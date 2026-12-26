@@ -44,7 +44,7 @@ Nicht zugestellt wird eine Erinnerung, wenn die Person den Server verlassen hat 
 | Befehl                                            | Beschreibung                                                                                                                                                                                                                                                                         |
 | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `/remind-me in:<Text> what:<Text> [dm:<Boolean>]` | Erstelle eine Erinnerung. Der Parameter `in` akzeptiert ein [Zeitformat](/de/docs/custom-bot/additional-features/#durations) (z. B. „2h", „30m", „1d"). Der Parameter `what` ist die Erinnerungsnachricht. Setze `dm` auf `true`, um die Erinnerung per Direktnachricht zu erhalten. |
-| `Create Reminder` (Nachrichten-Kontextmenü)       | Erinnert dich an eine Nachricht. Ein Formular fragt, wann du erinnert werden möchtest. Die Erinnerung kommt im selben Kanal und enthält einen Link zur Nachricht.                                                                    |
+| `Create Reminder` (Nachrichten-Kontextmenü)       | Erinnert dich an eine Nachricht. Ein Formular fragt, wann du erinnert werden möchtest. Die Erinnerung kommt im selben Kanal und enthält einen Link zur Nachricht.                                                                                                                    |
 
 Kontextmenü-Befehle sind standardmäßig ausgeschaltet. Siehe [Kontextmenü-Befehle einrichten](/de/docs/custom-bot/commands#context-menus), um sie zu aktivieren.
 
@@ -52,8 +52,8 @@ Kontextmenü-Befehle sind standardmäßig ausgeschaltet. Siehe [Kontextmenü-Bef
 
 In dieser Konfigurationsdatei kannst du das Modul konfigurieren. Öffne sie in deinem [Dashboard](https://scnx.app/de/glink?page=bot/configuration?file=reminders%7Cconfig).
 
-| Feld                  | Beschreibung                                                                                                                                                                                                         |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Feld                  | Beschreibung                                                                                                                                                 |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Erinnerungs-Nachricht | Die Benachrichtigung, die zur Erinnerung gesendet wird. Verfügbare Parameter: `%mention%`, `%message%` (Erinnerungstext), `%userTag%` und `%userAvatarURL%`. |
 
 ## Fehlerbehebung {#troubleshooting}

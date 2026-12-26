@@ -22,13 +22,13 @@ The bot shows the status of your server. It does not run commands on it: your te
 
 Enable [Minecraft Server Status](https://scnx.app/glink?page=bot/modules?query=minecraft) and add your server:
 
-| Field                        | Example value                                     |
-| ---------------------------- | ------------------------------------------------- |
-| Server Address               | `play.example.com`, Bedrock with port `:19133`    |
-| Bedrock server?              | Off for Java                                      |
-| Enable status as channel name? | On, with a locked voice channel                 |
-| Online status                | `Players: %onlinePlayers% / %availableSlots%`     |
-| Enable status as a message?  | On, in `#status`                                  |
+| Field                          | Example value                                  |
+| ------------------------------ | ---------------------------------------------- |
+| Server Address                 | `play.example.com`, Bedrock with port `:19133` |
+| Bedrock server?                | Off for Java                                   |
+| Enable status as channel name? | On, with a locked voice channel                |
+| Online status                  | `Players: %onlinePlayers% / %availableSlots%`  |
+| Enable status as a message?    | On, in `#status`                               |
 
 The status is checked every 10 minutes. A server is shown as offline only after two checks, so this is not an alarm for your own monitoring.
 
@@ -36,13 +36,13 @@ The status is checked every 10 minutes. A server is shown as offline only after 
 
 Enable [Applications](/docs/custom-bot/modules/support/applications) and create a category:
 
-| Field                     | Example value                                         |
-| ------------------------- | ----------------------------------------------------- |
-| Application Category Name | Whitelist                                             |
-| Notification Channel      | #whitelist-review                                     |
-| Use a Discord form instead of DM chat | On                                                    |
-| Application form          | Minecraft name, age group, how you found us, the rule you find most important |
-| Roles                     | Whitelisted                                           |
+| Field                                 | Example value                                                                 |
+| ------------------------------------- | ----------------------------------------------------------------------------- |
+| Application Category Name             | Whitelist                                                                     |
+| Notification Channel                  | #whitelist-review                                                             |
+| Use a Discord form instead of DM chat | On                                                                            |
+| Application form                      | Minecraft name, age group, how you found us, the rule you find most important |
+| Roles                                 | Whitelisted                                                                   |
 
 Add a panel in `#whitelist`. In **Approved-Message**, say when the player is added. Approve an application only after your team ran `/whitelist add <name>` in the console.
 

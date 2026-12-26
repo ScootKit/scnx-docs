@@ -31,12 +31,12 @@ Wenn Quizze in der [Quiz-Liste](#config-quiz) erstellt wurden, kann jeder Nutzer
 
 <SlashCommandExplanation />
 
-| Befehl                                                                                                                     | Beschreibung                                                                                 |
-| -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Befehl                                                                                                                                              | Beschreibung                                                                                 |
+| --------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | `/quiz create <Beschreibung> <Kanal> <Quiz-Dauer> <Option 1> <Option 2> [<Kann Stimme geändert werden?> <Bild-URL> <Überschrift> <Option 3 bis 9>]` | Erstellt ein öffentliches Quiz mit der angegebenen Beschreibung/Frage im ausgewählten Kanal. |
 | `/quiz create-bool <Beschreibung> <Kanal> [<Kann Stimme geändert werden?> <Quiz-Dauer> <Bild-URL> <Überschrift>]`                                   | Erstellt ein öffentliches Ja/Nein-Quiz mit der angegebenen Beschreibung/Frage im Kanal.      |
-| `/quiz play`                                                                                                               | Spiele ein privates Quiz, das in der Konfiguration des eigenen Bots eingerichtet ist.        |
-| `/quiz leaderboard`                                                                                                        | Zeigt die Bestenliste mit den Gesamt- und Tagespunkten der besten Nutzer an.                 |
+| `/quiz play`                                                                                                                                        | Spiele ein privates Quiz, das in der Konfiguration des eigenen Bots eingerichtet ist.        |
+| `/quiz leaderboard`                                                                                                                                 | Zeigt die Bestenliste mit den Gesamt- und Tagespunkten der besten Nutzer an.                 |
 
 ## Konfiguration {#configuration}
 
@@ -79,14 +79,14 @@ Unter [Quiz berbeiten](https://scnx.app/de/glink?page=bot/configuration?file=qui
 
 Jede Quizfrage hat folgende Felder:
 
-| Feld                  | Beschreibung                                                                                                                                                                                    |
-| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Frage oder Behauptung | Titel des Quiz, sollte eine Frage sein, z.B. „Was ist dein Lieblingsspiel?".                                                                                                                    |
-| Zeitlimit             | Zeit, nach der eine Antwort ungültig ist. Standardwert ist eine Minute.                                                                                                                         |
-| Richtige Antworten    | Liste aller korrekten Antworten. Diese werden mit den falschen Antworten gemischt. Beispiel: „Minecraft".                                                                                       |
-| Falsche Antworten     | Das Gegenteil der richtigen Antworten – bei Auswahl verliert der Nutzer. Beispiel: „Fortnite".                                                                                                  |
+| Feld                   | Beschreibung                                                                                                                                                                                    |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Frage oder Behauptung  | Titel des Quiz, sollte eine Frage sein, z.B. „Was ist dein Lieblingsspiel?".                                                                                                                    |
+| Zeitlimit              | Zeit, nach der eine Antwort ungültig ist. Standardwert ist eine Minute.                                                                                                                         |
+| Richtige Antworten     | Liste aller korrekten Antworten. Diese werden mit den falschen Antworten gemischt. Beispiel: „Minecraft".                                                                                       |
+| Falsche Antworten      | Das Gegenteil der richtigen Antworten – bei Auswahl verliert der Nutzer. Beispiel: „Fortnite".                                                                                                  |
 | Überschrift (optional) | Optionaler Embed-Titel, der über der Frage angezeigt wird. Leer lassen, um den in den [Nachrichten](#config-strings) konfigurierten Standard-Quiz-Titel zu verwenden.                           |
-| Bild (optional)       | Optionales Bild, das über den Antwortmöglichkeiten angezeigt wird (z. B. Filmszene, Flagge, visueller Hinweis). Über den Bild-Picker des Dashboards hochladen oder eine `http(s)`-URL einfügen. |
+| Bild (optional)        | Optionales Bild, das über den Antwortmöglichkeiten angezeigt wird (z. B. Filmszene, Flagge, visueller Hinweis). Über den Bild-Picker des Dashboards hochladen oder eine `http(s)`-URL einfügen. |
 
 ## Fehlerbehebung {#troubleshooting}
 

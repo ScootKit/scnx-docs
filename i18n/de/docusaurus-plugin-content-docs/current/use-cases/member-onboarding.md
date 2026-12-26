@@ -40,14 +40,14 @@ Passe **Minimales Accountalter**, **Profilbild verlangen** und die **Maximale Be
 
 Öffne die **Verifikation-Konfiguration**:
 
-| Feld                                        | Beispielwert                         |
-| ------------------------------------------- | ------------------------------------ |
-| Aktiviert?                                  | An                                   |
-| Rolle für Nutzer mit bestandener Verifikation | Mitglied                           |
-| Art der Verifikation                        | Button-Klick oder Bild-Captcha       |
-| Verifizierungs-Kanal                        | #verifizieren                        |
-| Verifizierungs-Log-Kanal                    | #mod-log                             |
-| Aktion bei Fehlschlagen der Verifikation    | Kick                                 |
+| Feld                                          | Beispielwert                   |
+| --------------------------------------------- | ------------------------------ |
+| Aktiviert?                                    | An                             |
+| Rolle für Nutzer mit bestandener Verifikation | Mitglied                       |
+| Art der Verifikation                          | Button-Klick oder Bild-Captcha |
+| Verifizierungs-Kanal                          | #verifizieren                  |
+| Verifizierungs-Log-Kanal                      | #mod-log                       |
+| Aktion bei Fehlschlagen der Verifikation      | Kick                           |
 
 Nimm für `#verifizieren` einen leeren Kanal. Nach dem Neuladen postet und pinnt der Bot dort eine Nachricht mit dem Button **Verifiziere mich**. Der Button-Modus verlangt nur einen Klick, ein Bild-Captcha hält einfache automatisierte Accounts ab, bei der manuellen Prüfung entscheidet dein Team.
 

@@ -23,11 +23,11 @@ Wie du neue Leute suchst, steht unter [Team-Bewerbungen](/de/docs/use-cases/staf
 
 Drei Einstellungen sind voneinander unabhängig. Eine neue Teamleitung braucht oft alle:
 
-| Was die Person tun soll                          | Wo du es einstellst                                                                              |
-| ------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
-| Mitglieder verwarnen, stummschalten, bannen      | [Moderationslevel](/de/docs/custom-bot/modules/moderation#configuration-modlevels)               |
-| Abwesenheiten genehmigen, Verstöße erfassen      | **Aufsichtsrollen** im Staff-Management-System                                                   |
-| Bot-Einstellungen im SCNX-Dashboard ändern       | [Trusted Admins](/de/docs/scnx/guilds/trusted-admins#permissions)                                |
+| Was die Person tun soll                     | Wo du es einstellst                                                                |
+| ------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Mitglieder verwarnen, stummschalten, bannen | [Moderationslevel](/de/docs/custom-bot/modules/moderation#configuration-modlevels) |
+| Abwesenheiten genehmigen, Verstöße erfassen | **Aufsichtsrollen** im Staff-Management-System                                     |
+| Bot-Einstellungen im SCNX-Dashboard ändern  | [Trusted Admins](/de/docs/scnx/guilds/trusted-admins#permissions)                  |
 
 ## So richtest du es ein {#setup}
 
@@ -35,12 +35,12 @@ Drei Einstellungen sind voneinander unabhängig. Eine neue Teamleitung braucht o
 
 Aktiviere das [Staff-Management-System](https://scnx.app/de/glink?page=bot/modules?query=staff-management-system) und öffne die **Allgemeine Konfiguration**:
 
-| Feld                          | Beispielwert     |
-| ----------------------------- | ---------------- |
-| Team-Rollen                   | Team             |
-| Aufsichtsrollen               | Teamleitung      |
-| Management-Rollen             | Management       |
-| Allgemeiner Protokoll-Kanal   | #team-protokoll  |
+| Feld                        | Beispielwert    |
+| --------------------------- | --------------- |
+| Team-Rollen                 | Team            |
+| Aufsichtsrollen             | Teamleitung     |
+| Management-Rollen           | Management      |
+| Allgemeiner Protokoll-Kanal | #team-protokoll |
 
 Mitglieder mit **Administrator** zählen zu allen drei Stufen. Öffne danach in Discord **Servereinstellungen > Integrationen > dein Bot**. Gib `/duty`, `/staff-status` und `/staff-management` dort nur für deine drei Teamrollen frei.
 
@@ -50,14 +50,14 @@ Mehrere Teile des Moduls sind sofort aktiv, sobald du es einschaltest, darunter 
 
 In der Datei **Schichtverwaltung**:
 
-| Feld                         | Beispielwert                    | Wirkung                                             |
-| ---------------------------- | ------------------------------- | --------------------------------------------------- |
-| Schichten aktivieren         | An                              | Schaltet `/duty` frei                               |
-| Im-Dienst-Rolle              | Im Dienst                       | Alle sehen, wer erreichbar ist                      |
-| Dienstarten                  | Moderation, Events              | Zeit wird je Art erfasst                            |
-| Kontingentsystem aktivieren  | An                              | Zeigt, ob das Ziel erreicht wurde                   |
-| Kontingent-Zeitraum          | Wöchentlich                     |                                                     |
-| Rollenquoten                 | Team: 3 Stunden, Teamleitung: 2 | Es zählt die höchste eingetragene Rolle der Person  |
+| Feld                        | Beispielwert                    | Wirkung                                            |
+| --------------------------- | ------------------------------- | -------------------------------------------------- |
+| Schichten aktivieren        | An                              | Schaltet `/duty` frei                              |
+| Im-Dienst-Rolle             | Im Dienst                       | Alle sehen, wer erreichbar ist                     |
+| Dienstarten                 | Moderation, Events              | Zeit wird je Art erfasst                           |
+| Kontingentsystem aktivieren | An                              | Zeigt, ob das Ziel erreicht wurde                  |
+| Kontingent-Zeitraum         | Wöchentlich                     |                                                    |
+| Rollenquoten                | Team: 3 Stunden, Teamleitung: 2 | Es zählt die höchste eingetragene Rolle der Person |
 
 Lass **Minimale Schichtdauer (Minuten)** am Anfang auf `0`. Kürzere Schichten als dieser Wert werden endgültig gelöscht.
 
@@ -67,12 +67,12 @@ Ein Teammitglied führt `/duty manage` aus, startet die Schicht, pausiert bei Be
 
 Öffne die Datei **LoA & RA Status**. LoA steht für Abwesenheit (Leave of Absence), RA für reduzierte Aktivität. Beides ist aus, bis du **Statussystem aktivieren** einschaltest.
 
-| Feld                          | Beispielwert    |
-| ----------------------------- | --------------- |
-| LoA-Rolle                     | Abwesend        |
-| Maximale LoA-Dauer (Tage)     | 60              |
-| Genehmigung für LoA erforderlich? | An          |
-| Status-Anfrage-Kanal          | #abwesenheiten  |
+| Feld                              | Beispielwert   |
+| --------------------------------- | -------------- |
+| LoA-Rolle                         | Abwesend       |
+| Maximale LoA-Dauer (Tage)         | 60             |
+| Genehmigung für LoA erforderlich? | An             |
+| Status-Anfrage-Kanal              | #abwesenheiten |
 
 Wenn du eine Genehmigung verlangst, setze unbedingt den **Status-Anfrage-Kanal**. Dort landen die Anträge mit Buttons zum Genehmigen und Ablehnen. Beantragt wird so: `/staff-status loa request duration:2w reason:Prüfungen`.
 

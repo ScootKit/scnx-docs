@@ -4667,7 +4667,7 @@ Reads the short profile card GitHub shows when you hover over a user.
 
 ### Get a user installation for the authenticated app {#github-apps-get-user-installation}
 
-Enables an authenticated GitHub App to find the user’s installation information. You must use a JWT to access this endpoint.
+Enables an authenticated GitHub App to find the user's installation information. You must use a JWT to access this endpoint.
 
 ### List public keys for a user {#github-users-list-public-keys-for-user}
 

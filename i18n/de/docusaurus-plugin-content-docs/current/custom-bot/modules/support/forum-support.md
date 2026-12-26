@@ -1,7 +1,7 @@
 ---
 title: "Discord-Forum-Bot: Gelöst-Knopf und Tags"
 sidebar_label: "Forum-Support"
-description: "Bot für Discord-Forumkanäle: erste Nachricht in jedem neuen Beitrag, Knopf für \"gelöst\", Gelöst-Tags, Sperren des Beitrags und Prioritätsrollen."
+description: 'Bot für Discord-Forumkanäle: erste Nachricht in jedem neuen Beitrag, Knopf für "gelöst", Gelöst-Tags, Sperren des Beitrags und Prioritätsrollen.'
 ---
 
 # Forum-Support

@@ -49,11 +49,11 @@ Postet ein Konto zwischen zwei Prüfungen mehrmals, wird nur der neueste Beitrag
 
 ### Nachrichten-Parameter {#parameters}
 
-| Parameter | Wird ersetzt durch |
-| --- | --- |
+| Parameter    | Wird ersetzt durch      |
+| ------------ | ----------------------- |
 | `%userName%` | Name des Threads-Kontos |
-| `%preview%` | Vorschau des Beitrags |
-| `%url%` | Link zum Beitrag |
+| `%preview%`  | Vorschau des Beitrags   |
+| `%url%`      | Link zum Beitrag        |
 
 ## Fehlerbehebung {#troubleshooting}
 

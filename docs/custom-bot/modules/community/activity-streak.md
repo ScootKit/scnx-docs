@@ -14,16 +14,16 @@ An activity streak counts how many days, weeks or months in a row a member has w
 
 Streaks give members a reason to come back every day, for example in a study or language server where you want people to check in daily. A setup that works well for that:
 
-| Setting | Value | Effect |
-| --- | --- | --- |
-| Streak Period | daily | One message per day keeps the streak alive. |
-| Streak reward roles | `7` → @Regular, `30` → @Dedicated, `100` → @Legend | Members get a role after 7, 30 and 100 days in a row. |
-| Only keep highest streak role | on | A member with 30 days has @Dedicated, not also @Regular. |
-| Remove streak roles when a streak is lost? | off | Earned roles stay after a break. |
-| Show streak in nickname? | on | The current count is visible next to the name. |
-| Enable streak restore? | on | A member who missed a day can get the streak back once. |
-| Restore time limit (days) | `3` | Restoring only works within 3 days of the loss. |
-| Live leaderboard enabled? | on, "Leaderboard channel" #streaks | Everyone sees who is in the lead. |
+| Setting                                    | Value                                              | Effect                                                   |
+| ------------------------------------------ | -------------------------------------------------- | -------------------------------------------------------- |
+| Streak Period                              | daily                                              | One message per day keeps the streak alive.              |
+| Streak reward roles                        | `7` → @Regular, `30` → @Dedicated, `100` → @Legend | Members get a role after 7, 30 and 100 days in a row.    |
+| Only keep highest streak role              | on                                                 | A member with 30 days has @Dedicated, not also @Regular. |
+| Remove streak roles when a streak is lost? | off                                                | Earned roles stay after a break.                         |
+| Show streak in nickname?                   | on                                                 | The current count is visible next to the name.           |
+| Enable streak restore?                     | on                                                 | A member who missed a day can get the streak back once.  |
+| Restore time limit (days)                  | `3`                                                | Restoring only works within 3 days of the loss.          |
+| Live leaderboard enabled?                  | on, "Leaderboard channel" #streaks                 | Everyone sees who is in the lead.                        |
 
 With these settings, a member who writes on Monday, Tuesday and Wednesday has a streak of 3. If they write nothing on Thursday, the streak ends. They can run `/streak restore` within 3 days to get the 3 days back.
 
@@ -127,12 +127,12 @@ In this configuration file, you can configure the module. Open it in your [dashb
 | Streak Period                              | How often users must be active to maintain their streak: daily, weekly, or monthly.                                                                                                               |
 | Active streak emoji                        | Emoji shown for active streaks. Supports Unicode emojis and custom server emojis (e.g. `<:name:123456789012345678>`).                                                                             |
 | Broken streak emoji                        | Emoji shown when a user has no active streak. Supports Unicode emojis and custom server emojis (e.g. `<:name:123456789012345678>`).                                                               |
-| Emoji in nicknames | Emoji shown next to the streak count in nicknames. Unicode emojis only. |
-| Staff-managed streaks? | If enabled, streaks are managed manually by staff instead of being tracked automatically from messages.                                                                                           |
-| Staff roles (for staff-managed mode) | Roles that are allowed to manage streaks using the add and reset commands. Only applies when staff-managed mode is enabled.                                                                       |
-| Show streak in nickname? | If enabled, the bot appends the user's current streak count to their nickname.                                                                                                                    |
+| Emoji in nicknames                         | Emoji shown next to the streak count in nicknames. Unicode emojis only.                                                                                                                           |
+| Staff-managed streaks?                     | If enabled, streaks are managed manually by staff instead of being tracked automatically from messages.                                                                                           |
+| Staff roles (for staff-managed mode)       | Roles that are allowed to manage streaks using the add and reset commands. Only applies when staff-managed mode is enabled.                                                                       |
+| Show streak in nickname?                   | If enabled, the bot appends the user's current streak count to their nickname.                                                                                                                    |
 | Allow users to hide streak from nickname?  | If enabled, users can use `/streak hide` to toggle whether their streak is shown in their nickname. Only available when "Show streak in nickname" is enabled.                                     |
-| Streak reward roles | Role rewards for reaching specific streak milestones. The key is the streak count and the value is the role to assign.                                                                            |
+| Streak reward roles                        | Role rewards for reaching specific streak milestones. The key is the streak count and the value is the role to assign.                                                                            |
 | Only keep highest streak role              | If enabled, lower streak roles are automatically removed when a user reaches a higher streak threshold, so each user only keeps the role for their current tier. If disabled, streak roles stack. |
 | Remove streak roles when a streak is lost? | If enabled, streak reward roles are removed when a member loses their streak or their streak drops below a role's threshold. If disabled (default), earned reward roles are kept.                 |
 | Streak View Message                        | Customize the embed displayed when viewing a streak.                                                                                                                                              |
@@ -197,13 +197,13 @@ If "Enable streak restore?" is on, members can get a lapsed streak back with `/s
 
 ## Why does /streak restore not work? {#restore-errors}
 
-| The bot answers | Cause | What to do |
-| --- | --- | --- |
-| There is no previous streak to restore. | Nothing was lost, or staff used `/streak reset`, which also deletes the saved streak. | Nothing to restore. |
-| This streak has already been restored. You can only restore once per loss. | The last loss was restored before. | The next loss can be restored again. |
-| This streak can no longer be restored. Restores are only allowed within %d days of losing the streak. | The "Restore time limit (days)" has passed (`%d` is your number of days). | Raise the limit or set it to `0`. |
-| You do not have permission to restore streaks. | "Roles allowed to restore streaks" is set and the member has none of them. | Add the role or leave the field empty. |
-| You do not have permission to manage streaks. | Staff-managed mode is on, so only the staff roles can restore. | Ask a staff member to run `/streak restore` with the member as `user`. |
+| The bot answers                                                                                       | Cause                                                                                 | What to do                                                             |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| There is no previous streak to restore.                                                               | Nothing was lost, or staff used `/streak reset`, which also deletes the saved streak. | Nothing to restore.                                                    |
+| This streak has already been restored. You can only restore once per loss.                            | The last loss was restored before.                                                    | The next loss can be restored again.                                   |
+| This streak can no longer be restored. Restores are only allowed within %d days of losing the streak. | The "Restore time limit (days)" has passed (`%d` is your number of days).             | Raise the limit or set it to `0`.                                      |
+| You do not have permission to restore streaks.                                                        | "Roles allowed to restore streaks" is set and the member has none of them.            | Add the role or leave the field empty.                                 |
+| You do not have permission to manage streaks.                                                         | Staff-managed mode is on, so only the staff roles can restore.                        | Ask a staff member to run `/streak restore` with the member as `user`. |
 
 ## Stored data {#data-usage}
 

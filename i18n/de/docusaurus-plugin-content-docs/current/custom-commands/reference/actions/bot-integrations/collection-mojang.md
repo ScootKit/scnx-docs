@@ -19,11 +19,11 @@ Liest Benutzername und Skin eines Minecraft-Java-Kontos über die UUID.
 
 ### Minecraft-Benutzernamen abrufen {#mojang-get-username}
 
-Sucht den aktuellen Benutzernamen eines Minecraft-Java-Kontos über die UUID. Leichter als „Minecraft-Profil abrufen“, weil der Skin entfällt.
+Sucht den aktuellen Benutzernamen eines Minecraft-Java-Kontos über die UUID. Leichter als „Minecraft-Profil abrufen", weil der Skin entfällt.
 
 ### Signiertes Minecraft-Profil abrufen {#mojang-get-signed-profile}
 
-Wie „Minecraft-Profil abrufen“, liefert aber zusätzlich die Skin-Daten mit der Signatur, die Mojang darauf gesetzt hat. Nur nötig, wenn du einen Skin selbst prüfen willst.
+Wie „Minecraft-Profil abrufen", liefert aber zusätzlich die Skin-Daten mit der Signatur, die Mojang darauf gesetzt hat. Nur nötig, wenn du einen Skin selbst prüfen willst.
 
 ### Neueste Minecraft-Versionen abrufen {#mojang-get-latest-versions}
 
@@ -35,7 +35,7 @@ Liest die neuesten Java-Edition-Versionen, die neueste zuerst: die letzten 100 a
 
 ### Minecraft-Versionsdetails abrufen {#mojang-get-version}
 
-Liest die Details einer Java-Edition-Version: die benötigte Java-Version und die Download-Links von Spiel und Server. Version und Prüfsumme bekommst du mit „Minecraft-Versionen auflisten“.
+Liest die Details einer Java-Edition-Version: die benötigte Java-Version und die Download-Links von Spiel und Server. Version und Prüfsumme bekommst du mit „Minecraft-Versionen auflisten".
 
 ### Minecraft-News auflisten {#mojang-list-news}
 
@@ -51,4 +51,4 @@ Liest die öffentlichen Schlüssel, mit denen Mojang Skins, Chat-Zertifikate und
 
 ### Minecraft-UUIDs gesammelt abrufen {#mojang-look-up-profiles-by-names}
 
-Sucht die UUIDs von bis zu 10 Minecraft-Java-Benutzernamen in einem Aufruf. Namen, die es nicht gibt, fehlen in der Liste, sie kann also kürzer sein als die Namen, die du angegeben hast, und ihre Reihenfolge kann von deiner abweichen: ordne jeden Eintrag über seinen Benutzernamen zu. Nutze „Minecraft-UUID abrufen“ für einen einzelnen Namen.
+Sucht die UUIDs von bis zu 10 Minecraft-Java-Benutzernamen in einem Aufruf. Namen, die es nicht gibt, fehlen in der Liste, sie kann also kürzer sein als die Namen, die du angegeben hast, und ihre Reihenfolge kann von deiner abweichen: ordne jeden Eintrag über seinen Benutzernamen zu. Nutze „Minecraft-UUID abrufen" für einen einzelnen Namen.

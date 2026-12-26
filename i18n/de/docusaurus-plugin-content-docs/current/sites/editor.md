@@ -19,18 +19,18 @@ Im Editor baust du die Seiten deiner Website und gestaltest sie. Öffne ihn mit 
 
 ## Was kannst du im Editor machen? {#what-you-can-do}
 
-| Du möchtest                                         | Lies das                                                       |
-| --------------------------------------------------- | -------------------------------------------------------------- |
-| Dich zurechtfinden                                  | [Aufbau des Editors](#layout)                                  |
-| Teile einer Seite hinzufügen, entfernen, umstellen  | [Blöcke](#blocks), [Blöcke verschieben](#moving-blocks)        |
-| Nachschlagen, was ein Block kann                    | [Block-Katalog](#block-catalog)                                |
-| Text ändern                                         | [Inline-Textbearbeitung](#inline-editing)                      |
-| Farben, Schriften und Buttons ändern                | [Design](#design), [Per Klick gestalten](#click-to-style)      |
-| Bewegung und Hover-Effekte hinzufügen               | [Effekte](#effects)                                            |
-| Per Button oder Menü zu einem Abschnitt springen    | [Auf einen Abschnitt verlinken](#section-links)                |
-| Social-Links, eine Fußzeile oder ein Banner ergänzen | [Footer & Leiste](#footer-and-bar)                             |
-| Prüfen und live gehen                               | [Vorschau](#preview), [Veröffentlichen](#publish)              |
-| Ein Problem lösen                                   | [Probleme lösen](#troubleshooting)                             |
+| Du möchtest                                          | Lies das                                                  |
+| ---------------------------------------------------- | --------------------------------------------------------- |
+| Dich zurechtfinden                                   | [Aufbau des Editors](#layout)                             |
+| Teile einer Seite hinzufügen, entfernen, umstellen   | [Blöcke](#blocks), [Blöcke verschieben](#moving-blocks)   |
+| Nachschlagen, was ein Block kann                     | [Block-Katalog](#block-catalog)                           |
+| Text ändern                                          | [Inline-Textbearbeitung](#inline-editing)                 |
+| Farben, Schriften und Buttons ändern                 | [Design](#design), [Per Klick gestalten](#click-to-style) |
+| Bewegung und Hover-Effekte hinzufügen                | [Effekte](#effects)                                       |
+| Per Button oder Menü zu einem Abschnitt springen     | [Auf einen Abschnitt verlinken](#section-links)           |
+| Social-Links, eine Fußzeile oder ein Banner ergänzen | [Footer & Leiste](#footer-and-bar)                        |
+| Prüfen und live gehen                                | [Vorschau](#preview), [Veröffentlichen](#publish)         |
+| Ein Problem lösen                                    | [Probleme lösen](#troubleshooting)                        |
 
 Seiten und Menü haben eigene Ansichten, siehe [Seiten und Navigationsmenü](/docs/sites/pages-and-navigation). Videos, Karten, Kalender und andere Dienste findest du unter [Videos, Karten und andere Dienste](/docs/sites/embeds-and-integrations).
 
@@ -133,40 +133,40 @@ Die Spalte **Optionen** zeigt die Einstellungen, die du im rechten Panel findest
 
 **Layout**
 
-| Block                 | Was er macht                                                                                           | Optionen                                                                                                                                                                                                                                                       |
-| --------------------- | ------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Hero | Großes Banner mit Titel und Untertitel oben auf einer Seite. | **Bannerbild**, **Bildgröße** (**Klein**, **Mittel**, **Groß**, mit Banner), **Server-Icon anzeigen** (das Icon deines Discord-Servers über dem Titel), **Ausrichtung**, **Hintergrund**, optional **Buttons** |
-| Abschnittsüberschrift | Eine Überschrift, um einen neuen Abschnitt einzuleiten.                                                | **Ausrichtung** (links, zentriert, rechts)                                                                                                                                                                                                                     |
-| Spalten | Blöcke nebeneinander. Auf kleinen Bildschirmen stapeln sich die Spalten. | **Abstand** (**Klein**, **Mittel**, **Groß**), **Gleiche Höhe**, Anzahl der Spalten und **Spaltenbreiten**, siehe [Spaltenbreiten](#column-widths) |
-| Abstand               | Füge vertikalen Leerraum zwischen Blöcken ein.                                                         | **Höhe (px)**, standardmäßig 32                                                                                                                                                                                                                                |
-| Trennlinie            | Eine horizontale Linie, um Inhalte zu trennen.                                                         | **Stil** (**Durchgezogen**, **Gestrichelt**, **Gepunktet**) und **Farbe** (**Primär**, **Sekundär**, **Akzent**, **Rahmen**, **Gedämpft**)                                                                                                                     |
-| Kartenraster | Ein Raster aus Karten mit Bildern, Titeln und Links. | **Spalten**, **Bildformat**, **Bildanpassung** (**Füllen und zuschneiden** oder **Ganzes Bild zeigen**), **Bildstil**, Rahmenfarbe und -stärke der Karten, **Eckenradius**, dazu pro Karte ein **Bild**, eine **Link-URL**, eine **Kartenfarbe** und optional **Buttons** |
-| Tabs                  | Fasse Inhalte in umschaltbaren Tabs zusammen. Jeder Tab kann Blöcke enthalten.                         | **Blöcke in diesem Tab**, siehe [Blöcke in Tabs und Akkordeon-Einträgen](#blocks-in-tabs)                                                                                                                                                                      |
-| Akkordeon             | Aufklappbare Abschnitte. Jeder Eintrag kann Blöcke enthalten.                                          | Mit **Mehrere gleichzeitig offen lassen** können mehrere Abschnitte gleichzeitig offen sein. Ist es aus, schließt das Öffnen eines Abschnitts die anderen. Dazu **Blöcke in diesem Eintrag**, siehe [Blöcke in Tabs und Akkordeon-Einträgen](#blocks-in-tabs). |
+| Block                 | Was er macht                                                                   | Optionen                                                                                                                                                                                                                                                                  |
+| --------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Hero                  | Großes Banner mit Titel und Untertitel oben auf einer Seite.                   | **Bannerbild**, **Bildgröße** (**Klein**, **Mittel**, **Groß**, mit Banner), **Server-Icon anzeigen** (das Icon deines Discord-Servers über dem Titel), **Ausrichtung**, **Hintergrund**, optional **Buttons**                                                            |
+| Abschnittsüberschrift | Eine Überschrift, um einen neuen Abschnitt einzuleiten.                        | **Ausrichtung** (links, zentriert, rechts)                                                                                                                                                                                                                                |
+| Spalten               | Blöcke nebeneinander. Auf kleinen Bildschirmen stapeln sich die Spalten.       | **Abstand** (**Klein**, **Mittel**, **Groß**), **Gleiche Höhe**, Anzahl der Spalten und **Spaltenbreiten**, siehe [Spaltenbreiten](#column-widths)                                                                                                                        |
+| Abstand               | Füge vertikalen Leerraum zwischen Blöcken ein.                                 | **Höhe (px)**, standardmäßig 32                                                                                                                                                                                                                                           |
+| Trennlinie            | Eine horizontale Linie, um Inhalte zu trennen.                                 | **Stil** (**Durchgezogen**, **Gestrichelt**, **Gepunktet**) und **Farbe** (**Primär**, **Sekundär**, **Akzent**, **Rahmen**, **Gedämpft**)                                                                                                                                |
+| Kartenraster          | Ein Raster aus Karten mit Bildern, Titeln und Links.                           | **Spalten**, **Bildformat**, **Bildanpassung** (**Füllen und zuschneiden** oder **Ganzes Bild zeigen**), **Bildstil**, Rahmenfarbe und -stärke der Karten, **Eckenradius**, dazu pro Karte ein **Bild**, eine **Link-URL**, eine **Kartenfarbe** und optional **Buttons** |
+| Tabs                  | Fasse Inhalte in umschaltbaren Tabs zusammen. Jeder Tab kann Blöcke enthalten. | **Blöcke in diesem Tab**, siehe [Blöcke in Tabs und Akkordeon-Einträgen](#blocks-in-tabs)                                                                                                                                                                                 |
+| Akkordeon             | Aufklappbare Abschnitte. Jeder Eintrag kann Blöcke enthalten.                  | Mit **Mehrere gleichzeitig offen lassen** können mehrere Abschnitte gleichzeitig offen sein. Ist es aus, schließt das Öffnen eines Abschnitts die anderen. Dazu **Blöcke in diesem Eintrag**, siehe [Blöcke in Tabs und Akkordeon-Einträgen](#blocks-in-tabs).            |
 
 **Inhalt**
 
-| Block                                    | Was er macht                                                 | Optionen                                                                                                                                            |
-| ---------------------------------------- | ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Text                                     | Ein formatierter Textblock in Markdown.                      | **Hintergrund**                                                                                                                                     |
-| Bild | Ein einzelnes Bild mit optionaler Bildunterschrift und Link. | **Alternativtext** (beschreibt das Bild für Screenreader), **Bildunterschrift**, **Link-URL**, **Breite**, **Form** |
-| Bildergalerie | Zeige mehrere Bilder in einem Raster. | **Spalten**, **Bildstil**, pro Bild das **Bild**, **Alternativtext** und **Bildunterschrift** |
-| [Einbettung](/docs/sites/embeds-and-integrations#embed-block) | Video, Karte, Kalender, Formular oder Newsletter von einer anderen Website. | **URL**, **Titel**, **Seitenverhältnis** (**Standard**, 16:9, 4:3, 1:1, **Feste Höhe**) |
-| [Eigenes HTML](/docs/sites/embeds-and-integrations#custom-html) | Eine fertige HTML-Seite, etwa ein Newsletter-Archiv. Scripts und Formulare laufen nicht. | **HTML**, **Titel**, **Höhe (px)**, **Hintergrundfarbe** |
-| Zitat                                    | Hebe ein Zitat mit optionalem Autor hervor.                  | **Avatar**, ein Bild neben dem Autor                                                                                                                |
-| Aufruf mit Buttons                       | Ein Aufruf mit Buttons, der zum Handeln anregt.              | **Buttons**, jeweils mit **Link-URL**, **Stil** (**Primär**, **Sekundär**, **Umriss**) und eigenem Look, siehe [Buttons](#buttons), **Hintergrund** |
-| Icon-Raster                              | Ein Raster aus Icons mit kurzen Beschriftungen.              | **Spalten**, und pro Eintrag ein **Icon** oder ein **Bild** (siehe [Icon-Auswahl](#icon-picker))                                                    |
-| Countdown                                | Ein Live-Countdown bis zu einem Datum und einer Uhrzeit.     | **Zieldatum**, **Nachricht nach Ablauf** (erscheint, wenn der Countdown vorbei ist)                                                                 |
-| [Formular](/docs/sites/forms) | Ein Bewerbungs- oder Kontaktformular zum Ausfüllen. | **Formular** (welches gezeigt wird), **Danke-Nachricht**, Text, Stil, Farbe und Schrift des Absende-Buttons |
-| [Neueste Beiträge](/docs/sites/blog)     | Karten, die zu deinen neuesten Blog-Beiträgen führen.        | **Wie viele Beiträge**, standardmäßig 3                                                                                                             |
-| [Events](/docs/sites/events) | Kommende Discord-Events deines Servers. Während der Beta für neue Blöcke pausiert. | **Wie viele Events**, standardmäßig 3, und **Countdown bis zum nächsten Event** |
-| [Inhaltsverzeichnis](#table-of-contents) | Eine Liste mit Links zu den Überschriften dieser Seite.      | **Titel**, **Aufgelistete Ebenen**, **Nummeriert**, **Regeln einbeziehen**                                                                          |
+| Block                                                           | Was er macht                                                                             | Optionen                                                                                                                                            |
+| --------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Text                                                            | Ein formatierter Textblock in Markdown.                                                  | **Hintergrund**                                                                                                                                     |
+| Bild                                                            | Ein einzelnes Bild mit optionaler Bildunterschrift und Link.                             | **Alternativtext** (beschreibt das Bild für Screenreader), **Bildunterschrift**, **Link-URL**, **Breite**, **Form**                                 |
+| Bildergalerie                                                   | Zeige mehrere Bilder in einem Raster.                                                    | **Spalten**, **Bildstil**, pro Bild das **Bild**, **Alternativtext** und **Bildunterschrift**                                                       |
+| [Einbettung](/docs/sites/embeds-and-integrations#embed-block)   | Video, Karte, Kalender, Formular oder Newsletter von einer anderen Website.              | **URL**, **Titel**, **Seitenverhältnis** (**Standard**, 16:9, 4:3, 1:1, **Feste Höhe**)                                                             |
+| [Eigenes HTML](/docs/sites/embeds-and-integrations#custom-html) | Eine fertige HTML-Seite, etwa ein Newsletter-Archiv. Scripts und Formulare laufen nicht. | **HTML**, **Titel**, **Höhe (px)**, **Hintergrundfarbe**                                                                                            |
+| Zitat                                                           | Hebe ein Zitat mit optionalem Autor hervor.                                              | **Avatar**, ein Bild neben dem Autor                                                                                                                |
+| Aufruf mit Buttons                                              | Ein Aufruf mit Buttons, der zum Handeln anregt.                                          | **Buttons**, jeweils mit **Link-URL**, **Stil** (**Primär**, **Sekundär**, **Umriss**) und eigenem Look, siehe [Buttons](#buttons), **Hintergrund** |
+| Icon-Raster                                                     | Ein Raster aus Icons mit kurzen Beschriftungen.                                          | **Spalten**, und pro Eintrag ein **Icon** oder ein **Bild** (siehe [Icon-Auswahl](#icon-picker))                                                    |
+| Countdown                                                       | Ein Live-Countdown bis zu einem Datum und einer Uhrzeit.                                 | **Zieldatum**, **Nachricht nach Ablauf** (erscheint, wenn der Countdown vorbei ist)                                                                 |
+| [Formular](/docs/sites/forms)                                   | Ein Bewerbungs- oder Kontaktformular zum Ausfüllen.                                      | **Formular** (welches gezeigt wird), **Danke-Nachricht**, Text, Stil, Farbe und Schrift des Absende-Buttons                                         |
+| [Neueste Beiträge](/docs/sites/blog)                            | Karten, die zu deinen neuesten Blog-Beiträgen führen.                                    | **Wie viele Beiträge**, standardmäßig 3                                                                                                             |
+| [Events](/docs/sites/events)                                    | Kommende Discord-Events deines Servers. Während der Beta für neue Blöcke pausiert.       | **Wie viele Events**, standardmäßig 3, und **Countdown bis zum nächsten Event**                                                                     |
+| [Inhaltsverzeichnis](#table-of-contents)                        | Eine Liste mit Links zu den Überschriften dieser Seite.                                  | **Titel**, **Aufgelistete Ebenen**, **Nummeriert**, **Regeln einbeziehen**                                                                          |
 
 **Discord**
 
 | Block                            | Was er macht                                             | Optionen                                                                                                                                                      |
 | -------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Beitreten-Button](#join-button) | Ein Button, der Besucher auf deinen Discord einlädt. | **Stil**, **Größe**, **Button-Farbe**, **Button-Schrift**, **Mitgliederzahl anzeigen**, siehe [Beitreten-Button](#join-button) |
+| [Beitreten-Button](#join-button) | Ein Button, der Besucher auf deinen Discord einlädt.     | **Stil**, **Größe**, **Button-Farbe**, **Button-Schrift**, **Mitgliederzahl anzeigen**, siehe [Beitreten-Button](#join-button)                                |
 | Links                            | Eine Liste oder ein Raster aus Links.                    | **Layout** (**Liste** oder **Raster**), **Icons anzeigen**, und pro Link eine **Link-URL** und ein optionales **Icon**-Bild                                   |
 | Über uns                         | Ein formatierter Textblock über deine Community.         | Keine, alles wird auf der Seite bearbeitet                                                                                                                    |
 | Team                             | Stelle deine Teammitglieder vor, auf Wunsch mit Buttons. | **Layout** (**Standard** oder **Kompakt**, mit mehr Personen pro Reihe), dazu ein **Avatar** und optional **Buttons** pro Mitglied, siehe [Buttons](#buttons) |
@@ -318,13 +318,13 @@ Jede Änderung färbt die Live-Leinwand sofort um, sodass du das Ergebnis direkt
 
 Ja. Unter **Design** gibt es den Bereich **Effekte** mit dem Stil **Aus**, **Dezent** (Abschnitte blenden ein, Buttons und Karten heben sich leicht), **Lebendig** (Abschnitte steigen ein, Buttons wachsen, Karten leuchten) oder **Eigene Mischung**. Unter **Feinabstimmung** stellst du jedes Teil selbst ein:
 
-| Einstellung              | Auswahl                                                                          |
-| ------------------------ | -------------------------------------------------------------------------------- |
-| **Abschnitte erscheinen** | Einfach da, Einblenden, Aufsteigen und einblenden, Hereingleiten, Heranzoomen    |
-| **Tempo**                | Schnell, Normal, Langsam                                                         |
-| **Buttons**              | Kein Effekt, Anheben, Leuchten, Vergrößern, Aufhellen                            |
-| **Karten**               | Kein Effekt, Anheben, Leuchten, Zoomen                                           |
-| **Seitenwechsel**        | Keine, Überblenden, Gleiten                                                      |
+| Einstellung               | Auswahl                                                                       |
+| ------------------------- | ----------------------------------------------------------------------------- |
+| **Abschnitte erscheinen** | Einfach da, Einblenden, Aufsteigen und einblenden, Hereingleiten, Heranzoomen |
+| **Tempo**                 | Schnell, Normal, Langsam                                                      |
+| **Buttons**               | Kein Effekt, Anheben, Leuchten, Vergrößern, Aufhellen                         |
+| **Karten**                | Kein Effekt, Anheben, Leuchten, Zoomen                                        |
+| **Seitenwechsel**         | Keine, Überblenden, Gleiten                                                   |
 
 Hover-Effekte siehst du im Editor. Scroll-Effekte und Seitenwechsel zeigen sich auf der Live-Website und in Vorschauen. Besucher, die weniger Bewegung bevorzugen, sehen die Effekte nie.
 
@@ -396,7 +396,7 @@ Die Textfarbe passt sich nur bei wenigen Blöcken an eine einfarbige Fläche an 
 Öffne **Footer & Leiste** in der linken Leiste für die Teile, die alle Seiten gemeinsam haben:
 
 - **Fußzeile** - **Social-Links** (Plattform wählen und Adresse einfügen) und zusätzliche **Fußzeilen-Links**, unten auf jeder Seite. Du kannst die Plattformen **Discord**, **Twitter**, **YouTube**, **Twitch**, **Instagram**, **TikTok**, **GitHub** und **Website** wählen, und jede erscheint als ihr Icon. Nur Links, die mit `https://` oder `http://` beginnen, erscheinen auf deiner Website. Änderungen an der Fußzeile gehen mit deiner nächsten Veröffentlichung live.
-- **Footer-Text** - eine Zeile reiner Text unter deinen Footer-Links, zum Beispiel „© 2026 Dein Server. Alle Rechte vorbehalten.“ Lass das Feld leer, um sie auszublenden.
+- **Footer-Text** - eine Zeile reiner Text unter deinen Footer-Links, zum Beispiel „© 2026 Dein Server. Alle Rechte vorbehalten." Lass das Feld leer, um sie auszublenden.
 - **Footer-Farben** - gib dem Footer einen eigenen **Hintergrund** und eine eigene Farbe für den **Text**. Der Rest der Seite behält die Farben deines Designs, **Standard** folgt dem Design. Sind zwei Farben zusammen schwer zu lesen, zeigt dir ein Hinweis den Kontrast und empfiehlt mindestens 4,5:1. Speichern kannst du trotzdem. Du kannst die Farben auch ändern, indem du in der Vorschau auf eine freie Stelle im Fußbereich klickst.
 - **Ankündigungsleiste** - ein Streifen über deiner Navigation für eine kurze Nachricht. Anders als fast alles andere geht sie von selbst live, ohne dass du deine Website neu veröffentlichst. Siehe [Ankündigungsleiste](/docs/sites/small-features#announcement-bar).
 - **Integrationen** - ein Trustpilot-Bewertungs-Widget, Plausible- oder Umami-Statistiken und die Bestätigung bei Suchmaschinen, für die ganze Website. Siehe [Dienste für die ganze Website](/docs/sites/embeds-and-integrations#site-integrations).
@@ -418,7 +418,7 @@ Wenn die Live-Vorschau nicht verfügbar ist, wechselt der Editor in einen Ersatz
 Es gibt keinen Speichern-Button. Der Editor speichert die aktuelle Seite von selbst, ein paar Sekunden nachdem du aufgehört hast zu tippen. Das Abzeichen in der oberen Leiste zeigt dir den Stand:
 
 - **Gespeichert** - alles ist gespeichert.
-- **Speichert…** - gerade wird gespeichert.
+- **Speichert...** - gerade wird gespeichert.
 - **Bitte prüfen** - ein Speichervorgang hat nicht geklappt. Klick auf das Abzeichen, um zu sehen, warum.
 - **Konflikt** - die Seite wurde woanders geändert. Siehe [Woanders geändert](#save-conflict).
 
@@ -472,10 +472,10 @@ Der Editor ist außerdem für alle schreibgeschützt, solange SCNX eine Website 
 **Meine Änderung ist nicht auf der Live-Website.**
 Der Editor speichert einen Entwurf. Klick auf **Veröffentlichen**. Nur die [Ankündigungsleiste](/docs/sites/small-features#announcement-bar) geht von selbst live.
 
-**Oben steht „Bitte prüfen“.**
+**Oben steht „Bitte prüfen".**
 Klick darauf, um den Grund zu sehen: Einem Block fehlen Pflichtangaben, dein Text hat die automatische Inhaltsprüfung nicht bestanden, oder der Server war nicht erreichbar. Korrigiere den Block oder Text oder klick auf **Jetzt noch einmal versuchen**.
 
-**„Konflikt“ oder ein Fenster zum Speicherkonflikt.**
+**„Konflikt" oder ein Fenster zum Speicherkonflikt.**
 Die Seite wurde woanders geändert, siehe [Woanders geändert](#save-conflict).
 
 **Ich finde den Video- oder Events-Block nicht.**
@@ -487,7 +487,7 @@ Abschnitte lassen sich nur auf der obersten Ebene einer Seite einfügen, nicht i
 **Mein eigener Bild-Link wird nicht angenommen.**
 Bildfelder nehmen nur Bilder aus der Bildbibliothek deines Servers. Lade das Bild dort hoch und wähle es aus.
 
-**Der Beitreten-Button zeigt „Einladung konnte nicht geladen werden. Versuch es erneut.“**
+**Der Beitreten-Button zeigt „Einladung konnte nicht geladen werden. Versuch es erneut."**
 Dein Bot ist offline, nicht auf deinem Server oder darf keine Einladungen erstellen. Siehe [Beitreten-Button](#join-button).
 
 ## Was der Editor nicht kann {#limitations}

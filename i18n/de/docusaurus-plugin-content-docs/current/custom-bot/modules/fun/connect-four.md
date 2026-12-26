@@ -34,9 +34,9 @@ Wer zuerst vier Marken der eigenen Farbe in einer Linie hat, gewinnt, egal ob wa
 
 <SlashCommandExplanation />
 
-| Befehl                                         | Beschreibung                                                                                                                                                                                                                                       |
-| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Befehl                                         | Beschreibung                                                                                                                                                                                                                             |
+| ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `/connect-four`                                | Dieser Befehl startet ein Vier gewinnt-Spiel gegen den ausgewählten Nutzer. Mit der Option `field_size` kannst du jede Zahl von 4 bis 10 wählen. Sie legt die Zahl der Spalten fest (Standard 7), das Feld hat immer eine Zeile weniger. |
-| Challenge to Connect Four (Nutzer-Kontextmenü) | Rechtsklick auf einen Nutzer und "Apps" > "Challenge to Connect Four" wählen, um ihn zu einer Partie herauszufordern. Funktioniert wie `/connect-four` mit der Standard-Spielfeldgröße.                                                            |
+| Challenge to Connect Four (Nutzer-Kontextmenü) | Rechtsklick auf einen Nutzer und "Apps" > "Challenge to Connect Four" wählen, um ihn zu einer Partie herauszufordern. Funktioniert wie `/connect-four` mit der Standard-Spielfeldgröße.                                                  |
 
 Kontextmenü-Befehle sind standardmäßig ausgeschaltet. Siehe [Kontextmenü-Befehle einrichten](/de/docs/custom-bot/commands#context-menus), um sie zu aktivieren.

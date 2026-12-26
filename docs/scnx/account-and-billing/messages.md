@@ -116,13 +116,13 @@ Open the support form from that message and ask our compliance team to delete th
 
 While your account is disabled, you can't use SCNX, your servers on SCNX are disabled and their bots are not reachable. The screen names a reason and how to reach us. [Open a support ticket](https://scnx.app/help) to appeal or ask, or email [compliance@scnx.xyz](mailto:compliance@scnx.xyz). We can't promise that an account is enabled again.
 
-| Reason shown | What you can do |
-| --- | --- |
-| "Your account was involved in fraudulent payments" | Contact us and explain what happened, for example a payment you disputed with your bank. |
-| "Your account was reported as compromised" | This is a temporary, precautionary suspension, nothing is deleted by it. Contact us to get access back, and secure your Discord and email accounts (new password, 2FA). |
-| "The user of your account seems to be underage" | Follow the steps on the screen to contact us. |
-| "Your account deletion has been confirmed" | A confirmed deletion can't be stopped or undone. Once it is finished, you can log in again and start with a new account. |
-| Any other reason | Use the appeal option on the screen. |
+| Reason shown                                       | What you can do                                                                                                                                                         |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| "Your account was involved in fraudulent payments" | Contact us and explain what happened, for example a payment you disputed with your bank.                                                                                |
+| "Your account was reported as compromised"         | This is a temporary, precautionary suspension, nothing is deleted by it. Contact us to get access back, and secure your Discord and email accounts (new password, 2FA). |
+| "The user of your account seems to be underage"    | Follow the steps on the screen to contact us.                                                                                                                           |
+| "Your account deletion has been confirmed"         | A confirmed deletion can't be stopped or undone. Once it is finished, you can log in again and start with a new account.                                                |
+| Any other reason                                   | Use the appeal option on the screen.                                                                                                                                    |
 
 ### "You are going to fast" {#rate-limit}
 

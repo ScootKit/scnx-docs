@@ -26,11 +26,11 @@ Enable [Moderation & Security](https://scnx.app/glink?page=bot/modules?query=mod
 
 In the module configuration:
 
-| Field                      | Start value                                  |
-| -------------------------- | -------------------------------------------- |
-| Action on Scam-Link        | mute. The default is "none"                  |
-| Level of Scam-Link-Detection | confirmed                                  |
-| Action on invite           | mute is the default. delete only removes the message, none allows invites |
+| Field                        | Start value                                                               |
+| ---------------------------- | ------------------------------------------------------------------------- |
+| Action on Scam-Link          | mute. The default is "none"                                               |
+| Level of Scam-Link-Detection | confirmed                                                                 |
+| Action on invite             | mute is the default. delete only removes the message, none allows invites |
 
 ### 3. Spam {#spam}
 
@@ -44,12 +44,12 @@ Create `#do-not-post-here`, visible and writable for everyone. In **Honeypot**, 
 
 Both systems are on by default with strict values. Adjust them:
 
-| System         | Field                      | Default            | Start value for an open community |
-| -------------- | -------------------------- | ------------------ | --------------------------------- |
-| Join Gate      | Minimum account age        | 3 days             | 3 days                            |
-| Join Gate      | Require profile picture    | On                 | Off                               |
-| Anti-Join-Raid | Maximal count of new users | 3                  | 10                                |
-| Anti-Join-Raid | Timeframe (in minutes)     | 5                  | 1                                 |
+| System         | Field                      | Default | Start value for an open community |
+| -------------- | -------------------------- | ------- | --------------------------------- |
+| Join Gate      | Minimum account age        | 3 days  | 3 days                            |
+| Join Gate      | Require profile picture    | On      | Off                               |
+| Anti-Join-Raid | Maximal count of new users | 3       | 10                                |
+| Anti-Join-Raid | Timeframe (in minutes)     | 5       | 1                                 |
 
 Both use the action quarantine, which fails if no **Quarantine-Role** is set. Before an announced event that brings many joins, raise the raid limit. To require a check from every newcomer, add [verification](/docs/use-cases/member-onboarding).
 

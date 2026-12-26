@@ -74,18 +74,18 @@ When you publish, your site is **snapshotted**: the exact pages, blocks, text, d
 
 Some things, though, are deliberately **live**. They reach visitors as soon as you save them, without a publish:
 
-| Needs a publish                                                                     | Live (updates right away)                                                                                       |
-| ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| Pages, blocks and their text                                                        | [Blog posts](/docs/sites/blog) (each post goes live when you publish the post itself, or at its scheduled time) |
-| The **Form** block on a page, including its button, button style and thank-you text | Your blog's authors, categories, tags and display settings on the **Blog** page                                 |
-| Design, theme and effects, including button color, button font, button shape and link color        | [Forms](/docs/sites/forms) and their answers, **Bot protection** and **Legal information**                      |
-| The navigation menu and its layout, the footer and footer text                                    | [Events](/docs/sites/events)                                                                                    |
-| [Page layout](/docs/sites/small-features#link-in-bio) settings                      | [Redirects](/docs/sites/small-features#redirects)                                                               |
-| Site name, description, language and favicon                                                     | [The announcement bar](/docs/sites/small-features#announcement-bar)                                             |
-| Share title, share description and share image                                                   | [Maintenance mode](#maintenance)                                                                                |
+| Needs a publish                                                                                                               | Live (updates right away)                                                                                       |
+| ----------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Pages, blocks and their text                                                                                                  | [Blog posts](/docs/sites/blog) (each post goes live when you publish the post itself, or at its scheduled time) |
+| The **Form** block on a page, including its button, button style and thank-you text                                           | Your blog's authors, categories, tags and display settings on the **Blog** page                                 |
+| Design, theme and effects, including button color, button font, button shape and link color                                   | [Forms](/docs/sites/forms) and their answers, **Bot protection** and **Legal information**                      |
+| The navigation menu and its layout, the footer and footer text                                                                | [Events](/docs/sites/events)                                                                                    |
+| [Page layout](/docs/sites/small-features#link-in-bio) settings                                                                | [Redirects](/docs/sites/small-features#redirects)                                                               |
+| Site name, description, language and favicon                                                                                  | [The announcement bar](/docs/sites/small-features#announcement-bar)                                             |
+| Share title, share description and share image                                                                                | [Maintenance mode](#maintenance)                                                                                |
 | [Integrations](/docs/sites/embeds-and-integrations#site-integrations) and **Ask visitors before loading third-party content** | The [generated share card](/docs/sites/settings#sharing) switch                                                 |
-|                                                                                     | Your [address ending and custom domains](/docs/sites/custom-domains)                                            |
-|                                                                                     | The "This site runs on SCNX" [line](/docs/sites/settings#branding), which follows your server's plan            |
+|                                                                                                                               | Your [address ending and custom domains](/docs/sites/custom-domains)                                            |
+|                                                                                                                               | The "This site runs on SCNX" [line](/docs/sites/settings#branding), which follows your server's plan            |
 
 The idea is simple: what your pages look like stays under your control and only changes when you publish. News, forms, events, quick notices and your addresses are things you expect to be immediate.
 

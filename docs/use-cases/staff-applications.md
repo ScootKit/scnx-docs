@@ -20,14 +20,14 @@ For servers that look for moderators or helpers and want one fair process. At th
 
 Enable [Applications](https://scnx.app/glink?page=bot/modules?query=applications) and open **Application-Categories** in the configuration.
 
-| Field                               | Example value                                |
-| ----------------------------------- | -------------------------------------------- |
-| Application Category Name           | Moderator                                    |
-| Notification Channel                | #applications                                |
-| Questions                           | See below                                    |
-| Roles                               | Trial Moderator                              |
-| Require role to apply?              | On, with your "Member" or a level role       |
-| Require role to process application? | On, with your "Team Lead" role              |
+| Field                                | Example value                          |
+| ------------------------------------ | -------------------------------------- |
+| Application Category Name            | Moderator                              |
+| Notification Channel                 | #applications                          |
+| Questions                            | See below                              |
+| Roles                                | Trial Moderator                        |
+| Require role to apply?               | On, with your "Member" or a level role |
+| Require role to process application? | On, with your "Team Lead" role         |
 
 Questions that separate good answers from weak ones: your time zone and hours per week; "A member posts insults and another member asks you to ban them. What do you do?"; "What would you change on this server?".
 

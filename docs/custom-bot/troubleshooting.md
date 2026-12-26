@@ -36,14 +36,14 @@ Want to hear about it when your bot goes down? Set up [offline alerts](/docs/scn
 <details>
   <summary>A warning box says the bot can't start or is not working</summary>
 
-| Message | What to do |
-| --- | --- |
-| "Your bot is running, but it is not on your server yet" | Click "Invite the bot" and select your server. |
-| "Your bot can't log in to Discord" or "Discord rejected your bot token" | The saved token is wrong or was reset. Reset the token in the [Discord Developer Portal](https://discord.com/developers/applications) under "Bot", then use "Change bot token" and start the bot. See [Change Bot-Token](/docs/scnx/guilds/bots#change-token). |
-| "Discord refused to start your bot", or "Bot could not log in because the intents were not enabled correctly" in the log | SCNX switches the privileged intents on during setup, so one was switched off later. In the Developer Portal under "Bot", enable "Presence Intent", "Server Members Intent" and "Message Content Intent" again, save and start the bot. |
-| "Your bot was removed from your server" | Invite the bot again, then start it. |
-| "SCNX no longer accepts your bot" | Click "Re-sync access token and start". If it stops again right away, [contact support](https://scnx.app/help). |
-| "Your bot's configuration is invalid" | Open the "Issues" page, fix the named setting, then start the bot. |
+| Message                                                                                                                  | What to do                                                                                                                                                                                                                                                     |
+| ------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| "Your bot is running, but it is not on your server yet"                                                                  | Click "Invite the bot" and select your server.                                                                                                                                                                                                                 |
+| "Your bot can't log in to Discord" or "Discord rejected your bot token"                                                  | The saved token is wrong or was reset. Reset the token in the [Discord Developer Portal](https://discord.com/developers/applications) under "Bot", then use "Change bot token" and start the bot. See [Change Bot-Token](/docs/scnx/guilds/bots#change-token). |
+| "Discord refused to start your bot", or "Bot could not log in because the intents were not enabled correctly" in the log | SCNX switches the privileged intents on during setup, so one was switched off later. In the Developer Portal under "Bot", enable "Presence Intent", "Server Members Intent" and "Message Content Intent" again, save and start the bot.                        |
+| "Your bot was removed from your server"                                                                                  | Invite the bot again, then start it.                                                                                                                                                                                                                           |
+| "SCNX no longer accepts your bot"                                                                                        | Click "Re-sync access token and start". If it stops again right away, [contact support](https://scnx.app/help).                                                                                                                                                |
+| "Your bot's configuration is invalid"                                                                                    | Open the "Issues" page, fix the named setting, then start the bot.                                                                                                                                                                                             |
 
 </details>
 
@@ -65,14 +65,14 @@ If Discord asks for a code grant, or the dashboard says your bot can't be invite
 <details>
   <summary>The bot answers a command with a warning</summary>
 
-| The bot says | What it means |
-| --- | --- |
-| "The bot is currently starting up. Please try again in a few minutes." | Wait a moment and try again. |
-| "Not enough permissions" | The command is only for the server owner and trusted admins, for example `/reload`. |
-| "This command is currently disabled by the server configuration." | The command was switched off in your settings. |
-| "Command not found"                            | The command belongs to a module that is off, or to a deleted custom command. Check [Modules](https://scnx.app/glink?page=bot/modules), save and restart your Discord app. |
-| "You can't use this here - you don't have permission to send messages in this channel." | Use the command in a channel where you may write. |
-| "Command execution failed" | Check the "Issues" page and the "Error-Log". If you can't fix it, send a screenshot of the message to [support](https://scnx.app/help). |
+| The bot says                                                                            | What it means                                                                                                                                                             |
+| --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| "The bot is currently starting up. Please try again in a few minutes."                  | Wait a moment and try again.                                                                                                                                              |
+| "Not enough permissions"                                                                | The command is only for the server owner and trusted admins, for example `/reload`.                                                                                       |
+| "This command is currently disabled by the server configuration."                       | The command was switched off in your settings.                                                                                                                            |
+| "Command not found"                                                                     | The command belongs to a module that is off, or to a deleted custom command. Check [Modules](https://scnx.app/glink?page=bot/modules), save and restart your Discord app. |
+| "You can't use this here - you don't have permission to send messages in this channel." | Use the command in a channel where you may write.                                                                                                                         |
+| "Command execution failed"                                                              | Check the "Issues" page and the "Error-Log". If you can't fix it, send a screenshot of the message to [support](https://scnx.app/help).                                   |
 
 </details>
 

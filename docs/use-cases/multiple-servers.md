@@ -10,14 +10,14 @@ For owners with more than one server, for example a public community and a separ
 
 ## What is separate on each server? {#separate}
 
-| Per server                                              | Note                                                    |
-| ------------------------------------------------------- | ------------------------------------------------------- |
-| Custom-Bot and Support Bot                              | At most one of each, each works only on its own server  |
-| Modules, settings and custom commands                   | Changing them on one server changes nothing on another  |
+| Per server                                               | Note                                                   |
+| -------------------------------------------------------- | ------------------------------------------------------ |
+| Custom-Bot and Support Bot                               | At most one of each, each works only on its own server |
+| Modules, settings and custom commands                    | Changing them on one server changes nothing on another |
 | Levels, warnings, tickets and other data your bot stores | Not shared between servers                             |
-| Plan                                                    | A paid plan applies to one server                       |
-| Trusted Admins                                          | Granted server by server                                |
-| [File library](/docs/scnx/guilds/files) and backups     | Belong to the server                                    |
+| Plan                                                     | A paid plan applies to one server                      |
+| Trusted Admins                                           | Granted server by server                               |
+| [File library](/docs/scnx/guilds/files) and backups      | Belong to the server                                   |
 
 Your SCNX login is the same for all of them. You switch between servers in the dashboard.
 

@@ -116,13 +116,13 @@ Kommerzielle Server brauchen unseren [Professional-Plan](/docs/scnx/guilds/plans
 
 Solange dein Konto gesperrt ist, kannst du SCNX nicht nutzen, deine Server auf SCNX sind deaktiviert und ihre Bots nicht erreichbar. Der Bildschirm nennt einen Grund und wie du uns erreichst. [Eröffne ein Support-Ticket](https://scnx.app/de/help), um nachzufragen oder Einspruch einzulegen, oder schreib an [compliance@scnx.xyz](mailto:compliance@scnx.xyz). Ob ein Konto wieder freigeschaltet wird, können wir nicht versprechen.
 
-| Angezeigter Grund | Was du tun kannst |
-| --- | --- |
-| „Dein Account war an betrügerischen Zahlungen beteiligt" | Schreib uns und erklär, was passiert ist, zum Beispiel eine Zahlung, die du bei deiner Bank angefochten hast. |
-| „Dein Konto wurde als kompromittiert gemeldet" | Das ist eine vorübergehende, vorsorgliche Sperre, gelöscht wird dadurch nichts. Schreib uns, um wieder Zugang zu bekommen, und sichere dein Discord- und E-Mail-Konto (neues Passwort, 2FA). |
-| „Der Benutzer deines Accounts scheint minderjährig zu sein" | Folge den Schritten auf dem Bildschirm, um uns zu kontaktieren. |
-| „Die Löschung deines Kontos wurde bestätigt" | Eine bestätigte Löschung lässt sich nicht stoppen oder rückgängig machen. Ist sie abgeschlossen, kannst du dich neu anmelden und mit einem neuen Konto starten. |
-| Anderer Grund | Nutz die Einspruchsmöglichkeit auf dem Bildschirm. |
+| Angezeigter Grund                                           | Was du tun kannst                                                                                                                                                                            |
+| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| „Dein Account war an betrügerischen Zahlungen beteiligt"    | Schreib uns und erklär, was passiert ist, zum Beispiel eine Zahlung, die du bei deiner Bank angefochten hast.                                                                                |
+| „Dein Konto wurde als kompromittiert gemeldet"              | Das ist eine vorübergehende, vorsorgliche Sperre, gelöscht wird dadurch nichts. Schreib uns, um wieder Zugang zu bekommen, und sichere dein Discord- und E-Mail-Konto (neues Passwort, 2FA). |
+| „Der Benutzer deines Accounts scheint minderjährig zu sein" | Folge den Schritten auf dem Bildschirm, um uns zu kontaktieren.                                                                                                                              |
+| „Die Löschung deines Kontos wurde bestätigt"                | Eine bestätigte Löschung lässt sich nicht stoppen oder rückgängig machen. Ist sie abgeschlossen, kannst du dich neu anmelden und mit einem neuen Konto starten.                              |
+| Anderer Grund                                               | Nutz die Einspruchsmöglichkeit auf dem Bildschirm.                                                                                                                                           |
 
 ### „Du bist zu schnell" {#rate-limit}
 

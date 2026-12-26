@@ -23,13 +23,13 @@ Switch modules on under [Modules](https://scnx.app/glink?page=bot/modules) and s
 1. Create a forum channel `#bug-reports`. Add the tags "Fixed", "Confirmed" and "Duplicate".
 2. Enable the [Forum Support](/docs/custom-bot/modules/support/forum-support) module and add the channel under **Forum Channels**.
 
-| Field                  | Example value                                                          |
-| ---------------------- | ---------------------------------------------------------------------- |
-| Post Creation message  | "Thanks %userMention%. Please add: platform, game version, steps to reproduce, a screenshot or video." |
-| Add close button?      | On                                                                     |
-| Staff-Roles            | Developer, Community manager                                           |
-| Add tag when closing?  | On                                                                     |
-| Closed Tag             | Fixed                                                                  |
+| Field                 | Example value                                                                                          |
+| --------------------- | ------------------------------------------------------------------------------------------------------ |
+| Post Creation message | "Thanks %userMention%. Please add: platform, game version, steps to reproduce, a screenshot or video." |
+| Add close button?     | On                                                                                                     |
+| Staff-Roles           | Developer, Community manager                                                                           |
+| Add tag when closing? | On                                                                                                     |
+| Closed Tag            | Fixed                                                                                                  |
 
 The bot posts your message as the first reply and pins it. Your team closes a post with the button or with **Apps > Close Thread**.
 
@@ -52,13 +52,13 @@ The bot needs **Manage Roles**, and its role must be above these roles.
 
 Enable [Applications](/docs/custom-bot/modules/support/applications) and create a category:
 
-| Field                     | Example value                                                       |
-| ------------------------- | ------------------------------------------------------------------- |
-| Application Category Name | Playtest                                                            |
-| Notification Channel      | #playtest-applications                                              |
-| Use a Discord form instead of DM chat | On                                                                  |
-| Application form          | Platform, hours per week, hardware, what did you test before?       |
-| Roles                     | Playtester                                                          |
+| Field                                 | Example value                                                 |
+| ------------------------------------- | ------------------------------------------------------------- |
+| Application Category Name             | Playtest                                                      |
+| Notification Channel                  | #playtest-applications                                        |
+| Use a Discord form instead of DM chat | On                                                            |
+| Application form                      | Platform, hours per week, hardware, what did you test before? |
+| Roles                                 | Playtester                                                    |
 
 Add an [application panel](/docs/custom-bot/modules/support/applications#configuration-panels) in `#playtest`, so players can apply with one click. When a team member clicks **Approve**, the player gets the role. Make a private channel that only this role can see.
 

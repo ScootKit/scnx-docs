@@ -49,15 +49,15 @@ Wenn du also sicherstellen möchten, dass eine Aktion korrekt ist, überprüfe b
 
 Die Bereiche des Logging-Moduls halten diese Ereignisse fest. Was hier nicht steht, etwa das Nutzerlimit eines Sprachkanals oder ob eine Rolle separat angezeigt wird, erzeugt keinen Eintrag. Das findest du im Audit-Log in den Servereinstellungen von Discord.
 
-| Bereich | Eintrag für |
-| --- | --- |
-| Nachrichten | Bearbeiteten Text (alt und neu, mit Button zur Nachricht), gelöschte Nachrichten samt Anhängen und Massenlöschungen als eine Zusammenfassung |
-| Mitglieder | Beitritte (mit Alter des Kontos), Austritte (mit Dauer der Mitgliedschaft und Rollen), Kicks, Bans, Entbannungen, Spitznamen-Änderungen und Timeouts |
-| Rollen | Erstellte und gelöschte Rollen, Änderungen an Name, Farbe, Position oder Berechtigungen sowie Rollen, die Mitglieder bekommen oder verlieren |
-| Kanäle | Erstellte und gelöschte Kanäle, Änderungen an Name, Typ, Thema, Slowmode oder Altersbeschränkung und geänderte Kanalberechtigungen |
-| Sprachkanäle | Beitreten, Verlassen und Wechseln, auf Wunsch auch Stummschalten und Taubstellen durch den Server |
-| Server | Änderungen an Servername, Icon, Banner, Einladungshintergrund, AFK-Kanal und -Zeit, Kanal für Systemnachrichten, Standard-Benachrichtigungen und Boost-Fortschrittsbalken |
-| Emojis | Erstellte, umbenannte und gelöschte Emojis |
+| Bereich      | Eintrag für                                                                                                                                                               |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Nachrichten  | Bearbeiteten Text (alt und neu, mit Button zur Nachricht), gelöschte Nachrichten samt Anhängen und Massenlöschungen als eine Zusammenfassung                              |
+| Mitglieder   | Beitritte (mit Alter des Kontos), Austritte (mit Dauer der Mitgliedschaft und Rollen), Kicks, Bans, Entbannungen, Spitznamen-Änderungen und Timeouts                      |
+| Rollen       | Erstellte und gelöschte Rollen, Änderungen an Name, Farbe, Position oder Berechtigungen sowie Rollen, die Mitglieder bekommen oder verlieren                              |
+| Kanäle       | Erstellte und gelöschte Kanäle, Änderungen an Name, Typ, Thema, Slowmode oder Altersbeschränkung und geänderte Kanalberechtigungen                                        |
+| Sprachkanäle | Beitreten, Verlassen und Wechseln, auf Wunsch auch Stummschalten und Taubstellen durch den Server                                                                         |
+| Server       | Änderungen an Servername, Icon, Banner, Einladungshintergrund, AFK-Kanal und -Zeit, Kanal für Systemnachrichten, Standard-Benachrichtigungen und Boost-Fortschrittsbalken |
+| Emojis       | Erstellte, umbenannte und gelöschte Emojis                                                                                                                                |
 
 Eine Massenlöschung, etwa durch einen Purge-Befehl, ergibt einen Eintrag im Kanal für gelöschte Nachrichten. Er zeigt, wie viele Nachrichten entfernt wurden, sowie Autor und Anfang jeder Nachricht, die der Bot noch kannte.
 

@@ -47,16 +47,16 @@ Wenn die Bestenliste aktiviert ist, erhalten Benutzer 1 Punkt für jeden korrekt
 
 In dieser Konfigurationsdatei kannst du das Flaggen-Quiz konfigurieren. Öffne sie in deinem [Dashboard](https://scnx.app/de/glink?page=bot/configuration?file=flag-quiz%7Cconfig).
 
-| Feld                                                   | Beschreibung                                                                                                                           |
-| ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Spiel-Kanal                                            | Der Textkanal, in dem das Quiz stattfindet. Der Kanal muss leer sein.                                                                  |
-| Maximale Anzahl aufgedeckter Anfangsbuchstaben pro Nutzer pro Stunde | Maximale Anzahl an ersten Buchstaben, die ein Benutzer pro Stunde anfordern kann. Standard: 10. |
-| Maximale Anzahl an übersprungenen Flaggen pro Nutzer pro Stunde | Maximale Anzahl an Flaggen, die ein Benutzer pro Stunde überspringen kann. Standard: 2. |
-| Falsche Antworten löschen? (empfohlen)                 | Wenn diese Option aktiviert ist, werden falsche Rateversuche nach 5 Sekunden gelöscht, um den Kanal sauber zu halten.                  |
-| Minimale Schwierigkeit | Die minimale Schwierigkeit der angezeigten Flaggen (1 = am leichtesten, 5 = am schwersten). Standard: 1. |
-| Maximale Schwierigkeit | Die maximale Schwierigkeit der angezeigten Flaggen (1 = am leichtesten, 5 = am schwersten). Standard: 5. |
-| Bestenliste aktivieren                                 | Wenn diese Option aktiviert ist, wird eine Bestenlisten-Schaltfläche angezeigt und Benutzer erhalten Punkte für korrekte Rateversuche. |
-| Immune Rollen                                          | Rollen, die von den Limits für das Überspringen und das Anzeigen des ersten Buchstabens ausgenommen sind.                              |
+| Feld                                                                 | Beschreibung                                                                                                                           |
+| -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Spiel-Kanal                                                          | Der Textkanal, in dem das Quiz stattfindet. Der Kanal muss leer sein.                                                                  |
+| Maximale Anzahl aufgedeckter Anfangsbuchstaben pro Nutzer pro Stunde | Maximale Anzahl an ersten Buchstaben, die ein Benutzer pro Stunde anfordern kann. Standard: 10.                                        |
+| Maximale Anzahl an übersprungenen Flaggen pro Nutzer pro Stunde      | Maximale Anzahl an Flaggen, die ein Benutzer pro Stunde überspringen kann. Standard: 2.                                                |
+| Falsche Antworten löschen? (empfohlen)                               | Wenn diese Option aktiviert ist, werden falsche Rateversuche nach 5 Sekunden gelöscht, um den Kanal sauber zu halten.                  |
+| Minimale Schwierigkeit                                               | Die minimale Schwierigkeit der angezeigten Flaggen (1 = am leichtesten, 5 = am schwersten). Standard: 1.                               |
+| Maximale Schwierigkeit                                               | Die maximale Schwierigkeit der angezeigten Flaggen (1 = am leichtesten, 5 = am schwersten). Standard: 5.                               |
+| Bestenliste aktivieren                                               | Wenn diese Option aktiviert ist, wird eine Bestenlisten-Schaltfläche angezeigt und Benutzer erhalten Punkte für korrekte Rateversuche. |
+| Immune Rollen                                                        | Rollen, die von den Limits für das Überspringen und das Anzeigen des ersten Buchstabens ausgenommen sind.                              |
 
 ## Fehlerbehebung {#troubleshooting}
 

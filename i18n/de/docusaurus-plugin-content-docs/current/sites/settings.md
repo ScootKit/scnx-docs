@@ -66,12 +66,12 @@ Das Feld **Impressum** ist für einen Link zu deinem Impressum, also einer Seite
 
 Mit der Karte **Benutzerdefinierte Bot-Abläufe** dürfen Abläufe aus dem Editor deines eigenen Bots mit deiner Website arbeiten, zum Beispiel auf Formularantworten reagieren, Beiträge schreiben oder Formulare öffnen und schließen. **Benutzerdefinierte Bot-Abläufe erlauben** schaltet alles ein. Unter **Erweitert** stellst du jedes Teil einzeln ein:
 
-| Schalter | Was ein Flow darf |
-| --- | --- |
-| **Website-Details lesen** | Formulare auflisten und reagieren, wenn ein Beitrag live geht oder ein Formular schließt |
-| **Formular-Antworten lesen** | Auf abgesendete Formulare reagieren und lesen, was Besucher geschrieben haben. Antworten können personenbezogene Daten enthalten, und Kopien, die ein Flow anlegt, bleiben über deine Aufbewahrungszeit hinaus erhalten. |
-| **Beiträge schreiben und veröffentlichen** | Blogbeiträge erstellen, ändern und zurückziehen, auch zeitgesteuert. Veröffentlichte Beiträge sieht jeder. |
-| **Formulare öffnen und schließen** | Deine Formulare öffnen und schließen |
+| Schalter                                   | Was ein Flow darf                                                                                                                                                                                                        |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Website-Details lesen**                  | Formulare auflisten und reagieren, wenn ein Beitrag live geht oder ein Formular schließt                                                                                                                                 |
+| **Formular-Antworten lesen**               | Auf abgesendete Formulare reagieren und lesen, was Besucher geschrieben haben. Antworten können personenbezogene Daten enthalten, und Kopien, die ein Flow anlegt, bleiben über deine Aufbewahrungszeit hinaus erhalten. |
+| **Beiträge schreiben und veröffentlichen** | Blogbeiträge erstellen, ändern und zurückziehen, auch zeitgesteuert. Veröffentlichte Beiträge sieht jeder.                                                                                                               |
+| **Formulare öffnen und schließen**         | Deine Formulare öffnen und schließen                                                                                                                                                                                     |
 
 Siehe [Custom-Commands-Flows für deine Website](/docs/custom-commands/scnx-sites).
 
@@ -93,8 +93,8 @@ Der Button **Missbrauch melden** bleibt in jedem Tarif in deinem Footer. Siehe [
 **Ich kann eine Karte nicht speichern.**
 Du brauchst die Berechtigung **Website bearbeiten & veröffentlichen**. Hat SCNX deine Website offline genommen oder fehlt der Sites-Zugang, sind die meisten Karten gesperrt.
 
-**„Websuche aktivieren“ lässt sich nicht einschalten.**
+**„Websuche aktivieren" lässt sich nicht einschalten.**
 Eine Seite oder Weiterleitung nutzt `/search`. Ändere oder entferne sie zuerst.
 
-**Die Karte „Benutzerdefinierte Bot-Abläufe“ fehlt.**
+**Die Karte „Benutzerdefinierte Bot-Abläufe" fehlt.**
 Sie erscheint nur auf Servern, auf denen Bot-Abläufe für Websites verfügbar sind.

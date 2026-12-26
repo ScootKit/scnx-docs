@@ -38,13 +38,13 @@ Users send numbers in the configured counting channels. The first number is `1`,
 
 ## What happens with a wrong message? {#wrong-messages}
 
-| What a member writes | What the bot does | Counts towards a restriction |
-| --- | --- | --- |
-| Text without a valid number | Short reply, then both messages are deleted | No |
-| A second number in a row, while "Only one continuous message per user" is on | Short reply, then both messages are deleted | No |
-| A wrong number, restart off | Reply with the correct next number, then both are deleted. The count stays. | Yes |
-| A wrong number, restart on | Restart message, the count starts again at `1` | Yes |
-| The last number again, restart on | Treated as a wrong number, but the game does not restart | Yes |
+| What a member writes                                                         | What the bot does                                                           | Counts towards a restriction |
+| ---------------------------------------------------------------------------- | --------------------------------------------------------------------------- | ---------------------------- |
+| Text without a valid number                                                  | Short reply, then both messages are deleted                                 | No                           |
+| A second number in a row, while "Only one continuous message per user" is on | Short reply, then both messages are deleted                                 | No                           |
+| A wrong number, restart off                                                  | Reply with the correct next number, then both are deleted. The count stays. | Yes                          |
+| A wrong number, restart on                                                   | Restart message, the count starts again at `1`                              | Yes                          |
+| The last number again, restart on                                            | Treated as a wrong number, but the game does not restart                    | Yes                          |
 
 A restart also resets every member's progress towards the milestones of that channel.
 

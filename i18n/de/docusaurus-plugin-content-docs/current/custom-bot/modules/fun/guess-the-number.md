@@ -78,8 +78,8 @@ In dieser Konfigurationsdatei kannst du den automatischen Spielkanal aktivieren 
 | --------------------------- | -------------------------------------------------------------------------------------------------- |
 | Spielkanalmodus aktivieren? | Wenn aktiviert, wird ein dedizierter Spielkanal verwendet, in dem neue Spiele automatisch starten. |
 | Spielkanal                  | Der Textkanal, der für automatische Spiele verwendet wird.                                         |
-| Kleinste Nummer             | Die untere Grenze des Zufallsbereichs bei automatischen Spielen. Standard: 1. |
-| Höchste Nummer              | Die obere Grenze des Zufallsbereichs bei automatischen Spielen. Standard: 1000. |
+| Kleinste Nummer             | Die untere Grenze des Zufallsbereichs bei automatischen Spielen. Standard: 1.                      |
+| Höchste Nummer              | Die obere Grenze des Zufallsbereichs bei automatischen Spielen. Standard: 1000.                    |
 
 ## Fehlerbehebung {#troubleshooting}
 

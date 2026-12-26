@@ -57,14 +57,14 @@ Retrieves a shared item by its ID. The `:id` is the item's **UUID** (its primary
 
 ### Response Fields
 
-| Field        | Type   | Description                                                             |
-| ------------ | ------ | ----------------------------------------------------------------------- |
-| `userID`     | string | ID of the user who created the shared item                              |
-| `type`       | string | Content type: `MESSAGE` or `CUSTOM_COMMAND`                             |
-| `visibility` | string | Visibility of the item: `PUBLIC`, `PRIVATE`, or `DELETED`               |
-| `createdAt`  | string | ISO 8601 timestamp of when the item was created                         |
+| Field        | Type   | Description                                                               |
+| ------------ | ------ | ------------------------------------------------------------------------- |
+| `userID`     | string | ID of the user who created the shared item                                |
+| `type`       | string | Content type: `MESSAGE` or `CUSTOM_COMMAND`                               |
+| `visibility` | string | Visibility of the item: `PUBLIC`, `PRIVATE`, or `DELETED`                 |
+| `createdAt`  | string | ISO 8601 timestamp of when the item was created                           |
 | `importURL`  | string | URL that imports this item into SCNX - only included together with `data` |
-| `data`       | object | Raw content - **only included when the owner has opted in** (see below) |
+| `data`       | object | Raw content - **only included when the owner has opted in** (see below)   |
 
 ### Example Response (owner has opted in)
 

@@ -23,13 +23,13 @@ Ein Formular hat zwei Teile: das Formular selbst (seine Fragen und Einstellungen
 Die Seite **Formulare** braucht Bearbeitungszugriff auf die Website, auch nur zum Ansehen, weil die Antworten personenbezogene Daten deiner Besucher enthalten. Wer nur Ansichtszugriff hat, sieht sie nicht. Antworten oder ein ganzes Formular zu löschen braucht zusätzlich Admin-Zugriff. Siehe [wer eine Website bearbeiten kann](/docs/sites/intro#permissions).
 :::
 
-| Du möchtest                             | Lies das                                           |
-| --------------------------------------- | -------------------------------------------------- |
-| Ein Formular bauen und auf Seiten setzen | [Ein Formular bauen](#build)                       |
-| Bots abhalten                           | [Bot-Schutz](#captcha)                             |
-| Antworten lesen und exportieren         | [Antworten-Eingang](#inbox), [CSV](#csv)           |
-| In Discord benachrichtigt werden        | [Discord-Benachrichtigungen](#webhook)             |
-| Ein Problem lösen                       | [Probleme lösen](#troubleshooting)                 |
+| Du möchtest                              | Lies das                                 |
+| ---------------------------------------- | ---------------------------------------- |
+| Ein Formular bauen und auf Seiten setzen | [Ein Formular bauen](#build)             |
+| Bots abhalten                            | [Bot-Schutz](#captcha)                   |
+| Antworten lesen und exportieren          | [Antworten-Eingang](#inbox), [CSV](#csv) |
+| In Discord benachrichtigt werden         | [Discord-Benachrichtigungen](#webhook)   |
+| Ein Problem lösen                        | [Probleme lösen](#troubleshooting)       |
 
 ## Wie baue ich ein Formular? {#build}
 
@@ -91,11 +91,11 @@ Der Formularname, deine Fragen, die Auswahlmöglichkeiten und der Einwilligungst
 
 Jedes Formular hat eine eingebaute Spamschutz-Prüfung. Ausschalten kannst du sie nicht, aber du kannst wählen, welche. Geh zu **Einstellungen** und such die Karte **Bot-Schutz**:
 
-| Auswahl                              | Was Besucher erleben                                                                                          | Anbieter                                           |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
-| **Einfache Prüfung im Browser**      | Der Browser löst im Hintergrund eine kleine Rechenaufgabe. An andere Firmen geht nichts. Hartnäckige Bots hält sie weniger gut ab als die anderen beiden. Das ist die Voreinstellung für neue Websites. | Läuft auf SCNX, kein Drittanbieter                 |
-| **Unsichtbare Prüfung (empfohlen)**  | Die meisten Besucher sehen nichts. Nur wer wie ein Bot wirkt, muss eventuell beweisen, dass er keiner ist.     | Cloudflare Turnstile (auf deiner eigenen Domain: hCaptcha) |
-| **Sichtbares Rätsel**                | Besucher müssen meist ein kurzes Rätsel lösen, bevor sie absenden können.                                      | hCaptcha                                           |
+| Auswahl                             | Was Besucher erleben                                                                                                                                                                                    | Anbieter                                                   |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| **Einfache Prüfung im Browser**     | Der Browser löst im Hintergrund eine kleine Rechenaufgabe. An andere Firmen geht nichts. Hartnäckige Bots hält sie weniger gut ab als die anderen beiden. Das ist die Voreinstellung für neue Websites. | Läuft auf SCNX, kein Drittanbieter                         |
+| **Unsichtbare Prüfung (empfohlen)** | Die meisten Besucher sehen nichts. Nur wer wie ein Bot wirkt, muss eventuell beweisen, dass er keiner ist.                                                                                              | Cloudflare Turnstile (auf deiner eigenen Domain: hCaptcha) |
+| **Sichtbares Rätsel**               | Besucher müssen meist ein kurzes Rätsel lösen, bevor sie absenden können.                                                                                                                               | hCaptcha                                                   |
 
 Die Wahl gilt für alle Formulare der Website und wirkt sofort. Du brauchst dafür kein Konto und keine Schlüssel. Früher angelegte Websites behalten ihre Prüfung.
 
@@ -216,28 +216,28 @@ Löschst du ein Formular, das noch auf einer Seite steht, bleibt der Block stehe
 **Das Formular erscheint nicht auf meiner Seite.**
 Füge der Seite einen **Formular**-Block hinzu, wähle in seiner Option **Formular** dein Formular und veröffentliche.
 
-**Besucher sehen „Dieses Formular ist gerade geschlossen.“**
+**Besucher sehen „Dieses Formular ist gerade geschlossen."**
 **Antworten annehmen** ist aus. Schalte es im Tab **Einstellungen** des Formulars ein und speichere.
 
-**Besucher sehen „Dieses Formular nimmt keine Antworten mehr an.“**
+**Besucher sehen „Dieses Formular nimmt keine Antworten mehr an."**
 Das **Antwort-Limit** ist erreicht. Erhöhe es, leere das Feld oder lösche Antworten, die du nicht mehr brauchst.
 
-**Besucher sehen „Dieses Formular ist gerade nicht verfügbar.“**
+**Besucher sehen „Dieses Formular ist gerade nicht verfügbar."**
 Das Formular wurde gelöscht. Wähle im Block ein anderes und veröffentliche.
 
-**„Bitte schließe die Überprüfung oben ab, um fortzufahren.“ oder „Die Überprüfung ist fehlgeschlagen. Versuch es bitte erneut.“**
+**„Bitte schließe die Überprüfung oben ab, um fortzufahren." oder „Die Überprüfung ist fehlgeschlagen. Versuch es bitte erneut."**
 Die Spamschutz-Prüfung ist noch nicht bestanden. Lade die Seite neu und versuch es erneut. Steht da, dass die Prüfung nicht geladen wurde, blockiert sie wahrscheinlich ein Blocker, dann erlaube deine Website darin.
 
-**„Das ging etwas zu schnell, warte einen Moment und sende dann erneut.“**
+**„Das ging etwas zu schnell, warte einen Moment und sende dann erneut."**
 Vor dem Absenden gibt es eine kurze Mindestzeit. Warte ein paar Sekunden.
 
-**„Diese Formular-Sitzung ist abgelaufen, bitte sende erneut ab.“**
+**„Diese Formular-Sitzung ist abgelaufen, bitte sende erneut ab."**
 Die Seite war zu lange offen. Sende erneut oder lade die Seite vorher neu.
 
-**„Zu viele Antworten von hier. Versuch es in ein paar Minuten erneut.“**
+**„Zu viele Antworten von hier. Versuch es in ein paar Minuten erneut."**
 Von derselben Verbindung kamen in kurzer Zeit mehrere Antworten. Warte ein paar Minuten.
 
-**„In der Vorschau einer unveröffentlichten Website können keine Antworten gesendet werden.“**
+**„In der Vorschau einer unveröffentlichten Website können keine Antworten gesendet werden."**
 In der Vorschau kann man nichts absenden. Teste auf der veröffentlichten Website.
 
 **In Discord kommt keine Nachricht an.**

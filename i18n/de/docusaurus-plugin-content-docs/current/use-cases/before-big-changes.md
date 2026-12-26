@@ -32,10 +32,10 @@ Ab unserem Unlimited-Plan oder mit Backup+ aktivierst du die automatischen Backu
 
 Geh deine [Trusted-Admins](/de/docs/scnx/guilds/trusted-admins) durch. Wer nur in Discord Kanäle und Rollen baut, braucht Discord-Rechte, aber keinen Zugang zum Dashboard. Braucht jemand das Dashboard, gib nur das Nötige, mit Ablaufdatum:
 
-| Person                     | Recht                                                       | Ablauf  |
-| -------------------------- | ----------------------------------------------------------- | ------- |
+| Person                       | Recht                                                             | Ablauf  |
+| ---------------------------- | ----------------------------------------------------------------- | ------- |
 | Hilfe bei Moduleinstellungen | Custom-Bot: Konfigurationen & Eigene Befehle ändern und neu laden | 1 Woche |
-| Hilfe bei Backups          | Backups verwalten                                           | 1 Woche |
+| Hilfe bei Backups            | Backups verwalten                                                 | 1 Woche |
 
 Wer die Konfiguration ändern darf, kann auch deine Schutzmodule ändern oder ausschalten, samt Anti-Nuke. Wiederherstellen und Exportieren bleiben bei Inhaber und Co-Ownern. Vergib **Co-Owner** nicht für eine einzelne Aufgabe.
 

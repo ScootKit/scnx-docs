@@ -46,12 +46,12 @@ Members who want their own reminder use `/remind-me` from the [Reminders](/docs/
 
 Enable [Temporary channels](/docs/custom-bot/modules/community/temp-channels), so each group opens its own voice room from one join-to-create channel:
 
-| Field            | Example value         |
-| ---------------- | --------------------- |
-| Channel          | ➕ Create team room   |
-| Category         | Events                |
-| Channel name     | `%nickname%'s team`   |
-| Deletion timeout | `60` (seconds)        |
+| Field            | Example value       |
+| ---------------- | ------------------- |
+| Channel          | ➕ Create team room |
+| Category         | Events              |
+| Channel name     | `%nickname%'s team` |
+| Deletion timeout | `60` (seconds)      |
 
 ### 6. A prize for attendees {#prize}
 

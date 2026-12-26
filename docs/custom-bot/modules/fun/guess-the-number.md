@@ -78,8 +78,8 @@ In this configuration file, you can enable and configure the automatic game chan
 | ------------------------ | --------------------------------------------------------------------------------- |
 | Enable Gamechannel mode? | If enabled, a dedicated game channel is used where new games start automatically. |
 | Gamechannel              | The text channel used for automatic games.                                        |
-| Minimum number           | The lower bound for the random number range in automatic games. Default: 1. |
-| Highest number           | The upper bound for the random number range in automatic games. Default: 1000. |
+| Minimum number           | The lower bound for the random number range in automatic games. Default: 1.       |
+| Highest number           | The upper bound for the random number range in automatic games. Default: 1000.    |
 
 ## Troubleshooting {#troubleshooting}
 

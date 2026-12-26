@@ -47,11 +47,11 @@ Only the latest post of an account is checked on each run, so if an account post
 
 ### Message parameters {#parameters}
 
-| Parameter | Replaced with |
-| --- | --- |
+| Parameter    | Replaced with               |
+| ------------ | --------------------------- |
 | `%userName%` | Name of the Threads account |
-| `%preview%` | Preview of the post |
-| `%url%` | Link to the post |
+| `%preview%`  | Preview of the post         |
+| `%url%`      | Link to the post            |
 
 ## Troubleshooting {#troubleshooting}
 

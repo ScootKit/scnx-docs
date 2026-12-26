@@ -23,13 +23,13 @@ A form has two parts: the form itself (its questions and settings), which you bu
 The **Forms** page needs edit access to the site, even just to look at it, because the answers hold personal information from your visitors. People with view access don't see it. Deleting answers or a whole form needs admin access on top. See [who can edit a site](/docs/sites/intro#permissions).
 :::
 
-| You want to                        | Read                                        |
-| ---------------------------------- | ------------------------------------------- |
-| Create a form and put it on a page | [Building a form](#build)                   |
-| Stop bots                          | [Bot protection](#captcha)                  |
-| Read and export answers            | [Inbox](#inbox), [CSV](#csv)                |
-| Get pinged in Discord              | [Discord notifications](#webhook)           |
-| Fix a form that doesn't work       | [Troubleshooting](#troubleshooting)         |
+| You want to                        | Read                                |
+| ---------------------------------- | ----------------------------------- |
+| Create a form and put it on a page | [Building a form](#build)           |
+| Stop bots                          | [Bot protection](#captcha)          |
+| Read and export answers            | [Inbox](#inbox), [CSV](#csv)        |
+| Get pinged in Discord              | [Discord notifications](#webhook)   |
+| Fix a form that doesn't work       | [Troubleshooting](#troubleshooting) |
 
 ## How do I build a form? {#build}
 
@@ -91,11 +91,11 @@ The form name, your questions, the choices and the consent text are checked by o
 
 Every form on your site has a spam check built in. You can't switch it off, but you can choose which one. Go to **Settings** and find the **Bot protection** card:
 
-| Option                             | What visitors experience                                                                                     | Who provides it                                              |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
-| **Simple check in the browser**    | Their browser solves a small puzzle on its own. Nothing is sent to other companies. It stops fewer determined bots than the other two. This is the default for new sites. | Runs on SCNX, no third party                                 |
-| **Invisible check (recommended)**  | Most visitors see nothing. Only someone who looks like a bot might be asked to prove they aren't.            | Cloudflare Turnstile (hCaptcha on your own domain)           |
-| **Visible puzzle**                 | Visitors are usually asked to complete a short puzzle before sending.                                        | hCaptcha                                                     |
+| Option                            | What visitors experience                                                                                                                                                  | Who provides it                                    |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| **Simple check in the browser**   | Their browser solves a small puzzle on its own. Nothing is sent to other companies. It stops fewer determined bots than the other two. This is the default for new sites. | Runs on SCNX, no third party                       |
+| **Invisible check (recommended)** | Most visitors see nothing. Only someone who looks like a bot might be asked to prove they aren't.                                                                         | Cloudflare Turnstile (hCaptcha on your own domain) |
+| **Visible puzzle**                | Visitors are usually asked to complete a short puzzle before sending.                                                                                                     | hCaptcha                                           |
 
 The choice applies to every form on your site and takes effect right away. You don't need an account or keys, we handle that. Sites that were created earlier keep the check they had.
 

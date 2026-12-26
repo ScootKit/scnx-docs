@@ -83,12 +83,12 @@ Kontextmenü-Befehle sind standardmäßig ausgeschaltet. Siehe [Kontextmenü-Bef
 
 Öffne die Konfiguration in deinem [Dashboard](https://scnx.app/de/glink?page=bot/configuration?file=chess%7Cconfiguration).
 
-| Feld                                  | Beschreibung                                                                                                                                 | Standard |
-| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
-| Zugzeitüberschreitung (Stunden)       | Stunden, bis eine Erinnerung im Spiel-Thread gesendet wird.                                                                                  | 24       |
+| Feld                                 | Beschreibung                                                                                                                                 | Standard |
+| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
+| Zugzeitüberschreitung (Stunden)      | Stunden, bis eine Erinnerung im Spiel-Thread gesendet wird.                                                                                  | 24       |
 | Aufgabe-Zeitüberschreitung (Stunden) | Stunden der Inaktivität, bis das Spiel automatisch als verloren gewertet wird.                                                               | 48       |
-| Max. gleichzeitige Spiele         | Maximale Anzahl aktiver Spiele pro Spieler.                                                                                                  | 5        |
-| KI-Gegner aktiviert                   | Ermögliche Spielern, Partien gegen die KI zu starten. Wenn diese Option deaktiviert ist, wird der Befehl `/chess challenge-ai` ausgeblendet. | true     |
+| Max. gleichzeitige Spiele            | Maximale Anzahl aktiver Spiele pro Spieler.                                                                                                  | 5        |
+| KI-Gegner aktiviert                  | Ermögliche Spielern, Partien gegen die KI zu starten. Wenn diese Option deaktiviert ist, wird der Befehl `/chess challenge-ai` ausgeblendet. | true     |
 
 ## Fehlerbehebung {#troubleshooting}
 

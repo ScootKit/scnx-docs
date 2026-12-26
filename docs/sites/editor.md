@@ -18,18 +18,18 @@ The editor is where you build the pages of your website and style it. Open it wi
 
 ## What can you do in the editor? {#what-you-can-do}
 
-| You want to                                       | Read                                                  |
-| ------------------------------------------------- | ----------------------------------------------------- |
-| Find your way around                              | [Editor layout](#layout)                              |
-| Add, remove or rearrange parts of a page          | [Blocks](#blocks), [Moving blocks](#moving-blocks)    |
-| Look up what a block does                         | [Block catalog](#block-catalog)                       |
-| Change text                                       | [Inline text editing](#inline-editing)                |
-| Change colors, fonts and buttons                  | [Design and theme](#design), [Click to style](#click-to-style) |
-| Add movement and hover effects                    | [Effects](#effects)                                   |
-| Link a button or menu item to a part of a page    | [Linking to a section](#section-links)                |
-| Add social links, a footer line or a banner       | [Footer & bar](#footer-and-bar)                       |
-| Check and go live                                 | [Preview](#preview), [Publish](#publish)              |
-| Fix something that looks wrong                    | [Troubleshooting](#troubleshooting)                   |
+| You want to                                    | Read                                                           |
+| ---------------------------------------------- | -------------------------------------------------------------- |
+| Find your way around                           | [Editor layout](#layout)                                       |
+| Add, remove or rearrange parts of a page       | [Blocks](#blocks), [Moving blocks](#moving-blocks)             |
+| Look up what a block does                      | [Block catalog](#block-catalog)                                |
+| Change text                                    | [Inline text editing](#inline-editing)                         |
+| Change colors, fonts and buttons               | [Design and theme](#design), [Click to style](#click-to-style) |
+| Add movement and hover effects                 | [Effects](#effects)                                            |
+| Link a button or menu item to a part of a page | [Linking to a section](#section-links)                         |
+| Add social links, a footer line or a banner    | [Footer & bar](#footer-and-bar)                                |
+| Check and go live                              | [Preview](#preview), [Publish](#publish)                       |
+| Fix something that looks wrong                 | [Troubleshooting](#troubleshooting)                            |
 
 Pages and the menu have their own screens, see [Pages and navigation menu](/docs/sites/pages-and-navigation). Videos, maps, calendars and other services are covered in [Videos, maps and other services](/docs/sites/embeds-and-integrations).
 
@@ -132,40 +132,40 @@ The **Options** column lists the settings you find in the right panel when the b
 
 **Layout**
 
-| Block          | What it does                                                                   | Options                                                                                                                                                                                                             |
-| -------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Hero | Big banner with a title and subtitle at the top of a page. | **Banner image**, **Image size** (**Small**, **Medium**, **Large**, with a banner), **Show server icon** (your Discord server's icon above the title), **Alignment**, **Background**, optional **Buttons** |
-| Section header | A heading to introduce a new section.                                          | **Alignment** (left, center, right)                                                                                                                                                                                 |
-| Columns | Place blocks side by side. Columns stack on small screens. | **Gap** (**Small**, **Medium**, **Large**), **Same height**, the number of columns and **Column widths**, see [Column widths](#column-widths) |
-| Spacer         | Add vertical empty space between blocks.                                       | **Height (px)**, 32 by default                                                                                                                                                                                      |
-| Divider        | A horizontal line to separate content.                                         | **Style** (**Solid**, **Dashed**, **Dotted**) and **Color** (**Primary**, **Secondary**, **Accent**, **Border**, **Muted**)                                                                                         |
-| Card grid | A grid of cards with images, titles and links. | **Columns**, **Image shape**, **Image fit** (**Fill and crop** or **Show the whole image**), **Image style**, card border color and width, **Corner radius**, and per card an **Image**, a **Link URL**, a **Card color** and optional **Buttons** |
-| Tabs           | Group content into switchable tabs. Each tab can hold blocks.                  | **Blocks in this tab**, see [Blocks inside tabs and accordion items](#blocks-in-tabs)                                                                                                                               |
-| Accordion      | Expandable sections. Each item can hold blocks.                                | **Allow several open at once** lets more than one section be open at a time. When it is off, opening one closes the others. **Blocks in this item**, see [Blocks inside tabs and accordion items](#blocks-in-tabs). |
+| Block          | What it does                                                  | Options                                                                                                                                                                                                                                            |
+| -------------- | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Hero           | Big banner with a title and subtitle at the top of a page.    | **Banner image**, **Image size** (**Small**, **Medium**, **Large**, with a banner), **Show server icon** (your Discord server's icon above the title), **Alignment**, **Background**, optional **Buttons**                                         |
+| Section header | A heading to introduce a new section.                         | **Alignment** (left, center, right)                                                                                                                                                                                                                |
+| Columns        | Place blocks side by side. Columns stack on small screens.    | **Gap** (**Small**, **Medium**, **Large**), **Same height**, the number of columns and **Column widths**, see [Column widths](#column-widths)                                                                                                      |
+| Spacer         | Add vertical empty space between blocks.                      | **Height (px)**, 32 by default                                                                                                                                                                                                                     |
+| Divider        | A horizontal line to separate content.                        | **Style** (**Solid**, **Dashed**, **Dotted**) and **Color** (**Primary**, **Secondary**, **Accent**, **Border**, **Muted**)                                                                                                                        |
+| Card grid      | A grid of cards with images, titles and links.                | **Columns**, **Image shape**, **Image fit** (**Fill and crop** or **Show the whole image**), **Image style**, card border color and width, **Corner radius**, and per card an **Image**, a **Link URL**, a **Card color** and optional **Buttons** |
+| Tabs           | Group content into switchable tabs. Each tab can hold blocks. | **Blocks in this tab**, see [Blocks inside tabs and accordion items](#blocks-in-tabs)                                                                                                                                                              |
+| Accordion      | Expandable sections. Each item can hold blocks.               | **Allow several open at once** lets more than one section be open at a time. When it is off, opening one closes the others. **Blocks in this item**, see [Blocks inside tabs and accordion items](#blocks-in-tabs).                                |
 
 **Content**
 
-| Block                                   | What it does                                       | Options                                                                                                                                                |
-| --------------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Text                                    | A rich text block written in Markdown.             | **Background**                                                                                                                                         |
-| Image | A single image with an optional caption and link. | **Alt text** (describes the image for screen readers), **Caption**, **Link URL**, **Width**, **Shape** |
-| Image gallery | Show several images in a grid. | **Columns**, **Image style**, and per image the **Image**, **Alt text** and **Caption** |
-| [Embed](/docs/sites/embeds-and-integrations#embed-block) | A video, map, calendar, form or newsletter from another website. | **URL**, **Title**, **Aspect ratio** (**Default**, 16:9, 4:3, 1:1, **Fixed height**) |
-| [Custom HTML](/docs/sites/embeds-and-integrations#custom-html) | A finished HTML page, such as a newsletter archive. Scripts and forms don't run. | **HTML**, **Title**, **Height (px)**, **Background color** |
-| Quote                                   | Highlight a quote with an optional author.         | **Avatar**, a picture shown next to the author                                                                                                         |
-| Call to action                          | A prompt with buttons to drive an action.          | **Buttons**, each with a **Link URL**, a **Style** (**Primary**, **Secondary**, **Outline**) and its own look, see [Buttons](#buttons), **Background** |
-| Icon grid                               | A grid of icons with short labels.                 | **Columns**, and per item an **Icon** or an **Image** (see [Icon picker](#icon-picker))                                                                |
-| Countdown                               | A live countdown to a date and time.               | **Target date**, **Message when time's up** (shown once the countdown is over)                                                                         |
-| [Form](/docs/sites/forms) | An application or contact form people can fill in. | **Form** (which form to show), **Thank-you message**, the submit button's text, style, color and font |
-| [Latest posts](/docs/sites/blog)        | Cards linking to your newest blog posts.           | **How many posts**, 3 by default                                                                                                                       |
-| [Events](/docs/sites/events) | Upcoming Discord events from your server. Paused for new blocks during the beta. | **How many events**, 3 by default, and **Countdown to the next event** |
-| [Table of contents](#table-of-contents) | A list of links to the headings on this page.      | **Title**, **Levels to list**, **Numbered**, **Include rules**                                                                                         |
+| Block                                                          | What it does                                                                     | Options                                                                                                                                                |
+| -------------------------------------------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Text                                                           | A rich text block written in Markdown.                                           | **Background**                                                                                                                                         |
+| Image                                                          | A single image with an optional caption and link.                                | **Alt text** (describes the image for screen readers), **Caption**, **Link URL**, **Width**, **Shape**                                                 |
+| Image gallery                                                  | Show several images in a grid.                                                   | **Columns**, **Image style**, and per image the **Image**, **Alt text** and **Caption**                                                                |
+| [Embed](/docs/sites/embeds-and-integrations#embed-block)       | A video, map, calendar, form or newsletter from another website.                 | **URL**, **Title**, **Aspect ratio** (**Default**, 16:9, 4:3, 1:1, **Fixed height**)                                                                   |
+| [Custom HTML](/docs/sites/embeds-and-integrations#custom-html) | A finished HTML page, such as a newsletter archive. Scripts and forms don't run. | **HTML**, **Title**, **Height (px)**, **Background color**                                                                                             |
+| Quote                                                          | Highlight a quote with an optional author.                                       | **Avatar**, a picture shown next to the author                                                                                                         |
+| Call to action                                                 | A prompt with buttons to drive an action.                                        | **Buttons**, each with a **Link URL**, a **Style** (**Primary**, **Secondary**, **Outline**) and its own look, see [Buttons](#buttons), **Background** |
+| Icon grid                                                      | A grid of icons with short labels.                                               | **Columns**, and per item an **Icon** or an **Image** (see [Icon picker](#icon-picker))                                                                |
+| Countdown                                                      | A live countdown to a date and time.                                             | **Target date**, **Message when time's up** (shown once the countdown is over)                                                                         |
+| [Form](/docs/sites/forms)                                      | An application or contact form people can fill in.                               | **Form** (which form to show), **Thank-you message**, the submit button's text, style, color and font                                                  |
+| [Latest posts](/docs/sites/blog)                               | Cards linking to your newest blog posts.                                         | **How many posts**, 3 by default                                                                                                                       |
+| [Events](/docs/sites/events)                                   | Upcoming Discord events from your server. Paused for new blocks during the beta. | **How many events**, 3 by default, and **Countdown to the next event**                                                                                 |
+| [Table of contents](#table-of-contents)                        | A list of links to the headings on this page.                                    | **Title**, **Levels to list**, **Numbered**, **Include rules**                                                                                         |
 
 **Discord**
 
 | Block                       | What it does                                        | Options                                                                                                                                                  |
 | --------------------------- | --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Join button](#join-button) | A button that invites visitors to your Discord. | **Style**, **Size**, **Button color**, **Button font**, **Show member count**, see [Join button](#join-button) |
+| [Join button](#join-button) | A button that invites visitors to your Discord.     | **Style**, **Size**, **Button color**, **Button font**, **Show member count**, see [Join button](#join-button)                                           |
 | Links                       | A list or grid of links.                            | **Layout** (**List** or **Grid**), **Show icons**, and per link a **Link URL** and an optional **Icon** image                                            |
 | About                       | A rich text block about your community.             | None, everything is edited on the page                                                                                                                   |
 | Staff team                  | Introduce your team members, with optional buttons. | **Layout** (**Default** or **Compact**, which fits more people in a row), and an **Avatar** and optional **Buttons** per member, see [Buttons](#buttons) |
@@ -317,13 +317,13 @@ Every change re-skins the live canvas straight away, so you see the result as yo
 
 Yes. **Design** has an **Effects** section with a **Motion style**: **Off**, **Subtle** (sections fade in, buttons and cards lift slightly), **Lively** (sections rise in, buttons grow, cards glow) or **Custom**. Under **Fine-tune** you set each part yourself:
 
-| Setting              | Choices                                                            |
-| -------------------- | ------------------------------------------------------------------ |
-| **Sections appear**  | Just appear, Fade in, Rise and fade in, Slide in, Zoom in          |
-| **Speed**            | Fast, Normal, Slow                                                 |
-| **Buttons**          | No effect, Lift, Glow, Grow, Brighten                              |
-| **Cards**            | No effect, Lift, Glow, Zoom                                        |
-| **Page changes**     | None, Fade, Slide                                                  |
+| Setting             | Choices                                                   |
+| ------------------- | --------------------------------------------------------- |
+| **Sections appear** | Just appear, Fade in, Rise and fade in, Slide in, Zoom in |
+| **Speed**           | Fast, Normal, Slow                                        |
+| **Buttons**         | No effect, Lift, Glow, Grow, Brighten                     |
+| **Cards**           | No effect, Lift, Glow, Zoom                               |
+| **Page changes**    | None, Fade, Slide                                         |
 
 The editor shows hover effects. Scroll effects and page changes show on your live site and in previews. Visitors who prefer less motion never see effects.
 
@@ -417,7 +417,7 @@ If the live preview is unavailable, the editor drops into a fallback mode. You s
 There is no Save button. The editor saves the current page on its own a couple of seconds after you stop typing. The chip in the top bar tells you where things stand:
 
 - **Saved** - everything is stored.
-- **Saving…** - a save is in progress.
+- **Saving...** - a save is in progress.
 - **Needs attention** - a save could not go through. Click the chip to see why.
 - **Conflict** - the page was changed somewhere else. See [Changed somewhere else](#save-conflict).
 

@@ -47,16 +47,16 @@ When the leaderboard is enabled, users earn 1 point for each correct guess.
 
 In this configuration file, you can configure the flag quiz. Open it in your [dashboard](https://scnx.app/glink?page=bot/configuration?file=flag-quiz%7Cconfig).
 
-| Field                                     | Description                                                                         |
-| ----------------------------------------- | ----------------------------------------------------------------------------------- |
-| Game-Channel                              | The text channel where the quiz takes place. The channel must be empty.             |
-| Maximum first-letter reveals per user per hour | Maximum number of first-letter reveals a user can request per hour. Default: 10. |
-| Maximum amount of skips per user per hour | Maximum number of times a user can skip a flag per hour. Default: 2. |
-| Delete wrong guesses? (recommended)       | If enabled, wrong guesses are deleted after 5 seconds to keep the channel clean.    |
-| Minimum difficultly | The minimum difficulty of flags shown (1 = easiest, 5 = hardest). Default: 1. |
-| Maximum difficultly | The maximum difficulty of flags shown (1 = easiest, 5 = hardest). Default: 5. |
-| Enable Leaderboard                        | If enabled, a leaderboard button appears and users earn points for correct guesses. |
-| Immunity roles                            | Roles that are exempt from skip and first-letter rate limits.                       |
+| Field                                          | Description                                                                         |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Game-Channel                                   | The text channel where the quiz takes place. The channel must be empty.             |
+| Maximum first-letter reveals per user per hour | Maximum number of first-letter reveals a user can request per hour. Default: 10.    |
+| Maximum amount of skips per user per hour      | Maximum number of times a user can skip a flag per hour. Default: 2.                |
+| Delete wrong guesses? (recommended)            | If enabled, wrong guesses are deleted after 5 seconds to keep the channel clean.    |
+| Minimum difficultly                            | The minimum difficulty of flags shown (1 = easiest, 5 = hardest). Default: 1.       |
+| Maximum difficultly                            | The maximum difficulty of flags shown (1 = easiest, 5 = hardest). Default: 5.       |
+| Enable Leaderboard                             | If enabled, a leaderboard button appears and users earn points for correct guesses. |
+| Immunity roles                                 | Roles that are exempt from skip and first-letter rate limits.                       |
 
 ## Troubleshooting {#troubleshooting}
 
