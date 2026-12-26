@@ -27,15 +27,15 @@ Open **Pages** in the sidebar (or from the editor's top bar). Every page of your
 
 ![The Pages screen listing every page with its address and layout](@site/docs/assets/sites/en/pages-list.png)
 
-| You want to                          | Do this                                                                        |
-| ------------------------------------ | ------------------------------------------------------------------------------ |
-| Add a page                           | **New page**, see [Adding a page](#add-page)                                   |
-| Edit what is on a page               | **Open in editor**                                                             |
-| Change the title, address or layout  | **Settings** in the page's menu, or click its title                            |
-| Delete a page                        | **Delete page** in the page's menu. Your home page can't be deleted.           |
-| Change the order                     | Drag a page by its handle, or click **Reorder** for move buttons               |
-| Find a page                          | Search by title, address or tag, or filter by tag                              |
-| Change many pages at once            | Tick them, see [Changing several pages at once](#bulk)                         |
+| You want to                         | Do this                                                              |
+| ----------------------------------- | -------------------------------------------------------------------- |
+| Add a page                          | **New page**, see [Adding a page](#add-page)                         |
+| Edit what is on a page              | **Open in editor**                                                   |
+| Change the title, address or layout | **Settings** in the page's menu, or click its title                  |
+| Delete a page                       | **Delete page** in the page's menu. Your home page can't be deleted. |
+| Change the order                    | Drag a page by its handle, or click **Reorder** for move buttons     |
+| Find a page                         | Search by title, address or tag, or filter by tag                    |
+| Change many pages at once           | Tick them, see [Changing several pages at once](#bulk)               |
 
 You can switch between **Cards** and **List** view, and sort by **Manual order**, **Name** or **Last edited**. Reordering only works in manual order with no search and no tag filter. The manual order is also the order of your pages in your sitemap. It does not change your menu.
 
@@ -114,11 +114,11 @@ Yes. Under **Layout**, pick **Top bar** (a bar across the top of every page) or 
 
 ### Menu items {#navigation-items}
 
-| Button                | What it adds                                                                                                                                              |
-| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Button                | What it adds                                                                                                                                                                |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Add page link**     | A link to one of your pages. **Blog** is under **Built-in pages**. You can also point at a section of a page, see [Linking to a section](/docs/sites/editor#section-links). |
-| **Add external link** | A link to another website, like `https://example.com`. `mailto:` and `tel:` links work too. External links open in a new tab.                             |
-| **Add group**         | A container for several links. On a computer it is a dropdown (or opens in place in a sidebar). A group does not link anywhere itself.                    |
+| **Add external link** | A link to another website, like `https://example.com`. `mailto:` and `tel:` links work too. External links open in a new tab.                                               |
+| **Add group**         | A container for several links. On a computer it is a dropdown (or opens in place in a sidebar). A group does not link anywhere itself.                                      |
 
 Every item needs menu text. The order on this screen is the order visitors see. Use the arrows to move an item, and the indent buttons to move it into the group above or back out. Groups can't hold other groups, and the screen tells you when the top level or a group is full. Removing a group removes the menu items inside it, not your pages.
 

@@ -49,15 +49,15 @@ Dein Bot liest dafür selbst den öffentlichen RSS-Feed des Subreddits. Wie viel
 
 ### Nachrichten-Parameter {#parameters}
 
-| Parameter | Wird ersetzt durch |
-| --- | --- |
-| `%title%` | Titel des Threads |
-| `%url%` | Link zum Thread |
-| `%authorName%` | Verfasser des Threads |
-| `%subredditName%` | Name des Subreddits |
-| `%subredditTitle%` | Titel des Subreddit-Feeds |
+| Parameter             | Wird ersetzt durch             |
+| --------------------- | ------------------------------ |
+| `%title%`             | Titel des Threads              |
+| `%url%`               | Link zum Thread                |
+| `%authorName%`        | Verfasser des Threads          |
+| `%subredditName%`     | Name des Subreddits            |
+| `%subredditTitle%`    | Titel des Subreddit-Feeds      |
 | `%subredditSubtitle%` | Untertitel des Subreddit-Feeds |
-| `%mediaURL%` | Vorschaubild, kann leer sein |
+| `%mediaURL%`          | Vorschaubild, kann leer sein   |
 
 ## Fehlerbehebung {#troubleshooting}
 

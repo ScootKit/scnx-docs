@@ -45,10 +45,10 @@ By default, users have to wait 24 hours between two edits of their role. You can
 
 <SlashCommandExplanation />
 
-| Command                                                           | Description                                                                                                                                                               |
-| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Command                                                           | Description                                                                                                                                                                                                              |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `/color-me manage name:<Text> [color:<Text>] [icon:<Attachment>]` | Create or update your custom role. Provide a name for the role. Optionally specify a hex color code (e.g., `#FF5733`) and upload an icon image (requires Boost Level 2+). Without a color, the role is gold (`#F1C40F`). |
-| `/color-me remove confirm:<Boolean>`                              | Delete your custom role. Set confirm to `true` to confirm the deletion.                                                                                                   |
+| `/color-me remove confirm:<Boolean>`                              | Delete your custom role. Set confirm to `true` to confirm the deletion.                                                                                                                                                  |
 
 ## Configuration {#configuration}
 

@@ -46,10 +46,10 @@ Standardmäßig müssen Nutzer zwischen zwei Änderungen an ihrer Rolle 24 Stund
 
 <SlashCommandExplanation />
 
-| Befehl                                                            | Beschreibung                                                                                                                                                                                                         |
-| ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Befehl                                                            | Beschreibung                                                                                                                                                                                                                                                           |
+| ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `/color-me manage name:<Text> [color:<Text>] [icon:<Attachment>]` | Erstelle oder aktualisiere deine benutzerdefinierte Rolle. Gib einen Namen für die Rolle an. Optional kannst du einen Hex-Farbcode (z. B. `#FF5733`) angeben und ein Icon-Bild hochladen (erfordert Boost-Level 2+). Ohne Farbe wird die Rolle goldfarben (`#F1C40F`). |
-| `/color-me remove confirm:<Boolean>`                              | Lösche deine benutzerdefinierte Rolle. Setze confirm auf `true`, um die Löschung zu bestätigen.                                                                                                                      |
+| `/color-me remove confirm:<Boolean>`                              | Lösche deine benutzerdefinierte Rolle. Setze confirm auf `true`, um die Löschung zu bestätigen.                                                                                                                                                                        |
 
 ## Konfiguration {#configuration}
 

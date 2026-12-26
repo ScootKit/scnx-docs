@@ -15,15 +15,15 @@ For servers that use one or more other bots and want to switch to their own SCNX
 
 ## What carries over {#carries-over}
 
-| Data                       | What happens                                                                 |
-| -------------------------- | ---------------------------------------------------------------------------- |
-| Channels, roles, permissions | Stay. They belong to your server, not to a bot                             |
-| Levels and XP              | No import. Set values by hand, see [below](#levels)                          |
-| Warnings and mod history   | No import from other bots. Keep the old log channel                          |
-| Ticket transcripts         | Stay in the old bot. Export them there first                                 |
-| Buttons of the old bot     | Belong to the old bot and stop working when it leaves                        |
-| Reaction role messages     | The message can stay, SCNX can attach [reaction roles](/docs/custom-bot/modules/bot/reaction-roles) to it |
-| Custom commands            | Rebuild them with [Custom Commands](/docs/custom-commands/intro)             |
+| Data                         | What happens                                                                                              |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Channels, roles, permissions | Stay. They belong to your server, not to a bot                                                            |
+| Levels and XP                | No import. Set values by hand, see [below](#levels)                                                       |
+| Warnings and mod history     | No import from other bots. Keep the old log channel                                                       |
+| Ticket transcripts           | Stay in the old bot. Export them there first                                                              |
+| Buttons of the old bot       | Belong to the old bot and stop working when it leaves                                                     |
+| Reaction role messages       | The message can stay, SCNX can attach [reaction roles](/docs/custom-bot/modules/bot/reaction-roles) to it |
+| Custom commands              | Rebuild them with [Custom Commands](/docs/custom-commands/intro)                                          |
 
 ## Move in this order {#order}
 

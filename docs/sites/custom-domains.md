@@ -139,13 +139,13 @@ Any other provider (IONOS, Squarespace, OVH, Porkbun, and so on) works the same 
 
 ### Common DNS mistakes {#dns-mistakes}
 
-| Mistake | Fix |
-| --- | --- |
-| The full name was typed into a field that adds your domain, giving `www.example.com.example.com` | Use only `www` and `_scnx-verify.www` |
-| On Cloudflare the CNAME has the orange proxy cloud | Switch it to **DNS only** |
-| An A or other record with the same name already exists, so the CNAME can't be saved or isn't used | Remove the old record for that name, if nothing else needs it |
-| The TXT value was shortened or has extra characters | Copy the whole value with the copy button, starting with `scnx-site-verification=` |
-| The root domain `example.com` at a provider other than Cloudflare | Connect `www.example.com` and [redirect the root domain](#redirect-to-www) |
+| Mistake                                                                                           | Fix                                                                                |
+| ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| The full name was typed into a field that adds your domain, giving `www.example.com.example.com`  | Use only `www` and `_scnx-verify.www`                                              |
+| On Cloudflare the CNAME has the orange proxy cloud                                                | Switch it to **DNS only**                                                          |
+| An A or other record with the same name already exists, so the CNAME can't be saved or isn't used | Remove the old record for that name, if nothing else needs it                      |
+| The TXT value was shortened or has extra characters                                               | Copy the whole value with the copy button, starting with `scnx-site-verification=` |
+| The root domain `example.com` at a provider other than Cloudflare                                 | Connect `www.example.com` and [redirect the root domain](#redirect-to-www)         |
 
 ## How do I check my domain? {#verify}
 
@@ -170,40 +170,40 @@ On an active domain, click **Show DNS records** to see the two records again.
 
 ### Messages after Verify or Add {#messages}
 
-**"We couldn't find either DNS record yet. New records can take a while to spread. Check both below and try again."**  
-Cause: Neither record is visible yet.  
+**"We couldn't find either DNS record yet. New records can take a while to spread. Check both below and try again."**
+Cause: Neither record is visible yet.
 Fix: Check both records, wait, try again.
 
-**"We found your TXT record, but not the CNAME record. Check the CNAME below and try again."**  
-Cause: The routing record is missing or wrong.  
+**"We found your TXT record, but not the CNAME record. Check the CNAME below and try again."**
+Cause: The routing record is missing or wrong.
 Fix: Point the CNAME at `sites.scnx.app`, and on Cloudflare use **DNS only**.
 
-**"Your domain points at us, but we couldn't find the TXT record that proves it's yours. Check the TXT record below and try again."**  
-Cause: The TXT record is missing or wrong.  
+**"Your domain points at us, but we couldn't find the TXT record that proves it's yours. Check the TXT record below and try again."**
+Cause: The TXT record is missing or wrong.
 Fix: Check the name starts with `_scnx-verify.` and the value is complete.
 
-**"We found your TXT record, but your domain doesn't point at us yet. Check the ALIAS record below and try again."**  
-Cause: Root domain without the routing record.  
+**"We found your TXT record, but your domain doesn't point at us yet. Check the ALIAS record below and try again."**
+Cause: Root domain without the routing record.
 Fix: Add the record pointing to `sites.scnx.app`.
 
-**"That check didn't pass, but your domain is still active."**  
-Cause: A regular or manual check failed once.  
+**"That check didn't pass, but your domain is still active."**
+Cause: A regular or manual check failed once.
 Fix: Check your records, then verify again.
 
-**"That doesn't look like a valid domain. Please check it and try again."**  
-Cause: Typo, or something like `https://` or a path in the field.  
+**"That doesn't look like a valid domain. Please check it and try again."**
+Cause: Typo, or something like `https://` or a path in the field.
 Fix: Enter only the domain, like `www.example.com`.
 
-**"That domain is already in use."**  
-Cause: It is connected to a site already.  
+**"That domain is already in use."**
+Cause: It is connected to a site already.
 Fix: Remove it there first.
 
-**"That domain is reserved and can't be used."**  
-Cause: It is one we keep for ourselves.  
+**"That domain is reserved and can't be used."**
+Cause: It is one we keep for ourselves.
 Fix: Use your own domain.
 
-**"... can't be connected directly"**  
-Cause: A root domain outside Cloudflare.  
+**"... can't be connected directly"**
+Cause: A root domain outside Cloudflare.
 Fix: Use **Connect www.** and redirect the root.
 
 ## After it is active {#after}

@@ -40,14 +40,14 @@ Change **Minimum account age**, **Require profile picture** and **Maximal count 
 
 Open **Verification-Configuration**:
 
-| Field                                  | Example value                        |
-| -------------------------------------- | ------------------------------------ |
-| Enabled?                               | On                                   |
-| Role for users that passed verification | Member                              |
-| Type of verification                   | Button click, or Image Captcha       |
-| Verification Channel                   | #verify                              |
-| Verification Log Channel               | #mod-log                             |
-| Action on failure of verification      | kick                                 |
+| Field                                   | Example value                  |
+| --------------------------------------- | ------------------------------ |
+| Enabled?                                | On                             |
+| Role for users that passed verification | Member                         |
+| Type of verification                    | Button click, or Image Captcha |
+| Verification Channel                    | #verify                        |
+| Verification Log Channel                | #mod-log                       |
+| Action on failure of verification       | kick                           |
 
 Use an empty channel for `#verify`. The bot posts and pins a message with a **Verify Me** button after the reload. **Button** only asks for one click. **Image Captcha** stops simple automated accounts. **Manual** lets your staff approve each person.
 

@@ -111,17 +111,17 @@ Layout-Einstellungen gehören zur Seite. Anders als die Ankündigungsleiste und 
 **Die Ankündigungsleiste erscheint nicht.**
 Prüfe, ob **Ankündigungsleiste anzeigen** an ist und die Nachricht Text hat. Im Wartungsmodus und auf Seiten ohne Navigation und Fußzeile wird sie nicht angezeigt. Wer sie weggeklickt hat, sieht sie erst wieder, wenn du den Text änderst.
 
-**„Eine deiner Seiten nutzt bereits diese Adresse.“ oder „Für diesen Pfad gibt es bereits eine Weiterleitung.“**
+**„Eine deiner Seiten nutzt bereits diese Adresse." oder „Für diesen Pfad gibt es bereits eine Weiterleitung."**
 Eine Seite oder eine andere Weiterleitung belegt den Pfad. Nimm einen anderen oder lösche Seite bzw. Weiterleitung.
 
-**„Deine Startseite kann nicht weitergeleitet werden.“ oder die Meldung, dass ein Pfad von deiner Website genutzt wird.**
+**„Deine Startseite kann nicht weitergeleitet werden." oder die Meldung, dass ein Pfad von deiner Website genutzt wird.**
 Startseite, `/blog`, `/search`, `/embeds`, `/sitemap.xml` und `/robots.txt` gehören deiner Website.
 
-**„Der Pfad muss mit / beginnen und darf nur Kleinbuchstaben, Zahlen, Bindestriche, Punkte und Schrägstriche enthalten.“**
+**„Der Pfad muss mit / beginnen und darf nur Kleinbuchstaben, Zahlen, Bindestriche, Punkte und Schrägstriche enthalten."**
 Gib nur den Pfad ein, etwa `/alte-regeln`, nicht die ganze Webadresse.
 
-**„Eine Weiterleitung kann nicht auf sich selbst zeigen.“**
+**„Eine Weiterleitung kann nicht auf sich selbst zeigen."**
 **Von** und **Nach** sind gleich. Ändere das Ziel.
 
-**„Unsere Sicherheitsprüfung hat dieses Ziel abgelehnt. Bitte nutze einen anderen Link.“**
+**„Unsere Sicherheitsprüfung hat dieses Ziel abgelehnt. Bitte nutze einen anderen Link."**
 Wähle ein anderes Ziel.

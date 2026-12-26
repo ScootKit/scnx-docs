@@ -27,11 +27,11 @@ On the [Bot Log-In page](/docs/custom-bot/login-as-bot), post a message with one
 
 Enable [RSS-Notifications](/docs/custom-bot/modules/integrations/rss-notifications) and add a feed. For releases of a public GitHub repository, the feed address is `https://github.com/OWNER/REPOSITORY/releases.atom`.
 
-| Field               | Example value                                                |
-| ------------------- | ------------------------------------------------------------ |
-| Channel             | #changelog                                                   |
-| RSS / Atom Feed URL | your release or changelog feed                               |
-| Message             | `<@&ROLE_ID> New release: %title% %url%`                     |
+| Field               | Example value                            |
+| ------------------- | ---------------------------------------- |
+| Channel             | #changelog                               |
+| RSS / Atom Feed URL | your release or changelog feed           |
+| Message             | `<@&ROLE_ID> New release: %title% %url%` |
 
 Put the role mention in the message text, not in an embed. The bot checks every fifteen minutes and only announces items published within the last thirty minutes. How many feeds you can add depends on your plan.
 

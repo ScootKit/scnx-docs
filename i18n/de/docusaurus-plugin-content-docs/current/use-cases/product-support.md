@@ -27,12 +27,12 @@ Das Ticket-System öffnet pro Anliegen einen privaten Kanal. Sollen Kunden dem B
 
 Öffne [Ticket-Themen](https://scnx.app/de/glink?page=support-system/ticket-system/ticket-topics), aktiviere **Ticket-Themen aktivieren** und starte deinen Support-Bot neu. Ein Beispiel für einen Shop:
 
-| Thema                 | Von Mitgliedern wählbar | Formular          | Wofür                            |
-| --------------------- | ----------------------- | ----------------- | -------------------------------- |
-| Frage zur Bestellung  | Ja                      | Bestellnummer     | Versand, Rechnung, Rückgabe      |
-| Technisches Problem   | Ja                      | Version, Schritte | Das Produkt funktioniert nicht   |
-| Vor dem Kauf          | Ja                      | keins             | Fragen von Neukunden             |
-| Zweite Stufe          | Nein                    | keins             | Ziel für eskalierte Tickets      |
+| Thema                | Von Mitgliedern wählbar | Formular          | Wofür                          |
+| -------------------- | ----------------------- | ----------------- | ------------------------------ |
+| Frage zur Bestellung | Ja                      | Bestellnummer     | Versand, Rechnung, Rückgabe    |
+| Technisches Problem  | Ja                      | Version, Schritte | Das Produkt funktioniert nicht |
+| Vor dem Kauf         | Ja                      | keins             | Fragen von Neukunden           |
+| Zweite Stufe         | Nein                    | keins             | Ziel für eskalierte Tickets    |
 
 Bei **Zweite Stufe** schaltest du die Option aus, mit der Mitglieder ein Ticket zu diesem Thema eröffnen können. Bearbeiten andere Personen diese Fälle, gib dem Thema mit **Teammitglieder-Rollen überschreiben** eigene Rollen.
 

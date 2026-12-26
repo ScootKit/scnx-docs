@@ -23,11 +23,11 @@ Recruiting is covered in [Staff applications](/docs/use-cases/staff-applications
 
 Three settings are independent. A new lead often needs all of them:
 
-| What the person should do                  | Where you set it                                                                                      |
-| ------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
-| Warn, mute, kick or ban members            | [Moderation levels](/docs/custom-bot/modules/moderation#configuration-modlevels)                      |
-| Approve leave, issue infractions to staff  | **Supervisor Roles** of the Staff Management System                                                   |
-| Change bot settings in the SCNX dashboard  | [Trusted Admins](/docs/scnx/guilds/trusted-admins#permissions)                                        |
+| What the person should do                 | Where you set it                                                                 |
+| ----------------------------------------- | -------------------------------------------------------------------------------- |
+| Warn, mute, kick or ban members           | [Moderation levels](/docs/custom-bot/modules/moderation#configuration-modlevels) |
+| Approve leave, issue infractions to staff | **Supervisor Roles** of the Staff Management System                              |
+| Change bot settings in the SCNX dashboard | [Trusted Admins](/docs/scnx/guilds/trusted-admins#permissions)                   |
 
 ## Set it up {#setup}
 
@@ -50,14 +50,14 @@ Several parts of the module are on as soon as you enable it, including shifts, i
 
 In the **Shift Management** file:
 
-| Field                | Example value                 | Effect                                      |
-| -------------------- | ----------------------------- | ------------------------------------------- |
-| Enable Shifts        | On                            | Unlocks `/duty`                             |
-| On-Duty Role         | On duty                       | Everyone sees who is available              |
-| Duty Types           | Moderation, Events            | Time is tracked per type                    |
-| Enable Quota System  | On                            | Shows members whether they met their target |
-| Quota Timeframe      | Weekly                        |                                             |
-| Role Quotas          | Staff: 3 hours, Team Lead: 2  | The highest listed role of a member counts  |
+| Field               | Example value                | Effect                                      |
+| ------------------- | ---------------------------- | ------------------------------------------- |
+| Enable Shifts       | On                           | Unlocks `/duty`                             |
+| On-Duty Role        | On duty                      | Everyone sees who is available              |
+| Duty Types          | Moderation, Events           | Time is tracked per type                    |
+| Enable Quota System | On                           | Shows members whether they met their target |
+| Quota Timeframe     | Weekly                       |                                             |
+| Role Quotas         | Staff: 3 hours, Team Lead: 2 | The highest listed role of a member counts  |
 
 Leave **Minimum Shift Duration (minutes)** at `0` to start. Shifts shorter than this value are deleted for good.
 
@@ -67,12 +67,12 @@ A team member runs `/duty manage`, starts the shift, pauses for breaks and ends 
 
 Open the **LoA & RA Status** file. LoA means leave of absence, RA means reduced activity. Both are off until you turn on **Enable Status System**.
 
-| Field                        | Example value   |
-| ---------------------------- | --------------- |
-| LoA Role                     | On leave        |
-| Maximum LoA Duration (days)  | 60              |
-| Require Approval for LoA?    | On              |
-| Status Request Channel       | #leave-requests |
+| Field                       | Example value   |
+| --------------------------- | --------------- |
+| LoA Role                    | On leave        |
+| Maximum LoA Duration (days) | 60              |
+| Require Approval for LoA?   | On              |
+| Status Request Channel      | #leave-requests |
 
 Set the **Status Request Channel** if you require approval. Requests arrive there with buttons to approve or deny. A team member asks with `/staff-status loa request duration:2w reason:Exams`.
 

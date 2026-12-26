@@ -82,8 +82,8 @@ You can combine them, for example the Ticket System for account problems, Forum 
 | Close requests (user/staff confirmation) |   ❌    |      ✅       |      ❌       |
 | Close reasons (custom & predefined)      |   ✅    |      ✅       |      ❌       |
 | One ticket per user limit                |   ✅    |      ✅       |      ✅       |
-| Per-topic priority                       |   ✅¹    |      ✅¹       |      ✅       |
-| Priority by member role                  |   ✅¹    |      ✅¹       |      ✅       |
+| Per-topic priority                       |   ✅¹   |      ✅¹      |      ✅       |
+| Priority by member role                  |   ✅¹   |      ✅¹      |      ✅       |
 | Close / "mark solved" button             |   ✅    |      ✅       |      ✅       |
 | Apply a "solved" tag on close            |   ➖    |      ➖       |      ✅       |
 | Archive on close                         |   ✅    |      ❌       |      ✅       |
@@ -95,15 +95,15 @@ You can combine them, for example the Ticket System for account problems, Forum 
 
 ### Modmail or Ticket System: claiming and auto-close {#claiming-autoclose-differences}
 
-|                                        | Modmail                                                                       | Ticket System                                                                    |
-| -------------------------------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| Assign another team member             | `/modmail assign`                                                             | `/ticket assign`, if turned on                                                   |
-| Unassigned staff typing                | Optional. Their messages aren't sent to the member.                           | No such option. You can hide claimed tickets from them.                          |
-| Assignee when the topic changes        | Removed if "Remove assigned users on /transfer usage" is on                   | Removed if "Remove assigned staff when transferring a ticket?" is on in the topic |
-| Claim on first reply                   | Optional                                                                      | No                                                                               |
-| Lock the channel until claimed, rename | No                                                                            | Optional                                                                         |
-| Stop auto-close for one ticket         | `/modmail autoclose`, if allowed                                              | `/ticket autoclose`, if allowed, or put it on hold with `/ticket hold`           |
-| Reopen a closed ticket                 | Possible with "Allow reopen?" when the channel is kept                        | No                                                                               |
+|                                        | Modmail                                                     | Ticket System                                                                     |
+| -------------------------------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| Assign another team member             | `/modmail assign`                                           | `/ticket assign`, if turned on                                                    |
+| Unassigned staff typing                | Optional. Their messages aren't sent to the member.         | No such option. You can hide claimed tickets from them.                           |
+| Assignee when the topic changes        | Removed if "Remove assigned users on /transfer usage" is on | Removed if "Remove assigned staff when transferring a ticket?" is on in the topic |
+| Claim on first reply                   | Optional                                                    | No                                                                                |
+| Lock the channel until claimed, rename | No                                                          | Optional                                                                          |
+| Stop auto-close for one ticket         | `/modmail autoclose`, if allowed                            | `/ticket autoclose`, if allowed, or put it on hold with `/ticket hold`            |
+| Reopen a closed ticket                 | Possible with "Allow reopen?" when the channel is kept      | No                                                                                |
 
 ## Automation
 

@@ -49,16 +49,16 @@ Wenn die Bestenliste aktiviert ist, erhalten Benutzer 2 Punkte für einen richti
 
 In dieser Konfigurationsdatei kannst du das Emoji-Quiz konfigurieren. Öffne sie in deinem [Dashboard](https://scnx.app/de/glink?page=bot/configuration?file=emoji-quiz%7Cconfig).
 
-| Feld                                                   | Beschreibung                                                                                                                                                                    |
-| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Eigene Spiel-Fragen verwenden?                         | Falls aktiviert, werden deine benutzerdefinierten Fragen anstelle der integrierten Datenbank verwendet. Dies deaktiviert einige Funktionen wie den Schutz vor doppelten Fragen. |
-| Spiel-Kanal                                            | Der Textkanal, in dem das Quiz stattfindet. Der Kanal muss leer sein.                                                                                                           |
-| Maximale Anzahl aufgedeckter Anfangsbuchstaben pro Nutzer pro Stunde | Maximale Anzahl an Freischaltungen des ersten Buchstabens, die ein Benutzer pro Stunde anfordern kann. Standard: 10. |
-| Maximale Anzahl von Tipps pro Nutzer pro Stunde | Maximale Anzahl an Tippanfragen, die ein Benutzer pro Stunde stellen kann. Standard: 5. |
-| Maximale Anzahl von Überspringen pro Nutzer pro Stunde | Maximale Anzahl an Überspringungen einer Frage, die ein Benutzer pro Stunde durchführen kann. Standard: 2. |
-| Falsche Antworten löschen? (empfohlen)                 | Falls aktiviert, werden falsche Tipps nach 5 Sekunden gelöscht, um den Kanal sauber zu halten.                                                                                  |
-| Bestenliste aktivieren                                 | Falls aktiviert, erscheint eine Bestenlisten-Schaltfläche und Benutzer erhalten Punkte für richtige Tipps.                                                                      |
-| Immune Rollen                                          | Rollen, die von den Limits für das Überspringen, Hinweisen und Enthüllen des ersten Buchstabens ausgenommen sind.                                                               |
+| Feld                                                                 | Beschreibung                                                                                                                                                                    |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Eigene Spiel-Fragen verwenden?                                       | Falls aktiviert, werden deine benutzerdefinierten Fragen anstelle der integrierten Datenbank verwendet. Dies deaktiviert einige Funktionen wie den Schutz vor doppelten Fragen. |
+| Spiel-Kanal                                                          | Der Textkanal, in dem das Quiz stattfindet. Der Kanal muss leer sein.                                                                                                           |
+| Maximale Anzahl aufgedeckter Anfangsbuchstaben pro Nutzer pro Stunde | Maximale Anzahl an Freischaltungen des ersten Buchstabens, die ein Benutzer pro Stunde anfordern kann. Standard: 10.                                                            |
+| Maximale Anzahl von Tipps pro Nutzer pro Stunde                      | Maximale Anzahl an Tippanfragen, die ein Benutzer pro Stunde stellen kann. Standard: 5.                                                                                         |
+| Maximale Anzahl von Überspringen pro Nutzer pro Stunde               | Maximale Anzahl an Überspringungen einer Frage, die ein Benutzer pro Stunde durchführen kann. Standard: 2.                                                                      |
+| Falsche Antworten löschen? (empfohlen)                               | Falls aktiviert, werden falsche Tipps nach 5 Sekunden gelöscht, um den Kanal sauber zu halten.                                                                                  |
+| Bestenliste aktivieren                                               | Falls aktiviert, erscheint eine Bestenlisten-Schaltfläche und Benutzer erhalten Punkte für richtige Tipps.                                                                      |
+| Immune Rollen                                                        | Rollen, die von den Limits für das Überspringen, Hinweisen und Enthüllen des ersten Buchstabens ausgenommen sind.                                                               |
 
 ### Eigene Spielfragen {#config-custom}
 

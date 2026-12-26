@@ -27,12 +27,12 @@ Send a message to a channel when a streamer goes live on Twitch.
 
 ## Example: announce your own streams with a ping {#example}
 
-| Setting | Value |
-| --- | --- |
-| Streamer | your Twitch login name, for example `yourname` |
-| Channel | #live |
+| Setting       | Value                                                       |
+| ------------- | ----------------------------------------------------------- |
+| Streamer      | your Twitch login name, for example `yourname`              |
+| Channel       | #live                                                       |
 | Live-Messages | `<@&ROLE_ID> %streamer% is live with %game%: %title% %url%` |
-| Use Live-Role | on, with your Discord-User ID and a "Live" role |
+| Use Live-Role | on, with your Discord-User ID and a "Live" role             |
 
 When you go live, the bot posts the message within a few minutes and gives you the role. When the stream ends, it removes the role. How many streamers you can add depends on your plan.
 
@@ -61,13 +61,13 @@ This configuration file allows you to set up Twitch streamers to monitor. Open i
 
 ### Message parameters {#parameters}
 
-| Parameter | Replaced with |
-| --- | --- |
-| `%streamer%` | Display name of the streamer |
-| `%game%` | Game or category |
-| `%title%` | Stream title |
-| `%url%` | Link to the channel |
-| `%thumbnailUrl%` | Preview image of the stream |
+| Parameter        | Replaced with                |
+| ---------------- | ---------------------------- |
+| `%streamer%`     | Display name of the streamer |
+| `%game%`         | Game or category             |
+| `%title%`        | Stream title                 |
+| `%url%`          | Link to the channel          |
+| `%thumbnailUrl%` | Preview image of the stream  |
 
 ## Troubleshooting {#troubleshooting}
 

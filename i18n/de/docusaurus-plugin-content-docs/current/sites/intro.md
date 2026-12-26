@@ -119,9 +119,9 @@ Sobald deine Website existiert, hat der Bereich **Sites** in der Seitenleiste de
 | Eintrag       | Was du dort machst                                                                                                                                                                            |
 | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Übersicht     | Sieh deine Adresse, ob die Website veröffentlicht ist und wann du zuletzt veröffentlicht hast. Von hier öffnest du den Editor oder deine Statistiken.                                         |
-| Seiten        | Seiten anlegen, sortieren, ordnen und löschen und Adresse und Layout festlegen. Siehe [Seiten](/docs/sites/pages-and-navigation#pages).                                                                    |
+| Seiten        | Seiten anlegen, sortieren, ordnen und löschen und Adresse und Layout festlegen. Siehe [Seiten](/docs/sites/pages-and-navigation#pages).                                                       |
 | Editor        | Der bildschirmfüllende Arbeitsbereich für Seiteninhalte, Design, den Fußbereich und das Veröffentlichen. Siehe [Der Editor-Arbeitsbereich](/docs/sites/editor).                               |
-| Navigation    | Bau das Menü oben auf deiner Website. Siehe [Navigation](/docs/sites/pages-and-navigation#navigation).                                                                                                      |
+| Navigation    | Bau das Menü oben auf deiner Website. Siehe [Navigation](/docs/sites/pages-and-navigation#navigation).                                                                                        |
 | Blog          | Beiträge schreiben und veröffentlichen. Siehe [Blog & Ankündigungen](/docs/sites/blog).                                                                                                       |
 | Formulare     | Formulare bauen und die Antworten lesen. Siehe [Formulare](/docs/sites/forms).                                                                                                                |
 | Domains       | Die Adresse deiner Website, eigene Domains und Weiterleitungen. Siehe [Eigene Domains](/docs/sites/custom-domains).                                                                           |
@@ -175,10 +175,10 @@ Das richtet sich automatisch nach dem Tarif deines Servers. Du musst nichts eins
 
 ## Probleme lösen {#troubleshooting}
 
-**Ich sehe Sites nicht, oder dort steht „Sites gehört zu Early Access“.**
+**Ich sehe Sites nicht, oder dort steht „Sites gehört zu Early Access".**
 Dein Server hat keinen Zugang. Der Besitzer oder ein Trusted Admin braucht Early Access über unsere [Membership](https://membership.scootkit.com), siehe [Wer Sites nutzen kann](#access). Hast du ihn gerade erhalten, lade das Dashboard neu.
 
-**„Sites ist für diesen Server nicht mehr enthalten“.**
+**„Sites ist für diesen Server nicht mehr enthalten".**
 Der Early Access ist ausgelaufen. Deine Website bleibt online, siehe [Wenn dein Server den Zugang verliert](#access-lost).
 
 **Ich kann keine Website erstellen oder bearbeiten, oder ein Menüeintrag fehlt.**

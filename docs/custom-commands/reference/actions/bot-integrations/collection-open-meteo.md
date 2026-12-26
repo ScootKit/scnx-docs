@@ -23,11 +23,11 @@ Reads the daily forecast for a place, today first.
 
 ### Search places {#open-meteo-search-places}
 
-Searches places by name or postal code and gives the matches, best first, with their coordinates. Use it when „Find a place“ picks the wrong one, for example to pick the right Paris. Add a comma and the state to narrow it down, like Paris, Texas. Place data comes from GeoNames (geonames.org).
+Searches places by name or postal code and gives the matches, best first, with their coordinates. Use it when „Find a place" picks the wrong one, for example to pick the right Paris. Add a comma and the state to narrow it down, like Paris, Texas. Place data comes from GeoNames (geonames.org).
 
 ### Get a place by ID {#open-meteo-get-place}
 
-Reads one place by its GeoNames ID, which „Search places“ gives. An unknown ID is refused with a message. Place data comes from GeoNames (geonames.org).
+Reads one place by its GeoNames ID, which „Search places" gives. An unknown ID is refused with a message. Place data comes from GeoNames (geonames.org).
 
 ### Get hourly forecast {#open-meteo-get-hourly-forecast}
 

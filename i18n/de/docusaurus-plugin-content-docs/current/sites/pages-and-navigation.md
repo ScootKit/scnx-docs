@@ -27,15 +27,15 @@ Für beides brauchst du Bearbeitungszugriff auf die Website, siehe [Wer darf ein
 
 ![Die Seite Seiten mit allen Seiten, ihren Adressen und Layouts](@site/docs/assets/sites/de/pages-list.png)
 
-| Du möchtest                          | So geht's                                                                                |
-| ------------------------------------ | ---------------------------------------------------------------------------------------- |
-| Eine Seite anlegen                   | **Neue Seite**, siehe [Seite anlegen](#add-page)                                         |
-| Den Inhalt bearbeiten                | **Im Editor öffnen**                                                                     |
-| Titel, Adresse oder Layout ändern    | **Einstellungen** im Menü der Seite, oder klick auf ihren Titel                          |
-| Eine Seite löschen                   | **Seite löschen** im Menü der Seite. Die Startseite lässt sich nicht löschen.            |
-| Die Reihenfolge ändern               | Seite am Griff ziehen oder **Umsortieren** für Buttons zum Verschieben                    |
-| Eine Seite finden                    | Nach Titel, Adresse oder Tag suchen oder nach Tag filtern                                |
-| Viele Seiten auf einmal ändern       | Seiten anhaken, siehe [Mehrere Seiten auf einmal ändern](#bulk)                          |
+| Du möchtest                       | So geht's                                                                     |
+| --------------------------------- | ----------------------------------------------------------------------------- |
+| Eine Seite anlegen                | **Neue Seite**, siehe [Seite anlegen](#add-page)                              |
+| Den Inhalt bearbeiten             | **Im Editor öffnen**                                                          |
+| Titel, Adresse oder Layout ändern | **Einstellungen** im Menü der Seite, oder klick auf ihren Titel               |
+| Eine Seite löschen                | **Seite löschen** im Menü der Seite. Die Startseite lässt sich nicht löschen. |
+| Die Reihenfolge ändern            | Seite am Griff ziehen oder **Umsortieren** für Buttons zum Verschieben        |
+| Eine Seite finden                 | Nach Titel, Adresse oder Tag suchen oder nach Tag filtern                     |
+| Viele Seiten auf einmal ändern    | Seiten anhaken, siehe [Mehrere Seiten auf einmal ändern](#bulk)               |
 
 Du kannst zwischen **Karten** und **Liste** wechseln und nach **Manuelle Reihenfolge**, **Name** oder **Zuletzt bearbeitet** sortieren. Umsortieren geht nur in der manuellen Reihenfolge ohne Suche und ohne Tag-Filter. Diese Reihenfolge ist auch die deiner Seiten in der Sitemap. Dein Menü ändert sich dadurch nicht.
 
@@ -94,7 +94,7 @@ Beides ist unabhängig voneinander. Zusammen ergibt das eine [Link-in-Bio-Seite]
 
 ## Warum hat eine Seite ein Symbol mit kaputtem Link? {#orphan-pages}
 
-Kein Menüpunkt verweist auf sie („Kein Navigationseintrag verweist auf diese Seite.“), Besucher kommen also nicht über dein Menü dorthin. Ein Hinweis über der Liste zählt solche Seiten und bietet **Zum Menü hinzufügen** an. Das ist nur ein Tipp. Eine Seite, die du über einen Button verlinkst, bekommt das Symbol trotzdem, was in Ordnung ist, wenn du das so willst.
+Kein Menüpunkt verweist auf sie („Kein Navigationseintrag verweist auf diese Seite."), Besucher kommen also nicht über dein Menü dorthin. Ein Hinweis über der Liste zählt solche Seiten und bietet **Zum Menü hinzufügen** an. Das ist nur ein Tipp. Eine Seite, die du über einen Button verlinkst, bekommt das Symbol trotzdem, was in Ordnung ist, wenn du das so willst.
 
 ## Wie baue ich das Menü meiner Website? {#navigation}
 
@@ -114,17 +114,17 @@ Mit den **Header-Farben** bekommt dein Header eigene Hintergrund- und Textfarben
 
 ### Menüpunkte {#navigation-items}
 
-| Button                       | Was er hinzufügt                                                                                                                                                         |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Button                       | Was er hinzufügt                                                                                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Seiten-Link hinzufügen**   | Einen Link zu einer deiner Seiten. **Blog** findest du unter **Eingebaute Seiten**. Du kannst auch auf einen Abschnitt zeigen, siehe [Auf einen Abschnitt verlinken](/docs/sites/editor#section-links). |
-| **Externen Link hinzufügen** | Einen Link zu einer anderen Website, etwa `https://example.com`. `mailto:` und `tel:` funktionieren auch. Externe Links öffnen in einem neuen Tab.                        |
-| **Gruppe hinzufügen**        | Einen Behälter für mehrere Links. Am Computer ein Dropdown (in der Seitenleiste klappt er auf). Eine Gruppe verlinkt selbst nirgendwohin.                                |
+| **Externen Link hinzufügen** | Einen Link zu einer anderen Website, etwa `https://example.com`. `mailto:` und `tel:` funktionieren auch. Externe Links öffnen in einem neuen Tab.                                                      |
+| **Gruppe hinzufügen**        | Einen Behälter für mehrere Links. Am Computer ein Dropdown (in der Seitenleiste klappt er auf). Eine Gruppe verlinkt selbst nirgendwohin.                                                               |
 
 Jeder Menüpunkt braucht einen Menütext. Die Reihenfolge hier ist die, die Besucher sehen. Mit den Pfeilen verschiebst du Einträge, mit den Einrück-Buttons in die Gruppe darüber oder wieder heraus. Gruppen können keine Gruppen enthalten, und die Ansicht sagt dir, wenn die oberste Ebene oder eine Gruppe voll ist. Entfernst du eine Gruppe, verschwinden ihre Menüpunkte, deine Seiten bleiben.
 
 ### Call-to-Action-Button {#navigation-cta}
 
-Unter **Call-to-Action** fügst du optional einen Button zum Menü hinzu, zum Beispiel „Tritt unserem Discord bei“. Er braucht **Schaltflächentext** und **Schaltflächen-Link**, sonst wird er nicht angezeigt. Du kannst **Button-Stil** (**Primär**, **Sekundär** oder **Umriss**), ein Icon mit **Icon-Position** und **Icon-Farbe** sowie eigene **Button-Farbe** und **Button-Schrift** wählen. Siehe [Buttons](/docs/sites/editor#buttons).
+Unter **Call-to-Action** fügst du optional einen Button zum Menü hinzu, zum Beispiel „Tritt unserem Discord bei". Er braucht **Schaltflächentext** und **Schaltflächen-Link**, sonst wird er nicht angezeigt. Du kannst **Button-Stil** (**Primär**, **Sekundär** oder **Umriss**), ein Icon mit **Icon-Position** und **Icon-Farbe** sowie eigene **Button-Farbe** und **Button-Schrift** wählen. Siehe [Buttons](/docs/sites/editor#buttons).
 
 ### Speichern und veröffentlichen {#navigation-save}
 
@@ -145,10 +145,10 @@ Seiten, Seitenlayout und Menü gehören zum Entwurf. Klick im Editor auf **Verö
 **Die neue Seite gibt es, aber Besucher finden sie nicht.**
 Eine neue Seite steht nicht automatisch im Menü. Füge sie unter **Navigation** mit **Seiten-Link hinzufügen** ein.
 
-**„Eine Seite mit dieser Adresse existiert bereits.“ oder „Eine andere Seite nutzt diese Adresse schon.“**
+**„Eine Seite mit dieser Adresse existiert bereits." oder „Eine andere Seite nutzt diese Adresse schon."**
 Wähle eine andere Adresse oder ändere zuerst die Adresse der anderen Seite.
 
-**„Adressen, die mit ... beginnen, sind für die eigenen Seiten deiner Website reserviert.“**
+**„Adressen, die mit ... beginnen, sind für die eigenen Seiten deiner Website reserviert."**
 Der erste Teil der Adresse ist `blog`, `search`, `embeds`, `api` oder `cdn-cgi`. Nimm einen anderen, zum Beispiel `news` statt `blog`.
 
 **Ich kann Seiten nicht in eine neue Reihenfolge ziehen.**

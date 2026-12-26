@@ -80,7 +80,7 @@ Sobald `www.example.com` verbunden ist, sorge dafür, dass Besucher, die `exampl
 
 - **Ziel:** `https://www.example.com`
 - **Art:** dauerhaft (301)
-- **Maskierung:** aus. Nutze nicht „Weiterleitung mit Maskierung“, sie macht deine Website kaputt.
+- **Maskierung:** aus. Nutze nicht „Weiterleitung mit Maskierung", sie macht deine Website kaputt.
 
 Wo du es findest:
 
@@ -139,13 +139,13 @@ Jeder andere Anbieter (IONOS, Squarespace, OVH, Porkbun und so weiter) funktioni
 
 ### Häufige DNS-Fehler {#dns-mistakes}
 
-| Fehler | Lösung |
-| --- | --- |
-| Der volle Name steht in einem Feld, das deine Domain selbst ergänzt, es entsteht `www.example.com.example.com` | Nur `www` und `_scnx-verify.www` eintragen |
-| Bei Cloudflare hat der CNAME die orange Proxy-Wolke | Auf **DNS only** (graue Wolke) stellen |
-| Es gibt schon einen A- oder anderen Eintrag mit demselben Namen, der CNAME lässt sich nicht speichern oder greift nicht | Den alten Eintrag für diesen Namen entfernen, wenn ihn nichts anderes braucht |
-| Der TXT-Wert ist gekürzt oder hat Zusatzzeichen | Den ganzen Wert mit dem Kopier-Button übernehmen, beginnend mit `scnx-site-verification=` |
-| Root-Domain `example.com` bei einem anderen Anbieter als Cloudflare | `www.example.com` verbinden und die [Root-Domain weiterleiten](#redirect-to-www) |
+| Fehler                                                                                                                  | Lösung                                                                                    |
+| ----------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Der volle Name steht in einem Feld, das deine Domain selbst ergänzt, es entsteht `www.example.com.example.com`          | Nur `www` und `_scnx-verify.www` eintragen                                                |
+| Bei Cloudflare hat der CNAME die orange Proxy-Wolke                                                                     | Auf **DNS only** (graue Wolke) stellen                                                    |
+| Es gibt schon einen A- oder anderen Eintrag mit demselben Namen, der CNAME lässt sich nicht speichern oder greift nicht | Den alten Eintrag für diesen Namen entfernen, wenn ihn nichts anderes braucht             |
+| Der TXT-Wert ist gekürzt oder hat Zusatzzeichen                                                                         | Den ganzen Wert mit dem Kopier-Button übernehmen, beginnend mit `scnx-site-verification=` |
+| Root-Domain `example.com` bei einem anderen Anbieter als Cloudflare                                                     | `www.example.com` verbinden und die [Root-Domain weiterleiten](#redirect-to-www)          |
 
 ## Wie prüfe ich meine Domain? {#verify}
 
@@ -170,40 +170,40 @@ Bei einer aktiven Domain klickst du auf **DNS-Einträge anzeigen**, um die zwei 
 
 ### Meldungen nach Prüfen oder Hinzufügen {#messages}
 
-**„Wir konnten bisher keinen der beiden DNS-Einträge finden. Neue Einträge brauchen manchmal etwas Zeit. Überprüfe unten beide und versuche es erneut.“**  
-Ursache: Noch ist keiner sichtbar.  
+**„Wir konnten bisher keinen der beiden DNS-Einträge finden. Neue Einträge brauchen manchmal etwas Zeit. Überprüfe unten beide und versuche es erneut."**
+Ursache: Noch ist keiner sichtbar.
 Lösung: Beide prüfen, warten, erneut versuchen.
 
-**„Wir haben deinen TXT-Eintrag gefunden, aber nicht den CNAME-Eintrag. Überprüfe unten den CNAME-Eintrag und versuche es erneut.“**  
-Ursache: Der Routing-Eintrag fehlt oder stimmt nicht.  
+**„Wir haben deinen TXT-Eintrag gefunden, aber nicht den CNAME-Eintrag. Überprüfe unten den CNAME-Eintrag und versuche es erneut."**
+Ursache: Der Routing-Eintrag fehlt oder stimmt nicht.
 Lösung: CNAME auf `sites.scnx.app` setzen, bei Cloudflare **DNS only**.
 
-**„Deine Domain zeigt auf uns, aber wir konnten den TXT-Eintrag nicht finden, der belegt, dass sie dir gehört. Überprüfe unten den TXT-Eintrag und versuche es erneut.“**  
-Ursache: Der TXT-Eintrag fehlt oder stimmt nicht.  
+**„Deine Domain zeigt auf uns, aber wir konnten den TXT-Eintrag nicht finden, der belegt, dass sie dir gehört. Überprüfe unten den TXT-Eintrag und versuche es erneut."**
+Ursache: Der TXT-Eintrag fehlt oder stimmt nicht.
 Lösung: Name beginnt mit `_scnx-verify.`, Wert vollständig.
 
-**„Wir haben deinen TXT-Eintrag gefunden, aber deine Domain zeigt noch nicht auf uns. Prüfe den ALIAS-Eintrag unten und versuche es erneut.“**  
-Ursache: Root-Domain ohne Routing-Eintrag.  
+**„Wir haben deinen TXT-Eintrag gefunden, aber deine Domain zeigt noch nicht auf uns. Prüfe den ALIAS-Eintrag unten und versuche es erneut."**
+Ursache: Root-Domain ohne Routing-Eintrag.
 Lösung: Eintrag auf `sites.scnx.app` anlegen.
 
-**„Diese Prüfung war nicht erfolgreich, deine Domain bleibt aber aktiv.“**  
-Ursache: Eine Prüfung ist einmal fehlgeschlagen.  
+**„Diese Prüfung war nicht erfolgreich, deine Domain bleibt aber aktiv."**
+Ursache: Eine Prüfung ist einmal fehlgeschlagen.
 Lösung: Einträge kontrollieren, erneut prüfen.
 
-**„Das sieht nicht nach einer gültigen Domain aus. Bitte überprüfe sie und versuche es erneut.“**  
-Ursache: Tippfehler, `https://` oder ein Pfad im Feld.  
+**„Das sieht nicht nach einer gültigen Domain aus. Bitte überprüfe sie und versuche es erneut."**
+Ursache: Tippfehler, `https://` oder ein Pfad im Feld.
 Lösung: Nur die Domain eingeben, etwa `www.example.com`.
 
-**„Diese Domain wird bereits verwendet.“**  
-Ursache: Sie ist schon mit einer Website verbunden.  
+**„Diese Domain wird bereits verwendet."**
+Ursache: Sie ist schon mit einer Website verbunden.
 Lösung: Dort zuerst entfernen.
 
-**„Diese Domain ist reserviert und kann nicht verwendet werden.“**  
-Ursache: Eine Domain, die wir selbst nutzen.  
+**„Diese Domain ist reserviert und kann nicht verwendet werden."**
+Ursache: Eine Domain, die wir selbst nutzen.
 Lösung: Deine eigene Domain verwenden.
 
-**Die Domain lässt sich nicht direkt verbinden**  
-Ursache: Root-Domain außerhalb von Cloudflare.  
+**Die Domain lässt sich nicht direkt verbinden**
+Ursache: Root-Domain außerhalb von Cloudflare.
 Lösung: Das angebotene www verbinden und die Root-Domain weiterleiten.
 
 ## Wenn sie aktiv ist {#after}

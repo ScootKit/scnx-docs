@@ -34,9 +34,9 @@ The first player with four tokens of their color in a line wins. The line can be
 
 <SlashCommandExplanation />
 
-| Command                                       | Description                                                                                                                                                                                                                   |
-| --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Command                                       | Description                                                                                                                                                                                                         |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `/connect-four`                               | This command starts a Connect Four game against the specified user. You can also set the `field_size` option to any value from 4 to 10. It is the number of columns (default 7); the field always has one row less. |
-| Challenge to Connect Four (user context menu) | Right-click a user and choose "Apps" > "Challenge to Connect Four" to challenge them to a game. Works like `/connect-four` with the default field size.                                                                       |
+| Challenge to Connect Four (user context menu) | Right-click a user and choose "Apps" > "Challenge to Connect Four" to challenge them to a game. Works like `/connect-four` with the default field size.                                                             |
 
 Context menu commands are turned off by default. See [Setting up context menu commands](/docs/custom-bot/commands#context-menus) to enable them.

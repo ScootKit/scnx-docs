@@ -20,14 +20,14 @@ Für Server, die Moderatoren oder Helfer suchen und einen fairen Ablauf wollen. 
 
 Aktiviere [Bewerbungen](https://scnx.app/de/glink?page=bot/modules?query=applications) und öffne in der Konfiguration die **Bewerbungen-Kategorien**.
 
-| Feld                                        | Beispielwert                             |
-| ------------------------------------------- | ---------------------------------------- |
-| Bewerbungs-Kategorie-Name                   | Moderator                                |
-| Benachrichtigungs-Kanal                     | #bewerbungen                             |
-| Fragen                                      | siehe unten                              |
-| Rollen                                      | Probe-Moderator                          |
-| Rolle zum Bewerben verlangen                | An, mit "Mitglied" oder einer Level-Rolle |
-| Rolle verlangen, um Bewerbungen zu bearbeiten? | An, mit deiner Rolle "Teamleitung"     |
+| Feld                                           | Beispielwert                              |
+| ---------------------------------------------- | ----------------------------------------- |
+| Bewerbungs-Kategorie-Name                      | Moderator                                 |
+| Benachrichtigungs-Kanal                        | #bewerbungen                              |
+| Fragen                                         | siehe unten                               |
+| Rollen                                         | Probe-Moderator                           |
+| Rolle zum Bewerben verlangen                   | An, mit "Mitglied" oder einer Level-Rolle |
+| Rolle verlangen, um Bewerbungen zu bearbeiten? | An, mit deiner Rolle "Teamleitung"        |
 
 Fragen, die gute von schwachen Antworten trennen: Zeitzone und Stunden pro Woche; "Jemand beleidigt andere, ein Mitglied verlangt von dir einen Bann. Was tust du?"; "Was würdest du an diesem Server ändern?".
 

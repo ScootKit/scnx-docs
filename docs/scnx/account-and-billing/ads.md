@@ -89,9 +89,9 @@ Ads are funded from your **ad balance** - a prepaid credit on your SCNX account.
 
 ### Pricing
 
-| Ad Type       | Cost per Click | Cost per View               |
-| ------------- | -------------- | --------------------------- |
-| Checkin Video | 0.02 EUR       | 0.01 EUR                    |
+| Ad Type       | Cost per Click | Cost per View              |
+| ------------- | -------------- | -------------------------- |
+| Checkin Video | 0.02 EUR       | 0.01 EUR                   |
 | Dashboard Ad  | 0.01 EUR       | 0.03 EUR (per 1,000 views) |
 
 ## Video Specifications

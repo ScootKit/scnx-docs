@@ -10,14 +10,14 @@ Für alle mit mehr als einem Server, etwa einer öffentlichen Community und eine
 
 ## Was ist auf jedem Server getrennt? {#separate}
 
-| Je Server                                               | Hinweis                                                       |
-| ------------------------------------------------------- | ------------------------------------------------------------- |
-| Custom-Bot und Support-Bot                              | Höchstens je einer, jeder arbeitet nur auf seinem Server      |
-| Module, Einstellungen und Custom Commands               | Änderungen auf einem Server ändern auf dem anderen nichts     |
-| Level, Verwarnungen, Tickets und weitere Daten des Bots | Werden nicht zwischen Servern geteilt                         |
-| Plan                                                    | Ein bezahlter Plan gilt für einen Server                      |
-| Trusted Admins                                          | Werden je Server vergeben                                     |
-| [Dateibibliothek](/de/docs/scnx/guilds/files) und Backups | Gehören zum Server                                          |
+| Je Server                                                 | Hinweis                                                   |
+| --------------------------------------------------------- | --------------------------------------------------------- |
+| Custom-Bot und Support-Bot                                | Höchstens je einer, jeder arbeitet nur auf seinem Server  |
+| Module, Einstellungen und Custom Commands                 | Änderungen auf einem Server ändern auf dem anderen nichts |
+| Level, Verwarnungen, Tickets und weitere Daten des Bots   | Werden nicht zwischen Servern geteilt                     |
+| Plan                                                      | Ein bezahlter Plan gilt für einen Server                  |
+| Trusted Admins                                            | Werden je Server vergeben                                 |
+| [Dateibibliothek](/de/docs/scnx/guilds/files) und Backups | Gehören zum Server                                        |
 
 Dein SCNX-Login ist für alle derselbe. Du wechselst im Dashboard zwischen den Servern.
 

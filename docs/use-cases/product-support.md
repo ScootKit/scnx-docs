@@ -27,12 +27,12 @@ The Ticket System opens a private channel per case. If your customers should wri
 
 Open [Ticket topics](https://scnx.app/glink?page=support-system/ticket-system/ticket-topics), turn on **Enable Ticket-Topics** and restart your Support Bot. An example for a shop:
 
-| Topic             | Members can open it | Form             | Purpose                        |
-| ----------------- | ------------------- | ---------------- | ------------------------------ |
-| Order question    | Yes                 | Order number     | Shipping, invoices, returns    |
-| Technical problem | Yes                 | Version, steps   | The product does not work      |
-| Before you buy    | Yes                 | none             | Questions from new customers   |
-| Second level      | No                  | none             | Target for escalated tickets   |
+| Topic             | Members can open it | Form           | Purpose                      |
+| ----------------- | ------------------- | -------------- | ---------------------------- |
+| Order question    | Yes                 | Order number   | Shipping, invoices, returns  |
+| Technical problem | Yes                 | Version, steps | The product does not work    |
+| Before you buy    | Yes                 | none           | Questions from new customers |
+| Second level      | No                  | none           | Target for escalated tickets |
 
 For **Second level**, turn off **Users can open tickets with this topic**. Give it its own staff roles with **Overwrite Staff Roles** if other people handle it.
 

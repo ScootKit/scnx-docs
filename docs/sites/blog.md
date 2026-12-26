@@ -18,15 +18,15 @@ Give your community somewhere to read your news. The blog is a set of posts with
 
 ## What can you do with the blog? {#what-you-can-do}
 
-| You want to                          | Read                                          |
-| ------------------------------------ | --------------------------------------------- |
-| Write and publish a post             | [Writing a post](#write), [Publishing](#drafts) |
-| Plan a post for later                | [Publishing and scheduling](#drafts)          |
-| Change many posts at once            | [Bulk actions](#bulk)                         |
-| Set up authors, categories and tags  | [Authors](#authors), [Categories](#categories), [Tags](#tags) |
-| Choose how the blog looks            | [Layouts](#layouts), [The post page](#post-page) |
-| Announce posts in Discord            | [Discord announcements](#announcements)       |
-| Fix a problem                        | [Troubleshooting](#troubleshooting)           |
+| You want to                         | Read                                                          |
+| ----------------------------------- | ------------------------------------------------------------- |
+| Write and publish a post            | [Writing a post](#write), [Publishing](#drafts)               |
+| Plan a post for later               | [Publishing and scheduling](#drafts)                          |
+| Change many posts at once           | [Bulk actions](#bulk)                                         |
+| Set up authors, categories and tags | [Authors](#authors), [Categories](#categories), [Tags](#tags) |
+| Choose how the blog looks           | [Layouts](#layouts), [The post page](#post-page)              |
+| Announce posts in Discord           | [Discord announcements](#announcements)                       |
+| Fix a problem                       | [Troubleshooting](#troubleshooting)                           |
 
 Posts have no comment section. Link to a Discord channel if you want readers to discuss them.
 

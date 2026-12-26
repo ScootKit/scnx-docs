@@ -16,11 +16,11 @@ SCNX Sites is in active beta, and we're changing a lot of things as we go. We'll
 
 Your website can show content from other services. There are three ways:
 
-| Way                                             | For                                                       | Where                                    |
-| ----------------------------------------------- | --------------------------------------------------------- | ---------------------------------------- |
-| [Embed block](#embed-block)                     | A video, map, calendar, form, newsletter and more        | In a page, in the editor                 |
-| [Whole-site integrations](#site-integrations)   | Reviews, visitor statistics, search engine verification   | Editor > **Footer & bar** > **Integrations** |
-| [Custom HTML block](#custom-html)               | A finished HTML page without scripts                      | In a page, in the editor                 |
+| Way                                           | For                                                     | Where                                        |
+| --------------------------------------------- | ------------------------------------------------------- | -------------------------------------------- |
+| [Embed block](#embed-block)                   | A video, map, calendar, form, newsletter and more       | In a page, in the editor                     |
+| [Whole-site integrations](#site-integrations) | Reviews, visitor statistics, search engine verification | Editor > **Footer & bar** > **Integrations** |
+| [Custom HTML block](#custom-html)             | A finished HTML page without scripts                    | In a page, in the editor                     |
 
 ## How do I embed a video, map or calendar? {#embed-block}
 
@@ -34,21 +34,21 @@ The editor shows a placeholder. The content itself appears in the preview and on
 
 ## Which services can I embed? {#providers}
 
-| Service | What to paste |
-| --- | --- |
-| YouTube | A normal video, `youtu.be`, Shorts, live or embed link. It plays through YouTube's no-cookie player. |
-| Twitch | A channel link (`twitch.tv/yourchannel`) or a video link (`twitch.tv/videos/...`). |
-| Vimeo, Spotify, SoundCloud | A normal share link. |
-| Bandcamp | On Bandcamp choose Share / Embed and copy the link inside `src="..."` from the code. |
-| Google Calendar | In the calendar's settings under **Integrate calendar**, copy the embed code. |
-| Calendly, Cal.com | Your booking page link. |
-| Google Maps | Share > **Embed a map**, then paste the code. |
-| OpenStreetMap | Share > **HTML**, then copy the link inside `src="..."`. |
-| Brevo, Mailchimp, Buttondown, Substack | Your signup or publication link. Short `mailchi.mp` links don't work. |
-| Tally, Typeform | Your form link. For Typeform use a `form.typeform.com/to/...` link, not one on your own account subdomain. |
-| Google Forms | Send > link tab, untick **Shorten URL**. The link ends in `/viewform`. |
-| Discord server widget | `discord.com/widget?id=...`. Turn the widget on in your server settings first. |
-| Ko-fi | Your page link. |
+| Service                                | What to paste                                                                                              |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| YouTube                                | A normal video, `youtu.be`, Shorts, live or embed link. It plays through YouTube's no-cookie player.       |
+| Twitch                                 | A channel link (`twitch.tv/yourchannel`) or a video link (`twitch.tv/videos/...`).                         |
+| Vimeo, Spotify, SoundCloud             | A normal share link.                                                                                       |
+| Bandcamp                               | On Bandcamp choose Share / Embed and copy the link inside `src="..."` from the code.                       |
+| Google Calendar                        | In the calendar's settings under **Integrate calendar**, copy the embed code.                              |
+| Calendly, Cal.com                      | Your booking page link.                                                                                    |
+| Google Maps                            | Share > **Embed a map**, then paste the code.                                                              |
+| OpenStreetMap                          | Share > **HTML**, then copy the link inside `src="..."`.                                                   |
+| Brevo, Mailchimp, Buttondown, Substack | Your signup or publication link. Short `mailchi.mp` links don't work.                                      |
+| Tally, Typeform                        | Your form link. For Typeform use a `form.typeform.com/to/...` link, not one on your own account subdomain. |
+| Google Forms                           | Send > link tab, untick **Shorten URL**. The link ends in `/viewform`.                                     |
+| Discord server widget                  | `discord.com/widget?id=...`. Turn the widget on in your server settings first.                             |
+| Ko-fi                                  | Your page link.                                                                                            |
 
 A service that isn't in this list can't be embedded. The editor offers **Request it** so you can suggest it. If the service gives you a finished HTML page without scripts, the [Custom HTML block](#custom-html) may work instead.
 
@@ -66,12 +66,12 @@ Which of these you need for your audience depends on where you and your visitors
 
 Open the editor, then **Footer & bar** > **Integrations**. These apply to the whole website.
 
-| Integration | What you enter |
-| --- | --- |
-| **Trustpilot** | **Business unit ID** and **Template ID** from your TrustBox code, widget language, theme, height and width. The review widget shows on every page. |
-| **Plausible** | **Domain**, exactly as you added it in Plausible |
-| **Umami** | **Website ID** from Umami's website settings |
-| **Website verification** | Only the value of the verification tag from Google Search Console, Bing Webmaster Tools or Pinterest, not the whole tag |
+| Integration              | What you enter                                                                                                                                     |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Trustpilot**           | **Business unit ID** and **Template ID** from your TrustBox code, widget language, theme, height and width. The review widget shows on every page. |
+| **Plausible**            | **Domain**, exactly as you added it in Plausible                                                                                                   |
+| **Umami**                | **Website ID** from Umami's website settings                                                                                                       |
+| **Website verification** | Only the value of the verification tag from Google Search Console, Bing Webmaster Tools or Pinterest, not the whole tag                            |
 
 - Only site admins can change these, see [Who can edit a site](/docs/sites/intro#permissions). Others see a read-only summary.
 - Before the first external service can be saved, you read a notice and tick **I have read this and understand it is my responsibility.**

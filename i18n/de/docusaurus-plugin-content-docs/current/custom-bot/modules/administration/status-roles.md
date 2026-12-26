@@ -27,7 +27,7 @@ Mitglieder sollen für deinen Server werben: Wer deinen Invite-Link in den eigen
 2. Öffne die [Modul-Konfiguration](https://scnx.app/de/glink?page=bot/configuration?file=status-roles%7Cconfig) und füge die Wörter, die Nutzer in ihrem Status haben sollten, in das Feld „Wörter" ein.
 3. Füge die Rollen, die entsprechenden Nutzern zugewiesen werden sollen, im Feld „Rollen" hinzu.
 4. Stelle sicher, dass der Bot über die Berechtigung **Rollen verwalten** verfügt und dass die höchste Rolle des Bots über den Rollen steht, die du zuweisen möchtest.
-6. Lass "Rollen von offline Nutzern nicht entfernen" aktiviert (Standard), damit Mitglieder die Rollen auch offline behalten.
+5. Lass "Rollen von offline Nutzern nicht entfernen" aktiviert (Standard), damit Mitglieder die Rollen auch offline behalten.
 
 ## Nutzung {#usage}
 

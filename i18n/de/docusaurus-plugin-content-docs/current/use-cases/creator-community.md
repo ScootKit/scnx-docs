@@ -24,12 +24,12 @@ Sende über [Als Bot anmelden](/de/docs/custom-bot/login-as-bot) eine Nachricht 
 
 Aktiviere die [Twitch-Benachrichtigungen](https://scnx.app/de/glink?page=bot/modules?query=twitch) und füge einen Streamer hinzu:
 
-| Feld           | Beispielwert                                                          |
-| -------------- | --------------------------------------------------------------------- |
-| Streamer       | dein Login-Name aus `twitch.tv/name`, kein Link                       |
-| Kanal          | #live                                                                 |
-| Live-Nachricht | "@Stream-Ping `%streamer%` ist live: `%title%` (`%game%`) `%url%`"    |
-| Live-Rolle Aktivieren | An, mit deiner Discord-Nutzer-ID und der Rolle "Live"                 |
+| Feld                  | Beispielwert                                                       |
+| --------------------- | ------------------------------------------------------------------ |
+| Streamer              | dein Login-Name aus `twitch.tv/name`, kein Link                    |
+| Kanal                 | #live                                                              |
+| Live-Nachricht        | "@Stream-Ping `%streamer%` ist live: `%title%` (`%game%`) `%url%`" |
+| Live-Rolle Aktivieren | An, mit deiner Discord-Nutzer-ID und der Rolle "Live"              |
 
 Wähle die Rollenerwähnung im Nachrichten-Editor aus. Der Bot prüft alle drei Minuten.
 

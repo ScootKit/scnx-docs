@@ -27,11 +27,11 @@ Poste über [Als Bot anmelden](/de/docs/custom-bot/login-as-bot) eine Nachricht 
 
 Aktiviere [RSS-Benachrichtigungen](/de/docs/custom-bot/modules/integrations/rss-notifications) und lege einen Feed an. Für Releases eines öffentlichen GitHub-Repositorys lautet die Adresse `https://github.com/OWNER/REPOSITORY/releases.atom`.
 
-| Feld             | Beispielwert                                       |
-| ---------------- | -------------------------------------------------- |
-| Kanal            | #changelog                                         |
-| RSS-/Atom-Feed-URL | dein Release- oder Changelog-Feed                |
-| Nachricht        | `<@&ROLLEN_ID> Neues Release: %title% %url%`       |
+| Feld               | Beispielwert                                 |
+| ------------------ | -------------------------------------------- |
+| Kanal              | #changelog                                   |
+| RSS-/Atom-Feed-URL | dein Release- oder Changelog-Feed            |
+| Nachricht          | `<@&ROLLEN_ID> Neues Release: %title% %url%` |
 
 Die Rollenerwähnung gehört in den Nachrichtentext, nicht in ein Embed. Der Bot prüft alle fünfzehn Minuten und meldet nur Einträge, die in den letzten dreißig Minuten erschienen sind. Wie viele Feeds du anlegen kannst, hängt von deinem Plan ab.
 

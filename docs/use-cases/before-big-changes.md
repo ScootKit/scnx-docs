@@ -32,10 +32,10 @@ With our Unlimited plan or higher, or Backup+, switch on **Create backups automa
 
 Review your [Trusted Admins](/docs/scnx/guilds/trusted-admins). Someone who only builds channels and roles in Discord needs Discord permissions, but no dashboard access. If a helper needs the dashboard, give only what the work needs, with an expiry:
 
-| Person             | Permission                                             | Expiry  |
-| ------------------ | ------------------------------------------------------ | ------- |
+| Person                          | Permission                                                    | Expiry |
+| ------------------------------- | ------------------------------------------------------------- | ------ |
 | Helper changing module settings | Custom-Bot: Change and Reload Configuration & Custom-Commands | 1 week |
-| Backup helper      | Manage Backups                                         | 1 week  |
+| Backup helper                   | Manage Backups                                                | 1 week |
 
 Someone who can change the configuration can also change or switch off your protection modules, including Anti-Nuke. Restoring and exporting stay with the owner and co-owners. Do not give **Co-Owner** for a single task.
 

@@ -15,15 +15,15 @@ Für Server, die ein oder mehrere andere Bots nutzen und auf einen eigenen SCNX-
 
 ## Was bleibt erhalten {#carries-over}
 
-| Daten                       | Was passiert                                                                |
-| --------------------------- | --------------------------------------------------------------------------- |
-| Kanäle, Rollen, Rechte      | Bleiben. Sie gehören deinem Server, nicht einem Bot                         |
-| Level und XP                | Kein Import. Werte setzt du von Hand, siehe [unten](#levels)                |
-| Verwarnungen und Historie   | Kein Import von anderen Bots. Behalte den alten Log-Kanal                   |
-| Ticket-Transkripte          | Bleiben beim alten Bot. Vorher dort exportieren                             |
-| Buttons des alten Bots      | Gehören ihm und funktionieren nach seinem Entfernen nicht mehr              |
+| Daten                       | Was passiert                                                                                                         |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Kanäle, Rollen, Rechte      | Bleiben. Sie gehören deinem Server, nicht einem Bot                                                                  |
+| Level und XP                | Kein Import. Werte setzt du von Hand, siehe [unten](#levels)                                                         |
+| Verwarnungen und Historie   | Kein Import von anderen Bots. Behalte den alten Log-Kanal                                                            |
+| Ticket-Transkripte          | Bleiben beim alten Bot. Vorher dort exportieren                                                                      |
+| Buttons des alten Bots      | Gehören ihm und funktionieren nach seinem Entfernen nicht mehr                                                       |
 | Reaktionsrollen-Nachrichten | Die Nachricht kann bleiben, SCNX kann [Reaktionsrollen](/de/docs/custom-bot/modules/bot/reaction-roles) daran hängen |
-| Eigene Befehle              | Mit [Custom Commands](/de/docs/custom-commands/intro) nachbauen             |
+| Eigene Befehle              | Mit [Custom Commands](/de/docs/custom-commands/intro) nachbauen                                                      |
 
 ## In dieser Reihenfolge umziehen {#order}
 

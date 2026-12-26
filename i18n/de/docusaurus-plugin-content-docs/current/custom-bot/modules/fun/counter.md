@@ -38,13 +38,13 @@ Benutzer senden Zahlen in den konfigurierten Zählkanälen. Die erste Zahl ist `
 
 ## Was passiert bei einer falschen Nachricht? {#wrong-messages}
 
-| Was jemand schreibt | Was der Bot macht | Zählt für eine Sperre |
-| --- | --- | --- |
-| Text ohne gültige Zahl | Kurze Antwort, dann werden beide Nachrichten gelöscht | Nein |
-| Zwei Zahlen hintereinander, während "Nutzer müssen abwechselnd zählen" an ist | Kurze Antwort, dann werden beide Nachrichten gelöscht | Nein |
-| Falsche Zahl, Neustart aus | Antwort mit der richtigen nächsten Zahl, dann werden beide gelöscht. Der Stand bleibt. | Ja |
-| Falsche Zahl, Neustart an | Neustart-Nachricht, es geht wieder bei `1` los | Ja |
-| Die letzte Zahl noch einmal, Neustart an | Gilt als falsche Zahl, das Spiel startet aber nicht neu | Ja |
+| Was jemand schreibt                                                           | Was der Bot macht                                                                      | Zählt für eine Sperre |
+| ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | --------------------- |
+| Text ohne gültige Zahl                                                        | Kurze Antwort, dann werden beide Nachrichten gelöscht                                  | Nein                  |
+| Zwei Zahlen hintereinander, während "Nutzer müssen abwechselnd zählen" an ist | Kurze Antwort, dann werden beide Nachrichten gelöscht                                  | Nein                  |
+| Falsche Zahl, Neustart aus                                                    | Antwort mit der richtigen nächsten Zahl, dann werden beide gelöscht. Der Stand bleibt. | Ja                    |
+| Falsche Zahl, Neustart an                                                     | Neustart-Nachricht, es geht wieder bei `1` los                                         | Ja                    |
+| Die letzte Zahl noch einmal, Neustart an                                      | Gilt als falsche Zahl, das Spiel startet aber nicht neu                                | Ja                    |
 
 Ein Neustart setzt auch den Fortschritt aller Mitglieder zu den Zielen dieses Kanals zurück.
 
@@ -84,7 +84,7 @@ In dieser Konfigurationsdatei kannst du das Zähl-Spiel konfigurieren. Öffne si
 | Löschschutznachricht                                            | Die Nachricht, die gesendet wird, wenn die letzte korrekte Zählnachricht gelöscht wird.                                                  |
 | Reaktionen nach 5 Sekunden entfernen?                           | Wenn aktiviert, werden die Reaktionen des Bots nach 5 Sekunden entfernt, um den Kanal sauber zu halten.                                  |
 | Nachricht bei falscher Eingabe                                  | Die Nachricht, die gesendet wird, wenn ein Benutzer eine ungültige Eingabe macht.                                                        |
-| Anzahl von falschen Nachrichten, um eine Aktion auszulösen        | Die Anzahl der falschen Nachrichten, die ein Benutzer senden muss, bevor er eingeschränkt wird. Zum Deaktivieren auf 0 setzen.           |
+| Anzahl von falschen Nachrichten, um eine Aktion auszulösen      | Die Anzahl der falschen Nachrichten, die ein Benutzer senden muss, bevor er eingeschränkt wird. Zum Deaktivieren auf 0 setzen.           |
 | Rolle bei Sperrung vergeben, anstatt Rechte zu entfernen        | Wenn aktiviert, wird dem Benutzer eine Rolle zugewiesen, anstatt ihm die Berechtigung zum Senden von Nachrichten zu entziehen.           |
 | Rolle, die bei Sperrung vergeben wird                           | Die Rolle, die eingeschränkten Benutzern zugewiesen wird (gilt nur, wenn die oben genannte Option aktiviert ist).                        |
 | Nachricht, wenn ein Nutzer gesperrt wird                        | Die Nachricht, die gesendet wird, wenn ein Benutzer eingeschränkt wird.                                                                  |

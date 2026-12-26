@@ -27,7 +27,7 @@ You want members to advertise your server: everyone who puts your invite link in
 2. Open the [module configuration](https://scnx.app/glink?page=bot/configuration?file=status-roles%7Cconfig) and add the words users should have in their status to the "Words" field.
 3. Add the roles that should be assigned to matching users in the "Roles" field.
 4. Make sure the bot has the **Manage Roles** permission, and that the bot's highest role is above the roles you want to assign.
-6. Leave "Do not remove roles from offline users" enabled (the default), so members keep the roles while they are offline.
+5. Leave "Do not remove roles from offline users" enabled (the default), so members keep the roles while they are offline.
 
 ## Usage {#usage}
 

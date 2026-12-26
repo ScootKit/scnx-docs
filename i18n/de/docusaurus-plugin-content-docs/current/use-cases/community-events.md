@@ -46,12 +46,12 @@ Wer eine eigene Erinnerung will, nutzt `/remind-me` aus dem Modul [Erinnerungen]
 
 Aktiviere [Temporäre Kanäle](/de/docs/custom-bot/modules/community/temp-channels). So öffnet jede Gruppe über einen Kanal zum Beitreten ihren eigenen Sprachkanal:
 
-| Feld             | Beispielwert         |
-| ---------------- | -------------------- |
+| Feld             | Beispielwert          |
+| ---------------- | --------------------- |
 | Kanal            | ➕ Teamraum erstellen |
-| Kategorie        | Events               |
-| Kanalname        | `Team %nickname%`    |
-| Löschverzögerung | `60` (Sekunden)      |
+| Kategorie        | Events                |
+| Kanalname        | `Team %nickname%`     |
+| Löschverzögerung | `60` (Sekunden)       |
 
 ### 6. Ein Gewinn für Angemeldete {#prize}
 

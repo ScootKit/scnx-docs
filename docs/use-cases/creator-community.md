@@ -24,12 +24,12 @@ On the [Bot Log-In page](/docs/custom-bot/login-as-bot), send a message to `#rol
 
 Enable [Twitch-Notifications](https://scnx.app/glink?page=bot/modules?query=twitch) and add a streamer:
 
-| Field         | Example value                                                       |
-| ------------- | ------------------------------------------------------------------- |
-| Streamer      | your login name from `twitch.tv/name`, not a link                   |
-| Channel       | #live                                                               |
+| Field         | Example value                                                     |
+| ------------- | ----------------------------------------------------------------- |
+| Streamer      | your login name from `twitch.tv/name`, not a link                 |
+| Channel       | #live                                                             |
 | Live-Messages | "@Stream ping `%streamer%` is live: `%title%` (`%game%`) `%url%`" |
-| Use Live-Role | On, with your Discord user ID and the role "Live"                   |
+| Use Live-Role | On, with your Discord user ID and the role "Live"                 |
 
 Pick the role mention in the message editor. The bot checks every three minutes.
 

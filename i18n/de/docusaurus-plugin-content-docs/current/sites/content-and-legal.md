@@ -100,14 +100,14 @@ SCNX erinnert dich, wenn etwas zu fehlen scheint. Die Liste **Bevor du live gehs
 
 Deine Bilder hostet SCNX, Schriftarten liefert SCNX aus, und eigene Scripts kannst du nicht einbauen. Die eingebauten [Seitenaufruf-Statistiken](/docs/sites/analytics) nutzen keine Cookies und speichern keine Besucher-Kennungen. Bei einigen Funktionen ist eine andere Firma beteiligt:
 
-| Funktion                                        | Wer beteiligt ist                                                                                                       |
-| ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| [Einbettungen und Video-Blöcke](/docs/sites/embeds-and-integrations#embed-block) | Der eingebettete Dienst, zum Beispiel YouTube, Twitch oder Google. Der Browser lädt den Inhalt von dort, der Dienst kann eigene Cookies setzen. |
-| [Trustpilot, Plausible, Umami](/docs/sites/embeds-and-integrations#site-integrations) | Die Firma des Dienstes, den du eingeschaltet hast.                                                                       |
-| [Eigenes HTML](/docs/sites/embeds-and-integrations#custom-html) | Die Server, von denen Bilder oder Schriften in deinem HTML kommen.                                                      |
-| Formulare                                       | Cloudflare Turnstile oder hCaptcha, außer bei **Einfache Prüfung im Browser**, da ist keine andere Firma beteiligt.      |
-| Dein Server-Icon und Discord-Events             | Discord. Der Browser lädt diese Bilder von Discord.                                                                      |
-| Discord-Benachrichtigungen zu Formularantworten | Discord. Antworten landen in deinem Discord-Kanal, wenn du das einrichtest.                                              |
+| Funktion                                                                              | Wer beteiligt ist                                                                                                                               |
+| ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Einbettungen und Video-Blöcke](/docs/sites/embeds-and-integrations#embed-block)      | Der eingebettete Dienst, zum Beispiel YouTube, Twitch oder Google. Der Browser lädt den Inhalt von dort, der Dienst kann eigene Cookies setzen. |
+| [Trustpilot, Plausible, Umami](/docs/sites/embeds-and-integrations#site-integrations) | Die Firma des Dienstes, den du eingeschaltet hast.                                                                                              |
+| [Eigenes HTML](/docs/sites/embeds-and-integrations#custom-html)                       | Die Server, von denen Bilder oder Schriften in deinem HTML kommen.                                                                              |
+| Formulare                                                                             | Cloudflare Turnstile oder hCaptcha, außer bei **Einfache Prüfung im Browser**, da ist keine andere Firma beteiligt.                             |
+| Dein Server-Icon und Discord-Events                                                   | Discord. Der Browser lädt diese Bilder von Discord.                                                                                             |
+| Discord-Benachrichtigungen zu Formularantworten                                       | Discord. Antworten landen in deinem Discord-Kanal, wenn du das einrichtest.                                                                     |
 
 Der Schalter [**Besucher vor dem Laden von Drittanbieter-Inhalten fragen**](/docs/sites/embeds-and-integrations#consent) hält Einbettungen, das Trustpilot-Widget und externe Bilder im eigenen HTML zurück, bis ein Besucher klickt. Analyse-Skripte laden weiterhin sofort. YouTube-Links in einer Einbettung laufen über den cookiefreien Player von YouTube.
 
@@ -127,16 +127,16 @@ Wenn du unsicher bist, frag eine Beratungsstelle vor Ort oder einen Anwalt.
 
 ## Probleme lösen {#troubleshooting}
 
-**„Dein Text hat unsere Inhaltsprüfung nicht bestanden“.**
+**„Dein Text hat unsere Inhaltsprüfung nicht bestanden".**
 Der genannte Text, das Bild oder der Link wurde beanstandet. Ändere oder entferne ihn, dann speichert der Editor die Seite wieder.
 
-**„Die automatische Inhaltsprüfung ist vorübergehend nicht verfügbar“.**
+**„Die automatische Inhaltsprüfung ist vorübergehend nicht verfügbar".**
 Das Speichern pausiert kurz. Es geht nichts verloren, versuch es gleich noch einmal.
 
 **Das Veröffentlichen scheitert wegen eines rechtlichen Links.**
 Der Link unter **Rechtliche Angaben** zeigt auf eine Seite von ScootKit oder SCNX. Verlinke deine eigene.
 
-**„Diese Website ist offline“.**
+**„Diese Website ist offline".**
 SCNX hat deine Website vom Netz genommen, siehe [Wenn deine Website offline genommen wird](#taken-offline).
 
 ## Verwandte Seiten {#related}

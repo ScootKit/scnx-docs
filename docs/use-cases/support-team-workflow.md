@@ -27,12 +27,12 @@ Open [Ticket Claiming](https://scnx.app/glink?page=support-system/ticket-system/
 
 An example for a team of five:
 
-| Setting                                  | Value        | Effect                                        |
-| ---------------------------------------- | ------------ | --------------------------------------------- |
-| Maximum claimed tickets per staff member | 3            | Nobody collects more than they can handle     |
-| Show members their queue position        | On           | Members see their position                    |
-| Announce new tickets                     | On           | The topic's staff roles are pinged in `#queue` |
-| Roles that can skip the queue            | Team lead    | Can pick a specific ticket                    |
+| Setting                                  | Value     | Effect                                         |
+| ---------------------------------------- | --------- | ---------------------------------------------- |
+| Maximum claimed tickets per staff member | 3         | Nobody collects more than they can handle      |
+| Show members their queue position        | On        | Members see their position                     |
+| Announce new tickets                     | On        | The topic's staff roles are pinged in `#queue` |
+| Roles that can skip the queue            | Team lead | Can pick a specific ticket                     |
 
 Staff can only reply after they claim a ticket. Read [Ticket queue](/docs/support-bot/general/ticket-queue) before you switch, so your team is not surprised.
 
@@ -46,12 +46,12 @@ On the [Estimated Wait Time page](https://scnx.app/glink?page=support-system/est
 
 In the [Ticket System configuration](https://scnx.app/glink?page=support-system/ticket-system/configuration), set up [ticket reminders](/docs/support-bot/ticket-system/configuration#ticket-reminders) and [automatic closing](/docs/support-bot/ticket-system/configuration#auto-close-tickets). Example values:
 
-| Field                                                   | Value    |
-| -------------------------------------- | -------- |
-| Last staff member reminder after                        | 12 hours |
-| Remind staff about unassigned tickets after             | 4 hours  |
-| Notification-Timeframe                                  | 48 hours |
-| Timeframe for automatically closing tickets             | 72 hours |
+| Field                                       | Value    |
+| ------------------------------------------- | -------- |
+| Last staff member reminder after            | 12 hours |
+| Remind staff about unassigned tickets after | 4 hours  |
+| Notification-Timeframe                      | 48 hours |
+| Timeframe for automatically closing tickets | 72 hours |
 
 Choose a **Reminder channel** and turn on **Remind last (or assigned) staff member?**, **Re-Ping if ticket has not received any staff reply yet**, **Send inactivity notification?** and **Automatically close inactive tickets**. With opening hours enabled, turn on **Push reminders inside open hours?** so reminders wait until you are open. For long cases, your team uses `/ticket hold`, which pauses automatic closing.
 

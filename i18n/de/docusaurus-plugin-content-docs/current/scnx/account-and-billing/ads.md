@@ -90,9 +90,9 @@ Anzeigen werden aus deinem **Anzeigenguthaben** finanziert – einem Prepaid-Gut
 
 ### Preise
 
-| Anzeigentyp       | Kosten pro Klick | Kosten pro Aufruf             |
-| ----------------- | ---------------- | ----------------------------- |
-| Checkin-Video     | 0,02 EUR         | 0,01 EUR                      |
+| Anzeigentyp       | Kosten pro Klick | Kosten pro Aufruf            |
+| ----------------- | ---------------- | ---------------------------- |
+| Checkin-Video     | 0,02 EUR         | 0,01 EUR                     |
 | Dashboard-Anzeige | 0,01 EUR         | 0,03 EUR (pro 1.000 Aufrufe) |
 
 ## Videospezifikationen

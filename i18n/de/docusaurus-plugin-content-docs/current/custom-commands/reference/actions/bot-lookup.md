@@ -60,7 +60,7 @@ Ruft eine einzelne Nachricht dieses Servers nach ihrer Kanal-ID und Nachrichts-I
 
 ### Nachricht nach Link abrufen {#fetch-message-by-link}
 
-Ruft eine einzelne Nachricht anhand ihres Discord-Nachrichten-Links ab und kombiniert dabei „Nachrichten-Link auslesen“ und „Nachricht nach Kanal und ID abrufen“. Funktioniert nur für Nachrichten dieses Servers. Gibt einen leeren Wert zurück, wenn der Link kein gültiger Nachrichten-Link ist, die Nachricht nicht gefunden oder aufgerufen werden kann oder der Link auf einen anderen Server oder eine Direktnachricht zeigt.
+Ruft eine einzelne Nachricht anhand ihres Discord-Nachrichten-Links ab und kombiniert dabei „Nachrichten-Link auslesen" und „Nachricht nach Kanal und ID abrufen". Funktioniert nur für Nachrichten dieses Servers. Gibt einen leeren Wert zurück, wenn der Link kein gültiger Nachrichten-Link ist, die Nachricht nicht gefunden oder aufgerufen werden kann oder der Link auf einen anderen Server oder eine Direktnachricht zeigt.
 
 **Eingaben**
 

@@ -27,12 +27,12 @@ Sende eine Nachricht in einen Kanal, wenn ein Streamer auf Twitch live geht.
 
 ## Beispiel: Eigene Streams mit Ping ankündigen {#example}
 
-| Einstellung | Wert |
-| --- | --- |
-| Streamer | dein Twitch-Login-Name, zum Beispiel `deinname` |
-| Kanal | #live |
-| Live-Nachricht | `<@&ROLLEN_ID> %streamer% ist live mit %game%: %title% %url%` |
-| Live-Rolle Aktivieren | an, mit deiner Discord-Benutzer ID und einer "Live Rolle" |
+| Einstellung           | Wert                                                          |
+| --------------------- | ------------------------------------------------------------- |
+| Streamer              | dein Twitch-Login-Name, zum Beispiel `deinname`               |
+| Kanal                 | #live                                                         |
+| Live-Nachricht        | `<@&ROLLEN_ID> %streamer% ist live mit %game%: %title% %url%` |
+| Live-Rolle Aktivieren | an, mit deiner Discord-Benutzer ID und einer "Live Rolle"     |
 
 Gehst du live, sendet der Bot innerhalb weniger Minuten die Nachricht und gibt dir die Rolle. Endet der Stream, nimmt er sie wieder weg. Wie viele Streamer du eintragen kannst, hängt von deinem Plan ab.
 
@@ -61,13 +61,13 @@ In dieser Konfigurationsdatei kannst du die zu überwachenden Twitch-Streamer fe
 
 ### Nachrichten-Parameter {#parameters}
 
-| Parameter | Wird ersetzt durch |
-| --- | --- |
-| `%streamer%` | Anzeigename des Streamers |
-| `%game%` | Spiel oder Kategorie |
-| `%title%` | Titel des Streams |
-| `%url%` | Link zum Kanal |
-| `%thumbnailUrl%` | Vorschaubild des Streams |
+| Parameter        | Wird ersetzt durch        |
+| ---------------- | ------------------------- |
+| `%streamer%`     | Anzeigename des Streamers |
+| `%game%`         | Spiel oder Kategorie      |
+| `%title%`        | Titel des Streams         |
+| `%url%`          | Link zum Kanal            |
+| `%thumbnailUrl%` | Vorschaubild des Streams  |
 
 ## Fehlerbehebung {#troubleshooting}
 

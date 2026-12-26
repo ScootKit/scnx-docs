@@ -14,15 +14,15 @@ Give your Discord server its own currency: members earn it with `/economy` comma
 
 A common goal: active members can buy a colour or VIP role after a few weeks. With the default earnings, a member who collects the daily (25) and weekly (100) reward gets 275 per week from those two alone, plus work, crime and message drops.
 
-| Setting | Value | Effect |
-| --- | --- | --- |
-| currency name / Symbol of the currency | Coins / 🪙 | How amounts are shown. |
-| Daily Reward Amount | `25` | Once every 24 hours. |
-| Weekly Reward Amount | `100` | Once every 7 days. |
-| work cooldown | `60` | Work once per hour, so chatty grinding pays less. |
-| Message Drop Chance | `50` | On average 1 in 50 messages earns a drop. |
-| message-drops ignored channels | #spam, #bot-commands | No money for spam there. |
-| shop channel | #shop | Members buy from the menu below the shop message. |
+| Setting                                | Value                | Effect                                            |
+| -------------------------------------- | -------------------- | ------------------------------------------------- |
+| currency name / Symbol of the currency | Coins / 🪙           | How amounts are shown.                            |
+| Daily Reward Amount                    | `25`                 | Once every 24 hours.                              |
+| Weekly Reward Amount                   | `100`                | Once every 7 days.                                |
+| work cooldown                          | `60`                 | Work once per hour, so chatty grinding pays less. |
+| Message Drop Chance                    | `50`                 | On average 1 in 50 messages earns a drop.         |
+| message-drops ignored channels         | #spam, #bot-commands | No money for spam there.                          |
+| shop channel                           | #shop                | Members buy from the menu below the shop message. |
 
 Then a shop manager adds the roles, for example:
 
@@ -81,7 +81,7 @@ If admin cheats are enabled, administrators can use `/economy add`, `/economy re
 | Command                                                                                    | Description                                                                                                                                                    |
 | ------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `/economy work`                                                                            | Work to earn a random amount of currency (within configured min/max range). Subject to cooldown.                                                               |
-| `/economy crime`                                                                           | Attempt a crime with a 50% chance of success. On success, earn currency; on failure, lose half of your wallet. Money in the bank is safe. Subject to cooldown.                              |
+| `/economy crime`                                                                           | Attempt a crime with a 50% chance of success. On success, earn currency; on failure, lose half of your wallet. Money in the bank is safe. Subject to cooldown. |
 | `/economy rob user:<User>`                                                                 | Rob another user to steal a percentage of their balance, capped at a configured maximum. Subject to cooldown.                                                  |
 | `/economy daily`                                                                           | Collect your daily currency reward. Can be used once every 24 hours.                                                                                           |
 | `/economy weekly`                                                                          | Collect your weekly currency reward. Can be used once every 7 days.                                                                                            |
@@ -93,7 +93,7 @@ If admin cheats are enabled, administrators can use `/economy add`, `/economy re
 | `/economy add user:<User> amount:<Integer>`                                                | (Admin only) Add currency to a user's balance. Requires admin cheats to be enabled.                                                                            |
 | `/economy remove user:<User> amount:<Integer>`                                             | (Admin only) Remove currency from a user's balance. Requires admin cheats to be enabled.                                                                       |
 | `/economy set user:<User> balance:<Integer>`                                               | (Admin only) Set a user's balance to a specific amount. Requires admin cheats to be enabled.                                                                   |
-| `/economy destroy [confirm:<Boolean>]`                                                     | (Admin only) Deletes all balances, shop items, cooldowns and drop settings. Only runs with `confirm` set to true. Requires admin cheats to be enabled. |
+| `/economy destroy [confirm:<Boolean>]`                                                     | (Admin only) Deletes all balances, shop items, cooldowns and drop settings. Only runs with `confirm` set to true. Requires admin cheats to be enabled.         |
 | `/shop add item-name:<Text> item-id:<Text> price:<Integer> role:<Role>`                    | (Shop manager only) Create a new shop item with a name, ID, price, and role reward.                                                                            |
 | `/shop buy [item-name:<Text>] [item-id:<Text>]`                                            | Purchase an item from the shop by name or ID. The role associated with the item will be granted.                                                               |
 | `/shop list`                                                                               | View all available items in the shop.                                                                                                                          |
@@ -115,63 +115,63 @@ This module has multiple configuration files. Please review them below.
 
 In this configuration file, you can configure the functionality of this module. Open it in your [dashboard](https://scnx.app/glink?page=bot/configuration?file=economy-system%7Cconfigs%2Fconfig).
 
-| Field | Description |
-| --- | --- |
-| Administrators | User IDs of economy administrators who can use the admin actions. Bot operators always have this permission. |
-| Allow Cheats | Lets administrators add, remove and set balances (default: off). Not recommended for a fair system. |
-| Allow Self-Balance Editing | Lets administrators edit their own balance (default: off). Not recommended. |
-| shop-managers | User IDs of shop managers who can create, edit and delete shop items. Bot operators always have this permission. |
-| Start Money | Amount a new account starts with (default: 100). It is placed in the bank. |
-| currency name | The name of your virtual currency. |
-| Symbol of the currency | Symbol or emoji shown next to amounts (default: 💰). |
-| min work money / max work money | Range of what `/economy work` pays (default: 20 to 100). |
-| work cooldown | Minutes between two uses of work (default: 20). |
-| min crime money / max crime money | Range of what a successful crime pays (default: 100 to 1000). |
-| crime cooldown | Minutes between two uses of crime (default: 30). |
-| rob percent | Share of the other user's wallet that is taken (default: 10). |
-| max rob amount | Upper limit for one rob (default: 400). |
-| rob cooldown | Minutes between two uses of rob (default: 60). |
-| leaderboard-channel | Channel for the auto-updating leaderboard (top 10 by wallet plus bank). Leave empty to disable. |
-| shop channel | Channel for the auto-updating shop message. Leave empty to disable. |
-| message-drops ignored channels | Channels without message drops. |
-| Message Drop Chance | Chance of 1 in this number that a message earns a drop (default: 25). 0 disables drops. |
-| Min Message Drop Amount / Max Message Drop Amount | Range of one drop (default: 5 to 50). |
-| Daily Reward Amount | Amount for `/economy daily` (default: 25). |
-| Weekly Reward Amount | Amount for `/economy weekly` (default: 100). |
-| Public Command-Replies | If enabled, replies to commands are visible to everyone (default: off). |
+| Field                                             | Description                                                                                                      |
+| ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Administrators                                    | User IDs of economy administrators who can use the admin actions. Bot operators always have this permission.     |
+| Allow Cheats                                      | Lets administrators add, remove and set balances (default: off). Not recommended for a fair system.              |
+| Allow Self-Balance Editing                        | Lets administrators edit their own balance (default: off). Not recommended.                                      |
+| shop-managers                                     | User IDs of shop managers who can create, edit and delete shop items. Bot operators always have this permission. |
+| Start Money                                       | Amount a new account starts with (default: 100). It is placed in the bank.                                       |
+| currency name                                     | The name of your virtual currency.                                                                               |
+| Symbol of the currency                            | Symbol or emoji shown next to amounts (default: 💰).                                                             |
+| min work money / max work money                   | Range of what `/economy work` pays (default: 20 to 100).                                                         |
+| work cooldown                                     | Minutes between two uses of work (default: 20).                                                                  |
+| min crime money / max crime money                 | Range of what a successful crime pays (default: 100 to 1000).                                                    |
+| crime cooldown                                    | Minutes between two uses of crime (default: 30).                                                                 |
+| rob percent                                       | Share of the other user's wallet that is taken (default: 10).                                                    |
+| max rob amount                                    | Upper limit for one rob (default: 400).                                                                          |
+| rob cooldown                                      | Minutes between two uses of rob (default: 60).                                                                   |
+| leaderboard-channel                               | Channel for the auto-updating leaderboard (top 10 by wallet plus bank). Leave empty to disable.                  |
+| shop channel                                      | Channel for the auto-updating shop message. Leave empty to disable.                                              |
+| message-drops ignored channels                    | Channels without message drops.                                                                                  |
+| Message Drop Chance                               | Chance of 1 in this number that a message earns a drop (default: 25). 0 disables drops.                          |
+| Min Message Drop Amount / Max Message Drop Amount | Range of one drop (default: 5 to 50).                                                                            |
+| Daily Reward Amount                               | Amount for `/economy daily` (default: 25).                                                                       |
+| Weekly Reward Amount                              | Amount for `/economy weekly` (default: 100).                                                                     |
+| Public Command-Replies                            | If enabled, replies to commands are visible to everyone (default: off).                                          |
 
 ### Module messages {#configuration-strings}
 
 In this configuration file, you can customize the messages sent by this module. Open it in your [dashboard](https://scnx.app/glink?page=bot/configuration?file=economy-system%7Cconfigs%2Fstrings).
 
-| Field                | Description                                                                                                                                                                                                                                                                            |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| not found message    | Message shown when a shop item cannot be found.                                                                                                                                                                                                                                        |
-| not enough money     | Message shown when a user does not have enough currency to buy an item.                                                                                                                                                                                                                |
-| shop message         | The embed displayed in the shop channel showing all available items.                                                                                                                                                                                                                   |
-| item string          | The format used for each item in the shop message.                                                                                                                                                                                                                                     |
-| cooldown             | Message shown when a user attempts to use a command while on cooldown.                                                                                                                                                                                                                 |
-| Work Success Messages          | Array of messages randomly shown when a user successfully works.                                                                                                                                                                                                                       |
-| Crime Success Messages         | Array of messages randomly shown when a user successfully commits a crime.                                                                                                                                                                                                             |
-| Crime Fail Messages            | Array of messages randomly shown when a user fails at committing a crime.                                                                                                                                                                                                              |
-| Rob Success Message           | Message shown when a user successfully robs another user.                                                                                                                                                                                                                              |
-| Leaderboard Embed     | Customize the appearance of the leaderboard embed.                                                                                                                                                                                                                                     |
-| Daily Reward Message          | Message shown when a user collects their daily reward.                                                                                                                                                                                                                                 |
-| Weekly Reward Message         | Message shown when a user collects their weekly reward.                                                                                                                                                                                                                                |
-| Balance Reply         | The embed displayed when a user checks their balance.                                                                                                                                                                                                                                  |
-| User Not Found         | Message shown when the specified user cannot be found.                                                                                                                                                                                                                                 |
-| Purchase Message               | Message shown when a user purchases a shop item.                                                                                                                                                                                                                                       |
-| Item Created Message           | Message shown when a shop item is created.                                                                                                                                                                                                                                             |
-| Item Deleted Message           | Message shown when a shop item is deleted.                                                                                                                                                                                                                                             |
-| Item Edited Message             | Message shown when a shop item is edited.                                                                                                                                                                                                                                              |
-| deposit message      | Message shown when a user deposits currency to the bank.                                                                                                                                                                                                                               |
-| withdraw message     | Message shown when a user withdraws currency from the bank.                                                                                                                                                                                                                            |
-| message drop message | Array of custom messages sent when a user receives a message drop - one is picked at random for each drop. Supports full embed formatting and the `%earned%` placeholder (the amount earned, including the currency symbol). Leave empty to fall back to the built-in default message. |
-| rebuy message        | Message shown when a user tries to buy an item they already own.                                                                                                                                                                                                                       |
-| multiple matches     | Message shown when multiple shop items match the search query.                                                                                                                                                                                                                         |
-| no matches           | Message shown when no shop item matches the search query.                                                                                                                                                                                                                              |
-| item duplicate       | Message shown when trying to create a shop item with an existing ID or name.                                                                                                                                                                                                           |
-| not a number, invalid amount, message-drop enabled / disabled messages | Replies for wrong amounts and for `/economy msg_drop_msg`. |
+| Field                                                                  | Description                                                                                                                                                                                                                                                                            |
+| ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| not found message                                                      | Message shown when a shop item cannot be found.                                                                                                                                                                                                                                        |
+| not enough money                                                       | Message shown when a user does not have enough currency to buy an item.                                                                                                                                                                                                                |
+| shop message                                                           | The embed displayed in the shop channel showing all available items.                                                                                                                                                                                                                   |
+| item string                                                            | The format used for each item in the shop message.                                                                                                                                                                                                                                     |
+| cooldown                                                               | Message shown when a user attempts to use a command while on cooldown.                                                                                                                                                                                                                 |
+| Work Success Messages                                                  | Array of messages randomly shown when a user successfully works.                                                                                                                                                                                                                       |
+| Crime Success Messages                                                 | Array of messages randomly shown when a user successfully commits a crime.                                                                                                                                                                                                             |
+| Crime Fail Messages                                                    | Array of messages randomly shown when a user fails at committing a crime.                                                                                                                                                                                                              |
+| Rob Success Message                                                    | Message shown when a user successfully robs another user.                                                                                                                                                                                                                              |
+| Leaderboard Embed                                                      | Customize the appearance of the leaderboard embed.                                                                                                                                                                                                                                     |
+| Daily Reward Message                                                   | Message shown when a user collects their daily reward.                                                                                                                                                                                                                                 |
+| Weekly Reward Message                                                  | Message shown when a user collects their weekly reward.                                                                                                                                                                                                                                |
+| Balance Reply                                                          | The embed displayed when a user checks their balance.                                                                                                                                                                                                                                  |
+| User Not Found                                                         | Message shown when the specified user cannot be found.                                                                                                                                                                                                                                 |
+| Purchase Message                                                       | Message shown when a user purchases a shop item.                                                                                                                                                                                                                                       |
+| Item Created Message                                                   | Message shown when a shop item is created.                                                                                                                                                                                                                                             |
+| Item Deleted Message                                                   | Message shown when a shop item is deleted.                                                                                                                                                                                                                                             |
+| Item Edited Message                                                    | Message shown when a shop item is edited.                                                                                                                                                                                                                                              |
+| deposit message                                                        | Message shown when a user deposits currency to the bank.                                                                                                                                                                                                                               |
+| withdraw message                                                       | Message shown when a user withdraws currency from the bank.                                                                                                                                                                                                                            |
+| message drop message                                                   | Array of custom messages sent when a user receives a message drop - one is picked at random for each drop. Supports full embed formatting and the `%earned%` placeholder (the amount earned, including the currency symbol). Leave empty to fall back to the built-in default message. |
+| rebuy message                                                          | Message shown when a user tries to buy an item they already own.                                                                                                                                                                                                                       |
+| multiple matches                                                       | Message shown when multiple shop items match the search query.                                                                                                                                                                                                                         |
+| no matches                                                             | Message shown when no shop item matches the search query.                                                                                                                                                                                                                              |
+| item duplicate                                                         | Message shown when trying to create a shop item with an existing ID or name.                                                                                                                                                                                                           |
+| not a number, invalid amount, message-drop enabled / disabled messages | Replies for wrong amounts and for `/economy msg_drop_msg`.                                                                                                                                                                                                                             |
 
 ## Troubleshooting {#troubleshooting}
 

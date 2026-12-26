@@ -66,12 +66,12 @@ The **Imprint** field is for a link to your imprint, a page that says who runs t
 
 The **Custom bot flows** card lets flows built in your custom bot editor work with your website, for example react to form answers, write posts or open and close forms. **Allow custom bot flows** turns everything on. Under **Advanced** you can switch each part separately:
 
-| Switch | What a flow may do |
-| --- | --- |
-| **Read website details** | List your forms and react when a post goes live or a form closes |
-| **Read form answers** | React to form submissions and read what visitors wrote. Answers can contain personal data, and copies a flow makes are kept beyond your retention time. |
-| **Write and publish posts** | Create, change and unpublish blog posts, also on a schedule. Published posts are public. |
-| **Open and close forms** | Open and close your forms |
+| Switch                      | What a flow may do                                                                                                                                      |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Read website details**    | List your forms and react when a post goes live or a form closes                                                                                        |
+| **Read form answers**       | React to form submissions and read what visitors wrote. Answers can contain personal data, and copies a flow makes are kept beyond your retention time. |
+| **Write and publish posts** | Create, change and unpublish blog posts, also on a schedule. Published posts are public.                                                                |
+| **Open and close forms**    | Open and close your forms                                                                                                                               |
 
 See [Custom Commands flows for your website](/docs/custom-commands/scnx-sites).
 

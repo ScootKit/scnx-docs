@@ -100,14 +100,14 @@ SCNX reminds you if something looks missing. The **Before you go live** list on 
 
 Your images are hosted by SCNX, fonts are served by SCNX, and you can't add your own scripts. The built-in [pageview statistics](/docs/sites/analytics) don't use cookies or store visitor identifiers. Some features involve another company:
 
-| Feature                                | Who is involved                                                                                                    |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| [Embed and Video blocks](/docs/sites/embeds-and-integrations#embed-block) | The service you embed, for example YouTube, Twitch or Google. The visitor's browser loads the content from them, and they may set their own cookies. |
-| [Trustpilot, Plausible, Umami](/docs/sites/embeds-and-integrations#site-integrations) | The company of the service you switched on.                                                                          |
-| [Custom HTML block](/docs/sites/embeds-and-integrations#custom-html) | The servers that host images or fonts used in your HTML.                                                             |
-| Forms                                  | Cloudflare Turnstile or hCaptcha, unless you use **Simple check in the browser**, which involves no other company. |
-| Your server icon and Discord events    | Discord. The visitor's browser loads these images from Discord.                                                    |
-| Discord notifications for form answers | Discord. Answers are posted to your Discord channel, if you set this up.                                           |
+| Feature                                                                               | Who is involved                                                                                                                                      |
+| ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Embed and Video blocks](/docs/sites/embeds-and-integrations#embed-block)             | The service you embed, for example YouTube, Twitch or Google. The visitor's browser loads the content from them, and they may set their own cookies. |
+| [Trustpilot, Plausible, Umami](/docs/sites/embeds-and-integrations#site-integrations) | The company of the service you switched on.                                                                                                          |
+| [Custom HTML block](/docs/sites/embeds-and-integrations#custom-html)                  | The servers that host images or fonts used in your HTML.                                                                                             |
+| Forms                                                                                 | Cloudflare Turnstile or hCaptcha, unless you use **Simple check in the browser**, which involves no other company.                                   |
+| Your server icon and Discord events                                                   | Discord. The visitor's browser loads these images from Discord.                                                                                      |
+| Discord notifications for form answers                                                | Discord. Answers are posted to your Discord channel, if you set this up.                                                                             |
 
 The switch [**Ask visitors before loading third-party content**](/docs/sites/embeds-and-integrations#consent) holds embeds, the Trustpilot widget and external images in Custom HTML until a visitor clicks. Analytics scripts still load right away. The YouTube links in an Embed block play through YouTube's no-cookie player.
 

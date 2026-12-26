@@ -22,13 +22,13 @@ Der Bot zeigt den Status deines Servers an. Befehle führt er dort nicht aus: Na
 
 Aktiviere den [Minecraft-Serverstatus](https://scnx.app/de/glink?page=bot/modules?query=minecraft) und trage deinen Server ein:
 
-| Feld                          | Beispielwert                                    |
-| ----------------------------- | ----------------------------------------------- |
-| Server-Adresse                | `play.example.com`, bei Bedrock mit Port `:19133` |
-| Bedrock Server?               | Aus bei Java                                    |
-| Status im Namen eines Kanals anzeigen? | An, mit einem gesperrten Sprachkanal            |
-| Online-Status                 | `Spieler: %onlinePlayers% / %availableSlots%`   |
-| Status in einer Nachricht anzeigen? | An, in `#status`                                |
+| Feld                                   | Beispielwert                                      |
+| -------------------------------------- | ------------------------------------------------- |
+| Server-Adresse                         | `play.example.com`, bei Bedrock mit Port `:19133` |
+| Bedrock Server?                        | Aus bei Java                                      |
+| Status im Namen eines Kanals anzeigen? | An, mit einem gesperrten Sprachkanal              |
+| Online-Status                          | `Spieler: %onlinePlayers% / %availableSlots%`     |
+| Status in einer Nachricht anzeigen?    | An, in `#status`                                  |
 
 Geprüft wird alle 10 Minuten. Offline wird erst nach zwei Prüfungen angezeigt, als Alarm für dein Monitoring taugt das also nicht.
 
@@ -36,13 +36,13 @@ Geprüft wird alle 10 Minuten. Offline wird erst nach zwei Prüfungen angezeigt,
 
 Aktiviere [Bewerbungen](/de/docs/custom-bot/modules/support/applications) und lege eine Kategorie an:
 
-| Feld                       | Beispielwert                                          |
-| -------------------------- | ----------------------------------------------------- |
-| Bewerbungs-Kategorie-Name  | Whitelist                                             |
-| Benachrichtigungs-Kanal    | #whitelist-pruefung                                   |
-| Discord-Formular statt PN-Chat verwenden | An                                                    |
-| Bewerbungsformular         | Minecraft-Name, Altersgruppe, wie gefunden, wichtigste Regel |
-| Rollen                     | Whitelist                                             |
+| Feld                                     | Beispielwert                                                 |
+| ---------------------------------------- | ------------------------------------------------------------ |
+| Bewerbungs-Kategorie-Name                | Whitelist                                                    |
+| Benachrichtigungs-Kanal                  | #whitelist-pruefung                                          |
+| Discord-Formular statt PN-Chat verwenden | An                                                           |
+| Bewerbungsformular                       | Minecraft-Name, Altersgruppe, wie gefunden, wichtigste Regel |
+| Rollen                                   | Whitelist                                                    |
 
 Poste ein Panel in `#whitelist`. Schreib in die **Angenommen-Nachricht**, wann die Person freigeschaltet wird, und nimm erst an, wenn dein Team `/whitelist add <name>` in der Konsole ausgeführt hat.
 

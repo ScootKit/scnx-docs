@@ -16,11 +16,11 @@ SCNX Sites befindet sich in der aktiven Beta-Phase, und wir ändern dabei laufen
 
 Deine Website kann Inhalte anderer Dienste zeigen. Dafür gibt es drei Wege:
 
-| Weg                                           | Wofür                                                  | Wo                                               |
-| --------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------ |
-| [Einbettung](#embed-block)                    | Video, Karte, Kalender, Formular, Newsletter und mehr | Auf einer Seite, im Editor                       |
+| Weg                                                       | Wofür                                                           | Wo                                               |
+| --------------------------------------------------------- | --------------------------------------------------------------- | ------------------------------------------------ |
+| [Einbettung](#embed-block)                                | Video, Karte, Kalender, Formular, Newsletter und mehr           | Auf einer Seite, im Editor                       |
 | [Integrationen für die ganze Website](#site-integrations) | Bewertungen, Besucherstatistiken, Bestätigung bei Suchmaschinen | Editor > **Footer & Leiste** > **Integrationen** |
-| [Eigenes HTML](#custom-html)                  | Eine fertige HTML-Seite ohne Scripts                   | Auf einer Seite, im Editor                       |
+| [Eigenes HTML](#custom-html)                              | Eine fertige HTML-Seite ohne Scripts                            | Auf einer Seite, im Editor                       |
 
 ## Wie bette ich ein Video, eine Karte oder einen Kalender ein? {#embed-block}
 
@@ -34,21 +34,21 @@ Im Editor siehst du einen Platzhalter. Den Inhalt selbst siehst du in der Vorsch
 
 ## Welche Dienste kann ich einbetten? {#providers}
 
-| Dienst | Was du einfügst |
-| --- | --- |
-| YouTube | Normaler Videolink, `youtu.be`, Shorts, Live- oder Embed-Link. Abgespielt wird über den cookiefreien Player von YouTube. |
-| Twitch | Kanal-Link (`twitch.tv/deinkanal`) oder Video-Link (`twitch.tv/videos/...`). |
-| Vimeo, Spotify, SoundCloud | Ein normaler Teilen-Link. |
-| Bandcamp | Bei Bandcamp **Share / Embed** wählen und aus dem Code den Link in `src="..."` kopieren. |
-| Google Kalender | In den Kalendereinstellungen unter **Kalender integrieren** den Embed-Code kopieren. |
-| Calendly, Cal.com | Der Link zu deiner Buchungsseite. |
-| Google Maps | Teilen > **Karte einbetten**, dann den Code einfügen. |
-| OpenStreetMap | Teilen > **HTML**, dann den Link in `src="..."` kopieren. |
-| Brevo, Mailchimp, Buttondown, Substack | Dein Anmelde- oder Publikationslink. Kurze `mailchi.mp`-Links gehen nicht. |
-| Tally, Typeform | Dein Formular-Link. Bei Typeform ein `form.typeform.com/to/...`-Link, keiner auf deiner eigenen Konto-Subdomain. |
-| Google Formulare | Senden > Link-Tab, **URL kürzen** abwählen. Der Link endet auf `/viewform`. |
-| Discord-Server-Widget | `discord.com/widget?id=...`. Schalte das Widget vorher in den Servereinstellungen ein. |
-| Ko-fi | Der Link zu deiner Seite. |
+| Dienst                                 | Was du einfügst                                                                                                          |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| YouTube                                | Normaler Videolink, `youtu.be`, Shorts, Live- oder Embed-Link. Abgespielt wird über den cookiefreien Player von YouTube. |
+| Twitch                                 | Kanal-Link (`twitch.tv/deinkanal`) oder Video-Link (`twitch.tv/videos/...`).                                             |
+| Vimeo, Spotify, SoundCloud             | Ein normaler Teilen-Link.                                                                                                |
+| Bandcamp                               | Bei Bandcamp **Share / Embed** wählen und aus dem Code den Link in `src="..."` kopieren.                                 |
+| Google Kalender                        | In den Kalendereinstellungen unter **Kalender integrieren** den Embed-Code kopieren.                                     |
+| Calendly, Cal.com                      | Der Link zu deiner Buchungsseite.                                                                                        |
+| Google Maps                            | Teilen > **Karte einbetten**, dann den Code einfügen.                                                                    |
+| OpenStreetMap                          | Teilen > **HTML**, dann den Link in `src="..."` kopieren.                                                                |
+| Brevo, Mailchimp, Buttondown, Substack | Dein Anmelde- oder Publikationslink. Kurze `mailchi.mp`-Links gehen nicht.                                               |
+| Tally, Typeform                        | Dein Formular-Link. Bei Typeform ein `form.typeform.com/to/...`-Link, keiner auf deiner eigenen Konto-Subdomain.         |
+| Google Formulare                       | Senden > Link-Tab, **URL kürzen** abwählen. Der Link endet auf `/viewform`.                                              |
+| Discord-Server-Widget                  | `discord.com/widget?id=...`. Schalte das Widget vorher in den Servereinstellungen ein.                                   |
+| Ko-fi                                  | Der Link zu deiner Seite.                                                                                                |
 
 Was nicht in dieser Liste steht, lässt sich nicht einbetten. Der Editor bietet dann **Anbieter vorschlagen** an. Gibt dir der Dienst fertiges HTML ohne Scripts, passt vielleicht der Block [Eigenes HTML](#custom-html).
 
@@ -66,12 +66,12 @@ Was du davon für deine Besucher brauchst, hängt davon ab, wo du und sie sind. 
 
 Öffne den Editor, dann **Footer & Leiste** > **Integrationen**. Diese Einstellungen gelten für die ganze Website.
 
-| Integration | Was du einträgst |
-| --- | --- |
-| **Trustpilot** | **Business-Unit-ID** und **Template-ID** aus deinem TrustBox-Code, Sprache des Widgets, Design, Höhe und Breite. Das Widget erscheint auf jeder Seite. |
-| **Plausible** | **Domain**, genau wie in Plausible angelegt |
-| **Umami** | **Website-ID** aus den Website-Einstellungen von Umami |
-| **Website-Verifizierung** | Nur den Wert des Bestätigungs-Tags von Google Search Console, Bing Webmaster Tools oder Pinterest, nicht das ganze Tag |
+| Integration               | Was du einträgst                                                                                                                                       |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Trustpilot**            | **Business-Unit-ID** und **Template-ID** aus deinem TrustBox-Code, Sprache des Widgets, Design, Höhe und Breite. Das Widget erscheint auf jeder Seite. |
+| **Plausible**             | **Domain**, genau wie in Plausible angelegt                                                                                                            |
+| **Umami**                 | **Website-ID** aus den Website-Einstellungen von Umami                                                                                                 |
+| **Website-Verifizierung** | Nur den Wert des Bestätigungs-Tags von Google Search Console, Bing Webmaster Tools oder Pinterest, nicht das ganze Tag                                 |
 
 - Ändern dürfen das nur Website-Admins, siehe [Wer eine Website bearbeiten kann](/docs/sites/intro#permissions). Alle anderen sehen eine Zusammenfassung zum Lesen.
 - Bevor der erste externe Dienst gespeichert wird, liest du einen Hinweis und setzt den Haken **Ich habe das gelesen und weiß, dass es in meiner Verantwortung liegt.**
@@ -90,22 +90,22 @@ Füge den Block **Eigenes HTML** ein, zum Beispiel für ein Newsletter-Archiv, u
 
 ## Probleme lösen {#troubleshooting}
 
-**„Scripts können nicht eingebettet werden. Füge stattdessen den Teilen-Link oder den iframe-Code ein.“**
+**„Scripts können nicht eingebettet werden. Füge stattdessen den Teilen-Link oder den iframe-Code ein."**
 Du hast einen Script-Schnipsel eingefügt. Nimm den Teilen-Link oder iframe-Code des Dienstes. Bietet der Dienst nur ein Script, geht es nicht.
 
-**„Wir konnten diesen Code nicht lesen. Füge stattdessen ein einzelnes iframe oder den Teilen-Link ein.“**
+**„Wir konnten diesen Code nicht lesen. Füge stattdessen ein einzelnes iframe oder den Teilen-Link ein."**
 Füge nur ein einzelnes iframe ohne Code drumherum ein, oder nur den Link.
 
-**„Dieser Anbieter wird noch nicht unterstützt.“**
+**„Dieser Anbieter wird noch nicht unterstützt."**
 Der Link gehört zu keinem [unterstützten Dienst](#providers). Prüfe, ob du die Form aus der Tabelle kopiert hast, bei Typeform etwa den `form.typeform.com`-Link.
 
 **Die Einbettung ist auf meiner Live-Website leer.**
 Prüfe, ob du veröffentlicht hast, ob der Inhalt beim Dienst öffentlich ist und beim Discord-Widget, ob es eingeschaltet ist. Werden Besucher vorher gefragt, müssen sie auf **Inhalt laden** klicken.
 
-**„Formulare funktionieren in diesem Block nicht.“**
+**„Formulare funktionieren in diesem Block nicht."**
 Der Block Eigenes HTML kann keine Formulare absenden. Nimm eine [Einbettung](#embed-block) eines Formulardienstes oder ein [Sites-Formular](/docs/sites/forms).
 
-**„Scripts sind in diesem Block nicht erlaubt.“ / „Passwortfelder sind in diesem Block nicht erlaubt.“**
+**„Scripts sind in diesem Block nicht erlaubt." / „Passwortfelder sind in diesem Block nicht erlaubt."**
 Entferne sie aus deinem HTML.
 
 **Ich kann die Integrationen nicht ändern.**

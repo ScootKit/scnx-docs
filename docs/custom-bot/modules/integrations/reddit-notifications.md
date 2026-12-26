@@ -47,15 +47,15 @@ For each check, only the 10 newest threads of a subreddit are considered. Your b
 
 ### Message parameters {#parameters}
 
-| Parameter | Replaced with |
-| --- | --- |
-| `%title%` | Title of the thread |
-| `%url%` | Link to the thread |
-| `%authorName%` | Author of the thread |
-| `%subredditName%` | Name of the subreddit |
-| `%subredditTitle%` | Title of the subreddit feed |
+| Parameter             | Replaced with                  |
+| --------------------- | ------------------------------ |
+| `%title%`             | Title of the thread            |
+| `%url%`               | Link to the thread             |
+| `%authorName%`        | Author of the thread           |
+| `%subredditName%`     | Name of the subreddit          |
+| `%subredditTitle%`    | Title of the subreddit feed    |
 | `%subredditSubtitle%` | Subtitle of the subreddit feed |
-| `%mediaURL%` | Preview image, can be empty |
+| `%mediaURL%`          | Preview image, can be empty    |
 
 ## Troubleshooting {#troubleshooting}
 

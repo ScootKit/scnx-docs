@@ -74,18 +74,18 @@ Wenn du veröffentlichst, wird ein **Snapshot** deiner Website erstellt: Die gen
 
 Manche Dinge sind aber bewusst **live**. Sie erreichen Besucher, sobald du sie speicherst, ohne Veröffentlichung:
 
-| Braucht eine Veröffentlichung                                                        | Live (aktualisiert sofort)                                                                                                                 |
-| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Seiten, Blöcke und ihr Text                                                          | [Blog-Beiträge](/docs/sites/blog) (jeder Beitrag geht live, wenn du den Beitrag selbst veröffentlichst oder zu seinem geplanten Zeitpunkt) |
-| Der **Formular**-Block auf einer Seite, inklusive Button, Button-Stil und Danke-Text | Autoren, Kategorien, Tags und Anzeige-Einstellungen deines Blogs auf der Seite **Blog**                                                    |
-| Design, Theme und Effekte, auch Button-Farbe, Button-Schrift, Button-Form und Linkfarbe             | [Formulare](/docs/sites/forms) und ihre Antworten, **Bot-Schutz** und **Rechtliche Angaben**                |
-| Das Navigationsmenü und sein Layout, Footer und Footer-Text                                          | [Events](/docs/sites/events)                                                                                |
-| [Seitenlayout](/docs/sites/small-features#link-in-bio)-Einstellungen                 | [Weiterleitungen](/docs/sites/small-features#redirects)                                                                                    |
-| Website-Name, Beschreibung, Sprache und Favicon                                      | [Die Ankündigungsleiste](/docs/sites/small-features#announcement-bar)                                                                      |
-| Titel, Beschreibung und Bild beim Teilen                                             | [Wartungsmodus](#maintenance)                                                                                                              |
-| [Integrationen](/docs/sites/embeds-and-integrations#site-integrations) und **Besucher vor dem Laden von Drittanbieter-Inhalten fragen** | Der Schalter für das [erzeugte Vorschaubild](/docs/sites/settings#sharing)                                  |
-|                                                                                      | Deine [Adress-Endung und eigenen Domains](/docs/sites/custom-domains)                                                                      |
-|                                                                                      | Das "Diese Website läuft auf SCNX"-[Zeile](/docs/sites/settings#branding), das sich nach dem Tarif deines Servers richtet                  |
+| Braucht eine Veröffentlichung                                                                                                           | Live (aktualisiert sofort)                                                                                                                 |
+| --------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Seiten, Blöcke und ihr Text                                                                                                             | [Blog-Beiträge](/docs/sites/blog) (jeder Beitrag geht live, wenn du den Beitrag selbst veröffentlichst oder zu seinem geplanten Zeitpunkt) |
+| Der **Formular**-Block auf einer Seite, inklusive Button, Button-Stil und Danke-Text                                                    | Autoren, Kategorien, Tags und Anzeige-Einstellungen deines Blogs auf der Seite **Blog**                                                    |
+| Design, Theme und Effekte, auch Button-Farbe, Button-Schrift, Button-Form und Linkfarbe                                                 | [Formulare](/docs/sites/forms) und ihre Antworten, **Bot-Schutz** und **Rechtliche Angaben**                                               |
+| Das Navigationsmenü und sein Layout, Footer und Footer-Text                                                                             | [Events](/docs/sites/events)                                                                                                               |
+| [Seitenlayout](/docs/sites/small-features#link-in-bio)-Einstellungen                                                                    | [Weiterleitungen](/docs/sites/small-features#redirects)                                                                                    |
+| Website-Name, Beschreibung, Sprache und Favicon                                                                                         | [Die Ankündigungsleiste](/docs/sites/small-features#announcement-bar)                                                                      |
+| Titel, Beschreibung und Bild beim Teilen                                                                                                | [Wartungsmodus](#maintenance)                                                                                                              |
+| [Integrationen](/docs/sites/embeds-and-integrations#site-integrations) und **Besucher vor dem Laden von Drittanbieter-Inhalten fragen** | Der Schalter für das [erzeugte Vorschaubild](/docs/sites/settings#sharing)                                                                 |
+|                                                                                                                                         | Deine [Adress-Endung und eigenen Domains](/docs/sites/custom-domains)                                                                      |
+|                                                                                                                                         | Das "Diese Website läuft auf SCNX"-[Zeile](/docs/sites/settings#branding), das sich nach dem Tarif deines Servers richtet                  |
 
 Die Idee ist einfach: Wie deine Seiten aussehen, bleibt unter deiner Kontrolle und ändert sich nur, wenn du veröffentlichst. Neuigkeiten, Formulare, Events, kurze Hinweise und deine Adressen sind Dinge, die du sofort erwartest.
 
@@ -141,7 +141,7 @@ Klick auf **Website löschen** und gib zur Bestätigung die Adresse deiner Websi
 **Besucher sehen meine Änderung nicht.**
 Sieh in die [Tabelle oben](#snapshot). Die meisten Änderungen brauchen eine Veröffentlichung. Öffne das Veröffentlichen-Popover und klick auf **Veröffentlichen**.
 
-**Auf dem Button steht „Veröffentlicht“, ich hatte aber Änderungen erwartet.**
+**Auf dem Button steht „Veröffentlicht", ich hatte aber Änderungen erwartet.**
 Das Popover listet, was sich geändert hat. Fehlt deine Änderung, sieh auf das Speicher-Abzeichen im Editor: Vielleicht ist sie noch nicht gespeichert.
 
 **Das Veröffentlichen ist blockiert.**

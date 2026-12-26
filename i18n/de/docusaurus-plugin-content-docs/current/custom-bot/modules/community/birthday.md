@@ -88,21 +88,21 @@ Die Konfiguration ist im Dashboard in Tabs organisiert – die folgenden Zeilen 
 
 | Feld                              | Beschreibung                                                                                                                                                                                                              |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Geburtstag-Kanal                 | Kanal, in den das Geburtstags-Embed und die Geburtstags-Nachrichten (sofern nicht überschrieben) gesendet werden.                                                                                                         |
+| Geburtstag-Kanal                  | Kanal, in den das Geburtstags-Embed und die Geburtstags-Nachrichten (sofern nicht überschrieben) gesendet werden.                                                                                                         |
 | (optional) Benachrichtigung-Kanal | Optionaler separater Kanal für Geburtstags-Nachrichten. Falls leer, wird der normale Geburtstags-Kanal verwendet. Im Gegensatz zum Geburtstags-Kanal werden alte Nachrichten aus diesem Kanal nicht automatisch gelöscht. |
 | Birthday-Embed aktiviert          | Falls aktiviert, wird ein automatisch aktualisiertes Embed mit allen Geburtstagen (sortiert nach Monat) in den Geburtstags-Kanal gesendet.                                                                                |
 | Geburtstags-Rolle                 | Eine Rolle, die Nutzern an ihrem Geburtstag zugewiesen und am nächsten Tag wieder entfernt wird. Leer lassen, um diese Funktion zu deaktivieren.                                                                          |
-| Jahrseingabe deaktivieren  | Falls aktiviert, können Nutzer kein Geburtsjahr angeben. Bestehende Jahre werden nicht angezeigt und das Alter wird weder in Geburtstags-Nachrichten noch im Embed angezeigt.                                             |
+| Jahrseingabe deaktivieren         | Falls aktiviert, können Nutzer kein Geburtsjahr angeben. Bestehende Jahre werden nicht angezeigt und das Alter wird weder in Geburtstags-Nachrichten noch im Embed angezeigt.                                             |
 
 ### Geburtstags-Embed
 
-| Feld                                     | Beschreibung                                                                                                                                   |
-| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| Birthday-Embed                           | Passe das Erscheinungsbild (Titel, Beschreibung, Farbe, Thumbnail, Bild) des Geburtstags-Embeds an.                                            |
-| Geburtstag festlegen Knopf-Beschriftung        | Die Beschriftung des "Geburtstag festlegen"-Buttons im Geburtstags-Embed. Leere dieses Feld, um den Button vollständig auszublenden.           |
-| Benutzeranzeigemodus                  | Wie Nutzer im Geburtstags-Embed angezeigt werden. Optionen: Mention (klickbare @-Erwähnung), Tag (Nutzername) oder Nickname (Server-Nickname). |
-| Layout der Komponenten V2 verwenden           | Falls aktiviert, wird das Geburtstags-Embed mit Discords Components-V2-System statt als klassisches Embed gerendert.                           |
-| Benutzernachrichten täglich löschen | Falls aktiviert, löscht der Bot täglich Nachrichten anderer Nutzer im Geburtstags-Kanal, um diesen sauber zu halten.                           |
+| Feld                                    | Beschreibung                                                                                                                                   |
+| --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Birthday-Embed                          | Passe das Erscheinungsbild (Titel, Beschreibung, Farbe, Thumbnail, Bild) des Geburtstags-Embeds an.                                            |
+| Geburtstag festlegen Knopf-Beschriftung | Die Beschriftung des "Geburtstag festlegen"-Buttons im Geburtstags-Embed. Leere dieses Feld, um den Button vollständig auszublenden.           |
+| Benutzeranzeigemodus                    | Wie Nutzer im Geburtstags-Embed angezeigt werden. Optionen: Mention (klickbare @-Erwähnung), Tag (Nutzername) oder Nickname (Server-Nickname). |
+| Layout der Komponenten V2 verwenden     | Falls aktiviert, wird das Geburtstags-Embed mit Discords Components-V2-System statt als klassisches Embed gerendert.                           |
+| Benutzernachrichten täglich löschen     | Falls aktiviert, löscht der Bot täglich Nachrichten anderer Nutzer im Geburtstags-Kanal, um diesen sauber zu halten.                           |
 
 ### Nachrichten
 
@@ -114,19 +114,19 @@ Die Konfiguration ist im Dashboard in Tabs organisiert – die folgenden Zeilen 
 
 ### Vor-Geburtstags-Benachrichtigungen
 
-| Feld                                           | Beschreibung                                                                                                                                                                                                                                                                                                                                                                     |
-| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Feld                                          | Beschreibung                                                                                                                                                                                                                                                                                                                                                                     |
+| --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Vor-Geburtstagsbenachrichtigungen aktivieren? | Falls aktiviert, postet der Bot eine konfigurierbare Anzahl an Tagen vor dem Geburtstag jedes Nutzers eine Benachrichtigung im Geburtstagskanal.                                                                                                                                                                                                                                 |
 | (optional) Vor-Geburtstag-Kanal               | _Nur sichtbar, wenn Vor-Geburtstags-Benachrichtigungen aktiviert sind._ Optionaler separater Kanal für Vor-Geburtstags-Erinnerungen. Falls leer, werden sie in den Benachrichtigungs-Kanal (falls gesetzt) oder andernfalls in den Geburtstags-Kanal gesendet. Nutze dies, um Vor-Geburtstags-Erinnerungen von den eigentlichen „Herzlichen Glückwunsch"-Nachrichten zu trennen. |
-| Vor-Geburtstagsfristen (Tage)        | _Nur sichtbar, wenn Vor-Geburtstags-Benachrichtigungen aktiviert sind._ Liste der Vorlaufzeiten (in Tagen) vor einem Geburtstag, an denen eine Benachrichtigung gesendet werden soll. Beispiel: `[1, 7]` sendet sowohl 7 Tage als auch 1 Tag vor dem Geburtstag eine Benachrichtigung.                                                                                           |
+| Vor-Geburtstagsfristen (Tage)                 | _Nur sichtbar, wenn Vor-Geburtstags-Benachrichtigungen aktiviert sind._ Liste der Vorlaufzeiten (in Tagen) vor einem Geburtstag, an denen eine Benachrichtigung gesendet werden soll. Beispiel: `[1, 7]` sendet sowohl 7 Tage als auch 1 Tag vor dem Geburtstag eine Benachrichtigung.                                                                                           |
 | Vor-Geburtstagsnachricht                      | _Nur sichtbar, wenn Vor-Geburtstags-Benachrichtigungen aktiviert sind._ Die Vor-Geburtstags-Nachricht, die für Nutzer gesendet wird, die kein Geburtsjahr angegeben haben. Der Platzhalter `%days%` gibt die Anzahl der verbleibenden Tage an.                                                                                                                                   |
-| Geburtstags-Nachricht mit Alter            | _Nur sichtbar, wenn Vor-Geburtstags-Benachrichtigungen aktiviert sind._ Die Vor-Geburtstags-Nachricht, die für Nutzer gesendet wird, die ein Geburtsjahr angegeben haben. Unterstützt den Platzhalter `%age%` für das Alter, das der Nutzer erreichen wird.                                                                                                                      |
+| Geburtstags-Nachricht mit Alter               | _Nur sichtbar, wenn Vor-Geburtstags-Benachrichtigungen aktiviert sind._ Die Vor-Geburtstags-Nachricht, die für Nutzer gesendet wird, die ein Geburtsjahr angegeben haben. Unterstützt den Platzhalter `%age%` für das Alter, das der Nutzer erreichen wird.                                                                                                                      |
 
 ### Befehle
 
-| Feld                                       | Beschreibung                                                                                                                                                                    |
-| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Admin-Geburtstagsverwaltung aktivieren?    | Falls aktiviert, steht Server-Administratoren der Befehl `/manage-birthday` zur Verfügung, um Geburtstage von Nutzern festzulegen, zu entfernen, zu sperren oder zu entsperren. |
+| Feld                                      | Beschreibung                                                                                                                                                                    |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Admin-Geburtstagsverwaltung aktivieren?   | Falls aktiviert, steht Server-Administratoren der Befehl `/manage-birthday` zur Verfügung, um Geburtstage von Nutzern festzulegen, zu entfernen, zu sperren oder zu entsperren. |
 | /birthday upcoming Standardbereich (Tage) | Standardanzahl an Tagen, die der Unterbefehl `/birthday upcoming` vorausschaut, wenn der Nutzer keinen Bereich angibt. Standardwert: 30.                                        |
 
 ## Fehlerbehebung {#troubleshooting}

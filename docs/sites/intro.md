@@ -119,9 +119,9 @@ Once your site exists, the **Sites** section in your server's sidebar has one en
 | Entry      | What you do there                                                                                                                                                                       |
 | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Overview   | See your address, whether the site is published, and when you last published. Open the editor or your analytics from here.                                                              |
-| Pages      | Add, sort, reorder and delete pages and set their address and layout. See [Pages](/docs/sites/pages-and-navigation#pages).                                                                                      |
+| Pages      | Add, sort, reorder and delete pages and set their address and layout. See [Pages](/docs/sites/pages-and-navigation#pages).                                                              |
 | Editor     | The full-screen workspace for page content, design, the footer and publishing. See [The editor workspace](/docs/sites/editor).                                                          |
-| Navigation | Build the menu at the top of your site. See [Navigation](/docs/sites/pages-and-navigation#navigation).                                                                                                |
+| Navigation | Build the menu at the top of your site. See [Navigation](/docs/sites/pages-and-navigation#navigation).                                                                                  |
 | Blog       | Write and publish posts. See [Blog & announcements](/docs/sites/blog).                                                                                                                  |
 | Forms      | Build forms and read the answers. See [Forms](/docs/sites/forms).                                                                                                                       |
 | Domains    | Your site's address, custom domains and redirects. See [Custom domains](/docs/sites/custom-domains).                                                                                    |

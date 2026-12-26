@@ -32,13 +32,13 @@ This is not an online server checker: there is no field on this page to test an 
 
 ## Example: player count channel and status message {#example}
 
-| Setting | Value |
-| --- | --- |
-| Server Address | `play.example.com` |
+| Setting                        | Value                                               |
+| ------------------------------ | --------------------------------------------------- |
+| Server Address                 | `play.example.com`                                  |
 | Enable status as channel name? | on, with a locked voice channel as "Status Channel" |
-| Online status | `🟢 %onlinePlayers%/%availableSlots% online` |
-| Offline status | `🔴 Server offline` |
-| Enable status as a message? | on, with #server-status as the channel |
+| Online status                  | `🟢 %onlinePlayers%/%availableSlots% online`        |
+| Offline status                 | `🔴 Server offline`                                 |
+| Enable status as a message?    | on, with #server-status as the channel              |
 
 The voice channel is then named for example "🟢 12/100 online". `%availableSlots%` is the maximum number of players of your server, not the number of free slots. The status message can also show the MOTD (`%motd%`), version (`%version%`) and address (`%hostname%`).
 
