@@ -34,7 +34,7 @@ Word-association game (Szólánc / letzter-Buchstabe-Spiel) where each new word 
 
 ## Usage {#usage}
 
-In a configured chain channel, members send single words. Each new word must start with the last letter of the previous accepted word. The bot reacts with the configured success emoji to confirm the word was accepted, and optionally updates the channel topic with the required next letter. Invalid messages (wrong starting letter, too short, repeated, double-post by the same user, ...) are either removed (and the user shown a brief hint) or - if "Restart chain when a user posts an invalid word?" is enabled - cause the chain to reset.
+In a configured chain channel, members send single words. Each new word must start with the last letter of the previous accepted word. The bot reacts with the configured success emoji to confirm the word was accepted, and optionally updates the channel topic with the required next letter. Invalid messages (wrong starting letter, too short, repeated, ...) are either removed (and the user shown a brief hint) or - if "Restart chain when a user posts an invalid word?" is enabled - cause the chain to reset.
 
 ## Which words count, and why is a word rejected? {#valid-words}
 
@@ -42,7 +42,7 @@ A message counts when it is exactly one word made of letters, has at least the "
 
 The bot rejects a message with numbers, punctuation, mentions, links or more than one word, and, while "Allow repeated words?" is off (the default), a word that was already used in this chain. It does not check words against a dictionary.
 
-A second word in a row from the same member is removed, but it neither resets the chain nor counts as a strike.
+While "Only one continuous message per user" is on (the default), a second word in a row from the same member is removed, but it neither resets the chain nor counts as a strike.
 
 ## How does a restricted member get back in? {#unblock}
 

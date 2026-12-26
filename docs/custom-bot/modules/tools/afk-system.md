@@ -6,7 +6,7 @@ description: "Set an AFK status with /afk start: the bot adds [AFK] to the nickn
 
 # AFK-System
 
-The AFK system gives your server an `/afk` command. A member runs `/afk start`, optionally with a reason. The bot then puts `[AFK]` in front of their nickname and tells anyone who pings them that they are away, and why. The status ends with their next message or with `/afk end`.
+The AFK system gives your server an `/afk` command. A member runs `/afk start`, optionally with a reason. The bot then puts `[AFK]` in front of their nickname and tells anyone who pings them that they are away, and why. The status ends with `/afk end` or with their next message, unless they started it with `auto-end` turned off.
 
 To set it up, [enable the module](#setup) on your Custom-Bot. No settings are required.
 

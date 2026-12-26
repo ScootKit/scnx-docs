@@ -30,7 +30,7 @@ Allow your users to count together.
 
 Users send numbers in the configured counting channels. The first number is `1`, and each subsequent message must be the next number in sequence. The bot reacts with a success emoji when a user counts correctly and shows an error if the input is invalid.
 
-- Wrong messages get a short reply and are then deleted after a few seconds. Only wrong numbers count towards a restriction.
+- Wrong messages get a short reply and are then deleted after a few seconds, unless the wrong number restarts the game. Only wrong numbers count towards a restriction.
 - Users take turns counting (by default, the same user cannot count two numbers in a row).
 - If math mode is enabled, users can send math expressions that evaluate to the correct next number.
 - When a user reaches a configured milestone, they receive the configured roles and/or a congratulatory message.

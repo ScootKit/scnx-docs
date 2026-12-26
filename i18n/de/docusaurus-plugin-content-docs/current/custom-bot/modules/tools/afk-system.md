@@ -6,7 +6,7 @@ description: "Mit /afk start abwesend melden: Der Bot setzt [AFK] vor den Nickna
 
 # AFK-System
 
-Das AFK-System gibt deinem Server den Befehl `/afk`. Ein Mitglied gibt `/afk start` ein, auf Wunsch mit Grund. Der Bot setzt dann `[AFK]` vor den Nickname und sagt jedem, der die Person pingt, dass sie weg ist und warum. Der Status endet mit der nächsten eigenen Nachricht oder mit `/afk end`.
+Das AFK-System gibt deinem Server den Befehl `/afk`. Ein Mitglied gibt `/afk start` ein, auf Wunsch mit Grund. Der Bot setzt dann `[AFK]` vor den Nickname und sagt jedem, der die Person pingt, dass sie weg ist und warum. Der Status endet mit `/afk end` oder mit der nächsten eigenen Nachricht, außer `auto-end` wurde beim Start ausgeschaltet.
 
 Zum Einrichten [aktivierst du das Modul](#setup) auf deinem Custom-Bot. Einstellen musst du nichts.
 

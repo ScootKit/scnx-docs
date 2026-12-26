@@ -34,7 +34,7 @@ Wortassoziationsspiel (Szólánc / Letzter-Buchstabe-Spiel), bei dem jedes neue 
 
 ## Nutzung {#usage}
 
-In einem konfigurierten Wortketten-Kanal senden Mitglieder einzelne Wörter. Jedes neue Wort muss mit dem letzten Buchstaben des zuletzt akzeptierten Wortes beginnen. Der Bot reagiert mit dem konfigurierten Erfolgs-Emoji, um zu bestätigen, dass das Wort akzeptiert wurde, und aktualisiert optional das Kanalthema mit dem erforderlichen nächsten Buchstaben. Ungültige Nachrichten (falscher Anfangsbuchstabe, zu kurz, wiederholt, doppeltes Posten durch denselben Nutzer, ...) werden entweder entfernt (und der Nutzer erhält einen kurzen Hinweis) oder setzen die Kette zurück, wenn "Kette neu starten, wenn ein Benutzer ein ungültiges Wort postet?" aktiviert ist.
+In einem konfigurierten Wortketten-Kanal senden Mitglieder einzelne Wörter. Jedes neue Wort muss mit dem letzten Buchstaben des zuletzt akzeptierten Wortes beginnen. Der Bot reagiert mit dem konfigurierten Erfolgs-Emoji, um zu bestätigen, dass das Wort akzeptiert wurde, und aktualisiert optional das Kanalthema mit dem erforderlichen nächsten Buchstaben. Ungültige Nachrichten (falscher Anfangsbuchstabe, zu kurz, wiederholt, ...) werden entweder entfernt (und der Nutzer erhält einen kurzen Hinweis) oder setzen die Kette zurück, wenn "Kette neu starten, wenn ein Benutzer ein ungültiges Wort postet?" aktiviert ist.
 
 ## Welche Wörter zählen und warum wird eines abgelehnt? {#valid-words}
 
@@ -42,7 +42,7 @@ Eine Nachricht zählt, wenn sie genau ein Wort aus Buchstaben ist, mindestens di
 
 Abgelehnt werden Nachrichten mit Zahlen, Satzzeichen, Erwähnungen, Links oder mehr als einem Wort und, solange Wiederholungen nicht erlaubt sind (Standard), Wörter, die in dieser Kette schon vorkamen. Der Bot prüft Wörter nicht gegen ein Wörterbuch.
 
-Ein zweites Wort direkt hintereinander von derselben Person wird entfernt, setzt die Kette aber nicht zurück und zählt nicht als Strike.
+Solange "Nur eine zusammenhängende Nachricht pro Nutzer" an ist (Standard), wird ein zweites Wort direkt hintereinander von derselben Person entfernt, setzt die Kette aber nicht zurück und zählt nicht als Strike.
 
 ## Wie darf ein gesperrtes Mitglied wieder mitspielen? {#unblock}
 
