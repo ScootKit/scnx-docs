@@ -8,7 +8,17 @@ description: "Verkaufe auf deinem Discord-Server mit Stripe Checkout: Ein Mitgli
 
 Verkaufe Dinge auf deinem Discord-Server mit Stripe Checkout: Ein Mitglied wählt ein Produkt, bezahlt auf der Seite von Stripe, und dein Ablauf liefert die Bestellung, sobald Stripe die Zahlung bestätigt. Bezahlt wird auf der Seite von Stripe, deshalb sieht SCNX nie Kartendaten.
 
-Diese Anleitung nutzt den [fertigen Stripe-Dienst](/de/docs/custom-commands/integrations#ready-made-services) und einen Stripe-Webhook. Das Beispielmodul **Stripe Shop** enthält einen vollständigen, funktionierenden Shop, den du installieren und anpassen kannst.
+Diese Anleitung nutzt den [fertigen Stripe-Dienst](/de/docs/custom-commands/integrations#ready-made-services) und einen Stripe-Webhook. Es gibt dazu das vollständige Beispielmodul **Stripe Shop**, siehe [Woher bekomme ich das Beispiel Stripe Shop?](#get-the-example)
+
+## Woher bekomme ich das Beispiel Stripe Shop? {#get-the-example}
+
+Ein KI-Assistent, den du über unseren [MCP Connector](/docs/custom-commands/mcp) verbunden hast, kann das Beispiel **Stripe Shop** lesen und mit dir auf deinem Server einrichten. In der Vorlagenliste des Dashboards und im Marketplace findest du es nicht, eine Installation per Klick gibt es also nicht. Ohne Assistent baust du die Abläufe mit den Schritten auf dieser Seite selbst.
+
+Sag deinem KI-Assistenten zum Beispiel: "Richte das Beispiel Stripe Shop auf meinem Server ein." Danach bleibt für dich noch:
+
+- eine eigene Stripe-Verbindung und einen Stripe-Webhook anlegen, siehe [Stripe verbinden](#connect),
+- den Kanal für Bestellungen und die Team-Rolle auswählen,
+- Beispielprodukte, Preise, Währung und die beiden Rücksprung-Adressen durch deine eigenen ersetzen.
 
 ## Bevor du startest {#before-you-start}
 
