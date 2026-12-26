@@ -24,7 +24,7 @@ Ermögliche es deinen Benutzern, gemeinsam zu zählen.
 
 1. Aktiviere das Modul in [deinem SCNX-Dashboard](https://scnx.app/de/glink?page=bot/modules?query=counter%26ref=scnx-app-docs).
 2. Öffne die [Konfiguration](#configuration) und richte mindestens einen Zählkanal ein.
-3. Der Bot benötigt die Berechtigungen "Nachrichten verwalten", "Reaktionen hinzufügen" und "Kanal verwalten" in den Zählkanälen.
+3. In jedem Zählkanal braucht der Bot "Kanal ansehen", "Nachrichtenverlauf anzeigen", "Nachrichten senden", "Links einbetten", "Reaktionen hinzufügen" und "Nachrichten verwalten". "Kanäle verwalten" braucht er für das Kanalthema, "Rollen verwalten" zum Sperren von Mitgliedern.
 
 ## Nutzung {#usage}
 
@@ -35,6 +35,36 @@ Benutzer senden Zahlen in den konfigurierten Zählkanälen. Die erste Zahl ist `
 - Wenn der Mathe-Modus aktiviert ist, können Benutzer mathematische Ausdrücke senden, die die korrekte nächste Zahl ergeben.
 - Wenn ein Benutzer einen konfigurierten Meilenstein erreicht, erhält er die konfigurierten Rollen und/oder eine Glückwunschbotschaft.
 - Wenn ein Benutzer zu viele falsche Nachrichten sendet, kann der Bot seinen Zugriff auf den Zählkanal einschränken.
+
+## Was passiert bei einer falschen Nachricht? {#wrong-messages}
+
+| Was jemand schreibt | Was der Bot macht | Zählt für eine Sperre |
+| --- | --- | --- |
+| Text ohne gültige Zahl | Kurze Antwort, dann werden beide Nachrichten gelöscht | Nein |
+| Zwei Zahlen hintereinander, während "Nutzer müssen abwechselnd zählen" an ist | Kurze Antwort, dann werden beide Nachrichten gelöscht | Nein |
+| Falsche Zahl, Neustart aus | Antwort mit der richtigen nächsten Zahl, dann werden beide gelöscht. Der Stand bleibt. | Ja |
+| Falsche Zahl, Neustart an | Neustart-Nachricht, es geht wieder bei `1` los | Ja |
+| Die letzte Zahl noch einmal, Neustart an | Gilt als falsche Zahl, das Spiel startet aber nicht neu | Ja |
+
+Ein Neustart setzt auch den Fortschritt aller Mitglieder zu den Zielen dieses Kanals zurück.
+
+Ist "Nutzern erlauben, Mathematik in ihren Nachrichten zu verwenden?" an, gehen `+`, `-`, `*`, `/`, `^` und Klammern, außerdem `x`, `×`, `÷` und `:`. `3x4` zählt also als `12`.
+
+## Wie darf ein gesperrtes Mitglied wieder mitzählen? {#unblock}
+
+Nach der eingestellten Zahl an falschen Zahlen verbietet der Bot der Person "Nachrichten senden" im Zählkanal oder gibt ihr deine Sperr-Rolle. Eine richtige Zahl davor setzt ihren Fehlerstand zurück.
+
+- **Ohne Rolle:** Öffne in Discord die Einstellungen des Zählkanals, dann "Berechtigungen", und entferne den Eintrag der Person.
+- **Mit Rolle:** Nimm der Person die Rolle wieder weg. Die Rolle sperrt nur, wenn du ihr im Zählkanal selbst "Nachrichten senden" verbietest.
+
+## Was passiert, während der Bot offline ist? {#offline}
+
+Sobald der Bot wieder da ist, liest er die Nachrichten aus der Zwischenzeit und übernimmt die gültigen Zahlen, ohne zu antworten oder etwas zu löschen.
+
+## Was kann das Modul nicht? {#limits}
+
+- Es gibt keinen Befehl und keine Einstellung, um den Zählerstand auf eine bestimmte Zahl zu setzen. [Die Moduldatenbank zurückzusetzen](/de/docs/custom-bot/additional-features#reset-module-database) startet alle Zählkanäle wieder bei `1`.
+- Discord lässt das Kanalthema nur etwa zweimal in zehn Minuten ändern. In aktiven Kanälen kann die Zahl im Thema deshalb hinterherhinken.
 
 ## Konfiguration {#configuration}
 

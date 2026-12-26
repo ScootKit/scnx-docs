@@ -24,7 +24,7 @@ Allow your users to count together.
 
 1. Enable the module in [your SCNX dashboard](https://scnx.app/glink?page=bot/modules?query=counter%26ref=scnx-app-docs).
 2. Open the [configuration](#configuration) and set up at least one counting channel.
-3. The bot needs the "Manage Messages", "Add Reactions", and "Manage Channels" permissions in the counting channels.
+3. In every counting channel the bot needs "View Channel", "Read Message History", "Send Messages", "Embed Links", "Add Reactions" and "Manage Messages". "Manage Channels" is needed for the channel topic, "Manage Roles" for restricting members.
 
 ## Usage {#usage}
 
@@ -35,6 +35,36 @@ Users send numbers in the configured counting channels. The first number is `1`,
 - If math mode is enabled, users can send math expressions that evaluate to the correct next number.
 - When a user reaches a configured milestone, they receive the configured roles and/or a congratulatory message.
 - If a user sends too many wrong messages, the bot can restrict their access to the counting channel.
+
+## What happens with a wrong message? {#wrong-messages}
+
+| What a member writes | What the bot does | Counts towards a restriction |
+| --- | --- | --- |
+| Text without a valid number | Short reply, then both messages are deleted | No |
+| A second number in a row, while "Only one continuous message per user" is on | Short reply, then both messages are deleted | No |
+| A wrong number, restart off | Reply with the correct next number, then both are deleted. The count stays. | Yes |
+| A wrong number, restart on | Restart message, the count starts again at `1` | Yes |
+| The last number again, restart on | Treated as a wrong number, but the game does not restart | Yes |
+
+A restart also resets every member's progress towards the milestones of that channel.
+
+With "Allow users to use maths in their messages?" you can write `+`, `-`, `*`, `/`, `^` and brackets, and also `x`, `×`, `÷` or `:`. For example, `3x4` counts as `12`.
+
+## How does a restricted member get back in? {#unblock}
+
+After the configured number of wrong numbers, the bot either denies "Send Messages" for that member in the counting channel or gives them your restriction role. A correct count resets their tally before that.
+
+- **Without a role:** open the counting channel's settings in Discord, go to "Permissions" and remove the entry for that member.
+- **With a role:** remove the role from the member. The role only blocks them if you deny it "Send Messages" in the counting channel yourself.
+
+## What happens while the bot is offline? {#offline}
+
+When the bot is back, it reads the messages sent in the meantime and takes over the valid counts, without replying to or deleting anything.
+
+## What can it not do? {#limits}
+
+- There is no command or setting to set the count to a certain number. [Resetting the module database](/docs/custom-bot/additional-features#reset-module-database) starts all counting channels again at `1`.
+- Discord only allows a channel topic to change about twice in ten minutes, so the next number in the topic can lag behind in a busy channel.
 
 ## Configuration {#configuration}
 
