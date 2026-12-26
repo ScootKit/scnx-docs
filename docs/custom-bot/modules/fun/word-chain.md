@@ -114,7 +114,7 @@ In this configuration file, you can set up milestones to reward users for contri
     <li>Check that the word starts with the correct letter - run <code>/word-chain status</code> to see the required next letter.</li>
     <li>Make sure the word meets the configured minimum length.</li>
     <li>If "Allow repeated words?" is disabled, the word may already have been used in this chain.</li>
-    <li>For German chains: enable the "Treat ß and ss as equivalent" option if you want words like "Fluss" to follow "weiß".</li>
+    <li>For German chains: enable the "Treat ß and ss as equivalent" option if you want words like "Sonne" to follow "weiß".</li>
   </ul>
 </details>
 

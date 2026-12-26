@@ -189,7 +189,7 @@ Slash-Befehle und Buttons funktionieren nur für die Person, die den Kanal erste
 
 ## Warum lässt sich ein Kanal nicht privat schalten oder umbenennen? {#change-disabled}
 
-Bei "Diese Einstellung deines Temp-Kanals darf auf diesem Server nicht geändert werden." ist "Kanalmodus ändern erlauben" (privat, öffentlich, Mitglieder hinzufügen) oder "Kanaländerungen erlauben" (Name, Bitrate, Limit) ausgeschaltet. Kommt stattdessen die "Bearbeitungsfehler-Nachricht", prüfe, ob der Bot in der Kategorie "Kanäle verwalten" und "Rollen verwalten" hat ob die Bitrate zwischen 8000 und dem Maximum deines Servers liegt und das Nutzerlimit zwischen 0 und 99.
+Bei "Diese Einstellung deines Temp-Kanals darf auf diesem Server nicht geändert werden." ist "Kanalmodus ändern erlauben" (privat, öffentlich, Mitglieder hinzufügen) oder "Kanaländerungen erlauben" (Name, Bitrate, Limit) ausgeschaltet. Kommt stattdessen die "Bearbeitungsfehler-Nachricht", prüfe, ob der Bot in der Kategorie "Kanäle verwalten" und "Rollen verwalten" hat, ob die Bitrate zwischen 8000 und dem Maximum deines Servers liegt und das Nutzerlimit zwischen 0 und 99.
 
 ## Gespeicherte Daten {#data-usage}
 

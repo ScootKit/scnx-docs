@@ -114,7 +114,7 @@ In dieser Konfigurationsdatei kannst du Meilensteine festlegen, um Nutzer für W
     <li>Prüfe, ob das Wort mit dem richtigen Buchstaben beginnt. Führe <code>/word-chain status</code> aus, um den erforderlichen nächsten Buchstaben zu sehen.</li>
     <li>Stelle sicher, dass das Wort die konfigurierte Mindestlänge erreicht.</li>
     <li>Wenn "Wiederholte Wörter erlauben?" deaktiviert ist, wurde das Wort möglicherweise bereits in dieser Kette verwendet.</li>
-    <li>Für deutsche Ketten: Aktiviere die Option "ß und ss als gleich behandeln (nur Deutsch)", wenn Wörter wie "Fluss" auf "weiß" folgen sollen.</li>
+    <li>Für deutsche Ketten: Aktiviere die Option "ß und ss als gleich behandeln (nur Deutsch)", wenn Wörter wie "Sonne" auf "weiß" folgen sollen.</li>
   </ul>
 </details>
 
