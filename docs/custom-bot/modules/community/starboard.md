@@ -19,7 +19,7 @@ A starboard collects the messages your members like best, such as screenshots on
 - Let users feature funny, interesting or otherwise noteworthy messages by reacting on them.
 - Limit the amount of stars a user can give per hour to make sure the messages are actually special.
 - Exclude roles and channels to keep unwanted messages out of the starboard.
-- Image attachments on starred messages are automatically archived to your server's [file library](/docs/scnx/guilds/files), so old starboard posts keep their images after Discord's CDN URLs expire.
+- The first attachment of a starred message is archived to your server's [file library](/docs/scnx/guilds/files), so an old starboard post keeps its picture after Discord's link expires.
 
 ## Setup {#setup}
 
@@ -35,10 +35,13 @@ A starboard collects the messages your members like best, such as screenshots on
   emoji.
 - As long as they haven't used up their quota of stars per hour, the message will either be
   sent to the starboard channel or the amount of stars will be increased by one.
+- If members remove their reactions and the message falls below **Minimum stars**, the starboard post is removed again.
 
 ### Permanent image archival {#image-archival}
 
-When a message is sent to the starboard, any image attachments on it are uploaded to your server's [file library](/docs/scnx/guilds/files) and the starboard post is rendered against that permanent URL. This stops old starboard posts from breaking once Discord's short-lived CDN URLs expire.
+When a message is sent to the starboard, only its **first attachment** is uploaded to your server's [file library](/docs/scnx/guilds/files), and the starboard post uses that permanent address. Further attachments of the same message are not shown in the post and not archived. If members post several pictures, the first one is the one that counts.
+
+A message without an attachment can still show a picture: the post uses the first link in the text that ends in `.png`, `.jpg`, `.jpeg`, `.gif` or `.webp`. Such linked pictures are not archived.
 
 Archived images count against your server's [file-storage quota](/docs/scnx/guilds/files#understanding-storage-limits). To opt out, enable **Disable attachment archival** in the bot's General Configuration; with archival disabled, starboard images revert to Discord's expiring URLs and old posts will eventually break again.
 

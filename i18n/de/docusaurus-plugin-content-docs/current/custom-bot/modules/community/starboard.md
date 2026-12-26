@@ -19,7 +19,7 @@ Ein Starboard sammelt die Nachrichten, die deine Mitglieder am besten finden, et
 - Nutzer können lustige, interessante oder anderweitig bemerkenswerte Nachrichten durch eine Reaktion hervorheben.
 - Begrenze die Anzahl an Sternen, die ein Nutzer pro Stunde vergeben kann, damit wirklich besondere Nachrichten hervorgehoben werden.
 - Schließe Rollen und Kanäle aus, um unerwünschte Nachrichten aus dem Starboard fernzuhalten.
-- Bildanhänge an gestarrten Nachrichten werden automatisch in die [Dateibibliothek](/docs/scnx/guilds/files) deines Servers archiviert, sodass alte Starboard-Posts ihre Bilder behalten, auch nachdem Discords CDN-URLs abgelaufen sind.
+- Der erste Anhang einer gestarrten Nachricht wird in der [Dateibibliothek](/docs/scnx/guilds/files) deines Servers archiviert. So behält ein alter Starboard-Post sein Bild, auch wenn der Discord-Link abgelaufen ist.
 
 ## Einrichtung {#setup}
 
@@ -32,10 +32,13 @@ Ein Starboard sammelt die Nachrichten, die deine Mitglieder am besten finden, et
 
 - Sobald das Modul [eingerichtet](#setup) ist, können Nutzer auf Nachrichten mit dem konfigurierten Starboard-Emoji reagieren.
 - Solange sie ihr Sterne-Kontingent pro Stunde nicht ausgenutzt haben, wird die Nachricht entweder in den Starboard-Kanal gesendet oder die Anzahl der Sterne wird um eins erhöht.
+- Nehmen Mitglieder ihre Reaktionen zurück und die Nachricht fällt unter **Mindestanzahl Sterne**, wird der Starboard-Post wieder entfernt.
 
 ### Dauerhafte Bildarchivierung {#image-archival}
 
-Sobald eine Nachricht ins Starboard gepostet wird, werden alle Bildanhänge in die [Dateibibliothek](/docs/scnx/guilds/files) deines Servers hochgeladen, und der Starboard-Post verwendet diese dauerhafte URL. So brechen alte Starboard-Einträge nicht mehr, sobald Discords kurzlebige CDN-URLs ablaufen.
+Sobald eine Nachricht ins Starboard kommt, wird nur ihr **erster Anhang** in die [Dateibibliothek](/docs/scnx/guilds/files) deines Servers hochgeladen, und der Starboard-Post nutzt diese dauerhafte Adresse. Weitere Anhänge derselben Nachricht zeigt der Post nicht, und sie werden auch nicht archiviert. Bei mehreren Bildern zählt also das erste.
+
+Eine Nachricht ohne Anhang kann trotzdem ein Bild zeigen: Der Post nimmt dann den ersten Link im Text, der auf `.png`, `.jpg`, `.jpeg`, `.gif` oder `.webp` endet. Solche verlinkten Bilder werden nicht archiviert.
 
 Archivierte Bilder zählen auf das [Datei-Speicherkontingent](/docs/scnx/guilds/files#understanding-storage-limits) deines Servers. Um dies zu deaktivieren, aktiviere **Anhang-Archivierung deaktivieren** in der allgemeinen Konfiguration des Bots; in diesem Fall greift das Starboard wieder auf Discords ablaufende URLs zurück, und alte Posts werden mit der Zeit erneut defekt sein.
 
