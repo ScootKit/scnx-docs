@@ -28,7 +28,7 @@ Mitglieder fragen im öffentlichen Chat um Hilfe oder melden dort andere. Mit Ti
 
 ## Einstellung {#setup}
 
-1. Erstelle eine Kategorie auf deinem Server, in der die Tickets erstellt werden sollen. Der Bot muss in dieser Kategorie Kanäle erstellen und verwalten können und braucht dort die Berechtigung **Nachrichten anpinnen**.
+1. Erstelle eine Kategorie auf deinem Server, in der die Tickets erstellt werden sollen. Der Bot muss in dieser Kategorie Kanäle erstellen und verwalten können und braucht dort die Berechtigung **Nachrichten anpinnen**. Über den Einladungslink von SCNX bekommt dein Bot die Berechtigung **Administrator**. Lass sie ihm: Ticket-Kanäle sind privat, und der Bot ist darauf angewiesen, um darin arbeiten zu können.
 2. Erstelle einen Kanal, in welchem deine Nutzer ein Ticket erstellen können, indem sie einen Knopf unter einer Nachricht klicken.
 3. [Stelle das Modul ein](#configuration).
 4. Sobald du das Modul fertig eingestellt hast, kannst du einfach die Konfiguration neuladen, um die Ticket-Erstellungs-Nachricht automatisch senden zu lassen.
@@ -115,7 +115,7 @@ Der "Ticketerstellungs-Kanal" jeder Kategorie muss ein normaler Textkanal sein, 
 
 ### Warum passiert beim Klick auf den Button nichts oder es kommt ein Fehler? {#no-channel}
 
-- **Der Bot kann den Kanal nicht erstellen:** Gib ihm in der "Ticketerstellungs-Kategorie" "Kanäle verwalten" und "Rollen verwalten".
+- **Dem Bot fehlt eine Berechtigung:** Prüfe, ob seine Rolle noch "Administrator" aus dem Einladungslink von SCNX hat. Ohne sie kann er den privaten Ticket-Kanal nicht einrichten oder nicht darin schreiben.
 - **Die Kategorie oder der Server ist voll:** Discord erlaubt 50 Kanäle pro Kategorie und 500 pro Server. Schließe alte Tickets oder wähle eine andere Kategorie.
 - **Der Button gehört zu einer entfernten Kategorie:** Lösche diese alte Nachricht.
 
@@ -125,7 +125,7 @@ Jedes Mitglied kann pro Kategorie ein offenes Ticket haben. Die Antwort verlinkt
 
 ### Warum erscheint kein Protokoll im Log-Kanal? {#no-transcript}
 
-Prüfe den "Log-Kanal" der Kategorie und ob der Bot ihn sieht, dort schreiben und Links einbetten darf. Ohne eigenen Log-Kanal wird der allgemeine Log-Kanal des Bots genutzt. Ist der Kanal des geschlossenen Tickets noch da, prüfe "Kanäle verwalten" in der Kategorie und lösche den Kanal von Hand.
+Prüfe den "Log-Kanal" der Kategorie und ob der Bot ihn sieht, dort schreiben und Links einbetten darf. Ohne eigenen Log-Kanal wird der allgemeine Log-Kanal des Bots genutzt. Ist der Kanal des geschlossenen Tickets noch da, korrigiere den Log-Kanal, sichere, was du aus dem Ticket brauchst, und lösche den Kanal von Hand.
 
 ### Warum bekam das Mitglied keine PN? {#no-dm}
 

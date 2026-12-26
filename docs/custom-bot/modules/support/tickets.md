@@ -30,7 +30,9 @@ Members ask for help or report others in public chat. With tickets, each case ge
 ## Setup {#setup}
 
 1. Create a category in which new tickets should get created. The bot needs to be able to create and manage channels in
-   this category, and it needs the **Pin Messages** permission there.
+   this category, and it needs the **Pin Messages** permission there. The SCNX invite link gives your bot the
+   **Administrator** permission. Keep it: ticket channels are private, and the bot relies on this permission to work in
+   them.
 2. Create a channel in which users will be able to open tickets using a button below a message.
 3. [Configure](#configuration) the module: for each ticket category set at least a name, the ticket create category,
    the ticket creation channel and the ticket roles.
@@ -130,7 +132,7 @@ The "Ticket creation channel" of every category has to be a normal text channel 
 
 ### Why does nothing happen or an error appear when a member clicks the button? {#no-channel}
 
-- **The bot cannot create the channel:** give it "Manage Channels" and "Manage Roles" in the "Ticket create category".
+- **The bot lost a permission:** check that its role still has the "Administrator" permission from the SCNX invite link. Without it, the bot cannot set up or write in the private ticket channel.
 - **The category or the server is full:** Discord allows 50 channels per category and 500 per server. Close old tickets or choose another category.
 - **The button belongs to a removed category:** delete that old message.
 
@@ -140,7 +142,7 @@ Each member can have one open ticket per category. The answer links to it. Close
 
 ### Why is there no transcript in the log channel? {#no-transcript}
 
-Check the "Log channel" of the category and that the bot can see it, send messages and embed links there. Without a category log channel, the bot's general log channel is used. If the closed ticket channel is still there, check "Manage Channels" in the category and delete the channel by hand.
+Check the "Log channel" of the category and that the bot can see it, send messages and embed links there. Without a category log channel, the bot's general log channel is used. If the closed ticket channel is still there, fix the log channel, save what you need from the ticket and delete the channel by hand.
 
 ### Why did the member not get a DM? {#no-dm}
 
