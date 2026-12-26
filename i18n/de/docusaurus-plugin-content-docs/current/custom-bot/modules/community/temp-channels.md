@@ -1,7 +1,7 @@
 ---
 title: "Discord temporäre Voice-Channels: Join-to-Create einrichten"
 sidebar_label: "Temporäre Kanäle"
-description: "Join-to-Create auf Discord: Mitglieder bekommen eigene temporäre Sprachkanäle, stellen sie privat, laden andere ein, leere Kanäle werden gelöscht oder archiviert."
+description: "Join-to-Create auf Discord: Mitglieder bekommen eigene temporäre Sprachkanäle, stellen sie privat und laden ein. Leere Kanäle werden gelöscht oder archiviert."
 ---
 
 # Temporäre Kanäle
