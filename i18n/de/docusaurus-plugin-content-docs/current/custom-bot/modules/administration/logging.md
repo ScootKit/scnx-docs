@@ -45,6 +45,22 @@ Wenn du also sicherstellen möchten, dass eine Aktion korrekt ist, überprüfe b
 Änderungen in der Nachrichtenprotokollierung werden auch nie automatisch bearbeitet. Wenn du also in einer der Protokollnachrichten die Bezeichnung „Bearbeitet" siehst, wurde sie wahrscheinlich mit der Funktion
 [Als Bot anmelden](/docs/custom-bot/login-as-bot) geändert.
 
+## Was genau wird protokolliert? {#what-is-logged}
+
+Die Bereiche des Logging-Moduls halten diese Ereignisse fest. Was hier nicht steht, etwa das Nutzerlimit eines Sprachkanals oder ob eine Rolle separat angezeigt wird, erzeugt keinen Eintrag. Das findest du im Audit-Log in den Servereinstellungen von Discord.
+
+| Bereich | Eintrag für |
+| --- | --- |
+| Nachrichten | Bearbeiteten Text (alt und neu, mit Button zur Nachricht), gelöschte Nachrichten samt Anhängen und Massenlöschungen als eine Zusammenfassung |
+| Mitglieder | Beitritte (mit Alter des Kontos), Austritte (mit Dauer der Mitgliedschaft und Rollen), Kicks, Bans, Entbannungen, Spitznamen-Änderungen und Timeouts |
+| Rollen | Erstellte und gelöschte Rollen, Änderungen an Name, Farbe, Position oder Berechtigungen sowie Rollen, die Mitglieder bekommen oder verlieren |
+| Kanäle | Erstellte und gelöschte Kanäle, Änderungen an Name, Typ, Thema, Slowmode oder Altersbeschränkung und geänderte Kanalberechtigungen |
+| Sprachkanäle | Beitreten, Verlassen und Wechseln, auf Wunsch auch Stummschalten und Taubstellen durch den Server |
+| Server | Änderungen an Servername, Icon, Banner, Einladungshintergrund, AFK-Kanal und -Zeit, Kanal für Systemnachrichten, Standard-Benachrichtigungen und Boost-Fortschrittsbalken |
+| Emojis | Erstellte, umbenannte und gelöschte Emojis |
+
+Eine Massenlöschung, etwa durch einen Purge-Befehl, ergibt einen Eintrag im Kanal für gelöschte Nachrichten. Er zeigt, wie viele Nachrichten entfernt wurden, sowie Autor und Anfang jeder Nachricht, die der Bot noch kannte.
+
 ## Konfiguration {#configuration}
 
 Öffne die Einstellungen in deinem [Dashboard](https://scnx.app/de/glink?page=bot/configuration?file=logging%7Cconfig). Sie
@@ -113,12 +129,22 @@ Logs für ein Team, auf zwei private Kanäle verteilt:
 
 ## Fehlerbehebung {#troubleshooting}
 
-Wenn Änderungen nicht protokolliert werden, stelle bitte folgendes sicher:
+### Warum zeigt das Log nicht, wer eine Nachricht gelöscht hat? {#who-deleted}
 
-- Der Bot hat die Berechtigung, diese Änderungen zu sehen. Dies bedeutet normalerweise, dass der Bot die Berechtigungen „Audit-Log einsehen" benötigt, bei
-  Nachrichtenaktualisierungen sind jedoch auch „Kanal anzeigen" und „Nachrichtenverlauf anzeigen" erforderlich.
-- Der Bot verfügt über die erforderlichen Berechtigungen, um die Änderungen im konfigurierten Log-Kanal zu protokollieren: „Nachrichten senden"
-  und „Kanal ansehen".
-- Der Bot kann keine Änderungen an gesendeten Nachrichten protokollieren, während er offline ist.
-- Die Änderung stammt nicht von einem Bot, während für den Bereich „Bots ignorieren" aktiviert ist.
-- Die [Konfiguration](#configuration) für diese bestimmte Änderung ist aktiviert und der richtige Kanal ist ausgewählt.
+Der Eintrag zu einer gelöschten Nachricht nennt Autor, Kanal und Text, aber nicht, wer sie gelöscht hat. Das siehst du im Audit-Log in deinen Discord-Servereinstellungen. Einträge zu Änderungen am Server, etwa an Rollen und Kanälen oder zu Kicks und Bans, zeigen dagegen, wer es war, samt Begründung, falls eine angegeben wurde.
+
+### Warum fehlt eine gelöschte oder bearbeitete Nachricht im Log? {#message-missing}
+
+Discord schickt den alten Text nicht mit, wenn eine Nachricht geändert oder entfernt wird. Der Bot kann nur Nachrichten protokollieren, die er noch kennt: Nachrichten von vor seinem letzten Neustart und ältere Nachrichten in sehr aktiven Kanälen fehlen unter Umständen. Prüfe außerdem, ob der Kanal unter "Kanäle für Nachrichten-Änderungen ignorieren" steht, ob der Autor ein Bot ist, während "Bots ignorieren" an ist, und ob der Bot den Kanal sehen kann.
+
+### Beitritte und Sprachkanäle werden geloggt, Rollen- oder Kanaländerungen nicht {#audit-permission}
+
+Dem Bot fehlt die Berechtigung "Audit-Log einsehen". Ohne sie fehlen Änderungen an Rollen, Kanälen, Emojis und Server, Bans, Spitznamen-Änderungen und Timeouts, und ein Kick sieht wie ein normaler Austritt aus. Gib der Rolle des Bots die Berechtigung in den Discord-Servereinstellungen.
+
+### Im Log-Kanal kommt gar nichts an {#nothing-logged}
+
+- Jeder Bereich ist anfangs aus. Schalte ihn in der [Konfiguration](#configuration) ein, wähle den Log-Kanal und lade die Konfiguration neu.
+- Der Bot braucht im Log-Kanal "Kanal ansehen", "Nachrichten senden" und "Links einbetten", für Anhänge gelöschter Nachrichten auch "Dateien anhängen".
+- Änderungen durch Bots werden übersprungen, solange "Bots ignorieren" für den Bereich an ist.
+- Das Verschieben einer Rolle in der Liste wird übersprungen, solange "Reine Positionsänderungen ignorieren" an ist.
+- Was passiert, während der Bot offline ist, wird nicht nachgeholt.

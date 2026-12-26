@@ -49,6 +49,22 @@ changes will also never be edited automatically, so if you see a "Edited" label 
 it got changed with the
 [Login as Bot](/docs/custom-bot/login-as-bot) feature.
 
+## What exactly gets logged? {#what-is-logged}
+
+Each area of the Advanced Logging module logs these events. Changes that are not listed, such as the user limit of a voice channel or whether a role is shown separately, do not create a log entry. Discord's own Audit Log in your server settings has them.
+
+| Area | Log entry for |
+| --- | --- |
+| Messages | Edited text (old and new, with a "Jump to message" button), deleted messages with their attachments, and bulk deletions as one summary |
+| Members | Joins (with the age of the account), leaves (with time on the server and roles), kicks, bans, unbans, nickname changes and timeouts |
+| Roles | Created and deleted roles, changes to name, color, position or permissions, and roles given to or removed from members |
+| Channels | Created and deleted channels, changes to name, type, topic, slowmode or the age restriction, and changed channel permissions |
+| Voice | Members joining, leaving or switching voice channels, optionally server mute and deafen |
+| Server | Changes to server name, icon, banner, invite background, AFK channel and timeout, system messages channel, default notifications and the boost progress bar |
+| Emojis | Created, renamed and deleted emojis |
+
+A bulk deletion, for example by a purge command, creates one entry in the channel for message deletions. It shows how many messages were removed, and the author and the start of each message the bot still had.
+
 ## Configuration {#configuration}
 
 Open the settings in your [dashboard](https://scnx.app/glink?page=bot/configuration?file=logging%7Cconfig). They are
@@ -113,12 +129,22 @@ Logs for a staff team, split into two private channels:
 
 ## Troubleshooting {#troubleshooting}
 
-If changes aren't being logged, please make sure that
+### Why does the log not show who deleted a message? {#who-deleted}
 
-- the bot has permissions to view these changes. This usually means that the bot needs "View Audit-Log" permissions, but
-  in the case of Message-Updates, "View channel" and "View message history" are also required.
-- the bot has permissions to the permissions required to log the changes in the configured Log-Channel: "Send messages"
-  and "View channel".
-- the bot is unable to log changes to messages sent while it was offline.
-- the change wasn't made by a bot while "Ignore bots" is on for this area.
-- the [configuration](#configuration) for this particular change is enabled and the correct channel is selected.
+The entry for a deleted message names its author, the channel and the text, not the person who deleted it. Check the Audit Log in your Discord server settings for that. Entries about server changes, such as roles, channels, kicks and bans, do show who did it, with the reason if one was given.
+
+### Why is a deleted or edited message missing from the log? {#message-missing}
+
+Discord does not send the old text when a message is changed or removed. The bot can only log messages it still remembers: messages from before its last restart, and older messages in very busy channels, may not appear. Also check that the channel is not listed in "Ignore channels for message-updates", that the author is not a bot while "Ignore bots" is on, and that the bot can view the channel.
+
+### Joins and voice activity are logged, but role or channel changes are not {#audit-permission}
+
+The bot is missing the "View Audit Log" permission. Without it, changes to roles, channels, emojis and the server, bans, nickname changes and timeouts are not logged, and a kick appears like a normal leave. Give the bot's role the permission in your Discord server settings.
+
+### Nothing at all arrives in the log channel {#nothing-logged}
+
+- Every area is off by default. Switch the area on and select its log channel in the [configuration](#configuration), then reload the configuration.
+- The bot needs "View Channel", "Send Messages" and "Embed Links" in the log channel, and "Attach Files" to add the attachments of deleted messages.
+- A change by a bot is skipped while "Ignore bots" is on for that area.
+- Moving a role in the list is skipped while "Ignore position-only changes" is on.
+- Changes made while the bot is offline are not logged later.
