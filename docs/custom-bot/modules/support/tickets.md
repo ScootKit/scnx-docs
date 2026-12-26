@@ -86,6 +86,14 @@ consider [switching the language](/docs/scnx/guilds/bots#bot-language) of your b
 | Ticket-Created Message              | This message will be sent into new tickets when they get created. A button to close the ticket is added below it. Placeholders: `%id%`, `%userMention%`, `%userTag%`, `%rolePings%` (mentions the ticket roles), `%ticketTopic%` (category name). Changing it requires our Professional plan. |
 | Ticket create button                | This will be the content of the button below the ticket creation message and will open a new ticket when clicked.                                                                                                                                                                             |
 | Ticket close button                 | This will be the content of the button below the ticket created message and will close the ticket when clicked.                                                                                                                                                                               |
+| Ticket create button emoji / Ticket close button emoji | Optional emoji on the two buttons. Leave empty for none. |
+| Ticket create button color / Ticket close button color | Blue (default), gray, green or red. |
+
+## Who can see a ticket? {#who-can-see}
+
+The new channel is named after the member. The member and the "Ticket Roles" can see it, write, attach files, embed links and read the history. `@everyone` cannot see it. Members with the "Administrator" permission see every ticket, because Discord always gives them access.
+
+With "Copy category permissions" enabled, roles and members that have their own permissions on the category are copied too, so check the category before you turn it on.
 
 ## Example setup {#example}
 
@@ -116,15 +124,27 @@ This module covers opening and closing tickets. It has no claiming, no assigning
 
 ## Troubleshooting {#troubleshooting}
 
-If you are experiencing issues with this module please make sure that
+### Why is there no message with the "Create ticket" button? {#no-panel}
 
-- the bot has enough permissions to create, delete and manage channels.
-- your [category configuration](#configuration) is valid and no empty categories are added.
-- your server has less than 500 channels (limit by Discord).
-- The ticket log channel is configured correctly, and the bot has permissions to send messages into it.
-- The content of the ticket create and close buttons are correct.
-- The ticket creation channel of every category is a text channel the bot can see. If one is missing, the whole module
-  is turned off until you fix it.
+The "Ticket creation channel" of every category has to be a normal text channel that the bot can see. If one is missing, the whole module is turned off. Fix that channel, check that no empty category is left in the configuration and reload the configuration.
+
+### Why does nothing happen or an error appear when a member clicks the button? {#no-channel}
+
+- **The bot cannot create the channel:** give it "Manage Channels" and "Manage Roles" in the "Ticket create category".
+- **The category or the server is full:** Discord allows 50 channels per category and 500 per server. Close old tickets or choose another category.
+- **The button belongs to a removed category:** delete that old message.
+
+### Why does a member see "You already have a ticket open"? {#existing-ticket}
+
+Each member can have one open ticket per category. The answer links to it. Close that ticket to open a new one. If its channel was deleted by hand, the member can simply open a new ticket.
+
+### Why is there no transcript in the log channel? {#no-transcript}
+
+Check the "Log channel" of the category and that the bot can see it, send messages and embed links there. Without a category log channel, the bot's general log channel is used. If the closed ticket channel is still there, check "Manage Channels" in the category and delete the channel by hand.
+
+### Why did the member not get a DM? {#no-dm}
+
+"Send user DM after ticket is closed" has to be on for that category, and the member has to accept direct messages from the server.
 
 ## Stored data {#data-usage}
 

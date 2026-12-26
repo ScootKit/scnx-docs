@@ -71,6 +71,14 @@ Es ist nicht möglich, mehrere Ticket-Kategorien in einer Ticket-Erstellungs-Nac
 | Ticket-Erstellt Nachricht                      | Diese Nachricht wird in ein Ticket gesendet, nachdem es erstellt wurde. Darunter kommt der Knopf zum Schließen. Platzhalter: `%id%`, `%userMention%`, `%userTag%`, `%rolePings%` (erwähnt die Ticketrollen), `%ticketTopic%` (Name der Kategorie). Zum Ändern brauchst du unseren Professional-Plan.       |
 | Ticketerstellungs-Button                       | Dies wird der Inhalt des Knopfes unter der Ticketerstellungs-Nachricht sein.                                                                                                                                                                                                                               |
 | Ticketschließungs-Button                       | Dies wird der Inhalt des Knopfes unter der Ticketschließungs-Nachricht sein, der das Ticket schließt.                                                                                                                                                                                                      |
+| Emoji des Ticketerstellungs-Buttons / Ticketschließungs-Buttons | Optionales Emoji auf den beiden Buttons. Leer lassen für keines. |
+| Farbe des Ticketerstellungs-Buttons / Ticketschließungs-Buttons | Blau (Standard), Grau, Grün oder Rot. |
+
+## Wer kann ein Ticket sehen? {#who-can-see}
+
+Der neue Kanal heißt wie das Mitglied. Das Mitglied und die "Ticketrollen" sehen ihn, können schreiben, Dateien anhängen, Links einbetten und den Verlauf lesen. `@everyone` sieht ihn nicht. Wer die Berechtigung "Administrator" hat, sieht jedes Ticket, weil Discord diesen Zugriff immer gewährt.
+
+Ist "Kategorieberechtigungen kopieren" aktiv, werden auch Rollen und Mitglieder mit eigenen Rechten auf der Kategorie übernommen. Prüfe die Kategorie also, bevor du die Option einschaltest.
 
 ## Beispiel-Einrichtung {#example}
 
@@ -101,14 +109,27 @@ Dieses Modul öffnet und schließt Tickets. Übernehmen, Zuweisen, Prioritäten,
 
 ## Fehlerbehebung {#troubleshooting}
 
-Falls bei dir Fehler auftreten, stelle bitte sicher, dass
+### Warum fehlt die Nachricht mit dem Button zum Erstellen eines Tickets? {#no-panel}
 
-- der Bot genügend Berechtigungen hat, um Kanäle zu erstellen, zu löschen und zu verwalten.
-- deine [Kategorie-Konfiguration](#configuration) gültig ist und du keine leeren Kategorien hinzugefügt hast.
-- dein Server nicht die maximal 500 zugelassene Kanäle hat (Discord Limit).
-- der Ticket-Log-Kanal richtig eingestellt ist und der Bot dort Nachrichten senden darf.
-- der Inhalt des Ticketerstellungs- und Ticketschließungs-Knopfes korrekt ist.
-- jede Kategorie als Ticketerstellungs-Kanal einen Textkanal hat, den der Bot sieht. Fehlt einer, wird das ganze Modul deaktiviert, bis du das behebst.
+Der "Ticketerstellungs-Kanal" jeder Kategorie muss ein normaler Textkanal sein, den der Bot sieht. Fehlt einer, wird das ganze Modul deaktiviert. Korrigiere den Kanal, prüfe, dass keine leere Kategorie in der Konfiguration steht, und lade die Konfiguration neu.
+
+### Warum passiert beim Klick auf den Button nichts oder es kommt ein Fehler? {#no-channel}
+
+- **Der Bot kann den Kanal nicht erstellen:** Gib ihm in der "Ticketerstellungs-Kategorie" "Kanäle verwalten" und "Rollen verwalten".
+- **Die Kategorie oder der Server ist voll:** Discord erlaubt 50 Kanäle pro Kategorie und 500 pro Server. Schließe alte Tickets oder wähle eine andere Kategorie.
+- **Der Button gehört zu einer entfernten Kategorie:** Lösche diese alte Nachricht.
+
+### Warum meldet der Bot, dass schon ein Ticket offen ist? {#existing-ticket}
+
+Jedes Mitglied kann pro Kategorie ein offenes Ticket haben. Die Antwort verlinkt darauf. Schließe es, um ein neues zu öffnen. Wurde der Kanal von Hand gelöscht, kann das Mitglied einfach ein neues Ticket öffnen.
+
+### Warum erscheint kein Protokoll im Log-Kanal? {#no-transcript}
+
+Prüfe den "Log-Kanal" der Kategorie und ob der Bot ihn sieht, dort schreiben und Links einbetten darf. Ohne eigenen Log-Kanal wird der allgemeine Log-Kanal des Bots genutzt. Ist der Kanal des geschlossenen Tickets noch da, prüfe "Kanäle verwalten" in der Kategorie und lösche den Kanal von Hand.
+
+### Warum bekam das Mitglied keine PN? {#no-dm}
+
+"Nach Schließen des Tickets PN an Nutzer senden" muss in der Kategorie aktiv sein, und das Mitglied muss Direktnachrichten vom Server zulassen.
 
 ## Gespeicherte Daten {#data-usage}
 
