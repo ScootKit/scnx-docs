@@ -45,7 +45,7 @@ Temporäre Kanäle sind Join-to-Create-Sprachkanäle: Ein Mitglied betritt einen
 
 1. Erstelle einen Sprachkanal, dem Benutzer beitreten, um ihren temporären Kanal zu erstellen. Konfiguriere ihn in der [Modul-Konfiguration](#configuration).
 2. Erstelle eine Kategorie, in der die temporären Kanäle erstellt werden, und konfiguriere diese in der Modul-Konfiguration.
-3. Der Bot braucht im Erstellungskanal und in der Zielkategorie "Kanal ansehen", "Kanäle verwalten", "Mitglieder verschieben" und "Verbinden". Außerdem braucht er dort "Rollen verwalten": Damit ändert er die Kanalrechte, wenn ein Kanal privat wird und damit der Ersteller ihn bearbeiten darf.
+3. Der Bot braucht im Erstellungskanal und in der Zielkategorie "Kanal ansehen", "Kanäle verwalten", "Mitglieder verschieben" und "Verbinden". In der Kategorie braucht er außerdem "Rollen verwalten": Damit ändert er die Kanalrechte, wenn ein Kanal privat wird und damit der Ersteller ihn bearbeiten darf. Über den Einladungslink von SCNX bekommt dein Bot die Berechtigung "Administrator", die all das abdeckt. Lass sie ihm, private Kanäle sind darauf angewiesen.
 4. Bei der Verwendung von „No-Mic"-Kanälen benötigt der Bot zusätzlich die Berechtigungen `Nachrichten senden`, `Links einbetten`, `Nachrichten anpinnen` und `Rollen verwalten` für die Kategorie.
 5. Konfiguriere optional einen Einstellungskanal, in dem der Bot ein Einstellungsmenü mit Schaltflächen veröffentlicht, damit Benutzer ihre Kanäle verwalten können.
 
@@ -73,7 +73,7 @@ Der Bot postet ein Einstellungs-Panel in deinem Einstellungskanal. Ist "No-Mic K
 | --- | --- | --- |
 | Nutzer hinzufügen / Nutzer entfernen | Öffnet eine Mitgliederauswahl. Wer entfernt wird, fliegt auch aus dem Kanal. | "Kanalmodus ändern erlauben" an ist |
 | Nutzer anzeigen | Zeigt, wer hinzugefügt wurde | "Kanalmodus ändern erlauben" an ist |
-| Privat / Öffentlich | Privat blendet den Kanal aus und sperrt ihn für alle außer Ersteller, hinzugefügten Mitgliedern und den "Umgehungsrollen für den privaten Modus". Öffentlich übernimmt wieder die Rechte der Kategorie. | "Kanalmodus ändern erlauben" an ist |
+| Privat / Öffentlich | Privat blendet den Kanal für `@everyone` aus und sperrt den Beitritt. Zugriff bekommen Ersteller, hinzugefügte Mitglieder und die "Umgehungsrollen für den privaten Modus". Öffentlich übernimmt wieder die Rechte der Kategorie. | "Kanalmodus ändern erlauben" an ist |
 | Kanal bearbeiten | Name, Bitrate, Nutzerlimit (0 bis 99, 0 heißt kein Limit) und Altersbeschränkung | "Kanaländerungen erlauben" an ist |
 
 Wer in Discord die Berechtigung "Administrator" hat, kann private Kanäle immer sehen und betreten.
@@ -183,13 +183,13 @@ Mit "Kanalarchivierung aktivieren" bekommt ein zurückkehrendes Mitglied seinen 
 
 Discord erlaubt nur zwei Umbenennungen eines Kanals alle zehn Minuten. Der Bot meldet dann, dass die Änderung übernommen wird, sobald Discord es zulässt. Niemand muss sie noch einmal abschicken.
 
-## Warum kommt "You have to be in your temp-channel to do this"? {#not-in-channel}
+## Warum kommt "Du musst in deinem Temp-Channel sein um das zu tun"? {#not-in-channel}
 
-Befehle und Buttons funktionieren nur für die Person, die den Kanal erstellt hat, und nur, während sie darin verbunden ist. Andere im Kanal können ihn nicht ändern. Den Text änderst du unter "Nicht im Kanal Nachricht".
+Slash-Befehle und Buttons funktionieren nur für die Person, die den Kanal erstellt hat, und nur, während sie darin verbunden ist. Andere im Kanal können ihn nicht ändern. Den Text änderst du unter "Nicht im Kanal Nachricht".
 
 ## Warum lässt sich ein Kanal nicht privat schalten oder umbenennen? {#change-disabled}
 
-Meldet der Bot, dass diese Einstellung auf dem Server nicht geändert werden darf, ist "Kanalmodus ändern erlauben" (privat, öffentlich, Mitglieder hinzufügen) oder "Kanaländerungen erlauben" (Name, Bitrate, Limit) ausgeschaltet. Kommt stattdessen die "Bearbeitungsfehler-Nachricht", prüfe, ob der Bot in der Kategorie "Kanäle verwalten" und "Rollen verwalten" hat und ob die Bitrate zwischen 8000 und dem Maximum deines Servers liegt.
+Bei "Diese Einstellung deines Temp-Kanals darf auf diesem Server nicht geändert werden." ist "Kanalmodus ändern erlauben" (privat, öffentlich, Mitglieder hinzufügen) oder "Kanaländerungen erlauben" (Name, Bitrate, Limit) ausgeschaltet. Kommt stattdessen die "Bearbeitungsfehler-Nachricht", prüfe, ob der Bot in der Kategorie "Kanäle verwalten" und "Rollen verwalten" hat ob die Bitrate zwischen 8000 und dem Maximum deines Servers liegt und das Nutzerlimit zwischen 0 und 99.
 
 ## Gespeicherte Daten {#data-usage}
 

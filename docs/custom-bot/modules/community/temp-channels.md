@@ -45,7 +45,7 @@ Temporary channels are join-to-create voice channels: a member joins one voice c
 
 1. Create a voice channel that users will join to create their temporary channel. Configure it in the [module configuration](#configuration).
 2. Create a category where temporary channels will be created and configure it in the module configuration.
-3. Make sure the bot has `View Channel`, `Manage Channels`, `Move Members` and `Connect` in the creation channel and the target category. It also needs `Manage Roles` there: it changes channel permissions to make a channel private and to let its owner edit it.
+3. Make sure the bot has `View Channel`, `Manage Channels`, `Move Members` and `Connect` in the creation channel and the target category. It also needs `Manage Roles` in the category: it changes channel permissions to make a channel private and to let its owner edit it. The SCNX invite link gives your bot the `Administrator` permission, which covers all of this. Keep it, private channels rely on it.
 4. If using no-mic channels, the bot additionally needs `Send Messages`, `Embed Links`, `Pin Messages`, and `Manage Roles` permissions on the category.
 5. Optionally configure a settings channel where the bot will post a settings panel with buttons for users to manage their channels.
 
@@ -73,7 +73,7 @@ The bot posts a settings panel in your "Settings channel". With "No-Mic Channel 
 | --- | --- | --- |
 | Add user / Remove user | Opens a member picker. A removed member is also disconnected from the channel. | "Allow change of channel mode" is on |
 | List users | Shows who was added | "Allow change of channel mode" is on |
-| Private / Public | Private hides the channel and blocks joining for everyone except the creator, added members and the "Private Mode Bypass Roles". Public takes over the permissions of the category again. | "Allow change of channel mode" is on |
+| Private / Public | Private hides the channel from `@everyone` and blocks them from joining, and gives access to the creator, added members and the "Private Mode Bypass Roles". Public takes over the permissions of the category again. | "Allow change of channel mode" is on |
 | Edit channel | Name, bitrate, user limit (0 to 99, 0 means no limit) and age restriction | "Allow editing the channel" is on |
 
 Members with the "Administrator" permission in Discord can always see and join private channels.
@@ -189,11 +189,11 @@ Discord allows a channel to be renamed only twice every ten minutes. The bot the
 
 ## Why does a member see "You have to be in your temp-channel to do this"? {#not-in-channel}
 
-The commands and buttons only work for the member who created the channel, while they are connected to it. Other people in the channel cannot change it. You can change this text in "Not in Channel Message".
+The slash commands and buttons only work for the member who created the channel, while they are connected to it. Other people in the channel cannot change it. You can change this text in "Not in Channel Message".
 
 ## Why can a member not make their channel private or rename it? {#change-disabled}
 
-"Changing this setting of your temp channel is disabled on this server." means that "Allow change of channel mode" (private, public, adding members) or "Allow editing the channel" (name, bitrate, limit) is off. If the bot answers with the "Edit Error Message" instead, check that it has "Manage Channels" and "Manage Roles" in the category, and that the bitrate is between 8000 and the maximum of your server.
+"Changing this setting of your temp channel is disabled on this server." means that "Allow change of channel mode" (private, public, adding members) or "Allow editing the channel" (name, bitrate, limit) is off. If the bot answers with the "Edit Error Message" instead, check that it has "Manage Channels" and "Manage Roles" in the category, that the bitrate is between 8000 and the maximum of your server, and that the user limit is between 0 and 99.
 
 ## Stored data {#data-usage}
 
