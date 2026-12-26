@@ -45,7 +45,7 @@ Temporäre Kanäle sind Join-to-Create-Sprachkanäle: Ein Mitglied betritt einen
 
 1. Erstelle einen Sprachkanal, dem Benutzer beitreten, um ihren temporären Kanal zu erstellen. Konfiguriere ihn in der [Modul-Konfiguration](#configuration).
 2. Erstelle eine Kategorie, in der die temporären Kanäle erstellt werden, und konfiguriere diese in der Modul-Konfiguration.
-3. Stelle sicher, dass der Bot sowohl im Erstellungskanal als auch in der Zielkategorie über die Berechtigungen `Kanal anzeigen`, `Kanäle verwalten`, `Mitglieder verschieben` und `Verbinden` verfügt.
+3. Der Bot braucht im Erstellungskanal und in der Zielkategorie "Kanal ansehen", "Kanäle verwalten", "Mitglieder verschieben" und "Verbinden". Außerdem braucht er dort "Rollen verwalten": Damit ändert er die Kanalrechte, wenn ein Kanal privat wird und damit der Ersteller ihn bearbeiten darf.
 4. Bei der Verwendung von „No-Mic"-Kanälen benötigt der Bot zusätzlich die Berechtigungen `Nachrichten senden`, `Links einbetten`, `Nachrichten anpinnen` und `Rollen verwalten` für die Kategorie.
 5. Konfiguriere optional einen Einstellungskanal, in dem der Bot ein Einstellungsmenü mit Schaltflächen veröffentlicht, damit Benutzer ihre Kanäle verwalten können.
 
@@ -64,6 +64,19 @@ Temporäre Kanäle sind Join-to-Create-Sprachkanäle: Ein Mitglied betritt einen
 Alternativ kannst du die tastenbasierte Benutzeroberfläche zur Verwaltung deines Kanals nutzen, sofern ein Einstellungskanal oder ein „No-Mic"-Kanal konfiguriert wurde.
 
 **Löschen / Archivieren eines Kanals**: Wenn alle Mitglieder einen temporären Kanal verlassen, wird dieser nach dem konfigurierten Zeitlimit (Standard: 3 Sekunden) automatisch gelöscht. Falls die [Archivierung](#archiving) aktiviert ist, wird der Kanal stattdessen in eine versteckte Archiv-Kategorie verschoben und kann wiederhergestellt werden, sobald der Ersteller dem Erstellungskanal erneut beitritt.
+
+## Wie verwalten Mitglieder ihren Kanal mit Buttons? {#panel}
+
+Der Bot postet ein Einstellungs-Panel in deinem Einstellungskanal. Ist "No-Mic Kanal für Einstellungen" aktiviert (Standard), bekommt zusätzlich jeder neue Temp-Kanal das Panel in seinen No-Mic-Kanal oder in den Textchat des Sprachkanals. Die Buttons funktionieren für die Person, die den Kanal erstellt hat, solange sie darin verbunden ist.
+
+| Button | Wirkung | Sichtbar, wenn |
+| --- | --- | --- |
+| Nutzer hinzufügen / Nutzer entfernen | Öffnet eine Mitgliederauswahl. Wer entfernt wird, fliegt auch aus dem Kanal. | "Kanalmodus ändern erlauben" an ist |
+| Nutzer anzeigen | Zeigt, wer hinzugefügt wurde | "Kanalmodus ändern erlauben" an ist |
+| Privat / Öffentlich | Privat blendet den Kanal aus und sperrt ihn für alle außer Ersteller, hinzugefügten Mitgliedern und den "Umgehungsrollen für den privaten Modus". Öffentlich übernimmt wieder die Rechte der Kategorie. | "Kanalmodus ändern erlauben" an ist |
+| Kanal bearbeiten | Name, Bitrate, Nutzerlimit (0 bis 99, 0 heißt kein Limit) und Altersbeschränkung | "Kanaländerungen erlauben" an ist |
+
+Wer in Discord die Berechtigung "Administrator" hat, kann private Kanäle immer sehen und betreten.
 
 ## Befehle {#commands}
 
@@ -102,6 +115,9 @@ In dieser Konfigurationsdatei kannst du das Modul konfigurieren. Öffne sie in d
 | Einstellungskanal                          | Ein Textkanal, in dem der Bot ein Einstellungsmenü mit Schaltflächen zur Verwaltung temporärer Kanäle postet. Leer lassen zum Deaktivieren.                                                                                                         |
 | No-Mic Kanal für Einstellungen | Falls aktiviert, wird das Einstellungsmenü im „No-Mic"-Textkanal gesendet (oder im integrierten Discord-Textchat des Sprachkanals, falls „No-Mic"-Kanäle deaktiviert sind). |
 | Einstellungspanel Nachricht | Die im Einstellungsmenü angezeigte Nachricht. |
+| Nicht im Kanal Nachricht | Antwort, wenn jemand einen Befehl oder Button nutzt, ohne im eigenen Temp-Kanal zu sein. |
+| Modus gewechselt / Benutzer hinzugefügt / Benutzer entfernt / Benutzerliste / Kanal bearbeitet-Nachricht | Die Bestätigungen nach den jeweiligen Befehlen und Buttons. |
+| Bearbeitungsfehler-Nachricht | Antwort, wenn eine Änderung am Kanal nicht übernommen werden konnte. |
 | Kanallimit aktivieren | Falls aktiviert, ist die Anzahl gleichzeitig bestehender temporärer Kanäle begrenzt. |
 | Maximale aktive Kanäle | _Nur sichtbar, wenn "Kanallimit aktivieren" aktiviert ist._ Wie viele aktive (nicht archivierte) temporäre Kanäle gleichzeitig existieren können. Standard: 10. |
 | Nachricht bei erreichtem Kanal-Limit       | Die Nachricht, die per Direktnachricht an einen Benutzer gesendet wird, der versucht, einen Kanal zu erstellen, wenn das Limit erreicht ist.                                                                                                        |
@@ -162,6 +178,18 @@ Um die Archivierung einzurichten:
 ## Warum hat ein Mitglied wieder den alten Kanalnamen? {#old-name}
 
 Mit "Kanalarchivierung aktivieren" bekommt ein zurückkehrendes Mitglied seinen archivierten Kanal samt Namen zurück. Ein geändertes "Kanalname"-Format gilt für neu erstellte Kanäle.
+
+## Warum erscheint der neue Kanalname noch nicht? {#rename-limit}
+
+Discord erlaubt nur zwei Umbenennungen eines Kanals alle zehn Minuten. Der Bot meldet dann, dass die Änderung übernommen wird, sobald Discord es zulässt. Niemand muss sie noch einmal abschicken.
+
+## Warum kommt "You have to be in your temp-channel to do this"? {#not-in-channel}
+
+Befehle und Buttons funktionieren nur für die Person, die den Kanal erstellt hat, und nur, während sie darin verbunden ist. Andere im Kanal können ihn nicht ändern. Den Text änderst du unter "Nicht im Kanal Nachricht".
+
+## Warum lässt sich ein Kanal nicht privat schalten oder umbenennen? {#change-disabled}
+
+Meldet der Bot, dass diese Einstellung auf dem Server nicht geändert werden darf, ist "Kanalmodus ändern erlauben" (privat, öffentlich, Mitglieder hinzufügen) oder "Kanaländerungen erlauben" (Name, Bitrate, Limit) ausgeschaltet. Kommt stattdessen die "Bearbeitungsfehler-Nachricht", prüfe, ob der Bot in der Kategorie "Kanäle verwalten" und "Rollen verwalten" hat und ob die Bitrate zwischen 8000 und dem Maximum deines Servers liegt.
 
 ## Gespeicherte Daten {#data-usage}
 

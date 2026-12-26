@@ -45,7 +45,7 @@ Temporary channels are join-to-create voice channels: a member joins one voice c
 
 1. Create a voice channel that users will join to create their temporary channel. Configure it in the [module configuration](#configuration).
 2. Create a category where temporary channels will be created and configure it in the module configuration.
-3. Make sure the bot has `View Channel`, `Manage Channels`, `Move Members`, and `Connect` permissions in both the creation channel and the target category.
+3. Make sure the bot has `View Channel`, `Manage Channels`, `Move Members` and `Connect` in the creation channel and the target category. It also needs `Manage Roles` there: it changes channel permissions to make a channel private and to let its owner edit it.
 4. If using no-mic channels, the bot additionally needs `Send Messages`, `Embed Links`, `Pin Messages`, and `Manage Roles` permissions on the category.
 5. Optionally configure a settings channel where the bot will post a settings panel with buttons for users to manage their channels.
 
@@ -64,6 +64,19 @@ Temporary channels are join-to-create voice channels: a member joins one voice c
 Alternatively, if a settings channel or no-mic channel is configured, you can use the button-based interface to manage your channel.
 
 **Channel deletion / archiving**: When all members leave a temporary channel, it will be automatically deleted after the configured timeout (default: 3 seconds). If [archiving](#archiving) is enabled, the channel is moved to a hidden archive category instead and can be restored when the creator joins the creation channel again.
+
+## How do members manage their channel with buttons? {#panel}
+
+The bot posts a settings panel in your "Settings channel". With "No-Mic Channel for Settings" on (the default), every new temporary channel also gets the panel in its no-mic channel or in the text chat of the voice channel. The buttons work for the creator of the channel while connected to it.
+
+| Button | What it does | Shown when |
+| --- | --- | --- |
+| Add user / Remove user | Opens a member picker. A removed member is also disconnected from the channel. | "Allow change of channel mode" is on |
+| List users | Shows who was added | "Allow change of channel mode" is on |
+| Private / Public | Private hides the channel and blocks joining for everyone except the creator, added members and the "Private Mode Bypass Roles". Public takes over the permissions of the category again. | "Allow change of channel mode" is on |
+| Edit channel | Name, bitrate, user limit (0 to 99, 0 means no limit) and age restriction | "Allow editing the channel" is on |
+
+Members with the "Administrator" permission in Discord can always see and join private channels.
 
 ## Commands {#commands}
 
@@ -102,6 +115,9 @@ In this configuration file, you can configure the module. Open it in your [dashb
 | Settings channel             | A text channel where the bot posts a settings panel with buttons for managing temporary channels. Leave empty to disable.                                                             |
 | No-Mic Channel for Settings | If enabled, the settings panel is sent into the no-mic channel (or Discord's text-in-voice channel if no-mic channels are disabled). |
 | Settings Panel Message | The message displayed in the settings panel. |
+| Not in Channel Message | Reply when someone uses a command or button without being in their own temporary channel. |
+| Mode Switched / User Added / User Removed / List Users / Channel Edited Message | The confirmations after the matching commands and buttons. |
+| Edit Error Message | Reply when a change to the channel could not be applied. |
 | Enable channel limit | If enabled, the number of temporary channels that can exist at the same time is limited. |
 | Maximum active channels | _Only visible if "Enable channel limit" is enabled._ How many active (not archived) temporary channels can exist at the same time. Default: 10. |
 | Channel Limit Reached Message | The message sent via DM to a user who tries to create a channel when the limit is reached. |
@@ -166,6 +182,18 @@ To set up archiving:
 ## Why does a member get their old channel name back? {#old-name}
 
 With "Enable channel archiving", a returning member gets their archived channel back, including its name. A changed "Channel name" format applies to newly created channels.
+
+## Why is the new channel name not showing up yet? {#rename-limit}
+
+Discord allows a channel to be renamed only twice every ten minutes. The bot then tells the member that the change will be applied as soon as Discord allows it. Nobody has to send it again.
+
+## Why does a member see "You have to be in your temp-channel to do this"? {#not-in-channel}
+
+The commands and buttons only work for the member who created the channel, while they are connected to it. Other people in the channel cannot change it. You can change this text in "Not in Channel Message".
+
+## Why can a member not make their channel private or rename it? {#change-disabled}
+
+"Changing this setting of your temp channel is disabled on this server." means that "Allow change of channel mode" (private, public, adding members) or "Allow editing the channel" (name, bitrate, limit) is off. If the bot answers with the "Edit Error Message" instead, check that it has "Manage Channels" and "Manage Roles" in the category, and that the bitrate is between 8000 and the maximum of your server.
 
 ## Stored data {#data-usage}
 
