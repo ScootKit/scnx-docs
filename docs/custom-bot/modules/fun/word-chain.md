@@ -28,13 +28,25 @@ Word-association game (Szólánc / letzter-Buchstabe-Spiel) where each new word 
 
 1. Enable the module in [your SCNX dashboard](https://scnx.app/glink?page=bot/modules?query=word-chain%26ref=scnx-app-docs).
 2. In the [configuration](#configuration), add at least one channel to the "Channels" list.
-3. The bot needs the "Send Messages", "Add Reactions", "Manage Messages", and "Manage Channels" permissions in the configured channels (the last one is required for the channel topic feature).
+3. In the configured channels the bot needs "View Channel", "Read Message History", "Send Messages", "Embed Links", "Add Reactions" and "Manage Messages". "Manage Channels" is needed for the channel topic.
 4. Optionally configure a moderator role - members with this role (or with the "Manage Messages" permission, if no role is set) can run the `/word-chain reset` command.
-5. If you use the strike system with a role instead of removing permissions, the bot also needs the "Manage Roles" permission.
+5. If you use the strike system or milestone roles, the bot also needs the "Manage Roles" permission.
 
 ## Usage {#usage}
 
 In a configured chain channel, members send single words. Each new word must start with the last letter of the previous accepted word. The bot reacts with the configured success emoji to confirm the word was accepted, and optionally updates the channel topic with the required next letter. Invalid messages (wrong starting letter, too short, repeated, double-post by the same user, ...) are either removed (and the user shown a brief hint) or - if "Restart chain when a user posts an invalid word?" is enabled - cause the chain to reset.
+
+## Which words count, and why is a word rejected? {#valid-words}
+
+A message counts when it is exactly one word made of letters, has at least the "Minimum word length" (3 by default) and starts with the last letter of the word before. Bold or italic formatting is ignored, and upper and lower case do not matter. Umlauts are letters of their own: after a word ending in `ä`, the next one has to start with `ä`.
+
+The bot rejects a message with numbers, punctuation, mentions, links or more than one word, and, while "Allow repeated words?" is off (the default), a word that was already used in this chain. It does not check words against a dictionary.
+
+A second word in a row from the same member is removed, but it neither resets the chain nor counts as a strike.
+
+## How does a restricted member get back in? {#unblock}
+
+"Restrict users who repeatedly post invalid messages?" either denies "Send Messages" for the member in that channel or gives them your strike role. To let them back in, remove their entry under "Permissions" in the channel settings in Discord, or remove the role. A strike role only blocks them if you deny it "Send Messages" in the channel yourself.
 
 ## Commands {#commands}
 

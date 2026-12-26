@@ -28,13 +28,25 @@ Wortassoziationsspiel (Szólánc / Letzter-Buchstabe-Spiel), bei dem jedes neue 
 
 1. Aktiviere das Modul in [deinem SCNX-Dashboard](https://scnx.app/de/glink?page=bot/modules?query=word-chain%26ref=scnx-app-docs).
 2. Füge in der [Konfiguration](#configuration) mindestens einen Kanal zur Liste "Kanäle" hinzu.
-3. Der Bot benötigt in den konfigurierten Kanälen die Berechtigungen "Nachrichten senden", "Reaktionen hinzufügen", "Nachrichten verwalten" und "Kanäle verwalten" (letztere wird für die Kanalthema-Funktion benötigt).
+3. In den eingestellten Kanälen braucht der Bot "Kanal ansehen", "Nachrichtenverlauf anzeigen", "Nachrichten senden", "Links einbetten", "Reaktionen hinzufügen" und "Nachrichten verwalten". Für das Kanalthema braucht er "Kanäle verwalten".
 4. Optional kannst du eine Moderator-Rolle festlegen. Mitglieder mit dieser Rolle (oder mit der Berechtigung "Nachrichten verwalten", falls keine Rolle festgelegt ist) können den Befehl `/word-chain reset` nutzen.
-5. Wenn du das Strike-System mit einer Rolle statt mit Berechtigungsentzug nutzt, benötigt der Bot zusätzlich die Berechtigung "Rollen verwalten".
+5. Für das Strike-System und für Rollen als Meilenstein braucht der Bot außerdem "Rollen verwalten".
 
 ## Nutzung {#usage}
 
 In einem konfigurierten Wortketten-Kanal senden Mitglieder einzelne Wörter. Jedes neue Wort muss mit dem letzten Buchstaben des zuletzt akzeptierten Wortes beginnen. Der Bot reagiert mit dem konfigurierten Erfolgs-Emoji, um zu bestätigen, dass das Wort akzeptiert wurde, und aktualisiert optional das Kanalthema mit dem erforderlichen nächsten Buchstaben. Ungültige Nachrichten (falscher Anfangsbuchstabe, zu kurz, wiederholt, doppeltes Posten durch denselben Nutzer, ...) werden entweder entfernt (und der Nutzer erhält einen kurzen Hinweis) oder setzen die Kette zurück, wenn "Kette neu starten, wenn ein Benutzer ein ungültiges Wort postet?" aktiviert ist.
+
+## Welche Wörter zählen und warum wird eines abgelehnt? {#valid-words}
+
+Eine Nachricht zählt, wenn sie genau ein Wort aus Buchstaben ist, mindestens die eingestellte "Mindestlänge" hat (standardmäßig 3) und mit dem letzten Buchstaben des vorherigen Wortes beginnt. Fett- oder Kursivschrift wird ignoriert, Groß- und Kleinschreibung ist egal. Umlaute sind eigene Buchstaben: Nach einem Wort auf `ä` muss das nächste mit `ä` beginnen.
+
+Abgelehnt werden Nachrichten mit Zahlen, Satzzeichen, Erwähnungen, Links oder mehr als einem Wort und, solange Wiederholungen nicht erlaubt sind (Standard), Wörter, die in dieser Kette schon vorkamen. Der Bot prüft Wörter nicht gegen ein Wörterbuch.
+
+Ein zweites Wort direkt hintereinander von derselben Person wird entfernt, setzt die Kette aber nicht zurück und zählt nicht als Strike.
+
+## Wie darf ein gesperrtes Mitglied wieder mitspielen? {#unblock}
+
+Das Strike-System verbietet dem Mitglied "Nachrichten senden" in diesem Kanal oder gibt ihm deine Strike-Rolle. Zum Entsperren entfernst du in Discord in den Kanaleinstellungen unter "Berechtigungen" den Eintrag der Person, oder du nimmst ihr die Rolle weg. Eine Strike-Rolle sperrt nur, wenn du ihr im Kanal selbst "Nachrichten senden" verbietest.
 
 ## Befehle {#commands}
 
