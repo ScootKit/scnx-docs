@@ -1,5 +1,5 @@
 ---
-title: "Discord-Starboard: einrichten und einstellen"
+title: "Starboard-Modul: Einrichtung und Einstellungen"
 sidebar_label: "Starboard"
 description: "Was ein Starboard auf Discord ist und wie du es einrichtest: Kanal, Emoji, Mindestanzahl Sterne, Ausnahmen und Bilder, die erhalten bleiben."
 ---

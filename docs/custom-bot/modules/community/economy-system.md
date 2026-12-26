@@ -1,5 +1,5 @@
 ---
-title: "Discord economy bot: currency, daily rewards and role shop"
+title: "Economy system module: currency, shop, settings"
 sidebar_label: "Economy"
 description: "Set up a server currency on Discord: work, daily and weekly rewards, message drops, a shop that sells roles, a money leaderboard, and fixes for common problems."
 ---

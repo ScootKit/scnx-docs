@@ -1,5 +1,5 @@
 ---
-title: "Discord RSS bot: post RSS and Atom feeds in a channel"
+title: "RSS-Notifications module: feed settings, fixes"
 sidebar_label: "RSS-Notifications"
 description: "Send new items of an RSS or Atom feed into a Discord channel, ping a role, show images and fix feeds that do not post."
 ---

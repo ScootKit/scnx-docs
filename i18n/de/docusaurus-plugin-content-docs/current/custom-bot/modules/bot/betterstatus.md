@@ -1,5 +1,5 @@
 ---
-title: "Betterstatus: Intervall- und Beitritts-Status"
+title: "Betterstatus-Modul: Einstellungen, Platzhalter"
 sidebar_label: "Betterstatus"
 description: "Konfigurationsfelder des Moduls Betterstatus: Intervallstatus, Aktivitätstyp, Botstatus, Status bei Nutzerbeitritt und Streamlink. Dazu typische Fehler."
 ---

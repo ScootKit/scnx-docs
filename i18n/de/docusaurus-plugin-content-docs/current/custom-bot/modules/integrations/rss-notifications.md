@@ -1,5 +1,5 @@
 ---
-title: "Discord RSS-Bot: RSS- und Atom-Feeds in einen Kanal posten"
+title: "Modul RSS-Notifications: Feeds und Fehlerhilfe"
 sidebar_label: "RSS-Benachrichtigungen"
 description: "Neue Einträge eines RSS- oder Atom-Feeds in einen Discord-Kanal senden: Rolle pingen, Bilder anzeigen und stumme Feeds reparieren."
 ---

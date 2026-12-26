@@ -1,5 +1,5 @@
 ---
-title: "Betterstatus module: bot status settings"
+title: "Betterstatus module: settings and placeholders"
 sidebar_label: "Betterstatus"
 description: "Covers interval statuses, the join status, activity types, the online status, streaming links and the /status command. Read it to configure your bot's status."
 ---

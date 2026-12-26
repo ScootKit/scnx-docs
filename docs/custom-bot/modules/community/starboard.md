@@ -1,5 +1,5 @@
 ---
-title: "Discord starboard bot: setup and settings"
+title: "Starboard module: setup and settings"
 sidebar_label: "Starboard"
 description: "What a Discord starboard is and how to set one up: channel, emoji, minimum stars, excluded roles and channels, and images that stay visible."
 ---
